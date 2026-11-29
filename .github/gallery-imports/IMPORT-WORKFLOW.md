@@ -221,7 +221,8 @@ only the incoming gallery's override. MP4 stays outside the JPG-only service.
   desktop original requests, image navigation/fullscreen, and every embed. Native
   MP4 needs actual play/pause/resume/seek/fullscreen; container parsing is separate.
   Prepare one owned browser window and editor scratch folder to avoid repeated setup.
-- Confirm noindex, sitemap and homepage/navigation exclusions, applicable build and
+- Confirm both public gallery routes allow indexing and appear in the sitemap.
+  Verify any required homepage/navigation exclusions, applicable build and
   deploy checks. Run shared fallback/stale-request/failure regression and appropriate
   existing-gallery smoke coverage whenever shared runtime/schema code changes.
   A new data-only gallery does not require repeating unrelated exhaustive tests.
