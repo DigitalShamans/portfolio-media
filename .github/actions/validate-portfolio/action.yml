@@ -25,7 +25,7 @@ runs:
       with:
         source: ./
         destination: ./_site
-    - name: Verify built gallery titles and search indexing
+    - name: Verify built gallery titles, accessible names and search indexing
       shell: bash
       run: python3 .github/scripts/validate-gallery-pages.py ./_site
     - name: Verify built personal Vegetation gallery

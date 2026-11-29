@@ -52,6 +52,7 @@ class NormalizationTests(unittest.TestCase):
             self.assertNotIn(b"seo_title:", page)
             self.assertNotIn(b"seo_noindex:", page)
             self.assertNotIn(b"sitemap:", page)
+            self.assertNotIn(b"gallery_label:", page)
 
     def test_image_captions_are_filename_keyed_page_metadata_not_editor_rows(self):
         raw = payload()

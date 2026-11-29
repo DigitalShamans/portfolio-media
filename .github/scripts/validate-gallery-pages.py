@@ -1,4 +1,4 @@
-"""Check titles and search indexing for built public and password-protected galleries."""
+"""Check metadata and search indexing for built public and password-protected galleries."""
 
 from html.parser import HTMLParser
 from pathlib import Path
@@ -19,6 +19,7 @@ class GalleryPage(HTMLParser):
         super().__init__()
         self.values = {"title": [], "h1": []}
         self.active = None
+        self.gallery_labels = []
         self.noindex = set()
         self.canonical_urls = []
         self.has_password_gate = False
@@ -30,6 +31,8 @@ class GalleryPage(HTMLParser):
         if tag in self.values:
             self.active = tag
             self.values[tag].append("")
+        elif tag == "section" and "data-grouped-image-scroll" in attrs:
+            self.gallery_labels.append(attrs.get("aria-label"))
         elif tag == "meta":
             name = (attrs.get("name") or "").lower()
             directives = re.split(r"[,\s]+", (attrs.get("content") or "").lower())
@@ -73,6 +76,8 @@ def main(site):
                 headings = [value.strip() for value in page.values["h1"]]
                 if len(titles) != 1 or not titles[0] or titles != headings:
                     raise ValueError(f"browser title {titles!r} must match visible heading {headings!r}")
+                if page.gallery_labels != headings:
+                    raise ValueError(f"gallery accessible name {page.gallery_labels!r} must match heading {headings!r}")
                 if page.noindex:
                     raise ValueError(f"public gallery has a noindex directive for {', '.join(sorted(page.noindex))}")
                 if page.has_password_gate:
@@ -101,7 +106,7 @@ def main(site):
         print("No regular gallery pages found to validate.", file=sys.stderr)
     if not checked or failures:
         return 1
-    print(f"Validated titles and indexing for {checked} public gallery pages across both portfolios.")
+    print(f"Validated titles, accessible names and indexing for {checked} public gallery pages across both portfolios.")
     print(f"Validated password gates and search exclusions for {len(PROTECTED_GALLERIES)} protected gallery pages.")
     return 0
 
