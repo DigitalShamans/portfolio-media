@@ -51,7 +51,7 @@
   <main class="shell">
     <div class="gallery-content" data-page-scroll-motion>
       <header class="intro">
-        <h1>{{ gallery_page.gallery_title | escape }}</h1>
+        <h1>{{ gallery_page.gallery_heading | default: gallery_page.gallery_title | escape }}</h1>
         <p class="description">{{ gallery_page.gallery_intro | escape }}</p>
       </header>
       <p id="gallery-status" role="status" hidden></p>
