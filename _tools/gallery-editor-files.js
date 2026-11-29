@@ -17,6 +17,26 @@ const GalleryEditorFiles = (() => {
     return { files, entries };
   }
 
+  function mergeComparison(primary, alternate) {
+    primary.compare = alternate.image;
+    if (primary.artworkIds || alternate.artworkIds) {
+      primary.artworkIds = [primary.artworkIds?.[0] ?? null, alternate.artworkIds?.[0] ?? null];
+    }
+  }
+
+  function unmergeComparison(entry) {
+    const ids = entry.artworkIds;
+    const alternates = GalleryData.images(entry).slice(1).map((image, index) => {
+      const id = ids?.[index + 1];
+      return id ? { image, artworkIds: [id] } : { image };
+    });
+    delete entry.compare;
+    delete entry.additionalImages;
+    if (ids?.[0]) entry.artworkIds = [ids[0]];
+    else delete entry.artworkIds;
+    return alternates;
+  }
+
   async function readText(directory, name) {
     try { return await (await (await directory.getFileHandle(name)).getFile()).text(); }
     catch (error) { if (error.name === 'NotFoundError') return null; throw error; }
@@ -32,5 +52,5 @@ const GalleryEditorFiles = (() => {
     catch (error) { await writer.abort().catch(() => {}); throw error; }
   }
 
-  return { collect, readText, writeText };
+  return { collect, mergeComparison, unmergeComparison, readText, writeText };
 })();

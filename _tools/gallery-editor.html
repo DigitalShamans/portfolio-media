@@ -99,10 +99,10 @@
       <p class="map-publish-help">Save gallery-map.json in this gallery folder, then commit and push in Fork. The map stays separate from image ordering and is available by direct link after publishing. <a id="map-published" target="_blank" rel="noopener" hidden>Open published map</a></p>
     </section>
   </main>
-  <script src="../galleries/gallery-data.js"></script>
+  <script src="../galleries/gallery-data.js?v=4"></script>
   <script src="../galleries/gallery-map-data.js?v=1"></script>
   <script src="../galleries/gallery-map.js?v=1"></script>
-  <script src="gallery-editor-files.js?v=1"></script>
+  <script src="gallery-editor-files.js?v=2"></script>
   <script src="gallery-map-editor.js?v=1"></script>
   <script>
     'use strict';
@@ -263,9 +263,7 @@
             assets.append(makeAsset(name, role));
           }
           actions.append(button('Unmerge', 'Unmerge ' + entry.image, () => {
-            entries.splice(index + 1, 0, ...alternates.map(image => ({ image })));
-            delete entry.compare;
-            delete entry.additionalImages;
+            entries.splice(index + 1, 0, ...GalleryEditorFiles.unmergeComparison(entry));
             markChanged('Images separated.');
           }));
         } else {
@@ -403,7 +401,7 @@
         if (primarySize[0] !== alternateSize[0] || primarySize[1] !== alternateSize[1]) {
           throw new Error('Comparison images need matching dimensions.');
         }
-        primary.compare = alternate.image;
+        GalleryEditorFiles.mergeComparison(primary, alternate);
         entries.splice(entries.indexOf(alternate), 1);
         selected.clear();
         markChanged('Comparison merged.');

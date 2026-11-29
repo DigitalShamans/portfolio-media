@@ -8,8 +8,10 @@ const GalleryEmbeds = (() => {
   // Require the absolute end; $ alone also accepts a final newline.
   const videoFile = /^[A-Za-z0-9][A-Za-z0-9_-]*\.mp4(?![\s\S])/;
 
-  function anchorIndex(entries, filename) {
-    return entries.findIndex(entry => GalleryData.images(entry).includes(filename));
+  function anchorIndex(entries, filename, artworkId) {
+    return entries.findIndex(entry => artworkId === undefined
+      ? GalleryData.images(entry).includes(filename)
+      : entry.artworkIds?.includes(artworkId));
   }
 
   function source(embed) {
@@ -34,10 +36,13 @@ const GalleryEmbeds = (() => {
       if (!validSource ||
           typeof embed.title !== 'string' || !embed.title.trim() ||
           (embed.caption !== undefined && typeof embed.caption !== 'string') ||
-          (embed.after === undefined && embed.before === undefined) ||
+          (embed.after === undefined && embed.before === undefined &&
+            embed.afterArtworkId === undefined && embed.beforeArtworkId === undefined) ||
           (embed.after !== undefined && !GalleryData.isImageName(embed.after)) ||
-          (embed.before !== undefined && !GalleryData.isImageName(embed.before))) {
-        throw new Error('Each viewer needs a supported provider ID or local MP4 basename, title and gallery image anchor.');
+          (embed.before !== undefined && !GalleryData.isImageName(embed.before)) ||
+          (embed.afterArtworkId !== undefined && !GalleryData.isArtworkId(embed.afterArtworkId)) ||
+          (embed.beforeArtworkId !== undefined && !GalleryData.isArtworkId(embed.beforeArtworkId))) {
+        throw new Error('Each viewer needs a supported provider ID or local MP4 basename, title and artwork anchor.');
       }
       const key = embed.type + ':' + (embed.type === 'video' ? embed.file : embed.id);
       if (used.has(key)) throw new Error('Embedded viewer appears more than once: ' + key);
@@ -53,7 +58,7 @@ const GalleryEmbeds = (() => {
       const embeds = parse(await response.text());
       const tails = new Map();
       for (const embed of embeds) {
-        const index = anchorIndex(entries, embed.after);
+        const index = anchorIndex(entries, embed.after, embed.afterArtworkId);
         const section = document.createElement('section');
         section.className = 'gallery-embed';
         const heading = document.createElement('h2');
@@ -87,8 +92,9 @@ const GalleryEmbeds = (() => {
           anchor.after(section);
           tails.set(index, section);
         } else {
-          const next = elements[anchorIndex(entries, embed.before)]
-            ?? (embed.after === undefined ? elements[0] : undefined);
+          const hasAfter = embed.after !== undefined || embed.afterArtworkId !== undefined;
+          const next = elements[anchorIndex(entries, embed.before, embed.beforeArtworkId)]
+            ?? (!hasAfter ? elements[0] : undefined);
           if (next) next.before(section);
           else gallery.append(section);
         }

@@ -24,7 +24,13 @@ for (const path of tracked) {
         throw new Error(`${path}: Local MP4 must exist with its exact tracked filename: ${embed.file}.`);
       }
     }
-    for (const anchor of [embed.after, embed.before].filter(Boolean)) {
+    // A valid artwork ID can refer to an image excluded from the current order.
+    // Its legacy filename is not authoritative once the ID has been assigned.
+    const legacyAnchors = [
+      embed.afterArtworkId === undefined ? embed.after : undefined,
+      embed.beforeArtworkId === undefined ? embed.before : undefined,
+    ];
+    for (const anchor of legacyAnchors.filter(Boolean)) {
       if (!Object.hasOwn(approved[folder] ?? {}, anchor) && !tracked.has(`galleries/${folder}/${anchor}`)) {
         throw new Error(`${path}: Unknown image anchor ${anchor}.`);
       }
