@@ -41,6 +41,16 @@ def payload(names=("First.jpg", "Second.jpg")):
 
 
 class NormalizationTests(unittest.TestCase):
+    def test_gallery_pages_share_the_studio_gallery_title(self):
+        source = tool.normalize({**payload(), "title": "Example: Artwork"})
+        studio = tool.page(source)
+        personal = tool.page(source, personal=True)
+        self.assertIn(b'gallery_title: "Example: Artwork"\n', studio)
+        self.assertIn(b'gallery: "example"\n', personal)
+        self.assertNotIn(b"gallery_title:", personal)
+        for page in (studio, personal):
+            self.assertNotIn(b"seo_title:", page)
+
     def test_image_captions_are_filename_keyed_page_metadata_not_editor_rows(self):
         raw = payload()
         raw["media"][0]["caption"] = "Before."

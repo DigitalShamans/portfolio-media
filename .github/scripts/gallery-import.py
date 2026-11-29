@@ -297,8 +297,7 @@ def page(source, personal=False, embeds=False):
     fields = {"layout": "gallery"}
     if personal:
         fields.update(portfolio="personal", gallery=source["slug"])
-    fields.update(seo_noindex=True, sitemap=False,
-                  seo_title=source["title"] + (" | Artur Perzyna" if personal else " | Digital Shamans"))
+    fields.update(seo_noindex=True, sitemap=False)
     if not personal:
         fields.update(gallery_title=source["title"], gallery_description=source["description"],
                       personal_gallery_description=source["description"], gallery_label=source["title"])

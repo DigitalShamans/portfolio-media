@@ -25,6 +25,9 @@ runs:
       with:
         source: ./
         destination: ./_site
+    - name: Verify built gallery browser titles
+      shell: bash
+      run: python3 .github/scripts/validate-gallery-titles.py ./_site
     - name: Verify built personal Vegetation gallery
       shell: bash
       run: python3 .github/scripts/validate-personal-vegetation.py ./_site
