@@ -44,8 +44,8 @@
       const image = new URL(encodeURIComponent(name), root);
       if (versions[name]) image.searchParams.set('v', versions[name]);
       return {
-        src: GalleryResolution.publicImageUrl(image.href, '1440p'),
-        original: GalleryResolution.publicImageUrl(image.href, '4k'),
+        src: GalleryResolution.publicImageUrl(image.href, '1440p', versions.images?.[name]),
+        original: GalleryResolution.publicImageUrl(image.href, '4k', versions.images?.[name]),
         media: options.media
       };
     };
@@ -107,13 +107,17 @@
       modal.classList.toggle('has-overview-map', overview);
       fullscreenStage.hidden = !overview;
       if (overview && !fullscreenRenderer) {
-        fullscreenRenderer = GalleryMap.mount(fullscreenStage, map, resolveImage, {
+        const fullscreenImage = name => name === map.overview.image ? { src: event.detail.url } : resolveImage(name);
+        fullscreenRenderer = GalleryMap.mount(fullscreenStage, map, fullscreenImage, {
           previewSize: options.previewSize, navigateOnClick: options.navigateOnClick,
           navigateExpandedPreview: options.navigateExpandedPreview,
           isInteractionLocked: () => viewerStage.classList.contains('zoomed'), closeOnEscape: false,
           onNavigate(region) { viewerApi.openImage(region.image); }
         });
-      } else if (!overview) {
+      } else if (overview) {
+        const image = fullscreenStage.querySelector('.gallery-map-base img');
+        if (image.src !== event.detail.url) image.src = event.detail.url;
+      } else {
         fullscreenRenderer?.close();
       }
     });

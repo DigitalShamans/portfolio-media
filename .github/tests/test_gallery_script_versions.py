@@ -1,6 +1,7 @@
 import hashlib
 import importlib.util
-from pathlib import Path
+import json
+from pathlib import Path, PurePosixPath
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -28,3 +29,28 @@ class GalleryScriptVersionsTests(unittest.TestCase):
                 self.assertEqual(versions.gallery_script_versions(), {
                     'viewer': hashlib.sha256(b'second revision').hexdigest()
                 })
+
+    def test_published_gallery_and_homepage_share_the_same_image_links(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            origin = 'https://media.example'
+            manifest = PurePosixPath('galleries/example/gallery.json')
+            (root / manifest.parent).mkdir(parents=True)
+            (root / manifest).write_text('[{"image":"First.jpg","compare":"Compare.jpg"}]')
+            (root / '_data').mkdir()
+            (root / '_data/gallery_delivery.json').write_text(json.dumps({
+                'revision': 'a' * 40, 'service_origin': origin, 'gallery_revisions': {'example': 'b' * 40},
+            }))
+            (root / '_data/portfolio.json').write_text('{"recent": []}')
+            webps = {f'/galleries/example/1440p/{name}.webp': name for name in ('First', 'Compare')}
+            with patch.object(versions, 'ROOT', root):
+                delivery = versions.gallery_versions({manifest: 'manifest'}, webps, {'example': {'First.jpg': 'c' * 40}})
+                images = delivery['example']['images']
+                self.assertEqual(images['First.jpg'], {
+                    'preview': '/galleries/example/1440p/First.webp?v=First',
+                    'original': f'{origin}/public-replacements/example/{"c" * 40}/First.jpg',
+                })
+                self.assertEqual(images['Compare.jpg']['original'], f'{origin}/public-media/{"b" * 40}/example/Compare.jpg')
+                self.assertEqual(versions.portfolio_gallery_preloads(delivery)['example'], [
+                    {'name': 'First.jpg', **images['First.jpg']},
+                ])

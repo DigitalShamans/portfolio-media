@@ -58,7 +58,7 @@ window.addEventListener('resize', () => {
   fitGallery();
   restoreGalleryViewportPosition?.();
   if (viewer.open && GalleryResolution.current() === '4k') {
-    loadViewerOriginal(shots[current], comparisonIndex);
+    void loadViewerOriginal(shots[current], comparisonIndex);
   }
 });
 finePointer.addEventListener('change', fitGallery);
@@ -797,23 +797,29 @@ async function loadImage(image, source, { link, pictureSource } = {}) {
 
 let viewerOriginalRequest;
 
-function loadViewerOriginal(shot, variant) {
-  if (galleryAccess) return;
-  const source = GalleryResolution.publicImageSource(galleryAssetUrl(shot.filenames[variant]), '4k');
-  if (!source.fallbackUrl || source.url === shot.sources[variant].url ||
-      (!source.isReplacement && GalleryResolution.current() !== '4k')) {
-    viewerOriginalRequest = undefined;
-    return;
-  }
-  if (viewerOriginalRequest?.variant === variant && viewerOriginalRequest.url === source.url) return;
+async function loadViewerOriginal(shot, variant) {
+  if (viewerOriginalRequest?.variant === variant) return;
+  const filename = shot.filenames[variant];
+  const source = galleryAccess ? filename : galleryImageSource(filename, '4k').url;
+  if (galleryAccess ? galleryAccess.resolution === '4k' : source === shot.sources[variant].url) return;
   const image = new Image();
   image.decoding = 'async';
   image.fetchPriority = 'high';
-  const request = { variant, url: source.url, image };
+  const request = { variant, image };
   viewerOriginalRequest = request;
-  void loadImageSource(image, source.url).then(loaded => {
-    if (loaded && viewer.open && viewerOriginalRequest === request) displayOriginal(image);
-  });
+
+  try {
+    const url = galleryAccess ? await galleryAccess.image(filename, image.fetchPriority, '4k') : source;
+    if (viewerOriginalRequest !== request) return;
+    if (await loadImageSource(image, url)) {
+      if (viewer.open && viewerOriginalRequest === request) displayOriginal(image);
+      return;
+    }
+    galleryAccess?.discard(filename, url, '4k');
+  } catch {
+    // Keep the fitted preview available if the original cannot load.
+  }
+  if (viewerOriginalRequest === request) viewerOriginalRequest = undefined;
 }
 
 function preferredViewerImage(preview, variant) {
@@ -858,7 +864,7 @@ function showImage(index, variant) {
     viewerAspect = 0;
     original.removeAttribute('src');
   }
-  loadViewerOriginal(shot, initialVariant);
+  if (GalleryResolution.current() === '4k') void loadViewerOriginal(shot, initialVariant);
 
   void primary.then(loaded => {
     if (request !== viewerRequest || !viewer.open || comparisonIndex !== 0) return;
@@ -891,7 +897,7 @@ function imageLoaded() {
   if (displayed < 0) return;
   if (viewerZoom.scale > 1) setViewerZoom(viewerZoom.scale, viewerZoom.x, viewerZoom.y);
   viewer.dispatchEvent(new CustomEvent('gallery-imagechange', {
-    detail: { filename: shot.filenames[displayed], index: current, variant: displayed }
+    detail: { filename: shot.filenames[displayed], index: current, variant: displayed, url: source }
   }));
   if (viewerIndicator) {
     displayedComparison = displayed;
@@ -943,11 +949,12 @@ function updateComparison() {
 }
 
 function selectViewerComparison(index) {
+  if (index !== comparisonIndex) viewerOriginalRequest = undefined;
   comparisonIndex = index;
   const shot = shots[current];
   shot.comparison.select(index);
   updateComparison();
-  loadViewerOriginal(shot, index);
+  if (GalleryResolution.current() === '4k') void loadViewerOriginal(shot, index);
 }
 
 function canCompare(event) {
@@ -1186,6 +1193,10 @@ function galleryAssetUrl(filename) {
   return url.href;
 }
 
+function galleryImageSource(filename, resolution) {
+  return GalleryResolution.publicImageSource(galleryAssetUrl(filename), resolution, galleryAssetVersions.images?.[filename]);
+}
+
 function primaryIsVisible(shot) {
   return shot.inViewport || (viewer.open && shots[current] === shot && comparisonIndex === 0);
 }
@@ -1282,7 +1293,7 @@ function createShot(entry, index, firstImage) {
   const filenames = GalleryData.images(entry);
   const sources = filenames.map(filename => galleryAccess
     ? { url: filename }
-    : GalleryResolution.publicImageSource(galleryAssetUrl(filename), imageResolution));
+    : galleryImageSource(filename, imageResolution));
   const existing = index === 0 && firstImage?.source.url === sources[0].url &&
     firstImage.source.fallbackUrl === sources[0].fallbackUrl ? firstImage : undefined;
   const link = existing?.link ?? document.createElement('a');
@@ -1358,14 +1369,11 @@ async function loadGallery() {
     if (fallback) {
       const image = fallback.querySelector('img');
       const pictureSource = fallback.querySelector('source');
-      const source = GalleryResolution.publicImageSource(fallback.dataset.galleryOriginal, imageResolution);
+      const source = galleryImageSource(fallback.dataset.galleryImage, imageResolution);
       firstImage = { image, link: fallback, source, load: loadImage(image, source, { link: fallback, pictureSource }) };
     }
-    const publicBase = !galleryAccess && !localImages && (gallery.dataset.galleryRoot || document.baseURI);
-    const [response] = await Promise.all([
-      galleryAccess ? galleryAccess.manifest() : fetch(galleryAssetUrl(gallery.dataset.galleryManifest || 'gallery.json')),
-      publicBase && GalleryResolution.refreshPublicUpdates?.(publicBase)
-    ]);
+    const response = await (galleryAccess ? galleryAccess.manifest()
+      : fetch(galleryAssetUrl(gallery.dataset.galleryManifest || 'gallery.json')));
     if (!response.ok) throw new Error('Gallery order unavailable.');
     const excluded = new Set(JSON.parse(gallery.dataset.galleryExclude || '[]'));
     const entries = GalleryData.parse(await response.text()).filter(entry => !excluded.has(entry.image));
@@ -1381,7 +1389,6 @@ async function loadGallery() {
         galleryAssetUrl(gallery.dataset.galleryEmbeds), galleryAssetUrl)
       : undefined;
     if (restoreFocus) shots[0].link.focus({ preventScroll: true });
-    if (publicBase && GalleryResolution.refreshPublicUpdates) watchPublicUpdates(publicBase);
     galleryStatus.hidden = true;
 
     const arrivalShot = restoredShot ?? shots[0];
@@ -1400,23 +1407,6 @@ async function loadGallery() {
     console.error('Gallery could not be loaded', error);
     galleryStatus.textContent = 'The gallery could not be loaded. Please refresh to try again.';
   }
-}
-
-function watchPublicUpdates(publicBase) {
-  let reloadAfterViewer = false;
-  async function refresh() {
-    if (document.visibilityState === 'hidden' || !await GalleryResolution.refreshPublicUpdates(publicBase)) return;
-    if (!viewer.open) {
-      location.reload();
-      return;
-    }
-    reloadAfterViewer = true;
-    loadViewerOriginal(shots[current], comparisonIndex);
-  }
-  window.addEventListener('pageshow', event => { if (event.persisted) void refresh(); });
-  document.addEventListener('visibilitychange', () => { void refresh(); });
-  window.setInterval(() => { void refresh(); }, 45000);
-  viewer.addEventListener('close', () => { if (reloadAfterViewer) location.reload(); });
 }
 
 function step(amount) {
@@ -1622,6 +1612,10 @@ function moveViewerTouch(event) {
     const next = pinchGeometry();
     const scale = clampViewerScale(viewerGesture.zoom.scale * next.distance / viewerGesture.distance);
     zoomViewerAt(scale, viewerGesture.point, next.point, viewerGesture.zoom);
+    if (!viewerGesture.requestedOriginal && next.distance > viewerGesture.distance + 6) {
+      viewerGesture.requestedOriginal = true;
+      void loadViewerOriginal(shots[current], comparisonIndex);
+    }
     return;
   }
   const { start, mode } = viewerGesture;
@@ -1895,6 +1889,7 @@ viewer.addEventListener('close', async () => {
   viewerOrigin = undefined;
   const fullscreenExit = document.fullscreenElement === frame ? setFullscreen(false) : undefined;
   const request = ++viewerRequest;
+  viewerOriginalRequest = undefined;
   viewerTouches.clear();
   viewerGesture = viewerWheel = mouseGesture = undefined;
   lastViewerPointer = undefined;

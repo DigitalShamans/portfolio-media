@@ -119,7 +119,7 @@
     </dialog>
   </template>
 
-  <script src="{{ '/assets/gallery-resolution.js' | relative_url }}?v=3"></script>
+  <script src="{{ '/assets/gallery-resolution.js' | relative_url }}?v=10"></script>
   <script type="module">
     const gateway = {{ site.data.gallery_delivery.service_origin | jsonify }};
     const form = document.querySelector('#gallery-access-form');
@@ -161,9 +161,9 @@
         return active;
       }
 
-      async function media(name, priority) {
+      async function media(name, priority, size = resolution) {
         if (!validSession()) throw new Error('Gallery session expired.');
-        const folder = resolution === '1440p' && name !== 'gallery.json' ? '/media/1440p/' : '/media/';
+        const folder = size === '1440p' && name !== 'gallery.json' ? '/media/1440p/' : '/media/';
         const response = await fetch(new URL(folder + encodeURIComponent(name), gateway), {
           ...requestPolicy,
           headers: { Authorization: 'Bearer ' + session.token },
@@ -186,25 +186,27 @@
       return {
         resolution,
         manifest: () => media('gallery.json'),
-        resolved: name => validSession() ? images.get(name) : undefined,
-        discard(name, url) {
-          if (!url || images.get(name) !== url) return;
-          images.delete(name);
+        resolved: name => validSession() ? images.get(resolution + '/' + name) : undefined,
+        discard(name, url, size = resolution) {
+          const key = size + '/' + name;
+          if (!url || images.get(key) !== url) return;
+          images.delete(key);
           URL.revokeObjectURL(url);
         },
-        image(name, priority) {
+        image(name, priority, size = resolution) {
           if (!validSession()) return Promise.reject(new Error('Gallery session expired.'));
-          if (images.has(name)) return Promise.resolve(images.get(name));
-          if (!pending.has(name)) {
-            pending.set(name, media(name, priority).then(async response => {
+          const key = size + '/' + name;
+          if (images.has(key)) return Promise.resolve(images.get(key));
+          if (!pending.has(key)) {
+            pending.set(key, media(name, priority, size).then(async response => {
               const blob = await response.blob();
               if (!validSession()) throw new Error('Gallery session expired.');
               const url = URL.createObjectURL(blob);
-              images.set(name, url);
+              images.set(key, url);
               return url;
-            }).finally(() => pending.delete(name)));
+            }).finally(() => pending.delete(key)));
           }
-          return pending.get(name);
+          return pending.get(key);
         },
       };
     }

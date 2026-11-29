@@ -152,7 +152,6 @@ test('both built homepages preview the first manifest image of all 26 Full Portf
       href: card.href, preview: card.dataset.galleryPreview, cover: card.querySelector('img').src,
     })));
     assert.equal(entries.length, 13);
-    const webpRevision = await page.locator('html').getAttribute('data-gallery-webp-revision');
     for (const entry of entries) {
       const route = new URL(entry.href);
       const folder = /^\/(?:artur\/)?galleries\/([^/]+)\/$/.exec(route.pathname)?.[1];
@@ -164,8 +163,7 @@ test('both built homepages preview the first manifest image of all 26 Full Portf
       const expectedPath = '/galleries/' + folder + '/1440p/' + first.replace(/\.[^.]+$/, '.webp');
       assert.equal(preview.origin, origin);
       assert.equal(decodeURIComponent(preview.pathname), expectedPath);
-      assert.equal(preview.searchParams.get('v'), versions[folder][first]);
-      assert.equal(preview.searchParams.get('webp'), webpRevision);
+      assert.equal(preview.href, new URL(versions[folder].images[first].preview, origin).href);
       assert.ok(existsSync(join(site, expectedPath)), expectedPath + ' is present after publication pruning');
       assert.notEqual(preview.href, entry.cover, 'the screenshot is distinct from the square cover');
       checked++;
@@ -176,37 +174,20 @@ test('both built homepages preview the first manifest image of all 26 Full Portf
   assert.equal(checked, 26);
 });
 
-test('Battlezone hover uses the current published replacement on both portfolios', { timeout: 25_000 }, async t => {
-  const folder = 'battlezone-vr';
-  const first = JSON.parse(readFileSync(join(root, 'galleries', folder, 'gallery.json'), 'utf8'))[0].image;
-  const revision = 'a'.repeat(40);
-  const indexPath = '/public-replacements/' + folder + '.json';
-  const replacementPath = '/public-replacements/' + folder + '/' + revision + '/1440p/' + first;
-
-  for (const [home, unavailable] of [['/', false], ['/artur/', false], ['/artur/', true]]) {
-    await t.test(home + (unavailable ? ' fallback' : ''), async t => {
-      const { page, errors, requests } = await openHome(t, { home, intercept: async (route, url) => {
-        if (url.pathname === indexPath) {
-          await route.fulfill({ headers: { 'access-control-allow-origin': '*' }, json: { images: { [first]: revision } } });
-          return true;
-        }
-        if (url.pathname === replacementPath && unavailable) {
-          await route.fulfill({ status: 503 });
-          return true;
-        }
-        return false;
-      } });
+test('Battlezone hover uses the published WebP directly on both portfolios', { timeout: 25_000 }, async t => {
+  for (const home of ['/', '/artur/']) {
+    await t.test(home, async t => {
+      const { page, errors, requests } = await openHome(t, { home });
       const position = await page.locator(cardsSelector).evaluateAll(cards =>
         cards.findIndex(card => card.href.endsWith('/galleries/battlezone-vr/')));
       assert.ok(position >= 0);
       const card = await revealCard(page, position);
-      const fallback = new URL(await card.getAttribute('data-gallery-preview'), origin);
+      const preview = new URL(await card.getAttribute('data-gallery-preview'), origin);
       await moveInto(page, card);
       await settled(page);
       const shown = new URL(await page.locator(layerSelector + ' img').evaluate(image => image.currentSrc));
-      assert.equal(shown.pathname, unavailable ? fallback.pathname : replacementPath);
-      assert.equal(requests.filter(url => new URL(url).pathname === indexPath).length, 1);
-      if (!unavailable) assert.ok(!requests.includes(fallback.href), 'the older Pages copy was not requested');
+      assert.equal(shown.href, preview.href);
+      assert.ok(!requests.some(url => new URL(url).pathname === '/public-replacements/battlezone-vr.json'));
       assert.deepEqual(errors, []);
     });
   }

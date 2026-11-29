@@ -32,7 +32,12 @@ def gallery_webp_versions(tracked, release):
     return versions
 
 
-def gallery_versions(tracked, webps):
+def asset_url(path, digest):
+    encoded = quote(path.as_posix(), safe="/~!*'()")
+    return f'/{encoded}?v={digest}'
+
+
+def gallery_versions(tracked, webps, releases):
     delivery = json.loads((ROOT / '_data/gallery_delivery.json').read_text(encoding='utf-8'))
     local_galleries = delivery.get('local_galleries', {})
     versions = {}
@@ -40,7 +45,9 @@ def gallery_versions(tracked, webps):
         if len(path.parts) != 3 or path.name != 'gallery.json':
             continue
         payload = (ROOT / path).read_bytes()
-        files = {'gallery.json': hashlib.sha1(f'blob {len(payload)}\0'.encode() + payload).hexdigest()}
+        images = {}
+        files = {'gallery.json': hashlib.sha1(f'blob {len(payload)}\0'.encode() + payload).hexdigest(),
+                 'images': images}
         map_path = path.parent / 'gallery-map.json'
         if map_path in tracked:
             files['gallery-map.json'] = tracked[map_path]
@@ -52,7 +59,10 @@ def gallery_versions(tracked, webps):
                 if embed['type'] == 'video':
                     files[embed['file']] = tracked[path.parent / embed['file']]
         entries = json.loads(payload.decode('utf-8-sig'))
-        source_directory = local_galleries.get(path.parent.name)
+        folder = path.parent.name
+        source_directory = local_galleries.get(folder)
+        replacements = releases.get(folder, {})
+        revision = delivery.get('gallery_revisions', {}).get(folder, delivery['revision'])
         local_assets = {}
         if source_directory:
             for asset, digest in tracked_versions(source_directory):
@@ -66,14 +76,21 @@ def gallery_versions(tracked, webps):
                     matches = local_assets.get(name.lower(), [])
                     if len(matches) != 1 or matches[0][0].name != name:
                         raise ValueError(f'{path}: Expected one exact source for {name} in {source_directory}.')
-                    source, files[name] = matches[0]
+                    source, digest = matches[0]
                     destination = ROOT / path.parent / name
                     copyfile(ROOT / source, destination)
+                    images[name] = {'preview': asset_url(path.parent / name, digest)}
                     continue
                 preview = path.parent / '1440p' / PurePosixPath(name).with_suffix('.webp').name
-                asset = preview if delivery['revision'] else path.parent / name
-                files[name] = webps[f'/{asset}'] if delivery['revision'] else tracked[asset]
-        versions[path.parent.name] = files
+                name_url = quote(name, safe="~!*'()")
+                if not delivery['revision']:
+                    original = asset_url(path.parent / name, tracked[path.parent / name])
+                elif name in replacements:
+                    original = f"{delivery['service_origin']}/public-replacements/{folder}/{replacements[name]}/{name_url}"
+                else:
+                    original = f"{delivery['service_origin']}/public-media/{revision}/{folder}/{name_url}"
+                images[name] = {'preview': asset_url(preview, webps[f'/{preview}']), 'original': original}
+        versions[folder] = files
     return versions
 
 
@@ -122,13 +139,13 @@ def portfolio_gallery_preloads(galleries):
         if not isinstance(entries, list):
             continue
 
-        urls = []
+        images = galleries[folder]['images']
+        previews = []
         for entry in entries[:3]:
             image = entry.get('image') if isinstance(entry, dict) else None
-            if isinstance(image, str) and image in galleries[folder] and image != 'gallery.json':
-                filename = quote(image, safe="~!*'()")
-                urls.append(f'/galleries/{folder}/{filename}?v={galleries[folder][image]}')
-        preloads[folder] = urls
+            if isinstance(image, str) and image in images:
+                previews.append({'name': image, **images[image]})
+        preloads[folder] = previews
     return preloads
 
 
@@ -137,12 +154,11 @@ if __name__ == '__main__':
     release = json.loads(state.read_text(encoding='utf-8')) if state.is_file() else {}
     tracked = dict(tracked_versions('galleries'))
     webps = gallery_webp_versions(tracked, release)
-    galleries = gallery_versions(tracked, webps)
+    galleries = gallery_versions(tracked, webps, release.get('releases', {}))
     generate_personal_vegetation_manifest(galleries)
     for name, versions in (
         ('gallery_asset_versions', galleries),
         ('gallery_webp_asset_versions', webps),
-        ('gallery_published_replacements', release.get('releases', {})),
         ('gallery_script_versions', gallery_script_versions()),
         ('portfolio_banner_versions', banner_versions()),
         ('portfolio_gallery_preloads', portfolio_gallery_preloads(galleries)),
