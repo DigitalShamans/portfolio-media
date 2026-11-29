@@ -2919,7 +2919,7 @@ for (const [name, options] of [
   ['Atrium', { map: true }],
 ]) {
   test(`outside-image touch taps keep fullscreen open at fit and after pinch: ${name}`, async t => {
-    const { page, errors } = await openPage(t, { ...options, width: 412, height: 900, hasTouch: true });
+    const { page, errors, urls } = await openPage(t, { ...options, width: 412, height: 900, hasTouch: true });
     const session = await portableTouchSession(page);
     await page.locator(options.map ? '#map-fullscreen' : '.shot').first().tap();
     await displayed(page, '#original', preview('First'));
@@ -2944,8 +2944,12 @@ for (const [name, options] of [
       assert.equal(await viewer.evaluate(viewer => viewer.open), true, `a blank-area touch at ${scale}x keeps fullscreen open`);
       assert.equal(await page.locator('#counter').textContent(), '1 / 3');
       assert.deepEqual(await viewerTransform(page), transform, 'a blank-area touch leaves image zoom unchanged');
-      await displayed(page, '#original', preview('First'));
-      if (options.map) assert.equal(await page.locator('#fullscreen-map').isVisible(), true);
+      const source = scale === 1 ? urls.preview('First') : urls.originals('First');
+      await displayed(page, '#original', source);
+      if (options.map) {
+        assert.equal(await page.locator('#fullscreen-map').isVisible(), true);
+        await displayed(page, '#fullscreen-map .gallery-map-base img', source);
+      }
     }
     await page.locator('#fullscreen').tap();
     await viewer.waitFor({ state: 'hidden' });
