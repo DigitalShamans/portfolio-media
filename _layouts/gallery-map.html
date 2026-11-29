@@ -1,7 +1,7 @@
 {% assign gallery_viewer_fallback = site.time | date: '%s' %}
 {% assign gallery_viewer_version = site.data.gallery_script_versions.viewer | default: gallery_viewer_fallback %}
 <!doctype html>
-<html lang="en" data-gallery4k-media="{{ site.gallery_4k_media | escape }}" data-gallery-webp-revision="{{ site.gallery_webp_revision | escape }}"{% if site.data.gallery_delivery.revision %} data-gallery-originals-origin="{{ site.data.gallery_delivery.service_origin | escape }}" data-gallery-originals-revision="{{ site.data.gallery_delivery.revision | escape }}" data-gallery-originals-gallery-revisions="{{ site.data.gallery_delivery.gallery_revisions | jsonify | escape }}"{% endif %}>
+<html lang="en" data-gallery4k-media="{{ site.gallery_4k_media | escape }}" data-gallery-base-url="{{ site.baseurl | escape }}" data-gallery-webp-revision="{{ site.gallery_webp_revision | escape }}"{% if site.data.gallery_delivery.revision %} data-gallery-originals-origin="{{ site.data.gallery_delivery.service_origin | escape }}" data-gallery-originals-revision="{{ site.data.gallery_delivery.revision | escape }}" data-gallery-originals-gallery-revisions="{{ site.data.gallery_delivery.gallery_revisions | jsonify | escape }}"{% endif %}>
 <head>
   <meta charset="utf-8">
   {% include portfolio-diagnostics.html section='gallery' %}
@@ -44,24 +44,22 @@
     "personal": {% if page.portfolio == 'personal' %}true{% else %}false{% endif %},
     "galleryRoot": {{ '/galleries/' | relative_url | jsonify }},
     "media": {{ site.gallery_4k_media | jsonify }},
-    "webpRevision": {{ site.gallery_webp_revision | jsonify }},
-    "delivery": {{ site.data.gallery_delivery | jsonify }},
     "galleries": {
       {% for entry in map_pages %}
         {% assign folder = entry.url | remove_first: '/galleries/' | split: '/' | first %}
         {% assign map_path = '/galleries/' | append: folder | append: '/gallery-map.json' %}
         {% assign map_file = site.static_files | where: 'path', map_path | first %}
-        {{ folder | jsonify }}: { "title": {{ entry.gallery_title | jsonify }}, "hasMap": {% if map_file %}true{% else %}false{% endif %}, "versions": {{ site.data.gallery_asset_versions[folder] | jsonify }} }{% unless forloop.last %},{% endunless %}
+        {{ folder | jsonify }}: { "title": {{ entry.gallery_title | jsonify }}, "hasMap": {% if map_file %}true, "versions": {{ site.data.gallery_asset_versions[folder] | jsonify }}{% else %}false{% endif %} }{% unless forloop.last %},{% endunless %}
       {% endfor %}
     }
   }
   </script>
-  <script src="{{ '/assets/gallery-resolution.js' | relative_url }}?v=7" defer></script>
+  <script src="{{ '/assets/gallery-resolution.js' | relative_url }}?v=10" defer></script>
   <script src="{{ '/galleries/gallery-data.js' | relative_url }}?v=3" defer></script>
   <script src="{{ '/galleries/gallery-map-data.js' | relative_url }}?v=1" defer></script>
   <script src="{{ '/galleries/gallery-map.js' | relative_url }}?v=13" defer></script>
   <script src="{{ '/galleries/gallery-page-scroll.js' | relative_url }}?v=5" defer></script>
-  <script src="{{ '/galleries/gallery-map-page.js' | relative_url }}?v=11" defer></script>
+  <script src="{{ '/galleries/gallery-map-page.js' | relative_url }}?v=12" defer></script>
   <script src="{{ '/assets/page-scroll-motion.js' | relative_url }}?v=7" defer></script>
 </body>
 </html>

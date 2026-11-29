@@ -30,22 +30,21 @@
 
   async function preloadGalleryImages() {
     await Promise.all(visibleBanners().map(waitForImage));
-    await Promise.all(galleryImages.filter(images => images.length)
-      .map(images => GalleryResolution.refreshPublicImageUpdates(images[0])));
-
     const resolution = GalleryResolution.current();
-    const queue = new Set();
+    const queue = new Map();
     const maxImages = Math.max(0, ...galleryImages.map(images => images.length));
     for (let index = 0; index < maxImages; index++) {
       for (const images of galleryImages) {
-        if (images[index]) queue.add(images[index]);
+        const files = images[index];
+        if (!files) continue;
+        const source = GalleryResolution.select(files, resolution);
+        queue.set(source.url, source);
       }
     }
 
-    for (const original of queue) {
+    for (const { url, fallbackUrl } of queue.values()) {
       const image = new Image();
       image.fetchPriority = 'low';
-      const { url, fallbackUrl } = GalleryResolution.publicImageSource(original, resolution);
       image.src = url;
       await waitForImage(image);
       if (!image.naturalWidth && fallbackUrl) {

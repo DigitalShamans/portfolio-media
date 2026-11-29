@@ -96,6 +96,7 @@ function mapBody() {
 
 function pageHtml(path, { embeds, assetVersions = {}, map = false, diagnostics = false, urls = routedUrls } = {}) {
   const { media, originals, preview } = urls;
+  const first = assetVersions.images?.['First.jpg'] ?? { preview: preview('First'), original: originals('First') };
   const isLocked = path.endsWith(locked);
   const settings = isLocked ? '' : `data-gallery-webp-revision="q92-m6"
     data-gallery-originals-origin="${media}" data-gallery-originals-revision="${revision}"`;
@@ -108,10 +109,10 @@ function pageHtml(path, { embeds, assetVersions = {}, map = false, diagnostics =
     : `<div class="gallery-content"><header class="intro"><h1>Hard Bullet - Egypt</h1></header>
         <p id="gallery-status" hidden></p>
         <section class="gallery" data-grouped-image-scroll${embeds ? ' data-gallery-embeds="gallery-embeds.json"' : ''}>${responsiveFallback
-          .replace('{{ gallery_original_url | escape }}', `${gallery}First.jpg?v=test`)
-          .replaceAll('{{ reduced_image_url }}', preview('First').replace('&', '&amp;'))
+          .replace('{{ first_image.name | escape }}', 'First.jpg')
+          .replaceAll('{{ preview }}', first.preview.replaceAll('&', '&amp;'))
           .replace('{{ site.gallery_4k_media | escape }}', desktopQuery)
-          .replace('{{ first_image_url | escape }}', originals('First'))
+          .replace('{{ original | escape }}', first.original)
           .replaceAll('{{ gallery_page.gallery_title | escape }}', 'Hard Bullet - Egypt')}</section></div>
         ${backToTop}${galleryViewer}${scripts(galleryLayout)}`;
   return `<!doctype html><html data-gallery4k-media="${desktopQuery}" ${settings}>
@@ -469,39 +470,80 @@ test('widening an open fullscreen viewer upgrades its selected WebP to the origi
   await page.locator('.shot').first().press('Enter');
   await displayed(page, '#original', urls.preview('First'));
   assert.ok(!requests.includes(urls.originals('First')));
-  await page.setViewportSize({ width: 2800, height: 1000 });
+  const devtools = await page.context().newCDPSession(page);
+  await devtools.send('Emulation.setDeviceMetricsOverride', {
+    width: 2800, height: 1000, deviceScaleFactor: 1, mobile: false,
+  });
   await displayed(page, '#original', urls.originals('First'));
   await activeSegment(page, 0);
   assert.deepEqual(errors, []);
 });
 
-test('published replacements refresh both image sizes, including an open fullscreen viewer', async t => {
-  let replacement = 'b'.repeat(40);
-  const updatedPath = () => `/public-replacements/hb-egypt/${replacement}/`;
-  const { page, errors, urls } = await openPage(t, {
-    width: 1440,
-    intercept: async (route, url) => {
-      if (url.pathname === '/public-replacements/hb-egypt.json') {
-        await route.fulfill({ json: { images: { 'First.jpg': replacement } },
-          headers: { 'Access-Control-Allow-Origin': '*' } });
-        return true;
-      }
-      if (url.pathname === updatedPath() + '1440p/First.jpg') {
-        await route.fulfill({ contentType: 'image/webp', body: webp });
-        return true;
-      }
-      return false;
+test('touch fullscreen loads each original only after an outward pinch', async t => {
+  const updated = {
+    preview: routedUrls.preview('First'),
+    original: `${routedUrls.media}/public-replacements/hb-egypt/${'b'.repeat(40)}/First.jpg`,
+  };
+  const { page, requests, errors, urls } = await openPage(t, {
+    width: 760, height: 420, hasTouch: true,
+    assetVersions: { images: { 'First.jpg': updated } },
+  });
+  const viewerImage = '#original';
+  await page.locator('.shot').first().tap();
+  await displayed(page, viewerImage, updated.preview);
+  const session = await portableTouchSession(page);
+  const { width, height } = await page.locator('#stage').boundingBox();
+  const x = width / 2;
+  const y = height / 2;
+  await pinchInViewer(session, x, y, 55, 25);
+  await page.touchscreen.tap(x, y);
+  await page.touchscreen.tap(x, y);
+  await displayed(page, viewerImage, updated.preview);
+  assert.ok(!requests.some(url => url.startsWith(urls.media)));
+
+  await page.locator('#fullscreen').tap();
+  await page.locator('.shot').first().tap();
+  await pinchInViewer(session, x, y, 30, 65);
+  await displayed(page, viewerImage, updated.original);
+  assert.ok((await viewerTransform(page)).scale > 1);
+  assert.ok(!requests.includes(urls.originals('First_Checker')));
+  assert.ok(!requests.some(url => new URL(url).pathname === '/public-replacements/hb-egypt.json'));
+
+  await page.locator('#next-side').tap();
+  await displayed(page, viewerImage, urls.preview('Second'));
+  assert.ok(!requests.includes(urls.originals('Second')));
+  await pinchInViewer(session, x, y, 30, 65);
+  await displayed(page, viewerImage, urls.originals('Second'));
+  assert.deepEqual(errors, []);
+});
+
+test('an original arriving after a touch navigation stays off the new image', async t => {
+  const download = signal();
+  const began = signal();
+  t.after(download.release);
+  const { page, requests, urls, errors } = await openPage(t, {
+    width: 760, height: 420, hasTouch: true,
+    intercept: async (route, url, { originals }) => {
+      if (url.href !== originals('First')) return false;
+      began.release();
+      await download.reached;
+      await route.fulfill({ contentType: 'image/jpeg', body: jpeg });
+      return true;
     },
   });
-  await displayed(page, '.shot-primary', urls.media + updatedPath() + '1440p/First.jpg');
-  await page.locator('.shot').first().press('Enter');
-  await displayed(page, '#original', urls.media + updatedPath() + 'First.jpg');
-
-  replacement = 'c'.repeat(40);
-  await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
-  await displayed(page, '#original', urls.media + updatedPath() + 'First.jpg');
-  await page.locator('#fullscreen').click();
-  await displayed(page, '.shot-primary', urls.media + updatedPath() + '1440p/First.jpg');
+  await page.locator('.shot').first().tap();
+  await displayed(page, '#original', urls.preview('First'));
+  const session = await portableTouchSession(page);
+  const { width, height } = await page.locator('#stage').boundingBox();
+  await pinchInViewer(session, width / 2, height / 2, 30, 65);
+  await began.reached;
+  await page.locator('#next-side').tap();
+  await displayed(page, '#original', urls.preview('Second'));
+  const finished = page.waitForEvent('requestfinished', request => request.url() === urls.originals('First'));
+  download.release();
+  await finished;
+  await displayed(page, '#original', urls.preview('Second'));
+  assert.ok(!requests.includes(urls.originals('Second')));
   assert.deepEqual(errors, []);
 });
 

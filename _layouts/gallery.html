@@ -17,13 +17,11 @@
 {% assign gallery_folder = gallery_page.url | remove_first: '/galleries/' | split: '/' | first %}
 {% assign recent_gallery = site.data.portfolio.recent | where: 'folder', gallery_folder | first %}
 {% assign local_gallery_source = site.data.gallery_delivery.local_galleries[gallery_folder] %}
-{% assign gallery_originals_revision = site.data.gallery_delivery.gallery_revisions[gallery_folder] | default: site.data.gallery_delivery.revision %}
 {% assign gallery_asset_versions = site.data.gallery_asset_versions[gallery_folder] %}
-{% assign gallery_replacement_versions = site.data.gallery_published_replacements[gallery_folder] %}
-{% assign first_image_url = site.data.portfolio_gallery_preloads[gallery_folder] | first %}
+{% assign first_image = site.data.portfolio_gallery_preloads[gallery_folder] | first %}
 {% assign gallery_seo_title = gallery_page.gallery_title | append: ' Environment Art | ' | append: portfolio_name %}
 <!doctype html>
-<html lang="en" data-gallery4k-media="{{ site.gallery_4k_media | escape }}" data-gallery-webp-revision="{{ site.gallery_webp_revision | escape }}"{% if local_gallery_source %} data-gallery-local-images="true"{% elsif site.data.gallery_delivery.revision %} data-gallery-originals-origin="{{ site.data.gallery_delivery.service_origin | escape }}" data-gallery-originals-revision="{{ site.data.gallery_delivery.revision | escape }}" data-gallery-originals-gallery-revisions="{{ site.data.gallery_delivery.gallery_revisions | jsonify | escape }}"{% endif %}{% if gallery_replacement_versions %} data-gallery-replacement-folder="{{ gallery_folder | escape }}" data-gallery-published-replacements="{{ gallery_replacement_versions | jsonify | escape }}"{% endif %}>
+<html lang="en" data-gallery4k-media="{{ site.gallery_4k_media | escape }}" data-gallery-base-url="{{ site.baseurl | escape }}" data-gallery-webp-revision="{{ site.gallery_webp_revision | escape }}"{% if local_gallery_source %} data-gallery-local-images="true"{% elsif site.data.gallery_delivery.revision %} data-gallery-originals-origin="{{ site.data.gallery_delivery.service_origin | escape }}" data-gallery-originals-revision="{{ site.data.gallery_delivery.revision | escape }}" data-gallery-originals-gallery-revisions="{{ site.data.gallery_delivery.gallery_revisions | jsonify | escape }}"{% endif %}>
 <head>
   <meta charset="utf-8">
   {% include portfolio-diagnostics.html section='gallery' %}
@@ -71,33 +69,19 @@
         {% if gallery_page.gallery_scroll_ease %}data-gallery-scroll-ease="{{ gallery_page.gallery_scroll_ease | escape }}"{% endif %}
         {% if gallery_page.gallery_embeds %}data-gallery-embeds="gallery-embeds.json"{% endif %}
         aria-label="{{ gallery_label | escape }}">
-        {% if first_image_url and local_gallery_source %}
-          {% assign first_image_url = first_image_url | relative_url | escape %}
-          <a class="shot" data-gallery-fallback data-gallery-original="{{ first_image_url }}" href="{{ first_image_url }}">
-            <img class="shot-primary" src="{{ first_image_url }}" alt="{{ gallery_page.gallery_title | escape }}" decoding="async" fetchpriority="high" draggable="false">
+        {% if first_image and local_gallery_source %}
+          {% assign preview = first_image.preview | relative_url | escape %}
+          <a class="shot" data-gallery-fallback data-gallery-image="{{ first_image.name | escape }}" href="{{ preview }}">
+            <img class="shot-primary" src="{{ preview }}" alt="{{ gallery_page.gallery_title | escape }}" decoding="async" fetchpriority="high" draggable="false">
           </a>
-        {% elsif first_image_url %}
-          {% assign gallery_original_url = first_image_url | relative_url %}
-          {% assign image_parts = first_image_url | split: '?' %}
-          {% assign image_dir = gallery_folder | prepend: '/galleries/' | append: '/' %}
-          {% assign reduced_dir = image_dir | append: '1440p/' %}
-          {% assign image_extension = image_parts[0] | split: '.' | last | prepend: '.' %}
-          {% assign image_stem_length = image_parts[0] | size | minus: image_extension.size %}
-          {% assign reduced_image_url = image_parts[0] | slice: 0, image_stem_length | replace_first: image_dir, reduced_dir | append: '.webp?' | append: image_parts[1] | append: '&webp=' | append: site.gallery_webp_revision | relative_url | escape %}
-          {% assign first_image_name = image_parts[0] | split: '/' | last %}
-          {% assign replacement_revision = gallery_replacement_versions[first_image_name] %}
-          {% if replacement_revision %}
-            {% assign first_image_url = site.data.gallery_delivery.service_origin | append: '/public-replacements/' | append: gallery_folder | append: '/' | append: replacement_revision | append: '/' | append: first_image_name %}
-          {% elsif site.data.gallery_delivery.revision %}
-            {% assign image_route = image_parts[0] | remove_first: '/galleries/' %}
-            {% assign first_image_url = site.data.gallery_delivery.service_origin | append: '/public-media/' | append: gallery_originals_revision | append: '/' | append: image_route %}
-          {% else %}
-            {% assign first_image_url = first_image_url | relative_url %}
-          {% endif %}
-          <a class="shot" data-gallery-fallback data-gallery-original="{{ gallery_original_url | escape }}" href="{{ reduced_image_url }}" aria-label="Open {{ gallery_page.gallery_title | escape }} screenshot 1">
+        {% elsif first_image %}
+          {% assign preview = first_image.preview | relative_url | escape %}
+          {% assign original = first_image.original %}
+          {% unless site.data.gallery_delivery.revision %}{% assign original = original | relative_url %}{% endunless %}
+          <a class="shot" data-gallery-fallback data-gallery-image="{{ first_image.name | escape }}" href="{{ preview }}" aria-label="Open {{ gallery_page.gallery_title | escape }} screenshot 1">
             <picture>
-              <source media="{{ site.gallery_4k_media | escape }}" srcset="{{ first_image_url | escape }}" width="3840" height="2160">
-              <img class="shot-primary" src="{{ reduced_image_url }}" width="2560" height="1440" alt="{{ gallery_page.gallery_title | escape }} screenshot 1" decoding="async" fetchpriority="high" draggable="false">
+              <source media="{{ site.gallery_4k_media | escape }}" srcset="{{ original | escape }}" width="3840" height="2160">
+              <img class="shot-primary" src="{{ preview }}" width="2560" height="1440" alt="{{ gallery_page.gallery_title | escape }} screenshot 1" decoding="async" fetchpriority="high" draggable="false">
             </picture>
           </a>
         {% endif %}
@@ -119,7 +103,7 @@
   {% include gallery-back-to-top.html %}
   {% include gallery-viewer.html %}
 
-  <script src="{{ '/assets/gallery-resolution.js' | relative_url }}?v=9"></script>
+  <script src="{{ '/assets/gallery-resolution.js' | relative_url }}?v=10"></script>
   <script src="../gallery-data.js?v=3"></script>
   {% if gallery_page.gallery_embeds %}<script src="../gallery-embeds.js?v=3"></script>{% endif %}
   <script src="../gallery-viewer.js?v={{ gallery_viewer_version | escape }}"></script>
