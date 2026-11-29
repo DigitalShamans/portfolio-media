@@ -1562,6 +1562,73 @@ test('desktop fullscreen arrow buttons and glyphs grow by 50% at the 4K breakpoi
   assert.deepEqual(errors, []);
 });
 
+test('desktop middle drag pans straight from a fitted fullscreen image', async t => {
+  for (const [width, height] of [[1440, 900], [3840, 2160]]) {
+    await t.test(`${width}×${height}`, async t => {
+      const { page, errors } = await openPage(t, { width, height });
+      await page.locator('.shot').first().press('Enter');
+      await page.waitForFunction(() => document.fullscreenElement?.id === 'viewer-frame');
+      const stage = await page.locator('#stage').boundingBox();
+      const x = stage.x + stage.width / 2;
+      const y = stage.y + stage.height / 2;
+      await page.mouse.click(x, y, { button: 'middle' });
+      assert.deepEqual(await viewerTransform(page), { scale: 1, x: 0, y: 0 });
+
+      await page.mouse.down({ button: 'middle' });
+      await page.mouse.move(x + 80, y + 55, { steps: 4 });
+      await page.mouse.up({ button: 'middle' });
+      assert.deepEqual(await viewerTransform(page), { scale: 2, x: 80, y: 55 });
+      assert.equal(await page.locator('#stage.dragging').count(), 0);
+      assert.equal(await page.locator('#counter').textContent(), '1 / 3');
+      assert.deepEqual(errors, []);
+    });
+  }
+});
+
+test('desktop middle drag pans when it starts on a fullscreen navigation arrow', async t => {
+  const { page, errors } = await openPage(t, { width: 1440, height: 900 });
+  await page.locator('.shot').first().press('Enter');
+  await displayed(page, '#original', preview('First'));
+  const stage = await page.locator('#stage').boundingBox();
+  // Zoom near the left edge so the arrow stays within the fullscreen frame.
+  await page.mouse.click(stage.x + 40, stage.y + stage.height * .65);
+  await waitForViewerScale(page, 2);
+  const arrow = await page.locator('#previous-side').boundingBox();
+  const point = { x: arrow.x + arrow.width / 2, y: arrow.y + arrow.height / 2 };
+  assert.equal(await page.evaluate(({ x, y }) => document.elementFromPoint(x, y)?.id, point), 'previous-side');
+
+  const before = await viewerTransform(page);
+  await page.mouse.move(point.x, point.y);
+  await page.mouse.down({ button: 'middle' });
+  await page.mouse.move(point.x + 30, point.y + 60, { steps: 3 });
+  await page.mouse.up({ button: 'middle' });
+  assert.equal((await viewerTransform(page)).y, before.y + 60);
+  assert.equal(await page.locator('#counter').textContent(), '1 / 3');
+  assert.deepEqual(errors, []);
+});
+
+test('desktop middle drag can start before the first frame of fullscreen click zoom', async t => {
+  const { page, errors } = await openPage(t, { width: 1440 });
+  await page.locator('.shot').first().press('Enter');
+  await displayed(page, '#original', preview('First'));
+  await page.evaluate(() => {
+    const scheduleFrame = window.requestAnimationFrame;
+    window.requestAnimationFrame = callback => callback.name === 'animateViewerZoom' ? 0 : scheduleFrame.call(window, callback);
+  });
+  const stage = await page.locator('#stage').boundingBox();
+  const x = stage.x + stage.width / 2;
+  const y = stage.y + stage.height / 2;
+  await page.mouse.click(x, y);
+  assert.equal((await viewerTransform(page)).scale, 1, 'the zoom has been queued and has yet to render');
+
+  await page.mouse.down({ button: 'middle' });
+  await page.mouse.move(x + 70, y + 50, { steps: 3 });
+  await page.mouse.up({ button: 'middle' });
+  assert.deepEqual(await viewerTransform(page), { scale: 2, x: 70, y: 50 });
+  assert.equal(await page.locator('#stage.dragging').count(), 0);
+  assert.deepEqual(errors, []);
+});
+
 test('fullscreen desktop left click toggles zoom, middle and right drag pan, and double-click fits', async t => {
   const { page, errors } = await openPage(t, { width: 1440 });
   const firstShot = page.locator('.shot').first();

@@ -1701,7 +1701,22 @@ stage.addEventListener('click', event => {
   easeViewerZoomTo(scale > 1 ? 1 : 2, pointFor(event));
 });
 
-stage.addEventListener('auxclick', event => {
+frame.addEventListener('mousedown', event => {
+  if (event.button !== 1) return;
+  event.preventDefault();
+  if (!viewerAspect) return;
+  clearViewerTap();
+  lastViewerPointer = 'mouse';
+  viewerZoomClickCount = 0;
+  suppressViewerClick = false;
+  mouseGesture = { middle: true, panning: true, start: pointFor(event), x: viewerZoom.x, y: viewerZoom.y };
+  if (viewerZoom.scale > 1) {
+    cancelViewerZoomAnimation();
+    stage.classList.add('dragging');
+  }
+});
+
+frame.addEventListener('auxclick', event => {
   if (event.button === 1) event.preventDefault();
 });
 
@@ -1712,7 +1727,7 @@ stage.addEventListener('contextmenu', event => {
 });
 
 stage.addEventListener('pointerdown', event => {
-  if (event.target.closest('.viewer-arrows')) return;
+  if (event.target.closest('.viewer-arrows') || (event.pointerType === 'mouse' && event.button === 1)) return;
   lastViewerPointer = event.pointerType;
   if (event.pointerType !== 'mouse' || event.button !== 0) {
     viewerZoomClickCount = 0;
@@ -1733,12 +1748,11 @@ stage.addEventListener('pointerdown', event => {
     return;
   }
   suppressViewerClick = false;
-  if (event.pointerType !== 'mouse' || ![0, 1, 2].includes(event.button)) return;
-  const panning = event.button !== 0;
-  // The middle button would trigger browser autoscroll even at fit.
-  if (event.button === 1 || (panning && viewerZoom.scale > 1)) event.preventDefault();
+  if (event.pointerType !== 'mouse' || ![0, 2].includes(event.button)) return;
+  const panning = event.button === 2;
   if (panning) {
-    if (viewerZoom.scale === 1) return;
+    if (viewerZoom.scale <= 1) return;
+    event.preventDefault();
     stage.setPointerCapture(event.pointerId);
     stage.classList.add('dragging');
   }
@@ -1748,27 +1762,59 @@ stage.addEventListener('pointerdown', event => {
   };
 });
 
+function dragViewerMouse(event) {
+  const gesture = mouseGesture;
+  const dx = event.clientX - gesture.start.x;
+  const dy = event.clientY - gesture.start.y;
+  if (!suppressViewerClick && Math.hypot(dx, dy) <= 5) return;
+  suppressViewerClick = true;
+  if (!gesture.panning) return;
+  if (gesture.middle && !stage.classList.contains('dragging')) {
+    const zoom = viewerZoomAnimation?.target > 1 ? viewerZoomAnimation : undefined;
+    cancelViewerZoomAnimation();
+    if (viewerZoom.scale <= 1) {
+      const anchor = zoom?.anchor ?? gesture.start;
+      zoomViewerAt(zoom?.target ?? 2, anchor, anchor);
+    }
+    gesture.x = viewerZoom.x;
+    gesture.y = viewerZoom.y;
+    stage.classList.add('dragging');
+  }
+  setViewerZoom(viewerZoom.scale, gesture.x + dx, gesture.y + dy);
+}
+
+function endViewerMouseGesture() {
+  mouseGesture = undefined;
+  stage.classList.remove('dragging');
+}
+
 stage.addEventListener('pointermove', event => {
   if (event.pointerType === 'touch') {
     moveViewerTouch(event);
     return;
   }
-  if (mouseGesture?.id !== event.pointerId) return;
-  if (!(event.buttons & mouseGesture.buttonMask)) return;
-  const dx = event.clientX - mouseGesture.start.x;
-  const dy = event.clientY - mouseGesture.start.y;
-  if (Math.hypot(dx, dy) > 5) suppressViewerClick = true;
-  if (mouseGesture.panning && suppressViewerClick) {
-    setViewerZoom(viewerZoom.scale, mouseGesture.x + dx, mouseGesture.y + dy);
-  }
+  if (mouseGesture?.id === event.pointerId && (event.buttons & mouseGesture.buttonMask)) dragViewerMouse(event);
+});
+
+window.addEventListener('mousemove', event => {
+  if (!mouseGesture?.middle) return;
+  if (event.buttons & 4) dragViewerMouse(event);
+  else endViewerMouseGesture();
+});
+
+window.addEventListener('mouseup', event => {
+  if (event.button === 1 && mouseGesture?.middle) endViewerMouseGesture();
+});
+
+window.addEventListener('blur', () => {
+  if (mouseGesture?.middle) endViewerMouseGesture();
 });
 
 for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
   stage.addEventListener(type, event => {
     endViewerTouch(event);
     if (mouseGesture?.id !== event.pointerId) return;
-    mouseGesture = undefined;
-    stage.classList.remove('dragging');
+    endViewerMouseGesture();
   });
 }
 
