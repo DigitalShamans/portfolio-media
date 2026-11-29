@@ -21,6 +21,8 @@ Reordering, comparison groups, and excluding or restoring already-approved image
 
 Adding new originals or replacing image bytes uses the media publication workflow below. The desktop editor does not generate WebPs or publish the image service.
 
+`gallery.json` can carry `artworkIds` in the same order as the primary, comparison and additional images. Each ID is a unique, nonzero lowercase UUID within the gallery. Use `null` for an image without an ID. In `gallery-embeds.json`, `beforeArtworkId` and `afterArtworkId` follow those artwork IDs through renames and comparison edits. Filename anchors still work for existing galleries. If an ID is present for one side, that side uses the ID. An excluded artwork can still be referenced as an anchor.
+
 ## Publish gallery image updates
 
 To replace an image already published in a public gallery, push the JPG to the same path in the private media repository. The private workflow publishes the JPG and a new WebP together. The Pages workflow checks for new releases every 15 minutes and publishes the WebPs and the matching image links for the homepage and galleries.

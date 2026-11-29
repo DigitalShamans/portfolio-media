@@ -67,6 +67,28 @@ test('originals are preferred locally and intentionally omitted images stay omit
   assert.equal(JSON.stringify(result.entries), '[{"image":"Office.jpg"}]');
 });
 
+test('browser editor keeps artwork identity with the same image during comparison edits', () => {
+  const officeId = '11000000-0000-4000-8000-000000000001';
+  const checkerId = '22000000-0000-4000-8000-000000000002';
+  const overview = { image: 'Overview.jpg', caption: 'Overview' };
+  const office = { image: 'Office.jpg', artworkIds: [officeId] };
+  editorFiles.mergeComparison(overview, office);
+  assert.equal(overview.compare, 'Office.jpg');
+  assert.deepEqual([...overview.artworkIds], [null, officeId]);
+  overview.additionalImages = ['Office_Checker.jpg'];
+  overview.artworkIds.push(checkerId);
+
+  const separated = editorFiles.unmergeComparison(overview);
+  assert.deepEqual(overview, { image: 'Overview.jpg', caption: 'Overview' });
+  assert.deepEqual(JSON.parse(JSON.stringify(separated)), [office,
+    { image: 'Office_Checker.jpg', artworkIds: [checkerId] }]);
+
+  editorFiles.mergeComparison(office, overview);
+  assert.deepEqual([...office.artworkIds], [officeId, null]);
+  assert.deepEqual(JSON.parse(JSON.stringify(editorFiles.unmergeComparison(office))), [{ image: 'Overview.jpg' }]);
+  assert.deepEqual([...office.artworkIds], [officeId]);
+});
+
 function directory(initial = {}) {
   const state = { files: { ...initial }, writes: [], aborts: 0, fail: false };
   const handle = {

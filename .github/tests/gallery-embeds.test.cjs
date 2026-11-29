@@ -9,9 +9,12 @@ const test = require('node:test');
 const root = resolve(__dirname, '../..');
 const data = readFileSync(resolve(root, 'galleries/gallery-data.js'), 'utf8');
 const source = readFileSync(resolve(root, 'galleries/gallery-embeds.js'), 'utf8');
-const { GalleryEmbeds } = runInNewContext(data + '\n' + source + '\n({ GalleryEmbeds })');
+const { GalleryData, GalleryEmbeds } = runInNewContext(data + '\n' + source + '\n({ GalleryData, GalleryEmbeds })');
 const model = { type: 'sketchfab', id: '5db8dc613bc2456da7a0a84d908396b0', title: 'Cessna 340', after: 'first.jpg' };
 const parse = embeds => GalleryEmbeds.parse(JSON.stringify(embeds));
+const anchoredId = '11000000-0000-4000-8000-000000000001';
+const otherId = '22000000-0000-4000-8000-000000000002';
+const fallbackId = '33000000-0000-4000-8000-000000000003';
 
 function element(tagName) {
   return {
@@ -63,6 +66,50 @@ test('keeps the placement metadata when an editor excludes its anchor', () => {
   const [embed] = parse([{ ...model, before: 'second.jpg' }]);
   assert.equal(GalleryEmbeds.anchorIndex(entries, embed.after), -1);
   assert.equal(GalleryEmbeds.anchorIndex(entries, embed.before), 0);
+});
+
+test('validates optional artwork IDs in primary, comparison and additional image order', () => {
+  const parseGallery = entries => GalleryData.parse(JSON.stringify(entries));
+  assert.doesNotThrow(() => parseGallery([
+    { image: 'legacy.jpg' },
+    { image: 'first.jpg', compare: 'second.jpg', additionalImages: ['third.jpg'], artworkIds: [null, anchoredId, otherId] },
+    { image: 'fourth.jpg', compare: null, artworkIds: [fallbackId] },
+  ]));
+  assert.throws(() => parseGallery([{ image: 'first.jpg', compare: 'second.jpg', artworkIds: [anchoredId] }]), /each gallery image/);
+  assert.throws(() => parseGallery([{ image: 'first.jpg', artworkIds: null }]), /each gallery image/);
+  assert.throws(() => parseGallery([{ image: 'first.jpg', compare: null, additionalImages: ['second.jpg'] }]), /after the primary and comparison/);
+  for (const bad of ['00000000-0000-0000-0000-000000000000', 'bad', anchoredId + '\n', 'aA000000-0000-4000-8000-000000000001']) {
+    assert.throws(() => parseGallery([{ image: 'first.jpg', artworkIds: [bad] }]), /lowercase UUIDs/);
+  }
+  assert.throws(() => parseGallery([
+    { image: 'first.jpg', artworkIds: [anchoredId] }, { image: 'second.jpg', artworkIds: [anchoredId] },
+  ]), /appears more than once/);
+});
+
+test('anchors to a renamed comparison artwork ID instead of a reused legacy filename', async () => {
+  const entries = [
+    { image: 'first.jpg', artworkIds: [otherId] },
+    { image: 'group.jpg', compare: 'renamed.jpg', artworkIds: [null, anchoredId] },
+    { image: 'last.jpg' },
+  ];
+  const result = await mount(entries, [{ ...model, afterArtworkId: anchoredId }]);
+  assert.deepEqual(result.sequence, ['first.jpg', 'group.jpg', GalleryEmbeds.source(model), 'last.jpg']);
+  assert.deepEqual(result.errors, []);
+});
+
+test('keeps existing leading, other-side and append behavior for unavailable artwork IDs', async () => {
+  const entries = [
+    { image: 'first.jpg', artworkIds: [otherId] },
+    { image: 'middle.jpg' },
+    { image: 'last.jpg', artworkIds: [fallbackId] },
+  ];
+  const url = GalleryEmbeds.source(model);
+  const fallback = await mount(entries, [{ ...model, afterArtworkId: anchoredId, beforeArtworkId: fallbackId }]);
+  assert.deepEqual(fallback.sequence, ['first.jpg', 'middle.jpg', url, 'last.jpg']);
+  const appended = await mount(entries, [{ ...model, after: undefined, afterArtworkId: anchoredId }]);
+  assert.deepEqual(appended.sequence, ['first.jpg', 'middle.jpg', 'last.jpg', url]);
+  const leading = await mount(entries, [{ ...model, after: undefined, beforeArtworkId: anchoredId }]);
+  assert.deepEqual(leading.sequence, [url, 'first.jpg', 'middle.jpg', 'last.jpg']);
 });
 
 const trailer = {
@@ -185,6 +232,7 @@ test('an unavailable or malformed embed list preserves the image gallery', async
 
 test('rejects invalid anchors, unsafe IDs, unsupported providers and duplicate viewers', () => {
   for (const patch of [{ after: undefined }, { after: '../first.jpg' }, { before: '' },
+    { afterArtworkId: null }, { beforeArtworkId: '00000000-0000-0000-0000-000000000000' },
     { id: '../private' }, { type: 'constructor' },
     { type: 'iframe', id: 'https://other.example' }, { title: '' }, { caption: {} }]) {
     assert.throws(() => parse([{ ...model, ...patch }]));
@@ -221,6 +269,13 @@ test('publication validator requires an existing MP4 with its exact tracked file
     });
   }
   assert.doesNotThrow(() => validate([manifest, trackedVideo]));
+  put(manifest, JSON.stringify([{ ...video, before: undefined, after: 'retired.jpg', afterArtworkId: anchoredId }]));
+  assert.doesNotThrow(() => validate([manifest, trackedVideo]));
+  put(manifest, JSON.stringify([{ ...video, before: undefined, after: undefined, afterArtworkId: anchoredId }]));
+  assert.doesNotThrow(() => validate([manifest, trackedVideo]));
+  put(manifest, JSON.stringify([{ ...video, before: undefined, after: 'retired.jpg' }]));
+  assert.throws(() => validate([manifest, trackedVideo]), /Unknown image anchor retired\.jpg/);
+  put(manifest, JSON.stringify([{ ...video, before: undefined }]));
   assert.throws(() => validate([manifest]), /exact tracked filename/);
   assert.throws(() => validate([manifest, trackedVideo.replace('.mp4', '.MP4')]), /exact tracked filename/);
   rmSync(resolve(fixture, trackedVideo));
