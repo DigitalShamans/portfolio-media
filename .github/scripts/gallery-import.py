@@ -299,7 +299,7 @@ def page(source, personal=False, embeds=False):
         fields.update(portfolio="personal", gallery=source["slug"])
     if not personal:
         fields.update(gallery_title=source["title"], gallery_description=source["description"],
-                      personal_gallery_description=source["description"], gallery_label=source["title"])
+                      personal_gallery_description=source["description"])
         if embeds:
             fields["gallery_embeds"] = True
         captions = {item["filename"]: item["caption"] for item in source.get("media", [])

@@ -4,12 +4,10 @@
   {% assign portfolio_url = site.data.personal_portfolio.home %}
   {% assign gallery_path = '/galleries/' | append: page.gallery | append: '/' %}
   {% assign gallery_page = site.pages | where: 'url', gallery_path | first %}
-  {% assign gallery_label = gallery_page.gallery_title | remove_first: 'Hard Bullet - ' | append: ' screenshots' %}
   {% assign gallery_seo_description = gallery_page.personal_gallery_description | default: gallery_page.gallery_description %}
 {% else %}
   {% assign portfolio_url = '/' %}
   {% assign gallery_page = page %}
-  {% assign gallery_label = page.gallery_label %}
   {% assign gallery_seo_description = page.gallery_description %}
 {% endif %}
 {% assign gallery_folder = gallery_page.url | remove_first: '/galleries/' | split: '/' | first %}
@@ -65,7 +63,7 @@
         {% if page.portfolio == "personal" and page.gallery == "vegetation" and gallery_asset_versions["gallery-personal.json"] %}data-gallery-manifest="gallery-personal.json"{% endif %}
         {% if gallery_page.gallery_scroll_ease %}data-gallery-scroll-ease="{{ gallery_page.gallery_scroll_ease | escape }}"{% endif %}
         {% if gallery_page.gallery_embeds %}data-gallery-embeds="gallery-embeds.json"{% endif %}
-        aria-label="{{ gallery_label | escape }}">
+        aria-label="{{ gallery_page.gallery_title | escape }}">
         {% if first_image and local_gallery_source %}
           {% assign preview = first_image.preview | relative_url | escape %}
           <a class="shot" data-gallery-fallback data-gallery-image="{{ first_image.name | escape }}" href="{{ preview }}">
