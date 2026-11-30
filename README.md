@@ -25,18 +25,11 @@ Adding new originals or replacing image bytes uses the media publication workflo
 
 ## Publish gallery image updates
 
-To replace an image already published in a public gallery, push the JPG to the same path in the private media repository. The private workflow publishes the JPG and a new WebP together. The Pages workflow checks for new releases every 15 minutes and publishes the WebPs and the matching image links for the homepage and galleries.
+Push a replacement JPG to the same approved path in the private media repository. The [private publishing workflow](https://github.com/DigitalShamans/portfolio-media-private#replace-an-existing-public-gallery-image) commits its matching 1440p WebP and the original revision here, then dispatches the Pages workflow. Pages validates and publishes that commit. The private workflow checks the deployed revision before recording success.
 
-On touch devices, the gallery and fullscreen use the WebP. Spreading two fingers to zoom in fullscreen loads the full-size copy of the current image. On wide desktops the gallery can use the full-size copy from the start.
+On touch devices, the gallery and fullscreen use the WebP. Spreading two fingers to zoom in fullscreen loads the original of the current image. On wide desktops the gallery can use the original from the start.
 
-For a new ArtStation gallery, use the [single-gallery import workflow](.github/gallery-imports/IMPORT-WORKFLOW.md).
-It provides resumable downloads, cached WebP preparation, both route stubs and reviewable
-private/service/website metadata plans. Each gallery still has its own release and acceptance checks.
-
-- Add or replace the original in the private media repository and update the approved list for new filenames or changed file contents. Keep the original's filename and the ordering of primary, comparison and additional images in the public gallery manifest.
-- Export the approved public WebPs at up to 2560 × 1440 using the existing q92-m6 settings. The Pages workflow publishes these reviewed files as committed. It validates the matching WebP for every primary and comparison variant.
-- Verify the delivery service at the new private media commit before updating `_data/gallery_delivery.json`. Update the public-only approved originals in `_data/public-gallery-originals.json` from the same revision. Commit both together with any changed WebPs and gallery manifests.
-- Publish through the existing GitHub Pages workflow. Check public 4K on a wide desktop and 1440p on mobile in both portfolios. For rollback, revert the Pages update and retain service access to the prior media revision until the new Pages deployment is verified.
+For a new image, approve the exact original through the private media workflow. Add it to the public gallery manifest when ready to display it. The existing [single-gallery import workflow](.github/gallery-imports/IMPORT-WORKFLOW.md) still covers complete new gallery imports.
 
 If the delivery revision is unset, 4K continues to come from the Pages checkout. When a verified immutable revision is configured, the delivery service supplies 4K and the Pages artifact excludes those originals. The RZ Start card remains a public banner. The gallery itself uses the existing password session.
 
