@@ -149,6 +149,16 @@ class PublicationCleanupTests(unittest.TestCase):
             self.assertTrue((self.gallery / name).exists(), name)
         self.assertFalse((self.gallery / 'Omitted.jpg').exists())
 
+    def test_long_meta_descriptions_are_not_treated_as_paths(self):
+        (self.site / 'index.html').write_text(
+            '<meta name="description" content="' + 'Long gallery description. ' * 60 + '">'
+            '<meta property="og:description" content="' + 'More text. ' * 60 + '">'
+            '<meta name="twitter:image" content="/galleries/example/Omitted.jpg">',
+            encoding='utf-8')
+        result = self.run_cleanup()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertTrue((self.gallery / 'Omitted.jpg').exists())
+
     def test_asset_version_metadata_does_not_select_an_omitted_image(self):
         (self.site / 'index.html').write_text(
             '<div data-gallery-asset-versions=\'{"Omitted.jpg":"hash"}\'></div>', encoding='utf-8')

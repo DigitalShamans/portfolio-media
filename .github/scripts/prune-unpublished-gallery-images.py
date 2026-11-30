@@ -36,7 +36,12 @@ class References(HTMLParser):
             if attributes.get(key):
                 self.urls.append(attributes[key])
         if tag == 'meta' and attributes.get('content'):
-            self.urls.append(attributes['content'])
+            # Descriptions, titles and other prose are not filesystem paths.
+            key = (attributes.get('property') or attributes.get('name') or
+                   attributes.get('itemprop') or '').lower()
+            if key in {'og:image', 'og:image:url', 'og:image:secure_url',
+                       'twitter:image', 'twitter:image:src', 'image', 'thumbnailurl'}:
+                self.urls.append(attributes['content'])
         if attributes.get('srcset'):
             self.urls.extend(part.strip().split()[0]
                              for part in attributes['srcset'].split(',') if part.strip())
