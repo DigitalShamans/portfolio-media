@@ -42,8 +42,7 @@
     document.head.append(rule);
   }
 
-  // Begin warming the destination when the pointer approaches an edge,
-  // BEFORE the existing 6% hover activation zone and 180ms hold delay.
+  // Begin warming the destination as the pointer approaches the framed rail.
   window.addEventListener('pointermove', event => {
     if (event.pointerType !== 'mouse' || document.hidden) return;
     const width = window.innerWidth;

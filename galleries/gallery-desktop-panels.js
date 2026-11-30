@@ -1,13 +1,13 @@
 (function () {
   'use strict';
 
-  // Desktop mouse-edge navigation; mobile touch swipes remain separate.
+  // Desktop gallery rails. Mobile touch swipes use the same destinations.
   const diagnostics = window.PortfolioDiagnostics;
   const navigation = document.querySelector('.gallery-navigation');
   const desktop = window.matchMedia('(hover: hover) and (pointer: fine)');
   if (!navigation || !desktop.matches) {
     diagnostics?.state('gallery-edge', 'Unavailable', navigation
-      ? 'Chrome reports no hovering primary fine pointer.' : 'This gallery has no adjacent gallery navigation.');
+      ? 'No hovering primary fine pointer.' : 'This gallery has no adjacent gallery navigation.');
     return;
   }
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -18,17 +18,15 @@
   const interactive = 'a, button, input, textarea, select, label, iframe, video, audio, summary, '
     + '[contenteditable]:not([contenteditable="false"]), [role="button"], [role="link"], [role="slider"]';
   const scrollbarClearance = 24;
-  const maxCueWidth = 144;
-  const holdDelay = 180;
+  const holdDelay = 500;
   const slideDuration = 420;
   const editable = 'input, textarea, select, [contenteditable]:not([contenteditable="false"])';
   let direction = null;
-  let hovering = false;
+  let fromHover = false;
   let navigating = false;
   let transitionEngine;
   let pressed = false;
   let armed = true;
-  let cueWidth = 0;
   let startTimer, finishTimer, hideTimer;
   let animationId = 0;
 
@@ -44,7 +42,7 @@
           ? (prefix !== '' && prefix !== '/artur') || !/^\/galleries\/(?!hb-)[a-z0-9-]+\/$/.test(localPath)
           : !/^\/galleries\/hb-[a-z0-9-]+\/$/.test(localPath))) return null;
     return {
-      href: url.href, pathname: url.pathname,
+      link, href: url.href, pathname: url.pathname,
       title: link.dataset.galleryName || link.getAttribute('aria-label') || 'Gallery'
     };
   }
@@ -54,11 +52,9 @@
     diagnostics?.state('gallery-edge', 'Unavailable', 'Gallery destinations did not pass validation.');
     return;
   }
-  diagnostics?.state('gallery-edge', 'Ready', 'Hold the mouse or trackpad cursor in a side margin.');
+  diagnostics?.state('gallery-edge', 'Ready', 'Hover inside a framed rail or click it.');
+  navigation.style.setProperty('--gallery-edge-hold', holdDelay + 'ms');
 
-  const cues = document.createElement('div');
-  cues.className = 'gallery-edge-cues';
-  cues.setAttribute('aria-hidden', 'true');
   const panel = document.createElement('div');
   panel.className = 'gallery-desktop-edge-panel';
   panel.hidden = true;
@@ -70,7 +66,7 @@
   const heading = document.createElement('h2');
   content.append(eyebrow, heading);
   panel.append(content);
-  document.body.append(cues, panel);
+  document.body.append(panel);
 
   // Use the existing header, not a clone. Sticky positioning keeps it in
   // document flow while drawing the logo/nav/accent above the sliding panel.
@@ -106,37 +102,22 @@
       window.getSelection?.()?.isCollapsed === false;
   }
 
-  function edgeWidth(width) {
-    return Math.max(52, Math.min(96, width * .06));
-  }
-
-  function contentRightEdge() {
-    // The scrollbar may occupy its own gutter or overlay the page content.
-    return Math.min(document.documentElement.clientWidth, window.innerWidth - scrollbarClearance);
-  }
-
-  function sizeEdgeCues() {
-    const edge = edgeWidth(window.innerWidth);
-    const right = contentRightEdge();
+  function sizeRails() {
+    const viewportWidth = document.documentElement.clientWidth;
+    const right = Math.min(viewportWidth, window.innerWidth - scrollbarClearance);
     const gallery = document.querySelector('.gallery-content, .gallery-access')?.getBoundingClientRect();
-    // Use matching rails sized to the smaller of the two clear margins.
-    const width = gallery ? Math.min(maxCueWidth, gallery.left - 4, right - gallery.right - 4)
-      : right - (window.innerWidth - edge);
-    cueWidth = Math.max(0, Math.floor(width));
-    cues.hidden = cueWidth === 0;
-    cues.style.setProperty('--gallery-edge-cue-width', cueWidth + 'px');
-    cues.style.setProperty('--gallery-edge-scrollbar-inset', (document.documentElement.clientWidth - right) + 'px');
-    cues.style.setProperty('--gallery-edge-header-height', (siteHeader?.getBoundingClientRect().height ?? 0) + 'px');
-  }
-
-  function edgeAt(x, contentRight) {
-    const width = window.innerWidth;
-    const edge = edgeWidth(width);
-    if (x < 0 || x > width) return null;
-    // Offer the extra gutter as a target while retaining the original hit areas.
-    if (x <= Math.max(edge, cueWidth)) return 'previous';
-    if (x >= Math.min(width - edge, contentRight - cueWidth)) return 'next';
-    return null;
+    const gutter = gallery ? Math.floor(Math.min(gallery.left, right - gallery.right)) : 0;
+    const width = Math.min(gutter - 8, Math.max(24, Math.min(33, Math.round(viewportWidth * .019))));
+    navigation.hidden = !desktop.matches || width < 24;
+    if (navigation.hidden) {
+      if (fromHover) cancelTransition();
+      return;
+    }
+    const inset = Math.min(gutter - width - 4, Math.max(7, Math.min(22, Math.round(viewportWidth * .0115))));
+    navigation.style.setProperty('--gallery-edge-rail-width', width + 'px');
+    navigation.style.setProperty('--gallery-edge-left-inset', inset + 'px');
+    navigation.style.setProperty('--gallery-edge-right-inset', (viewportWidth - right + inset) + 'px');
+    navigation.style.setProperty('--gallery-edge-header-height', (siteHeader?.getBoundingClientRect().height ?? 0) + 'px');
   }
 
   function clearTimers() {
@@ -150,8 +131,9 @@
     animationId++;
     clearTimers();
     const old = direction;
+    if (old) delete destinations[old].link.dataset.edgeState;
     direction = null;
-    hovering = false;
+    fromHover = false;
     if (navigating) return;
     if (transitionEngine) {
       diagnostics?.event('gallery-edge', 'cancelled', { engine: transitionEngine, direction: old });
@@ -187,13 +169,21 @@
     }
   }
 
+  function canContinue(which) {
+    return direction === which && !blocked() &&
+      (!fromHover || (!navigation.hidden && !reducedMotion.matches && destinations[which].link.matches(':hover')));
+  }
+
+  function cancelTransition() {
+    if (!direction || navigating) return false;
+    clear(true);
+    return true;
+  }
+
   function navigate(which, id) {
-    if (id !== animationId || direction !== which || !hovering || blocked() || navigating) {
-      clear();
-      return;
-    }
+    if (id !== animationId || navigating) return;
+    if (!canContinue(which)) return clear(true);
     const target = destinations[which];
-    if (!target) return clear();
     navigating = true;
     diagnostics?.event('gallery-edge', 'navigation started', {
       engine: transitionEngine, direction: which, destination: target.pathname
@@ -209,10 +199,11 @@
   }
 
   function animate(which) {
-    if (which !== direction || !hovering || blocked()) return clear();
+    if (!canContinue(which)) return clear(true);
     const id = ++animationId;
     const offset = which === 'next' ? 100 : -100;
     heading.textContent = destinations[which].title;
+    destinations[which].link.dataset.edgeState = 'sliding';
     panel.dataset.direction = which;
     panel.hidden = false;
     if (diagnostics) {
@@ -222,7 +213,7 @@
     }
     if (reducedMotion.matches) {
       panel.hidden = true;
-      finishTimer = setTimeout(() => navigate(which, id), 250);
+      navigate(which, id);
     } else if (window.gsap?.fromTo) {
       showHeaderDuringSlide();
       window.gsap.killTweensOf(panel);
@@ -250,31 +241,37 @@
     }
   }
 
-  function hover(which) {
-    if (navigating || direction === which) return;
+  function start(which, hover) {
     clear();
     direction = which;
-    hovering = true;
-    startTimer = setTimeout(() => animate(which), holdDelay);
+    fromHover = hover;
+    if (hover) {
+      destinations[which].link.dataset.edgeState = 'counting';
+      startTimer = setTimeout(() => animate(which), holdDelay);
+    } else {
+      animate(which);
+    }
   }
 
   function pointerMove(event) {
-    if (event.pointerType !== 'mouse') return;
-    const contentRight = contentRightEdge();
-    if (navigating || blocked() || event.clientX >= contentRight || event.target?.closest?.(interactive)) {
-      if (!navigating) clear(true);
-      return;
-    }
-    const which = edgeAt(event.clientX, contentRight);
+    if (event.pointerType !== 'mouse' || navigating) return;
+    const link = event.target?.closest?.('.gallery-navigation__link');
+    const which = link === destinations.next.link ? 'next' : link === destinations.previous.link ? 'previous' : null;
     if (!which) {
       armed = true;
-      if (direction) clear(true);
-      return;
     }
-    if (armed && which !== direction) hover(which);
+    if (fromHover && (direction !== which || blocked())) cancelTransition();
+    if (which && armed && !direction && !navigation.hidden && !reducedMotion.matches && !blocked()) {
+      armed = false;
+      start(which, true);
+    }
   }
 
   function keyboard(event) {
+    if (event.key === 'Escape' && cancelTransition()) {
+      if (!document.fullscreenElement && !document.querySelector('dialog[open]')) event.preventDefault();
+      return;
+    }
     // Chromium can skip history entries created by hover-only navigation in its
     // Back/Forward browser buttons. Programmatic history traversal is not subject
     // to that intervention; preserve the standard shortcuts where the page sees them.
@@ -293,26 +290,38 @@
     const which = event.key === 'ArrowLeft' ? 'previous' : event.key === 'ArrowRight' ? 'next' : null;
     if (!which) return;
     event.preventDefault();
-    clear();
-    direction = which;
-    hovering = true;
-    animate(which);
+    start(which, false);
   }
 
   function interrupt() { if (!navigating) clear(); }
 
+  for (const [which, { link }] of Object.entries(destinations)) {
+    link.addEventListener('pointerleave', event => {
+      if (event.pointerType !== 'mouse' || navigating) return;
+      armed = true;
+      if (direction === which && fromHover) cancelTransition();
+    }, { passive: true });
+    link.addEventListener('click', event => {
+      if (event.defaultPrevented || event.button !== 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      event.preventDefault();
+      if (!navigating && !blocked()) start(which, false);
+    });
+  }
+
   window.addEventListener('pointermove', pointerMove, { passive: true });
   window.addEventListener('pointerout', event => {
-    if (event.pointerType === 'mouse' && event.relatedTarget === null) interrupt();
+    if (event.pointerType === 'mouse' && event.relatedTarget === null && fromHover) cancelTransition();
   }, { passive: true });
   window.addEventListener('pointerdown', () => { pressed = true; interrupt(); }, { passive: true });
   window.addEventListener('pointerup', () => { pressed = false; }, { passive: true });
   window.addEventListener('pointercancel', () => { pressed = false; interrupt(); });
+  window.addEventListener('wheel', cancelTransition, { capture: true, passive: true });
+  window.addEventListener('scroll', cancelTransition, { passive: true });
   window.addEventListener('keydown', keyboard);
-  window.addEventListener('blur', interrupt);
+  window.addEventListener('blur', () => { pressed = false; interrupt(); });
   window.addEventListener('resize', () => {
     interrupt();
-    sizeEdgeCues();
+    sizeRails();
   });
   window.addEventListener('pagehide', () => {
     // Preserve the completed panel until Chrome captures the outgoing page.
@@ -334,20 +343,22 @@
     armed = false;
   });
   document.addEventListener('visibilitychange', interrupt);
-  document.addEventListener('pointerleave', interrupt);
+  document.addEventListener('fullscreenchange', interrupt);
   desktop.addEventListener?.('change', () => {
     interrupt();
+    sizeRails();
     diagnostics?.state('gallery-edge', desktop.matches ? 'Ready' : 'Unavailable',
-      desktop.matches ? 'Hold the mouse or trackpad cursor in a side margin.' : 'Chrome changed its primary pointer.');
+      desktop.matches ? 'Hover inside a framed rail or click it.' : 'The primary pointer changed.');
   });
+  reducedMotion.addEventListener?.('change', interrupt);
 
-  sizeEdgeCues();
+  sizeRails();
   if (typeof ResizeObserver !== 'undefined') {
     // Covers header and gallery layout changes, including when the password
     // form is replaced by the unlocked gallery. Scrolling needs no observer.
-    const cueLayout = new ResizeObserver(sizeEdgeCues);
-    cueLayout.observe(document.body);
-    if (siteHeader) cueLayout.observe(siteHeader);
+    const railLayout = new ResizeObserver(sizeRails);
+    railLayout.observe(document.body);
+    if (siteHeader) railLayout.observe(siteHeader);
   }
 
   // GSAP is used only for the edge panel; no ScrollTrigger/scroll-locking is installed.

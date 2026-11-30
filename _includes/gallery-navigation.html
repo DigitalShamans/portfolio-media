@@ -49,20 +49,24 @@ order, never crossing into the other site or the Hard Bullet gallery set.
         {% assign navigation_previous_url = include.portfolio_url | append: 'galleries/' | append: navigation_previous.folder | append: '/' %}
         {% assign navigation_next_url = include.portfolio_url | append: 'galleries/' | append: navigation_next.folder | append: '/' %}
       {% endif %}
-      {% comment %}Shared destination metadata for gallery gestures and desktop edge cues.{% endcomment %}
+      {% comment %}Desktop rails and shared destinations for gallery gestures.{% endcomment %}
       <nav class="gallery-navigation" data-gallery-loop="{{ navigation_loop }}"
         aria-label="{% if navigation_loop == 'full' %}Full Portfolio{% else %}Hard Bullet{% endif %} galleries" hidden>
         <a class="gallery-navigation__link gallery-navigation__link--previous"
            href="{{ navigation_previous_url | relative_url }}"
            data-gallery-name="{{ navigation_previous.title | escape }}{% if navigation_previous.locked %} (password required){% endif %}"
-           aria-label="Previous gallery: {{ navigation_previous.title | escape }}{% if navigation_previous.locked %} (password required){% endif %}"></a>
+           aria-label="Previous gallery: {{ navigation_previous.title | escape }}{% if navigation_previous.locked %} (password required){% endif %}">
+          <span class="gallery-navigation__destination" aria-hidden="true">{{ navigation_previous.title | escape }}{% if navigation_previous.locked %} (password required){% endif %}</span>
+        </a>
         <a class="gallery-navigation__link gallery-navigation__link--next"
            href="{{ navigation_next_url | relative_url }}"
            data-gallery-name="{{ navigation_next.title | escape }}{% if navigation_next.locked %} (password required){% endif %}"
-           aria-label="Next gallery: {{ navigation_next.title | escape }}{% if navigation_next.locked %} (password required){% endif %}"></a>
+           aria-label="Next gallery: {{ navigation_next.title | escape }}{% if navigation_next.locked %} (password required){% endif %}">
+          <span class="gallery-navigation__destination" aria-hidden="true">{{ navigation_next.title | escape }}{% if navigation_next.locked %} (password required){% endif %}</span>
+        </a>
       </nav>
       <script src="{{ '/galleries/gallery-navigation.js' | relative_url }}?v=5" defer></script>
-      <script src="{{ '/galleries/gallery-desktop-panels.js' | relative_url }}?v=12" defer></script>
+      <script src="{{ '/galleries/gallery-desktop-panels.js' | relative_url }}?v=13" defer></script>
       <script src="{{ '/galleries/gallery-document-prefetch.js' | relative_url }}?v=3" defer></script>
       {% break %}
     {% endif %}
