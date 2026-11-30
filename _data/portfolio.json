@@ -54,7 +54,7 @@
       "title": "Hex: The Journey",
       "url": "/galleries/hex/",
       "cover": "/projects/hex/hex-the-journey-tile.webp"
-    }
+    },
     {
       "title": "Ancient Weapons",
       "url": "/galleries/strange-brigade-ancient-weapons/",
@@ -74,6 +74,6 @@
       "title": "Strange Brigade - Environment Art",
       "url": "/galleries/strange-brigade-environment-art/",
       "cover": "/projects/strangebrigade/strange-brigade-environment-art-tile.webp"
-    },
+    }
   ]
 }

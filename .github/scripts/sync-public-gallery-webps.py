@@ -27,7 +27,7 @@ MAX_ORIGINAL_BYTES = 100_000_000
 
 
 def read_json(path):
-    return json.loads(path.read_text(encoding='utf-8'))
+    return json.loads(path.read_text(encoding='utf-8-sig'))
 
 
 def download(url, limit):

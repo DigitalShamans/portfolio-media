@@ -66,7 +66,6 @@ jobs:
           git add -- _data/public-webp-releases.json ':(glob)galleries/*/1440p/*.webp'
           if ! git diff --cached --quiet; then
             git commit -m 'Publish generated public gallery WebPs'
-            git push origin HEAD:main
           fi
           python3 -c 'import json, pathlib, subprocess; p=pathlib.Path("gallery-webp-state.json"); d=json.loads(p.read_text()); d["source"]=subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(); p.write_text(json.dumps(d,sort_keys=True)+"\n")'
       - uses: actions/configure-pages@v5
@@ -76,6 +75,9 @@ jobs:
         uses: ./.github/actions/validate-portfolio
         with:
           keep-published-galleries: 'true'
+      - name: Push validated WebPs to the public repository
+        if: steps.media.outputs.publish == 'true'
+        run: git push origin HEAD:main
       - uses: actions/upload-pages-artifact@v4
         if: steps.media.outputs.publish == 'true'
 
