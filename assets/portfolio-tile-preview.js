@@ -25,8 +25,8 @@
     diagnostics.state(feature, !hover.matches ? 'Hover previews unavailable' :
       reducedMotion.matches ? 'Reduced motion' : 'CSS hover previews',
     !hover.matches ? 'Tile links open normally on touch devices.' :
-      reducedMotion.matches ? 'The first gallery image appears without animation after a 400 ms hover.' :
-        'Hover a Full Portfolio tile for 400 ms to preview its first gallery image.');
+      reducedMotion.matches ? 'The gallery preview appears without animation after a 400 ms hover.' :
+        'Hover a Full Portfolio tile for 400 ms to see its gallery preview.');
   }
 
   function stopReport(completed) {
@@ -56,7 +56,7 @@
       reportedAction = layer.classList.contains('is-open') ? 'enlarge' : 'shrink';
       diagnostics.event(feature, reportedAction === 'enlarge' ? 'CSS enlargements' : 'CSS shrinks');
       diagnostics.state(feature, 'CSS hover previews',
-        reportedAction === 'enlarge' ? 'Enlarging the first gallery image.' : 'Shrinking the gallery preview.');
+        reportedAction === 'enlarge' ? 'Enlarging the gallery preview.' : 'Shrinking the gallery preview.');
       diagnostics.sample(feature, layer.getBoundingClientRect().width);
       reportFrame = requestAnimationFrame(sampleMotion);
     });
