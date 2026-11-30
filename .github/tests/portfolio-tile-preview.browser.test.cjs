@@ -11,6 +11,7 @@ const root = resolve(__dirname, '../..');
 const site = join(root, '_site');
 const cardsSelector = '#full-portfolio .portfolio-card';
 const layerSelector = '.portfolio-tile-preview';
+const hexPreviewURL = 'https://digital-shamans-rz-start-media.bonnydolphin3.chatgpt.site/public-media/8a0b17d54f860d34e0ca4a03ff53b0c3ff3c0225/hex/C_Hex_Character_Design_E_01.jpg';
 const image = Buffer.from('UklGRjAAAABXRUJQVlA4ICQAAABQAQCdASoQAAkAAUAmJQBOgCgAAP7nMP6+8odiZDdJ+p/KAAA=', 'base64');
 const galleryDestination = '<!doctype html><title>Gallery destination</title><h1>Gallery destination</h1>';
 let browser, server, origin;
@@ -143,7 +144,7 @@ async function assertFrame(page) {
   return frame;
 }
 
-test('both built homepages preview the first manifest image of all 26 Full Portfolio cards', async t => {
+test('both built homepages preview all 26 Full Portfolio cards with a specific original for Hex', async t => {
   const versions = JSON.parse(readFileSync(join(root, '_data/gallery_asset_versions.json'), 'utf8'));
   let checked = 0;
   for (const home of ['/', '/artur/']) {
@@ -157,14 +158,19 @@ test('both built homepages preview the first manifest image of all 26 Full Portf
       const folder = /^\/(?:artur\/)?galleries\/([^/]+)\/$/.exec(route.pathname)?.[1];
       assert.ok(folder, entry.href);
       const manifest = JSON.parse(readFileSync(join(root, 'galleries', folder, 'gallery.json'), 'utf8'));
-      const first = typeof manifest[0] === 'string' ? manifest[0] : manifest[0].image;
-      assert.ok(entry.preview, entry.href + ' has a first-image preview');
+      assert.ok(entry.preview, entry.href + ' has a preview');
       const preview = new URL(entry.preview, origin);
-      const expectedPath = '/galleries/' + folder + '/1440p/' + first.replace(/\.[^.]+$/, '.webp');
-      assert.equal(preview.origin, origin);
-      assert.equal(decodeURIComponent(preview.pathname), expectedPath);
-      assert.equal(preview.href, new URL(versions[folder].images[first].preview, origin).href);
-      assert.ok(existsSync(join(site, expectedPath)), expectedPath + ' is present after publication pruning');
+      if (folder === 'hex') {
+        assert.equal(preview.href, hexPreviewURL);
+        assert.equal(preview.href, versions.hex.images['C_Hex_Character_Design_E_01.jpg'].original);
+      } else {
+        const first = typeof manifest[0] === 'string' ? manifest[0] : manifest[0].image;
+        const expectedPath = '/galleries/' + folder + '/1440p/' + first.replace(/\.[^.]+$/, '.webp');
+        assert.equal(preview.origin, origin);
+        assert.equal(decodeURIComponent(preview.pathname), expectedPath);
+        assert.equal(preview.href, new URL(versions[folder].images[first].preview, origin).href);
+        assert.ok(existsSync(join(site, expectedPath)), expectedPath + ' is present after publication pruning');
+      }
       assert.notEqual(preview.href, entry.cover, 'the screenshot is distinct from the square cover');
       checked++;
     }
@@ -172,6 +178,27 @@ test('both built homepages preview the first manifest image of all 26 Full Portf
     assert.deepEqual(errors, []);
   }
   assert.equal(checked, 26);
+});
+
+test('hovering the Hex tile enlarges the specified character art on both portfolios', { timeout: 25_000 }, async t => {
+  for (const home of ['/', '/artur/']) {
+    await t.test(home, async t => {
+      const { page, errors, requests } = await openHome(t, { home });
+      const position = await page.locator(cardsSelector).evaluateAll(cards =>
+        cards.findIndex(card => card.href.endsWith('/galleries/hex/')));
+      assert.ok(position >= 0);
+      const card = await revealCard(page, position);
+      assert.equal(await card.getAttribute('href'), home + 'galleries/hex/');
+      assert.ok(!requests.includes(hexPreviewURL), 'the original is loaded on hover');
+      const thumbnail = await moveInto(page, card);
+      await settled(page);
+      assert.equal(await page.locator(layerSelector + ' img').evaluate(image => image.currentSrc), hexPreviewURL);
+      assert.ok(requests.includes(hexPreviewURL));
+      assert.ok((await assertFrame(page)).width > thumbnail.width);
+      await closePreview(page);
+      assert.deepEqual(errors, []);
+    });
+  }
 });
 
 test('Battlezone hover uses the published WebP directly on both portfolios', { timeout: 25_000 }, async t => {
