@@ -327,6 +327,7 @@ body:has(dialog[open]) .gallery-navigation { display: none; }
   border-radius: clamp(4px, .53vw, 7px);
   background: linear-gradient(180deg, #ffffff06, transparent 40%, #ffffff03), #181818;
   color: var(--text);
+  opacity: .5;
   pointer-events: auto;
 }
 .gallery-navigation__link--previous { left: var(--gallery-edge-left-inset); }
