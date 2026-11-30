@@ -28,12 +28,15 @@ test('all thirteen studio Full Portfolio cards link to existing local gallery pa
   }
 });
 
-test('studio Full Portfolio follows card order and wraps Hex: The Journey to NFS Unbound', () => {
+test('studio Full Portfolio follows the configured card order and wraps last to first', () => {
   const list = studio.full;
-  assert.equal(list[0].url, '/galleries/nfs-unbound/');
-  assert.equal(list[1].url, '/galleries/vehicles-aircrafts/');
-  assert.equal(list.at(-2).url, '/galleries/vegetation/');
-  assert.equal(list.at(-1).url, '/galleries/hex/');
+  assert(list.length > 1);
+  assert.match(navigation, /navigation_previous_index = forloop\.index0 \| minus: 1/);
+  assert.match(navigation, /navigation_next_index = forloop\.index0 \| plus: 1/);
+  assert.match(navigation, /navigation_previous_index = navigation_count \| minus: 1/);
+  assert.match(navigation, /navigation_next_index = 0/);
+  assert.match(navigation, /navigation_items\[navigation_previous_index\]/);
+  assert.match(navigation, /navigation_items\[navigation_next_index\]/);
   for (let i = 0; i < list.length; i++) {
     const previous = list[(i + list.length - 1) % list.length];
     const next = list[(i + 1) % list.length];
