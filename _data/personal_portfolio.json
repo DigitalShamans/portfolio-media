@@ -2,68 +2,67 @@
   "name": "Artur Perzyna",
   "home": "/artur/",
   "resume": "/artur/resume/",
-  "about": "https://cg3d.artstation.com/resume",
   "contact": "mailto:artur@digitalshamans.co.uk",
   "full": [
     {
       "title": "The Need For Speed Unbound - Reveal Trailer",
       "url": "/artur/galleries/nfs-unbound/",
-      "cover": "/projects/nfs-unbound/nfs-unbound-artur-tile.jpg"
+      "cover": "/projects/nfs-unbound/nfs-unbound-studio-tile.webp"
     },
     {
       "title": "Phantom: Covert Ops - Oculus VR",
       "url": "/artur/galleries/phantom-covert-ops/",
-      "cover": "/projects/phantom-covert-ops/phantom-covert-ops-tile.jpg"
+      "cover": "/projects/phantom-covert-ops/phantom-covert-ops-tile.webp"
     },
     {
       "title": "Strange Brigade - Environment Art",
       "url": "/artur/galleries/strange-brigade-environment-art/",
-      "cover": "/projects/strangebrigade/strange-brigade-environment-art-tile.jpg"
+      "cover": "/projects/strangebrigade/strange-brigade-environment-art-tile.webp"
     },
     {
       "title": "Sniper Elite 4 - Environment Art #2",
       "url": "/artur/galleries/sniper-elite-4/",
-      "cover": "/projects/sniper-elite-4/sniper-elite-4-tile.jpg"
+      "cover": "/projects/sniper-elite-4/sniper-elite-4-tile.webp"
     },
     {
       "title": "Battlezone - Playstation VR",
       "url": "/artur/galleries/battlezone-vr/",
-      "cover": "/projects/battlezone-vr/battlezone-vr-artur-tile.jpg"
+      "cover": "/projects/battlezone-vr/battlezone-vr-tile.webp"
     },
     {
       "title": "Stylised Artworks",
       "url": "/artur/galleries/stylised-artworks/",
-      "cover": "/projects/stylised-artworks/stylised-artworks-tile.jpg"
+      "cover": "/projects/stylised-artworks/stylised-artworks-tile.webp"
     },
     {
       "title": "Strange Brigade Weapons New",
       "url": "/artur/galleries/strange-brigade-ancient-weapons/",
-      "cover": "/projects/strangebrigade/strange-brigade-ancient-weapons-tile.jpg"
+      "cover": "/projects/strangebrigade/strange-brigade-ancient-weapons-tile.webp"
     },
     {
       "title": "Vegetation: SpeedTree",
       "url": "/artur/galleries/vegetation/",
-      "cover": "/projects/vegetation/vegetation-tile.jpg"
+      "cover": "/projects/vegetation/vegetation-tile.webp"
     },
     {
       "title": "Props",
       "url": "/artur/galleries/props/",
-      "cover": "/projects/props/props-tile.jpg"
+      "cover": "/projects/props/props-tile.webp"
     },
     {
       "title": "Airplanes",
       "url": "/artur/galleries/vehicles-aircrafts/",
-      "cover": "/projects/vehicles-aircrafts/vehicles-aircrafts-tile.jpg"
+      "cover": "/projects/vehicles-aircrafts/vehicles-aircrafts-tile.webp"
     },
     {
       "title": "Firearms",
       "url": "/artur/galleries/firearms/",
-      "cover": "/projects/firearms/firearms-tile.jpg"
+      "cover": "/projects/firearms/firearms-tile.webp"
     },
     {
       "title": "High-Poly Models",
       "url": "/artur/galleries/high-poly-models/",
-      "cover": "/projects/high-poly-models/high-poly-models-tile.jpg"
+      "cover": "/projects/high-poly-models/high-poly-models-tile.webp"
     },
     {
       "title": "Hex: The Journey",
