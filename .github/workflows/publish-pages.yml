@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  repository_dispatch:
+    types: [portfolio-media-updated]
   schedule:
     - cron: '7,22,37,52 * * * *'
 
@@ -19,7 +21,7 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
-      contents: read
+      contents: write
       pages: read
     outputs:
       publish: ${{ steps.media.outputs.publish }}
@@ -36,8 +38,15 @@ jobs:
       - uses: actions/checkout@v6
         if: steps.source.outputs.workflow_source == 'true'
         with:
-          persist-credentials: false
-      - name: Sync published gallery WebPs
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        if: steps.source.outputs.workflow_source == 'true'
+        with:
+          python-version: '3.12'
+      - name: Install WebP encoder
+        if: steps.source.outputs.workflow_source == 'true'
+        run: python -m pip install 'Pillow==13.0.0'
+      - name: Generate public gallery WebPs
         id: media
         if: steps.source.outputs.workflow_source == 'true'
         env:
@@ -48,6 +57,18 @@ jobs:
           else
             python3 .github/scripts/sync-public-gallery-webps.py
           fi
+      - name: Commit generated WebPs to the public repository
+        if: steps.media.outputs.publish == 'true'
+        shell: bash
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- _data/public-webp-releases.json ':(glob)galleries/*/1440p/*.webp'
+          if ! git diff --cached --quiet; then
+            git commit -m 'Publish generated public gallery WebPs'
+            git push origin HEAD:main
+          fi
+          python3 -c 'import json, pathlib, subprocess; p=pathlib.Path("gallery-webp-state.json"); d=json.loads(p.read_text()); d["source"]=subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(); p.write_text(json.dumps(d,sort_keys=True)+"\n")'
       - uses: actions/configure-pages@v5
         if: steps.media.outputs.publish == 'true'
       - name: Validate portfolio
