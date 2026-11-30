@@ -182,9 +182,9 @@ test('hidden tabs delay speculative downloads without breaking edge behavior', (
 });
 
 test('document prefetch is isolated from the original 420ms animation and route navigation', () => {
-  assert.match(navSource, /gallery-desktop-panels\.js'.*\?v=12/);
+  assert.match(navSource, /gallery-desktop-panels\.js'.*\?v=13/);
   assert.match(navSource, /gallery-document-prefetch\.js'.*\?v=3/);
-  assert.match(panelSource, /const holdDelay = 180;/);
+  assert.match(panelSource, /const holdDelay = 500;/);
   assert.match(panelSource, /const slideDuration = 420;/);
   assert.doesNotMatch(script, /location\.assign|location\.replace|scrollTrigger|cloneNode/);
 });
