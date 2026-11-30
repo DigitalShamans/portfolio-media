@@ -3,7 +3,7 @@ baseurl: ""
 title: Digital Shamans
 description: Digital Shamans is a game art outsourcing studio creating concept art, environments and game-ready 3D assets.
 seo_image: hb-egypt
-gallery_4k_media: '(min-width: 2560px) and (hover: hover) and (pointer: fine)'
+gallery_4k_media: '(min-width: 2600px) and (hover: hover) and (pointer: fine)'
 gallery_webp_revision: q92-m6
 
 # Local-file editing only; no gallery files are uploaded by this browser tool.
