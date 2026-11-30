@@ -33,6 +33,9 @@ class SyncPublicWebpsTests(unittest.TestCase):
         self.previews.mkdir(parents=True)
         for name in ('First.webp', 'Compare.webp', 'Unapproved.webp'):
             (self.previews / name).write_bytes(b'previous bytes')
+        encoder = patch.object(sync_webps, 'encode_jpeg', side_effect=lambda data: b'RIFF\x00\x00\x00\x00WEBP' + data)
+        encoder.start()
+        self.addCleanup(encoder.stop)
         head = patch.object(sync_webps.subprocess, 'check_output', return_value='e' * 40)
         head.start()
         self.addCleanup(head.stop)
@@ -44,10 +47,10 @@ class SyncPublicWebpsTests(unittest.TestCase):
         filename = url.split('/')[-1]
         if filename not in ('First.jpg', 'Compare.JPG'):
             self.fail(f'Unexpected derivative requested: {url}')
-        data = b'RIFF\x00\x00\x00\x00WEBP' + filename.encode()
+        data = b'\xff\xd8' + filename.encode()
         digest = hashlib.sha1(f'blob {len(data)}\0'.encode() + data).hexdigest()
         headers = Message()
-        headers['Content-Type'] = 'image/webp'
+        headers['Content-Type'] = 'image/jpeg'
         headers['ETag'] = f'"{digest}"'
         return data, headers
 
@@ -57,6 +60,7 @@ class SyncPublicWebpsTests(unittest.TestCase):
             state = json.loads((self.root / sync_webps.STATE).read_text(encoding='utf-8'))
             self.assertEqual(state['releases'], {'hb-demo': {'First.jpg': self.revision, 'Compare.JPG': self.revision}})
             self.assertEqual(len(state['assets']), 2)
+            self.assertTrue((self.root / sync_webps.RELEASES).is_file())
             for name in ('First.webp', 'Compare.webp'):
                 self.assertEqual((self.previews / name).read_bytes()[8:12], b'WEBP')
             self.assertEqual((self.previews / 'Unapproved.webp').read_bytes(), b'previous bytes')
@@ -71,7 +75,7 @@ class SyncPublicWebpsTests(unittest.TestCase):
             return (data + b'corrupt', headers) if url.endswith('Compare.JPG') else (data, headers)
 
         with patch.object(sync_webps, 'download', side_effect=bad_response):
-            with self.assertRaisesRegex(ValueError, 'Invalid replacement WebP'):
+            with self.assertRaisesRegex(ValueError, 'Original digest mismatch'):
                 sync_webps.sync(self.root, check_live=False)
         self.assertFalse((self.root / sync_webps.STATE).exists())
         self.assertEqual((self.previews / 'First.webp').read_bytes(), b'previous bytes')
