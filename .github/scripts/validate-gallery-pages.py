@@ -1,4 +1,4 @@
-"""Check metadata and search indexing for built public and password-protected galleries."""
+"""Check metadata, description tooltips and indexing in the built portfolios."""
 
 from html.parser import HTMLParser
 from pathlib import Path
@@ -10,6 +10,10 @@ from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parents[2]
 GALLERY_LAYOUT = re.compile(r"""layout:\s+(?:"gallery"|'gallery'|gallery)\s*""")
+PERSONAL_GALLERY = re.compile(r"""^gallery:[ \t]*["']?([a-z0-9-]+)["']?[ \t]*$""", re.MULTILINE)
+OLD_DESCRIPTIONS = re.compile(r"""^["']?(?:gallery_intro|personal_gallery_description|seo_description)["']?[ \t]*:""", re.MULTILINE)
+DESCRIPTION_META_TAGS = {"description", "og:description", "twitter:description"}
+DESCRIPTION_WHITESPACE = re.compile(r"[ \t\r\n\f\v]+")
 PROTECTED_GALLERIES = ("galleries/hb-rzstart", "artur/galleries/hb-rzstart")
 SITEMAP_NAMESPACE = {"sitemap": "http://www.sitemaps.org/schemas/sitemap/0.9"}
 
@@ -17,8 +21,11 @@ SITEMAP_NAMESPACE = {"sitemap": "http://www.sitemaps.org/schemas/sitemap/0.9"}
 class GalleryPage(HTMLParser):
     def __init__(self, html):
         super().__init__()
-        self.values = {"title": [], "h1": []}
+        self.values = {"title": [], "h1": [], "description": []}
+        self.descriptions = {}
+        self.card_tooltips = []
         self.active = None
+        self.active_tag = None
         self.gallery_labels = []
         self.noindex = set()
         self.canonical_urls = []
@@ -28,9 +35,14 @@ class GalleryPage(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
-        if tag in self.values:
-            self.active = tag
-            self.values[tag].append("")
+        if tag in {"title", "h1"} or tag == "p" and "description" in (attrs.get("class") or "").split():
+            self.active = "description" if tag == "p" else tag
+            self.active_tag = tag
+            self.values[self.active].append("")
+        elif tag == "br" and self.active == "description":
+            self.values[self.active][-1] += "\n"
+        elif tag == "a" and {"portfolio-card", "recent-gallery"}.intersection((attrs.get("class") or "").split()):
+            self.card_tooltips.append((attrs.get("href") or "", attrs.get("title") or ""))
         elif tag == "section" and "data-grouped-image-scroll" in attrs:
             self.gallery_labels.append(attrs.get("aria-label"))
         elif tag == "meta":
@@ -38,14 +50,18 @@ class GalleryPage(HTMLParser):
             directives = re.split(r"[,\s]+", (attrs.get("content") or "").lower())
             if name in {"robots", "googlebot", "bingbot"} and {"noindex", "none"}.intersection(directives):
                 self.noindex.add(name)
+            description_name = name or (attrs.get("property") or "").lower()
+            if description_name in DESCRIPTION_META_TAGS:
+                self.descriptions.setdefault(description_name, []).append(attrs.get("content") or "")
         elif tag == "link" and "canonical" in (attrs.get("rel") or "").lower().split():
             self.canonical_urls.append(attrs.get("href") or "")
         elif tag == "input" and attrs.get("id") == "gallery-password":
             self.has_password_gate = True
 
     def handle_endtag(self, tag):
-        if tag == self.active:
+        if tag == self.active_tag:
             self.active = None
+            self.active_tag = None
 
     def handle_data(self, data):
         if self.active:
@@ -59,6 +75,7 @@ def main(site):
     }
     sitemap_paths = {urlsplit(url).path for url in sitemap_urls}
     checked = failures = 0
+    gallery_descriptions = {}
     for folder in (ROOT / "galleries", ROOT / "artur" / "galleries"):
         for source in sorted(folder.glob("*/index.html")):
             path = source.relative_to(ROOT)
@@ -71,6 +88,8 @@ def main(site):
 
             checked += 1
             try:
+                if OLD_DESCRIPTIONS.search(front_matter):
+                    raise ValueError("use only gallery_description for gallery text")
                 page = GalleryPage((site / path).read_text(encoding="utf-8"))
                 titles = [value.strip() for value in page.values["title"]]
                 headings = [value.strip() for value in page.values["h1"]]
@@ -89,9 +108,35 @@ def main(site):
                 if (url.scheme != "https" or not url.netloc or url.path != f"/{path.parent.as_posix()}/"
                         or canonical not in sitemap_urls):
                     raise ValueError(f"canonical URL {canonical!r} must identify this gallery in the sitemap")
+                intro = page.values["description"]
+                if len(intro) != 1:
+                    raise ValueError("expected one visible gallery description")
+                description = DESCRIPTION_WHITESPACE.sub(" ", intro[0]).strip(" ")
+                if page.descriptions != {name: [description] for name in DESCRIPTION_META_TAGS}:
+                    raise ValueError("visible, SEO and link preview descriptions differ")
+                if folder.parent.name == "artur":
+                    target = PERSONAL_GALLERY.search(front_matter)
+                    if not target or gallery_descriptions.get(f"/galleries/{target[1]}/") != description:
+                        raise ValueError("personal gallery description differs from its company source")
+                gallery_descriptions[url.path] = description
             except (OSError, ValueError) as error:
                 print(f"{path}: {error}", file=sys.stderr)
                 failures += 1
+
+    tooltips = 0
+    for homepage in ("index.html", "artur/index.html"):
+        try:
+            page = GalleryPage((site / homepage).read_text(encoding="utf-8"))
+            for href, tooltip in page.card_tooltips:
+                route = urlsplit(href)
+                if route.netloc or route.path not in gallery_descriptions:
+                    continue
+                tooltips += 1
+                if tooltip != gallery_descriptions[route.path]:
+                    raise ValueError(f"gallery tooltip differs from the description at {href!r}")
+        except (OSError, ValueError) as error:
+            print(f"{homepage}: {error}", file=sys.stderr)
+            failures += 1
 
     for folder in PROTECTED_GALLERIES:
         try:
@@ -104,9 +149,11 @@ def main(site):
 
     if not checked:
         print("No regular gallery pages found to validate.", file=sys.stderr)
-    if not checked or failures:
+    if not tooltips:
+        print("No public gallery card tooltips found to validate.", file=sys.stderr)
+    if not checked or not tooltips or failures:
         return 1
-    print(f"Validated titles, accessible names and indexing for {checked} public gallery pages across both portfolios.")
+    print(f"Validated gallery metadata for {checked} public pages and {tooltips} card tooltips across both portfolios.")
     print(f"Validated password gates and search exclusions for {len(PROTECTED_GALLERIES)} protected gallery pages.")
     return 0
 

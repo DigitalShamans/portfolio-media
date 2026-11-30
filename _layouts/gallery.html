@@ -4,12 +4,11 @@
   {% assign portfolio_url = site.data.personal_portfolio.home %}
   {% assign gallery_path = '/galleries/' | append: page.gallery | append: '/' %}
   {% assign gallery_page = site.pages | where: 'url', gallery_path | first %}
-  {% assign gallery_seo_description = gallery_page.personal_gallery_description | default: gallery_page.gallery_description %}
 {% else %}
   {% assign portfolio_url = '/' %}
   {% assign gallery_page = page %}
-  {% assign gallery_seo_description = page.gallery_description %}
 {% endif %}
+{% assign gallery_description = gallery_page.gallery_description | default: '' %}
 {% assign gallery_folder = gallery_page.url | remove_first: '/galleries/' | split: '/' | first %}
 {% assign recent_gallery = site.data.portfolio.recent | where: 'folder', gallery_folder | first %}
 {% assign local_gallery_source = site.data.gallery_delivery.local_galleries[gallery_folder] %}
@@ -22,7 +21,7 @@
   {% include portfolio-diagnostics.html section='gallery' %}
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  {% include seo.html title=gallery_page.gallery_title description=gallery_seo_description image=gallery_folder %}
+  {% include seo.html title=gallery_page.gallery_title gallery_description=gallery_description image=gallery_folder %}
   {% if page.portfolio == 'personal' %}
     <base href="{{ gallery_path | relative_url }}">
   {% endif %}
@@ -52,7 +51,7 @@
     <div class="gallery-content" data-page-scroll-motion>
       <header class="intro">
         <h1>{{ gallery_page.gallery_title | escape }}</h1>
-        <p class="description">{{ gallery_page.gallery_intro | escape }}</p>
+        <p class="description">{{ gallery_description | escape | newline_to_br }}</p>
       </header>
       <p id="gallery-status" role="status" hidden></p>
       {% if gallery_page.gallery_captions %}

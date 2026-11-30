@@ -1,0 +1,9 @@
+{%- assign description_page = site.pages | where: 'url', include.url | first -%}
+{%- if description_page.portfolio == 'personal' and description_page.layout == 'gallery' -%}
+  {%- assign description_path = '/galleries/' | append: description_page.gallery | append: '/' -%}
+  {%- assign description_page = site.pages | where: 'url', description_path | first -%}
+{%- endif -%}
+{%- if description_page.layout == 'gallery' -%}
+  {%- assign description_text = description_page.gallery_description | default: '' | normalize_whitespace -%}
+  {%- if description_text != '' %} title="{{ description_text | escape }}"{% endif -%}
+{%- endif -%}

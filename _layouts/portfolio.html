@@ -75,7 +75,7 @@
               {% assign banner_version = banner_version | default: site.github.build_revision %}
             {% endif %}
             <li>
-              <a class="recent-gallery" href="{{ gallery_url | relative_url }}"
+              <a class="recent-gallery" href="{{ gallery_url | relative_url }}"{% include gallery-description-tooltip.html url=gallery_url %}
                 {% unless gallery.locked %}
                   {% if gallery_preloads %}
                     data-gallery-preloads="{{ gallery_preloads | jsonify | escape }}"
@@ -107,7 +107,7 @@
               {% endif %}
             {% endif %}
             {% assign cover_version = site.data.portfolio_banner_versions[project.cover] %}
-            <a class="portfolio-card" href="{{ project.url | default: studio_project_url | escape }}"{% if preview_url %} data-gallery-preview="{{ preview_url | escape }}"{% endif %}>
+            <a class="portfolio-card" href="{{ project.url | default: studio_project_url | escape }}"{% if project.url %}{% include gallery-description-tooltip.html url=project.url %}{% endif %}{% if preview_url %} data-gallery-preview="{{ preview_url | escape }}"{% endif %}>
               <img src="{{ project.cover | escape }}{% if cover_version %}?v={{ cover_version | escape }}{% endif %}" width="400" height="400" loading="lazy" decoding="async" alt="{{ project.title | escape }}">
             </a>
           </li>

@@ -1,5 +1,9 @@
 {%- assign seo_title = page.seo_title | default: include.title | default: page.title | default: site.title -%}
-{%- assign seo_description = page.seo_description | default: include.description | default: site.description -%}
+{%- if include.gallery_description != nil -%}
+  {%- assign seo_description = include.gallery_description | normalize_whitespace -%}
+{%- else -%}
+  {%- assign seo_description = page.seo_description | default: include.description | default: site.description -%}
+{%- endif -%}
 {%- assign seo_image_key = page.seo_image | default: include.image | default: site.seo_image -%}
 {%- assign seo_image = site.data.seo_images[seo_image_key] -%}
 {%- capture seo_url -%}{% include canonical-url.html path=page.url %}{%- endcapture -%}
