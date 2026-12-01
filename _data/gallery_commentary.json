@@ -2,16 +2,98 @@
   "hb-egypt": {
     "studio": {
       "note": "We worked on the environment art for Hard Bullet’s Egyptian arena, from its stone architecture to the dressed interiors.",
-      "questions": [
-        {
-          "question": "How was the work divided?",
-          "answer": "GexagonVR developed Hard Bullet and provided the level design. Digital Shamans contributed the environment art for the arena."
+      "dialogue": {
+        "start": {
+          "choices": [
+            {
+              "label": "Who did what on this arena?",
+              "to": "roles"
+            },
+            {
+              "label": "Tell me about the Quest 3 work.",
+              "to": "quest"
+            }
+          ]
         },
-        {
-          "question": "What did the VR target change?",
-          "answer": "The arenas had to run on Quest 3, so we used baked lighting and paid close attention to the cost of the scene and its assets."
+        "roles": {
+          "reply": "GexagonVR designed the level. We developed its environment art in Unity, including asset integration, set dressing and baked lighting.",
+          "choices": [
+            {
+              "label": "What did Quest 3 change?",
+              "to": "quest"
+            },
+            {
+              "label": "What do the technical views show?",
+              "to": "comparisons"
+            }
+          ]
+        },
+        "quest": {
+          "reply": "We built the scene for a standalone VR headset. Baking the lighting and profiling on Quest 3 helped us stay within its frame budget.",
+          "choices": [
+            {
+              "label": "How does baked lighting work?",
+              "to": "lighting"
+            },
+            {
+              "label": "What did you check on the headset?",
+              "to": "profiling"
+            }
+          ]
+        },
+        "lighting": {
+          "reply": "We calculate the lighting ahead of time and store it on the surfaces. The stonework can keep its shadows and reflected light at a lower runtime cost.",
+          "choices": [
+            {
+              "label": "How did you check performance?",
+              "to": "profiling"
+            },
+            {
+              "label": "What’s underneath the lit view?",
+              "to": "comparisons"
+            }
+          ]
+        },
+        "profiling": {
+          "reply": "We ran the scene on the headset and checked how much time it took to render a frame. That helped us see where the environment was spending its budget.",
+          "choices": [
+            {
+              "label": "What was your team responsible for?",
+              "to": "roles"
+            },
+            {
+              "label": "Tell me more about baked lighting.",
+              "to": "lighting"
+            }
+          ]
+        },
+        "comparisons": {
+          "reply": "Switch to the wireframe to see the mesh, or to the checker view to see how the textures are mapped across the stonework.",
+          "choices": [
+            {
+              "label": "Why use a checker pattern?",
+              "to": "mapping"
+            },
+            {
+              "label": "How did you light the scene?",
+              "to": "lighting"
+            }
+          ]
+        },
+        "mapping": {
+          "reply": "Even squares make it easy to spot stretched textures or a change in texture scale between surfaces. You can compare the columns with the surrounding walls.",
+          "choices": [
+            {
+              "label": "What does the wireframe show?",
+              "to": "comparisons"
+            },
+            {
+              "label": "Who worked on this arena?",
+              "to": "roles"
+            }
+          ]
         }
-      ]
+      }
     },
     "personal": {
       "note": "I led Digital Shamans’ environment art work on Hard Bullet. This is our team’s Egyptian arena.",
@@ -32,16 +114,20 @@
         "label": "Pyramid courtyard",
         "studio": {
           "note": "Look up between the stone columns and you’ll see the pyramid. We worked on the environment art for this arena.",
-          "questions": [
-            {
-              "question": "How was the work divided?",
-              "answer": "GexagonVR developed Hard Bullet and provided the level design. Digital Shamans contributed the environment art for the arena."
-            },
-            {
-              "question": "What do the other views show?",
-              "answer": "The wireframe exposes the mesh. The checker view shows the scale and consistency of the texture mapping across the surfaces."
+          "dialogue": {
+            "start": {
+              "choices": [
+                {
+                  "label": "Who did what in this courtyard?",
+                  "to": "roles"
+                },
+                {
+                  "label": "What do the other views show?",
+                  "to": "comparisons"
+                }
+              ]
             }
-          ]
+          }
         },
         "personal": {
           "note": "Look up between the columns for the pyramid. I led the Digital Shamans environment team on this arena.",
@@ -62,16 +148,20 @@
         "label": "Temple interior",
         "studio": {
           "note": "See how much light comes through that opening in the ceiling? This interior shows the stonework and lighting together.",
-          "questions": [
-            {
-              "question": "What did your team contribute?",
-              "answer": "Digital Shamans worked on the arena’s environment art, including dressing the spaces, integrating assets and baking the lighting."
-            },
-            {
-              "question": "What do the other views show?",
-              "answer": "The wireframe exposes the mesh. The checker view shows the scale and consistency of the texture mapping across the surfaces."
+          "dialogue": {
+            "start": {
+              "choices": [
+                {
+                  "label": "Tell me about the lighting here.",
+                  "to": "lighting"
+                },
+                {
+                  "label": "What did your team contribute?",
+                  "to": "roles"
+                }
+              ]
             }
-          ]
+          }
         },
         "personal": {
           "note": "The ceiling opening stands out from the rest of the room. When I review an environment, I look at how the lighting helps the architecture read.",
@@ -92,12 +182,33 @@
         "label": "Temple interior wireframe",
         "studio": {
           "note": "This is the same interior with the environment geometry exposed. Compare the columns and ceiling opening with the lit view.",
-          "questions": [
-            {
-              "question": "Why show the mesh?",
-              "answer": "The wireframe makes it easier to inspect the geometry that sits underneath the materials and lighting."
+          "dialogue": {
+            "start": {
+              "choices": [
+                {
+                  "label": "Why show the mesh?",
+                  "to": "mesh"
+                },
+                {
+                  "label": "How did you light the scene?",
+                  "to": "lighting"
+                }
+              ]
+            },
+            "mesh": {
+              "reply": "The mesh makes the columns and ceiling opening easy to inspect. Those shapes are still there in the lit view, beneath the materials and shadows.",
+              "choices": [
+                {
+                  "label": "What does the checker view reveal?",
+                  "to": "mapping"
+                },
+                {
+                  "label": "What did Quest 3 change?",
+                  "to": "quest"
+                }
+              ]
             }
-          ]
+          }
         },
         "personal": {
           "note": "Here you can inspect the geometry beneath our team’s temple interior. I show the wireframe alongside the lit view so you can compare them directly.",
@@ -258,16 +369,98 @@
   "hb-atrium": {
     "studio": {
       "note": "We worked on the Atrium’s environment art, from the cyan-lit reception area to the offices and connecting spaces.",
-      "questions": [
-        {
-          "question": "How was the work divided?",
-          "answer": "GexagonVR developed Hard Bullet and provided the level design. Digital Shamans contributed the environment art for the arena."
+      "dialogue": {
+        "start": {
+          "choices": [
+            {
+              "label": "Which spaces did you work on?",
+              "to": "spaces"
+            },
+            {
+              "label": "Tell me about the Quest 3 work.",
+              "to": "quest"
+            }
+          ]
         },
-        {
-          "question": "What did the VR target change?",
-          "answer": "The arenas had to run on Quest 3, so we used baked lighting and paid close attention to the cost of the scene and its assets."
+        "spaces": {
+          "reply": "We worked on the Atrium’s environment art, including the reception, offices and connecting areas. GexagonVR provided the level design.",
+          "choices": [
+            {
+              "label": "Where am I in the level?",
+              "to": "reception"
+            },
+            {
+              "label": "What was the VR constraint?",
+              "to": "quest"
+            }
+          ]
+        },
+        "reception": {
+          "reply": "The curved reception desk is on the ground floor. The higher angles in this gallery look back at the same space from the upper walkway.",
+          "choices": [
+            {
+              "label": "What did your team contribute?",
+              "to": "spaces"
+            },
+            {
+              "label": "What do the technical views show?",
+              "to": "breakdown"
+            }
+          ]
+        },
+        "breakdown": {
+          "reply": "The production overview puts the finished reception beside views of the environment mesh, lighting setup and on-device profiling.",
+          "choices": [
+            {
+              "label": "Why show profiling beside the render?",
+              "to": "quest"
+            },
+            {
+              "label": "What does the wireframe show?",
+              "to": "mesh"
+            }
+          ]
+        },
+        "quest": {
+          "reply": "The environment needed to run on Quest 3. We used baked lighting and profiled the scene on the headset to check the frame budget.",
+          "choices": [
+            {
+              "label": "What did you bake?",
+              "to": "lighting"
+            },
+            {
+              "label": "Go back to the production views.",
+              "to": "breakdown"
+            }
+          ]
+        },
+        "lighting": {
+          "reply": "Baking stores the effect of the lights ahead of time. You can see the lighting on the floor and walls around the reception desk in the finished view.",
+          "choices": [
+            {
+              "label": "How does the space fit together?",
+              "to": "reception"
+            },
+            {
+              "label": "How did you check performance?",
+              "to": "quest"
+            }
+          ]
+        },
+        "mesh": {
+          "reply": "The wireframe exposes the geometry around the reception floor and upper walkway. It gives you a clearer look at how the space was put together.",
+          "choices": [
+            {
+              "label": "How did you light that space?",
+              "to": "lighting"
+            },
+            {
+              "label": "Go back to the overview.",
+              "to": "breakdown"
+            }
+          ]
         }
-      ]
+      }
     },
     "personal": {
       "note": "I led the Digital Shamans environment team on Atrium. This gallery includes both the finished rooms and views of how they were put together.",
@@ -288,16 +481,20 @@
         "label": "Atrium production overview",
         "studio": {
           "note": "This overview puts the finished reception beside some of the technical work behind it. We built and profiled the environment for Quest 3.",
-          "questions": [
-            {
-              "question": "What are the panels around the render?",
-              "answer": "They show production views and profiling from the arena, including its mesh and lighting setup."
-            },
-            {
-              "question": "What did the VR target change?",
-              "answer": "The arenas had to run on Quest 3, so we used baked lighting and paid close attention to the cost of the scene and its assets."
+          "dialogue": {
+            "start": {
+              "choices": [
+                {
+                  "label": "What are the smaller images showing?",
+                  "to": "breakdown"
+                },
+                {
+                  "label": "Why profile it on the headset?",
+                  "to": "quest"
+                }
+              ]
             }
-          ]
+          }
         },
         "personal": {
           "note": "I’ve included the production views alongside the render so you can see what our environment team was checking on Quest 3.",
@@ -318,16 +515,20 @@
         "label": "Atrium reception",
         "studio": {
           "note": "See the cyan light across the floor in front of the curved desk? This is the reception area our environment team worked on.",
-          "questions": [
-            {
-              "question": "Which part of the level is this?",
-              "answer": "It’s the ground-floor reception. Other shots in the gallery show the same atrium from the upper walkway and surrounding rooms."
-            },
-            {
-              "question": "How was the work divided?",
-              "answer": "GexagonVR developed Hard Bullet and provided the level design. Digital Shamans contributed the environment art for the arena."
+          "dialogue": {
+            "start": {
+              "choices": [
+                {
+                  "label": "Which part of the level is this?",
+                  "to": "reception"
+                },
+                {
+                  "label": "What did your team contribute?",
+                  "to": "spaces"
+                }
+              ]
             }
-          ]
+          }
         },
         "personal": {
           "note": "The curved desk is a good reference point as you move through these shots. I led the team that brought the Atrium’s rooms together.",
@@ -348,12 +549,20 @@
         "label": "Atrium wireframe",
         "studio": {
           "note": "Here’s a look at the geometry beneath the finished room. The wireframe makes the curved walkway and the floor mesh easier to inspect.",
-          "questions": [
-            {
-              "question": "Why include a wireframe?",
-              "answer": "It lets you check how the space was built alongside the screenshots of the materials and lighting."
+          "dialogue": {
+            "start": {
+              "choices": [
+                {
+                  "label": "Why include a wireframe?",
+                  "to": "mesh"
+                },
+                {
+                  "label": "What else was checked on Quest 3?",
+                  "to": "quest"
+                }
+              ]
             }
-          ]
+          }
         },
         "personal": {
           "note": "I’ve included a wireframe so you can inspect the geometry behind the finished room. Look especially at the curved walkway.",

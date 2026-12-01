@@ -13,6 +13,9 @@
   const restore = document.querySelector('.gallery-commentary-restore');
   const galleryTitle = document.querySelector('.gallery-content .intro h1')?.textContent.trim();
   const voice = dock.dataset.voice;
+  const back = panel.querySelector('.gallery-commentary__back');
+  const restart = panel.querySelector('.gallery-commentary__restart');
+  const dialogueEnabled = voice === 'studio' && back && restart;
   const data = JSON.parse(dock.dataset.commentary);
   const project = data[voice];
   if (!project?.note) return;
@@ -32,6 +35,7 @@
   let introduced = false;
   let timer;
   let displayed;
+  let conversation;
 
   function visitState() {
     try { return sessionStorage.getItem(visitKey); }
@@ -58,15 +62,14 @@
   }
 
   function showNote(context) {
-    if (displayed === context) return;
+    if (displayed === context && note.textContent === context.note) return;
     displayed = context;
     subject.textContent = context.label ?? galleryTitle;
     note.textContent = context.note;
   }
 
-  function showQuestions(context) {
-    showNote(context);
-    const entries = (context.questions ?? project.questions ?? []).map(({ question, answer }) => {
+  function showQuestionList(prompts) {
+    const entries = prompts.map(({ question, answer }) => {
       const details = document.createElement('details');
       details.setAttribute('name', 'gallery-commentary-question');
       const prompt = document.createElement('summary');
@@ -77,8 +80,58 @@
       return details;
     });
     questions.replaceChildren(...entries);
+  }
+
+  function dialogueTurns(context, prompts) {
+    if (context.dialogue?.start) {
+      return new Map(Object.entries({ ...project.dialogue, ...context.dialogue }));
+    }
+
+    const choices = prompts.map(({ question }, index) => ({ label: question, to: String(index) }));
+    const turns = new Map([['start', { choices }]]);
+    for (const [index, { answer }] of prompts.entries()) {
+      const id = String(index);
+      turns.set(id, { reply: answer, choices: choices.filter(choice => choice.to !== id) });
+    }
+    return turns;
+  }
+
+  function showTurn(moveFocus = true) {
+    const { turns, history, opening } = conversation;
+    const turn = turns.get(history.at(-1));
+    note.textContent = turn.reply ?? opening;
+    const choices = (turn.choices ?? []).filter(choice => turns.has(choice.to)).map(({ label, to }) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'gallery-commentary__choice';
+      button.textContent = label;
+      button.addEventListener('click', () => {
+        history.push(to);
+        showTurn();
+      });
+      return button;
+    });
+    questions.replaceChildren(...choices);
+    questions.hidden = choices.length === 0;
+    back.hidden = history.length < 2;
+    restart.hidden = history.length < 3;
+    note.parentElement.scrollTop = 0;
+    if (moveFocus) note.focus({ preventScroll: true });
+  }
+
+  function showQuestions(context) {
+    showNote(context);
+    const prompts = context.questions ?? project.questions ?? [];
     remember('seen');
     setMode('questions');
+    if (dialogueEnabled) {
+      conversation = { turns: dialogueTurns(context, prompts), history: ['start'], opening: context.note };
+      questions.setAttribute('role', 'group');
+      questions.setAttribute('aria-label', 'Dialogue choices');
+      showTurn(false);
+    } else {
+      showQuestionList(prompts);
+    }
     heading.focus({ preventScroll: true });
   }
 
@@ -161,6 +214,14 @@
     trigger.addEventListener('click', () => showQuestions(commentaryFor(currentImage())));
     restore?.addEventListener('click', () => showQuestions(commentaryFor(currentImage())));
     explore.addEventListener('click', () => showQuestions(displayed ?? project));
+    back?.addEventListener('click', () => {
+      conversation.history.pop();
+      showTurn();
+    });
+    restart?.addEventListener('click', () => {
+      conversation.history.length = 1;
+      showTurn();
+    });
     panel.querySelector('.gallery-commentary__close').addEventListener('click', collapse);
     panel.querySelector('.gallery-commentary__dismiss').addEventListener('click', () => {
       const focusTarget = rendered.items[currentImage()]?.link ?? restore;
