@@ -35,6 +35,7 @@
 
   const desktop = matchMedia('(hover: hover) and (pointer: fine) and (min-width: 601px)');
   const visitKey = 'gallery-commentary:' + voice;
+  const dismissalKey = 'gallery-commentary:hidden';
   let mode = 'collapsed';
   let introduced = Boolean(document.referrer && new URL(document.referrer).origin === location.origin);
   let activeProject = project;
@@ -191,14 +192,18 @@
   }
 
   function visitState() {
-    try { return sessionStorage.getItem(visitKey); }
-    catch { return null; }
+    try {
+      return sessionStorage.getItem(dismissalKey) ? 'dismissed' : sessionStorage.getItem(visitKey);
+    } catch { return undefined; }
   }
 
   function remember(state) {
     introduced = true;
-    try { sessionStorage.setItem(visitKey, state); }
-    catch { /* The current page still keeps the visitor's choice. */ }
+    try {
+      if (state === 'dismissed') sessionStorage.setItem(dismissalKey, 'true');
+      else sessionStorage.removeItem(dismissalKey);
+      sessionStorage.setItem(visitKey, 'seen');
+    } catch { /* The current page still keeps the visitor's choice. */ }
   }
 
   function setMode(next) {
@@ -360,7 +365,7 @@
         setMode('dismissed');
       } else {
         if (state === 'seen') introduced = true;
-        if (mode === 'dismissed' && state === 'seen') setMode('collapsed');
+        if (mode === 'dismissed' && state !== undefined) setMode('collapsed');
       }
       schedulePreview();
     }
@@ -409,12 +414,14 @@
       showTurn();
     });
     panel.querySelector('.gallery-commentary__close').addEventListener('click', collapse);
-    panel.querySelector('.gallery-commentary__dismiss').addEventListener('click', () => {
+    function dismiss() {
       const focusTarget = items[currentImage()]?.link ?? restore;
       remember('dismissed');
       setMode('dismissed');
       focusTarget?.focus({ preventScroll: true });
-    });
+    }
+
+    dock.querySelector('[data-commentary-dismiss], .gallery-commentary__dismiss')?.addEventListener('click', dismiss);
     document.addEventListener('keydown', event => {
       if (event.key !== 'Escape' || event.defaultPrevented || panel.hidden ||
           event.target.closest?.('dialog') || document.querySelector('dialog[open]')) return;
@@ -438,6 +445,9 @@
     document.addEventListener('visibilitychange', schedulePreview);
     document.addEventListener('close', schedulePreview, true);
     enableTouchActivation();
+    if (performance.getEntriesByType('navigation')[0]?.type === 'reload' && visitState() === 'dismissed') {
+      remember('seen');
+    }
     setMode('collapsed');
     syncVisit();
   }
