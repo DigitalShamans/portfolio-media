@@ -1,6 +1,7 @@
 """Check metadata, description tooltips and indexing in the built portfolios."""
 
 from html.parser import HTMLParser
+import json
 from pathlib import Path
 import re
 import sys
@@ -66,6 +67,28 @@ class GalleryPage(HTMLParser):
     def handle_data(self, data):
         if self.active:
             self.values[self.active][-1] += data
+
+
+def validate_commentary_topics(site, sitemap_paths, gallery_descriptions):
+    catalogue = json.loads((site / "assets/gallery-commentary-topics.json").read_text(encoding="utf-8"))
+    if set(catalogue) != {"studio", "personal"}:
+        raise ValueError("commentary search must have a catalogue for each portfolio")
+    for voice, entries in catalogue.items():
+        seen = set()
+        for entry in entries:
+            path = entry["url"]
+            if path not in sitemap_paths or path in seen or path.startswith("/artur/") != (voice == "personal"):
+                raise ValueError(f"invalid {voice} commentary search result: {path!r}")
+            if not entry["title"] or not entry["context"].get("note"):
+                raise ValueError(f"commentary search result is missing its title or note: {path!r}")
+            if path in gallery_descriptions:
+                description = DESCRIPTION_WHITESPACE.sub(" ", entry["description"]).strip(" ")
+                if description != gallery_descriptions[path]:
+                    raise ValueError(f"commentary search description differs from the gallery at {path!r}")
+            seen.add(path)
+        home, resume = ("/artur/", "/artur/resume/") if voice == "personal" else ("/", "/resume/")
+        if not {home, resume}.issubset(seen) or not seen.intersection(gallery_descriptions):
+            raise ValueError(f"commentary search is missing public pages for the {voice} portfolio")
 
 
 def main(site):
@@ -146,6 +169,12 @@ def main(site):
         except (OSError, ValueError) as error:
             print(f"{folder}: {error}", file=sys.stderr)
             failures += 1
+
+    try:
+        validate_commentary_topics(site, sitemap_paths, gallery_descriptions)
+    except (OSError, KeyError, ValueError) as error:
+        print(f"Commentary search catalogue: {error}", file=sys.stderr)
+        failures += 1
 
     if not checked:
         print("No regular gallery pages found to validate.", file=sys.stderr)

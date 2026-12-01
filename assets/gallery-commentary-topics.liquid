@@ -1,0 +1,54 @@
+---
+layout: none
+permalink: /assets/gallery-commentary-topics.json
+sitemap: false
+---
+{%- assign voices = 'studio,personal' | split: ',' -%}
+{
+{%- for voice in voices -%}
+  {{ voice | jsonify }}: [
+  {%- assign separator = '' -%}
+  {%- for entry in site.pages -%}
+    {%- assign entry_voice = entry.portfolio | default: 'studio' -%}
+    {%- if entry_voice != voice -%}{%- continue -%}{%- endif -%}
+    {%- assign link_label = '' -%}
+    {%- if entry.layout == 'gallery' -%}
+      {%- assign gallery_page = entry -%}
+      {%- if voice == 'personal' -%}
+        {%- assign gallery_url = '/galleries/' | append: entry.gallery | append: '/' -%}
+        {%- assign gallery_page = site.pages | where: 'url', gallery_url | first -%}
+      {%- endif -%}
+      {%- unless gallery_page.layout == 'gallery' -%}{%- continue -%}{%- endunless -%}
+      {%- assign key = gallery_page.url | remove_first: '/galleries/' | split: '/' | first -%}
+      {%- assign commentary = site.data.gallery_commentary[key] -%}
+      {%- assign title = gallery_page.gallery_title -%}
+      {%- assign description = gallery_page.gallery_description -%}
+      {%- assign aliases = commentary.aliases -%}
+      {%- assign link_label = 'View gallery' -%}
+    {%- elsif entry.commentary -%}
+      {%- assign key = entry.commentary -%}
+      {%- assign commentary = site.data.page_commentary[key] -%}
+      {%- assign title = commentary[voice].label -%}
+      {%- assign description = '' -%}
+      {%- assign aliases = nil -%}
+      {%- assign link_label = entry.title | default: title -%}
+    {%- else -%}
+      {%- continue -%}
+    {%- endif -%}
+    {%- assign context = commentary[voice] -%}
+    {%- if title and context.note -%}
+      {{ separator }}{
+        "key": {{ key | jsonify }},
+        "title": {{ title | jsonify }},
+        "description": {{ description | jsonify }},
+        "aliases": {% if aliases %}{{ aliases | jsonify }}{% else %}[]{% endif %},
+        "url": {{ entry.url | relative_url | jsonify }},
+        "linkLabel": {{ link_label | jsonify }},
+        "context": {{ context | jsonify }}
+      }
+      {%- assign separator = ',' -%}
+    {%- endif -%}
+  {%- endfor -%}
+  ]{% unless forloop.last %},{% endunless %}
+{%- endfor -%}
+}

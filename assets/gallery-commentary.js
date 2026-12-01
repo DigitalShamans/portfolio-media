@@ -13,6 +13,11 @@
   const note = panel.querySelector('.gallery-commentary__note');
   const questions = panel.querySelector('.gallery-commentary__questions');
   const explore = panel.querySelector('.gallery-commentary__explore');
+  const searchForm = panel.querySelector('.gallery-commentary__search');
+  const searchInput = panel.querySelector('.gallery-commentary__search-input');
+  const searchStatus = panel.querySelector('.gallery-commentary__search-status');
+  const resultLink = panel.querySelector('.gallery-commentary__result-link');
+  const searchBack = panel.querySelector('.gallery-commentary__search-back');
   const restore = document.querySelector('.gallery-commentary-restore');
   const galleryTitle = document.querySelector('.gallery-content .intro h1')?.textContent.trim();
   const voice = dock.dataset.voice;
@@ -44,6 +49,8 @@
   let timer;
   let displayed;
   let conversation;
+  let topicCatalogue;
+  let searchRequest = 0;
 
   function enableDockMovement() {
     const storageKey = 'gallery-commentary:position';
@@ -72,6 +79,8 @@
       const maxHeight = Math.max(1, height - margin * 2);
       dock.style.setProperty('--commentary-max-width', maxWidth + 'px');
       dock.style.setProperty('--commentary-max-height', maxHeight + 'px');
+      dock.style.setProperty('--commentary-visible-bottom',
+        Math.max(0, document.documentElement.clientHeight - top - height) + 'px');
       if (!position || !width || !height || !dock.offsetWidth) return;
       dock.dataset.positioned = '';
       const rect = dock.getBoundingClientRect();
@@ -109,6 +118,7 @@
       cancelAnimationFrame(pendingTap);
       handledTap = undefined;
       suppressPointerClick = false;
+      if (event.target === searchInput) return;
       const { left, top } = dock.getBoundingClientRect();
       const touch = event.pointerType === 'touch';
       gesture = {
@@ -116,7 +126,7 @@
         started: event.timeStamp,
         scrollTop: panelBody.scrollTop,
         scrollable: touch && panelBody.contains(event.target) && panelBody.scrollHeight > panelBody.clientHeight + 1,
-        control: touch ? event.target.closest('button:not(:disabled), summary') : null
+        control: touch ? event.target.closest('button:not(:disabled), summary, a[href]') : null
       };
     });
 
@@ -205,6 +215,10 @@
   function setMode(next) {
     mode = next;
     const expanded = mode === 'preview' || mode === 'questions';
+    if (!expanded) {
+      searchRequest++;
+      searchStatus.textContent = '';
+    }
     dock.dataset.mode = mode;
     dock.hidden = mode === 'dismissed';
     launcher.hidden = expanded;
@@ -223,23 +237,30 @@
     note.textContent = context.note;
   }
 
-  function showQuestionList(prompts) {
-    const entries = prompts.map(({ question, answer }) => {
+  function showQuestionList(prompts, openedPrompt) {
+    let openedAnswer;
+    const entries = prompts.map(entry => {
       const details = document.createElement('details');
       details.setAttribute('name', 'gallery-commentary-question');
       const prompt = document.createElement('summary');
-      prompt.textContent = question;
+      prompt.textContent = entry.question;
       const response = document.createElement('p');
-      response.textContent = answer;
+      response.textContent = entry.answer;
+      if (entry === openedPrompt) {
+        details.open = true;
+        response.tabIndex = -1;
+        openedAnswer = response;
+      }
       details.append(prompt, response);
       return details;
     });
     questions.replaceChildren(...entries);
+    return openedAnswer;
   }
 
-  function dialogueTurns(context, prompts) {
+  function dialogueTurns(context, prompts, parent = context) {
     if (context.dialogue?.start) {
-      return new Map(Object.entries({ ...activeProject.dialogue, ...context.dialogue }));
+      return new Map(Object.entries({ ...parent.dialogue, ...context.dialogue }));
     }
 
     const choices = prompts.map(({ question }, index) => ({ label: question, to: String(index) }));
@@ -275,20 +296,114 @@
     if (moveFocus) note.focus({ preventScroll: true });
   }
 
-  function showQuestions(context) {
+  function showQuestions(context, match) {
     showNote(context);
     const prompts = context.questions ?? activeProject.questions ?? [];
     remember('seen');
     setMode('questions');
+    let focusTarget = match ? note : panelToggle ?? heading;
     if (dialogueEnabled) {
-      conversation = { turns: dialogueTurns(context, prompts), history: ['start'], opening: context.note };
+      const turns = match?.turns ?? dialogueTurns(context, prompts, activeProject);
+      const history = match?.reply ? ['start', match.reply.id] : ['start'];
+      conversation = { turns, history, opening: context.note };
       questions.setAttribute('role', 'group');
       questions.setAttribute('aria-label', 'Dialogue choices');
       showTurn(false);
     } else {
-      showQuestionList(prompts);
+      panelBody.scrollTop = 0;
+      const answer = showQuestionList(match?.replies ?? prompts, match?.reply);
+      if (answer) focusTarget = answer;
     }
-    (panelToggle ?? heading).focus({ preventScroll: true });
+    focusTarget.focus({ preventScroll: true });
+    if (match && focusTarget !== note) focusTarget.scrollIntoView({ block: 'nearest' });
+  }
+
+  const searchStopWords = new Set(('a about an and are as at can did do does find for how i in is it me of on or our ' +
+    'please see show tell the this to us was were what where which who with would you your').split(' '));
+
+  function searchWords(text) {
+    const normalized = text.toLowerCase().normalize('NFKD').replace(/\p{M}/gu, '')
+      .replace(/\boptimization\b/g, 'optimisation');
+    const words = normalized.match(/[\p{L}\p{N}]+/gu) ?? [];
+    const terms = words.filter(word => !searchStopWords.has(word));
+    if (!terms.length && words.includes('about')) return ['about'];
+    return terms;
+  }
+
+  function searchReplies(turns) {
+    const labelsByTurn = new Map();
+    for (const turn of turns.values()) {
+      for (const { label, to } of turn.choices ?? []) {
+        if (!labelsByTurn.has(to)) labelsByTurn.set(to, []);
+        labelsByTurn.get(to).push(label);
+      }
+    }
+    const replies = [];
+    for (const [id, turn] of turns) {
+      const labels = labelsByTurn.get(id);
+      if (id !== 'start' && turn.reply && labels?.length) {
+        replies.push({ id, labels, question: labels[0], answer: turn.reply });
+      }
+    }
+    return replies;
+  }
+
+  function findTopic(query, entries, isCurrent) {
+    const words = [...new Set(searchWords(query))];
+    if (!words.length) return;
+    const phrase = words.join(' ');
+    const minimumMatches = Math.ceil(words.length * 2 / 3);
+    let best;
+    let bestScore = 0;
+
+    function matchesWord(terms, word) {
+      return terms.includes(word) || (word.length >= 4 && terms.some(term => term.startsWith(word)));
+    }
+
+    for (const entry of entries) {
+      const names = [entry.title, entry.key, ...(entry.aliases ?? [])].filter(Boolean).map(searchWords);
+      const nameWords = names.flat();
+      const context = { ...entry.context, label: entry.title };
+      const turns = dialogueTurns(context, context.questions ?? entry.parent?.questions ?? [], entry.parent);
+      const replies = searchReplies(turns);
+
+      function consider(reply, labels, text) {
+        const labelWords = labels.flat();
+        const textWords = searchWords(text);
+        let score = isCurrent(entry) ? 1 : 0;
+        let matched = 0;
+        for (const word of words) {
+          if (matchesWord(nameWords, word)) score += 9;
+          else if (matchesWord(labelWords, word)) score += 6;
+          else if (textWords.includes(word)) score += 2;
+          else continue;
+          matched++;
+        }
+        if (matched < minimumMatches) return;
+        // Prefer a named project to passing references, and a matching prompt to general copy.
+        if (!reply && names.some(name => name.join(' ') === phrase)) score += 20;
+        if (reply && labels.some(label => label.join(' ') === phrase)) score += 12;
+        if (score > bestScore) {
+          best = { entry, context, turns, replies, reply };
+          bestScore = score;
+        }
+      }
+
+      consider(null, [], [context.note, entry.description].filter(Boolean).join(' '));
+      for (const reply of replies) consider(reply, [reply.id, ...reply.labels].map(searchWords), reply.answer);
+    }
+    return best;
+  }
+
+  function loadTopics() {
+    topicCatalogue ??= fetch(searchForm.dataset.topics).then(response => {
+      if (!response.ok) throw new Error('Could not load portfolio topics');
+      return response.json();
+    }).then(catalogue => catalogue[voice] ?? []).catch(error => {
+      topicCatalogue = undefined;
+      throw error;
+    });
+    return topicCatalogue;
   }
 
   async function start() {
@@ -398,9 +513,65 @@
       });
     }
 
-    trigger.addEventListener('click', () => showQuestions(commentaryFor(currentImage())));
-    restore?.addEventListener('click', () => showQuestions(commentaryFor(currentImage())));
-    explore.addEventListener('click', () => showQuestions(displayed ?? activeProject));
+    function openCurrent(context = commentaryFor(currentImage())) {
+      searchRequest++;
+      searchInput.value = '';
+      searchStatus.textContent = '';
+      resultLink.hidden = true;
+      searchBack.hidden = true;
+      showQuestions(context);
+    }
+
+    function isCurrent(entry) {
+      const pageKey = about && activeProject === about ? 'about' : dock.dataset.commentaryPage;
+      return pageKey ? entry.key === pageKey : entry.url === location.pathname;
+    }
+
+    const artworkTopics = [...notesById.values(), ...notesByFilename.values()]
+      .filter(context => context.label).map(context => ({ title: context.label, context, parent: project }));
+    searchForm.addEventListener('submit', async event => {
+      event.preventDefault();
+      const query = searchInput.value.trim();
+      if (!query) return;
+      const request = ++searchRequest;
+      searchStatus.textContent = 'Finding a topic…';
+      let topics;
+      try {
+        topics = await loadTopics();
+      } catch {
+        if (request === searchRequest) searchStatus.textContent = 'Could not load topics. Try again.';
+        return;
+      }
+      if (request !== searchRequest) return;
+      const candidates = [...topics, ...artworkTopics];
+      if (!topics.some(isCurrent)) {
+        const title = activeProject.label ?? galleryTitle;
+        if (title) candidates.push({ title, context: activeProject });
+      }
+      const match = findTopic(query, candidates, entry => !entry.url || isCurrent(entry));
+      if (!match) {
+        searchStatus.textContent = 'No matching topic. Try a project name or a term like “lighting”.';
+        return;
+      }
+      searchStatus.textContent = '';
+      const { entry, context } = match;
+      resultLink.hidden = !entry.url || isCurrent(entry);
+      if (!resultLink.hidden) {
+        resultLink.href = entry.url;
+        resultLink.textContent = entry.linkLabel;
+      }
+      searchBack.hidden = false;
+      showQuestions(context, match);
+    });
+    searchInput.addEventListener('input', () => {
+      searchRequest++;
+      searchStatus.textContent = '';
+    });
+
+    trigger.addEventListener('click', () => openCurrent());
+    restore?.addEventListener('click', () => openCurrent());
+    explore.addEventListener('click', () => openCurrent(displayed ?? activeProject));
+    searchBack.addEventListener('click', () => openCurrent());
     back?.addEventListener('click', () => {
       conversation.history.pop();
       showTurn();
