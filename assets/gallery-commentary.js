@@ -6,6 +6,8 @@
   const trigger = dock.querySelector('.gallery-commentary__trigger');
   const launcher = dock.querySelector('.gallery-commentary__launcher') ?? trigger;
   const panel = dock.querySelector('.gallery-commentary__panel');
+  const panelBody = panel.querySelector('.gallery-commentary__body');
+  const panelToggle = panel.querySelector('.gallery-commentary__toggle');
   const heading = panel.querySelector('h2');
   const subject = panel.querySelector('.gallery-commentary__subject');
   const note = panel.querySelector('.gallery-commentary__note');
@@ -44,14 +46,15 @@
   let conversation;
 
   function enableDockMovement() {
-    const grips = dock.querySelectorAll('.gallery-commentary__grip');
-    if (!grips.length) return () => {};
     const storageKey = 'gallery-commentary:position';
     const margin = 12;
     const viewport = window.visualViewport;
     const nudge = { ArrowLeft: [-24, 0], ArrowRight: [24, 0], ArrowUp: [0, -24], ArrowDown: [0, 24] };
     let position;
-    let drag;
+    let gesture;
+    let pendingTap;
+    let handledTap;
+    let suppressPointerClick = false;
 
     function viewportBounds() {
       const { clientWidth, clientHeight } = document.documentElement;
@@ -101,41 +104,79 @@
       place();
     }
 
-    function finishDrag(event) {
-      if (drag?.id !== event.pointerId) return;
-      if (drag.moved) save();
-      drag = undefined;
+    dock.addEventListener('pointerdown', event => {
+      if (!event.isPrimary || event.button !== 0 || gesture) return;
+      cancelAnimationFrame(pendingTap);
+      handledTap = undefined;
+      suppressPointerClick = false;
+      const { left, top } = dock.getBoundingClientRect();
+      const touch = event.pointerType === 'touch';
+      gesture = {
+        id: event.pointerId, x: event.clientX, y: event.clientY, left, top,
+        started: event.timeStamp,
+        scrollTop: panelBody.scrollTop,
+        scrollable: touch && panelBody.contains(event.target) && panelBody.scrollHeight > panelBody.clientHeight + 1,
+        control: touch ? event.target.closest('button:not(:disabled), summary') : null
+      };
+    });
+
+    window.addEventListener('pointermove', event => {
+      if (gesture?.id !== event.pointerId) return;
+      const dx = event.clientX - gesture.x;
+      const dy = event.clientY - gesture.y;
+      if (!gesture.action) {
+        if (Math.hypot(dx, dy) < 6) return;
+        // A quick vertical swipe can scroll a long reply. A short hold or a sideways start moves the card.
+        const scroll = gesture.scrollable && Math.abs(dy) > Math.abs(dx) &&
+          event.timeStamp - gesture.started < 220 &&
+          (dy > 0 ? gesture.scrollTop > 0 : gesture.scrollTop < panelBody.scrollHeight - panelBody.clientHeight - 1);
+        gesture.action = scroll ? 'scroll' : 'drag';
+        suppressPointerClick = true;
+        dock.setPointerCapture(event.pointerId);
+        if (!scroll) dock.dataset.dragging = '';
+      }
+      if (gesture.action === 'scroll') panelBody.scrollTop = gesture.scrollTop - dy;
+      else moveTo(gesture.left + dx, gesture.top + dy);
+    }, { passive: true });
+
+    function finishGesture(event) {
+      if (gesture?.id !== event.pointerId) return;
+      const { action, control, x, y } = gesture;
+      gesture = undefined;
       delete dock.dataset.dragging;
+      if (action === 'drag') save();
+      if (action || !control || event.type !== 'pointerup') return;
+      if (Math.hypot(event.clientX - x, event.clientY - y) >= 6 ||
+          !control.contains(document.elementFromPoint(event.clientX, event.clientY))) return;
+      // Some touch browsers omit the click after a drag. A native click cancels the fallback.
+      pendingTap = requestAnimationFrame(() => {
+        if (!control.getClientRects().length) return;
+        handledTap = control;
+        control.click();
+      });
     }
 
-    for (const grip of grips) {
-      grip.addEventListener('pointerdown', event => {
-        if (!event.isPrimary || event.button !== 0 || drag) return;
-        const rect = dock.getBoundingClientRect();
-        drag = { id: event.pointerId, x: event.clientX, y: event.clientY, left: rect.left, top: rect.top };
-        grip.setPointerCapture(event.pointerId);
-      });
-      grip.addEventListener('pointermove', event => {
-        if (drag?.id !== event.pointerId) return;
-        const dx = event.clientX - drag.x;
-        const dy = event.clientY - drag.y;
-        if (!drag.moved && Math.hypot(dx, dy) < 4) return;
-        drag.moved = true;
-        dock.dataset.dragging = '';
-        moveTo(drag.left + dx, drag.top + dy);
-      });
-      grip.addEventListener('pointerup', finishDrag);
-      grip.addEventListener('pointercancel', finishDrag);
-      grip.addEventListener('lostpointercapture', finishDrag);
-      grip.addEventListener('keydown', event => {
-        const step = nudge[event.key];
-        if (!step) return;
+    window.addEventListener('pointerup', finishGesture);
+    window.addEventListener('pointercancel', finishGesture);
+    dock.addEventListener('lostpointercapture', event => {
+      if (event.target === dock) finishGesture(event);
+    });
+    dock.addEventListener('click', event => {
+      cancelAnimationFrame(pendingTap);
+      if (event.detail > 0 && (suppressPointerClick || handledTap?.contains(event.target))) {
         event.preventDefault();
-        const rect = dock.getBoundingClientRect();
-        moveTo(rect.left + step[0], rect.top + step[1]);
-        save();
-      });
-    }
+        event.stopImmediatePropagation();
+      }
+    }, true);
+
+    dock.addEventListener('keydown', event => {
+      const step = nudge[event.key];
+      if (!step || (event.target !== trigger && event.target !== panelToggle)) return;
+      event.preventDefault();
+      const rect = dock.getBoundingClientRect();
+      moveTo(rect.left + step[0], rect.top + step[1]);
+      save();
+    });
 
     new ResizeObserver(place).observe(dock);
     window.addEventListener('resize', place);
@@ -144,51 +185,6 @@
     viewport?.addEventListener('scroll', place);
     restorePosition();
     return place;
-  }
-
-  function enableTouchActivation() {
-    let tap;
-    let pending;
-    let handled;
-    function nearTap(event) {
-      return Math.hypot(event.clientX - tap.x, event.clientY - tap.y) < 10;
-    }
-
-    dock.addEventListener('pointerdown', event => {
-      cancelAnimationFrame(pending);
-      handled = tap = undefined;
-      const control = event.target.closest('button, summary');
-      if (event.pointerType === 'touch' && event.isPrimary && control &&
-          !control.matches('.gallery-commentary__grip, :disabled')) {
-        tap = { id: event.pointerId, control, x: event.clientX, y: event.clientY };
-      }
-    });
-    dock.addEventListener('pointermove', event => {
-      if (tap?.id === event.pointerId && !nearTap(event)) tap = undefined;
-    });
-    dock.addEventListener('pointercancel', event => {
-      if (tap?.id === event.pointerId) tap = undefined;
-    });
-    dock.addEventListener('pointerup', event => {
-      if (tap?.id !== event.pointerId) return;
-      const { control } = tap;
-      const inside = nearTap(event) && control.contains(document.elementFromPoint(event.clientX, event.clientY));
-      tap = undefined;
-      if (!inside) return;
-      // Touch browsers can omit the click immediately after a drag.
-      pending = requestAnimationFrame(() => {
-        if (!control.getClientRects().length) return;
-        handled = control;
-        control.click();
-      });
-    });
-    dock.addEventListener('click', event => {
-      cancelAnimationFrame(pending);
-      if (event.detail > 0 && handled?.contains(event.target)) {
-        event.preventDefault();
-        event.stopImmediatePropagation();
-      }
-    }, true);
   }
 
   function visitState() {
@@ -274,7 +270,7 @@
     questions.hidden = choices.length === 0;
     back.hidden = history.length < 2;
     restart.hidden = history.length < 3;
-    note.parentElement.scrollTop = 0;
+    panelBody.scrollTop = 0;
     placeDock();
     if (moveFocus) note.focus({ preventScroll: true });
   }
@@ -292,7 +288,7 @@
     } else {
       showQuestionList(prompts);
     }
-    heading.focus({ preventScroll: true });
+    (panelToggle ?? heading).focus({ preventScroll: true });
   }
 
   async function start() {
@@ -413,7 +409,7 @@
       conversation.history.length = 1;
       showTurn();
     });
-    panel.querySelector('.gallery-commentary__close').addEventListener('click', collapse);
+    (panelToggle ?? panel.querySelector('.gallery-commentary__close'))?.addEventListener('click', collapse);
     function dismiss() {
       const focusTarget = items[currentImage()]?.link ?? restore;
       remember('dismissed');
@@ -444,7 +440,6 @@
     });
     document.addEventListener('visibilitychange', schedulePreview);
     document.addEventListener('close', schedulePreview, true);
-    enableTouchActivation();
     if (performance.getEntriesByType('navigation')[0]?.type === 'reload' && visitState() === 'dismissed') {
       remember('seen');
     }
