@@ -1,22 +1,33 @@
 {% if include.restore %}
   <button class="gallery-commentary-restore" type="button" aria-controls="gallery-commentary-panel" hidden>Behind the Work</button>
 {% else %}
-  <aside class="gallery-commentary" aria-label="Gallery commentary" hidden
-    data-commentary="{{ include.data | jsonify | escape }}" data-voice="{{ include.voice | escape }}">
-    <button class="gallery-commentary__trigger" type="button" aria-controls="gallery-commentary-panel"
-      aria-expanded="false">Behind the Work</button>
+  {% assign show_dialogue = false %}
+  {% if include.voice == 'studio' or include.page_context %}{% assign show_dialogue = true %}{% endif %}
+  <aside class="gallery-commentary" aria-label="Behind the Work" hidden
+    data-commentary="{{ include.data | jsonify | escape }}" data-voice="{{ include.voice | escape }}"
+    {% if show_dialogue %}data-dialogue{% endif %}
+    {% if include.page_context %}data-commentary-page="{{ include.page_context | escape }}"{% endif %}
+    {% if include.about %}data-commentary-about="{{ include.about | jsonify | escape }}"{% endif %}>
+    <div class="gallery-commentary__launcher">
+      <button class="gallery-commentary__grip" type="button" title="Drag to move" aria-label="Move Behind the Work"
+        aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown"></button>
+      <button class="gallery-commentary__trigger" type="button" aria-controls="gallery-commentary-panel"
+        aria-expanded="false">Behind the Work</button>
+    </div>
     <section class="gallery-commentary__panel" id="gallery-commentary-panel" aria-labelledby="gallery-commentary-title" hidden>
       <header class="gallery-commentary__header">
+        <button class="gallery-commentary__grip" type="button" title="Drag to move" aria-label="Move Behind the Work"
+          aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown"></button>
         <h2 id="gallery-commentary-title" tabindex="-1">Behind the Work</h2>
         <button class="gallery-commentary__close" type="button" aria-label="Close Behind the Work">×</button>
       </header>
       <div class="gallery-commentary__body">
         <p class="gallery-commentary__subject"></p>
-        <p class="gallery-commentary__note"{% if include.voice == 'studio' %} tabindex="-1"{% endif %}></p>
+        <p class="gallery-commentary__note"{% if show_dialogue %} tabindex="-1"{% endif %}></p>
         <div class="gallery-commentary__questions" hidden></div>
         <div class="gallery-commentary__actions">
-          <button class="gallery-commentary__explore" type="button">{% if include.voice == 'studio' %}Ask about the work{% else %}Explore questions{% endif %}</button>
-          {% if include.voice == 'studio' %}
+          <button class="gallery-commentary__explore" type="button">{% if show_dialogue %}Ask about the work{% else %}Explore questions{% endif %}</button>
+          {% if show_dialogue %}
             <button class="gallery-commentary__back" type="button" hidden>Back</button>
             <button class="gallery-commentary__restart" type="button" hidden>Start over</button>
           {% endif %}

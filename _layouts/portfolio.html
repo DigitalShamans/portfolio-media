@@ -32,7 +32,7 @@
   {% unless page.portfolio == 'personal' %}
     <link rel="stylesheet" href="{{ '/assets/about.css' | relative_url }}?v=6">
     <link rel="stylesheet" href="{{ '/assets/home-sections.css' | relative_url }}?v=3">
-    <script src="{{ '/assets/home-sections.js' | relative_url }}?v=2" defer></script>
+    <script src="{{ '/assets/home-sections.js' | relative_url }}?v=3" defer></script>
   {% endunless %}
   {% if site.data.portfolio_gallery_preloads and page.font_preview == nil %}
     <script src="{{ '/assets/portfolio-preload.js' | relative_url }}?v=5" defer></script>
@@ -45,6 +45,7 @@
     {% endif %}
   {% endif %}
   {% include personal-typography.html %}
+  {% if page.commentary %}{% include page-commentary.html part='head' %}{% endif %}
 </head>
 <body class="portfolio-page{% unless page.portfolio == 'personal' %} portfolio-home{% endunless %}">
   {% include site-header.html %}
@@ -129,6 +130,7 @@
     {% endunless %}
   </main>
   {% include copyright-footer.html owner=copyright_owner %}
+  {% if page.commentary %}{% include page-commentary.html %}{% endif %}
 </body>
 </html>
 

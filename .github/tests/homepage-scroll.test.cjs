@@ -52,16 +52,18 @@ test('the homepage underline follows the active section and measures wrapped lin
   const handlers = new Map();
   const frames = [];
   const position = new Map();
+  const sections = [];
   let aboutTop = 850;
-  const link = (left, bottom, width) => ({
+  const link = (homeLink, left, bottom, width) => ({
+    dataset: { homeLink },
     rect: { left, bottom, width },
     current: null,
     getBoundingClientRect() { return this.rect; },
     setAttribute(name, value) { if (name === 'aria-current') this.current = value; },
     removeAttribute(name) { if (name === 'aria-current') this.current = null; }
   });
-  const portfolioLink = link(100, 70, 68);
-  const aboutLink = link(187, 70, 60);
+  const portfolioLink = link('portfolio', 100, 70, 68);
+  const aboutLink = link('about', 187, 70, 60);
   const nav = {
     style: { setProperty: (name, value) => position.set(name, value) },
     setAttribute(name) { assert.equal(name, 'data-home-indicator'); },
@@ -72,14 +74,18 @@ test('the homepage underline follows the active section and measures wrapped lin
   const header = { querySelector: () => nav, getBoundingClientRect: () => ({ height: 80 }) };
   const document = {
     documentElement: { style: { setProperty() {} } },
-    querySelector: selector => selector.endsWith('#about-us') ? about : header
+    querySelector: selector => selector.endsWith('#about-us') ? about : header,
+    dispatchEvent(event) {
+      assert.equal(event.type, 'portfolio-sectionchange');
+      sections.push(event.detail);
+    }
   };
   const window = {
     innerHeight: 800,
     addEventListener: (event, listener) => handlers.set(event, listener),
     matchMedia: () => ({ matches: false })
   };
-  vm.runInNewContext(home, { document, window, requestAnimationFrame: fn => frames.push(fn) });
+  vm.runInNewContext(home, { document, window, CustomEvent, requestAnimationFrame: fn => frames.push(fn) });
   const draw = () => frames.shift()();
   const underline = () => ['x', 'y', 'width'].map(key => position.get('--home-indicator-' + key));
 
@@ -105,6 +111,7 @@ test('the homepage underline follows the active section and measures wrapped lin
   assert.deepEqual(underline(), ['0px', '30px', '68']);
   assert.equal(portfolioLink.current, 'location');
   assert.equal(aboutLink.current, null);
+  assert.deepEqual(sections, ['portfolio', 'about', 'portfolio']);
 });
 
 

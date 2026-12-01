@@ -3,6 +3,7 @@ layout: none
 portfolio: personal
 title: Resume
 permalink: /artur/resume/
+commentary: resume
 seo_title: "Resume & Career Timeline | Artur Perzyna"
 seo_description: "Artur Perzyna's career in game art, from his first steps in CG in 2004 through game art and art direction."
 seo_image: hb-airplanes
@@ -21,6 +22,7 @@ redirect_from:
   <link rel="stylesheet" href="{{ '/assets/career-timeline.css' | relative_url }}?v=47">
   {% include personal-typography.html %}
   {% include career-timeline-scripts.html %}
+  {% include page-commentary.html part='head' %}
 </head>
 <body class="career-page">
   <div class="career-viewport" aria-hidden="true"></div>
@@ -88,5 +90,6 @@ redirect_from:
     <form method="dialog"><button class="career-details-close" type="submit">Close</button></form>
     <img data-career-image-full alt="">
   </dialog>
+  {% include page-commentary.html %}
 </body>
 </html>

@@ -1,0 +1,310 @@
+{
+  "home": {
+    "studio": {
+      "label": "Studio portfolio",
+      "note": "Here’s work our team has done across game environments, assets and concept art. I can help you find an example or explain our part in it.",
+      "dialogue": {
+        "start": {
+          "choices": [
+            {
+              "label": "Where should I start?",
+              "to": "start_here"
+            },
+            {
+              "label": "What did you do on Hard Bullet?",
+              "to": "hard_bullet"
+            }
+          ]
+        },
+        "start_here": {
+          "reply": "Start with Egypt or Atrium for environment art. Browse Props and Vegetation for asset work, or Carve Snowboarding VR for concept design.",
+          "choices": [
+            {
+              "label": "What went into the Hard Bullet arenas?",
+              "to": "hard_bullet"
+            },
+            {
+              "label": "How do I find the credits?",
+              "to": "credits"
+            }
+          ]
+        },
+        "hard_bullet": {
+          "reply": "GexagonVR provided the level design. We developed environment art in Unity, including set dressing, asset integration, baked lighting and optimisation.",
+          "choices": [
+            {
+              "label": "How do I see the technical work?",
+              "to": "technical"
+            },
+            {
+              "label": "Show me where to start.",
+              "to": "start_here"
+            }
+          ]
+        },
+        "technical": {
+          "reply": "Look for the wireframe and checker comparisons in Egypt or the profiling and lighting views in Atrium. Open Behind the Work in a gallery for details about that project.",
+          "choices": [
+            {
+              "label": "Who worked on each project?",
+              "to": "credits"
+            },
+            {
+              "label": "Tell me about Hard Bullet again.",
+              "to": "hard_bullet"
+            }
+          ]
+        },
+        "credits": {
+          "reply": "Open a gallery and ask about its contribution. The answers explain how the work was divided between our team, the client and other credited artists.",
+          "choices": [
+            {
+              "label": "Where can I start browsing?",
+              "to": "start_here"
+            }
+          ]
+        }
+      }
+    },
+    "personal": {
+      "label": "Personal portfolio",
+      "note": "This portfolio brings together environment art from my time on game teams and projects I’ve led. Ask where to start or how my role changed.",
+      "dialogue": {
+        "start": {
+          "choices": [
+            {
+              "label": "Where should I start?",
+              "to": "start_here"
+            },
+            {
+              "label": "What roles have you worked in?",
+              "to": "roles"
+            }
+          ]
+        },
+        "start_here": {
+          "reply": "Hard Bullet shows the recent environment work I led with Digital Shamans. Strange Brigade and Sniper Elite 4 show environment work from my time at Rebellion.",
+          "choices": [
+            {
+              "label": "What did you lead on Hard Bullet?",
+              "to": "hard_bullet"
+            },
+            {
+              "label": "Where can I see the career timeline?",
+              "to": "timeline"
+            }
+          ]
+        },
+        "roles": {
+          "reply": "I’ve worked as a 3D artist and environment artist, led environment teams and directed art. The scope varies by project, and the galleries explain the relevant contribution.",
+          "choices": [
+            {
+              "label": "What did you lead on Hard Bullet?",
+              "to": "hard_bullet"
+            },
+            {
+              "label": "Where can I see the career timeline?",
+              "to": "timeline"
+            }
+          ]
+        },
+        "hard_bullet": {
+          "reply": "I led the environment art work at Digital Shamans on the GexagonVR collaboration, working with the team as the arenas came together in Unity.",
+          "choices": [
+            {
+              "label": "Which galleries should I look at?",
+              "to": "start_here"
+            },
+            {
+              "label": "What other roles have you worked in?",
+              "to": "roles"
+            }
+          ]
+        },
+        "timeline": {
+          "reply": "Open Resume in the navigation. The timeline connects my roles and teams to selected projects and galleries.",
+          "choices": [
+            {
+              "label": "Which galleries should I look at?",
+              "to": "start_here"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "about": {
+    "studio": {
+      "label": "About Digital Shamans",
+      "note": "We help game teams build environments and assets and get the art working in the engine. Ask what we deliver or where we fit into production.",
+      "dialogue": {
+        "start": {
+          "choices": [
+            {
+              "label": "What can you take on?",
+              "to": "services"
+            },
+            {
+              "label": "How do you work with a game team?",
+              "to": "collaboration"
+            }
+          ]
+        },
+        "services": {
+          "reply": "Our work covers concept design, environment and level art, and game-ready assets. We can also support in-engine integration, optimisation and art pipeline setup.",
+          "choices": [
+            {
+              "label": "Which engines and platforms?",
+              "to": "engines"
+            },
+            {
+              "label": "How do you join an existing project?",
+              "to": "collaboration"
+            }
+          ]
+        },
+        "collaboration": {
+          "reply": "We work alongside the client’s team and fit the work to their level design, art direction and production targets. The scope can run from a single asset to a dressed and integrated environment.",
+          "choices": [
+            {
+              "label": "What can you take on?",
+              "to": "services"
+            },
+            {
+              "label": "Where can we discuss a project?",
+              "to": "contact"
+            }
+          ]
+        },
+        "engines": {
+          "reply": "Our portfolio includes Unity and Unreal work, alongside projects using Frostbite and proprietary engines. We’ve worked across PC, consoles, mobile and VR.",
+          "choices": [
+            {
+              "label": "How do you join an existing project?",
+              "to": "collaboration"
+            },
+            {
+              "label": "Where can we discuss a project?",
+              "to": "contact"
+            }
+          ]
+        },
+        "contact": {
+          "reply": "Use Contact Us on this page to get in touch with the studio. The portfolio gives examples of the work we can discuss.",
+          "choices": [
+            {
+              "label": "Remind me what you deliver.",
+              "to": "services"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "resume": {
+    "personal": {
+      "label": "Career timeline",
+      "note": "This timeline follows my work as a 3D and environment artist through to leading environment teams and directing art. Ask about a project or a role.",
+      "dialogue": {
+        "start": {
+          "choices": [
+            {
+              "label": "What do you do now?",
+              "to": "current"
+            },
+            {
+              "label": "Which earlier projects can I see?",
+              "to": "earlier"
+            }
+          ]
+        },
+        "current": {
+          "reply": "My recent work includes leading Digital Shamans’ environment art on Hard Bullet. I coordinated the team and reviewed the arenas as they came together in Unity.",
+          "choices": [
+            {
+              "label": "Where did you direct art?",
+              "to": "direction"
+            },
+            {
+              "label": "Which earlier projects can I see?",
+              "to": "earlier"
+            }
+          ]
+        },
+        "earlier": {
+          "reply": "At Rebellion I worked on Sniper Elite 4, Battlezone VR and Strange Brigade as an environment artist. I later worked on Phantom: Covert Ops at nDreams.",
+          "choices": [
+            {
+              "label": "Where did you direct art?",
+              "to": "direction"
+            },
+            {
+              "label": "How do I open the artwork?",
+              "to": "galleries"
+            }
+          ]
+        },
+        "direction": {
+          "reply": "I was the art director on our Carve Snowboarding VR concept work. On Couch Heroes, my roles included environment art lead and creative art direction.",
+          "choices": [
+            {
+              "label": "What do you do now?",
+              "to": "current"
+            },
+            {
+              "label": "How do I open the artwork?",
+              "to": "galleries"
+            }
+          ]
+        },
+        "galleries": {
+          "reply": "The project images in the timeline lead to the relevant galleries. Open Behind the Work in a gallery for a closer look at my contribution there.",
+          "choices": [
+            {
+              "label": "Which earlier projects can I see?",
+              "to": "earlier"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "jobs": {
+    "studio": {
+      "label": "Jobs at Digital Shamans",
+      "note": "This is where we share opportunities to work with Digital Shamans. Ask about the studio’s work or how to read a listing.",
+      "dialogue": {
+        "start": {
+          "choices": [
+            {
+              "label": "How do I apply for a role?",
+              "to": "listing"
+            },
+            {
+              "label": "Where can I see the studio’s work?",
+              "to": "work"
+            }
+          ]
+        },
+        "listing": {
+          "reply": "Open the listing for the role you’re interested in and follow its application instructions. The listing gives the requirements for that opportunity.",
+          "choices": [
+            {
+              "label": "Where can I see the studio’s work?",
+              "to": "work"
+            }
+          ]
+        },
+        "work": {
+          "reply": "The portfolio includes environment art, game-ready 3D assets and concept art, with examples of in-engine work and technical breakdowns.",
+          "choices": [
+            {
+              "label": "How do I apply for a role?",
+              "to": "listing"
+            }
+          ]
+        }
+      }
+    }
+  }
+}
