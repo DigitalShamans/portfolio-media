@@ -392,6 +392,30 @@ function setupClassicGalleryScroll() {
     });
   }
 
+  function mountGalleryHome() {
+    const link = document.querySelector('.gallery-home');
+    const brand = document.querySelector('.site-brand');
+    if (!link || !brand) return;
+
+    let brandVisible = true;
+    function positionLink() {
+      const gutter = galleryContent.getBoundingClientRect().left;
+      link.style.setProperty('--gallery-home-gutter', gutter + 'px');
+      const hide = gutter < 72 && brandVisible;
+      if (hide && document.activeElement === link) brand.focus({ preventScroll: true });
+      link.hidden = hide;
+    }
+
+    positionLink();
+    window.addEventListener('resize', positionLink);
+    new ResizeObserver(positionLink).observe(galleryContent);
+    new IntersectionObserver(([entry]) => {
+      brandVisible = entry.isIntersecting;
+      positionLink();
+    }).observe(brand);
+  }
+
+  mountGalleryHome();
   mountBackToTop();
   if (gallery.hasAttribute('data-native-gallery-scroll')) {
     galleryDiagnostics?.state('gallery-wheel', 'Native wheel scrolling', 'This gallery uses native scrolling.');

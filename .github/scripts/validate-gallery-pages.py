@@ -25,6 +25,8 @@ class GalleryPage(HTMLParser):
         self.values = {"title": [], "h1": [], "description": []}
         self.descriptions = {}
         self.card_tooltips = []
+        self.brand_links = []
+        self.home_links = []
         self.active = None
         self.active_tag = None
         self.gallery_labels = []
@@ -33,9 +35,16 @@ class GalleryPage(HTMLParser):
         self.has_password_gate = False
         self.feed(html)
         self.close()
+        self.has_matching_home_link = (len(self.home_links) == 1 and bool(self.home_links[0])
+                                       and self.home_links == self.brand_links)
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        classes = (attrs.get("class") or "").split()
+        if tag == "a" and "site-brand" in classes:
+            self.brand_links.append(attrs.get("href"))
+        if tag == "a" and "gallery-home" in classes:
+            self.home_links.append(attrs.get("href"))
         if tag in {"title", "h1"} or tag == "p" and "description" in (attrs.get("class") or "").split():
             self.active = "description" if tag == "p" else tag
             self.active_tag = tag
@@ -120,6 +129,8 @@ def main(site):
                     raise ValueError(f"browser title {titles!r} must match visible heading {headings!r}")
                 if page.gallery_labels != headings:
                     raise ValueError(f"gallery accessible name {page.gallery_labels!r} must match heading {headings!r}")
+                if not page.has_matching_home_link:
+                    raise ValueError("gallery home shortcut must link to the same homepage as the logo")
                 if page.noindex:
                     raise ValueError(f"public gallery has a noindex directive for {', '.join(sorted(page.noindex))}")
                 if page.has_password_gate:
@@ -164,6 +175,8 @@ def main(site):
     for folder in PROTECTED_GALLERIES:
         try:
             page = GalleryPage((site / folder / "index.html").read_text(encoding="utf-8"))
+            if not page.has_matching_home_link:
+                raise ValueError("gallery home shortcut must link to the same homepage as the logo")
             if "robots" not in page.noindex or f"/{folder}/" in sitemap_paths or not page.has_password_gate:
                 raise ValueError("protected gallery must use a password gate and noindex and stay out of the sitemap")
         except (OSError, ValueError) as error:
