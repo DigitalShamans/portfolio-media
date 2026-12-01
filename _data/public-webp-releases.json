@@ -1,5 +1,5 @@
 {
-  "media_revision": "48cdb2f0c1d35ba5274349386b8993cf8e5db7d7",
+  "media_revision": "385205bbb85cf04953eba96cf49a1b4dc50260d8",
   "releases": {
     "battlezone-vr": {
       "digital-shamans-artur-perzyna-battlezone-cg3d-1.jpg": "ab03b25cc342a8346be122253f71fed0fdca41a3",
@@ -81,6 +81,32 @@
       "digital-shamans-digital-shamans-sm-pontoon-jack-01.jpg": "7406f4fe8036ebd13f8b087dd410e70843ee903d",
       "digital-shamans-digital-shamans-sm-warehouse-boat-hoist.jpg": "7406f4fe8036ebd13f8b087dd410e70843ee903d"
     },
+    "sniper-elite-4": {
+      "digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-043-impr-srgb.jpg": "385205bbb85cf04953eba96cf49a1b4dc50260d8",
+      "digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-046-impr-srgb.jpg": "385205bbb85cf04953eba96cf49a1b4dc50260d8",
+      "digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-050-impr-srgb.jpg": "385205bbb85cf04953eba96cf49a1b4dc50260d8",
+      "digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-051-impr-srgb.jpg": "385205bbb85cf04953eba96cf49a1b4dc50260d8",
+      "digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-053-impr-srgb.jpg": "385205bbb85cf04953eba96cf49a1b4dc50260d8",
+      "digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-058-impr-srgb.jpg": "385205bbb85cf04953eba96cf49a1b4dc50260d8",
+      "digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-059-impr-srgb.jpg": "385205bbb85cf04953eba96cf49a1b4dc50260d8",
+      "digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-060-impr-srgb.jpg": "385205bbb85cf04953eba96cf49a1b4dc50260d8",
+      "digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-068-impr-srgb.jpg": "385205bbb85cf04953eba96cf49a1b4dc50260d8",
+      "digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-069b-impr-srgb.jpg": "385205bbb85cf04953eba96cf49a1b4dc50260d8",
+      "digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-071-impr-srgb.jpg": "385205bbb85cf04953eba96cf49a1b4dc50260d8",
+      "digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-072-impr-srgb.jpg": "385205bbb85cf04953eba96cf49a1b4dc50260d8",
+      "digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-072b-impr-srgb.jpg": "385205bbb85cf04953eba96cf49a1b4dc50260d8",
+      "digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-073-impr02-srgb.jpg": "385205bbb85cf04953eba96cf49a1b4dc50260d8",
+      "digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-077-impr-srgb.jpg": "385205bbb85cf04953eba96cf49a1b4dc50260d8",
+      "digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-083-impr-srgb.jpg": "385205bbb85cf04953eba96cf49a1b4dc50260d8",
+      "digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-084-impr-srgb.jpg": "385205bbb85cf04953eba96cf49a1b4dc50260d8",
+      "digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-084a-impr-srgb.jpg": "385205bbb85cf04953eba96cf49a1b4dc50260d8",
+      "digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-086-impr-srgb02.jpg": "385205bbb85cf04953eba96cf49a1b4dc50260d8",
+      "digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-090-impr-srgb.jpg": "385205bbb85cf04953eba96cf49a1b4dc50260d8",
+      "digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-094-impr-srgb03.jpg": "385205bbb85cf04953eba96cf49a1b4dc50260d8",
+      "digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-200-impr-srgb.jpg": "385205bbb85cf04953eba96cf49a1b4dc50260d8",
+      "digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-202-impr-srgb.jpg": "385205bbb85cf04953eba96cf49a1b4dc50260d8",
+      "digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-84b-impr-srgb.jpg": "385205bbb85cf04953eba96cf49a1b4dc50260d8"
+    },
     "stylised-artworks": {
       "Presentation-SP-Front.jpg": "48cdb2f0c1d35ba5274349386b8993cf8e5db7d7",
       "the-digital-shaman-artur-perzyna-battlezone-presentation-a00b-impr2-denoised-m.jpg": "ab03b25cc342a8346be122253f71fed0fdca41a3",
@@ -104,6 +130,9 @@
       "digital-shamans-ds-supertrampers-survisland-prototype-d-12.jpg": "bb39ab23e2dc339c8ca04c83534e429c9fcc47c2"
     },
     "vegetation": {
+      "digital-shamans-digital-shamans-sniper-elite4-environment01.jpg": "385205bbb85cf04953eba96cf49a1b4dc50260d8",
+      "digital-shamans-digital-shamans-sniper-elite4-environment02.jpg": "385205bbb85cf04953eba96cf49a1b4dc50260d8",
+      "digital-shamans-digital-shamans-sniper-elite4-environment03.jpg": "385205bbb85cf04953eba96cf49a1b4dc50260d8",
       "digital-shamans-unreal4-phantom-environments-05-srgb.jpg": "138c35d70fbb16f810ae7a0016f992554fa29b0d",
       "digital-shamans-unreal4-phantom-environments-08b-srgb.jpg": "138c35d70fbb16f810ae7a0016f992554fa29b0d",
       "digital-shamans-unreal4-phantom-environments-10-srgb.jpg": "138c35d70fbb16f810ae7a0016f992554fa29b0d",
