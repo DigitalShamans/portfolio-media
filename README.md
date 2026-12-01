@@ -23,6 +23,12 @@ Adding new originals or replacing image bytes uses the media publication workflo
 
 `gallery.json` can carry `artworkIds` in the same order as the primary, comparison and additional images. Each ID is a unique, nonzero lowercase UUID within the gallery. Use `null` for an image without an ID. In `gallery-embeds.json`, `beforeArtworkId` and `afterArtworkId` follow those artwork IDs through renames and comparison edits. Filename anchors still work for existing galleries. If an ID is present for one side, that side uses the ID. An excluded artwork can still be referenced as an anchor.
 
+## Edit Behind the Work
+
+Edit `_data/gallery_commentary.json` by gallery folder. The `studio` and `personal` entries each contain a project note and its questions and answers. Add an entry under `artworks` for an image or comparison with its own commentary.
+
+Use the artwork’s `artworkId` from `gallery.json` when available. Use `image` with the original filename for artwork awaiting an ID. Replace the filename anchor with the assigned ID so the note follows the artwork through later renames and reordering.
+
 ## Publish gallery image updates
 
 Push a replacement JPG to the same approved path in the private media repository. The [private publishing workflow](https://github.com/DigitalShamans/portfolio-media-private#replace-an-existing-public-gallery-image) commits its matching 1440p WebP and the original revision here, then dispatches the Pages workflow. Pages validates and publishes that commit. The private workflow checks the deployed revision before recording success.

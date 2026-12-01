@@ -1,0 +1,814 @@
+{
+  "hb-egypt": {
+    "studio": {
+      "note": "We worked on the environment art for Hard Bullet’s Egyptian arena, from its stone architecture to the dressed interiors.",
+      "questions": [
+        {
+          "question": "How was the work divided?",
+          "answer": "GexagonVR developed Hard Bullet and provided the level design. Digital Shamans contributed the environment art for the arena."
+        },
+        {
+          "question": "What did the VR target change?",
+          "answer": "The arenas had to run on Quest 3, so we used baked lighting and paid close attention to the cost of the scene and its assets."
+        }
+      ]
+    },
+    "personal": {
+      "note": "I led Digital Shamans’ environment art work on Hard Bullet. This is our team’s Egyptian arena.",
+      "questions": [
+        {
+          "question": "What was your role on Hard Bullet?",
+          "answer": "I led the environment art work at Digital Shamans, coordinating the art team and reviewing the arenas as they came together in Unity."
+        },
+        {
+          "question": "What did the VR target change?",
+          "answer": "The arenas had to run on Quest 3, so we used baked lighting and paid close attention to the cost of the scene and its assets."
+        }
+      ]
+    },
+    "artworks": [
+      {
+        "image": "HB_Start_03.jpg",
+        "label": "Pyramid courtyard",
+        "studio": {
+          "note": "Look up between the stone columns and you’ll see the pyramid. We worked on the environment art for this arena.",
+          "questions": [
+            {
+              "question": "How was the work divided?",
+              "answer": "GexagonVR developed Hard Bullet and provided the level design. Digital Shamans contributed the environment art for the arena."
+            },
+            {
+              "question": "What do the other views show?",
+              "answer": "The wireframe exposes the mesh. The checker view shows the scale and consistency of the texture mapping across the surfaces."
+            }
+          ]
+        },
+        "personal": {
+          "note": "Look up between the columns for the pyramid. I led the Digital Shamans environment team on this arena.",
+          "questions": [
+            {
+              "question": "What was your role on Hard Bullet?",
+              "answer": "I led the environment art work at Digital Shamans, coordinating the art team and reviewing the arenas as they came together in Unity."
+            },
+            {
+              "question": "What do the other views show?",
+              "answer": "The wireframe exposes the mesh. The checker view shows the scale and consistency of the texture mapping across the surfaces."
+            }
+          ]
+        }
+      },
+      {
+        "image": "HB_Egypt_Room_A_02.jpg",
+        "label": "Temple interior",
+        "studio": {
+          "note": "See how much light comes through that opening in the ceiling? This interior shows the stonework and lighting together.",
+          "questions": [
+            {
+              "question": "What did your team contribute?",
+              "answer": "Digital Shamans worked on the arena’s environment art, including dressing the spaces, integrating assets and baking the lighting."
+            },
+            {
+              "question": "What do the other views show?",
+              "answer": "The wireframe exposes the mesh. The checker view shows the scale and consistency of the texture mapping across the surfaces."
+            }
+          ]
+        },
+        "personal": {
+          "note": "The ceiling opening stands out from the rest of the room. When I review an environment, I look at how the lighting helps the architecture read.",
+          "questions": [
+            {
+              "question": "What was your role on Hard Bullet?",
+              "answer": "I led the environment art work at Digital Shamans, coordinating the art team and reviewing the arenas as they came together in Unity."
+            },
+            {
+              "question": "What do the other views show?",
+              "answer": "The wireframe exposes the mesh. The checker view shows the scale and consistency of the texture mapping across the surfaces."
+            }
+          ]
+        }
+      },
+      {
+        "image": "HB_Egypt_Room_A_02_Wireframe.jpg",
+        "label": "Temple interior wireframe",
+        "studio": {
+          "note": "This is the same interior with the environment geometry exposed. Compare the columns and ceiling opening with the lit view.",
+          "questions": [
+            {
+              "question": "Why show the mesh?",
+              "answer": "The wireframe makes it easier to inspect the geometry that sits underneath the materials and lighting."
+            }
+          ]
+        },
+        "personal": {
+          "note": "Here you can inspect the geometry beneath our team’s temple interior. I show the wireframe alongside the lit view so you can compare them directly.",
+          "questions": [
+            {
+              "question": "What should I look for?",
+              "answer": "Follow the edges around the columns and the opening in the ceiling. The wireframe shows how those shapes are built."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "hb-helipad": {
+    "studio": {
+      "note": "We took GexagonVR’s Helipad greybox through set dressing, asset creation and integration, baked lighting, and optimisation.",
+      "questions": [
+        {
+          "question": "How was the work divided?",
+          "answer": "GexagonVR developed Hard Bullet and provided the level design. Digital Shamans contributed the environment art for the arena."
+        },
+        {
+          "question": "What did the VR target change?",
+          "answer": "The arenas had to run on Quest 3, so we used baked lighting and paid close attention to the cost of the scene and its assets."
+        }
+      ]
+    },
+    "personal": {
+      "note": "I led the Digital Shamans environment team on Helipad. These are the spaces we built out from GexagonVR’s greybox.",
+      "questions": [
+        {
+          "question": "What was your role on Hard Bullet?",
+          "answer": "I led the environment art work at Digital Shamans, coordinating the art team and reviewing the arenas as they came together in Unity."
+        },
+        {
+          "question": "What did the VR target change?",
+          "answer": "The arenas had to run on Quest 3, so we used baked lighting and paid close attention to the cost of the scene and its assets."
+        }
+      ]
+    },
+    "artworks": [
+      {
+        "image": "HelipadArena_06w_4k.jpg",
+        "label": "Marble corridor",
+        "studio": {
+          "note": "The doorway light picks out the dark marble panels. The materials, dressing and lighting here are part of our environment art pass.",
+          "questions": [
+            {
+              "question": "What did the client supply?",
+              "answer": "GexagonVR supplied the level design and greybox. We developed its environment art in Unity."
+            },
+            {
+              "question": "What did the VR target change?",
+              "answer": "The arenas had to run on Quest 3, so we used baked lighting and paid close attention to the cost of the scene and its assets."
+            }
+          ]
+        },
+        "personal": {
+          "note": "Notice the light strips cutting through the dark marble. This corridor is one of the spaces our team dressed and lit.",
+          "questions": [
+            {
+              "question": "What was your role on Hard Bullet?",
+              "answer": "I led the environment art work at Digital Shamans, coordinating the art team and reviewing the arenas as they came together in Unity."
+            },
+            {
+              "question": "What did the VR target change?",
+              "answer": "The arenas had to run on Quest 3, so we used baked lighting and paid close attention to the cost of the scene and its assets."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "hb-airplanes": {
+    "studio": {
+      "note": "We contributed environment art for Hard Bullet’s Airplanes gallery. Take a look down the passenger cabin and across its rows of blue seats.",
+      "questions": [
+        {
+          "question": "How was the work divided?",
+          "answer": "GexagonVR developed Hard Bullet and provided the level design. Digital Shamans contributed the environment art for the arena."
+        },
+        {
+          "question": "What do the other views show?",
+          "answer": "The wireframe exposes the mesh. The checker view shows the scale and consistency of the texture mapping across the surfaces."
+        }
+      ]
+    },
+    "personal": {
+      "note": "I led our Hard Bullet environment art team. These cabin images show the work in context, with technical views for comparison.",
+      "questions": [
+        {
+          "question": "What was your role on Hard Bullet?",
+          "answer": "I led the environment art work at Digital Shamans, coordinating the art team and reviewing the arenas as they came together in Unity."
+        },
+        {
+          "question": "What do the other views show?",
+          "answer": "The wireframe exposes the mesh. The checker view shows the scale and consistency of the texture mapping across the surfaces."
+        }
+      ]
+    }
+  },
+  "hb-barchurch": {
+    "studio": {
+      "note": "We worked on the environments for Bar & Church. Look for how the stone arches frame the chandelier-lit bar.",
+      "questions": [
+        {
+          "question": "How was the work divided?",
+          "answer": "GexagonVR developed Hard Bullet and provided the level design. Digital Shamans contributed the environment art for the arena."
+        },
+        {
+          "question": "What did the VR target change?",
+          "answer": "The arenas had to run on Quest 3, so we used baked lighting and paid close attention to the cost of the scene and its assets."
+        }
+      ]
+    },
+    "personal": {
+      "note": "I led our environment art team on this arena. The gallery shows both the finished vaulted interiors and some of the technical work behind them.",
+      "questions": [
+        {
+          "question": "What was your role on Hard Bullet?",
+          "answer": "I led the environment art work at Digital Shamans, coordinating the art team and reviewing the arenas as they came together in Unity."
+        },
+        {
+          "question": "What are the technical images showing?",
+          "answer": "The wireframe views show the environment mesh. The collider views show the simplified shapes the game uses for physical interaction."
+        }
+      ]
+    }
+  },
+  "hb-harbor": {
+    "studio": {
+      "note": "We worked on the Harbor arena’s environment art. The cranes and containers give you a sense of the scale we were working with.",
+      "questions": [
+        {
+          "question": "How was the work divided?",
+          "answer": "GexagonVR developed Hard Bullet and provided the level design. Digital Shamans contributed the environment art for the arena."
+        },
+        {
+          "question": "What did the VR target change?",
+          "answer": "The arenas had to run on Quest 3, so we used baked lighting and paid close attention to the cost of the scene and its assets."
+        }
+      ]
+    },
+    "personal": {
+      "note": "I led the environment art team behind Harbor. Look past the containers to see how the cranes and the sunset shape the wider view.",
+      "questions": [
+        {
+          "question": "What was your role on Hard Bullet?",
+          "answer": "I led the environment art work at Digital Shamans, coordinating the art team and reviewing the arenas as they came together in Unity."
+        },
+        {
+          "question": "What did the VR target change?",
+          "answer": "The arenas had to run on Quest 3, so we used baked lighting and paid close attention to the cost of the scene and its assets."
+        }
+      ]
+    }
+  },
+  "hb-atrium": {
+    "studio": {
+      "note": "We worked on the Atrium’s environment art, from the cyan-lit reception area to the offices and connecting spaces.",
+      "questions": [
+        {
+          "question": "How was the work divided?",
+          "answer": "GexagonVR developed Hard Bullet and provided the level design. Digital Shamans contributed the environment art for the arena."
+        },
+        {
+          "question": "What did the VR target change?",
+          "answer": "The arenas had to run on Quest 3, so we used baked lighting and paid close attention to the cost of the scene and its assets."
+        }
+      ]
+    },
+    "personal": {
+      "note": "I led the Digital Shamans environment team on Atrium. This gallery includes both the finished rooms and views of how they were put together.",
+      "questions": [
+        {
+          "question": "What was your role on Hard Bullet?",
+          "answer": "I led the environment art work at Digital Shamans, coordinating the art team and reviewing the arenas as they came together in Unity."
+        },
+        {
+          "question": "What did the VR target change?",
+          "answer": "The arenas had to run on Quest 3, so we used baked lighting and paid close attention to the cost of the scene and its assets."
+        }
+      ]
+    },
+    "artworks": [
+      {
+        "image": "Hall_00_4k_Logos.jpg",
+        "label": "Atrium production overview",
+        "studio": {
+          "note": "This overview puts the finished reception beside some of the technical work behind it. We built and profiled the environment for Quest 3.",
+          "questions": [
+            {
+              "question": "What are the panels around the render?",
+              "answer": "They show production views and profiling from the arena, including its mesh and lighting setup."
+            },
+            {
+              "question": "What did the VR target change?",
+              "answer": "The arenas had to run on Quest 3, so we used baked lighting and paid close attention to the cost of the scene and its assets."
+            }
+          ]
+        },
+        "personal": {
+          "note": "I’ve included the production views alongside the render so you can see what our environment team was checking on Quest 3.",
+          "questions": [
+            {
+              "question": "What was your role on Hard Bullet?",
+              "answer": "I led the environment art work at Digital Shamans, coordinating the art team and reviewing the arenas as they came together in Unity."
+            },
+            {
+              "question": "Why include the profiling view?",
+              "answer": "It shows the performance side of the environment art work alongside the visual result."
+            }
+          ]
+        }
+      },
+      {
+        "image": "Hall_Atrium_Ground_01_4k_Logos.jpg",
+        "label": "Atrium reception",
+        "studio": {
+          "note": "See the cyan light across the floor in front of the curved desk? This is the reception area our environment team worked on.",
+          "questions": [
+            {
+              "question": "Which part of the level is this?",
+              "answer": "It’s the ground-floor reception. Other shots in the gallery show the same atrium from the upper walkway and surrounding rooms."
+            },
+            {
+              "question": "How was the work divided?",
+              "answer": "GexagonVR developed Hard Bullet and provided the level design. Digital Shamans contributed the environment art for the arena."
+            }
+          ]
+        },
+        "personal": {
+          "note": "The curved desk is a good reference point as you move through these shots. I led the team that brought the Atrium’s rooms together.",
+          "questions": [
+            {
+              "question": "What was your role on Hard Bullet?",
+              "answer": "I led the environment art work at Digital Shamans, coordinating the art team and reviewing the arenas as they came together in Unity."
+            },
+            {
+              "question": "Which part am I looking at?",
+              "answer": "This is the ground-floor reception. The upper-walkway views give you another angle on the same space."
+            }
+          ]
+        }
+      },
+      {
+        "image": "Hall_Technical_Wireframe_01_4k_Logos.jpg",
+        "label": "Atrium wireframe",
+        "studio": {
+          "note": "Here’s a look at the geometry beneath the finished room. The wireframe makes the curved walkway and the floor mesh easier to inspect.",
+          "questions": [
+            {
+              "question": "Why include a wireframe?",
+              "answer": "It lets you check how the space was built alongside the screenshots of the materials and lighting."
+            }
+          ]
+        },
+        "personal": {
+          "note": "I’ve included a wireframe so you can inspect the geometry behind the finished room. Look especially at the curved walkway.",
+          "questions": [
+            {
+              "question": "What was your role on Hard Bullet?",
+              "answer": "I led the environment art work at Digital Shamans, coordinating the art team and reviewing the arenas as they came together in Unity."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "hb-spybase": {
+    "studio": {
+      "note": "We contributed environment art to Spy Base. These work-in-progress views show the industrial rooms and the red-lit wind tunnel.",
+      "questions": [
+        {
+          "question": "How was the work divided?",
+          "answer": "GexagonVR developed Hard Bullet and provided the level design. Digital Shamans contributed the environment art for the arena."
+        },
+        {
+          "question": "What did the VR target change?",
+          "answer": "The arenas had to run on Quest 3, so we used baked lighting and paid close attention to the cost of the scene and its assets."
+        }
+      ]
+    },
+    "personal": {
+      "note": "I led our environment art team on Hard Bullet. These Spy Base images show the industrial interiors during production.",
+      "questions": [
+        {
+          "question": "What was your role on Hard Bullet?",
+          "answer": "I led the environment art work at Digital Shamans, coordinating the art team and reviewing the arenas as they came together in Unity."
+        },
+        {
+          "question": "Are these final screenshots?",
+          "answer": "This gallery includes work-in-progress views. They show the lighting and spaces at the stage captured here."
+        }
+      ]
+    }
+  },
+  "hb-rzstart": {
+    "studio": {
+      "note": "We contributed environment art for RZ Start in Hard Bullet.",
+      "questions": [
+        {
+          "question": "How was the work divided?",
+          "answer": "GexagonVR developed Hard Bullet and provided the level design. Digital Shamans contributed the environment art for the arena."
+        }
+      ]
+    },
+    "personal": {
+      "note": "I led Digital Shamans’ environment art work on Hard Bullet. This gallery shows our team’s work on RZ Start.",
+      "questions": [
+        {
+          "question": "What was your role on Hard Bullet?",
+          "answer": "I led the environment art work at Digital Shamans, coordinating the art team and reviewing the arenas as they came together in Unity."
+        }
+      ]
+    }
+  },
+  "nfs-unbound": {
+    "studio": {
+      "note": "These are frames from the Need for Speed Unbound reveal trailer. We’re sharing them as part of Artur’s portfolio of 3D art work.",
+      "questions": [
+        {
+          "question": "Who was Artur working with?",
+          "answer": "Artur was a 3D artist at Realtime UK on the reveal trailer."
+        },
+        {
+          "question": "Where can I see the full sequence?",
+          "answer": "The gallery includes the official reveal trailer below the stills."
+        }
+      ]
+    },
+    "personal": {
+      "note": "I worked as a 3D artist at Realtime UK on the Need for Speed Unbound reveal trailer.",
+      "questions": [
+        {
+          "question": "Why show frames from the trailer?",
+          "answer": "The stills let you pause on the work in the context of the finished trailer. The full sequence is included below."
+        }
+      ]
+    }
+  },
+  "vehicles-aircrafts": {
+    "studio": {
+      "note": "We’ve collected aircraft work for Take Off and Phantom: Covert Ops here, including passenger cabins, smaller aircraft and a Chinook interior.",
+      "questions": [
+        {
+          "question": "What can I inspect in 3D?",
+          "answer": "There are four interactive models in the gallery, alongside the renders and wireframe comparisons."
+        }
+      ]
+    },
+    "personal": {
+      "note": "I’ve put the aircraft models and interior work together here so you can compare the cabin detail with the views of the complete aircraft.",
+      "questions": [
+        {
+          "question": "Which projects are represented?",
+          "answer": "The gallery includes aircraft work for Take Off and Phantom: Covert Ops, along with interactive 3D models."
+        }
+      ]
+    }
+  },
+  "phantom-covert-ops": {
+    "studio": {
+      "note": "We’ve brought together environments, props and visual effects from nDreams’ Phantom: Covert Ops. Artur worked on the game as an environment artist.",
+      "questions": [
+        {
+          "question": "What parts can I see here?",
+          "answer": "The gallery includes in-engine environments and breakdowns for assets such as the boat hoist and the Chinook interior."
+        },
+        {
+          "question": "Who developed the game?",
+          "answer": "Phantom: Covert Ops was developed by nDreams for Oculus Quest and Rift."
+        }
+      ]
+    },
+    "personal": {
+      "note": "I worked as an environment artist on Phantom: Covert Ops at nDreams. Here you can see the game environments alongside individual assets.",
+      "questions": [
+        {
+          "question": "What can I study in the breakdowns?",
+          "answer": "They let you compare selected props and interiors with in-engine views from the project."
+        }
+      ]
+    }
+  },
+  "props": {
+    "studio": {
+      "note": "We’ve gathered game props and environment assets here, including some breakdowns that show the work underneath the render.",
+      "questions": [
+        {
+          "question": "What should I look for in the breakdowns?",
+          "answer": "Compare the silhouette and material detail in the finished view with the geometry in the technical images where available."
+        }
+      ]
+    },
+    "personal": {
+      "note": "I’ve collected game props and environment assets across projects here. Some have separate views so you can inspect the details up close.",
+      "questions": [
+        {
+          "question": "Are these from one project?",
+          "answer": "This is a cross-project selection. For a single game in context, look at its dedicated environment gallery."
+        }
+      ]
+    }
+  },
+  "sniper-elite-4": {
+    "studio": {
+      "note": "We’re showing Artur’s environment art work from Sniper Elite 4 at Rebellion, including a wider look at the dockyard.",
+      "questions": [
+        {
+          "question": "What was Artur’s role?",
+          "answer": "He was an environment artist at Rebellion. These shots show environment work in the context of the game’s wartime Italian setting."
+        }
+      ]
+    },
+    "personal": {
+      "note": "I worked on Sniper Elite 4 as an environment artist at Rebellion. The dockyard overview shows how the spaces connect at level scale.",
+      "questions": [
+        {
+          "question": "What did you work on?",
+          "answer": "My contribution here was environment art. The gallery pairs closer views of the setting with a broader look at the dockyard."
+        }
+      ]
+    }
+  },
+  "battlezone-vr": {
+    "studio": {
+      "note": "This is Artur’s environment art work from Battlezone VR at Rebellion. The images show the landscapes and structures around its vehicle arenas.",
+      "questions": [
+        {
+          "question": "What was Artur’s role?",
+          "answer": "He was an environment artist on the Rebellion team working in the Asura engine."
+        }
+      ]
+    },
+    "personal": {
+      "note": "I worked as an environment artist on Battlezone VR at Rebellion. The wide views show the scale of the landscapes around the vehicles.",
+      "questions": [
+        {
+          "question": "What engine was it built in?",
+          "answer": "Rebellion built Battlezone VR in Asura. My role was environment art."
+        }
+      ]
+    }
+  },
+  "carve-snowboarding-vr-concept-art-design": {
+    "studio": {
+      "note": "We worked on concept design for Carve Snowboarding VR, including the cabin hub, six slopes and game assets.",
+      "questions": [
+        {
+          "question": "Who did the concept work?",
+          "answer": "Shelly Menville led the concept art and Artur Perzyna was the art director. Chuhai Labs developed the game."
+        },
+        {
+          "question": "What does the cabin do in the game?",
+          "answer": "It serves as the central hub. The gallery shows its concept design along with the slopes."
+        }
+      ]
+    },
+    "personal": {
+      "note": "I was the art director for our Carve Snowboarding VR concept work. Shelly Menville led the concept art.",
+      "questions": [
+        {
+          "question": "What did you direct?",
+          "answer": "Our concept work covered the cabin hub, six snowboarding slopes and game assets for Chuhai Labs."
+        }
+      ]
+    }
+  },
+  "survisland-concept-art": {
+    "studio": {
+      "note": "These are concept sketches for modular traps in Survisland’s crafting system.",
+      "questions": [
+        {
+          "question": "Who drew these designs?",
+          "answer": "The concept sketches are credited to Shelly Menville and Ricardo Caria."
+        },
+        {
+          "question": "What was the design for?",
+          "answer": "The sketches explore modular trap components for the game’s crafting system."
+        }
+      ]
+    },
+    "personal": {
+      "note": "I worked as a 3D artist on Survisland. These concept sketches are by Shelly Menville and Ricardo Caria.",
+      "questions": [
+        {
+          "question": "What are the sketches showing?",
+          "answer": "They explore traps made from modular pieces for Survisland’s crafting system."
+        }
+      ]
+    }
+  },
+  "hex": {
+    "studio": {
+      "note": "We made environment props and foliage for Cave Games on Hex: The Journey.",
+      "questions": [
+        {
+          "question": "What part of the game does this gallery cover?",
+          "answer": "It focuses on the environment assets, including vegetation and props used to dress the world."
+        }
+      ]
+    },
+    "personal": {
+      "note": "I was the lead artist at Digital Shamans on Hex: The Journey. This gallery focuses on the props and foliage we made for Cave Games.",
+      "questions": [
+        {
+          "question": "What was your team’s scope?",
+          "answer": "Our contribution shown here is environment assets. The game was developed by Cave Games."
+        }
+      ]
+    }
+  },
+  "strange-brigade-ancient-weapons": {
+    "studio": {
+      "note": "This gallery brings together weapon prop art made for Rebellion’s Strange Brigade.",
+      "questions": [
+        {
+          "question": "What part of the project is shown here?",
+          "answer": "The focus is on individual game assets. The Strange Brigade Environment Art gallery shows the level work."
+        }
+      ]
+    },
+    "personal": {
+      "note": "I’ve included these Strange Brigade props alongside my environment work from Rebellion so you can inspect the assets on their own.",
+      "questions": [
+        {
+          "question": "Where can I see the level work?",
+          "answer": "The Strange Brigade Environment Art gallery covers the terrain, dressing and lighting work across the spaces."
+        }
+      ]
+    }
+  },
+  "firearms": {
+    "studio": {
+      "note": "Here’s a selection of weapon prop models. The gallery includes a Phantom: Covert Ops video that shows some of the game context.",
+      "questions": [
+        {
+          "question": "What should I compare?",
+          "answer": "Look at the asset renders for material and silhouette detail, then see how the props read at in-game scale in the Phantom footage."
+        }
+      ]
+    },
+    "personal": {
+      "note": "I’ve grouped weapon prop models here for a closer look. The game footage at the end gives one example of how the work reads in context.",
+      "questions": [
+        {
+          "question": "Which game is shown in the video?",
+          "answer": "The video shows Phantom: Covert Ops, the VR project I worked on with nDreams."
+        }
+      ]
+    }
+  },
+  "vegetation": {
+    "studio": {
+      "note": "We’ve collected vegetation work from several projects so you can see the range of foliage made with SpeedTree and PlantFactory.",
+      "questions": [
+        {
+          "question": "What tools were used?",
+          "answer": "The gallery credits SpeedTree and PlantFactory. The selections span different plant forms and styles."
+        }
+      ]
+    },
+    "personal": {
+      "note": "This is a selection of my vegetation work across projects. Look at how the canopy shapes and leaf density differ from one plant to the next.",
+      "questions": [
+        {
+          "question": "What did you use to make it?",
+          "answer": "The gallery includes work made with SpeedTree and PlantFactory."
+        }
+      ]
+    }
+  },
+  "strange-brigade-environment-art": {
+    "studio": {
+      "note": "We’re showing Artur’s environment work at Rebellion, from blockout through to finished Strange Brigade levels.",
+      "questions": [
+        {
+          "question": "What did Artur contribute?",
+          "answer": "His scope included terrain, set dressing, assets, materials and lighting, as well as technical meshes, profiling and bug fixes."
+        }
+      ]
+    },
+    "personal": {
+      "note": "I took Strange Brigade environments from blockout to production quality at Rebellion. The gallery includes both close views and wider shots of the spaces.",
+      "questions": [
+        {
+          "question": "What was your scope?",
+          "answer": "I worked across terrain, dressing, assets, materials and lighting. I also handled technical meshes, VFX placement, profiling, optimisation and fixes."
+        }
+      ]
+    }
+  },
+  "couch-heroes": {
+    "studio": {
+      "note": "This gallery focuses on environment art from Couch Heroes, where Artur led environment art and worked on creative art direction.",
+      "questions": [
+        {
+          "question": "Which part is shown here?",
+          "answer": "These images focus on the environments. The wider project also includes character work."
+        }
+      ]
+    },
+    "personal": {
+      "note": "I worked as lead environment artist and creative art director on Couch Heroes. Here you can see the environment side of that work.",
+      "questions": [
+        {
+          "question": "What engine did you work in?",
+          "answer": "We worked in Unreal Engine 5 on the PC project."
+        }
+      ]
+    }
+  },
+  "couch-heroes-complete": {
+    "studio": {
+      "note": "This wider view of Couch Heroes brings its environment and character art together.",
+      "questions": [
+        {
+          "question": "What was Artur’s role?",
+          "answer": "Artur led environment art and worked on creative art direction for the project."
+        }
+      ]
+    },
+    "personal": {
+      "note": "I worked as lead environment artist and creative art director on Couch Heroes. This gallery also includes character work from the project.",
+      "questions": [
+        {
+          "question": "What did you lead?",
+          "answer": "My lead role was on the environment side, alongside creative art direction."
+        }
+      ]
+    }
+  },
+  "exterior-visualisations": {
+    "studio": {
+      "note": "This is a building visualisation collection based on real locations, built as assets for architects and designers.",
+      "questions": [
+        {
+          "question": "How were the buildings researched?",
+          "answer": "Artur used maps and street views of real locations as references for the models."
+        }
+      ]
+    },
+    "personal": {
+      "note": "I built these exterior models from real locations, using maps and street views as reference.",
+      "questions": [
+        {
+          "question": "Why show the models together?",
+          "answer": "They were made as part of a building asset set for architects and designers. I used unique UVs and kept the geometry relatively light."
+        }
+      ]
+    }
+  },
+  "high-poly-models": {
+    "studio": {
+      "note": "This selection shows high-poly modelling across furniture, lighting and mechanical forms.",
+      "questions": [
+        {
+          "question": "What can I look for?",
+          "answer": "The close views give you room to inspect joins, bevels and surface shapes on the models."
+        }
+      ]
+    },
+    "personal": {
+      "note": "I’ve collected high-poly models here so you can see the form and surface detail up close, from furniture to mechanical pieces.",
+      "questions": [
+        {
+          "question": "What does high-poly show here?",
+          "answer": "These views are about modelling detail. Look at the bevels, panel shapes and transitions between pieces."
+        }
+      ]
+    }
+  },
+  "slag": {
+    "studio": {
+      "note": "Slag is Artur’s personal stylised creature, with a presentation inspired by the Dominance War challenges.",
+      "questions": [
+        {
+          "question": "How was it rendered?",
+          "answer": "The project uses a non-PBR workflow and presents the creature as a stylised game asset."
+        }
+      ]
+    },
+    "personal": {
+      "note": "I made Slag as a personal stylised creature project. I took inspiration from ROSE Online for the monster and Dominance War for the presentation.",
+      "questions": [
+        {
+          "question": "What was the material approach?",
+          "answer": "I used a non-PBR workflow for this project. The shapes and shading are part of its stylised look."
+        }
+      ]
+    }
+  },
+  "stylised-artworks": {
+    "studio": {
+      "note": "This is a collection of stylised assets across different projects.",
+      "questions": [
+        {
+          "question": "What can I compare?",
+          "answer": "Look at how the silhouettes, proportions and surface treatment change from one asset to the next."
+        }
+      ]
+    },
+    "personal": {
+      "note": "I’ve gathered a selection of stylised assets here. Look at how the proportions and surface detail change with the style of each piece.",
+      "questions": [
+        {
+          "question": "Is this a single project?",
+          "answer": "It’s a selection of stylised work. The dedicated project galleries give some of the pieces more context."
+        }
+      ]
+    }
+  }
+}

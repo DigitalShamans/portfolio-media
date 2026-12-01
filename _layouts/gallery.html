@@ -10,6 +10,8 @@
 {% endif %}
 {% assign gallery_description = gallery_page.gallery_description | default: '' %}
 {% assign gallery_folder = gallery_page.url | remove_first: '/galleries/' | split: '/' | first %}
+{% assign commentary = site.data.gallery_commentary[gallery_folder] %}
+{% assign commentary_voice = page.portfolio | default: 'studio' %}
 {% assign recent_gallery = site.data.portfolio.recent | where: 'folder', gallery_folder | first %}
 {% assign local_gallery_source = site.data.gallery_delivery.local_galleries[gallery_folder] %}
 {% assign gallery_asset_versions = site.data.gallery_asset_versions[gallery_folder] %}
@@ -28,6 +30,7 @@
   {% include site-favicon.html %}
   <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}?v=15">
   <link rel="stylesheet" href="../gallery.css?v=50">
+  {% if commentary[commentary_voice] %}<link rel="stylesheet" href="{{ '/assets/gallery-commentary.css' | relative_url }}?v=1">{% endif %}
   {% if gallery_page.gallery_stylesheet %}<link rel="stylesheet" href="{{ gallery_page.gallery_stylesheet | relative_url }}?v=2">{% endif %}
   {% if gallery_page.gallery_captions %}<link rel="stylesheet" href="../gallery-captions.css?v=1">{% endif %}
   <link rel="expect" href="#gallery-edge-ready" blocking="render">
@@ -91,16 +94,21 @@
       </section>
       {% endif %}
     </div>
-    <footer class="site-footer"{% if recent_gallery %} id="portfolio-gallery-ready"{% endif %}><a class="back" href="{{ portfolio_url | relative_url }}#recent-work">Back to portfolio</a></footer>
+    <footer class="site-footer"{% if recent_gallery %} id="portfolio-gallery-ready"{% endif %}>
+      <a class="back" href="{{ portfolio_url | relative_url }}#recent-work">Back to portfolio</a>
+      {% if commentary[commentary_voice] %}{% include gallery-commentary.html restore=true %}{% endif %}
+    </footer>
   </main>
 
   {% include gallery-back-to-top.html %}
   {% include gallery-viewer.html %}
+  {% if commentary[commentary_voice] %}{% include gallery-commentary.html data=commentary voice=commentary_voice %}{% endif %}
 
   <script src="{{ '/assets/gallery-resolution.js' | relative_url }}?v=10"></script>
   <script src="../gallery-data.js?v=4"></script>
   {% if gallery_page.gallery_embeds %}<script src="../gallery-embeds.js?v=4"></script>{% endif %}
   <script src="../gallery-viewer.js?v={{ gallery_viewer_version | escape }}"></script>
+  {% if commentary[commentary_voice] %}<script src="{{ '/assets/gallery-commentary.js' | relative_url }}?v=1" defer></script>{% endif %}
   {% if gallery_page.gallery_captions %}<script src="../gallery-captions.js?v=1"></script>{% endif %}
   <script src="{{ '/assets/page-scroll-motion.js' | relative_url }}?v=7" defer></script>
 </body>

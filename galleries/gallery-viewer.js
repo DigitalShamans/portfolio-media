@@ -1108,6 +1108,7 @@ function setupGalleryComparison(entry, link, sources, shotIndex) {
     alternates[index]?.classList.add('is-visible');
     displayed = index;
     setActiveSegment(indicator, index);
+    link.dispatchEvent(new Event('gallery-artworkchange', { bubbles: true }));
   }
 
   // The tile and fullscreen viewer share each alternate image and its in-flight request.
@@ -1396,7 +1397,10 @@ async function loadGallery() {
       ? prioritizeShot(arrivalShot) : arrivalShot?.primaryLoad;
     return {
       entries,
-      items: shots.map(shot => ({ element: shot.element, link: shot.link, image: shot.image, filenames: shot.filenames })),
+      items: shots.map(shot => ({
+        element: shot.element, link: shot.link, image: shot.image, filenames: shot.filenames,
+        get visibleVariant() { return shot.comparison?.visibleVariant ?? 0; }
+      })),
       // Uncover the desktop gallery after the landing image and scroll offset
       // are ready, including any JPG retry / WebP fallback.
       arrivalImage: arrivalShot?.image,
