@@ -28,6 +28,7 @@
       (target === portfolioLink ? aboutLink : portfolioLink).removeAttribute('aria-current');
       target.setAttribute('aria-current', 'location');
       activeLink = target;
+      document.dispatchEvent(new CustomEvent('portfolio-sectionchange', { detail: target.dataset.homeLink }));
     }
     needsMeasurement = false;
   }

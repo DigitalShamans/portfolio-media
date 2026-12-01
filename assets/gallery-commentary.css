@@ -3,9 +3,15 @@
   z-index: 21;
   inset-inline-start: max(12px, env(safe-area-inset-left, 0px));
   inset-block-end: max(16px, env(safe-area-inset-bottom, 0px));
+  max-inline-size: var(--commentary-max-width, calc(100vw - 24px));
   color: var(--text);
   font-size: .9rem;
   line-height: 1.45;
+}
+
+.gallery-commentary[data-positioned] {
+  inset: var(--commentary-top) auto auto var(--commentary-left);
+  inline-size: max-content;
 }
 
 .gallery-commentary[hidden],
@@ -16,7 +22,7 @@ body:has(dialog[open]) .gallery-commentary {
 }
 
 @media (hover: hover) and (pointer: fine) and (min-width: 601px) {
-  body:has(.gallery-navigation:not([hidden])) .gallery-commentary {
+  body:has(.gallery-navigation:not([hidden])) .gallery-commentary:not([data-positioned]) {
     inset-inline-start: max(clamp(46px, 3.2vw, 64px), env(safe-area-inset-left, 0px));
   }
 }
@@ -30,12 +36,48 @@ body:has(dialog[open]) .gallery-commentary {
 }
 
 .gallery-commentary__trigger,
+.gallery-commentary__launcher,
 .gallery-commentary__panel {
   border: 1px solid #625b64;
   border-radius: .5rem;
   background: #1b191e;
   box-shadow: 0 6px 24px #0008;
 }
+
+.gallery-commentary__launcher {
+  display: inline-flex;
+  align-items: stretch;
+}
+
+.gallery-commentary .gallery-commentary__grip {
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+  min-block-size: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.gallery-commentary__grip::before {
+  content: '';
+  inline-size: 8px;
+  block-size: 12px;
+  background-image: radial-gradient(circle, currentColor 1.1px, transparent 1.4px);
+  background-size: 4px 4px;
+}
+
+.gallery-commentary .gallery-commentary__grip:is(:hover, :focus-visible) {
+  color: var(--accent);
+}
+
+.gallery-commentary[data-dragging] .gallery-commentary__grip { cursor: grabbing; }
+.gallery-commentary .gallery-commentary__grip:focus-visible { outline-offset: -3px; }
+.gallery-commentary__launcher .gallery-commentary__grip { border-inline-end: 1px solid #3c3740; }
 
 .gallery-commentary__trigger {
   display: flex;
@@ -44,6 +86,13 @@ body:has(dialog[open]) .gallery-commentary {
   min-block-size: 44px;
   padding: .5rem .85rem;
   font-weight: 600;
+}
+
+.gallery-commentary__launcher .gallery-commentary__trigger {
+  min-inline-size: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
 }
 
 .gallery-commentary__trigger::before {
@@ -60,9 +109,9 @@ body:has(dialog[open]) .gallery-commentary {
   display: flex;
   flex-direction: column;
   inline-size: 22rem;
-  max-inline-size: calc(100vw - 80px);
-  max-block-size: min(65vh, 30rem);
-  max-block-size: min(65dvh, 30rem);
+  max-inline-size: min(calc(100vw - 80px), var(--commentary-max-width, 100vw));
+  max-block-size: min(65vh, 30rem, var(--commentary-max-height, 100vh));
+  max-block-size: min(65dvh, 30rem, var(--commentary-max-height, 100vh));
   overflow: hidden;
 }
 
@@ -76,10 +125,15 @@ body:has(dialog[open]) .gallery-commentary {
   flex: none;
 }
 
+.gallery-commentary__header:has(.gallery-commentary__grip) {
+  padding-inline-start: 0;
+}
+
 .gallery-commentary__header h2 {
   margin: 0;
   font: inherit;
   font-weight: 700;
+  flex: 1 1 auto;
 }
 
 .gallery-commentary .gallery-commentary__close {
@@ -88,6 +142,7 @@ body:has(dialog[open]) .gallery-commentary {
   inline-size: 44px;
   block-size: 44px;
   font-size: 1.5rem;
+  flex: 0 0 44px;
 }
 
 .gallery-commentary__close:focus-visible { outline-offset: -4px; }
@@ -201,20 +256,14 @@ body:has(dialog[open]) .gallery-commentary {
 .gallery-commentary-restore { margin-inline-start: 1rem; }
 
 @media (hover: none), (pointer: coarse), (max-width: 600px) {
-  .gallery-commentary[data-mode='questions'] {
-    inset-inline-start: max(12px, env(safe-area-inset-left, 0px));
-    inset-inline-end: max(12px, env(safe-area-inset-right, 0px));
-  }
-
   .gallery-commentary__panel {
-    inline-size: min(100%, 33rem);
-    max-inline-size: none;
-    margin-inline: auto;
+    inline-size: min(22rem, 87vw);
+    max-inline-size: var(--commentary-max-width, calc(100vw - 24px));
   }
 
-  .gallery-commentary[data-voice='studio'][data-mode='questions'] .gallery-commentary__panel {
-    max-block-size: min(55vh, 28rem);
-    max-block-size: min(55dvh, 28rem);
+  .gallery-commentary:is([data-dialogue], [data-voice='studio'])[data-mode='questions'] .gallery-commentary__panel {
+    max-block-size: min(55vh, 28rem, var(--commentary-max-height, 100vh));
+    max-block-size: min(55dvh, 28rem, var(--commentary-max-height, 100vh));
   }
 }
 

@@ -31,6 +31,8 @@ For a branching studio conversation, add a `dialogue` object with a `start` turn
 
 Use the artwork’s `artworkId` from `gallery.json` when available. Use `image` with the original filename for artwork awaiting an ID. Replace the filename anchor with the assigned ID so the note follows the artwork through later renames and reordering.
 
+Edit `_data/page_commentary.json` for the homepages, About Us, Resume and the future Jobs page. For a new on-site Jobs listing, set `commentary: jobs` in its front matter. Include `page-commentary.html` with `part='head'` in the head and include it again before the closing body tag. The shared copyright footer includes the restore button.
+
 ## Publish gallery image updates
 
 Push a replacement JPG to the same approved path in the private media repository. The [private publishing workflow](https://github.com/DigitalShamans/portfolio-media-private#replace-an-existing-public-gallery-image) commits its matching 1440p WebP and the original revision here, then dispatches the Pages workflow. Pages validates and publishes that commit. The private workflow checks the deployed revision before recording success.
