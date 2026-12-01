@@ -27,6 +27,8 @@ Adding new originals or replacing image bytes uses the media publication workflo
 
 Edit `_data/gallery_commentary.json` by gallery folder. The `studio` and `personal` entries each contain a project note and its questions and answers. Add an entry under `artworks` for an image or comparison with its own commentary.
 
+For a branching studio conversation, add a `dialogue` object with a `start` turn and named reply turns. Each turn can have a `reply` and a list of `choices` with a `label` and `to` turn name. The opening uses the note text by default. Artwork conversations can reuse gallery turns and supply their own `start`. A choice can lead back to any existing turn.
+
 Use the artwork’s `artworkId` from `gallery.json` when available. Use `image` with the original filename for artwork awaiting an ID. Replace the filename anchor with the assigned ID so the note follows the artwork through later renames and reordering.
 
 ## Publish gallery image updates

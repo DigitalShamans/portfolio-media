@@ -12,10 +12,14 @@
       </header>
       <div class="gallery-commentary__body">
         <p class="gallery-commentary__subject"></p>
-        <p class="gallery-commentary__note"></p>
+        <p class="gallery-commentary__note"{% if include.voice == 'studio' %} tabindex="-1"{% endif %}></p>
         <div class="gallery-commentary__questions" hidden></div>
         <div class="gallery-commentary__actions">
-          <button class="gallery-commentary__explore" type="button">Explore questions</button>
+          <button class="gallery-commentary__explore" type="button">{% if include.voice == 'studio' %}Ask about the work{% else %}Explore questions{% endif %}</button>
+          {% if include.voice == 'studio' %}
+            <button class="gallery-commentary__back" type="button" hidden>Back</button>
+            <button class="gallery-commentary__restart" type="button" hidden>Start over</button>
+          {% endif %}
           <button class="gallery-commentary__dismiss" type="button">Hide for this visit</button>
         </div>
       </div>
