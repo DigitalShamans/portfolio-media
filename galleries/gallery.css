@@ -92,17 +92,17 @@ h1 { margin: 0; text-align: center; font-size: clamp(1rem, 2.6vw, 2.4rem); line-
 .gallery-back-to-top[hidden],
 .gallery-home[hidden],
 body:has(#viewer[open]) :is(.gallery-back-to-top, .gallery-home) { display: none; }
-.gallery-back-to-top[inert] {
+:is(.gallery-back-to-top, .gallery-home)[inert] {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .gallery-back-to-top {
+  :is(.gallery-back-to-top, .gallery-home) {
     --gallery-back-to-top-fade: 200ms;
     transition: opacity var(--gallery-back-to-top-fade) ease, visibility 0s;
   }
-  .gallery-back-to-top[inert] { transition-delay: 0s, var(--gallery-back-to-top-fade); }
+  :is(.gallery-back-to-top, .gallery-home)[inert] { transition-delay: 0s, var(--gallery-back-to-top-fade); }
 }
 .gallery-back-to-top:hover,
 .gallery-home:hover,

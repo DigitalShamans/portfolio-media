@@ -397,22 +397,23 @@ function setupClassicGalleryScroll() {
     const brand = document.querySelector('.site-brand');
     if (!link || !brand) return;
 
-    let brandVisible = true;
+    const header = brand.closest('.site-header');
+    if (!header) return;
+
     function positionLink() {
       const gutter = galleryContent.getBoundingClientRect().left;
       link.style.setProperty('--gallery-home-gutter', gutter + 'px');
-      const hide = gutter < 72 && brandVisible;
-      if (hide && document.activeElement === link) brand.focus({ preventScroll: true });
-      link.hidden = hide;
     }
 
     positionLink();
+    link.inert = true;
+    link.hidden = false;
     window.addEventListener('resize', positionLink);
     new ResizeObserver(positionLink).observe(galleryContent);
     new IntersectionObserver(([entry]) => {
-      brandVisible = entry.isIntersecting;
-      positionLink();
-    }).observe(brand);
+      if (entry.isIntersecting && document.activeElement === link) brand.focus({ preventScroll: true });
+      link.inert = entry.isIntersecting;
+    }, { rootMargin: '80px 0px 0px' }).observe(header);
   }
 
   mountGalleryHome();
