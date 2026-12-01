@@ -667,7 +667,19 @@
           "answer": "The gallery includes aircraft work for Take Off and Phantom: Covert Ops, along with interactive 3D models."
         }
       ]
-    }
+    },
+    "artworks": [
+      {
+        "image": "digital-shamans-chinook-vfx-01-impr04.jpg",
+        "label": "Chinook interior",
+        "studio": {
+          "note": "This Chinook interior is from Phantom: Covert Ops. Artur worked on the game as an environment artist at nDreams."
+        },
+        "personal": {
+          "note": "Here’s the Chinook interior from Phantom: Covert Ops. I worked on the game as an environment artist at nDreams."
+        }
+      }
+    ]
   },
   "phantom-covert-ops": {
     "studio": {

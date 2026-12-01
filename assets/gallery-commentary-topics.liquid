@@ -11,7 +11,6 @@ sitemap: false
   {%- for entry in site.pages -%}
     {%- assign entry_voice = entry.portfolio | default: 'studio' -%}
     {%- if entry_voice != voice -%}{%- continue -%}{%- endif -%}
-    {%- assign link_label = '' -%}
     {%- if entry.layout == 'gallery' -%}
       {%- assign gallery_page = entry -%}
       {%- if voice == 'personal' -%}
@@ -24,14 +23,12 @@ sitemap: false
       {%- assign title = gallery_page.gallery_title -%}
       {%- assign description = gallery_page.gallery_description -%}
       {%- assign aliases = commentary.aliases -%}
-      {%- assign link_label = 'View gallery' -%}
     {%- elsif entry.commentary -%}
       {%- assign key = entry.commentary -%}
       {%- assign commentary = site.data.page_commentary[key] -%}
       {%- assign title = commentary[voice].label -%}
       {%- assign description = '' -%}
       {%- assign aliases = nil -%}
-      {%- assign link_label = entry.title | default: title -%}
     {%- else -%}
       {%- continue -%}
     {%- endif -%}
@@ -43,8 +40,23 @@ sitemap: false
         "description": {{ description | jsonify }},
         "aliases": {% if aliases %}{{ aliases | jsonify }}{% else %}[]{% endif %},
         "url": {{ entry.url | relative_url | jsonify }},
-        "linkLabel": {{ link_label | jsonify }},
         "context": {{ context | jsonify }}
+        {%- if entry.layout == 'gallery' and commentary.artworks -%}
+          , "artworks": [
+          {%- assign artwork_separator = '' -%}
+          {%- for artwork in commentary.artworks -%}
+            {%- assign reference = artwork.artworkId | default: artwork.image -%}
+            {%- if reference and artwork.label and artwork[voice].note -%}
+              {{ artwork_separator }}{
+                "reference": {{ reference | jsonify }},
+                "title": {{ artwork.label | jsonify }},
+                "context": {{ artwork[voice] | jsonify }}
+              }
+              {%- assign artwork_separator = ',' -%}
+            {%- endif -%}
+          {%- endfor -%}
+          ]
+        {%- endif -%}
       }
       {%- assign separator = ',' -%}
     {%- endif -%}
