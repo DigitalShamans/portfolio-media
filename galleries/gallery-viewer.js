@@ -133,7 +133,8 @@ let backgroundLoading = false;
 const galleryPositionKey = 'gallery-scroll-position:' + window.location.pathname;
 
 function getGalleryPositionStorage() {
-  if (!galleryContent.classList.contains('gallery-content') || window.location.hash) return null;
+  if (!galleryContent.classList.contains('gallery-content')) return null;
+  if (window.location.hash && !/^#show-work=1(?:&|$)/.test(window.location.hash)) return null;
   try {
     const storage = window.sessionStorage;
     storage.getItem(galleryPositionKey);
@@ -194,8 +195,14 @@ function restoreGalleryPosition(position) {
 
 function settleGalleryPosition(position, imageReady, embedsReady) {
   if (!position?.top) return imageReady;
+  return settleGalleryLayout(() => {
+    if (!window.location.hash) restoreGalleryPosition(position);
+  }, imageReady, embedsReady);
+}
+
+function settleGalleryLayout(reposition, imageReady, embedsReady) {
   const input = new AbortController();
-  for (const type of ['pointerdown', 'wheel', 'keydown']) {
+  for (const type of ['pointerdown', 'wheel', 'keydown', 'pagehide', 'popstate']) {
     window.addEventListener(type, () => input.abort(), {
       capture: true, passive: true, signal: input.signal
     });
@@ -203,7 +210,7 @@ function settleGalleryPosition(position, imageReady, embedsReady) {
   return Promise.all([imageReady, embedsReady, document.fonts?.ready]).then(([loaded]) => {
     // Replace the placeholder-based position once the real image aspect ratio
     // and any embedded rows are known, unless the viewer has interacted.
-    if (!input.signal.aborted && !window.location.hash) restoreGalleryPosition(position);
+    if (!input.signal.aborted) reposition();
     return loaded;
   }).finally(() => input.abort());
 }
@@ -1358,7 +1365,7 @@ function createShot(entry, index, firstImage) {
     asset.append(element, details);
     element = asset;
   }
-  return { element, image, link, filenames, sources, comparison, initialLoad: existing?.load };
+  return { element, image, link, filenames, sources, comparison, artworkIds: entry.artworkIds, initialLoad: existing?.load };
 }
 
 async function loadGallery() {
@@ -1401,6 +1408,22 @@ async function loadGallery() {
         element: shot.element, link: shot.link, image: shot.image, filenames: shot.filenames,
         get visibleVariant() { return shot.comparison?.visibleVariant ?? 0; }
       })),
+      revealImage(reference) {
+        const found = findGalleryImage(reference);
+        if (!found) return false;
+        const { shot, variant } = found;
+        const hash = window.location.hash;
+        const center = () => {
+          if (window.location.hash !== hash) return;
+          const top = scrollTopForGalleryRow(shot.element, .5);
+          window.scrollTo({ top, behavior: 'instant' });
+        };
+        const ready = prioritizeShot(shot);
+        shot.comparison?.select(variant);
+        center();
+        void settleGalleryLayout(center, ready, embedsReady);
+        return true;
+      },
       // Uncover the desktop gallery after the landing image and scroll offset
       // are ready, including any JPG retry / WebP fallback.
       arrivalImage: arrivalShot?.image,
@@ -1997,10 +2020,12 @@ function openViewer(index, { variant, source, event } = {}) {
   return true;
 }
 
-function findGalleryImage(filename) {
+function findGalleryImage(reference) {
+  const isId = GalleryData.isArtworkId(reference);
   for (let index = 0; index < shots.length; index++) {
-    const variant = shots[index].filenames.indexOf(filename);
-    if (variant >= 0) return { index, variant, shot: shots[index] };
+    const shot = shots[index];
+    const variant = isId ? shot.artworkIds?.indexOf(reference) ?? -1 : shot.filenames.indexOf(reference);
+    if (variant >= 0) return { index, variant, shot };
   }
   return null;
 }

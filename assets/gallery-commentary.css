@@ -299,15 +299,6 @@ body:has(dialog[open]) .gallery-commentary {
 
 .gallery-commentary__note { margin: 0 0 .55rem; }
 
-.gallery-commentary__result-link {
-  display: inline-flex;
-  align-items: center;
-  min-block-size: 34px;
-  color: var(--accent);
-  text-underline-offset: .2em;
-  touch-action: manipulation;
-}
-
 .gallery-commentary__questions {
   margin-block-start: .75rem;
   border-block-start: 1px solid #3c3740;
