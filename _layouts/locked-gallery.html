@@ -1,5 +1,7 @@
 {% assign gallery_viewer_fallback = site.time | date: '%s' %}
 {% assign gallery_viewer_version = site.data.gallery_script_versions.viewer | default: gallery_viewer_fallback %}
+{% assign commentary = site.data.gallery_commentary['hb-rzstart'] %}
+{% assign commentary_voice = page.portfolio | default: 'studio' %}
 {% if page.portfolio == 'personal' %}
   {% assign portfolio_name = site.data.personal_portfolio.name %}
   {% assign portfolio_url = site.data.personal_portfolio.home %}
@@ -23,6 +25,7 @@
   {% include site-favicon.html %}
   <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}?v=15">
   <link rel="stylesheet" href="../gallery.css?v=50">
+  <link rel="stylesheet" href="{{ '/assets/gallery-commentary.css' | relative_url }}?v=1">
   <link rel="expect" href="#gallery-edge-ready" blocking="render">
   <style>
     .gallery-access { max-width: 34rem; padding-block: 2rem; }
@@ -90,6 +93,7 @@
       </div>
       <footer class="site-footer">
         <a class="back" href="{{ portfolio_url | relative_url }}#recent-work">Back to portfolio</a>
+        {% include gallery-commentary.html restore=true %}
         {% include rz-gallery-exit.html portfolio_url=portfolio_url %}
       </footer>
     </main>
@@ -117,6 +121,7 @@
         <p id="status" class="status" role="status" hidden></p>
       </div>
     </dialog>
+    {% include gallery-commentary.html data=commentary voice=commentary_voice %}
   </template>
 
   <script src="{{ '/assets/gallery-resolution.js' | relative_url }}?v=10"></script>
@@ -267,6 +272,7 @@
       try {
         await loadScript('../gallery-data.js?v=3');
         await loadScript('../gallery-viewer.js?v={{ gallery_viewer_version }}');
+        void loadScript("{{ '/assets/gallery-commentary.js' | relative_url }}?v=1").catch(() => {});
       } catch {
         document.querySelector('#gallery-status').textContent =
           'The gallery could not be loaded. Please reload to try again.';

@@ -11,7 +11,7 @@
   diagnostics?.state('gallery-swipe', 'Touch swipe ready', 'Swipe horizontally from the gallery background.');
   const fullPortfolio = navigation.dataset?.galleryLoop === 'full';
 
-  const excluded = '.shot, .shot-entry, .comparison-indicator, picture, img, video, audio, canvas, iframe, svg, .portfolio-diagnostics, '
+  const excluded = '.shot, .shot-entry, .comparison-indicator, picture, img, video, audio, canvas, iframe, svg, .portfolio-diagnostics, .gallery-commentary, '
     + 'a, button, input, textarea, select, label, summary, '
     + '[contenteditable]:not([contenteditable="false"]), [role="button"], [role="link"], [role="slider"]';
   const editables = 'input, textarea, select, [contenteditable]:not([contenteditable="false"])';
