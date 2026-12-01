@@ -12,13 +12,15 @@
       <button class="gallery-commentary__grip" type="button" title="Drag to move" aria-label="Move Behind the Work"
         aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown"></button>
       <button class="gallery-commentary__trigger" type="button" aria-controls="gallery-commentary-panel"
-        aria-expanded="false">Behind the Work</button>
+        aria-expanded="false">{% include gallery-commentary-robot.html %} Behind the Work</button>
+      <button class="gallery-commentary__close" data-commentary-dismiss type="button"
+        aria-label="Dismiss Behind the Work" title="Hide until the next reload">×</button>
     </div>
     <section class="gallery-commentary__panel" id="gallery-commentary-panel" aria-labelledby="gallery-commentary-title" hidden>
       <header class="gallery-commentary__header">
         <button class="gallery-commentary__grip" type="button" title="Drag to move" aria-label="Move Behind the Work"
           aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown"></button>
-        <h2 id="gallery-commentary-title" tabindex="-1">Behind the Work</h2>
+        <h2 id="gallery-commentary-title" tabindex="-1">{% include gallery-commentary-robot.html %} Behind the Work</h2>
         <button class="gallery-commentary__close" type="button" aria-label="Close Behind the Work">×</button>
       </header>
       <div class="gallery-commentary__body">
@@ -31,7 +33,6 @@
             <button class="gallery-commentary__back" type="button" hidden>Back</button>
             <button class="gallery-commentary__restart" type="button" hidden>Start over</button>
           {% endif %}
-          <button class="gallery-commentary__dismiss" type="button">Hide for this visit</button>
         </div>
       </div>
     </section>
