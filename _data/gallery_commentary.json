@@ -625,6 +625,7 @@
     }
   },
   "nfs-unbound": {
+    "aliases": ["Need for Speed Unbound"],
     "studio": {
       "note": "These are frames from the Need for Speed Unbound reveal trailer. We’re sharing them as part of Artur’s portfolio of 3D art work.",
       "questions": [
@@ -733,6 +734,7 @@
     }
   },
   "battlezone-vr": {
+    "aliases": ["Battle Zone VR", "PlayStation VR", "PSVR"],
     "studio": {
       "note": "This is Artur’s environment art work from Battlezone VR at Rebellion. The images show the landscapes and structures around its vehicle arenas.",
       "questions": [

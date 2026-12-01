@@ -21,9 +21,18 @@
             aria-expanded="true" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown">{% include gallery-commentary-robot.html %} Behind the Work</button>
         </h2>
       </header>
+      <form class="gallery-commentary__search" role="search" aria-label="Find a portfolio topic"
+        data-topics="{{ '/assets/gallery-commentary-topics.json' | relative_url }}?v={{ site.github.build_revision | escape }}">
+        <label for="gallery-commentary-search">Show me:</label>
+        <input id="gallery-commentary-search" class="gallery-commentary__search-input" type="search"
+          placeholder="Project or topic" enterkeyhint="search" autocomplete="off" maxlength="120">
+        <button type="submit" aria-label="Find topic">Go</button>
+      </form>
+      <p class="gallery-commentary__search-status" role="status"></p>
       <div class="gallery-commentary__body">
         <p class="gallery-commentary__subject"></p>
-        <p class="gallery-commentary__note"{% if show_dialogue %} tabindex="-1"{% endif %}></p>
+        <p class="gallery-commentary__note" tabindex="-1"></p>
+        <a class="gallery-commentary__result-link" hidden></a>
         <div class="gallery-commentary__questions" hidden></div>
         <div class="gallery-commentary__actions">
           <button class="gallery-commentary__explore" type="button">{% if show_dialogue %}Ask about the work{% else %}Explore questions{% endif %}</button>
@@ -31,6 +40,7 @@
             <button class="gallery-commentary__back" type="button" hidden>Back</button>
             <button class="gallery-commentary__restart" type="button" hidden>Start over</button>
           {% endif %}
+          <button class="gallery-commentary__search-back" type="button" hidden>Back to this page</button>
         </div>
       </div>
     </section>
