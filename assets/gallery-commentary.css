@@ -7,6 +7,10 @@
   color: var(--text);
   font-size: .9rem;
   line-height: 1.45;
+  cursor: grab;
+  touch-action: pinch-zoom;
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 .gallery-commentary[data-positioned] {
@@ -49,35 +53,8 @@ body:has(dialog[open]) .gallery-commentary {
   align-items: stretch;
 }
 
-.gallery-commentary .gallery-commentary__grip {
-  display: grid;
-  place-items: center;
-  flex: 0 0 44px;
-  min-block-size: 44px;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--muted);
-  cursor: grab;
-  touch-action: none;
-  user-select: none;
-}
-
-.gallery-commentary__grip::before {
-  content: '';
-  inline-size: 8px;
-  block-size: 12px;
-  background-image: radial-gradient(circle, currentColor 1.1px, transparent 1.4px);
-  background-size: 4px 4px;
-}
-
-.gallery-commentary .gallery-commentary__grip:is(:hover, :focus-visible) {
-  color: var(--accent);
-}
-
-.gallery-commentary[data-dragging] .gallery-commentary__grip { cursor: grabbing; }
-.gallery-commentary .gallery-commentary__grip:focus-visible { outline-offset: -3px; }
-.gallery-commentary__launcher .gallery-commentary__grip { border-inline-end: 1px solid #3c3740; }
+.gallery-commentary[data-dragging],
+.gallery-commentary[data-dragging] :is(button, summary) { cursor: grabbing; }
 
 .gallery-commentary__trigger {
   display: flex;
@@ -212,7 +189,7 @@ body:has(dialog[open]) .gallery-commentary {
   flex: none;
 }
 
-.gallery-commentary__header:has(.gallery-commentary__grip) {
+.gallery-commentary__header:has(.gallery-commentary__toggle) {
   padding-inline-start: 0;
 }
 
@@ -225,6 +202,21 @@ body:has(dialog[open]) .gallery-commentary {
   font-weight: 700;
   flex: 1 1 auto;
 }
+
+.gallery-commentary__toggle {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  inline-size: 100%;
+  min-block-size: 44px;
+  padding: .35rem .85rem;
+  border: 0;
+  background: transparent;
+  text-align: start;
+}
+
+.gallery-commentary__toggle:hover { background: #e1884214; }
+.gallery-commentary__toggle:focus-visible { outline-offset: -3px; }
 
 .gallery-commentary .gallery-commentary__close {
   border: 0;
@@ -249,6 +241,7 @@ body:has(dialog[open]) .gallery-commentary {
   overflow-y: auto;
   overscroll-behavior: contain;
   overflow-wrap: anywhere;
+  touch-action: pinch-zoom;
 }
 
 .gallery-commentary__subject {
@@ -357,11 +350,6 @@ body:has(dialog[open]) .gallery-commentary {
     line-height: 1.35;
   }
 
-  .gallery-commentary .gallery-commentary__grip {
-    flex-basis: 28px;
-    min-block-size: 36px;
-  }
-
   .gallery-commentary__launcher .gallery-commentary__trigger {
     gap: .27rem;
     min-block-size: 36px;
@@ -377,6 +365,12 @@ body:has(dialog[open]) .gallery-commentary {
   }
 
   .gallery-commentary__header { gap: .3rem; }
+
+  .gallery-commentary__toggle {
+    gap: .35rem;
+    min-block-size: 36px;
+    padding: .2rem .65rem;
+  }
 
   .gallery-commentary__panel {
     inline-size: min(20rem, 86vw);
