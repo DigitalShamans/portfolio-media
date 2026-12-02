@@ -75,7 +75,7 @@ Each of the ten employment descriptions now has a small 16:9 image slot beside i
 | Rebellion Developments | `/artur/galleries/sniper-elite-4/` |
 | nDreams | `/artur/galleries/phantom-covert-ops/` |
 | Chuhai Labs | `/artur/galleries/carve-snowboarding-vr-concept-art-design/` |
-| Super Trumpers | `/artur/galleries/survisland-concept-art/` |
+| Super Trumpers | `/artur/galleries/survisland/` |
 | Digital Shamans, 2021 | `/artur/galleries/carve-snowboarding-vr-concept-art-design/` |
 | Realtime UK & EA | `/artur/galleries/nfs-unbound/` |
 | Digital Shamans, Present | `/artur/galleries/hb-atrium/` |

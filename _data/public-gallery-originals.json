@@ -260,16 +260,16 @@
     },
     "couch-heroes-complete": {
       "Couch_Heroes_Characters_01.jpg": {
-        "blob": "f384a213a167e453f0170e0c2f7d82c29a4e2fe5",
-        "size": 431113
+        "blob": "a39f12658e95fa845abf7e6c764c4f0185f17ff9",
+        "size": 767246
       },
       "Couch_Heroes_Characters_02.jpg": {
-        "blob": "df844dd14cf8f36ad270523828e9227108f3a8d2",
-        "size": 394632
+        "blob": "bc40fcb87a0c32fae4ab3ff19fbbaa10fbf585cb",
+        "size": 689564
       },
       "Couch_Heroes_Characters_03.jpg": {
-        "blob": "12c9e331e7326a0298c155d415ba4720530862f2",
-        "size": 375212
+        "blob": "0567f88ca8c28bbdae91ba9b20f0caa26388ad6d",
+        "size": 646381
       },
       "Couch_Heroes_Enviro_01.jpg": {
         "blob": "b42182f24b7a8582a30399069c23f6235d154d5a",
@@ -336,8 +336,8 @@
         "size": 624221
       },
       "Couch_Heroes_Logo_02.jpg": {
-        "blob": "a6b6ca4e7379919a918fc04b33deab1d7119716c",
-        "size": 425423
+        "blob": "b204f2eeb642eacb619206e3664d2e4c30382773",
+        "size": 420309
       }
     },
     "exterior-visualisations": {
@@ -1896,8 +1896,8 @@
         "size": 1701187
       },
       "HelipadArena_24_4k.jpg": {
-        "blob": "7050ac37787be0ce8776e28e5545af6c25020b6c",
-        "size": 2090516
+        "blob": "3bea5210504c5b1dbf7169416a82cc96146248ca",
+        "size": 1729988
       },
       "HelipadArena_24c_4k.jpg": {
         "blob": "a77aee3efc2b08a09a9b5f6b69d7e1eb32493d08",
@@ -2598,100 +2598,204 @@
         "size": 1738263
       },
       "digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-043-impr-srgb.jpg": {
-        "blob": "dc7a79e9df015169b88cdb86d8d565ac9631dbc0",
-        "size": 302606
+        "blob": "a54d8eb9a4e18f75a85a3434e494e61040f44676",
+        "size": 813563
       },
       "digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-046-impr-srgb.jpg": {
-        "blob": "2ba70fe64b416989d6de405c8b21c0bfd09045ea",
-        "size": 384415
+        "blob": "9fbb40c4ff8d86d9daf4501c16300ddb819684be",
+        "size": 1034690
       },
       "digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-050-impr-srgb.jpg": {
-        "blob": "4684171363a86188e706e5c7f0c16cfbe356cd48",
-        "size": 365297
+        "blob": "abe0c39fdedea943c1da73e9cd50a3fa935ba92f",
+        "size": 1120665
       },
       "digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-051-impr-srgb.jpg": {
-        "blob": "4bdbbe94a876dce1124ef024162d02cd01417a2d",
-        "size": 282433
+        "blob": "e21674251fb81aa5f06d7928cc95fceb34aa151e",
+        "size": 665385
       },
       "digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-053-impr-srgb.jpg": {
-        "blob": "b2fd1627298c6047882b203ca4a6d426c3ae952d",
-        "size": 225947
+        "blob": "b3de318a8905261706013591a4ba46907bddb0e3",
+        "size": 601062
       },
       "digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-058-impr-srgb.jpg": {
-        "blob": "ba02276a184c81fcd19e0035afb46d0dba7fb79f",
-        "size": 318706
+        "blob": "ee83d1d55dcd4b3fb910b1c27dfb59cd76279521",
+        "size": 878949
       },
       "digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-059-impr-srgb.jpg": {
-        "blob": "75ee784f26fcbf46e304dbaee905f5245b78fd0e",
-        "size": 328413
+        "blob": "73dfeeb110b5d285937ed1a3d16e48462bec6022",
+        "size": 932799
       },
       "digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-060-impr-srgb.jpg": {
-        "blob": "6b7f5d799b95a21f5e21e34bc9628d8d7b9cf109",
-        "size": 263372
+        "blob": "292f1473bc36a79df978a37a2a0a5a555422ac9d",
+        "size": 752231
       },
       "digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-068-impr-srgb.jpg": {
-        "blob": "9f2caf9c8dfa6649f2b709a61d6313501c642479",
-        "size": 358464
+        "blob": "2c700421b16dfa3d80961ce324c8839fc138d3f8",
+        "size": 997353
       },
       "digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-069b-impr-srgb.jpg": {
-        "blob": "ca0e279b0f5b94d286cbd556e7e7b7af6bac72a5",
-        "size": 252199
+        "blob": "d2078687bb3cd719091515b2c60536257587fdfa",
+        "size": 749847
+      },
+      "digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-070_4K.jpg": {
+        "blob": "af6e80585e38d6c18725df26ed988d37cfd4e8e5",
+        "size": 791631
       },
       "digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-071-impr-srgb.jpg": {
-        "blob": "d8ee74064b91a366d97da9231c7834fac521957a",
-        "size": 302280
+        "blob": "f2c75263b04bbf01ab9759f6d58eea0b3b2eee98",
+        "size": 880176
       },
       "digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-072-impr-srgb.jpg": {
-        "blob": "c6b36ddfc4a672c9ff190607b2f8316fc398e50d",
-        "size": 411420
+        "blob": "bf583ac9b42aaef1688dcbb998602053918876ba",
+        "size": 1149396
       },
       "digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-072b-impr-srgb.jpg": {
-        "blob": "89d894091a035c97ebbe93eff25cde3daac32fc5",
-        "size": 288894
+        "blob": "7ace3003582a1b2bc8d75de4f4b7bee6205b72e5",
+        "size": 720769
       },
       "digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-073-impr02-srgb.jpg": {
-        "blob": "fee3a83c7ca2ed1b5b7e97c10e69925da89275f7",
-        "size": 325761
+        "blob": "eb7fd3bfc81004d96c5052951450e960ee18784c",
+        "size": 920813
       },
       "digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-077-impr-srgb.jpg": {
-        "blob": "64db5a60d3ea416ec318142854630936d355b66f",
-        "size": 323917
+        "blob": "acd9d9f7de78a04f2078272fe155f5e3e23d38cf",
+        "size": 767986
       },
       "digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-083-impr-srgb.jpg": {
-        "blob": "5c9730f8741efbe67460c4933834dcf732e0123f",
-        "size": 391703
+        "blob": "e7d02e601f062abb01ea1e0d968de91da1a02b53",
+        "size": 1088742
       },
       "digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-084-impr-srgb.jpg": {
-        "blob": "2fa4873849b21f3ab095f3b12bb16d5b55a90c97",
-        "size": 430955
+        "blob": "935a43c67ca2f6233e0625b6d9154a81bf6be73a",
+        "size": 1036138
       },
       "digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-084a-impr-srgb.jpg": {
-        "blob": "62c93b5799f94832fc5d9ce298883b3a48a0def4",
-        "size": 483113
+        "blob": "3f9f6e98d93fd3e7f53a7dbf1f9b6140717e6aad",
+        "size": 1174820
       },
       "digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-086-impr-srgb02.jpg": {
-        "blob": "20cc933d48e93fc6da1068ec4bfb9df23cd526ce",
-        "size": 378000
+        "blob": "18c727ef930a20d2bf5eb7172fb2a1ec0cc1c603",
+        "size": 963206
       },
       "digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-090-impr-srgb.jpg": {
-        "blob": "2ad4aa8679f8f4226519441277fc8600b29bd0b1",
-        "size": 386898
+        "blob": "4538f5b8e109851e338ee3ad93a0931d1713f9d5",
+        "size": 883257
       },
       "digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-094-impr-srgb03.jpg": {
-        "blob": "da320389ca56a3eea362567f8042c0f5ec285091",
-        "size": 337909
+        "blob": "ff1706820888e6f7b0df17e844ad77c30b0e0348",
+        "size": 868627
       },
       "digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-200-impr-srgb.jpg": {
-        "blob": "9b2fda21095a115060be8170fe4972d2f7d20eba",
-        "size": 660162
+        "blob": "2cdd6c0e03bd7a5e3bfa39dff3b8999d5b9ee011",
+        "size": 1758061
       },
       "digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-202-impr-srgb.jpg": {
-        "blob": "8b3b114e3bc66a967c3a577b4193e1458637b9ed",
-        "size": 875183
+        "blob": "dd9253b1518110047008f3bfde30e52284c039b2",
+        "size": 1989233
       },
       "digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-84b-impr-srgb.jpg": {
-        "blob": "82891f54407ad906af52723c250c4080a19e11b9",
-        "size": 377053
+        "blob": "afb7a113848c36ab2b7cd5532680a9ec903d399a",
+        "size": 890522
+      },
+      "digital-shamans-sniper-elite4-dockyard-environment-art-002_4K.jpg": {
+        "blob": "a5732503c40d71dfb8462b27e5c5691726758bfe",
+        "size": 914053
+      },
+      "digital-shamans-sniper-elite4-dockyard-environment-art-003_4K.jpg": {
+        "blob": "6ae0668143089737771d7a24ba7374e2b08b0f8b",
+        "size": 1052408
+      },
+      "digital-shamans-sniper-elite4-dockyard-environment-art-005_4K.jpg": {
+        "blob": "17e128f6633ba8d20d90a7614ab57314682cf831",
+        "size": 761703
+      },
+      "digital-shamans-sniper-elite4-dockyard-environment-art-009_4K.jpg": {
+        "blob": "7747e82b50d7640f975fecbd796beb955024503e",
+        "size": 977050
+      },
+      "digital-shamans-sniper-elite4-dockyard-environment-art-010_4K.jpg": {
+        "blob": "0410c0ad9cf990492cd011958a0c0536336238d7",
+        "size": 874836
+      },
+      "digital-shamans-sniper-elite4-dockyard-environment-art-011_4K.jpg": {
+        "blob": "86b0dba8afb8200f2d95c32a895f0f8b04291c02",
+        "size": 1007915
+      },
+      "digital-shamans-sniper-elite4-dockyard-environment-art-013_4K.jpg": {
+        "blob": "700fada96bdfd9a42df74dc1f58198fe493f8671",
+        "size": 925054
+      },
+      "digital-shamans-sniper-elite4-dockyard-environment-art-015_4K.jpg": {
+        "blob": "88cedec81903bbe16d8c6c2438fda056fdca60e9",
+        "size": 772648
+      },
+      "digital-shamans-sniper-elite4-dockyard-environment-art-016_4K.jpg": {
+        "blob": "d4c9914c91303d838325f763e4c48adca3623808",
+        "size": 967864
+      },
+      "digital-shamans-sniper-elite4-dockyard-environment-art-017_4K.jpg": {
+        "blob": "be5cb494c414fda24dfed1a7bc8c7bdfed873893",
+        "size": 546244
+      },
+      "digital-shamans-sniper-elite4-dockyard-environment-art-019_4K.jpg": {
+        "blob": "6fd9d8ceac5282536ae90572a58e6578af3736f1",
+        "size": 955424
+      },
+      "digital-shamans-sniper-elite4-dockyard-environment-art-021_4K.jpg": {
+        "blob": "0c5cae22baf95939850e466f9809a066df807b7e",
+        "size": 899956
+      },
+      "digital-shamans-sniper-elite4-dockyard-environment-art-022_4K.jpg": {
+        "blob": "b1111e67d5c9641c87a1b32cf37a96244b8f2fbc",
+        "size": 979389
+      },
+      "digital-shamans-sniper-elite4-dockyard-environment-art-025_4K.jpg": {
+        "blob": "50277cbbed1d18f12ff6e545a6d44d86119e78f8",
+        "size": 667116
+      },
+      "digital-shamans-sniper-elite4-dockyard-environment-art-026_4K.jpg": {
+        "blob": "5f3f71ac61ed54e8e8b15e0f88e3537b3bcccddb",
+        "size": 979802
+      },
+      "digital-shamans-sniper-elite4-dockyard-environment-art-029_4K.jpg": {
+        "blob": "24e77eb8aec436deb4fb298801520174bcdcc109",
+        "size": 848494
+      },
+      "digital-shamans-sniper-elite4-dockyard-environment-art-031_4K.jpg": {
+        "blob": "4ff07f555b4d6790eb704edb9f2e95730e7ad314",
+        "size": 588024
+      },
+      "digital-shamans-sniper-elite4-dockyard-environment-art-033_4K.jpg": {
+        "blob": "963a6d81945a58d44da6089181c7030237a63223",
+        "size": 1087128
+      },
+      "digital-shamans-sniper-elite4-dockyard-environment-art-034_4K.jpg": {
+        "blob": "a5ee31034f3031717ef5485674e4cd1abfa3dfd9",
+        "size": 777062
+      },
+      "digital-shamans-sniper-elite4-dockyard-environment-art-036_4K.jpg": {
+        "blob": "3a28538c499829214d84fa709f18261a40aa445b",
+        "size": 943049
+      },
+      "digital-shamans-sniper-elite4-dockyard-environment-art-040_4K.jpg": {
+        "blob": "7eb980da38e56f010e207060f262150cd8dcdf10",
+        "size": 747066
+      },
+      "digital-shamans-sniper-elite4-dockyard-environment-art-042_4K.jpg": {
+        "blob": "3ffd60c4bac221f210f09bf84c85656df11fb08d",
+        "size": 872317
+      },
+      "digital-shamans-sniper-elite4-dockyard-environment-art-044_4K.jpg": {
+        "blob": "04a5ab3d52fe8c8c5a446ba523e4bcba6b7bf74d",
+        "size": 575053
+      },
+      "digital-shamans-sniper-elite4-dockyard-environment-art-201_4K.jpg": {
+        "blob": "369428590fae2124612c0763ad1723ba60bf4647",
+        "size": 1687171
+      },
+      "digital-shamans-sniper-elite4-dockyard-environment-art-203_4K.jpg": {
+        "blob": "bf9b8f00a79f79fa150578ab58d3f080fb0ff921",
+        "size": 2823606
       }
     },
     "strange-brigade-ancient-weapons": {
@@ -2976,198 +3080,198 @@
         "size": 604049
       }
     },
-    "survisland-concept-art": {
+    "survisland": {
       "digital-shamans-digital-shamans-color-animal-traps-02.jpg": {
-        "blob": "5f385597f3ccdda377276aa8e66c68e4a9ea4acf",
-        "size": 871456
+        "blob": "e4cd7ac1892c5ec38105ea10312aaf7636c623b1",
+        "size": 867148
       },
       "digital-shamans-digital-shamans-color-animal-traps-03.jpg": {
-        "blob": "6ba5b833e62d506114a2e473b053866181e6ea59",
-        "size": 1028029
+        "blob": "d833a82ef9975e045cbd41cfee2adb26f7f3cf25",
+        "size": 1024359
       },
       "digital-shamans-digital-shamans-color-animal-traps.jpg": {
-        "blob": "54784a2071aed4d10db78af975d15ae03b697dba",
-        "size": 1123328
+        "blob": "d722c6f6bf41bae3faa153ea1277e397037a1fbc",
+        "size": 1119066
       },
       "digital-shamans-digital-shamans-sketches-animal-traps-02-v3-comment-breakdown-4k.jpg": {
-        "blob": "fe9de7cfa1557796181bbd4134917eb4e7f8b702",
-        "size": 1096095
+        "blob": "bf8701d7db8a7753fa211138de96477ebfb7711e",
+        "size": 1091550
       },
       "digital-shamans-digital-shamans-sketches-animal-traps-03b-v4-comment-breakdown-4k.jpg": {
-        "blob": "2fc6393f7effe2554046025ee2cf0124a78a83e2",
-        "size": 1120619
+        "blob": "438eff7668428f06858cced9bba73c4c677da4df",
+        "size": 1116038
       },
       "digital-shamans-digital-shamans-sketches-animal-traps-05-v4-comment-breakdown-4k.jpg": {
-        "blob": "bec1f81e53c5b1dd599bc79e925173c84a0a898a",
-        "size": 987966
+        "blob": "6b386e3c41988c146ba05abce8df1da0588ab0d5",
+        "size": 983429
       },
       "digital-shamans-digital-shamans-sketches-animal-traps-09-v4-breakdown-4k.jpg": {
-        "blob": "d7e93f56e304ce3d500977c55fc30ee23e579b78",
-        "size": 1242324
+        "blob": "00257c4e2b7e9446ee6efc5d8940526e66ae23e7",
+        "size": 1237619
       },
       "digital-shamans-digital-shamans-sketches-fishing-traps-02-4k.jpg": {
-        "blob": "fad6d14e714e7aeeb98eb95acb3f60e665dccfd4",
-        "size": 898876
+        "blob": "de8be7b476a93f1b3eddabc51a98e6d74be89f84",
+        "size": 898656
       },
       "digital-shamans-digital-shamans-sketches-fishing-traps-04c-4k.jpg": {
-        "blob": "dac0e0b352044a6f6de4ae7de81fc68c1332f918",
-        "size": 682130
+        "blob": "26ec2849899ed150a2ef656c0e94799bffd15573",
+        "size": 682096
       },
       "digital-shamans-digital-shamans-sketches-fishing-traps-05b-4k.jpg": {
-        "blob": "8cbf6ef034c5742ad6e2915ea1053fc652868198",
-        "size": 662128
+        "blob": "a592b331ccd758d0b5700cc39ea61ce7b0a82cc0",
+        "size": 662176
       },
       "digital-shamans-digital-shamans-sketches-fishing-traps-07b-4k-portfolio.jpg": {
-        "blob": "4fe126db485596e9d0a783ce5e04726ac204f479",
-        "size": 466470
+        "blob": "f02ffd1022cce872ef9479097c28e4b4cd222480",
+        "size": 465601
       },
       "digital-shamans-digital-shamans-sketches-fishing-traps-07c-4k.jpg": {
-        "blob": "0d1ebaf72ea8f6b80d9edd8be5cd7d07c9d62a8c",
-        "size": 590402
+        "blob": "f5bb3388ae3d48dff7edc0931597891ac281b053",
+        "size": 592060
       },
       "digital-shamans-digital-shamans-sketches-fishing-traps-08b-4k.jpg": {
-        "blob": "5062301479bf00b579e069c35bffb3664c029251",
-        "size": 797852
+        "blob": "60b6dfd448ee4cee167b16afb937259eb6258ecb",
+        "size": 797806
       },
       "digital-shamans-digital-shamans-sketches-fishing-traps-09b-4k.jpg": {
-        "blob": "0371bebb493c56db5cc3d9185d4efbb937cefec0",
-        "size": 656139
+        "blob": "d864c61a3b5e42d0572e595c96da1de23f67b12a",
+        "size": 656061
       },
       "digital-shamans-digital-shamans-sketches-fishing-traps-b07-4k.jpg": {
-        "blob": "f5689a5701f6cd112a57a3a3de9877db7aae8669",
-        "size": 654128
+        "blob": "8e11e40a0fb765f927d5e23399b4b01e3fa16549",
+        "size": 654731
       },
       "digital-shamans-digital-shamans-sketches-fishing-traps-c02-4k.jpg": {
-        "blob": "16676796547cfbf8b1b1e7e5f19acab831d90280",
-        "size": 758703
+        "blob": "67dde12529bd121c733f1263b8ab8dbb2ad1b46a",
+        "size": 759069
       },
       "digital-shamans-digital-shamans-sketches-fishing-traps-c03-4k.jpg": {
-        "blob": "e4ef1ef03710c2ee4c4b2f602415c974ca8fbea0",
-        "size": 634245
+        "blob": "fe9be3331841f24e9870dc5cbd336dd4e8b5cab8",
+        "size": 634668
       },
       "digital-shamans-ds-supertrampers-survisland-prototype-d-01.jpg": {
-        "blob": "70b1ae3e0b05356c0822c6831688b947c7871a2a",
-        "size": 2902655
+        "blob": "ae60d6de9ba57a15905cc5cea17917ec05efbf9f",
+        "size": 1080086
       },
       "digital-shamans-ds-supertrampers-survisland-prototype-d-02.jpg": {
-        "blob": "f53b301b714f29b1881e44ac97e35a511f958ddf",
-        "size": 2788187
+        "blob": "0c749d6e5aab995d5f0431f08497b6104e0716a9",
+        "size": 1042129
       },
       "digital-shamans-ds-supertrampers-survisland-prototype-d-04.jpg": {
-        "blob": "f071fe578c794e4dc591697ecfefeec63c583af9",
-        "size": 3525529
+        "blob": "8d129e25181fcd3ac23cde9561fea93db25fb8eb",
+        "size": 993653
       },
       "digital-shamans-ds-supertrampers-survisland-prototype-d-05.jpg": {
-        "blob": "bb6bf182a90547d9e3539d09bed5ec0e5ce94c56",
-        "size": 1815702
+        "blob": "b822f143a8aaa2cfda20a52a819a1efd03102c99",
+        "size": 744049
       },
       "digital-shamans-ds-supertrampers-survisland-prototype-d-06.jpg": {
-        "blob": "c296154eed49ef4bbb993ae51a671c02db32683e",
-        "size": 2947514
+        "blob": "ab8ab4e8bb504a04d3e4e4bd2e267b019ea2ace5",
+        "size": 1189447
       },
       "digital-shamans-ds-supertrampers-survisland-prototype-d-07b.jpg": {
-        "blob": "458eb476c843bb7d24a0c84d35a8a94732ef6c37",
-        "size": 2422703
+        "blob": "7f39f146191a121a4fb58a8733d44e22319c80f1",
+        "size": 968936
       },
       "digital-shamans-ds-supertrampers-survisland-prototype-d-08.jpg": {
-        "blob": "5a2d9dacbe5e489a0b97d5a0cc4d80441c064ae3",
-        "size": 2162283
+        "blob": "ab67feeae91bd7d03584c876d0259320ad8e1829",
+        "size": 873740
       },
       "digital-shamans-ds-supertrampers-survisland-prototype-d-12.jpg": {
-        "blob": "33c04aac139ea0a1eb00ab9617e601b03efa4d72",
-        "size": 1694426
+        "blob": "1819e5a184f693bc1bc3e98e595f7ff99d577dae",
+        "size": 686391
       },
       "digital-shamans-fishing-traps-crafting-design-breakdown-presentation-milestone-01-8k.jpg": {
         "blob": "c1477cfe6e9ac72d07bebe1a43e641d4483c7832",
         "size": 3249372
       },
       "digital-shamans-fishtraps-color-01-portfolio.jpg": {
-        "blob": "d058929280191a7afdc28d6a3adc0ebbf8fe3506",
-        "size": 863268
+        "blob": "b2ccca3fdef7f24b9f106b412f33859899a9e862",
+        "size": 863260
       },
       "digital-shamans-trap-element-an-arrow-and-a-spear-b.jpg": {
-        "blob": "b8eb472d617c2813689c4cd730430b64c258ba38",
-        "size": 600471
+        "blob": "b33548627f42d5b03ebb14a7230cac408cc61718",
+        "size": 599725
       },
       "digital-shamans-trap-element-coconut-watermelon-traps-b.jpg": {
-        "blob": "1154bd176f276fe61e2d12677a2373312145611d",
-        "size": 722842
+        "blob": "d6e82b8559dd0d070f65368c64cbe5491c1b8313",
+        "size": 723815
       },
       "digital-shamans-trap-element-coconuts-watermelons.jpg": {
-        "blob": "0507b9dd75c56c2a22400146f4e4388527202fed",
-        "size": 625140
+        "blob": "cdfaf2140ec39e1e8cedafb88f01514483ddf524",
+        "size": 626318
       },
       "digital-shamans-trap-element-environmental-funnels-color-02b.jpg": {
-        "blob": "7791177935c0d1b98836abf53eb213baf03ae270",
-        "size": 1175460
+        "blob": "3841e2d674e0ea857cb503f69f8d3699e013433d",
+        "size": 1174720
       },
       "digital-shamans-trap-element-funnel-type-a.jpg": {
-        "blob": "e627f18c483012c0a60aa160e205ddb2bb047556",
-        "size": 576179
+        "blob": "cb0a2c4538e83fe3f8b2a924d0c94d8acadc6ba2",
+        "size": 575545
       },
       "digital-shamans-trap-element-funnels-02.jpg": {
-        "blob": "6573728d7d5a3716dfec4cd77bc5a36e10b98f9c",
-        "size": 1219311
+        "blob": "d137f96987fdaf64cabd0f55401943d62e79143a",
+        "size": 1219532
       },
       "digital-shamans-trap-element-hooks-color.jpg": {
-        "blob": "dd4e8d1feaf54c2df0d39a344a9e3d135a12e41c",
-        "size": 819056
+        "blob": "58966377834055e26cc4d701b1f41efd400f08db",
+        "size": 818867
       },
       "digital-shamans-trap-element-modular-funnel-basket-02.jpg": {
-        "blob": "1cbb0d84634481381fa21892dfbda4d69458b17f",
-        "size": 1349149
+        "blob": "b439187a1f4e46c46e48fd2d94a0aad3c1dbb4e5",
+        "size": 1350047
       },
       "digital-shamans-trap-element-modular-funnel-basket.jpg": {
-        "blob": "2b02e1d2a0f499a73ee5dd4969ded52dd44eaa0c",
-        "size": 943415
+        "blob": "6a9d448f425941fbe958ff55284ae63073296e09",
+        "size": 943181
       },
       "digital-shamans-trap-element-mooring.jpg": {
-        "blob": "d8d0b476477c32fc71b14d912e00c51c312a9b40",
-        "size": 379546
+        "blob": "bdc0c68bedc65270edf26d6d4d0008befee95cff",
+        "size": 380623
       },
       "digital-shamans-trap-element-nets-02.jpg": {
-        "blob": "f3e5a401cd8a481d53043c7ff4637f3eb45634a8",
-        "size": 795809
+        "blob": "2c59f39eb3901ba35c331bbd54bafadc87771258",
+        "size": 796403
       },
       "digital-shamans-trap-element-nets-03b-color.jpg": {
-        "blob": "ef6e44b4406b88d7b5aa3dc01b750eeb2eb1880c",
-        "size": 908175
+        "blob": "e0bd9ea4031fb7ff359a40d6896bb8f82de45bca",
+        "size": 908065
       },
       "digital-shamans-trap-element-plant.jpg": {
-        "blob": "b493034cc38f17a577345361d0370820be66398b",
-        "size": 321801
+        "blob": "e26ef078ad537f66c697ae4d46d750e677e1b757",
+        "size": 322642
       },
       "digital-shamans-trap-element-rodnet-non-foldable.jpg": {
-        "blob": "f33573c5718d7a10827803ee96091cd563d388c5",
-        "size": 953550
+        "blob": "e6ce3670a8ac70f8b84e89b1245db70fe0ec93d9",
+        "size": 952990
       },
       "digital-shamans-trap-element-seines-2.jpg": {
-        "blob": "d1e006dc1fa559aa395e59e248ecc63982f8d7b6",
-        "size": 438277
+        "blob": "89639524a1c52df7c6184eb71ed200cef709a2b1",
+        "size": 437667
       },
       "digital-shamans-trap-element-seines.jpg": {
-        "blob": "221819c500c7e7928ed984bd9fadd9a90de090f5",
-        "size": 504153
+        "blob": "d539c0e26b84d5ad3397de3716817aaa9239a4af",
+        "size": 504516
       },
       "digital-shamans-trap-element-trawls-02.jpg": {
-        "blob": "3466dcca7b05aec26154ae2edd10041cc0fe184e",
-        "size": 1033248
+        "blob": "4ddbe1416e8c42d6b000e424f7699d353683ece2",
+        "size": 1033096
       },
       "digital-shamans-trap-element-trawls.jpg": {
-        "blob": "d4a35d84da3602c7c5494b390d23716fc4080609",
-        "size": 638472
+        "blob": "c22344eb1426b9b156ae40cc68150b9804ca8f92",
+        "size": 638367
       },
       "digital-shamans-trap-element-tree-02d-portfolio.jpg": {
-        "blob": "05981d14a56fd31d362f44ee08d25ef5c80e019f",
-        "size": 365992
+        "blob": "ba8b629cf6f5fdc04fd3621dfaeb3e12f0df09da",
+        "size": 367247
       },
       "digital-shamans-trap-element-tunnel-fish-trap.jpg": {
-        "blob": "9a7c0bcfea7e027533d6b56c1f716ff01d3f0a83",
-        "size": 910778
+        "blob": "bef580a8bc1f22353a514dcf14db87f3ddb11a71",
+        "size": 910102
       },
       "digital-shamans-trap-element-tunnel-fishtraps.jpg": {
-        "blob": "e03211a488335ee42b9112735dbed844a21e108b",
-        "size": 913148
+        "blob": "f1dc4af06d3838bc14f0a9ee4de6186f1f689583",
+        "size": 909809
       }
     },
     "vegetation": {
