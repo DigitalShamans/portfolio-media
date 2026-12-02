@@ -102,6 +102,45 @@
       window.getSelection?.()?.isCollapsed === false;
   }
 
+  function fitRailHeight() {
+    if (navigation.hidden) return;
+    const shots = document.querySelectorAll('.gallery-content .gallery .shot');
+    const header = siteHeader?.getBoundingClientRect();
+    const visibleTop = Math.max(0, header?.bottom ?? 0);
+    const viewportBottom = window.innerHeight;
+    const center = (visibleTop + viewportBottom) / 2;
+
+    // Find the first artwork that reaches the middle of the visible gallery.
+    let low = 0;
+    let high = shots.length;
+    while (low < high) {
+      const middle = Math.floor((low + high) / 2);
+      if (shots[middle].getBoundingClientRect().bottom < center) low = middle + 1;
+      else high = middle;
+    }
+    let artwork = shots[low]?.getBoundingClientRect();
+    const previous = shots[low - 1]?.getBoundingClientRect();
+    if (previous && (!artwork || artwork.top - center > center - previous.bottom)) artwork = previous;
+
+    const top = Math.max(visibleTop, artwork?.top ?? viewportBottom);
+    const bottom = Math.min(viewportBottom, artwork?.bottom ?? 0);
+    const hasVisibleArtwork = bottom > top;
+    navigation.style.setProperty('--gallery-edge-artwork-start',
+      hasVisibleArtwork ? (top - (header?.height ?? 0)) + 'px' : '');
+    navigation.style.setProperty('--gallery-edge-artwork-end',
+      hasVisibleArtwork ? (viewportBottom - bottom) + 'px' : '');
+  }
+
+  let heightScheduled = false;
+  function scheduleRailHeight() {
+    if (heightScheduled) return;
+    heightScheduled = true;
+    window.requestAnimationFrame(() => {
+      heightScheduled = false;
+      fitRailHeight();
+    });
+  }
+
   function sizeRails() {
     const viewportWidth = document.documentElement.clientWidth;
     const right = Math.min(viewportWidth, window.innerWidth - scrollbarClearance);
@@ -119,6 +158,7 @@
     navigation.style.setProperty('--gallery-edge-left-inset', inset + 'px');
     navigation.style.setProperty('--gallery-edge-right-inset', (viewportWidth - right + inset) + 'px');
     navigation.style.setProperty('--gallery-edge-header-height', (siteHeader?.getBoundingClientRect().height ?? 0) + 'px');
+    scheduleRailHeight();
   }
 
   function clearTimers() {
@@ -317,7 +357,10 @@
   window.addEventListener('pointerup', () => { pressed = false; }, { passive: true });
   window.addEventListener('pointercancel', () => { pressed = false; interrupt(); });
   window.addEventListener('wheel', cancelTransition, { capture: true, passive: true });
-  window.addEventListener('scroll', cancelTransition, { passive: true });
+  window.addEventListener('scroll', () => {
+    cancelTransition();
+    scheduleRailHeight();
+  }, { passive: true });
   window.addEventListener('keydown', keyboard);
   window.addEventListener('blur', () => { pressed = false; interrupt(); });
   window.addEventListener('resize', () => {
@@ -337,12 +380,16 @@
     // stationary pointer from immediately forwarding the user again.
     const historyVisit = window.performance?.getEntriesByType?.('navigation')?.[0]?.type === 'back_forward';
     if (event.persisted || historyVisit) armed = false;
+    scheduleRailHeight();
   });
   window.addEventListener('popstate', () => {
     navigating = false;
     clear();
     armed = false;
   });
+  document.addEventListener('load', event => {
+    if (event.target.matches?.('.shot-primary')) scheduleRailHeight();
+  }, true);
   document.addEventListener('visibilitychange', interrupt);
   document.addEventListener('fullscreenchange', interrupt);
   desktop.addEventListener?.('change', () => {
@@ -356,7 +403,7 @@
   sizeRails();
   if (typeof ResizeObserver !== 'undefined') {
     // Covers header and gallery layout changes, including when the password
-    // form is replaced by the unlocked gallery. Scrolling needs no observer.
+    // form is replaced by the unlocked gallery.
     const railLayout = new ResizeObserver(sizeRails);
     railLayout.observe(document.body);
     if (siteHeader) railLayout.observe(siteHeader);

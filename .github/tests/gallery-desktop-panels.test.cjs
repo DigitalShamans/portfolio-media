@@ -16,7 +16,7 @@ const exitLinks = fs.readFileSync(path.join(root, '_includes/rz-gallery-exit.htm
 function browser({ desktop = true, reduced = false, prefix = '', gsap = true, arrival = null,
     artwork = { left: 120, right: 1320 }, nextHref, previousHref, folder = 'hb-egypt', activeTag = 'body',
     navigationType = 'navigate', galleryLoop = 'hard-bullet', nextGalleryName,
-    innerWidth = 1440, clientWidth = innerWidth, diagnostics } = {}) {
+    innerWidth = 1440, clientWidth = innerWidth, diagnostics, shotRects = [] } = {}) {
   const events = {};
   const calls = [];
   const tweens = [];
@@ -104,6 +104,7 @@ function browser({ desktop = true, reduced = false, prefix = '', gsap = true, ar
       if (key === 'dialog[open]' && dialog) return {};
       return null;
     },
+    querySelectorAll() { return shotRects.map(rect => ({ getBoundingClientRect: () => rect })); },
     addEventListener(type, handler) { events['document:' + type] = handler; }
   };
   const storage = new Map();
@@ -192,7 +193,7 @@ function browser({ desktop = true, reduced = false, prefix = '', gsap = true, ar
 test('desktop rails expose the shared links as framed hit targets outside fullscreen', () => {
   assert.match(markup, /gallery-navigation[^>]+hidden/);
   assert.match(markup, /gallery-navigation__destination/);
-  assert.match(markup, /gallery-desktop-panels\.js'.*\?v=14/);
+  assert.match(markup, /gallery-desktop-panels\.js'.*\?v=15/);
   assert.match(styles, /\.gallery-navigation\s*\{\s*display:\s*none/);
   assert.match(styles, /\.viewer-arrows button/);
   assert.doesNotMatch(styles, /gallery-desktop-scroll-stage/);
@@ -695,4 +696,23 @@ test('mobile and reduced-motion navigation never enable floating original header
   reduced.keydown('ArrowRight');
   assert.equal(reduced.document.body.classList.contains('gallery-edge-header-visible'), false);
   assert.deepEqual(reduced.calls, [reduced.next.href]);
+});
+
+test('rails follow the current artwork height across aspect ratios and viewport clipping', () => {
+  const shotRects = [{ top: 100, bottom: 820 }, { top: 850, bottom: 2100 }];
+  const b = browser({ shotRects });
+  const style = b.navigation.style;
+  assert.equal(style['--gallery-edge-artwork-start'], '4px');
+  assert.equal(style['--gallery-edge-artwork-end'], '80px');
+
+  Object.assign(shotRects[0], { top: -750, bottom: -30 });
+  Object.assign(shotRects[1], { top: 0, bottom: 1250 });
+  b.event('scroll');
+  assert.equal(style['--gallery-edge-artwork-start'], '-96px');
+  assert.equal(style['--gallery-edge-artwork-end'], '0px');
+
+  Object.assign(shotRects[1], { top: 180, bottom: 640 });
+  b.event('scroll');
+  assert.equal(style['--gallery-edge-artwork-start'], '84px');
+  assert.equal(style['--gallery-edge-artwork-end'], '260px');
 });
