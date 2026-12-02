@@ -34,3 +34,5 @@ Optional `fieldOrigins` maps field names to an object with `source` (`manual`, `
 The desktop editors operate on the online revision they read, merge unrelated newer field changes and report incompatible edits to the same field. Git commit history records previous values. The editing apps use the maintainer's existing Git sign-in for online saves. A save is confirmed when Git accepts the commit. Protected and unpublished metadata must stay outside the public catalogue.
 
 The websites serve the authoritative artwork JSON from their ordinary static deployment. The Assistant loads it in the background, shares pending requests and caches the result for the current page. Browser caches use the metadata revision on subsequent visits. Image selection, navigation and fullscreen viewing use the gallery manifest and existing media references.
+
+The [public metadata migration command](scripts/metadata/README.md) previews additions and reviewed enrichment before applying them to a checkout.

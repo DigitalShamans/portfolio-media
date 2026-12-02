@@ -329,7 +329,8 @@
   function searchWords(text) {
     const normalized = text.toLowerCase().normalize('NFKD').replace(/\p{M}/gu, '')
       .replace(/\boptimization\b/g, 'optimisation')
-      .replace(/\bvirtual reality\b/g, 'vr');
+      .replace(/\bvirtual reality\b/g, 'vr')
+      .replace(/\bproduction tools?\b/g, 'software');
     const words = normalized.match(/[\p{L}\p{N}]+/gu) ?? [];
     const terms = words.filter(word => !searchStopWords.has(word));
     if (!terms.length && words.includes('about')) return ['about'];
@@ -376,7 +377,7 @@
     for (const entry of entries) {
       const names = [entry.title, entry.key, ...(entry.aliases ?? [])].filter(Boolean).map(searchWords);
       const nameWords = names.flat();
-      const fieldWords = fields => (fields ?? []).map(field => ({ ...field, words: searchWords(field.value) }));
+      const fieldWords = fields => (fields ?? []).map(field => ({ ...field, words: searchWords(`${field.label} ${field.value}`) }));
       const direct = fieldWords(entry.metadataFields);
       const inherited = fieldWords(entry.galleryFields);
       const artworkWords = searchWords(entry.artworkEvidence || '');
@@ -417,7 +418,7 @@
 
   function metadataEvidence(entry, words, matchesWord = (terms, word) => terms.includes(word)) {
     const describe = fields => (fields ?? [])
-      .filter(field => words.some(word => matchesWord(searchWords(field.value), word)))
+      .filter(field => words.some(word => matchesWord(searchWords(`${field.label} ${field.value}`), word)))
       .slice(0, 3).map(field => `${field.label}: ${field.value}`).join(' · ');
     const direct = describe(entry.metadataFields);
     const inherited = describe(entry.galleryFields);

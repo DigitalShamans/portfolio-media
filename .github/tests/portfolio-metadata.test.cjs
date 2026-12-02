@@ -13,7 +13,7 @@ const artworkId = '20f7e468-46bb-4a46-8664-32389c0842ea';
 const galleryId = '9202ab2b-6e8f-47ff-9789-efd873968255';
 const album = {
   schemaVersion: 1, galleryId, slug: 'example', title: 'Example Project', description: 'Project description',
-  themes: ['Ancient Egypt'], engine: 'Unity', unknownMetadata: { preserve: true },
+  themes: ['Ancient Egypt'], engine: 'Unity', software: ['Blender'], unknownMetadata: { preserve: true },
   items: [{ image: 'Image.jpg', artworkIds: [artworkId], unknownImageProperty: true }],
 };
 const documentUrl = '/galleries/example/gallery.json?v=gallery';
@@ -82,7 +82,7 @@ test('unopened discoverable galleries are loaded once and an open gallery reuses
   assert.equal(requests.length, 1);
   assert.equal(unopened.artworks[0].title, 'Dockyard warehouse');
   assert.deepEqual(asObject(unopened.artworks[0].galleryFields), [
-    { label: 'Engine', value: 'Unity' }, { label: 'Themes', value: 'Ancient Egypt' },
+    { label: 'Engine', value: 'Unity' }, { label: 'Software', value: 'Blender' }, { label: 'Themes', value: 'Ancient Egypt' },
   ]);
   const [filtered] = await PortfolioMetadata.enrichTopics([{ ...other, excluded: ['Image.jpg'],
     artworks: [{ reference: artworkId, context: { note: 'Authored but excluded here' } }] }], data.artworks, current);
@@ -102,7 +102,8 @@ test('Assistant uses real artwork tags and distinguishes gallery-only evidence',
   assert.equal(match('Show me realistic architecture').entry.reference, artworkId);
   assert.equal(match('Show me industrial environments').entry.reference, artworkId);
   assert.equal(match('Show me work with an Ancient Egypt theme').entry.reference, undefined);
-  assert.equal(match('Which projects are associated with Unity').entry.reference, undefined);
+  assert.equal(match('Which projects are associated with Unity engine').entry.reference, undefined);
+  assert.match(match('Blender production tool').context.note, /Software: Blender/);
   assert.equal(match('Unity architecture').entry.reference, artworkId);
   assert.match(match('Unity architecture').context.note, /Artwork metadata — .*Architecture\s*Gallery context — Engine: Unity/);
   assert.equal(match('Responsibilities'), undefined);

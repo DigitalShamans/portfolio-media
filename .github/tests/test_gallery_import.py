@@ -183,7 +183,8 @@ class PreparationTests(unittest.TestCase):
             self.assertEqual(measured["width"], size[0])
 
     def test_firearms_twenty_images_and_mp4_golden_resume(self):
-        entries = tool.read_json(SCRIPT.parents[2] / "galleries/firearms/gallery.json")
+        document = tool.read_json(SCRIPT.parents[2] / "galleries/firearms/gallery.json")
+        entries = document['items'] if isinstance(document, dict) else document
         names = [entry[key] for entry in entries for key in ("image", "compare") if key in entry]
         self.assertEqual(len(names), 20)
         raw = payload(names)
