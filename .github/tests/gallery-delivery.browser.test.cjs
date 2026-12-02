@@ -1727,15 +1727,18 @@ for (const prefix of ['', '/artur']) {
   });
 }
 
-test('desktop fullscreen navigation arrows stay fixed and respond after a middle drag', async t => {
+test('desktop fullscreen arrows follow the image and respond after a middle drag', async t => {
   const { page, errors } = await openPage(t, { width: 1440, height: 900 });
   await page.locator('.shot').first().press('Enter');
   await displayed(page, '#original', preview('First'));
   const stage = await page.locator('#stage').boundingBox();
   const fitted = await viewerGeometry(page);
+  const arrows = ['#previous-side', '#next-side'];
+  // Zoom near the left edge so the previous arrow stays within the frame.
   await page.mouse.click(stage.x + 40, stage.y + stage.height * .65);
   await waitForViewerScale(page, 2);
-  assertFixedArrows(fitted, await viewerGeometry(page));
+  const zoomed = await viewerGeometry(page);
+  assertAnchored(fitted, zoomed, arrows);
   const arrow = await page.locator('#previous-side').boundingBox();
   const point = { x: arrow.x + arrow.width / 2, y: arrow.y + arrow.height / 2 };
   assert.equal(await page.evaluate(({ x, y }) => document.elementFromPoint(x, y)?.id, point), 'previous-side');
@@ -1746,11 +1749,11 @@ test('desktop fullscreen navigation arrows stay fixed and respond after a middle
   await page.mouse.move(point.x + 30, point.y + 60, { steps: 3 });
   await page.mouse.up({ button: 'middle' });
   assert.equal((await viewerTransform(page)).y, before.y + 60);
-  assertFixedArrows(fitted, await viewerGeometry(page));
+  assertAnchored(zoomed, await viewerGeometry(page), arrows);
   assert.equal(await page.locator('#counter').textContent(), '1 / 3');
-  await page.locator('#next-side').click();
-  await displayed(page, '#original', preview('Second'));
   await page.locator('#previous-side').click();
+  await displayed(page, '#original', preview('Third'));
+  await page.locator('#next-side').click();
   await displayed(page, '#original', preview('First'));
   assert.deepEqual(errors, []);
 });

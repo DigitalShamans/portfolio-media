@@ -91,6 +91,14 @@ const frame = document.querySelector('#viewer-frame');
 const stage = document.querySelector('#stage');
 const canvas = document.querySelector('#viewer-canvas');
 const viewerArrows = document.querySelector('.viewer-arrows');
+// Touch navigation stays within reach while only the image canvas zooms and pans.
+// Its placement must not depend on touch-count support for the scroll controller.
+function anchorViewerArrows() {
+  if (viewerArrows.parentElement !== frame) {
+    frame.insertBefore(viewerArrows, frame.querySelector('.viewer-bar'));
+  }
+}
+if (coarsePointer.matches) anchorViewerArrows();
 const original = document.querySelector('#original');
 original.fetchPriority = 'high';
 const previousSide = document.querySelector('#previous-side');
@@ -1091,7 +1099,7 @@ function viewerImageBounds(rect = original.getBoundingClientRect()) {
 
 function positionViewerControls() {
   if (!viewerAspect) return;
-  // Use fitted image bounds so the arrows remain stationary in the frame.
+  // Use fitted image bounds so touch arrows remain stationary in the frame.
   // The comparison strip stays in the canvas and follows the image transform.
   const viewport = stage.getBoundingClientRect();
   const { left, top, width, height } = viewerImageBounds(viewport);
@@ -1573,6 +1581,8 @@ function showViewerControls(hideWhenIdle = false) {
 
 for (const type of ['pointermove', 'pointerdown']) {
   frame.addEventListener(type, event => {
+    // Mixed-input devices can report a mouse until the first real touch.
+    if (event.pointerType === 'touch') anchorViewerArrows();
     if (type === 'pointerdown' && (event.pointerType !== 'touch' || !isViewerTapSurface(event.target))) {
       clearViewerTap();
     }
@@ -1823,7 +1833,7 @@ stage.addEventListener('click', event => {
 }, { capture: true });
 
 stage.addEventListener('click', event => {
-  if (event.target.closest('.comparison-indicator') || event.detail === 0) return;
+  if (event.target.closest('.viewer-arrows, .comparison-indicator') || event.detail === 0) return;
   const mouseClick = lastViewerPointer === 'mouse' && event.button === 0;
   // A browser's click count can continue after we've handled a pair.
   if (mouseClick && viewerZoomClickCount && event.detail === viewerZoomClickCount + 1) {
@@ -1868,6 +1878,13 @@ stage.addEventListener('contextmenu', event => {
 });
 
 stage.addEventListener('pointerdown', event => {
+  if (event.target.closest('.viewer-arrows')) {
+    // A new button press can follow a pan whose trailing click was suppressed.
+    if (event.isPrimary && event.button === 0 && !viewerTouches.size && !mouseGesture) {
+      suppressViewerClick = false;
+    }
+    return;
+  }
   if (event.pointerType === 'mouse' && event.button === 1) return;
   lastViewerPointer = event.pointerType;
   if (event.pointerType !== 'mouse' || event.button !== 0) {
