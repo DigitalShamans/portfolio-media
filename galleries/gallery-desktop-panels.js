@@ -115,6 +115,7 @@
     }
     const inset = Math.min(gutter - width - 4, Math.max(7, Math.min(22, Math.round(viewportWidth * .0115))));
     navigation.style.setProperty('--gallery-edge-rail-width', width + 'px');
+    navigation.style.setProperty('--gallery-edge-rail-available-width', (gutter - inset) + 'px');
     navigation.style.setProperty('--gallery-edge-left-inset', inset + 'px');
     navigation.style.setProperty('--gallery-edge-right-inset', (viewportWidth - right + inset) + 'px');
     navigation.style.setProperty('--gallery-edge-header-height', (siteHeader?.getBoundingClientRect().height ?? 0) + 'px');

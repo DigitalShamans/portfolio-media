@@ -329,14 +329,15 @@ body:has(dialog[open]) .gallery-navigation { display: none; }
   position: absolute;
   /* The lower gap leaves room for Back to top on shorter windows. */
   inset-block: 7% max(7%, 66px);
-  width: var(--gallery-edge-rail-width);
+  width: calc(var(--gallery-edge-rail-width) * 1.5);
+  max-width: var(--gallery-edge-rail-available-width);
   display: grid;
   place-items: center;
   border: 1px solid #656565;
   border-radius: clamp(4px, .53vw, 7px);
   background: linear-gradient(180deg, #ffffff06, transparent 40%, #ffffff03), #181818;
   color: var(--text);
-  opacity: .5;
+  opacity: .25;
   pointer-events: auto;
 }
 .gallery-navigation__link--previous { left: var(--gallery-edge-left-inset); }

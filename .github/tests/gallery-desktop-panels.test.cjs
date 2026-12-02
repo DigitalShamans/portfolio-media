@@ -192,13 +192,14 @@ function browser({ desktop = true, reduced = false, prefix = '', gsap = true, ar
 test('desktop rails expose the shared links as framed hit targets outside fullscreen', () => {
   assert.match(markup, /gallery-navigation[^>]+hidden/);
   assert.match(markup, /gallery-navigation__destination/);
-  assert.match(markup, /gallery-desktop-panels\.js'.*\?v=13/);
+  assert.match(markup, /gallery-desktop-panels\.js'.*\?v=14/);
   assert.match(styles, /\.gallery-navigation\s*\{\s*display:\s*none/);
   assert.match(styles, /\.viewer-arrows button/);
   assert.doesNotMatch(styles, /gallery-desktop-scroll-stage/);
   assert.match(styles, /\.gallery-desktop-edge-panel\s*\{/);
   assert.match(styles, /\.gallery-navigation:not\(\[hidden\]\)\s*\{[^}]*position: fixed;[^}]*pointer-events: none/);
   assert.match(styles, /\.gallery-navigation__link\s*\{[^}]*border: 1px solid[^}]*border-radius:[^}]*pointer-events: auto/);
+  assert.match(styles, /\.gallery-navigation__link\s*\{[^}]*width: calc\(var\(--gallery-edge-rail-width\) \* 1\.5\);[^}]*max-width: var\(--gallery-edge-rail-available-width\);[^}]*opacity: \.25;/);
   assert.match(styles, /\[data-edge-state="counting"\]::after\s*\{[^}]*var\(--gallery-edge-hold\)/);
   assert.match(styles, /body:has\(dialog\[open\]\) \.gallery-navigation\s*\{\s*display: none/);
 
@@ -219,6 +220,12 @@ test('rails scale across window widths and stay inside their available gutters',
     assert.equal(b.navigation.hidden, false);
     assert.equal(b.navigation.style['--gallery-edge-rail-width'], `${railWidth}px`);
   }
+  const narrow = browser({ artwork: { left: 67, right: 1373 } });
+  assert.equal(narrow.navigation.hidden, false);
+  assert.equal(narrow.navigation.style['--gallery-edge-rail-width'], '27px');
+  assert.equal(narrow.navigation.style['--gallery-edge-rail-available-width'], '31px');
+  assert.equal(narrow.navigation.style['--gallery-edge-left-inset'], '12px');
+  assert.equal(narrow.navigation.style['--gallery-edge-right-inset'], '36px');
   const cramped = browser({ artwork: { left: 35, right: 1405 } });
   assert.equal(cramped.navigation.hidden, true);
   assert.equal(cramped.keydown('ArrowRight').prevented, true);
