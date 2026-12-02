@@ -41,6 +41,8 @@ On touch devices, the gallery and fullscreen use the WebP. Spreading two fingers
 
 For a new image, approve the exact original through the private media workflow. Add it to the public gallery manifest when ready to display it. The existing [single-gallery import workflow](.github/gallery-imports/IMPORT-WORKFLOW.md) still covers complete new gallery imports.
 
+Sniper Elite 4 uses one gallery row and one artwork UUID per image. With `comparePreviewFormats` enabled, the existing comparison controls switch between equally sized AVIF and WebP previews of that artwork. The gallery prefers AVIF on any browser that can decode it, including Safari, with WebP as the fallback. See the [private media README](https://github.com/DigitalShamans/portfolio-media-private#generate-sniper-elite-4-previews) for how the publisher selects a PNG master or falls back to the approved JPG.
+
 If the delivery revision is unset, 4K continues to come from the Pages checkout. When a verified immutable revision is configured, the delivery service supplies 4K and the Pages artifact excludes those originals. The RZ Start card remains a public banner. The gallery itself uses the existing password session.
 
 ## Interactive gallery maps

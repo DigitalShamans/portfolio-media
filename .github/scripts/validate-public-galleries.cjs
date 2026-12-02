@@ -150,6 +150,13 @@ function validateManifest(folder, files, text) {
   const parsed = GalleryData.parseDocument(text);
   const metadata = parsed.metadata;
   if (metadata.schemaVersion && metadata.slug !== folder) throw new Error('The gallery slug must match its public folder.');
+  if (metadata.comparePreviewFormats !== undefined && typeof metadata.comparePreviewFormats !== 'boolean') {
+    throw new Error('comparePreviewFormats must be a boolean.');
+  }
+  if (metadata.comparePreviewFormats && (localImages.has(folder) ||
+      parsed.entries.some(row => GalleryData.images(row).length !== 1))) {
+    throw new Error('Preview format comparisons require one original per gallery row with generated previews.');
+  }
   if (artworkRecords) {
     const missing = parsed.entries.flatMap(row => row.artworkIds ?? []).filter(id => id && !Object.hasOwn(artworkRecords, id));
     if (missing.length) {
@@ -181,6 +188,12 @@ function validateManifest(folder, files, text) {
     if (previewNames.has(preview)) throw new Error(`More than one original maps to ${preview}.`);
     if (!previewsByFolder.get(folder).has(preview)) {
       throw new Error(`Add and commit the matching WebP at galleries/${folder}/1440p/${preview}.`);
+    }
+    if (metadata.comparePreviewFormats) {
+      const avif = filename.replace(/\.[^.]+$/, '.avif');
+      if (!previewsByFolder.get(folder).has(avif)) {
+        throw new Error(`Add and commit the matching AVIF at galleries/${folder}/1440p/${avif}.`);
+      }
     }
     previewNames.add(preview);
   }

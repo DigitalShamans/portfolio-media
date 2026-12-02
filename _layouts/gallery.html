@@ -35,7 +35,7 @@
   {% endif %}
   {% include site-favicon.html %}
   <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}?v=15">
-  <link rel="stylesheet" href="../gallery.css?v=56">
+  <link rel="stylesheet" href="../gallery.css?v=57">
   {% if commentary[commentary_voice] or gallery_metadata %}<link rel="stylesheet" href="{{ '/assets/gallery-commentary.css' | relative_url }}?v=7">{% endif %}
   {% if gallery_page.gallery_stylesheet %}<link rel="stylesheet" href="{{ gallery_page.gallery_stylesheet | relative_url }}?v=2">{% endif %}
   {% if gallery_page.gallery_captions %}<link rel="stylesheet" href="../gallery-captions.css?v=1">{% endif %}
@@ -78,6 +78,14 @@
           {% assign preview = first_image.preview | relative_url | escape %}
           <a class="shot" data-gallery-fallback data-gallery-image="{{ first_image.name | escape }}" href="{{ preview }}">
             <img class="shot-primary" src="{{ preview }}" alt="{{ gallery_title | escape }}" decoding="async" fetchpriority="high" draggable="false">
+          </a>
+        {% elsif first_image and gallery_asset_versions.comparePreviewFormats %}
+          {% assign preview = first_image.preview | relative_url | escape %}
+          <a class="shot" data-gallery-fallback data-gallery-image="{{ first_image.name | escape }}" href="{{ preview }}" aria-label="Open {{ gallery_title | escape }} screenshot 1">
+            <picture>
+              <source type="image/avif" srcset="{{ first_image.avif | relative_url | escape }}">
+              <img class="shot-primary" src="{{ preview }}" width="2560" height="1440" alt="{{ gallery_title | escape }} screenshot 1" decoding="async" fetchpriority="high" draggable="false">
+            </picture>
           </a>
         {% elsif first_image %}
           {% assign preview = first_image.preview | relative_url | escape %}

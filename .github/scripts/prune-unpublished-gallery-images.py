@@ -83,6 +83,7 @@ def main():
     for manifest in manifests:
         local_images = manifest.parent.name in local_galleries
         entries = json.loads(manifest.read_text(encoding='utf-8-sig'))
+        compare_formats = isinstance(entries, dict) and entries.get('comparePreviewFormats') is True
         if isinstance(entries, dict):
             entries = entries.get('items')
         if not isinstance(entries, list) or not entries:
@@ -107,6 +108,8 @@ def main():
                     paths = (preview,)
                 else:
                     paths = (original, preview)
+                if compare_formats:
+                    paths += (preview.with_suffix('.avif'),)
                 for path in paths:
                     path = path.resolve(strict=True)
                     if not path.is_relative_to(site) or not path.is_file():

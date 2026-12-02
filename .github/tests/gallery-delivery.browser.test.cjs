@@ -16,7 +16,8 @@ assert.ok(['chromium', 'webkit'].includes(browserEngine), 'Unsupported gallery t
 const root = resolve(__dirname, '../..');
 const read = path => readFileSync(resolve(root, path), 'utf8');
 const galleryLayout = read('_layouts/gallery.html');
-const responsiveFallback = galleryLayout.match(/<a class="shot" data-gallery-fallback[^>]*>\s*<picture>[\s\S]*?<\/a>/)[0];
+const responsiveFallback = galleryLayout.match(/<a class="shot" data-gallery-fallback[^>]*>\s*<picture>\s*<source media=[\s\S]*?<\/a>/)[0];
+const formatFallback = galleryLayout.match(/<a class="shot" data-gallery-fallback[^>]*>\s*<picture>\s*<source type="image\/avif"[\s\S]*?<\/a>/)[0];
 const lockedLayout = read('_layouts/locked-gallery.html');
 const mapLayout = read('_layouts/gallery-map.html');
 const backToTop = read('_includes/gallery-back-to-top.html');
@@ -43,6 +44,7 @@ const mapManifest = {
 };
 const jpeg = Buffer.from('/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/2wBDAQkJCQwLDBgNDRgyIRwhMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjL/wAARCAAJABADASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAX/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/8QAFAEBAAAAAAAAAAAAAAAAAAAABP/EABQRAQAAAAAAAAAAAAAAAAAAAAD/2gAMAwEAAhEDEQA/AKgAJT//2Q==', 'base64');
 const webp = Buffer.from('UklGRjAAAABXRUJQVlA4ICQAAABQAQCdASoQAAkAAUAmJQBOgCgAAP7nMP6+8odiZDdJ+p/KAAA=', 'base64');
+const avif = Buffer.from('AAAAIGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZk1BMUIAAADrbWV0YQAAAAAAAAAhaGRscgAAAAAAAAAAcGljdAAAAAAAAAAAAAAAAAAAAAAOcGl0bQAAAAAAAQAAAB5pbG9jAAAAAEQAAAEAAQAAAAEAAAETAAAAIwAAAChpaW5mAAAAAAABAAAAGmluZmUCAAAAAAEAAGF2MDFDb2xvcgAAAABqaXBycAAAAEtpcGNvAAAAFGlzcGUAAAAAAAAAAQAAAAEAAAAQcGl4aQAAAAADCAgIAAAADGF2MUOBAAwAAAAAE2NvbHJuY2x4AAEADQAGgAAAABdpcG1hAAAAAAAAAAEAAQQBAoMEAAAAK21kYXQSAAoIGAAGiAhoNCAyFRPHh4ZlAYYYfhAAAABIWRQ/+8Qw4A==', 'base64');
 function fixtureUrls(portfolio, media) {
   return {
     portfolio, media,
@@ -108,8 +110,9 @@ function pageHtml(path, { embeds, assetVersions = {}, map = false, diagnostics =
       .replace('{{ site.data.gallery_delivery.service_origin | jsonify }}', JSON.stringify(media))
     : `<div class="gallery-content"><header class="intro"><h1>Hard Bullet - Egypt</h1></header>
         <p id="gallery-status" hidden></p>
-        <section class="gallery" data-grouped-image-scroll${embeds ? ' data-gallery-embeds="gallery-embeds.json"' : ''}>${responsiveFallback
+        <section class="gallery" data-grouped-image-scroll${embeds ? ' data-gallery-embeds="gallery-embeds.json"' : ''}>${(assetVersions.comparePreviewFormats ? formatFallback : responsiveFallback)
           .replace('{{ first_image.name | escape }}', 'First.jpg')
+          .replace('{{ first_image.avif | relative_url | escape }}', first.avif ?? '')
           .replaceAll('{{ preview }}', first.preview.replaceAll('&', '&amp;'))
           .replace('{{ site.gallery_4k_media | escape }}', desktopQuery)
           .replace('{{ original | escape }}', first.original)
@@ -170,7 +173,7 @@ async function startFixtureServer(t, serve, errors) {
 
 async function openPage(t, {
   route = gallery, width = 2800, height = 900, hasTouch = false, intercept, embeds, assetVersions,
-  map = false, diagnostics = false, reducedMotion, cacheImages = false, galleryEntries = manifest,
+  map = false, diagnostics = false, reducedMotion, cacheImages = false, galleryEntries = manifest, pageHeaders,
 } = {}) {
   if (map) route = mapRoute;
   // hasTouch alone also represents a desktop with a touchscreen. WebKit needs
@@ -189,7 +192,7 @@ async function openPage(t, {
     requests.push(url.href);
     if (intercept && await intercept(request, url, urls)) return;
     if (url.pathname === route) {
-      return request.fulfill({ contentType: 'text/html', body: pageHtml(route, { embeds, assetVersions, map, diagnostics, urls }) });
+      return request.fulfill({ headers: pageHeaders, contentType: 'text/html', body: pageHtml(route, { embeds, assetVersions, map, diagnostics, urls }) });
     }
     if (map && url.pathname === `${gallery}gallery-map.json`) return request.fulfill({ json: mapManifest });
     if (url.pathname === `${gallery}gallery.json` || url.pathname === '/media/gallery.json') {
@@ -197,6 +200,7 @@ async function openPage(t, {
     }
     if (embeds && url.pathname === `${gallery}gallery-embeds.json`) return request.fulfill({ json: embeds });
     if (url.pathname.endsWith('.webp')) return request.fulfill({ headers: imageHeaders, contentType: 'image/webp', body: webp });
+    if (url.pathname.endsWith('.avif')) return request.fulfill({ headers: imageHeaders, contentType: 'image/avif', body: avif });
     if (url.pathname.endsWith('.jpg')) {
       return request.fulfill({ headers: { ...imageHeaders, 'Access-Control-Allow-Origin': '*' }, contentType: 'image/jpeg', body: jpeg });
     }
@@ -359,6 +363,74 @@ test('healthy 4K stays in 4K, and 1440p viewports go directly to WebP', async t 
     });
   }
 });
+
+test('AVIF and WebP share one shot and stay comparable in fullscreen when supported', async t => {
+  const firstAvif = portfolio + gallery + '1440p/First.avif';
+  const firstWebp = preview('First');
+  const galleryEntries = [{ image: 'First.jpg', artworkIds: ['e9b5334d-766a-4f2e-9166-789d043cccbb'] }];
+  const { page, requests, errors } = await openPage(t, {
+    galleryEntries,
+    assetVersions: {
+      comparePreviewFormats: true,
+      images: { 'First.jpg': { preview: firstWebp, avif: firstAvif, original: originals('First') } }
+    }
+  });
+  const decoderAvailable = await page.evaluate(async url => {
+    const image = new Image();
+    image.src = url;
+    try {
+      await image.decode();
+      return image.naturalWidth > 0;
+    } catch {
+      return false;
+    }
+  }, firstAvif);
+  if (!decoderAvailable) {
+    await displayed(page, '.shot-primary', firstWebp);
+    assert.equal(await page.getByRole('group', { name: 'Preview format' }).count(), 0);
+    t.diagnostic('This browser build does not decode AVIF. The actual decoder failure uses WebP.');
+    return;
+  }
+  await displayed(page, '.shot-primary', firstAvif);
+  const shot = page.locator('.gallery .shot');
+  const controls = page.locator('.gallery').getByRole('group', { name: 'Preview format' });
+  await controls.getByRole('button', { name: 'Show WebP' }).click();
+  await displayed(page, '.shot-comparison.is-visible', firstWebp);
+  await shot.click({ position: { x: 30, y: 30 } });
+  await displayed(page, '#original', firstWebp);
+  const viewer = page.locator('#viewer');
+  await viewer.getByRole('button', { name: 'Show AVIF' }).click();
+  await displayed(page, '#original', firstAvif);
+  assert.equal(await shot.count(), 1);
+  assert.equal(requests.includes(originals('First')), false);
+  assert.deepEqual(errors, []);
+});
+
+for (const missing of ['decoder', 'image']) {
+  test('AVIF falls back to WebP when the ' + missing + ' is unavailable', async t => {
+    const firstAvif = portfolio + gallery + '1440p/First.avif';
+    const firstWebp = preview('First');
+    const { page, requests, errors } = await openPage(t, {
+      galleryEntries: [{ image: 'First.jpg' }],
+      assetVersions: {
+        comparePreviewFormats: true,
+        images: { 'First.jpg': { preview: firstWebp, avif: firstAvif, original: originals('First') } }
+      },
+      pageHeaders: missing === 'decoder' ? { 'Content-Security-Policy': "img-src 'self'" } : undefined,
+      intercept(request, url) {
+        if (missing !== 'image' || url.href !== firstAvif) return false;
+        request.fulfill({ status: 404 });
+        return true;
+      }
+    });
+    await displayed(page, '.shot-primary', firstWebp);
+    await page.locator('.gallery .shot').click();
+    await displayed(page, '#original', firstWebp);
+    assert.equal(await page.getByRole('group', { name: 'Preview format' }).count(), 0);
+    assert.equal(requests.includes(originals('First')), false);
+    assert.deepEqual(errors, []);
+  });
+}
 
 test('gallery comparisons preload for the visible image and its next neighbor', async t => {
   const galleryEntries = [

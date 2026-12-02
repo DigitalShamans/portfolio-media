@@ -19309,10 +19309,6 @@
     "6a2a3350-8969-8af2-bed2-827548215a2d": {
       "media": [
         {
-          "role": "preview",
-          "url": "/galleries/sniper-elite-4/1440p/digital-shamans-sniper-elite4-dockyard-environment-art-203_4K.webp"
-        },
-        {
           "role": "original",
           "url": "https://digital-shamans-rz-start-media.bonnydolphin3.chatgpt.site/public-replacements/sniper-elite-4/e023bb3910e87b0daf2932c2c09aa8948ca6dd1d/digital-shamans-sniper-elite4-dockyard-environment-art-203_4K.jpg"
         }
@@ -19320,12 +19316,12 @@
       "fieldOrigins": {
         "media": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-02T20:51:34Z"
         },
         "tags": {
           "source": "visual",
           "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/sniper-elite-4/1440p/digital-shamans-sniper-elite4-dockyard-environment-art-203_4K.webp"
+          "reference": "https://github.com/DigitalShamans/portfolio-media/blob/629673cb98d63b2fb0c92d77db6211b2d6132960/galleries/sniper-elite-4/1440p/digital-shamans-sniper-elite4-dockyard-environment-art-203_4K.webp"
         },
         "width": {
           "source": "derived",
@@ -25478,10 +25474,6 @@
     "8e7839a2-23f3-86f5-999e-84e7beaac1e8": {
       "media": [
         {
-          "role": "preview",
-          "url": "/galleries/sniper-elite-4/1440p/digital-shamans-sniper-elite4-dockyard-environment-art-201_4K.webp"
-        },
-        {
           "role": "original",
           "url": "https://digital-shamans-rz-start-media.bonnydolphin3.chatgpt.site/public-replacements/sniper-elite-4/e023bb3910e87b0daf2932c2c09aa8948ca6dd1d/digital-shamans-sniper-elite4-dockyard-environment-art-201_4K.jpg"
         }
@@ -25489,12 +25481,12 @@
       "fieldOrigins": {
         "media": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-02T20:51:34Z"
         },
         "tags": {
           "source": "visual",
           "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/sniper-elite-4/1440p/digital-shamans-sniper-elite4-dockyard-environment-art-201_4K.webp"
+          "reference": "https://github.com/DigitalShamans/portfolio-media/blob/629673cb98d63b2fb0c92d77db6211b2d6132960/galleries/sniper-elite-4/1440p/digital-shamans-sniper-elite4-dockyard-environment-art-201_4K.webp"
         },
         "width": {
           "source": "derived",

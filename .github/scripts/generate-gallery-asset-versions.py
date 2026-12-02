@@ -65,6 +65,9 @@ def gallery_versions(tracked, webps, releases):
                     files[embed['file']] = tracked[path.parent / embed['file']]
         document = json.loads(payload.decode('utf-8-sig'))
         entries = manifest_items(document)
+        compare_formats = isinstance(document, dict) and document.get('comparePreviewFormats') is True
+        if compare_formats:
+            files['comparePreviewFormats'] = True
         if isinstance(document, dict):
             files['presentation'] = {'title': document['title'], 'description': document.get('description') or ''}
         folder = path.parent.name
@@ -98,6 +101,9 @@ def gallery_versions(tracked, webps, releases):
                 else:
                     original = f"{delivery['service_origin']}/public-media/{revision}/{folder}/{name_url}"
                 images[name] = {'preview': asset_url(preview, webps[f'/{preview}']), 'original': original}
+                if compare_formats:
+                    avif = preview.with_suffix('.avif')
+                    images[name]['avif'] = asset_url(avif, tracked[avif])
         versions[folder] = files
     return versions
 

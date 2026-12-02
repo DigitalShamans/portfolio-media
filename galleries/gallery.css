@@ -209,6 +209,16 @@ body:has(#viewer[open]) :is(.gallery-back-to-top, .gallery-home) { display: none
   opacity: 1;
 }
 .comparison-indicator > button:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+.comparison-indicator--formats {
+  --indicator-height: 4px;
+  --target-height: 34px;
+}
+.comparison-indicator--formats > button {
+  padding-block-end: 4px;
+  background: linear-gradient(transparent, rgb(0 0 0 / 80%));
+  font: 600 .75rem/1 system-ui, sans-serif;
+  text-shadow: 0 1px 3px #000;
+}
 @media (any-pointer: coarse) {
   .comparison-indicator { --target-height: 44px; }
 }
