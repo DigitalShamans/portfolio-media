@@ -155,9 +155,12 @@ body:has(#viewer[open]) :is(.gallery-back-to-top, .gallery-home) { display: none
 }
 .shot .shot-comparison.is-visible { opacity: 1; }
 .shot.has-comparison { touch-action: pan-y pinch-zoom; }
-.shot.comparison-top-crop { aspect-ratio: 16 / 9; overflow: hidden; }
-.shot.comparison-top-crop picture { display: block; height: 100%; }
-.shot.comparison-top-crop img {
+.shot:is(.comparison-top-crop, .comparison-full-frame) {
+  aspect-ratio: var(--comparison-aspect, 16 / 9);
+  overflow: hidden;
+}
+.shot:is(.comparison-top-crop, .comparison-full-frame) picture { display: block; height: 100%; }
+.shot:is(.comparison-top-crop, .comparison-full-frame) img {
   height: 100%;
   object-fit: cover;
   object-position: center top;
@@ -236,15 +239,15 @@ dialog {
   object-fit: contain;
   user-select: none;
 }
-.viewer-canvas.comparison-top-crop { container-type: size; }
-.viewer-canvas.comparison-top-crop #original {
+.viewer-canvas:is(.comparison-top-crop, .comparison-full-frame) { container-type: size; }
+.viewer-canvas:is(.comparison-top-crop, .comparison-full-frame) #original {
   position: absolute;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: min(100cqw, calc(100cqh * 16 / 9));
+  width: min(100cqw, calc(100cqh * var(--comparison-aspect, 16 / 9)));
   height: auto;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: var(--comparison-aspect, 16 / 9);
   object-fit: cover;
   object-position: center top;
 }

@@ -878,6 +878,8 @@ function showImage(index, variant) {
   displayedComparison = initialVariant;
   stage.classList.toggle('has-comparison', sources.length > 1);
   canvas.classList.toggle('comparison-top-crop', shot.comparisonTopCrop);
+  canvas.classList.toggle('comparison-full-frame', Boolean(shot.comparisonFullAspect));
+  canvas.style.setProperty('--comparison-aspect', shot.comparisonFullAspect || '');
   viewerIndicator?.remove();
   viewerIndicator = sources.length > 1
     ? createComparisonIndicator(sources.length, selectViewerComparison, initialVariant)
@@ -911,7 +913,8 @@ function displayOriginal(image) {
   const source = imageUrl(image);
   const shot = shots[current];
   // A pending comparison can temporarily clear the viewer element's intrinsic size.
-  viewerAspect = shot.comparisonTopCrop ? 16 / 9 : image.naturalWidth / image.naturalHeight;
+  viewerAspect = shot.comparisonTopCrop ? 16 / 9 :
+    (shot.comparisonFullAspect || image.naturalWidth / image.naturalHeight);
   original.alt = shot.image.alt;
   if (original.src !== source) original.src = source;
   if (original.complete && original.naturalWidth) queueMicrotask(imageLoaded);
@@ -1326,7 +1329,12 @@ function loadVisibleShotsFirst(updatePosition) {
 function createShot(entry, index, firstImage) {
   const label = (localImages && entry.label) || title + ' screenshot ' + (index + 1);
   const filenames = GalleryData.images(entry);
-  const comparisonTopCrop = filenames.length > 1 && gallery.hasAttribute('data-comparison-top-crop');
+  const comparisonTopCrop = filenames.length > 1 && entry.comparisonFraming !== 'full' &&
+    gallery.hasAttribute('data-comparison-top-crop');
+  const hasDimensions = Number.isInteger(entry.width) && entry.width > 0 &&
+    Number.isInteger(entry.height) && entry.height > 0;
+  const comparisonFullAspect = filenames.length > 1 && entry.comparisonFraming === 'full' && hasDimensions
+    ? entry.width / entry.height : 0;
   const sources = filenames.map(filename => galleryAccess
     ? { url: filename }
     : galleryImageSource(filename, imageResolution));
@@ -1335,6 +1343,8 @@ function createShot(entry, index, firstImage) {
   const link = existing?.link ?? document.createElement('a');
   link.className = 'shot';
   link.classList.toggle('comparison-top-crop', comparisonTopCrop);
+  link.classList.toggle('comparison-full-frame', Boolean(comparisonFullAspect));
+  if (comparisonFullAspect) link.style.setProperty('--comparison-aspect', comparisonFullAspect);
   link.setAttribute('aria-label', 'Open ' + label + ' in fullscreen');
   const image = existing?.image ?? document.createElement('img');
   if (!existing) {
@@ -1349,8 +1359,7 @@ function createShot(entry, index, firstImage) {
   }
   if (localImages) {
     image.alt = label;
-    if (Number.isInteger(entry.width) && entry.width > 0 &&
-        Number.isInteger(entry.height) && entry.height > 0) {
+    if (hasDimensions) {
       image.width = entry.width;
       image.height = entry.height;
       image.style.aspectRatio = `auto ${entry.width} / ${entry.height}`;
@@ -1394,7 +1403,7 @@ function createShot(entry, index, firstImage) {
     asset.append(element, details);
     element = asset;
   }
-  return { element, image, link, filenames, sources, comparison, comparisonTopCrop,
+  return { element, image, link, filenames, sources, comparison, comparisonTopCrop, comparisonFullAspect,
     artworkIds: entry.artworkIds, initialLoad: existing?.load };
 }
 
