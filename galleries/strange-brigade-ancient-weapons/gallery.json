@@ -1,41 +1,80 @@
 [
   {
-    "image": "digital-shamans-crossbow-03.jpg"
+    "image": "digital-shamans-crossbow-03.jpg",
+    "artworkIds": [
+      "aed2d729-2e52-8efa-a1f3-d117836ff9ec"
+    ]
   },
   {
-    "image": "digital-shamans-melee-spear-01.jpg"
+    "image": "digital-shamans-melee-spear-01.jpg",
+    "artworkIds": [
+      "c096f492-3949-8962-a116-9525763538f9"
+    ]
   },
   {
-    "image": "digital-shamans-melee-spear-03.jpg"
+    "image": "digital-shamans-melee-spear-03.jpg",
+    "artworkIds": [
+      "1b037a54-3821-88ed-974a-d7d537f16d4e"
+    ]
   },
   {
-    "image": "digital-shamans-long-sword-03.jpg"
+    "image": "digital-shamans-long-sword-03.jpg",
+    "artworkIds": [
+      "583c389b-40df-8732-9e66-ae6bd6d1c7f0"
+    ]
   },
   {
-    "image": "digital-shamans-long-sword-04.jpg"
+    "image": "digital-shamans-long-sword-04.jpg",
+    "artworkIds": [
+      "8dddc739-8951-829e-9ebe-74d5124d249d"
+    ]
   },
   {
-    "image": "digital-shamans-souls-gathering-amulet-05.jpg"
+    "image": "digital-shamans-souls-gathering-amulet-05.jpg",
+    "artworkIds": [
+      "99745d30-ea24-82c4-87c5-89c9ad361295"
+    ]
   },
   {
-    "image": "digital-shamans-pirate-scimitar-02ab.jpg"
+    "image": "digital-shamans-pirate-scimitar-02ab.jpg",
+    "artworkIds": [
+      "04eacdf5-dd7b-8104-a227-2e511a724e57"
+    ]
   },
   {
-    "image": "digital-shamans-stx-10.jpg"
+    "image": "digital-shamans-stx-10.jpg",
+    "artworkIds": [
+      "808b8fd2-f59a-8cb5-a443-3f690080d13e"
+    ]
   },
   {
-    "image": "digital-shamans-stx-14.jpg"
+    "image": "digital-shamans-stx-14.jpg",
+    "artworkIds": [
+      "7930cea6-4610-87fc-bc30-8053423a0818"
+    ]
   },
   {
-    "image": "digital-shamans-stx-17b.jpg"
+    "image": "digital-shamans-stx-17b.jpg",
+    "artworkIds": [
+      "e31c7469-9484-8a2b-9e50-61db9089e36b"
+    ]
   },
   {
-    "image": "digital-shamans-shield-04-impr03.jpg"
+    "image": "digital-shamans-shield-04-impr03.jpg",
+    "artworkIds": [
+      "bc854c7d-66a7-8605-9a07-5b207f70a420"
+    ]
   },
   {
-    "image": "digital-shamans-shield-02.jpg"
+    "image": "digital-shamans-shield-02.jpg",
+    "artworkIds": [
+      "ae450bce-3df4-85cd-ab9a-298d460b2bb0"
+    ]
   },
   {
-    "image": "digital-shamans-shield-03.jpg"
+    "image": "digital-shamans-shield-03.jpg",
+    "artworkIds": [
+      "5d42c06d-fd80-8ca1-94be-c853fc48749e"
+    ]
   }
 ]

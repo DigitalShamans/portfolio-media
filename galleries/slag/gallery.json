@@ -1,35 +1,68 @@
 [
   {
-    "image": "artur-perzyna-artur-perzyna-2014-compose4-abstract-denoised.jpg"
+    "image": "artur-perzyna-artur-perzyna-2014-compose4-abstract-denoised.jpg",
+    "artworkIds": [
+      "0dfdb3f4-20bb-89a4-9003-fb2cb1dd53a0"
+    ]
   },
   {
-    "image": "artur-perzyna-artur-perzyna-2014-compose2-blue-denoised.jpg"
+    "image": "artur-perzyna-artur-perzyna-2014-compose2-blue-denoised.jpg",
+    "artworkIds": [
+      "fd6c7391-effc-899d-a90d-2bb9bce3acdd"
+    ]
   },
   {
-    "image": "artur-perzyna-2014-compose4-canyon.jpg"
+    "image": "artur-perzyna-2014-compose4-canyon.jpg",
+    "artworkIds": [
+      "5d72be02-e36c-845a-b5b1-3a8529a701f4"
+    ]
   },
   {
-    "image": "artur-perzyna-artur-perzyna-2014-compose3-denoised.jpg"
+    "image": "artur-perzyna-artur-perzyna-2014-compose3-denoised.jpg",
+    "artworkIds": [
+      "dd8b3d97-a0e5-84af-bd66-09fe17cd6be2"
+    ]
   },
   {
-    "image": "artur-perzyna-artur-perzyna-2014-compose5-bw-new-denoised.jpg"
+    "image": "artur-perzyna-artur-perzyna-2014-compose5-bw-new-denoised.jpg",
+    "artworkIds": [
+      "e818f8cf-024e-8778-9a6b-30d97422c51d"
+    ]
   },
   {
-    "image": "artur-perzyna-2014-compose6.jpg"
+    "image": "artur-perzyna-2014-compose6.jpg",
+    "artworkIds": [
+      "671de12b-051f-837e-b40f-7dde646f8f20"
+    ]
   },
   {
-    "image": "artur-perzyna-2014-compose7.jpg"
+    "image": "artur-perzyna-2014-compose7.jpg",
+    "artworkIds": [
+      "9c173616-7dd8-81bb-9d04-9a702ea3090d"
+    ]
   },
   {
-    "image": "artur-perzyna-2014-compose10.jpg"
+    "image": "artur-perzyna-2014-compose10.jpg",
+    "artworkIds": [
+      "7401f2c9-2246-8f68-8ae7-dc2a7ddf9f04"
+    ]
   },
   {
-    "image": "artur-perzyna-2014-compose9-day.jpg"
+    "image": "artur-perzyna-2014-compose9-day.jpg",
+    "artworkIds": [
+      "d3aabb4e-ccd2-82e5-bd9f-64c747f2c1be"
+    ]
   },
   {
-    "image": "artur-perzyna-artur-perzyna-2014-compose8-night-denoised.jpg"
+    "image": "artur-perzyna-artur-perzyna-2014-compose8-night-denoised.jpg",
+    "artworkIds": [
+      "c68e1e36-ae4d-8f0f-8060-6eb02e9b6fd2"
+    ]
   },
   {
-    "image": "artur-perzyna-artur-perzyna-2014-compose1-denoised.jpg"
+    "image": "artur-perzyna-artur-perzyna-2014-compose1-denoised.jpg",
+    "artworkIds": [
+      "a3fddded-cbd6-88a3-9b3e-2cb9831e0bc3"
+    ]
   }
 ]

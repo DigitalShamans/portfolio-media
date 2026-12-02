@@ -1,103 +1,204 @@
 [
   {
-    "image": "Hall_00_4k_Logos.jpg"
+    "image": "Hall_00_4k_Logos.jpg",
+    "artworkIds": [
+      "ced673ca-fde6-8f84-8cd2-0ee2e0c5b45f"
+    ]
   },
   {
-    "image": "Hall_01_4k_Logos.jpg"
+    "image": "Hall_01_4k_Logos.jpg",
+    "artworkIds": [
+      "e18f4327-19e8-8d30-8728-4500d8368076"
+    ]
   },
   {
-    "image": "Hall_02_4k_Logos.jpg"
+    "image": "Hall_02_4k_Logos.jpg",
+    "artworkIds": [
+      "aa28e9ca-5bda-80f8-85a8-fe9e2e247dfb"
+    ]
   },
   {
-    "image": "Hall_StartingRoom_01_4k_Logos.jpg"
+    "image": "Hall_StartingRoom_01_4k_Logos.jpg",
+    "artworkIds": [
+      "60bef93f-a7a2-847f-ae12-faee35ba24b5"
+    ]
   },
   {
-    "image": "Hall_Atrium_Ground_01_4k_Logos.jpg"
+    "image": "Hall_Atrium_Ground_01_4k_Logos.jpg",
+    "artworkIds": [
+      "2e1a414b-22c6-801a-baab-2f429864d391"
+    ]
   },
   {
-    "image": "Hall_Technical_Wireframe_01_4k_Logos.jpg"
+    "image": "Hall_Technical_Wireframe_01_4k_Logos.jpg",
+    "artworkIds": [
+      "e60444bb-98b0-83d4-902d-dc007d5a0a5e"
+    ]
   },
   {
-    "image": "Hall_Atrium_1st_00_4k_Logos.jpg"
+    "image": "Hall_Atrium_1st_00_4k_Logos.jpg",
+    "artworkIds": [
+      "fbb34870-ca88-8e89-91f5-38d0e2de12ec"
+    ]
   },
   {
     "image": "Hall_Atrium_1st_02_4k_Logos.jpg",
-    "compare": "Hall_Atrium_1st_01_4k_Logos.jpg"
+    "compare": "Hall_Atrium_1st_01_4k_Logos.jpg",
+    "artworkIds": [
+      "280072ac-e386-898f-8ffc-135040eeef99",
+      "3c7899ab-1611-80d5-a2fc-1ebda0600296"
+    ]
   },
   {
-    "image": "Hall_Atrium_Ground_05_4k_Logos.jpg"
+    "image": "Hall_Atrium_Ground_05_4k_Logos.jpg",
+    "artworkIds": [
+      "80c6ffdf-5075-8f9d-beb7-1905617af1ed"
+    ]
   },
   {
-    "image": "Hall_Technical_LightProbes_02_4k_Logos.jpg"
+    "image": "Hall_Technical_LightProbes_02_4k_Logos.jpg",
+    "artworkIds": [
+      "7d17f723-6068-8546-9a95-784d15fb9669"
+    ]
   },
   {
-    "image": "Hall_Final_IntermediaryB_01_4k_Logos.jpg"
+    "image": "Hall_Final_IntermediaryB_01_4k_Logos.jpg",
+    "artworkIds": [
+      "f8678790-ec73-8531-b08d-f6b8b385306e"
+    ]
   },
   {
-    "image": "Hall_Final_Office_05_4k_Logos.jpg"
+    "image": "Hall_Final_Office_05_4k_Logos.jpg",
+    "artworkIds": [
+      "3f0a0611-bcdc-818c-949e-a7276a02e7cb"
+    ]
   },
   {
-    "image": "Hall_Final_Office_02_4k_Logos.jpg"
+    "image": "Hall_Final_Office_02_4k_Logos.jpg",
+    "artworkIds": [
+      "8d42442f-3102-8f21-a3c7-92219ac98e61"
+    ]
   },
   {
-    "image": "Hall_Final_Office_06_4k_Logos.jpg"
+    "image": "Hall_Final_Office_06_4k_Logos.jpg",
+    "artworkIds": [
+      "50f57590-6b41-8100-abf5-cdd3870e57d7"
+    ]
   },
   {
-    "image": "Hall_Final_Office_07_4k_Logos.jpg"
+    "image": "Hall_Final_Office_07_4k_Logos.jpg",
+    "artworkIds": [
+      "9cdf7804-8c12-80b8-b9e9-c93188a00d58"
+    ]
   },
   {
-    "image": "Hall_Final_Office_03_4k_Logos.jpg"
+    "image": "Hall_Final_Office_03_4k_Logos.jpg",
+    "artworkIds": [
+      "19370396-d9ba-8dbf-96db-393508820cec"
+    ]
   },
   {
-    "image": "Hall_Final_IntermediaryB_03_4k_Logos.jpg"
+    "image": "Hall_Final_IntermediaryB_03_4k_Logos.jpg",
+    "artworkIds": [
+      "fa508a55-14f2-8005-b510-3b217e0030b9"
+    ]
   },
   {
-    "image": "Hall_Final_IntermediaryA_01_4k_Logos.jpg"
+    "image": "Hall_Final_IntermediaryA_01_4k_Logos.jpg",
+    "artworkIds": [
+      "aeebb5fb-67b1-8ca1-b902-19e06444e390"
+    ]
   },
   {
-    "image": "Hall_Atrium_1st_03_4k_Logos.jpg"
+    "image": "Hall_Atrium_1st_03_4k_Logos.jpg",
+    "artworkIds": [
+      "f4109ab8-5408-81d5-ab22-c3d75a93fb07"
+    ]
   },
   {
-    "image": "Hall_Atrium_Ground_03_4k_Logos.jpg"
+    "image": "Hall_Atrium_Ground_03_4k_Logos.jpg",
+    "artworkIds": [
+      "bf7cb922-a0d3-8658-9d74-db94834f249b"
+    ]
   },
   {
     "image": "Hall_Elevator_01_4k_Logos.jpg",
-    "compare": "Hall_Technical_LightProbes_04_4k_Logos.jpg"
+    "compare": "Hall_Technical_LightProbes_04_4k_Logos.jpg",
+    "artworkIds": [
+      "1c77b644-02c9-8ffa-9f7a-0a670d9d1ff0",
+      "33f5103a-89b7-825b-b959-4ab91cf5c404"
+    ]
   },
   {
-    "image": "Hall_Technical_LightProbes_01_4k_Logos.jpg"
+    "image": "Hall_Technical_LightProbes_01_4k_Logos.jpg",
+    "artworkIds": [
+      "921d6302-01e6-85ed-8dac-c3a4f23e50c8"
+    ]
   },
   {
     "image": "Hall_Elevator_02_4k_Logos.jpg",
-    "compare": "Hall_Elevator_Ground_01_4k_Logos.jpg"
+    "compare": "Hall_Elevator_Ground_01_4k_Logos.jpg",
+    "artworkIds": [
+      "09e93207-1d61-8124-8579-a976d5ed60ed",
+      "698da6ee-3cf6-8aeb-9fc2-2535a4c41ec5"
+    ]
   },
   {
     "image": "Hall_Final_StaircaseA_01_4k_Logos.jpg",
-    "compare": "Hall_Final_StaircaseA_02_4k_Logos.jpg"
+    "compare": "Hall_Final_StaircaseA_02_4k_Logos.jpg",
+    "artworkIds": [
+      "fd2d0b8d-ec46-889f-8803-4caac1ed2e2c",
+      "c5d105af-0ae3-8619-b3dd-349095dedc54"
+    ]
   },
   {
-    "image": "Hall_Technical_Bakery_01_4k_Logos.jpg"
+    "image": "Hall_Technical_Bakery_01_4k_Logos.jpg",
+    "artworkIds": [
+      "ced4733d-dddf-8552-9f7c-5ee71e81eb3b"
+    ]
   },
   {
-    "image": "Hall_Final_StaircaseB_01_4k_Logos.jpg"
+    "image": "Hall_Final_StaircaseB_01_4k_Logos.jpg",
+    "artworkIds": [
+      "3bfb0cc8-153b-83c4-9cb0-ffaac436e52f"
+    ]
   },
   {
-    "image": "Hall_Technical_Wireframe_03_4k_Logos.jpg"
+    "image": "Hall_Technical_Wireframe_03_4k_Logos.jpg",
+    "artworkIds": [
+      "8ea963d8-1291-80a4-a9df-95a8c145408a"
+    ]
   },
   {
-    "image": "Hall_Atrium_1st_04_4k_Logos.jpg"
+    "image": "Hall_Atrium_1st_04_4k_Logos.jpg",
+    "artworkIds": [
+      "0fb44202-9fb5-8b36-b862-57b8d5cbe213"
+    ]
   },
   {
-    "image": "Hall_Atrium_Ground_02_4k_Logos.jpg"
+    "image": "Hall_Atrium_Ground_02_4k_Logos.jpg",
+    "artworkIds": [
+      "9a9498c0-50cd-88e0-83d6-279a35743430"
+    ]
   },
   {
-    "image": "Hall_Atrium_Ground_04_4k_Logos.jpg"
+    "image": "Hall_Atrium_Ground_04_4k_Logos.jpg",
+    "artworkIds": [
+      "3bba89a4-a49d-87f4-a8a1-2ea5281d3e7a"
+    ]
   },
   {
     "image": "Hall_Atrium_Ground_00_4k_Logos.jpg",
-    "compare": "Hall_Technical_Wireframe_02_4k_Logos.jpg"
+    "compare": "Hall_Technical_Wireframe_02_4k_Logos.jpg",
+    "artworkIds": [
+      "56e20ea0-c058-838e-b44c-63887c3f6487",
+      "7784867a-fd78-8232-8fd4-49b3bac5c724"
+    ]
   },
   {
-    "image": "Hall_StartingRoom_02_4k_Logos.jpg"
+    "image": "Hall_StartingRoom_02_4k_Logos.jpg",
+    "artworkIds": [
+      "3d04b322-9b01-8006-b82b-d66125035d5c"
+    ]
   }
 ]

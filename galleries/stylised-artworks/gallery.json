@@ -1,67 +1,132 @@
 [
   {
-    "image": "Couch_Heroes_Enviro_01.jpg"
+    "image": "Couch_Heroes_Enviro_01.jpg",
+    "artworkIds": [
+      "ac39dd2f-4333-8221-bb24-7c6b8b594ce7"
+    ]
   },
   {
-    "image": "Couch_Heroes_Enviro_02.jpg"
+    "image": "Couch_Heroes_Enviro_02.jpg",
+    "artworkIds": [
+      "d6e69b94-67d4-86aa-847c-98176ad53762"
+    ]
   },
   {
-    "image": "Couch_Heroes_Enviro_03.jpg"
+    "image": "Couch_Heroes_Enviro_03.jpg",
+    "artworkIds": [
+      "e85298d1-1dd7-814f-9f89-184ae759b9f9"
+    ]
   },
   {
-    "image": "Couch_Heroes_Enviro_04.jpg"
+    "image": "Couch_Heroes_Enviro_04.jpg",
+    "artworkIds": [
+      "ff8b2c7a-3c2f-8c98-8a67-490fa7ee2de9"
+    ]
   },
   {
-    "image": "the-digital-shaman-presentation-front-ue5-top.jpg"
+    "image": "the-digital-shaman-presentation-front-ue5-top.jpg",
+    "artworkIds": [
+      "c3251a1b-cc61-8332-b182-6633191a2727"
+    ]
   },
   {
-    "image": "the-digital-shaman-presentation-front-ue5-bottom.jpg"
+    "image": "the-digital-shaman-presentation-front-ue5-bottom.jpg",
+    "artworkIds": [
+      "23a0af21-4c9f-8056-9989-d67125d1ef74"
+    ]
   },
   {
     "image": "the-digital-shaman-presentation-3-4-wireframe-02.jpg",
-    "compare": "the-digital-shaman-presentation-3-4-wireframe-01.jpg"
+    "compare": "the-digital-shaman-presentation-3-4-wireframe-01.jpg",
+    "artworkIds": [
+      "bc251745-f251-829b-b3bc-7c5457e434ba",
+      "b8a3de06-1546-8fa9-a77e-4ca48dacecb7"
+    ]
   },
   {
-    "image": "Presentation-SP-Front.jpg"
+    "image": "Presentation-SP-Front.jpg",
+    "artworkIds": [
+      "42683541-6f3a-8114-bc96-4d683700689b"
+    ]
   },
   {
-    "image": "the-digital-shaman-battlezone.jpg"
+    "image": "the-digital-shaman-battlezone.jpg",
+    "artworkIds": [
+      "160c26f4-dd64-86b6-88ad-51adce7c4962"
+    ]
   },
   {
-    "image": "the-digital-shaman-artur-perzyna-battlezone-presentation-a04-impr-denoised.jpg"
+    "image": "the-digital-shaman-artur-perzyna-battlezone-presentation-a04-impr-denoised.jpg",
+    "artworkIds": [
+      "7b875814-ca2d-8cb0-aafc-8b4de050f537"
+    ]
   },
   {
-    "image": "the-digital-shaman-artur-perzyna-battlezone-presentation-a01-impr-denoised.jpg"
+    "image": "the-digital-shaman-artur-perzyna-battlezone-presentation-a01-impr-denoised.jpg",
+    "artworkIds": [
+      "24299ccf-0938-87fb-b138-9a7e50b72d9d"
+    ]
   },
   {
-    "image": "the-digital-shaman-artur-perzyna-battlezone-presentation-a10-impr-denoised-m.jpg"
+    "image": "the-digital-shaman-artur-perzyna-battlezone-presentation-a10-impr-denoised-m.jpg",
+    "artworkIds": [
+      "570cde95-09c6-896a-b2c9-883fd4c09191"
+    ]
   },
   {
-    "image": "the-digital-shaman-artur-perzyna-battlezone-presentation-a00b-impr2-denoised-m.jpg"
+    "image": "the-digital-shaman-artur-perzyna-battlezone-presentation-a00b-impr2-denoised-m.jpg",
+    "artworkIds": [
+      "eee37d0d-f7e5-8f64-bb39-51a82e195b36"
+    ]
   },
   {
-    "image": "the-digital-shaman-artur-perzyna-2014-compose4-abstract-denoised.jpg"
+    "image": "the-digital-shaman-artur-perzyna-2014-compose4-abstract-denoised.jpg",
+    "artworkIds": [
+      "65e2aebb-8a8a-8471-aad0-be9ae02b7d91"
+    ]
   },
   {
-    "image": "the-digital-shaman-artur-perzyna-2014-compose2-blue-denoised.jpg"
+    "image": "the-digital-shaman-artur-perzyna-2014-compose2-blue-denoised.jpg",
+    "artworkIds": [
+      "e8f1086e-1a02-86e3-8683-5d3f6137981a"
+    ]
   },
   {
-    "image": "the-digital-shaman-ds2.jpg"
+    "image": "the-digital-shaman-ds2.jpg",
+    "artworkIds": [
+      "1e29b8f0-0daf-8654-baf1-345e58710c1d"
+    ]
   },
   {
-    "image": "the-digital-shaman-digitalshamans-powder-props-01.jpg"
+    "image": "the-digital-shaman-digitalshamans-powder-props-01.jpg",
+    "artworkIds": [
+      "3816ca7b-66f1-8f2a-9b14-2ef81c8f9130"
+    ]
   },
   {
-    "image": "the-digital-shaman-artur-perzyna-mech-daisy1.jpg"
+    "image": "the-digital-shaman-artur-perzyna-mech-daisy1.jpg",
+    "artworkIds": [
+      "dbc2e4f7-1b9a-8a46-8ad2-903f73ee08df"
+    ]
   },
   {
-    "image": "the-digital-shaman-artur-perzyna-mech-daisy2.jpg"
+    "image": "the-digital-shaman-artur-perzyna-mech-daisy2.jpg",
+    "artworkIds": [
+      "860e9d60-8b9d-8597-916b-dbeddf9045a9"
+    ]
   },
   {
     "image": "castle-gear-01-4k.jpg",
-    "compare": "castle-gear-02-4k.jpg"
+    "compare": "castle-gear-02-4k.jpg",
+    "artworkIds": [
+      "d7bf950f-a9ff-8996-a9c7-cfd04246afa6",
+      "33dc1b9b-f503-8911-a741-1d132ae832df"
+    ]
   },
   {
-    "image": "Lockpicking_mockup01g.jpg"
+    "image": "Lockpicking_mockup01g.jpg",
+    "artworkIds": [
+      "8d02831c-79e4-863e-8b4b-7631f8bf97d2"
+    ]
   }
 ]
