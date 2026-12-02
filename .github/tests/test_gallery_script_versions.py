@@ -54,3 +54,31 @@ class GalleryScriptVersionsTests(unittest.TestCase):
                 self.assertEqual(versions.portfolio_gallery_preloads(delivery)['example'], [
                     {'name': 'First.jpg', **images['First.jpg']},
                 ])
+
+    def test_artwork_catalogue_and_gallery_revisions_change_independently_of_style_and_images(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for path, text in {
+                '_data/gallery_commentary.json': '{}', '_data/page_commentary.json': '{}',
+                '_data/portfolio.json': '{"recent": []}', 'assets/gallery-commentary-topics.liquid': 'topics',
+                'artworks.json': '{"schemaVersion": 1, "artworks": {}}',
+                'galleries/example/index.html': '---\nlayout: gallery\n---\nFirst layout body',
+            }.items():
+                target = root / path
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_text(text, encoding='utf-8')
+            gallery = {'example': {'gallery.json': 'first', 'images': {}}}
+            with patch.object(versions, 'ROOT', root):
+                before = versions.portfolio_metadata_versions(gallery)
+                (root / 'assets/site.css').write_text('css change', encoding='utf-8')
+                (root / 'galleries/example/index.html').write_text('---\nlayout: gallery\n---\nSecond layout body', encoding='utf-8')
+                gallery['example']['images']['item.png'] = 'another preview'
+                self.assertEqual(versions.portfolio_metadata_versions(gallery), before)
+                gallery['example']['gallery.json'] = 'second'
+                after_gallery_edit = versions.portfolio_metadata_versions(gallery)
+                self.assertEqual(after_gallery_edit['artworks'], before['artworks'])
+                self.assertNotEqual(after_gallery_edit['topics'], before['topics'])
+                (root / 'artworks.json').write_text('{"schemaVersion": 1, "artworks": {"example": {}}}', encoding='utf-8')
+                after_artwork_edit = versions.portfolio_metadata_versions(gallery)
+                self.assertNotEqual(after_artwork_edit['artworks'], after_gallery_edit['artworks'])
+                self.assertEqual(after_artwork_edit['topics'], after_gallery_edit['topics'])

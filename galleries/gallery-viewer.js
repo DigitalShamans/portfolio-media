@@ -1434,7 +1434,8 @@ async function loadGallery() {
       : fetch(galleryAssetUrl(gallery.dataset.galleryManifest || 'gallery.json')));
     if (!response.ok) throw new Error('Gallery order unavailable.');
     const excluded = new Set(JSON.parse(gallery.dataset.galleryExclude || '[]'));
-    const entries = GalleryData.parse(await response.text()).filter(entry => !excluded.has(entry.image));
+    const manifest = GalleryData.parseDocument(await response.text());
+    const entries = manifest.entries.filter(entry => !excluded.has(entry.image));
     const restoreFocus = fallback && document.activeElement === fallback;
     shots.push(...entries.map((entry, index) => createShot(entry, index, firstImage)));
     gallery.replaceChildren(...shots.map(shot => shot.element));
@@ -1454,6 +1455,7 @@ async function loadGallery() {
       ? prioritizeShot(arrivalShot) : arrivalShot?.primaryLoad;
     return {
       entries,
+      metadata: manifest.metadata,
       items: shots.map(shot => ({
         element: shot.element, link: shot.link, image: shot.image, filenames: shot.filenames,
         get visibleVariant() { return shot.comparison?.visibleVariant ?? 0; }

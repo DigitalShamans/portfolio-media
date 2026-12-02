@@ -9,6 +9,9 @@ sitemap: false
   {{ voice | jsonify }}: [
   {%- assign separator = '' -%}
   {%- for entry in site.pages -%}
+    {%- if entry.seo_noindex or entry.sitemap == false or entry.layout == 'locked-gallery' or entry.redirect_to or entry.redirect -%}
+      {%- continue -%}
+    {%- endif -%}
     {%- assign entry_voice = entry.portfolio | default: 'studio' -%}
     {%- if entry_voice != voice -%}{%- continue -%}{%- endif -%}
     {%- if entry.layout == 'gallery' -%}
@@ -18,10 +21,24 @@ sitemap: false
         {%- assign gallery_page = site.pages | where: 'url', gallery_url | first -%}
       {%- endif -%}
       {%- unless gallery_page.layout == 'gallery' -%}{%- continue -%}{%- endunless -%}
+      {%- if gallery_page.seo_noindex or gallery_page.sitemap == false -%}{%- continue -%}{%- endif -%}
       {%- assign key = gallery_page.url | remove_first: '/galleries/' | split: '/' | first -%}
+      {%- assign portfolio_entry = site.data.portfolio.recent | where: 'folder', key | first -%}
+      {%- if portfolio_entry.locked -%}{%- continue -%}{%- endif -%}
       {%- assign commentary = site.data.gallery_commentary[key] -%}
-      {%- assign title = gallery_page.gallery_title -%}
-      {%- assign description = gallery_page.gallery_description -%}
+      {%- assign versions = site.data.gallery_asset_versions[key] -%}
+      {%- if versions.presentation -%}
+        {%- assign title = versions.presentation.title -%}
+        {%- assign description = versions.presentation.description -%}
+      {%- else -%}
+        {%- assign title = gallery_page.gallery_title -%}
+        {%- assign description = gallery_page.gallery_description | default: '' -%}
+      {%- endif -%}
+      {%- assign manifest = 'gallery.json' -%}
+      {%- if voice == 'personal' and versions['gallery-personal.json'] -%}
+        {%- assign manifest = 'gallery-personal.json' -%}
+      {%- endif -%}
+      {%- assign manifest_url = gallery_page.url | append: manifest | relative_url | append: '?v=' | append: versions[manifest] -%}
       {%- assign aliases = commentary.aliases -%}
     {%- elsif entry.commentary -%}
       {%- assign key = entry.commentary -%}
@@ -33,14 +50,18 @@ sitemap: false
       {%- continue -%}
     {%- endif -%}
     {%- assign context = commentary[voice] -%}
-    {%- if title and context.note -%}
+    {%- if title and context.note or title and entry.layout == 'gallery' and versions.presentation -%}
       {{ separator }}{
         "key": {{ key | jsonify }},
         "title": {{ title | jsonify }},
         "description": {{ description | jsonify }},
         "aliases": {% if aliases %}{{ aliases | jsonify }}{% else %}[]{% endif %},
         "url": {{ entry.url | relative_url | jsonify }},
-        "context": {{ context | jsonify }}
+        "context": {% if context.note %}{{ context | jsonify }}{% else %}{"note": {{ description | default: title | jsonify }}}{% endif %}
+        {%- if entry.layout == 'gallery' -%}
+          , "manifest": {{ manifest_url | jsonify }}
+          {%- if entry.gallery_exclude -%}, "excluded": {{ entry.gallery_exclude | jsonify }}{%- endif -%}
+        {%- endif -%}
         {%- if entry.layout == 'gallery' and commentary.artworks -%}
           , "artworks": [
           {%- assign artwork_separator = '' -%}

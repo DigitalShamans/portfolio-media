@@ -99,7 +99,7 @@
       <p class="map-publish-help">Save gallery-map.json in this gallery folder, then commit and push in Fork. The map stays separate from image ordering and is available by direct link after publishing. <a id="map-published" target="_blank" rel="noopener" hidden>Open published map</a></p>
     </section>
   </main>
-  <script src="../galleries/gallery-data.js?v=4"></script>
+  <script src="../galleries/gallery-data.js?v=5"></script>
   <script src="../galleries/gallery-map-data.js?v=1"></script>
   <script src="../galleries/gallery-map.js?v=1"></script>
   <script src="gallery-editor-files.js?v=2"></script>
@@ -409,7 +409,7 @@
     });
 
     function orderText() {
-      const text = JSON.stringify(entries, null, 2) + '\n';
+      const text = GalleryData.serialize(entries, sourceText);
       GalleryData.parse(text, files);
       return text;
     }

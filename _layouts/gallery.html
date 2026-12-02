@@ -8,13 +8,19 @@
   {% assign portfolio_url = '/' %}
   {% assign gallery_page = page %}
 {% endif %}
-{% assign gallery_description = gallery_page.gallery_description | default: '' %}
 {% assign gallery_folder = gallery_page.url | remove_first: '/galleries/' | split: '/' | first %}
+{% assign gallery_asset_versions = site.data.gallery_asset_versions[gallery_folder] %}
+{% assign gallery_metadata = gallery_asset_versions.presentation %}
+{% assign gallery_title = gallery_page.gallery_title %}
+{% assign gallery_description = gallery_page.gallery_description | default: '' %}
+{% if gallery_metadata %}
+  {% assign gallery_title = gallery_metadata.title %}
+  {% assign gallery_description = gallery_metadata.description %}
+{% endif %}
 {% assign commentary = site.data.gallery_commentary[gallery_folder] %}
 {% assign commentary_voice = page.portfolio | default: 'studio' %}
 {% assign recent_gallery = site.data.portfolio.recent | where: 'folder', gallery_folder | first %}
 {% assign local_gallery_source = site.data.gallery_delivery.local_galleries[gallery_folder] %}
-{% assign gallery_asset_versions = site.data.gallery_asset_versions[gallery_folder] %}
 {% assign first_image = site.data.portfolio_gallery_preloads[gallery_folder] | first %}
 <!doctype html>
 <html lang="en" data-gallery4k-media="{{ site.gallery_4k_media | escape }}" data-gallery-base-url="{{ site.baseurl | escape }}" data-gallery-webp-revision="{{ site.gallery_webp_revision | escape }}"{% if local_gallery_source %} data-gallery-local-images="true"{% elsif site.data.gallery_delivery.revision %} data-gallery-originals-origin="{{ site.data.gallery_delivery.service_origin | escape }}" data-gallery-originals-revision="{{ site.data.gallery_delivery.revision | escape }}" data-gallery-originals-gallery-revisions="{{ site.data.gallery_delivery.gallery_revisions | jsonify | escape }}"{% endif %}>
@@ -23,14 +29,14 @@
   {% include portfolio-diagnostics.html section='gallery' %}
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  {% include seo.html title=gallery_page.gallery_title gallery_description=gallery_description image=gallery_folder %}
+  {% include seo.html title=gallery_title gallery_description=gallery_description image=gallery_folder %}
   {% if page.portfolio == 'personal' %}
     <base href="{{ gallery_path | relative_url }}">
   {% endif %}
   {% include site-favicon.html %}
   <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}?v=15">
   <link rel="stylesheet" href="../gallery.css?v=56">
-  {% if commentary[commentary_voice] %}<link rel="stylesheet" href="{{ '/assets/gallery-commentary.css' | relative_url }}?v=7">{% endif %}
+  {% if commentary[commentary_voice] or gallery_metadata %}<link rel="stylesheet" href="{{ '/assets/gallery-commentary.css' | relative_url }}?v=7">{% endif %}
   {% if gallery_page.gallery_stylesheet %}<link rel="stylesheet" href="{{ gallery_page.gallery_stylesheet | relative_url }}?v=2">{% endif %}
   {% if gallery_page.gallery_captions %}<link rel="stylesheet" href="../gallery-captions.css?v=1">{% endif %}
   <link rel="expect" href="#gallery-edge-ready" blocking="render">
@@ -54,7 +60,7 @@
   <main class="shell">
     <div class="gallery-content" data-page-scroll-motion>
       <header class="intro">
-        <h1>{{ gallery_page.gallery_title | escape }}</h1>
+        <h1>{{ gallery_title | escape }}</h1>
         <p class="description">{{ gallery_description | escape | newline_to_br }}</p>
       </header>
       <p id="gallery-status" role="status" hidden></p>
@@ -67,20 +73,20 @@
         {% if page.portfolio == "personal" and page.gallery == "vegetation" and gallery_asset_versions["gallery-personal.json"] %}data-gallery-manifest="gallery-personal.json"{% endif %}
         {% if gallery_page.gallery_scroll_ease %}data-gallery-scroll-ease="{{ gallery_page.gallery_scroll_ease | escape }}"{% endif %}
         {% if gallery_page.gallery_embeds %}data-gallery-embeds="gallery-embeds.json"{% endif %}
-        aria-label="{{ gallery_page.gallery_title | escape }}">
+        aria-label="{{ gallery_title | escape }}">
         {% if first_image and local_gallery_source %}
           {% assign preview = first_image.preview | relative_url | escape %}
           <a class="shot" data-gallery-fallback data-gallery-image="{{ first_image.name | escape }}" href="{{ preview }}">
-            <img class="shot-primary" src="{{ preview }}" alt="{{ gallery_page.gallery_title | escape }}" decoding="async" fetchpriority="high" draggable="false">
+            <img class="shot-primary" src="{{ preview }}" alt="{{ gallery_title | escape }}" decoding="async" fetchpriority="high" draggable="false">
           </a>
         {% elsif first_image %}
           {% assign preview = first_image.preview | relative_url | escape %}
           {% assign original = first_image.original %}
           {% unless site.data.gallery_delivery.revision %}{% assign original = original | relative_url %}{% endunless %}
-          <a class="shot" data-gallery-fallback data-gallery-image="{{ first_image.name | escape }}" href="{{ preview }}" aria-label="Open {{ gallery_page.gallery_title | escape }} screenshot 1">
+          <a class="shot" data-gallery-fallback data-gallery-image="{{ first_image.name | escape }}" href="{{ preview }}" aria-label="Open {{ gallery_title | escape }} screenshot 1">
             <picture>
               <source media="{{ site.gallery_4k_media | escape }}" srcset="{{ original | escape }}" width="3840" height="2160">
-              <img class="shot-primary" src="{{ preview }}" width="2560" height="1440" alt="{{ gallery_page.gallery_title | escape }} screenshot 1" decoding="async" fetchpriority="high" draggable="false">
+              <img class="shot-primary" src="{{ preview }}" width="2560" height="1440" alt="{{ gallery_title | escape }} screenshot 1" decoding="async" fetchpriority="high" draggable="false">
             </picture>
           </a>
         {% endif %}
@@ -98,19 +104,22 @@
     </div>
     <footer class="site-footer"{% if recent_gallery %} id="portfolio-gallery-ready"{% endif %}>
       <a class="back" href="{{ portfolio_url | relative_url }}#recent-work">Back to portfolio</a>
-      {% if commentary[commentary_voice] %}{% include gallery-commentary.html restore=true %}{% endif %}
+      {% if commentary[commentary_voice] or gallery_metadata %}{% include gallery-commentary.html restore=true %}{% endif %}
     </footer>
   </main>
 
   {% include gallery-back-to-top.html %}
   {% include gallery-viewer.html %}
-  {% if commentary[commentary_voice] %}{% include gallery-commentary.html data=commentary voice=commentary_voice %}{% endif %}
+  {% if commentary[commentary_voice] or gallery_metadata %}{% include gallery-commentary.html data=commentary voice=commentary_voice gallery_title=gallery_title gallery_description=gallery_description %}{% endif %}
 
   <script src="{{ '/assets/gallery-resolution.js' | relative_url }}?v=10"></script>
-  <script src="../gallery-data.js?v=4"></script>
+  <script src="../gallery-data.js?v=5"></script>
   {% if gallery_page.gallery_embeds %}<script src="../gallery-embeds.js?v=4"></script>{% endif %}
   <script src="../gallery-viewer.js?v={{ gallery_viewer_version | escape }}"></script>
-  {% if commentary[commentary_voice] %}<script src="{{ '/assets/gallery-commentary.js' | relative_url }}?v=7" defer></script>{% endif %}
+  {% if commentary[commentary_voice] or gallery_metadata %}
+    <script src="{{ '/assets/portfolio-metadata.js' | relative_url }}?v=1" defer></script>
+    <script src="{{ '/assets/gallery-commentary.js' | relative_url }}?v=8" defer></script>
+  {% endif %}
   {% if gallery_page.gallery_captions %}<script src="../gallery-captions.js?v=1"></script>{% endif %}
   <script src="{{ '/assets/page-scroll-motion.js' | relative_url }}?v=7" defer></script>
 </body>

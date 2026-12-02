@@ -19,12 +19,20 @@ const GalleryData = (() => {
     return names.concat(entry.additionalImages ?? []);
   }
 
-  function parse(text, availableFiles) {
-    let entries;
+  function parseDocument(text, availableFiles) {
+    let document;
     try {
-      entries = JSON.parse(text);
+      document = JSON.parse(text.replace(/^\uFEFF/, ''));
     } catch {
       throw new Error('gallery.json is not valid JSON.');
+    }
+    const legacy = Array.isArray(document);
+    const { items: entries, ...metadata } = legacy ? { items: document } : document ?? {};
+    if (!legacy && (metadata.schemaVersion !== 1 || !isArtworkId(metadata.galleryId) ||
+        typeof metadata.title !== 'string' || !metadata.title.trim() ||
+        typeof metadata.slug !== 'string' || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(metadata.slug) ||
+        (metadata.description != null && typeof metadata.description !== 'string'))) {
+      throw new Error('gallery.json requires a supported schema version, gallery ID, title and slug.');
     }
     if (!Array.isArray(entries) || entries.length === 0) {
       throw new Error('gallery.json must contain at least one image.');
@@ -59,8 +67,18 @@ const GalleryData = (() => {
         }
       }
     }
-    return entries;
+    return { entries, metadata };
   }
 
-  return { isArtworkId, isImageName, images, parse };
+  function parse(text, availableFiles) {
+    return parseDocument(text, availableFiles).entries;
+  }
+
+  function serialize(entries, source) {
+    const original = source && JSON.parse(source.replace(/^\uFEFF/, ''));
+    const value = original && !Array.isArray(original) ? { ...original, items: entries } : entries;
+    return JSON.stringify(value, null, 2) + '\n';
+  }
+
+  return { isArtworkId, isImageName, images, parse, parseDocument, serialize };
 })();
