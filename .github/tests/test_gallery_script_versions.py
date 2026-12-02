@@ -62,7 +62,7 @@ class GalleryScriptVersionsTests(unittest.TestCase):
                 '_data/gallery_commentary.json': '{}', '_data/page_commentary.json': '{}',
                 '_data/portfolio.json': '{"recent": []}', 'assets/gallery-commentary-topics.liquid': 'topics',
                 'artworks.json': '{"schemaVersion": 1, "artworks": {}}',
-                'galleries/example/index.html': '---\nlayout: gallery\n---\nFirst layout body',
+                'galleries/example/index.html': '---\nlayout: gallery\ngallery_scroll_ease: 1\n---\nFirst layout body',
             }.items():
                 target = root / path
                 target.parent.mkdir(parents=True, exist_ok=True)
@@ -71,7 +71,8 @@ class GalleryScriptVersionsTests(unittest.TestCase):
             with patch.object(versions, 'ROOT', root):
                 before = versions.portfolio_metadata_versions(gallery)
                 (root / 'assets/site.css').write_text('css change', encoding='utf-8')
-                (root / 'galleries/example/index.html').write_text('---\nlayout: gallery\n---\nSecond layout body', encoding='utf-8')
+                (root / 'galleries/example/index.html').write_text(
+                    '---\nlayout: gallery\ngallery_scroll_ease: 2\n---\nSecond layout body', encoding='utf-8')
                 gallery['example']['images']['item.png'] = 'another preview'
                 self.assertEqual(versions.portfolio_metadata_versions(gallery), before)
                 gallery['example']['gallery.json'] = 'second'

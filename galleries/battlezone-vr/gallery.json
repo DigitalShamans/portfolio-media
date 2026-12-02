@@ -1,98 +1,182 @@
-[
-  {
-    "image": "digital-shamans-artur-perzyna-battlezone-presentation-c02-impr-denoised-m.jpg",
-    "artworkIds": [
-      "8d54239e-ed13-82cb-9d81-0bd77b138482"
-    ]
+{
+  "schemaVersion": 1,
+  "galleryId": "ed47b4b2-9b8e-59fc-bb26-9bdeb956739a",
+  "slug": "battlezone-vr",
+  "items": [
+    {
+      "image": "digital-shamans-artur-perzyna-battlezone-presentation-c02-impr-denoised-m.jpg",
+      "artworkIds": [
+        "8d54239e-ed13-82cb-9d81-0bd77b138482"
+      ]
+    },
+    {
+      "image": "digital-shamans-artur-perzyna-battlezone-cg3d-1.jpg",
+      "artworkIds": [
+        "6e00b7ba-85fc-8eee-bf5b-080b56df4ab3"
+      ]
+    },
+    {
+      "image": "digital-shamans-artur-perzyna-battlezone-cg3d-6.jpg",
+      "artworkIds": [
+        "157f6f58-6464-8211-a122-657e46b88470"
+      ]
+    },
+    {
+      "image": "digital-shamans-artur-perzyna-battlezone-presentation-a01-impr-denoised.jpg",
+      "artworkIds": [
+        "24299ccf-0938-87fb-b138-9a7e50b72d9d"
+      ]
+    },
+    {
+      "image": "digital-shamans-artur-perzyna-battlezone-presentation-a10-impr-denoised.jpg",
+      "artworkIds": [
+        "dce86334-6445-8903-9556-5dd8eb625fac"
+      ]
+    },
+    {
+      "image": "digital-shamans-artur-perzyna-battlezone-cg3d-2.jpg",
+      "artworkIds": [
+        "ddd147df-7d39-823c-96c3-44fe365092f2"
+      ]
+    },
+    {
+      "image": "digital-shamans-artur-perzyna-battlezone-cg3d-8.jpg",
+      "artworkIds": [
+        "d9a7e671-8b5a-8a7d-9153-34d6b76dfdfa"
+      ]
+    },
+    {
+      "image": "digital-shamans-artur-perzyna-battlezone-presentation-a04-impr-denoised.jpg",
+      "artworkIds": [
+        "7b875814-ca2d-8cb0-aafc-8b4de050f537"
+      ]
+    },
+    {
+      "image": "digital-shamans-artur-perzyna-battlezone-presentation-a00b-impr2-denoised.jpg",
+      "artworkIds": [
+        "e55f8f1e-31af-8ca7-be65-1081672d07eb"
+      ]
+    },
+    {
+      "image": "digital-shamans-artur-perzyna-battlezone-cg3d-5.jpg",
+      "artworkIds": [
+        "50ac9bad-11f2-85ce-a74a-617b2282624b"
+      ]
+    },
+    {
+      "image": "digital-shamans-artur-perzyna-battlezone-cg3d-3.jpg",
+      "artworkIds": [
+        "19c4c005-6007-8bfa-b822-e6e7aa65b9d0"
+      ]
+    },
+    {
+      "image": "digital-shamans-artur-perzyna-battlezone-presentation-c06-impr-denoised-m.jpg",
+      "artworkIds": [
+        "e5e0b386-9547-8d62-b795-baf42bdb4944"
+      ]
+    },
+    {
+      "image": "digital-shamans-artur-perzyna-battlezone-presentation-c01-impr-denoised-m.jpg",
+      "artworkIds": [
+        "2767c851-9816-8ba6-80c8-4f0862e600c0"
+      ]
+    },
+    {
+      "image": "digital-shamans-artur-perzyna-battlezone-cg3d-7.jpg",
+      "artworkIds": [
+        "b1162c9a-d897-8db3-a74f-1ac473b71822"
+      ]
+    },
+    {
+      "image": "digital-shamans-artur-perzyna-battlezone-cg3d-4.jpg",
+      "artworkIds": [
+        "da9345ad-4c77-8da4-b08f-7ac355ab87a8"
+      ]
+    },
+    {
+      "image": "the-digital-shaman-battlezone.jpg",
+      "artworkIds": [
+        "160c26f4-dd64-86b6-88ad-51adce7c4962"
+      ]
+    }
+  ],
+  "title": "Battlezone VR",
+  "fieldOrigins": {
+    "title": {
+      "source": "manual",
+      "modifiedAt": "2026-12-02T15:10:32Z"
+    },
+    "description": {
+      "source": "manual",
+      "modifiedAt": "2026-12-02T15:10:32Z"
+    },
+    "themes": {
+      "source": "visual",
+      "modifiedAt": "2026-12-02T15:10:32Z",
+      "reference": "/galleries/battlezone-vr/"
+    },
+    "artStyle": {
+      "source": "visual",
+      "modifiedAt": "2026-12-02T15:10:32Z",
+      "reference": "/galleries/battlezone-vr/"
+    },
+    "tags": {
+      "source": "visual",
+      "modifiedAt": "2026-12-02T15:10:32Z",
+      "reference": "/galleries/battlezone-vr/"
+    },
+    "developer": {
+      "source": "record",
+      "modifiedAt": "2026-12-02T15:10:32Z",
+      "reference": "/artur/#career"
+    },
+    "engine": {
+      "source": "record",
+      "modifiedAt": "2026-12-02T15:10:32Z",
+      "reference": "/artur/#career"
+    },
+    "platforms": {
+      "source": "record",
+      "modifiedAt": "2026-12-02T15:10:32Z",
+      "reference": "/artur/#career"
+    },
+    "externalLinks": {
+      "source": "record",
+      "modifiedAt": "2026-12-02T15:10:32Z",
+      "reference": "/artur/#career"
+    },
+    "services": {
+      "source": "record",
+      "modifiedAt": "2026-12-02T15:10:32Z",
+      "reference": "/galleries/battlezone-vr/"
+    }
   },
-  {
-    "image": "digital-shamans-artur-perzyna-battlezone-cg3d-1.jpg",
-    "artworkIds": [
-      "6e00b7ba-85fc-8eee-bf5b-080b56df4ab3"
-    ]
-  },
-  {
-    "image": "digital-shamans-artur-perzyna-battlezone-cg3d-6.jpg",
-    "artworkIds": [
-      "157f6f58-6464-8211-a122-657e46b88470"
-    ]
-  },
-  {
-    "image": "digital-shamans-artur-perzyna-battlezone-presentation-a01-impr-denoised.jpg",
-    "artworkIds": [
-      "24299ccf-0938-87fb-b138-9a7e50b72d9d"
-    ]
-  },
-  {
-    "image": "digital-shamans-artur-perzyna-battlezone-presentation-a10-impr-denoised.jpg",
-    "artworkIds": [
-      "dce86334-6445-8903-9556-5dd8eb625fac"
-    ]
-  },
-  {
-    "image": "digital-shamans-artur-perzyna-battlezone-cg3d-2.jpg",
-    "artworkIds": [
-      "ddd147df-7d39-823c-96c3-44fe365092f2"
-    ]
-  },
-  {
-    "image": "digital-shamans-artur-perzyna-battlezone-cg3d-8.jpg",
-    "artworkIds": [
-      "d9a7e671-8b5a-8a7d-9153-34d6b76dfdfa"
-    ]
-  },
-  {
-    "image": "digital-shamans-artur-perzyna-battlezone-presentation-a04-impr-denoised.jpg",
-    "artworkIds": [
-      "7b875814-ca2d-8cb0-aafc-8b4de050f537"
-    ]
-  },
-  {
-    "image": "digital-shamans-artur-perzyna-battlezone-presentation-a00b-impr2-denoised.jpg",
-    "artworkIds": [
-      "e55f8f1e-31af-8ca7-be65-1081672d07eb"
-    ]
-  },
-  {
-    "image": "digital-shamans-artur-perzyna-battlezone-cg3d-5.jpg",
-    "artworkIds": [
-      "50ac9bad-11f2-85ce-a74a-617b2282624b"
-    ]
-  },
-  {
-    "image": "digital-shamans-artur-perzyna-battlezone-cg3d-3.jpg",
-    "artworkIds": [
-      "19c4c005-6007-8bfa-b822-e6e7aa65b9d0"
-    ]
-  },
-  {
-    "image": "digital-shamans-artur-perzyna-battlezone-presentation-c06-impr-denoised-m.jpg",
-    "artworkIds": [
-      "e5e0b386-9547-8d62-b795-baf42bdb4944"
-    ]
-  },
-  {
-    "image": "digital-shamans-artur-perzyna-battlezone-presentation-c01-impr-denoised-m.jpg",
-    "artworkIds": [
-      "2767c851-9816-8ba6-80c8-4f0862e600c0"
-    ]
-  },
-  {
-    "image": "digital-shamans-artur-perzyna-battlezone-cg3d-7.jpg",
-    "artworkIds": [
-      "b1162c9a-d897-8db3-a74f-1ac473b71822"
-    ]
-  },
-  {
-    "image": "digital-shamans-artur-perzyna-battlezone-cg3d-4.jpg",
-    "artworkIds": [
-      "da9345ad-4c77-8da4-b08f-7ac355ab87a8"
-    ]
-  },
-  {
-    "image": "the-digital-shaman-battlezone.jpg",
-    "artworkIds": [
-      "160c26f4-dd64-86b6-88ad-51adce7c4962"
-    ]
-  }
-]
+  "description": "Environment art from Battlezone VR, featuring futuristic landscapes, structures and vehicle-combat environments.",
+  "themes": [
+    "Science Fiction",
+    "Futuristic City"
+  ],
+  "artStyle": "Stylised",
+  "tags": [
+    "Cockpits",
+    "Structures",
+    "Cityscapes"
+  ],
+  "developer": "Rebellion",
+  "engine": [
+    "Asura"
+  ],
+  "platforms": [
+    "PlayStation VR",
+    "PC VR"
+  ],
+  "externalLinks": [
+    {
+      "label": "Battlezone at Rebellion",
+      "url": "https://rebellion.com/games/battlezone/"
+    }
+  ],
+  "services": [
+    "Environment Art"
+  ]
+}

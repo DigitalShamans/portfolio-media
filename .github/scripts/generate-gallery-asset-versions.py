@@ -3,6 +3,7 @@
 import hashlib
 import json
 from pathlib import Path, PurePosixPath
+import re
 from shutil import copyfile
 import subprocess
 from urllib.parse import quote
@@ -168,6 +169,8 @@ def portfolio_metadata_versions(galleries):
     )
     for path in sources:
         topics.update(path.read_bytes())
+    topic_fields = {'commentary', 'layout', 'portfolio', 'gallery', 'gallery_title', 'gallery_description',
+                    'gallery_exclude', 'seo_noindex', 'sitemap', 'redirect_to', 'redirect', 'permalink', 'published'}
     portfolio = json.loads((ROOT / '_data' / 'portfolio.json').read_text(encoding='utf-8'))
     topics.update(json.dumps(sorted(row['folder'] for row in portfolio['recent'] if row.get('locked'))).encode('utf-8'))
     for directory in (ROOT, ROOT / 'artur', ROOT / 'galleries', ROOT / 'artur' / 'galleries'):
@@ -178,8 +181,10 @@ def portfolio_metadata_versions(galleries):
             if path.is_file():
                 _, _, tail = path.read_text(encoding='utf-8-sig').partition('---\n')
                 front_matter, _, _ = tail.partition('\n---')
+                fields = re.split(r'(?m)^([a-zA-Z_]+):', front_matter)
+                metadata = {key: value for key, value in zip(fields[1::2], fields[2::2]) if key in topic_fields}
                 topics.update(str(path.relative_to(ROOT).as_posix()).encode('utf-8'))
-                topics.update(front_matter.encode('utf-8'))
+                topics.update(json.dumps(metadata, sort_keys=True).encode('utf-8'))
     hash_inputs = {slug: {name: files[name] for name in ('gallery.json', 'gallery-personal.json') if name in files}
                    for slug, files in galleries.items()}
     topics.update(json.dumps(hash_inputs, sort_keys=True).encode('utf-8'))

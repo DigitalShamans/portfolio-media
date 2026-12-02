@@ -97,9 +97,11 @@ const PortfolioMetadata = (() => {
   }
 
   function addGalleryMetadata(topic, document, catalogue) {
-    if (!document) return topic;
+    if (!document) return topic.excluded?.length ? { ...topic, artworks: [] } : topic;
     const galleryFields = metadataFields(document.metadata);
-    const artworkById = new Map((topic.artworks ?? []).map(artwork => [artwork.reference, artwork]));
+    const selectable = new Set(document.entries.flatMap(row => [...GalleryData.images(row), ...(row.artworkIds ?? [])]));
+    const artworkById = new Map((topic.artworks ?? []).filter(artwork => selectable.has(artwork.reference))
+      .map(artwork => [artwork.reference, artwork]));
     const artworks = [];
     let imageNumber = 0;
     for (const row of document.entries) {

@@ -1,114 +1,150 @@
-[
-  {
-    "image": "digital-shamans-phantom-aksm-unreal4-impr-04.jpg",
-    "artworkIds": [
-      "575cf7fd-7d68-8007-bd87-6f68bd817df8"
-    ]
+{
+  "schemaVersion": 1,
+  "galleryId": "ed0cc59b-0c12-50a3-b406-ffae7fb81538",
+  "slug": "firearms",
+  "items": [
+    {
+      "image": "digital-shamans-phantom-aksm-unreal4-impr-04.jpg",
+      "artworkIds": [
+        "575cf7fd-7d68-8007-bd87-6f68bd817df8"
+      ]
+    },
+    {
+      "image": "digital-shamans-phantom-aksm-01-impr-denoised-srgb-02.jpg",
+      "compare": "digital-shamans-phantom-aksm-02-impr-denoised-srgb.jpg",
+      "artworkIds": [
+        "e407dd29-cf1b-896d-ab27-b2af6e85b853",
+        "f16cdc4b-c7df-8c6a-bd91-347a7e197368"
+      ]
+    },
+    {
+      "image": "digital-shamans-noise-maker-01.jpg",
+      "compare": "digital-shamans-noise-maker-03.jpg",
+      "artworkIds": [
+        "c8b26665-70c7-8031-b315-d4793a141d0e",
+        "41cecf37-2fe0-8402-8456-ba4b0122bb13"
+      ]
+    },
+    {
+      "image": "digital-shamans-non-pbr.jpg",
+      "artworkIds": [
+        "aa7291eb-8e92-8de7-858e-62c37732ea80"
+      ]
+    },
+    {
+      "image": "digital-shamans-m5-phalanx-compose2.jpg",
+      "artworkIds": [
+        "efca1bce-8804-8801-86fe-656c98c69388"
+      ]
+    },
+    {
+      "image": "digital-shamans-m5-phalanx-compose1.jpg",
+      "artworkIds": [
+        "97f9ad89-8195-8ef0-bb79-8b37412fca40"
+      ]
+    },
+    {
+      "image": "digital-shamans-artur-perzyna-weapon-barrett-compose1.jpg",
+      "artworkIds": [
+        "25c72b7c-8c6e-861a-b7cf-e0205919539a"
+      ]
+    },
+    {
+      "image": "digital-shamans-artur-perzyna-weapon-dsr50-compose2.jpg",
+      "artworkIds": [
+        "9c36430e-6ae8-8e7b-8da4-0d09b73fe099"
+      ]
+    },
+    {
+      "image": "digital-shamans-artur-perzyna-weapon-dsr50-compose1.jpg",
+      "artworkIds": [
+        "0a4439f3-b90c-805b-9bd7-fb1a175976b4"
+      ]
+    },
+    {
+      "image": "digital-shamans-artur-perzyna-weapon-aw50-compose2.jpg",
+      "artworkIds": [
+        "2af60757-da77-8165-8478-b7dbcf2ef801"
+      ]
+    },
+    {
+      "image": "digital-shamans-artur-perzyna-weapon-aw50-compose1.jpg",
+      "artworkIds": [
+        "b8d2370b-c533-860b-a69a-51f2fb5caaab"
+      ]
+    },
+    {
+      "image": "digital-shamans-artur-perzyna-weapon-cheytac-compose.jpg",
+      "artworkIds": [
+        "09c19b5f-1d32-8341-b718-687ccac65ed6"
+      ]
+    },
+    {
+      "image": "digital-shamans-artur-perzyna-weapon-remington-compose1.jpg",
+      "artworkIds": [
+        "6bdfd258-e359-8825-bbfe-0a9a77adf85f"
+      ]
+    },
+    {
+      "image": "digital-shamans-artur-perzyna-weapon-remington-compose2.jpg",
+      "artworkIds": [
+        "971fa214-9a42-84b9-ba88-0d56c9dfda79"
+      ]
+    },
+    {
+      "image": "digital-shamans-artur-perzyna-weapon-vintorez-compose.jpg",
+      "artworkIds": [
+        "ccffcce6-2b54-8200-a474-23711a5e4716"
+      ]
+    },
+    {
+      "image": "digital-shamans-artur-perzyna-weapon-m24-compose.jpg",
+      "artworkIds": [
+        "da1c17d7-109c-80e0-af69-256e604536b6"
+      ]
+    },
+    {
+      "image": "digital-shamans-artur-perzyna-weapon-xm312-compose.jpg",
+      "artworkIds": [
+        "b09bf554-076f-8ac8-b1c4-353e3d9c6943"
+      ]
+    },
+    {
+      "image": "digital-shamans-artur-perzyna-weapon-vintorez-night-compose1.jpg",
+      "artworkIds": [
+        "0f390f92-2338-8d86-8b08-801277ef3e4d"
+      ]
+    }
+  ],
+  "title": "Firearms",
+  "fieldOrigins": {
+    "title": {
+      "source": "manual",
+      "modifiedAt": "2026-12-02T15:10:32Z"
+    },
+    "description": {
+      "source": "manual",
+      "modifiedAt": "2026-12-02T15:10:32Z"
+    },
+    "themes": {
+      "source": "visual",
+      "modifiedAt": "2026-12-02T15:10:32Z",
+      "reference": "/galleries/firearms/"
+    },
+    "tags": {
+      "source": "visual",
+      "modifiedAt": "2026-12-02T15:10:32Z",
+      "reference": "/galleries/firearms/"
+    }
   },
-  {
-    "image": "digital-shamans-phantom-aksm-01-impr-denoised-srgb-02.jpg",
-    "compare": "digital-shamans-phantom-aksm-02-impr-denoised-srgb.jpg",
-    "artworkIds": [
-      "e407dd29-cf1b-896d-ab27-b2af6e85b853",
-      "f16cdc4b-c7df-8c6a-bd91-347a7e197368"
-    ]
-  },
-  {
-    "image": "digital-shamans-noise-maker-01.jpg",
-    "compare": "digital-shamans-noise-maker-03.jpg",
-    "artworkIds": [
-      "c8b26665-70c7-8031-b315-d4793a141d0e",
-      "41cecf37-2fe0-8402-8456-ba4b0122bb13"
-    ]
-  },
-  {
-    "image": "digital-shamans-non-pbr.jpg",
-    "artworkIds": [
-      "aa7291eb-8e92-8de7-858e-62c37732ea80"
-    ]
-  },
-  {
-    "image": "digital-shamans-m5-phalanx-compose2.jpg",
-    "artworkIds": [
-      "efca1bce-8804-8801-86fe-656c98c69388"
-    ]
-  },
-  {
-    "image": "digital-shamans-m5-phalanx-compose1.jpg",
-    "artworkIds": [
-      "97f9ad89-8195-8ef0-bb79-8b37412fca40"
-    ]
-  },
-  {
-    "image": "digital-shamans-artur-perzyna-weapon-barrett-compose1.jpg",
-    "artworkIds": [
-      "25c72b7c-8c6e-861a-b7cf-e0205919539a"
-    ]
-  },
-  {
-    "image": "digital-shamans-artur-perzyna-weapon-dsr50-compose2.jpg",
-    "artworkIds": [
-      "9c36430e-6ae8-8e7b-8da4-0d09b73fe099"
-    ]
-  },
-  {
-    "image": "digital-shamans-artur-perzyna-weapon-dsr50-compose1.jpg",
-    "artworkIds": [
-      "0a4439f3-b90c-805b-9bd7-fb1a175976b4"
-    ]
-  },
-  {
-    "image": "digital-shamans-artur-perzyna-weapon-aw50-compose2.jpg",
-    "artworkIds": [
-      "2af60757-da77-8165-8478-b7dbcf2ef801"
-    ]
-  },
-  {
-    "image": "digital-shamans-artur-perzyna-weapon-aw50-compose1.jpg",
-    "artworkIds": [
-      "b8d2370b-c533-860b-a69a-51f2fb5caaab"
-    ]
-  },
-  {
-    "image": "digital-shamans-artur-perzyna-weapon-cheytac-compose.jpg",
-    "artworkIds": [
-      "09c19b5f-1d32-8341-b718-687ccac65ed6"
-    ]
-  },
-  {
-    "image": "digital-shamans-artur-perzyna-weapon-remington-compose1.jpg",
-    "artworkIds": [
-      "6bdfd258-e359-8825-bbfe-0a9a77adf85f"
-    ]
-  },
-  {
-    "image": "digital-shamans-artur-perzyna-weapon-remington-compose2.jpg",
-    "artworkIds": [
-      "971fa214-9a42-84b9-ba88-0d56c9dfda79"
-    ]
-  },
-  {
-    "image": "digital-shamans-artur-perzyna-weapon-vintorez-compose.jpg",
-    "artworkIds": [
-      "ccffcce6-2b54-8200-a474-23711a5e4716"
-    ]
-  },
-  {
-    "image": "digital-shamans-artur-perzyna-weapon-m24-compose.jpg",
-    "artworkIds": [
-      "da1c17d7-109c-80e0-af69-256e604536b6"
-    ]
-  },
-  {
-    "image": "digital-shamans-artur-perzyna-weapon-xm312-compose.jpg",
-    "artworkIds": [
-      "b09bf554-076f-8ac8-b1c4-353e3d9c6943"
-    ]
-  },
-  {
-    "image": "digital-shamans-artur-perzyna-weapon-vintorez-night-compose1.jpg",
-    "artworkIds": [
-      "0f390f92-2338-8d86-8b08-801277ef3e4d"
-    ]
-  }
-]
+  "description": "Firearm and weapon prop models, with a Phantom: Covert Ops shooting challenge video.",
+  "themes": [
+    "Equipment",
+    "Science Fiction"
+  ],
+  "tags": [
+    "Rifles",
+    "Scopes",
+    "Prop Models"
+  ]
+}

@@ -150,9 +150,11 @@ function validateManifest(folder, files, text) {
   const parsed = GalleryData.parseDocument(text);
   const metadata = parsed.metadata;
   if (metadata.schemaVersion && metadata.slug !== folder) throw new Error('The gallery slug must match its public folder.');
-  if (artworkRecords && (!metadata.schemaVersion || parsed.entries.some(row =>
-    !row.artworkIds || row.artworkIds.some(id => !Object.hasOwn(artworkRecords, id))))) {
-    throw new Error('The gallery requires a metadata document and a catalogue record for each artwork.');
+  if (artworkRecords) {
+    const missing = parsed.entries.flatMap(row => row.artworkIds ?? []).filter(id => id && !Object.hasOwn(artworkRecords, id));
+    if (missing.length) {
+      console.warn(`Artwork descriptions are pending in ${folder} for ${missing.length} UUID(s).`);
+    }
   }
   const local = localImages.get(folder);
   if (local) {

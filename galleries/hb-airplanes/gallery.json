@@ -1,386 +1,470 @@
-[
-  {
-    "image": "SandboxLab_Airplanes_4k_A_01.jpg",
-    "compare": "SandboxLab_Airplanes_4k_A_01_Wireframe.jpg",
-    "additionalImages": [
-      "SandboxLab_Airplanes_4k_A_01_Checker.jpg"
-    ],
-    "artworkIds": [
-      "f03e1ce0-619f-854f-8ff8-77da778ac635",
-      "336cf57d-4409-819d-9341-f79eca6ac181",
-      "6a0027e4-730d-82cb-b8b1-daaf126378cd"
-    ]
+{
+  "schemaVersion": 1,
+  "galleryId": "6645ab1f-6aa8-5bd6-99be-94082817b011",
+  "slug": "hb-airplanes",
+  "items": [
+    {
+      "image": "SandboxLab_Airplanes_4k_A_01.jpg",
+      "compare": "SandboxLab_Airplanes_4k_A_01_Wireframe.jpg",
+      "additionalImages": [
+        "SandboxLab_Airplanes_4k_A_01_Checker.jpg"
+      ],
+      "artworkIds": [
+        "f03e1ce0-619f-854f-8ff8-77da778ac635",
+        "336cf57d-4409-819d-9341-f79eca6ac181",
+        "6a0027e4-730d-82cb-b8b1-daaf126378cd"
+      ]
+    },
+    {
+      "image": "SandboxLab_Airplanes_4k_A_04.jpg",
+      "compare": "SandboxLab_Airplanes_4k_A_04_Wireframe.jpg",
+      "additionalImages": [
+        "SandboxLab_Airplanes_4k_A_04_Checker.jpg"
+      ],
+      "artworkIds": [
+        "74b673fc-3df1-843b-a10b-16800a766e20",
+        "5bd0ec73-1dbd-81bb-943c-d8c7be8cdf6f",
+        "52f3a947-ac67-899f-9f98-810ec670c6b4"
+      ]
+    },
+    {
+      "image": "SandboxLab_Airplanes_4k_A_06.jpg",
+      "compare": "SandboxLab_Airplanes_4k_A_06_Wireframe.jpg",
+      "additionalImages": [
+        "SandboxLab_Airplanes_4k_A_06_Checker.jpg"
+      ],
+      "artworkIds": [
+        "7ce3903b-9689-8b0f-b995-5ec61a6af0f2",
+        "b21b8c38-19d5-8bce-aea9-f84f25a30674",
+        "52e16f52-7291-8568-95f2-4651e5a73c40"
+      ]
+    },
+    {
+      "image": "SandboxLab_Airplanes_4k_A_07.jpg",
+      "compare": "SandboxLab_Airplanes_4k_A_07_Wireframe.jpg",
+      "additionalImages": [
+        "SandboxLab_Airplanes_4k_A_07_Checker.jpg"
+      ],
+      "artworkIds": [
+        "19b4a192-372a-8820-8c5f-4dd7e428a6f9",
+        "3a6fc249-2bde-833e-bafd-9bdc851f37ab",
+        "ed175055-1ebe-855c-9c6f-76fa3a0866f4"
+      ]
+    },
+    {
+      "image": "SandboxLab_Airplanes_4k_A_08.jpg",
+      "compare": "SandboxLab_Airplanes_4k_A_08_Wireframe.jpg",
+      "additionalImages": [
+        "SandboxLab_Airplanes_4k_A_08_Checker.jpg"
+      ],
+      "artworkIds": [
+        "8cdc14d7-9e4e-8339-8dda-41bdf9ae3abc",
+        "59b57161-c668-8bcf-a3f8-e95024f2e0d6",
+        "f47895b4-8d53-847b-956e-931fcce59c47"
+      ]
+    },
+    {
+      "image": "SandboxLab_Airplanes_4k_A_10.jpg",
+      "compare": "SandboxLab_Airplanes_4k_A_10_Wireframe.jpg",
+      "additionalImages": [
+        "SandboxLab_Airplanes_4k_A_10_Checker.jpg"
+      ],
+      "artworkIds": [
+        "30589b52-dc3f-89d7-9c43-de9e06cbc519",
+        "4ed1b74c-8480-869b-a205-49ce6925a5ad",
+        "ba28731f-61e8-8f9a-8011-0df7364dffd8"
+      ]
+    },
+    {
+      "image": "SandboxLab_Airplanes_4k_A_14.jpg",
+      "compare": "SandboxLab_Airplanes_4k_A_14_Wireframe.jpg",
+      "additionalImages": [
+        "SandboxLab_Airplanes_4k_A_14_Checker.jpg"
+      ],
+      "artworkIds": [
+        "56ad90d8-fa58-8ed2-a808-9e2180977089",
+        "d7ae60b6-5e27-876d-b10a-c552defb3a26",
+        "97ea598c-0bac-8722-818f-c7bff2174b95"
+      ]
+    },
+    {
+      "image": "SandboxLab_Airplanes_4k_A_13.jpg",
+      "compare": "SandboxLab_Airplanes_4k_A_13_Wireframe.jpg",
+      "additionalImages": [
+        "SandboxLab_Airplanes_4k_A_13_Checker.jpg"
+      ],
+      "artworkIds": [
+        "780ba0df-9224-8fbb-900e-8b310fbf4e04",
+        "341a2729-1f6d-8392-a2c4-45ecb68ab7f1",
+        "210d4513-fe1e-81c7-abcc-7965dea7f7cd"
+      ]
+    },
+    {
+      "image": "SandboxLab_Airplanes_4k_A_16.jpg",
+      "compare": "SandboxLab_Airplanes_4k_A_16_Wireframe.jpg",
+      "additionalImages": [
+        "SandboxLab_Airplanes_4k_A_16_Checker.jpg"
+      ],
+      "artworkIds": [
+        "c1ed0bba-8d11-8345-96c5-70528b457df6",
+        "adcf1cd2-a00e-84db-b47f-dc3ced6c43f2",
+        "82895203-e0e4-8793-a6b9-40444a525354"
+      ]
+    },
+    {
+      "image": "SandboxLab_Airplanes_4k_A_18.jpg",
+      "compare": "SandboxLab_Airplanes_4k_A_18_Wireframe.jpg",
+      "additionalImages": [
+        "SandboxLab_Airplanes_4k_A_18_Checker.jpg"
+      ],
+      "artworkIds": [
+        "a91366d4-3063-8691-99dc-8d9958086bee",
+        "68202c00-409b-82f1-bfe3-27fdc0568d0d",
+        "31884a03-e993-822b-81ee-4b14c555d101"
+      ]
+    },
+    {
+      "image": "SandboxLab_Airplanes_4k_A_19.jpg",
+      "compare": "SandboxLab_Airplanes_4k_A_19_Wireframe.jpg",
+      "additionalImages": [
+        "SandboxLab_Airplanes_4k_A_19_Checker.jpg"
+      ],
+      "artworkIds": [
+        "961084d6-2ea9-82f7-9880-7aad6a305520",
+        "d0fcdd84-6a3c-8f40-8af2-22f61c072695",
+        "0302fbdb-d169-8d79-bf47-dff587a00ace"
+      ]
+    },
+    {
+      "image": "SandboxLab_Airplanes_4k_A_21.jpg",
+      "compare": "SandboxLab_Airplanes_4k_A_21_Wireframe.jpg",
+      "additionalImages": [
+        "SandboxLab_Airplanes_4k_A_21_Checker.jpg"
+      ],
+      "artworkIds": [
+        "a5a27b2a-1551-833b-9980-a76753315542",
+        "b3f85ec2-49c5-8e1c-a651-9b6e2c162734",
+        "f6b633d5-e016-8b6e-a2b2-52a516ccf91e"
+      ]
+    },
+    {
+      "image": "SandboxLab_Airplanes_4k_A_20.jpg",
+      "compare": "SandboxLab_Airplanes_4k_A_20_Wireframe.jpg",
+      "additionalImages": [
+        "SandboxLab_Airplanes_4k_A_20_Checker.jpg"
+      ],
+      "artworkIds": [
+        "9c8c3595-ce1e-8a36-9080-d574aca3e3e6",
+        "e7947379-e53d-8d17-a2de-47741f780ddf",
+        "7a65c412-4225-8ccf-9250-d483543648ea"
+      ]
+    },
+    {
+      "image": "SandboxLab_Airplanes_4k_A_22.jpg",
+      "compare": "SandboxLab_Airplanes_4k_A_22_Wireframe.jpg",
+      "additionalImages": [
+        "SandboxLab_Airplanes_4k_A_22_Checker.jpg"
+      ],
+      "artworkIds": [
+        "99c96436-e9ac-85f7-9bce-99711d90513d",
+        "896d273e-61e8-85f1-b141-1ec8acd1e1cc",
+        "0f0fe625-d54d-87aa-9e45-f0bef3e0703e"
+      ]
+    },
+    {
+      "image": "SandboxLab_Airplanes_4k_B_10.jpg",
+      "compare": "SandboxLab_Airplanes_4k_B_10_Wireframe.jpg",
+      "additionalImages": [
+        "SandboxLab_Airplanes_4k_B_10_Checker.jpg"
+      ],
+      "artworkIds": [
+        "665a376f-7904-8b63-a943-808bfb5f9c25",
+        "3c0eb9b8-7009-8f5b-9cf8-73415a23bbf7",
+        "c9455ede-0e8f-8ad1-8ff2-e313f519eea0"
+      ]
+    },
+    {
+      "image": "SandboxLab_Airplanes_4k_B_13.jpg",
+      "compare": "SandboxLab_Airplanes_4k_B_13_Wireframe.jpg",
+      "additionalImages": [
+        "SandboxLab_Airplanes_4k_B_13_Checker.jpg"
+      ],
+      "artworkIds": [
+        "cfeeef2f-67a8-8544-a26a-484e0bc54578",
+        "2cad3cda-d6aa-8bad-85f3-0e26aeacf178",
+        "99ea848a-2076-89f4-8508-9fe2681955b8"
+      ]
+    },
+    {
+      "image": "SandboxLab_Airplanes_4k_B_04.jpg",
+      "compare": "SandboxLab_Airplanes_4k_B_04_Wireframe.jpg",
+      "additionalImages": [
+        "SandboxLab_Airplanes_4k_B_04_Checker.jpg"
+      ],
+      "artworkIds": [
+        "9a597bec-1cea-88c1-9c0c-3e9c4ab69580",
+        "2e01c649-6a9d-88af-b36b-934055611cc6",
+        "4048bda7-2fb1-8a8a-ac88-702f082fea35"
+      ]
+    },
+    {
+      "image": "SandboxLab_Airplanes_4k_B_05.jpg",
+      "compare": "SandboxLab_Airplanes_4k_B_05_Wireframe.jpg",
+      "additionalImages": [
+        "SandboxLab_Airplanes_4k_B_05_Checker.jpg"
+      ],
+      "artworkIds": [
+        "68d6f119-f6d1-8aa4-bb22-f3080647cefe",
+        "fd596a72-1031-8297-bd7f-7ed8df7b1060",
+        "bd51a24b-bb2e-860e-a8ae-d8eed0e4655a"
+      ]
+    },
+    {
+      "image": "SandboxLab_Airplanes_4k_B_01.jpg",
+      "compare": "SandboxLab_Airplanes_4k_B_01_Wireframe.jpg",
+      "additionalImages": [
+        "SandboxLab_Airplanes_4k_B_01_Checker.jpg"
+      ],
+      "artworkIds": [
+        "2fee7c42-4fe5-8bd4-b2aa-c264adb2a0b2",
+        "be6b6b36-9545-8899-a4e5-c6c940072a93",
+        "ffbbcf26-1a79-8b82-a582-90b80c78d43f"
+      ]
+    },
+    {
+      "image": "SandboxLab_Airplanes_4k_B_02.jpg",
+      "compare": "SandboxLab_Airplanes_4k_B_02_Wireframe.jpg",
+      "additionalImages": [
+        "SandboxLab_Airplanes_4k_B_02_Checker.jpg"
+      ],
+      "artworkIds": [
+        "89bb00e2-1019-860b-b62c-d4d3a147aa4a",
+        "3bc20146-8fe3-89e7-9664-8de307898f38",
+        "8c8aa2dd-47b0-884f-9914-748488d5cb9e"
+      ]
+    },
+    {
+      "image": "SandboxLab_Airplanes_4k_B_03.jpg",
+      "compare": "SandboxLab_Airplanes_4k_B_03_Wireframe.jpg",
+      "additionalImages": [
+        "SandboxLab_Airplanes_4k_B_03_Checker.jpg"
+      ],
+      "artworkIds": [
+        "054ffa06-4ddb-83af-8912-e447bf3f96c7",
+        "a4266d20-ae78-8330-99a4-e577bcb1fc7e",
+        "73caf959-8b4b-886f-acd8-fd244eceb766"
+      ]
+    },
+    {
+      "image": "SandboxLab_Airplanes_4k_B_07.jpg",
+      "compare": "SandboxLab_Airplanes_4k_B_07_Wireframe.jpg",
+      "additionalImages": [
+        "SandboxLab_Airplanes_4k_B_07_Checker.jpg"
+      ],
+      "artworkIds": [
+        "b0afddeb-6b9b-81c9-ba52-43fb396729a8",
+        "b85d4aaa-726b-8d2a-9f59-85264345b8e9",
+        "5e997374-2ecb-8e27-beec-550a70045ae0"
+      ]
+    },
+    {
+      "image": "SandboxLab_Airplanes_4k_B_08.jpg",
+      "compare": "SandboxLab_Airplanes_4k_B_08_Wireframe.jpg",
+      "additionalImages": [
+        "SandboxLab_Airplanes_4k_B_08_Checker.jpg"
+      ],
+      "artworkIds": [
+        "c08ad9f6-84ca-856f-bb4e-3e521568e9f8",
+        "5245df15-fd03-8178-8b2e-8cc304a172af",
+        "c5b8a763-cf8d-8132-aa61-6f41d01edace"
+      ]
+    },
+    {
+      "image": "SandboxLab_Airplanes_4k_B_06.jpg",
+      "compare": "SandboxLab_Airplanes_4k_B_06_Wireframe.jpg",
+      "additionalImages": [
+        "SandboxLab_Airplanes_4k_B_06_Checker.jpg"
+      ],
+      "artworkIds": [
+        "28a9d4a5-a89b-8a79-837c-f56d4ba20b4b",
+        "49ce4120-9240-8e3b-90f9-73b562c4958f",
+        "2891cd15-6213-8bec-85d2-561ecb223053"
+      ]
+    },
+    {
+      "image": "SandboxLab_Airplanes_4k_B_15.jpg",
+      "compare": "SandboxLab_Airplanes_4k_B_15_Wireframe.jpg",
+      "additionalImages": [
+        "SandboxLab_Airplanes_4k_B_15_Checker.jpg"
+      ],
+      "artworkIds": [
+        "4345561e-6589-8a6e-a0ef-1c13e4ecf97a",
+        "27d9ff43-7c3a-8673-9aac-bf6e9bd6a77a",
+        "aeda3ae2-32b8-8a3a-b22e-739c7e38d7ad"
+      ]
+    },
+    {
+      "image": "SandboxLab_Airplanes_4k_B_16.jpg",
+      "compare": "SandboxLab_Airplanes_4k_B_16_Wireframe.jpg",
+      "additionalImages": [
+        "SandboxLab_Airplanes_4k_B_16_Checker.jpg"
+      ],
+      "artworkIds": [
+        "eb146e16-2bcb-8551-bb56-1ecf264af843",
+        "9107781f-79fe-8072-9bc7-79ab0d925d82",
+        "0c0da4d7-c125-8bd2-b70d-e7b92ba78424"
+      ]
+    },
+    {
+      "image": "SandboxLab_Airplanes_4k_B_17.jpg",
+      "compare": "SandboxLab_Airplanes_4k_B_17_Wireframe.jpg",
+      "additionalImages": [
+        "SandboxLab_Airplanes_4k_B_17_Checker.jpg"
+      ],
+      "artworkIds": [
+        "9980a349-9c67-837c-b027-d728a09deeed",
+        "deb4b4a4-214d-8ebc-b6d3-48cb0e6ac5f3",
+        "9bdd1295-9549-8fe7-8269-cc45fbc6a30d"
+      ]
+    },
+    {
+      "image": "SandboxLab_Airplanes_4k_B_18.jpg",
+      "compare": "SandboxLab_Airplanes_4k_B_18_Wireframe.jpg",
+      "additionalImages": [
+        "SandboxLab_Airplanes_4k_B_18_Checker.jpg"
+      ],
+      "artworkIds": [
+        "25531799-d0b8-851a-84a4-606087bd1920",
+        "6b4aa64b-359f-87bb-828c-1322e85edf22",
+        "6035ecbe-aa22-8860-b739-b398b0bb6438"
+      ]
+    },
+    {
+      "image": "SandboxLab_Airplanes_4k_B_19.jpg",
+      "compare": "SandboxLab_Airplanes_4k_B_19_Wireframe.jpg",
+      "additionalImages": [
+        "SandboxLab_Airplanes_4k_B_19_Checker.jpg"
+      ],
+      "artworkIds": [
+        "c07074f3-1a6d-87c8-ba87-7529733c39f8",
+        "ed7675df-6d1f-8e9a-9dbe-7721862a8a62",
+        "2c0be951-263a-8a47-bc46-b4b957cdcf25"
+      ]
+    },
+    {
+      "image": "SandboxLab_Airplanes_4k_B_20.jpg",
+      "compare": "SandboxLab_Airplanes_4k_B_20_Wireframe.jpg",
+      "additionalImages": [
+        "SandboxLab_Airplanes_4k_B_20_Checker.jpg"
+      ],
+      "artworkIds": [
+        "435eac07-400f-8bb6-8e39-4380c39e67f5",
+        "acbf6b14-979b-8de5-80b2-c512300a5e30",
+        "109044bc-2e43-8354-92de-57ad99ba2c47"
+      ]
+    },
+    {
+      "image": "SandboxLab_Airplanes_4k_B_22.jpg",
+      "compare": "SandboxLab_Airplanes_4k_B_22_Wireframe.jpg",
+      "additionalImages": [
+        "SandboxLab_Airplanes_4k_B_22_Checker.jpg"
+      ],
+      "artworkIds": [
+        "a08d3749-c0ad-82c4-8ba3-0d1da008d060",
+        "2cb95fed-d2b7-8ecc-8ade-cc81f4e7eba0",
+        "f9544f92-11c0-8ba7-ad90-62958ac9ea5e"
+      ]
+    },
+    {
+      "image": "SandboxLab_Airplanes_4k_B_21.jpg",
+      "compare": "SandboxLab_Airplanes_4k_B_21_Wireframe.jpg",
+      "additionalImages": [
+        "SandboxLab_Airplanes_4k_B_21_Checker.jpg"
+      ],
+      "artworkIds": [
+        "6cf00cf2-2b24-8045-8629-79a69e231c95",
+        "1aa41254-d058-8eed-8263-40a37cba918a",
+        "5ba37af0-a055-830a-82ca-c0d214940d33"
+      ]
+    }
+  ],
+  "title": "Hard Bullet - Airplanes",
+  "fieldOrigins": {
+    "title": {
+      "source": "manual",
+      "modifiedAt": "2026-12-02T15:10:32Z"
+    },
+    "description": {
+      "source": "manual",
+      "modifiedAt": "2026-12-02T15:10:32Z"
+    },
+    "themes": {
+      "source": "visual",
+      "modifiedAt": "2026-12-02T15:10:32Z",
+      "reference": "/galleries/hb-airplanes/"
+    },
+    "artStyle": {
+      "source": "visual",
+      "modifiedAt": "2026-12-02T15:10:32Z",
+      "reference": "/galleries/hb-airplanes/"
+    },
+    "tags": {
+      "source": "visual",
+      "modifiedAt": "2026-12-02T15:10:32Z",
+      "reference": "/galleries/hb-airplanes/"
+    },
+    "developer": {
+      "source": "record",
+      "modifiedAt": "2026-12-02T15:10:32Z",
+      "reference": "https://store.steampowered.com/app/1294760/Hard_Bullet/"
+    },
+    "platforms": {
+      "source": "record",
+      "modifiedAt": "2026-12-02T15:10:32Z",
+      "reference": "https://store.steampowered.com/app/1294760/Hard_Bullet/"
+    },
+    "genre": {
+      "source": "record",
+      "modifiedAt": "2026-12-02T15:10:32Z",
+      "reference": "https://store.steampowered.com/app/1294760/Hard_Bullet/"
+    },
+    "externalLinks": {
+      "source": "record",
+      "modifiedAt": "2026-12-02T15:10:32Z",
+      "reference": "https://store.steampowered.com/app/1294760/Hard_Bullet/"
+    },
+    "services": {
+      "source": "record",
+      "modifiedAt": "2026-12-02T15:10:32Z",
+      "reference": "/galleries/hb-airplanes/"
+    }
   },
-  {
-    "image": "SandboxLab_Airplanes_4k_A_04.jpg",
-    "compare": "SandboxLab_Airplanes_4k_A_04_Wireframe.jpg",
-    "additionalImages": [
-      "SandboxLab_Airplanes_4k_A_04_Checker.jpg"
-    ],
-    "artworkIds": [
-      "74b673fc-3df1-843b-a10b-16800a766e20",
-      "5bd0ec73-1dbd-81bb-943c-d8c7be8cdf6f",
-      "52f3a947-ac67-899f-9f98-810ec670c6b4"
-    ]
-  },
-  {
-    "image": "SandboxLab_Airplanes_4k_A_06.jpg",
-    "compare": "SandboxLab_Airplanes_4k_A_06_Wireframe.jpg",
-    "additionalImages": [
-      "SandboxLab_Airplanes_4k_A_06_Checker.jpg"
-    ],
-    "artworkIds": [
-      "7ce3903b-9689-8b0f-b995-5ec61a6af0f2",
-      "b21b8c38-19d5-8bce-aea9-f84f25a30674",
-      "52e16f52-7291-8568-95f2-4651e5a73c40"
-    ]
-  },
-  {
-    "image": "SandboxLab_Airplanes_4k_A_07.jpg",
-    "compare": "SandboxLab_Airplanes_4k_A_07_Wireframe.jpg",
-    "additionalImages": [
-      "SandboxLab_Airplanes_4k_A_07_Checker.jpg"
-    ],
-    "artworkIds": [
-      "19b4a192-372a-8820-8c5f-4dd7e428a6f9",
-      "3a6fc249-2bde-833e-bafd-9bdc851f37ab",
-      "ed175055-1ebe-855c-9c6f-76fa3a0866f4"
-    ]
-  },
-  {
-    "image": "SandboxLab_Airplanes_4k_A_08.jpg",
-    "compare": "SandboxLab_Airplanes_4k_A_08_Wireframe.jpg",
-    "additionalImages": [
-      "SandboxLab_Airplanes_4k_A_08_Checker.jpg"
-    ],
-    "artworkIds": [
-      "8cdc14d7-9e4e-8339-8dda-41bdf9ae3abc",
-      "59b57161-c668-8bcf-a3f8-e95024f2e0d6",
-      "f47895b4-8d53-847b-956e-931fcce59c47"
-    ]
-  },
-  {
-    "image": "SandboxLab_Airplanes_4k_A_10.jpg",
-    "compare": "SandboxLab_Airplanes_4k_A_10_Wireframe.jpg",
-    "additionalImages": [
-      "SandboxLab_Airplanes_4k_A_10_Checker.jpg"
-    ],
-    "artworkIds": [
-      "30589b52-dc3f-89d7-9c43-de9e06cbc519",
-      "4ed1b74c-8480-869b-a205-49ce6925a5ad",
-      "ba28731f-61e8-8f9a-8011-0df7364dffd8"
-    ]
-  },
-  {
-    "image": "SandboxLab_Airplanes_4k_A_14.jpg",
-    "compare": "SandboxLab_Airplanes_4k_A_14_Wireframe.jpg",
-    "additionalImages": [
-      "SandboxLab_Airplanes_4k_A_14_Checker.jpg"
-    ],
-    "artworkIds": [
-      "56ad90d8-fa58-8ed2-a808-9e2180977089",
-      "d7ae60b6-5e27-876d-b10a-c552defb3a26",
-      "97ea598c-0bac-8722-818f-c7bff2174b95"
-    ]
-  },
-  {
-    "image": "SandboxLab_Airplanes_4k_A_13.jpg",
-    "compare": "SandboxLab_Airplanes_4k_A_13_Wireframe.jpg",
-    "additionalImages": [
-      "SandboxLab_Airplanes_4k_A_13_Checker.jpg"
-    ],
-    "artworkIds": [
-      "780ba0df-9224-8fbb-900e-8b310fbf4e04",
-      "341a2729-1f6d-8392-a2c4-45ecb68ab7f1",
-      "210d4513-fe1e-81c7-abcc-7965dea7f7cd"
-    ]
-  },
-  {
-    "image": "SandboxLab_Airplanes_4k_A_16.jpg",
-    "compare": "SandboxLab_Airplanes_4k_A_16_Wireframe.jpg",
-    "additionalImages": [
-      "SandboxLab_Airplanes_4k_A_16_Checker.jpg"
-    ],
-    "artworkIds": [
-      "c1ed0bba-8d11-8345-96c5-70528b457df6",
-      "adcf1cd2-a00e-84db-b47f-dc3ced6c43f2",
-      "82895203-e0e4-8793-a6b9-40444a525354"
-    ]
-  },
-  {
-    "image": "SandboxLab_Airplanes_4k_A_18.jpg",
-    "compare": "SandboxLab_Airplanes_4k_A_18_Wireframe.jpg",
-    "additionalImages": [
-      "SandboxLab_Airplanes_4k_A_18_Checker.jpg"
-    ],
-    "artworkIds": [
-      "a91366d4-3063-8691-99dc-8d9958086bee",
-      "68202c00-409b-82f1-bfe3-27fdc0568d0d",
-      "31884a03-e993-822b-81ee-4b14c555d101"
-    ]
-  },
-  {
-    "image": "SandboxLab_Airplanes_4k_A_19.jpg",
-    "compare": "SandboxLab_Airplanes_4k_A_19_Wireframe.jpg",
-    "additionalImages": [
-      "SandboxLab_Airplanes_4k_A_19_Checker.jpg"
-    ],
-    "artworkIds": [
-      "961084d6-2ea9-82f7-9880-7aad6a305520",
-      "d0fcdd84-6a3c-8f40-8af2-22f61c072695",
-      "0302fbdb-d169-8d79-bf47-dff587a00ace"
-    ]
-  },
-  {
-    "image": "SandboxLab_Airplanes_4k_A_21.jpg",
-    "compare": "SandboxLab_Airplanes_4k_A_21_Wireframe.jpg",
-    "additionalImages": [
-      "SandboxLab_Airplanes_4k_A_21_Checker.jpg"
-    ],
-    "artworkIds": [
-      "a5a27b2a-1551-833b-9980-a76753315542",
-      "b3f85ec2-49c5-8e1c-a651-9b6e2c162734",
-      "f6b633d5-e016-8b6e-a2b2-52a516ccf91e"
-    ]
-  },
-  {
-    "image": "SandboxLab_Airplanes_4k_A_20.jpg",
-    "compare": "SandboxLab_Airplanes_4k_A_20_Wireframe.jpg",
-    "additionalImages": [
-      "SandboxLab_Airplanes_4k_A_20_Checker.jpg"
-    ],
-    "artworkIds": [
-      "9c8c3595-ce1e-8a36-9080-d574aca3e3e6",
-      "e7947379-e53d-8d17-a2de-47741f780ddf",
-      "7a65c412-4225-8ccf-9250-d483543648ea"
-    ]
-  },
-  {
-    "image": "SandboxLab_Airplanes_4k_A_22.jpg",
-    "compare": "SandboxLab_Airplanes_4k_A_22_Wireframe.jpg",
-    "additionalImages": [
-      "SandboxLab_Airplanes_4k_A_22_Checker.jpg"
-    ],
-    "artworkIds": [
-      "99c96436-e9ac-85f7-9bce-99711d90513d",
-      "896d273e-61e8-85f1-b141-1ec8acd1e1cc",
-      "0f0fe625-d54d-87aa-9e45-f0bef3e0703e"
-    ]
-  },
-  {
-    "image": "SandboxLab_Airplanes_4k_B_10.jpg",
-    "compare": "SandboxLab_Airplanes_4k_B_10_Wireframe.jpg",
-    "additionalImages": [
-      "SandboxLab_Airplanes_4k_B_10_Checker.jpg"
-    ],
-    "artworkIds": [
-      "665a376f-7904-8b63-a943-808bfb5f9c25",
-      "3c0eb9b8-7009-8f5b-9cf8-73415a23bbf7",
-      "c9455ede-0e8f-8ad1-8ff2-e313f519eea0"
-    ]
-  },
-  {
-    "image": "SandboxLab_Airplanes_4k_B_13.jpg",
-    "compare": "SandboxLab_Airplanes_4k_B_13_Wireframe.jpg",
-    "additionalImages": [
-      "SandboxLab_Airplanes_4k_B_13_Checker.jpg"
-    ],
-    "artworkIds": [
-      "cfeeef2f-67a8-8544-a26a-484e0bc54578",
-      "2cad3cda-d6aa-8bad-85f3-0e26aeacf178",
-      "99ea848a-2076-89f4-8508-9fe2681955b8"
-    ]
-  },
-  {
-    "image": "SandboxLab_Airplanes_4k_B_04.jpg",
-    "compare": "SandboxLab_Airplanes_4k_B_04_Wireframe.jpg",
-    "additionalImages": [
-      "SandboxLab_Airplanes_4k_B_04_Checker.jpg"
-    ],
-    "artworkIds": [
-      "9a597bec-1cea-88c1-9c0c-3e9c4ab69580",
-      "2e01c649-6a9d-88af-b36b-934055611cc6",
-      "4048bda7-2fb1-8a8a-ac88-702f082fea35"
-    ]
-  },
-  {
-    "image": "SandboxLab_Airplanes_4k_B_05.jpg",
-    "compare": "SandboxLab_Airplanes_4k_B_05_Wireframe.jpg",
-    "additionalImages": [
-      "SandboxLab_Airplanes_4k_B_05_Checker.jpg"
-    ],
-    "artworkIds": [
-      "68d6f119-f6d1-8aa4-bb22-f3080647cefe",
-      "fd596a72-1031-8297-bd7f-7ed8df7b1060",
-      "bd51a24b-bb2e-860e-a8ae-d8eed0e4655a"
-    ]
-  },
-  {
-    "image": "SandboxLab_Airplanes_4k_B_01.jpg",
-    "compare": "SandboxLab_Airplanes_4k_B_01_Wireframe.jpg",
-    "additionalImages": [
-      "SandboxLab_Airplanes_4k_B_01_Checker.jpg"
-    ],
-    "artworkIds": [
-      "2fee7c42-4fe5-8bd4-b2aa-c264adb2a0b2",
-      "be6b6b36-9545-8899-a4e5-c6c940072a93",
-      "ffbbcf26-1a79-8b82-a582-90b80c78d43f"
-    ]
-  },
-  {
-    "image": "SandboxLab_Airplanes_4k_B_02.jpg",
-    "compare": "SandboxLab_Airplanes_4k_B_02_Wireframe.jpg",
-    "additionalImages": [
-      "SandboxLab_Airplanes_4k_B_02_Checker.jpg"
-    ],
-    "artworkIds": [
-      "89bb00e2-1019-860b-b62c-d4d3a147aa4a",
-      "3bc20146-8fe3-89e7-9664-8de307898f38",
-      "8c8aa2dd-47b0-884f-9914-748488d5cb9e"
-    ]
-  },
-  {
-    "image": "SandboxLab_Airplanes_4k_B_03.jpg",
-    "compare": "SandboxLab_Airplanes_4k_B_03_Wireframe.jpg",
-    "additionalImages": [
-      "SandboxLab_Airplanes_4k_B_03_Checker.jpg"
-    ],
-    "artworkIds": [
-      "054ffa06-4ddb-83af-8912-e447bf3f96c7",
-      "a4266d20-ae78-8330-99a4-e577bcb1fc7e",
-      "73caf959-8b4b-886f-acd8-fd244eceb766"
-    ]
-  },
-  {
-    "image": "SandboxLab_Airplanes_4k_B_07.jpg",
-    "compare": "SandboxLab_Airplanes_4k_B_07_Wireframe.jpg",
-    "additionalImages": [
-      "SandboxLab_Airplanes_4k_B_07_Checker.jpg"
-    ],
-    "artworkIds": [
-      "b0afddeb-6b9b-81c9-ba52-43fb396729a8",
-      "b85d4aaa-726b-8d2a-9f59-85264345b8e9",
-      "5e997374-2ecb-8e27-beec-550a70045ae0"
-    ]
-  },
-  {
-    "image": "SandboxLab_Airplanes_4k_B_08.jpg",
-    "compare": "SandboxLab_Airplanes_4k_B_08_Wireframe.jpg",
-    "additionalImages": [
-      "SandboxLab_Airplanes_4k_B_08_Checker.jpg"
-    ],
-    "artworkIds": [
-      "c08ad9f6-84ca-856f-bb4e-3e521568e9f8",
-      "5245df15-fd03-8178-8b2e-8cc304a172af",
-      "c5b8a763-cf8d-8132-aa61-6f41d01edace"
-    ]
-  },
-  {
-    "image": "SandboxLab_Airplanes_4k_B_06.jpg",
-    "compare": "SandboxLab_Airplanes_4k_B_06_Wireframe.jpg",
-    "additionalImages": [
-      "SandboxLab_Airplanes_4k_B_06_Checker.jpg"
-    ],
-    "artworkIds": [
-      "28a9d4a5-a89b-8a79-837c-f56d4ba20b4b",
-      "49ce4120-9240-8e3b-90f9-73b562c4958f",
-      "2891cd15-6213-8bec-85d2-561ecb223053"
-    ]
-  },
-  {
-    "image": "SandboxLab_Airplanes_4k_B_15.jpg",
-    "compare": "SandboxLab_Airplanes_4k_B_15_Wireframe.jpg",
-    "additionalImages": [
-      "SandboxLab_Airplanes_4k_B_15_Checker.jpg"
-    ],
-    "artworkIds": [
-      "4345561e-6589-8a6e-a0ef-1c13e4ecf97a",
-      "27d9ff43-7c3a-8673-9aac-bf6e9bd6a77a",
-      "aeda3ae2-32b8-8a3a-b22e-739c7e38d7ad"
-    ]
-  },
-  {
-    "image": "SandboxLab_Airplanes_4k_B_16.jpg",
-    "compare": "SandboxLab_Airplanes_4k_B_16_Wireframe.jpg",
-    "additionalImages": [
-      "SandboxLab_Airplanes_4k_B_16_Checker.jpg"
-    ],
-    "artworkIds": [
-      "eb146e16-2bcb-8551-bb56-1ecf264af843",
-      "9107781f-79fe-8072-9bc7-79ab0d925d82",
-      "0c0da4d7-c125-8bd2-b70d-e7b92ba78424"
-    ]
-  },
-  {
-    "image": "SandboxLab_Airplanes_4k_B_17.jpg",
-    "compare": "SandboxLab_Airplanes_4k_B_17_Wireframe.jpg",
-    "additionalImages": [
-      "SandboxLab_Airplanes_4k_B_17_Checker.jpg"
-    ],
-    "artworkIds": [
-      "9980a349-9c67-837c-b027-d728a09deeed",
-      "deb4b4a4-214d-8ebc-b6d3-48cb0e6ac5f3",
-      "9bdd1295-9549-8fe7-8269-cc45fbc6a30d"
-    ]
-  },
-  {
-    "image": "SandboxLab_Airplanes_4k_B_18.jpg",
-    "compare": "SandboxLab_Airplanes_4k_B_18_Wireframe.jpg",
-    "additionalImages": [
-      "SandboxLab_Airplanes_4k_B_18_Checker.jpg"
-    ],
-    "artworkIds": [
-      "25531799-d0b8-851a-84a4-606087bd1920",
-      "6b4aa64b-359f-87bb-828c-1322e85edf22",
-      "6035ecbe-aa22-8860-b739-b398b0bb6438"
-    ]
-  },
-  {
-    "image": "SandboxLab_Airplanes_4k_B_19.jpg",
-    "compare": "SandboxLab_Airplanes_4k_B_19_Wireframe.jpg",
-    "additionalImages": [
-      "SandboxLab_Airplanes_4k_B_19_Checker.jpg"
-    ],
-    "artworkIds": [
-      "c07074f3-1a6d-87c8-ba87-7529733c39f8",
-      "ed7675df-6d1f-8e9a-9dbe-7721862a8a62",
-      "2c0be951-263a-8a47-bc46-b4b957cdcf25"
-    ]
-  },
-  {
-    "image": "SandboxLab_Airplanes_4k_B_20.jpg",
-    "compare": "SandboxLab_Airplanes_4k_B_20_Wireframe.jpg",
-    "additionalImages": [
-      "SandboxLab_Airplanes_4k_B_20_Checker.jpg"
-    ],
-    "artworkIds": [
-      "435eac07-400f-8bb6-8e39-4380c39e67f5",
-      "acbf6b14-979b-8de5-80b2-c512300a5e30",
-      "109044bc-2e43-8354-92de-57ad99ba2c47"
-    ]
-  },
-  {
-    "image": "SandboxLab_Airplanes_4k_B_22.jpg",
-    "compare": "SandboxLab_Airplanes_4k_B_22_Wireframe.jpg",
-    "additionalImages": [
-      "SandboxLab_Airplanes_4k_B_22_Checker.jpg"
-    ],
-    "artworkIds": [
-      "a08d3749-c0ad-82c4-8ba3-0d1da008d060",
-      "2cb95fed-d2b7-8ecc-8ade-cc81f4e7eba0",
-      "f9544f92-11c0-8ba7-ad90-62958ac9ea5e"
-    ]
-  },
-  {
-    "image": "SandboxLab_Airplanes_4k_B_21.jpg",
-    "compare": "SandboxLab_Airplanes_4k_B_21_Wireframe.jpg",
-    "additionalImages": [
-      "SandboxLab_Airplanes_4k_B_21_Checker.jpg"
-    ],
-    "artworkIds": [
-      "6cf00cf2-2b24-8045-8629-79a69e231c95",
-      "1aa41254-d058-8eed-8263-40a37cba918a",
-      "5ba37af0-a055-830a-82ca-c0d214940d33"
-    ]
-  }
-]
+  "description": "Environment art by Digital Shamans for Hard Bullet's Airplanes gallery, featured in Artur Perzyna's portfolio. The 4K views show the blue seating inside a passenger aircraft cabin.",
+  "themes": [
+    "Aviation",
+    "Interior Architecture"
+  ],
+  "artStyle": "Realistic",
+  "tags": [
+    "Passenger Cabins",
+    "Seats",
+    "UV Checkers"
+  ],
+  "developer": "GexagonVR",
+  "platforms": [
+    "PC VR"
+  ],
+  "genre": [
+    "Action",
+    "Sandbox"
+  ],
+  "externalLinks": [
+    {
+      "label": "HARD BULLET on Steam",
+      "url": "https://store.steampowered.com/app/1294760/Hard_Bullet/"
+    }
+  ],
+  "services": [
+    "Environment Art"
+  ]
+}

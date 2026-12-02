@@ -84,7 +84,8 @@ test('unopened discoverable galleries are loaded once and an open gallery reuses
   assert.deepEqual(asObject(unopened.artworks[0].galleryFields), [
     { label: 'Engine', value: 'Unity' }, { label: 'Themes', value: 'Ancient Egypt' },
   ]);
-  const [filtered] = await PortfolioMetadata.enrichTopics([{ ...other, excluded: ['Image.jpg'] }], data.artworks, current);
+  const [filtered] = await PortfolioMetadata.enrichTopics([{ ...other, excluded: ['Image.jpg'],
+    artworks: [{ reference: artworkId, context: { note: 'Authored but excluded here' } }] }], data.artworks, current);
   assert.equal(filtered.artworks.length, 0);
 });
 

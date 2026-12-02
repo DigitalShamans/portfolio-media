@@ -1,270 +1,363 @@
-[
-  {
-    "image": "HelipadArena_06w_4k.jpg",
-    "compare": "HelipadArena_06_4k.jpg",
-    "artworkIds": [
-      "232aa3b6-8355-866d-b04a-eef2e8d8a10a",
-      "5e862f17-a36b-8b0d-b6c9-53db0425090e"
-    ]
+{
+  "schemaVersion": 1,
+  "galleryId": "729c7b24-ef70-598a-8daf-f00c63ef5839",
+  "slug": "hb-helipad",
+  "items": [
+    {
+      "image": "HelipadArena_06w_4k.jpg",
+      "compare": "HelipadArena_06_4k.jpg",
+      "artworkIds": [
+        "232aa3b6-8355-866d-b04a-eef2e8d8a10a",
+        "5e862f17-a36b-8b0d-b6c9-53db0425090e"
+      ]
+    },
+    {
+      "image": "HelipadArena_01_4k.jpg",
+      "compare": "HelipadArena_02_4k.jpg",
+      "artworkIds": [
+        "4dcfcc21-19e7-80d3-9bef-593e782bb0dd",
+        "9a193c3b-6d50-8073-987e-0623030ca5d9"
+      ]
+    },
+    {
+      "image": "HelipadArena_11_4k.jpg",
+      "artworkIds": [
+        "90abc168-13a1-8ed6-b91b-62b247a7af4b"
+      ]
+    },
+    {
+      "image": "HelipadArena_09_4k.jpg",
+      "compare": "HelipadArena_10_4k.jpg",
+      "artworkIds": [
+        "0370ad5a-58fb-894a-8fbe-5dbe9d9c637a",
+        "d1eebb47-e565-887c-af79-67a4864ca96f"
+      ]
+    },
+    {
+      "image": "HelipadArena_08w_4k.jpg",
+      "compare": "HelipadArena_08_4k.jpg",
+      "artworkIds": [
+        "66f9a372-8da8-8a1f-bcf0-c67bc01b1f80",
+        "d264c967-ebb7-8d31-aa0a-dd50b703804b"
+      ]
+    },
+    {
+      "image": "HelipadArena_03_4k.jpg",
+      "artworkIds": [
+        "11335e29-12e8-8603-a5e6-54b3a2bf9838"
+      ]
+    },
+    {
+      "image": "HelipadArena_04_4k.jpg",
+      "compare": "HelipadArena_05_4k.jpg",
+      "artworkIds": [
+        "1996fdfd-b11a-8104-864c-99a255cddd6e",
+        "51d8edb7-52a3-8e1c-8eb4-7c275ec8ff48"
+      ]
+    },
+    {
+      "image": "HelipadArena_12w_4k.jpg",
+      "compare": "HelipadArena_12_4k.jpg",
+      "artworkIds": [
+        "fb6d903d-b982-8710-bf8d-bc6f158032e5",
+        "ece98c02-7b34-8dab-8ec3-0e51c53e2cf1"
+      ]
+    },
+    {
+      "image": "HelipadArena_43_4k.jpg",
+      "compare": "HelipadArena_43b_4k.jpg",
+      "artworkIds": [
+        "9a1773cf-b5dd-842f-a550-ba32460f7fee",
+        "5bff1383-ae2e-8aa1-a23f-ec8033ff5327"
+      ]
+    },
+    {
+      "image": "HelipadArena_14_4k.jpg",
+      "compare": "HelipadArena_15_4k.jpg",
+      "artworkIds": [
+        "465bedfc-c52c-88c2-9164-93884a6239e9",
+        "e1477644-b743-8a0a-a616-1d5cf533c842"
+      ]
+    },
+    {
+      "image": "HelipadArena_16_4k.jpg",
+      "artworkIds": [
+        "ed779742-5948-8f5c-bf11-510791411dd7"
+      ]
+    },
+    {
+      "image": "HelipadArena_18_4k.jpg",
+      "compare": "HelipadArena_46_4k.jpg",
+      "artworkIds": [
+        "3add507d-e7ff-8326-96f0-3470e40e275c",
+        "1c6a632b-f3b9-85c2-b66f-7b23cdd0e437"
+      ]
+    },
+    {
+      "image": "HelipadArena_19_4k.jpg",
+      "artworkIds": [
+        "8b4155da-80ab-8624-8c24-86b8fb7e3a5a"
+      ]
+    },
+    {
+      "image": "HelipadArena_20_4k.jpg",
+      "artworkIds": [
+        "8b135e49-d1ff-8944-a8a8-0c00ce4c1225"
+      ]
+    },
+    {
+      "image": "HelipadArena_13_4k.jpg",
+      "compare": "HelipadArena_44_4k.jpg",
+      "artworkIds": [
+        "42fe5cc1-a218-892b-ba3c-a75566447f1d",
+        "93af4834-6566-800e-a39c-da4ee8100618"
+      ]
+    },
+    {
+      "image": "HelipadArena_21w_4k.jpg",
+      "compare": "HelipadArena_21_4k.jpg",
+      "artworkIds": [
+        "ba35424c-1cca-83ba-a505-be00c1452e55",
+        "35d8f1d6-9156-8085-8c3f-d152ccafc403"
+      ]
+    },
+    {
+      "image": "HelipadArena_22w_4k.jpg",
+      "compare": "HelipadArena_22_4k.jpg",
+      "artworkIds": [
+        "a36f4714-47dd-84b9-ac48-54e3e26ed3ea",
+        "ee4be51f-0a2d-82d1-8f36-2cab66fc428b"
+      ]
+    },
+    {
+      "image": "HelipadArena_23_4k.jpg",
+      "compare": "HelipadArena_24c_4k.jpg",
+      "artworkIds": [
+        "ac38ff04-9ab0-89ca-9353-d3f9fd1f75f8",
+        "7f716d9c-1ccf-8c5c-af9f-3d56543c65a6"
+      ]
+    },
+    {
+      "image": "HelipadArena_53w_4k.jpg",
+      "compare": "HelipadArena_53_4k.jpg",
+      "artworkIds": [
+        "e8064fb5-5bdd-8a9f-a922-1d970622ff29",
+        "2905813d-557a-840b-bf3a-daf43c743315"
+      ]
+    },
+    {
+      "image": "HelipadArena_24_4k.jpg",
+      "artworkIds": [
+        "bae6c05b-9857-8e12-89dc-f8db312f6fd4"
+      ]
+    },
+    {
+      "image": "HelipadArena_25_4k.jpg",
+      "artworkIds": [
+        "d480399e-2181-83e6-8ff2-938efd6d44ad"
+      ]
+    },
+    {
+      "image": "HelipadArena_27w_4k.jpg",
+      "compare": "HelipadArena_27_4k.jpg",
+      "artworkIds": [
+        "c7b925ac-e531-847d-b727-8cc73f2beda6",
+        "d10ed69d-a088-8505-b1a4-02b54c545a82"
+      ]
+    },
+    {
+      "image": "HelipadArena_28_4k.jpg",
+      "artworkIds": [
+        "7391bcb2-371a-8557-a5ec-839f7d424519"
+      ]
+    },
+    {
+      "image": "HelipadArena_29_4k.jpg",
+      "artworkIds": [
+        "bc852765-84d6-83be-9828-3e632f8eb222"
+      ]
+    },
+    {
+      "image": "HelipadArena_31_4k.jpg",
+      "compare": "HelipadArena_30_4k.jpg",
+      "artworkIds": [
+        "7b799d90-3a4a-8dfe-b211-564f931938d7",
+        "57f5459e-82a3-846e-b447-1abe8ce8159c"
+      ]
+    },
+    {
+      "image": "HelipadArena_32_4k.jpg",
+      "artworkIds": [
+        "f051c5a1-9f73-8fcd-8e66-54fdea13a3dd"
+      ]
+    },
+    {
+      "image": "HelipadArena_33_4k.jpg",
+      "artworkIds": [
+        "2f9a358f-3b2a-8fb8-a877-8e7e9ff26682"
+      ]
+    },
+    {
+      "image": "HelipadArena_37_4k.jpg",
+      "artworkIds": [
+        "045539d4-3e94-82ac-b934-5f112fe38328"
+      ]
+    },
+    {
+      "image": "HelipadArena_35_4k.jpg",
+      "artworkIds": [
+        "e92cc6bb-7492-8b8b-a6b4-57369093796a"
+      ]
+    },
+    {
+      "image": "HelipadArena_31b_4k.jpg",
+      "compare": "HelipadArena_35b_4k.jpg",
+      "artworkIds": [
+        "72b748b9-8356-8550-938b-6e55a787c9f0",
+        "3eb75877-d737-8e98-8e8c-0862cfa8512e"
+      ]
+    },
+    {
+      "image": "HelipadArena_36_4k.jpg",
+      "compare": "HelipadArena_45_4k.jpg",
+      "artworkIds": [
+        "c726b27d-3a6b-8d39-b6e9-577515048204",
+        "d259bb49-7a0c-8d74-b5d1-1c4d6df712dc"
+      ]
+    },
+    {
+      "image": "HelipadArena_38_4k.jpg",
+      "compare": "HelipadArena_38b_4k.jpg",
+      "artworkIds": [
+        "c809a678-d9cd-89f0-87f5-b4e46c24ffad",
+        "c8d10d3f-88ed-8d1d-86e1-46e11bd6f397"
+      ]
+    },
+    {
+      "image": "HelipadArena_34w_4k.jpg",
+      "compare": "HelipadArena_34_4k.jpg",
+      "artworkIds": [
+        "be2b022e-8d40-8035-9899-f82b7e87f039",
+        "7a9b9204-f13a-84d9-a120-46a82e26623b"
+      ]
+    },
+    {
+      "image": "HelipadArena_42_4k.jpg",
+      "artworkIds": [
+        "7d5013ca-8b59-8373-9ae3-801363ce1909"
+      ]
+    },
+    {
+      "image": "HelipadArena_39w_4k.jpg",
+      "compare": "HelipadArena_39_4k.jpg",
+      "artworkIds": [
+        "541f7f29-41ec-80a8-8d0c-171b1d578e7d",
+        "61163e0f-a4b3-8d7b-b48f-44eb70f2e582"
+      ]
+    },
+    {
+      "image": "HelipadArena_40w_4k.jpg",
+      "compare": "HelipadArena_40_4k.jpg",
+      "artworkIds": [
+        "95fa3621-dd05-8889-9172-a4f6b60cdf98",
+        "956d9447-dc15-853a-9f99-9b16b208be2f"
+      ]
+    },
+    {
+      "image": "HelipadArena_41w_4k.jpg",
+      "compare": "HelipadArena_41_4k.jpg",
+      "artworkIds": [
+        "35b05861-f341-8822-be78-3d4467b4bbf6",
+        "6a2ccb0b-a3bc-872d-859a-ffc25262fbc3"
+      ]
+    }
+  ],
+  "title": "Hard Bullet - Helipad",
+  "fieldOrigins": {
+    "title": {
+      "source": "manual",
+      "modifiedAt": "2026-12-02T15:10:32Z"
+    },
+    "description": {
+      "source": "manual",
+      "modifiedAt": "2026-12-02T15:10:32Z"
+    },
+    "themes": {
+      "source": "visual",
+      "modifiedAt": "2026-12-02T15:10:32Z",
+      "reference": "/galleries/hb-helipad/"
+    },
+    "artStyle": {
+      "source": "visual",
+      "modifiedAt": "2026-12-02T15:10:32Z",
+      "reference": "/galleries/hb-helipad/"
+    },
+    "tags": {
+      "source": "visual",
+      "modifiedAt": "2026-12-02T15:10:32Z",
+      "reference": "/galleries/hb-helipad/"
+    },
+    "developer": {
+      "source": "record",
+      "modifiedAt": "2026-12-02T15:10:32Z",
+      "reference": "https://store.steampowered.com/app/1294760/Hard_Bullet/"
+    },
+    "platforms": {
+      "source": "record",
+      "modifiedAt": "2026-12-02T15:10:32Z",
+      "reference": "https://store.steampowered.com/app/1294760/Hard_Bullet/"
+    },
+    "genre": {
+      "source": "record",
+      "modifiedAt": "2026-12-02T15:10:32Z",
+      "reference": "https://store.steampowered.com/app/1294760/Hard_Bullet/"
+    },
+    "externalLinks": {
+      "source": "record",
+      "modifiedAt": "2026-12-02T15:10:32Z",
+      "reference": "https://store.steampowered.com/app/1294760/Hard_Bullet/"
+    },
+    "services": {
+      "source": "record",
+      "modifiedAt": "2026-12-02T15:10:32Z",
+      "reference": "/galleries/hb-helipad/"
+    },
+    "engine": {
+      "source": "record",
+      "modifiedAt": "2026-12-02T15:10:32Z",
+      "reference": "/galleries/hb-helipad/"
+    }
   },
-  {
-    "image": "HelipadArena_01_4k.jpg",
-    "compare": "HelipadArena_02_4k.jpg",
-    "artworkIds": [
-      "4dcfcc21-19e7-80d3-9bef-593e782bb0dd",
-      "9a193c3b-6d50-8073-987e-0623030ca5d9"
-    ]
-  },
-  {
-    "image": "HelipadArena_11_4k.jpg",
-    "artworkIds": [
-      "90abc168-13a1-8ed6-b91b-62b247a7af4b"
-    ]
-  },
-  {
-    "image": "HelipadArena_09_4k.jpg",
-    "compare": "HelipadArena_10_4k.jpg",
-    "artworkIds": [
-      "0370ad5a-58fb-894a-8fbe-5dbe9d9c637a",
-      "d1eebb47-e565-887c-af79-67a4864ca96f"
-    ]
-  },
-  {
-    "image": "HelipadArena_08w_4k.jpg",
-    "compare": "HelipadArena_08_4k.jpg",
-    "artworkIds": [
-      "66f9a372-8da8-8a1f-bcf0-c67bc01b1f80",
-      "d264c967-ebb7-8d31-aa0a-dd50b703804b"
-    ]
-  },
-  {
-    "image": "HelipadArena_03_4k.jpg",
-    "artworkIds": [
-      "11335e29-12e8-8603-a5e6-54b3a2bf9838"
-    ]
-  },
-  {
-    "image": "HelipadArena_04_4k.jpg",
-    "compare": "HelipadArena_05_4k.jpg",
-    "artworkIds": [
-      "1996fdfd-b11a-8104-864c-99a255cddd6e",
-      "51d8edb7-52a3-8e1c-8eb4-7c275ec8ff48"
-    ]
-  },
-  {
-    "image": "HelipadArena_12w_4k.jpg",
-    "compare": "HelipadArena_12_4k.jpg",
-    "artworkIds": [
-      "fb6d903d-b982-8710-bf8d-bc6f158032e5",
-      "ece98c02-7b34-8dab-8ec3-0e51c53e2cf1"
-    ]
-  },
-  {
-    "image": "HelipadArena_43_4k.jpg",
-    "compare": "HelipadArena_43b_4k.jpg",
-    "artworkIds": [
-      "9a1773cf-b5dd-842f-a550-ba32460f7fee",
-      "5bff1383-ae2e-8aa1-a23f-ec8033ff5327"
-    ]
-  },
-  {
-    "image": "HelipadArena_14_4k.jpg",
-    "compare": "HelipadArena_15_4k.jpg",
-    "artworkIds": [
-      "465bedfc-c52c-88c2-9164-93884a6239e9",
-      "e1477644-b743-8a0a-a616-1d5cf533c842"
-    ]
-  },
-  {
-    "image": "HelipadArena_16_4k.jpg",
-    "artworkIds": [
-      "ed779742-5948-8f5c-bf11-510791411dd7"
-    ]
-  },
-  {
-    "image": "HelipadArena_18_4k.jpg",
-    "compare": "HelipadArena_46_4k.jpg",
-    "artworkIds": [
-      "3add507d-e7ff-8326-96f0-3470e40e275c",
-      "1c6a632b-f3b9-85c2-b66f-7b23cdd0e437"
-    ]
-  },
-  {
-    "image": "HelipadArena_19_4k.jpg",
-    "artworkIds": [
-      "8b4155da-80ab-8624-8c24-86b8fb7e3a5a"
-    ]
-  },
-  {
-    "image": "HelipadArena_20_4k.jpg",
-    "artworkIds": [
-      "8b135e49-d1ff-8944-a8a8-0c00ce4c1225"
-    ]
-  },
-  {
-    "image": "HelipadArena_13_4k.jpg",
-    "compare": "HelipadArena_44_4k.jpg",
-    "artworkIds": [
-      "42fe5cc1-a218-892b-ba3c-a75566447f1d",
-      "93af4834-6566-800e-a39c-da4ee8100618"
-    ]
-  },
-  {
-    "image": "HelipadArena_21w_4k.jpg",
-    "compare": "HelipadArena_21_4k.jpg",
-    "artworkIds": [
-      "ba35424c-1cca-83ba-a505-be00c1452e55",
-      "35d8f1d6-9156-8085-8c3f-d152ccafc403"
-    ]
-  },
-  {
-    "image": "HelipadArena_22w_4k.jpg",
-    "compare": "HelipadArena_22_4k.jpg",
-    "artworkIds": [
-      "a36f4714-47dd-84b9-ac48-54e3e26ed3ea",
-      "ee4be51f-0a2d-82d1-8f36-2cab66fc428b"
-    ]
-  },
-  {
-    "image": "HelipadArena_23_4k.jpg",
-    "compare": "HelipadArena_24c_4k.jpg",
-    "artworkIds": [
-      "ac38ff04-9ab0-89ca-9353-d3f9fd1f75f8",
-      "7f716d9c-1ccf-8c5c-af9f-3d56543c65a6"
-    ]
-  },
-  {
-    "image": "HelipadArena_53w_4k.jpg",
-    "compare": "HelipadArena_53_4k.jpg",
-    "artworkIds": [
-      "e8064fb5-5bdd-8a9f-a922-1d970622ff29",
-      "2905813d-557a-840b-bf3a-daf43c743315"
-    ]
-  },
-  {
-    "image": "HelipadArena_24_4k.jpg",
-    "artworkIds": [
-      "bae6c05b-9857-8e12-89dc-f8db312f6fd4"
-    ]
-  },
-  {
-    "image": "HelipadArena_25_4k.jpg",
-    "artworkIds": [
-      "d480399e-2181-83e6-8ff2-938efd6d44ad"
-    ]
-  },
-  {
-    "image": "HelipadArena_27w_4k.jpg",
-    "compare": "HelipadArena_27_4k.jpg",
-    "artworkIds": [
-      "c7b925ac-e531-847d-b727-8cc73f2beda6",
-      "d10ed69d-a088-8505-b1a4-02b54c545a82"
-    ]
-  },
-  {
-    "image": "HelipadArena_28_4k.jpg",
-    "artworkIds": [
-      "7391bcb2-371a-8557-a5ec-839f7d424519"
-    ]
-  },
-  {
-    "image": "HelipadArena_29_4k.jpg",
-    "artworkIds": [
-      "bc852765-84d6-83be-9828-3e632f8eb222"
-    ]
-  },
-  {
-    "image": "HelipadArena_31_4k.jpg",
-    "compare": "HelipadArena_30_4k.jpg",
-    "artworkIds": [
-      "7b799d90-3a4a-8dfe-b211-564f931938d7",
-      "57f5459e-82a3-846e-b447-1abe8ce8159c"
-    ]
-  },
-  {
-    "image": "HelipadArena_32_4k.jpg",
-    "artworkIds": [
-      "f051c5a1-9f73-8fcd-8e66-54fdea13a3dd"
-    ]
-  },
-  {
-    "image": "HelipadArena_33_4k.jpg",
-    "artworkIds": [
-      "2f9a358f-3b2a-8fb8-a877-8e7e9ff26682"
-    ]
-  },
-  {
-    "image": "HelipadArena_37_4k.jpg",
-    "artworkIds": [
-      "045539d4-3e94-82ac-b934-5f112fe38328"
-    ]
-  },
-  {
-    "image": "HelipadArena_35_4k.jpg",
-    "artworkIds": [
-      "e92cc6bb-7492-8b8b-a6b4-57369093796a"
-    ]
-  },
-  {
-    "image": "HelipadArena_31b_4k.jpg",
-    "compare": "HelipadArena_35b_4k.jpg",
-    "artworkIds": [
-      "72b748b9-8356-8550-938b-6e55a787c9f0",
-      "3eb75877-d737-8e98-8e8c-0862cfa8512e"
-    ]
-  },
-  {
-    "image": "HelipadArena_36_4k.jpg",
-    "compare": "HelipadArena_45_4k.jpg",
-    "artworkIds": [
-      "c726b27d-3a6b-8d39-b6e9-577515048204",
-      "d259bb49-7a0c-8d74-b5d1-1c4d6df712dc"
-    ]
-  },
-  {
-    "image": "HelipadArena_38_4k.jpg",
-    "compare": "HelipadArena_38b_4k.jpg",
-    "artworkIds": [
-      "c809a678-d9cd-89f0-87f5-b4e46c24ffad",
-      "c8d10d3f-88ed-8d1d-86e1-46e11bd6f397"
-    ]
-  },
-  {
-    "image": "HelipadArena_34w_4k.jpg",
-    "compare": "HelipadArena_34_4k.jpg",
-    "artworkIds": [
-      "be2b022e-8d40-8035-9899-f82b7e87f039",
-      "7a9b9204-f13a-84d9-a120-46a82e26623b"
-    ]
-  },
-  {
-    "image": "HelipadArena_42_4k.jpg",
-    "artworkIds": [
-      "7d5013ca-8b59-8373-9ae3-801363ce1909"
-    ]
-  },
-  {
-    "image": "HelipadArena_39w_4k.jpg",
-    "compare": "HelipadArena_39_4k.jpg",
-    "artworkIds": [
-      "541f7f29-41ec-80a8-8d0c-171b1d578e7d",
-      "61163e0f-a4b3-8d7b-b48f-44eb70f2e582"
-    ]
-  },
-  {
-    "image": "HelipadArena_40w_4k.jpg",
-    "compare": "HelipadArena_40_4k.jpg",
-    "artworkIds": [
-      "95fa3621-dd05-8889-9172-a4f6b60cdf98",
-      "956d9447-dc15-853a-9f99-9b16b208be2f"
-    ]
-  },
-  {
-    "image": "HelipadArena_41w_4k.jpg",
-    "compare": "HelipadArena_41_4k.jpg",
-    "artworkIds": [
-      "35b05861-f341-8822-be78-3d4467b4bbf6",
-      "6a2ccb0b-a3bc-872d-859a-ffc25262fbc3"
-    ]
-  }
-]
+  "description": "Digital Shamans created the environment art for this Hard Bullet arena, working from GexagonVR’s level design and greybox. Our work covered set dressing, asset creation and integration, baked lighting, and optimisation. The 4K gallery in Artur Perzyna's portfolio includes views of a marble-lined corridor and its lighting.",
+  "themes": [
+    "Industrial",
+    "Architecture",
+    "Aviation"
+  ],
+  "artStyle": "Realistic",
+  "tags": [
+    "Rooftop",
+    "Marble Corridor",
+    "Server Room"
+  ],
+  "developer": "GexagonVR",
+  "platforms": [
+    "PC VR"
+  ],
+  "genre": [
+    "Action",
+    "Sandbox"
+  ],
+  "externalLinks": [
+    {
+      "label": "HARD BULLET on Steam",
+      "url": "https://store.steampowered.com/app/1294760/Hard_Bullet/"
+    }
+  ],
+  "services": [
+    "Environment Art"
+  ],
+  "engine": [
+    "Unity"
+  ]
+}

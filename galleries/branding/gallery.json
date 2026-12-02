@@ -1,270 +1,305 @@
-[
-  {
-    "image": "DS_Logo_Page14b.png",
-    "label": "Digital Shamans logo overview",
-    "width": 3840,
-    "height": 2160,
-    "artworkIds": [
-      "e49e1825-7068-8099-b79b-6bfee297dee5"
-    ]
+{
+  "schemaVersion": 1,
+  "galleryId": "838b8a73-740a-5082-9bf2-f0ec852e96bd",
+  "slug": "branding",
+  "items": [
+    {
+      "image": "DS_Logo_Page14b.png",
+      "label": "Digital Shamans logo overview",
+      "width": 3840,
+      "height": 2160,
+      "artworkIds": [
+        "e49e1825-7068-8099-b79b-6bfee297dee5"
+      ]
+    },
+    {
+      "image": "DS_Logo_Black_Transparent_With_Tagline_1200.co.uk.png",
+      "label": "Black wordmark with tagline and website",
+      "width": 1200,
+      "height": 320,
+      "heading": "Wordmarks with transparent backgrounds",
+      "artworkIds": [
+        "00a2e8a0-64c6-81b1-9d57-cb86d9f9a48d"
+      ]
+    },
+    {
+      "image": "DS_Logo_Black_Transparent_With_Tagline_1200.png",
+      "label": "Black wordmark with tagline",
+      "width": 1200,
+      "height": 320,
+      "artworkIds": [
+        "0bfea80d-48f4-8423-9f53-2357a1370578"
+      ]
+    },
+    {
+      "image": "DS_Logo_Black_Transparent_Without_Tagline_1200.co.uk.png",
+      "label": "Black wordmark without tagline · with website",
+      "width": 1200,
+      "height": 320,
+      "artworkIds": [
+        "fa39612a-362c-847e-8c01-4227ef6d3a99"
+      ]
+    },
+    {
+      "image": "DS_Logo_Black_Transparent_Without_Tagline_1200.png",
+      "label": "Black wordmark without tagline",
+      "width": 1200,
+      "height": 320,
+      "artworkIds": [
+        "f001b8ad-aeb0-8c11-930d-583fd2446087"
+      ]
+    },
+    {
+      "image": "DS_Logo_White_Transparent_With_Tagline_1200.co.uk.png",
+      "label": "White wordmark with tagline and website",
+      "width": 1200,
+      "height": 320,
+      "artworkIds": [
+        "54b68343-b8ce-89f9-8231-d67a961e23f5"
+      ]
+    },
+    {
+      "image": "DS_Logo_White_Transparent_With_Tagline_1200.png",
+      "label": "White wordmark with tagline",
+      "width": 1200,
+      "height": 320,
+      "artworkIds": [
+        "a7fc0a6b-ffc1-8ce9-bd19-df191047f76e"
+      ]
+    },
+    {
+      "image": "DS_Logo_White_Transparent_Without_Tagline_1200.co.uk.png",
+      "label": "White wordmark without tagline · with website",
+      "width": 1200,
+      "height": 320,
+      "artworkIds": [
+        "59bda52d-0c0a-8e7b-a2cd-4e6ddbd52cd3"
+      ]
+    },
+    {
+      "image": "DS_Logo_White_Transparent_Without_Tagline_1200.png",
+      "label": "White wordmark without tagline",
+      "width": 1200,
+      "height": 320,
+      "artworkIds": [
+        "16a7a069-3adc-876b-8406-e737c4032a87"
+      ]
+    },
+    {
+      "image": "DS_Logo_Black_on_White_With_Tagline_1200.png",
+      "label": "Black wordmark on white with tagline",
+      "width": 1200,
+      "height": 320,
+      "heading": "Wordmarks with solid backgrounds",
+      "artworkIds": [
+        "37558420-e648-8dd6-942f-f7a2a2741bad"
+      ]
+    },
+    {
+      "image": "DS_Logo_Black_on_White_Without_Tagline_1200.png",
+      "label": "Black wordmark on white without tagline",
+      "width": 1200,
+      "height": 320,
+      "artworkIds": [
+        "47b03178-6f9c-8830-a479-44557029c162"
+      ]
+    },
+    {
+      "image": "DS_Logo_White_on_Black_With_Tagline_1200.png",
+      "label": "White wordmark on black with tagline",
+      "width": 1200,
+      "height": 320,
+      "artworkIds": [
+        "b03c6138-c864-8f73-ae98-ae678eed3d45"
+      ]
+    },
+    {
+      "image": "DS_Logo_White_on_Black_Without_Tagline_1200.png",
+      "label": "White wordmark on black without tagline",
+      "width": 1200,
+      "height": 320,
+      "artworkIds": [
+        "f299a351-86e8-8e3c-a0ec-308351d34713"
+      ]
+    },
+    {
+      "image": "DS_Monogram_Logo_White_Transparent_With_Tagline.png",
+      "label": "White monogram with tagline",
+      "width": 800,
+      "height": 800,
+      "heading": "Monograms with transparent backgrounds",
+      "artworkIds": [
+        "72a538f4-c32d-80f2-bbde-132393ca18c2"
+      ]
+    },
+    {
+      "image": "DS_Monogram_Logo_White_Transparent_Without_Tagline.png",
+      "label": "White monogram without tagline",
+      "width": 800,
+      "height": 800,
+      "artworkIds": [
+        "58d2aa20-69e5-89a0-a377-7297b98fd4d7"
+      ]
+    },
+    {
+      "image": "DS_Monogram_Logo_Black_Transparent_With_Tagline.png",
+      "label": "Black monogram with tagline",
+      "width": 800,
+      "height": 800,
+      "artworkIds": [
+        "2941e324-c355-8682-ab71-534c60aac614"
+      ]
+    },
+    {
+      "image": "DS_Monogram_Logo_Black_Transparent_Without_Tagline.png",
+      "label": "Black monogram without tagline",
+      "width": 800,
+      "height": 800,
+      "artworkIds": [
+        "9711037c-0b16-80b8-916a-ed072cfb4b6d"
+      ]
+    },
+    {
+      "image": "DS_Monogram_Logo_White_on_Black_With_Tagline.png",
+      "label": "White monogram on black with tagline",
+      "width": 800,
+      "height": 800,
+      "heading": "Monograms with solid backgrounds",
+      "artworkIds": [
+        "a8f8db3c-c3f8-80f7-b93d-3425e04eae0b"
+      ]
+    },
+    {
+      "image": "DS_Monogram_Logo_White_on_Black_Without_Tagline.png",
+      "label": "White monogram on black without tagline",
+      "width": 800,
+      "height": 800,
+      "artworkIds": [
+        "ca4e7252-f682-898b-b303-c0ae7dfc6998"
+      ]
+    },
+    {
+      "image": "DS_Monogram_Logo_Black_on_White_With_Tagline.png",
+      "label": "Black monogram on white with tagline",
+      "width": 800,
+      "height": 800,
+      "artworkIds": [
+        "e104d5ff-72a8-8e4e-8c50-9c4b901f7690"
+      ]
+    },
+    {
+      "image": "DS_Monogram_Logo_Black_on_White_Without_Tagline.png",
+      "label": "Black monogram on white without tagline",
+      "width": 800,
+      "height": 800,
+      "artworkIds": [
+        "17f8ce53-d70a-814c-85d5-7baa559c6e34"
+      ]
+    },
+    {
+      "image": "DS_DigitalShamans_Logo_Update_Symbol_Colour_downsized500_transp.png",
+      "label": "Colour mark with a transparent background",
+      "width": 500,
+      "height": 500,
+      "heading": "Colour logo with a transparent background",
+      "artworkIds": [
+        "a96d4525-5b69-8f81-8bf5-d8ac5d11ba98"
+      ]
+    },
+    {
+      "image": "DS_DigitalShamans_Logo_Update_Symbol_Colour_25-03-21_Plan_de_travail_2_downsized500.png",
+      "label": "Portrait colour mark",
+      "width": 250,
+      "height": 500,
+      "heading": "Colour logos with solid backgrounds",
+      "artworkIds": [
+        "a73ae05a-8f9c-8df9-8ecf-4ab2903dae01"
+      ]
+    },
+    {
+      "image": "DS_DigitalShamans_Logo_Update_Symbol_Colour_downsized500_artstation.png",
+      "label": "ArtStation colour mark",
+      "width": 500,
+      "height": 500,
+      "artworkIds": [
+        "c8230625-3253-8bc4-8524-fd3c070d4aa8"
+      ]
+    },
+    {
+      "image": "DS_DigitalShamans_Logo_Update_Symbol_Colour_downsized500_black.png",
+      "label": "Colour mark on black",
+      "width": 500,
+      "height": 500,
+      "artworkIds": [
+        "88ac8484-09da-87d6-af30-150165e0423c"
+      ]
+    },
+    {
+      "image": "DS_DigitalShamans_Logo_Update_Symbol_Colour_downsized500_simple.png",
+      "label": "Simplified colour mark",
+      "width": 500,
+      "height": 500,
+      "artworkIds": [
+        "0f60804e-4d29-8e98-8ed6-ae62896725ec"
+      ]
+    },
+    {
+      "image": "artstation-favicon-transp.png",
+      "label": "ArtStation favicon",
+      "width": 180,
+      "height": 180,
+      "heading": "Favicons",
+      "artworkIds": [
+        "5e36a978-823d-810a-b6ec-90c421ceca51"
+      ]
+    },
+    {
+      "image": "artstation-favicon-transp-mascot.png",
+      "label": "Mascot favicon",
+      "width": 500,
+      "height": 500,
+      "artworkIds": [
+        "38866513-8af8-89ea-b40e-eab9eb842d17"
+      ]
+    },
+    {
+      "image": "tumblr_ni9z9feMoK1rnvjjco1_1280.jpg",
+      "label": "Favicon reference image",
+      "width": 1280,
+      "height": 1412,
+      "artworkIds": [
+        "b4869c3e-41ed-8883-b201-60ef2b6dce10"
+      ]
+    }
+  ],
+  "title": "branding",
+  "fieldOrigins": {
+    "title": {
+      "source": "manual",
+      "modifiedAt": "2026-12-02T15:10:32Z"
+    },
+    "description": {
+      "source": "manual",
+      "modifiedAt": "2026-12-02T15:10:32Z"
+    },
+    "themes": {
+      "source": "visual",
+      "modifiedAt": "2026-12-02T15:10:32Z",
+      "reference": "/galleries/branding/"
+    },
+    "tags": {
+      "source": "visual",
+      "modifiedAt": "2026-12-02T15:10:32Z",
+      "reference": "/galleries/branding/"
+    }
   },
-  {
-    "image": "DS_Logo_Black_Transparent_With_Tagline_1200.co.uk.png",
-    "label": "Black wordmark with tagline and website",
-    "width": 1200,
-    "height": 320,
-    "heading": "Wordmarks with transparent backgrounds",
-    "artworkIds": [
-      "00a2e8a0-64c6-81b1-9d57-cb86d9f9a48d"
-    ]
-  },
-  {
-    "image": "DS_Logo_Black_Transparent_With_Tagline_1200.png",
-    "label": "Black wordmark with tagline",
-    "width": 1200,
-    "height": 320,
-    "artworkIds": [
-      "0bfea80d-48f4-8423-9f53-2357a1370578"
-    ]
-  },
-  {
-    "image": "DS_Logo_Black_Transparent_Without_Tagline_1200.co.uk.png",
-    "label": "Black wordmark without tagline · with website",
-    "width": 1200,
-    "height": 320,
-    "artworkIds": [
-      "fa39612a-362c-847e-8c01-4227ef6d3a99"
-    ]
-  },
-  {
-    "image": "DS_Logo_Black_Transparent_Without_Tagline_1200.png",
-    "label": "Black wordmark without tagline",
-    "width": 1200,
-    "height": 320,
-    "artworkIds": [
-      "f001b8ad-aeb0-8c11-930d-583fd2446087"
-    ]
-  },
-  {
-    "image": "DS_Logo_White_Transparent_With_Tagline_1200.co.uk.png",
-    "label": "White wordmark with tagline and website",
-    "width": 1200,
-    "height": 320,
-    "artworkIds": [
-      "54b68343-b8ce-89f9-8231-d67a961e23f5"
-    ]
-  },
-  {
-    "image": "DS_Logo_White_Transparent_With_Tagline_1200.png",
-    "label": "White wordmark with tagline",
-    "width": 1200,
-    "height": 320,
-    "artworkIds": [
-      "a7fc0a6b-ffc1-8ce9-bd19-df191047f76e"
-    ]
-  },
-  {
-    "image": "DS_Logo_White_Transparent_Without_Tagline_1200.co.uk.png",
-    "label": "White wordmark without tagline · with website",
-    "width": 1200,
-    "height": 320,
-    "artworkIds": [
-      "59bda52d-0c0a-8e7b-a2cd-4e6ddbd52cd3"
-    ]
-  },
-  {
-    "image": "DS_Logo_White_Transparent_Without_Tagline_1200.png",
-    "label": "White wordmark without tagline",
-    "width": 1200,
-    "height": 320,
-    "artworkIds": [
-      "16a7a069-3adc-876b-8406-e737c4032a87"
-    ]
-  },
-  {
-    "image": "DS_Logo_Black_on_White_With_Tagline_1200.png",
-    "label": "Black wordmark on white with tagline",
-    "width": 1200,
-    "height": 320,
-    "heading": "Wordmarks with solid backgrounds",
-    "artworkIds": [
-      "37558420-e648-8dd6-942f-f7a2a2741bad"
-    ]
-  },
-  {
-    "image": "DS_Logo_Black_on_White_Without_Tagline_1200.png",
-    "label": "Black wordmark on white without tagline",
-    "width": 1200,
-    "height": 320,
-    "artworkIds": [
-      "47b03178-6f9c-8830-a479-44557029c162"
-    ]
-  },
-  {
-    "image": "DS_Logo_White_on_Black_With_Tagline_1200.png",
-    "label": "White wordmark on black with tagline",
-    "width": 1200,
-    "height": 320,
-    "artworkIds": [
-      "b03c6138-c864-8f73-ae98-ae678eed3d45"
-    ]
-  },
-  {
-    "image": "DS_Logo_White_on_Black_Without_Tagline_1200.png",
-    "label": "White wordmark on black without tagline",
-    "width": 1200,
-    "height": 320,
-    "artworkIds": [
-      "f299a351-86e8-8e3c-a0ec-308351d34713"
-    ]
-  },
-  {
-    "image": "DS_Monogram_Logo_White_Transparent_With_Tagline.png",
-    "label": "White monogram with tagline",
-    "width": 800,
-    "height": 800,
-    "heading": "Monograms with transparent backgrounds",
-    "artworkIds": [
-      "72a538f4-c32d-80f2-bbde-132393ca18c2"
-    ]
-  },
-  {
-    "image": "DS_Monogram_Logo_White_Transparent_Without_Tagline.png",
-    "label": "White monogram without tagline",
-    "width": 800,
-    "height": 800,
-    "artworkIds": [
-      "58d2aa20-69e5-89a0-a377-7297b98fd4d7"
-    ]
-  },
-  {
-    "image": "DS_Monogram_Logo_Black_Transparent_With_Tagline.png",
-    "label": "Black monogram with tagline",
-    "width": 800,
-    "height": 800,
-    "artworkIds": [
-      "2941e324-c355-8682-ab71-534c60aac614"
-    ]
-  },
-  {
-    "image": "DS_Monogram_Logo_Black_Transparent_Without_Tagline.png",
-    "label": "Black monogram without tagline",
-    "width": 800,
-    "height": 800,
-    "artworkIds": [
-      "9711037c-0b16-80b8-916a-ed072cfb4b6d"
-    ]
-  },
-  {
-    "image": "DS_Monogram_Logo_White_on_Black_With_Tagline.png",
-    "label": "White monogram on black with tagline",
-    "width": 800,
-    "height": 800,
-    "heading": "Monograms with solid backgrounds",
-    "artworkIds": [
-      "a8f8db3c-c3f8-80f7-b93d-3425e04eae0b"
-    ]
-  },
-  {
-    "image": "DS_Monogram_Logo_White_on_Black_Without_Tagline.png",
-    "label": "White monogram on black without tagline",
-    "width": 800,
-    "height": 800,
-    "artworkIds": [
-      "ca4e7252-f682-898b-b303-c0ae7dfc6998"
-    ]
-  },
-  {
-    "image": "DS_Monogram_Logo_Black_on_White_With_Tagline.png",
-    "label": "Black monogram on white with tagline",
-    "width": 800,
-    "height": 800,
-    "artworkIds": [
-      "e104d5ff-72a8-8e4e-8c50-9c4b901f7690"
-    ]
-  },
-  {
-    "image": "DS_Monogram_Logo_Black_on_White_Without_Tagline.png",
-    "label": "Black monogram on white without tagline",
-    "width": 800,
-    "height": 800,
-    "artworkIds": [
-      "17f8ce53-d70a-814c-85d5-7baa559c6e34"
-    ]
-  },
-  {
-    "image": "DS_DigitalShamans_Logo_Update_Symbol_Colour_downsized500_transp.png",
-    "label": "Colour mark with a transparent background",
-    "width": 500,
-    "height": 500,
-    "heading": "Colour logo with a transparent background",
-    "artworkIds": [
-      "a96d4525-5b69-8f81-8bf5-d8ac5d11ba98"
-    ]
-  },
-  {
-    "image": "DS_DigitalShamans_Logo_Update_Symbol_Colour_25-03-21_Plan_de_travail_2_downsized500.png",
-    "label": "Portrait colour mark",
-    "width": 250,
-    "height": 500,
-    "heading": "Colour logos with solid backgrounds",
-    "artworkIds": [
-      "a73ae05a-8f9c-8df9-8ecf-4ab2903dae01"
-    ]
-  },
-  {
-    "image": "DS_DigitalShamans_Logo_Update_Symbol_Colour_downsized500_artstation.png",
-    "label": "ArtStation colour mark",
-    "width": 500,
-    "height": 500,
-    "artworkIds": [
-      "c8230625-3253-8bc4-8524-fd3c070d4aa8"
-    ]
-  },
-  {
-    "image": "DS_DigitalShamans_Logo_Update_Symbol_Colour_downsized500_black.png",
-    "label": "Colour mark on black",
-    "width": 500,
-    "height": 500,
-    "artworkIds": [
-      "88ac8484-09da-87d6-af30-150165e0423c"
-    ]
-  },
-  {
-    "image": "DS_DigitalShamans_Logo_Update_Symbol_Colour_downsized500_simple.png",
-    "label": "Simplified colour mark",
-    "width": 500,
-    "height": 500,
-    "artworkIds": [
-      "0f60804e-4d29-8e98-8ed6-ae62896725ec"
-    ]
-  },
-  {
-    "image": "artstation-favicon-transp.png",
-    "label": "ArtStation favicon",
-    "width": 180,
-    "height": 180,
-    "heading": "Favicons",
-    "artworkIds": [
-      "5e36a978-823d-810a-b6ec-90c421ceca51"
-    ]
-  },
-  {
-    "image": "artstation-favicon-transp-mascot.png",
-    "label": "Mascot favicon",
-    "width": 500,
-    "height": 500,
-    "artworkIds": [
-      "38866513-8af8-89ea-b40e-eab9eb842d17"
-    ]
-  },
-  {
-    "image": "tumblr_ni9z9feMoK1rnvjjco1_1280.jpg",
-    "label": "Favicon reference image",
-    "width": 1280,
-    "height": 1412,
-    "artworkIds": [
-      "b4869c3e-41ed-8883-b201-60ef2b6dce10"
-    ]
-  }
-]
+  "description": "Digital Shamans logos and favicons in their original formats.",
+  "themes": [
+    "Brand Identity"
+  ],
+  "tags": [
+    "Wordmarks",
+    "Favicons",
+    "Colour Palettes"
+  ]
+}

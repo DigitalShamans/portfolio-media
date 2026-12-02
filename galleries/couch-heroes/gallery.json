@@ -1,74 +1,124 @@
-[
-  {
-    "image": "Couch_Heroes_Enviro_01.jpg",
-    "artworkIds": [
-      "ac39dd2f-4333-8221-bb24-7c6b8b594ce7"
-    ]
+{
+  "schemaVersion": 1,
+  "galleryId": "445d383f-7382-5064-a550-60e3510aee40",
+  "slug": "couch-heroes",
+  "items": [
+    {
+      "image": "Couch_Heroes_Enviro_01.jpg",
+      "artworkIds": [
+        "ac39dd2f-4333-8221-bb24-7c6b8b594ce7"
+      ]
+    },
+    {
+      "image": "Couch_Heroes_Enviro_02.jpg",
+      "artworkIds": [
+        "d6e69b94-67d4-86aa-847c-98176ad53762"
+      ]
+    },
+    {
+      "image": "Couch_Heroes_Enviro_03.jpg",
+      "artworkIds": [
+        "e85298d1-1dd7-814f-9f89-184ae759b9f9"
+      ]
+    },
+    {
+      "image": "Couch_Heroes_Enviro_04.jpg",
+      "artworkIds": [
+        "ff8b2c7a-3c2f-8c98-8a67-490fa7ee2de9"
+      ]
+    },
+    {
+      "image": "Couch_Heroes_Enviro_05.jpg",
+      "artworkIds": [
+        "d97c3401-ca46-84c5-a204-e10979b6a124"
+      ]
+    },
+    {
+      "image": "Couch_Heroes_Enviro_06.jpg",
+      "artworkIds": [
+        "772b3345-4bc2-8c74-aef9-ab160ffb88e0"
+      ]
+    },
+    {
+      "image": "Couch_Heroes_Enviro_07.jpg",
+      "artworkIds": [
+        "1b08792f-9933-8dcd-9d1a-233a98848303"
+      ]
+    },
+    {
+      "image": "Couch_Heroes_Enviro_08.jpg",
+      "artworkIds": [
+        "008d4679-5ae3-88db-9140-19c9f4911cc1"
+      ]
+    },
+    {
+      "image": "Couch_Heroes_Enviro_09.jpg",
+      "artworkIds": [
+        "8aa9a623-70dc-8fb6-8bd9-04951f3ddb4f"
+      ]
+    },
+    {
+      "image": "Couch_Heroes_Enviro_10.jpg",
+      "artworkIds": [
+        "02025798-eb5e-8117-a57f-cd8cc93c1989"
+      ]
+    },
+    {
+      "image": "Couch_Heroes_Enviro_11.jpg",
+      "artworkIds": [
+        "1fcfbced-0989-868f-bb74-d971d5157969"
+      ]
+    },
+    {
+      "image": "Couch_Heroes_Enviro_12.jpg",
+      "artworkIds": [
+        "41a398e4-4781-8d84-8722-854e438ce8a3"
+      ]
+    }
+  ],
+  "title": "Couch Heroes - Environment Art",
+  "fieldOrigins": {
+    "title": {
+      "source": "manual",
+      "modifiedAt": "2026-12-02T15:10:32Z"
+    },
+    "description": {
+      "source": "manual",
+      "modifiedAt": "2026-12-02T15:10:32Z"
+    },
+    "themes": {
+      "source": "visual",
+      "modifiedAt": "2026-12-02T15:10:32Z",
+      "reference": "/galleries/couch-heroes/"
+    },
+    "artStyle": {
+      "source": "visual",
+      "modifiedAt": "2026-12-02T15:10:32Z",
+      "reference": "/galleries/couch-heroes/"
+    },
+    "tags": {
+      "source": "visual",
+      "modifiedAt": "2026-12-02T15:10:32Z",
+      "reference": "/galleries/couch-heroes/"
+    },
+    "services": {
+      "source": "record",
+      "modifiedAt": "2026-12-02T15:10:32Z",
+      "reference": "/galleries/couch-heroes/"
+    }
   },
-  {
-    "image": "Couch_Heroes_Enviro_02.jpg",
-    "artworkIds": [
-      "d6e69b94-67d4-86aa-847c-98176ad53762"
-    ]
-  },
-  {
-    "image": "Couch_Heroes_Enviro_03.jpg",
-    "artworkIds": [
-      "e85298d1-1dd7-814f-9f89-184ae759b9f9"
-    ]
-  },
-  {
-    "image": "Couch_Heroes_Enviro_04.jpg",
-    "artworkIds": [
-      "ff8b2c7a-3c2f-8c98-8a67-490fa7ee2de9"
-    ]
-  },
-  {
-    "image": "Couch_Heroes_Enviro_05.jpg",
-    "artworkIds": [
-      "d97c3401-ca46-84c5-a204-e10979b6a124"
-    ]
-  },
-  {
-    "image": "Couch_Heroes_Enviro_06.jpg",
-    "artworkIds": [
-      "772b3345-4bc2-8c74-aef9-ab160ffb88e0"
-    ]
-  },
-  {
-    "image": "Couch_Heroes_Enviro_07.jpg",
-    "artworkIds": [
-      "1b08792f-9933-8dcd-9d1a-233a98848303"
-    ]
-  },
-  {
-    "image": "Couch_Heroes_Enviro_08.jpg",
-    "artworkIds": [
-      "008d4679-5ae3-88db-9140-19c9f4911cc1"
-    ]
-  },
-  {
-    "image": "Couch_Heroes_Enviro_09.jpg",
-    "artworkIds": [
-      "8aa9a623-70dc-8fb6-8bd9-04951f3ddb4f"
-    ]
-  },
-  {
-    "image": "Couch_Heroes_Enviro_10.jpg",
-    "artworkIds": [
-      "02025798-eb5e-8117-a57f-cd8cc93c1989"
-    ]
-  },
-  {
-    "image": "Couch_Heroes_Enviro_11.jpg",
-    "artworkIds": [
-      "1fcfbced-0989-868f-bb74-d971d5157969"
-    ]
-  },
-  {
-    "image": "Couch_Heroes_Enviro_12.jpg",
-    "artworkIds": [
-      "41a398e4-4781-8d84-8722-854e438ce8a3"
-    ]
-  }
-]
+  "description": "Environment art for Couch Heroes.",
+  "themes": [
+    "Fantasy",
+    "Woodland"
+  ],
+  "artStyle": "Stylised",
+  "tags": [
+    "Stone Buildings",
+    "Courtyards",
+    "Caves"
+  ],
+  "services": [
+    "Environment Art"
+  ]
+}

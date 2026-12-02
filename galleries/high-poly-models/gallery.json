@@ -1,164 +1,200 @@
-[
-  {
-    "image": "the-digital-shaman-artur-perzyna-two-armchairs-and-table.jpg",
-    "artworkIds": [
-      "702ee0ce-4675-8241-b860-01299e2c42fc"
-    ]
+{
+  "schemaVersion": 1,
+  "galleryId": "d8bc579d-33a5-5b27-be2f-359c19b564e8",
+  "slug": "high-poly-models",
+  "items": [
+    {
+      "image": "the-digital-shaman-artur-perzyna-two-armchairs-and-table.jpg",
+      "artworkIds": [
+        "702ee0ce-4675-8241-b860-01299e2c42fc"
+      ]
+    },
+    {
+      "image": "the-digital-shaman-artur-perzyna-chandeliers.jpg",
+      "artworkIds": [
+        "1a9173c2-94e0-8edc-9719-a80a1ac56fd0"
+      ]
+    },
+    {
+      "image": "the-digital-shaman-numinatic-castle-gear-1-e435cc2b-61ym.jpg",
+      "artworkIds": [
+        "d7bf950f-a9ff-8996-a9c7-cfd04246afa6"
+      ]
+    },
+    {
+      "image": "the-digital-shaman-numinatic-castle-gear-1-2ab34797-f0hs.jpg",
+      "artworkIds": [
+        "33dc1b9b-f503-8911-a741-1d132ae832df"
+      ]
+    },
+    {
+      "image": "the-digital-shaman-reka.jpg",
+      "artworkIds": [
+        "976aaa82-b61b-8381-803e-702a772c8565"
+      ]
+    },
+    {
+      "image": "the-digital-shaman-artur-perzyna-mech-daisy1.jpg",
+      "artworkIds": [
+        "dbc2e4f7-1b9a-8a46-8ad2-903f73ee08df"
+      ]
+    },
+    {
+      "image": "the-digital-shaman-artur-perzyna-mech-daisy2.jpg",
+      "artworkIds": [
+        "860e9d60-8b9d-8597-916b-dbeddf9045a9"
+      ]
+    },
+    {
+      "image": "the-digital-shaman-artur-perzyna-mech-daisy3.jpg",
+      "artworkIds": [
+        "af2db09f-4e46-898b-b6ba-bc3b42fcc977"
+      ]
+    },
+    {
+      "image": "the-digital-shaman-numinatic-porsche-carrera-gt-e-1-fa087813-myxn.jpg",
+      "artworkIds": [
+        "a59c870f-6f09-8a8c-9535-77c001378d1f"
+      ]
+    },
+    {
+      "image": "the-digital-shaman-numinatic-lego-car-wire-1-9aa175e3-57p1.jpg",
+      "artworkIds": [
+        "2fda874e-260c-896c-bfa2-7072eb6a13a8"
+      ]
+    },
+    {
+      "image": "the-digital-shaman-archivis-furnitures-presentation-ue4-27-001.jpg",
+      "artworkIds": [
+        "df363c20-bba6-8fdf-b4e1-64097797f0dc"
+      ]
+    },
+    {
+      "image": "the-digital-shaman-archivis-furnitures-presentation-ue4-27-002.jpg",
+      "artworkIds": [
+        "a1a16dbd-da3a-8f1b-92cb-a9cbc5c9a546"
+      ]
+    },
+    {
+      "image": "the-digital-shaman-archivis-furnitures-presentation-ue4-27-007.jpg",
+      "artworkIds": [
+        "77bf043e-497c-80c7-83e3-bf70dd6e51f2"
+      ]
+    },
+    {
+      "image": "the-digital-shaman-archivis-furnitures-presentation-ue4-27-004.jpg",
+      "artworkIds": [
+        "847f3e1b-9f6b-82b1-8c5e-e049ad9942ab"
+      ]
+    },
+    {
+      "image": "the-digital-shaman-set-021.jpg",
+      "artworkIds": [
+        "8c0a96d7-f1d0-86d2-ad47-3805f1a74342"
+      ]
+    },
+    {
+      "image": "the-digital-shaman-set-022.jpg",
+      "artworkIds": [
+        "d3b2f43d-919b-8036-93fd-cf738c030ae0"
+      ]
+    },
+    {
+      "image": "the-digital-shaman-set-011.jpg",
+      "artworkIds": [
+        "d895d0fc-ff15-8bb2-a6be-4b4a6886fd8b"
+      ]
+    },
+    {
+      "image": "the-digital-shaman-amxx-009-003.jpg",
+      "artworkIds": [
+        "ab5d41cc-0410-88fe-866b-78625953bb96"
+      ]
+    },
+    {
+      "image": "the-digital-shaman-amxx-020-00.jpg",
+      "artworkIds": [
+        "1b5715de-9725-8254-baac-5f41a43523d2"
+      ]
+    },
+    {
+      "image": "the-digital-shaman-amxx-018-01.jpg",
+      "artworkIds": [
+        "34de5e52-cb28-81f4-b03c-7c40b2a78077"
+      ]
+    },
+    {
+      "image": "the-digital-shaman-amxx-018-02.jpg",
+      "artworkIds": [
+        "83f87360-295e-8c19-b6e7-b3676a77228f"
+      ]
+    },
+    {
+      "image": "the-digital-shaman-amxx-020-05.jpg",
+      "artworkIds": [
+        "d9a1a4ad-b390-86c0-8d8b-374047730588"
+      ]
+    },
+    {
+      "image": "the-digital-shaman-amxx-020-01.jpg",
+      "artworkIds": [
+        "3bda1c34-8347-8e21-9bc2-0c5287bf0f9c"
+      ]
+    },
+    {
+      "image": "the-digital-shaman-22-set-noui.jpg",
+      "artworkIds": [
+        "39eb96b4-9635-86b1-9568-aba39dbb78e2"
+      ]
+    },
+    {
+      "image": "the-digital-shaman-009.jpg",
+      "artworkIds": [
+        "058b7f6f-ac1c-89c0-b446-3f086cdbd17d"
+      ]
+    },
+    {
+      "image": "the-digital-shaman-009-64719152.jpg",
+      "artworkIds": [
+        "5f43d140-49bd-8a9a-8b86-6c453c123fdb"
+      ]
+    },
+    {
+      "image": "the-digital-shaman-amxx-009-001.jpg",
+      "artworkIds": [
+        "cea4fb70-4274-84b4-a21b-567415d384ce"
+      ]
+    }
+  ],
+  "title": "High-Poly Models",
+  "fieldOrigins": {
+    "title": {
+      "source": "manual",
+      "modifiedAt": "2026-12-02T15:10:32Z"
+    },
+    "description": {
+      "source": "manual",
+      "modifiedAt": "2026-12-02T15:10:32Z"
+    },
+    "themes": {
+      "source": "visual",
+      "modifiedAt": "2026-12-02T15:10:32Z",
+      "reference": "/galleries/high-poly-models/"
+    },
+    "tags": {
+      "source": "visual",
+      "modifiedAt": "2026-12-02T15:10:32Z",
+      "reference": "/galleries/high-poly-models/"
+    }
   },
-  {
-    "image": "the-digital-shaman-artur-perzyna-chandeliers.jpg",
-    "artworkIds": [
-      "1a9173c2-94e0-8edc-9719-a80a1ac56fd0"
-    ]
-  },
-  {
-    "image": "the-digital-shaman-numinatic-castle-gear-1-e435cc2b-61ym.jpg",
-    "artworkIds": [
-      "d7bf950f-a9ff-8996-a9c7-cfd04246afa6"
-    ]
-  },
-  {
-    "image": "the-digital-shaman-numinatic-castle-gear-1-2ab34797-f0hs.jpg",
-    "artworkIds": [
-      "33dc1b9b-f503-8911-a741-1d132ae832df"
-    ]
-  },
-  {
-    "image": "the-digital-shaman-reka.jpg",
-    "artworkIds": [
-      "976aaa82-b61b-8381-803e-702a772c8565"
-    ]
-  },
-  {
-    "image": "the-digital-shaman-artur-perzyna-mech-daisy1.jpg",
-    "artworkIds": [
-      "dbc2e4f7-1b9a-8a46-8ad2-903f73ee08df"
-    ]
-  },
-  {
-    "image": "the-digital-shaman-artur-perzyna-mech-daisy2.jpg",
-    "artworkIds": [
-      "860e9d60-8b9d-8597-916b-dbeddf9045a9"
-    ]
-  },
-  {
-    "image": "the-digital-shaman-artur-perzyna-mech-daisy3.jpg",
-    "artworkIds": [
-      "af2db09f-4e46-898b-b6ba-bc3b42fcc977"
-    ]
-  },
-  {
-    "image": "the-digital-shaman-numinatic-porsche-carrera-gt-e-1-fa087813-myxn.jpg",
-    "artworkIds": [
-      "a59c870f-6f09-8a8c-9535-77c001378d1f"
-    ]
-  },
-  {
-    "image": "the-digital-shaman-numinatic-lego-car-wire-1-9aa175e3-57p1.jpg",
-    "artworkIds": [
-      "2fda874e-260c-896c-bfa2-7072eb6a13a8"
-    ]
-  },
-  {
-    "image": "the-digital-shaman-archivis-furnitures-presentation-ue4-27-001.jpg",
-    "artworkIds": [
-      "df363c20-bba6-8fdf-b4e1-64097797f0dc"
-    ]
-  },
-  {
-    "image": "the-digital-shaman-archivis-furnitures-presentation-ue4-27-002.jpg",
-    "artworkIds": [
-      "a1a16dbd-da3a-8f1b-92cb-a9cbc5c9a546"
-    ]
-  },
-  {
-    "image": "the-digital-shaman-archivis-furnitures-presentation-ue4-27-007.jpg",
-    "artworkIds": [
-      "77bf043e-497c-80c7-83e3-bf70dd6e51f2"
-    ]
-  },
-  {
-    "image": "the-digital-shaman-archivis-furnitures-presentation-ue4-27-004.jpg",
-    "artworkIds": [
-      "847f3e1b-9f6b-82b1-8c5e-e049ad9942ab"
-    ]
-  },
-  {
-    "image": "the-digital-shaman-set-021.jpg",
-    "artworkIds": [
-      "8c0a96d7-f1d0-86d2-ad47-3805f1a74342"
-    ]
-  },
-  {
-    "image": "the-digital-shaman-set-022.jpg",
-    "artworkIds": [
-      "d3b2f43d-919b-8036-93fd-cf738c030ae0"
-    ]
-  },
-  {
-    "image": "the-digital-shaman-set-011.jpg",
-    "artworkIds": [
-      "d895d0fc-ff15-8bb2-a6be-4b4a6886fd8b"
-    ]
-  },
-  {
-    "image": "the-digital-shaman-amxx-009-003.jpg",
-    "artworkIds": [
-      "ab5d41cc-0410-88fe-866b-78625953bb96"
-    ]
-  },
-  {
-    "image": "the-digital-shaman-amxx-020-00.jpg",
-    "artworkIds": [
-      "1b5715de-9725-8254-baac-5f41a43523d2"
-    ]
-  },
-  {
-    "image": "the-digital-shaman-amxx-018-01.jpg",
-    "artworkIds": [
-      "34de5e52-cb28-81f4-b03c-7c40b2a78077"
-    ]
-  },
-  {
-    "image": "the-digital-shaman-amxx-018-02.jpg",
-    "artworkIds": [
-      "83f87360-295e-8c19-b6e7-b3676a77228f"
-    ]
-  },
-  {
-    "image": "the-digital-shaman-amxx-020-05.jpg",
-    "artworkIds": [
-      "d9a1a4ad-b390-86c0-8d8b-374047730588"
-    ]
-  },
-  {
-    "image": "the-digital-shaman-amxx-020-01.jpg",
-    "artworkIds": [
-      "3bda1c34-8347-8e21-9bc2-0c5287bf0f9c"
-    ]
-  },
-  {
-    "image": "the-digital-shaman-22-set-noui.jpg",
-    "artworkIds": [
-      "39eb96b4-9635-86b1-9568-aba39dbb78e2"
-    ]
-  },
-  {
-    "image": "the-digital-shaman-009.jpg",
-    "artworkIds": [
-      "058b7f6f-ac1c-89c0-b446-3f086cdbd17d"
-    ]
-  },
-  {
-    "image": "the-digital-shaman-009-64719152.jpg",
-    "artworkIds": [
-      "5f43d140-49bd-8a9a-8b86-6c453c123fdb"
-    ]
-  },
-  {
-    "image": "the-digital-shaman-amxx-009-001.jpg",
-    "artworkIds": [
-      "cea4fb70-4274-84b4-a21b-567415d384ce"
-    ]
-  }
-]
+  "description": "TTT",
+  "themes": [
+    "Interior Design",
+    "Machines"
+  ],
+  "tags": [
+    "Furniture",
+    "Mechs",
+    "3D Models"
+  ]
+}

@@ -1,140 +1,182 @@
-[
-  {
-    "image": "digital-shamans-cessna206-painter03-impr06-4k.jpg",
-    "artworkIds": [
-      "9e9270ab-a5f7-8572-8b24-e05dd5d5a6a1"
-    ]
+{
+  "schemaVersion": 1,
+  "galleryId": "5200f07b-9dd5-5a9e-9673-789f846fb4d5",
+  "slug": "vehicles-aircrafts",
+  "items": [
+    {
+      "image": "digital-shamans-cessna206-painter03-impr06-4k.jpg",
+      "artworkIds": [
+        "9e9270ab-a5f7-8572-8b24-e05dd5d5a6a1"
+      ]
+    },
+    {
+      "image": "digital-shamans-cessna206-painter07m-impr05m-4k.jpg",
+      "artworkIds": [
+        "90ed1c42-a328-8407-ad22-c4e579751ef8"
+      ]
+    },
+    {
+      "image": "digital-shamans-cessna206-final-interior1-impr03-4k.jpg",
+      "artworkIds": [
+        "4e6bcf07-2306-8691-9a22-dbbcdb47fb37"
+      ]
+    },
+    {
+      "image": "digital-shamans-cessna206-painter08-impr02-4k.jpg",
+      "artworkIds": [
+        "36c0f9ff-74d8-8e49-90b7-660351016201"
+      ]
+    },
+    {
+      "image": "digital-shamans-cessna206-painter10b-impr01.jpg",
+      "artworkIds": [
+        "eb0ae600-cab0-821b-8d11-c02b72a0c261"
+      ]
+    },
+    {
+      "image": "digital-shamans-sketchfab-cessna340-landed-01.jpg",
+      "artworkIds": [
+        "7e38c371-965d-89e7-8596-37a30c1be4d9"
+      ]
+    },
+    {
+      "image": "digital-shamans-sketchfab-cessna340-01.jpg",
+      "artworkIds": [
+        "66cf1d92-b3d7-833f-bf8a-984ad3d037d3"
+      ]
+    },
+    {
+      "image": "digital-shamans-sketchfab-cessna340-02c.jpg",
+      "artworkIds": [
+        "364207e4-38b5-8f40-b7f6-12507d3da1bc"
+      ]
+    },
+    {
+      "image": "digital-shamans-artur-perzyna-final-interior-whole1-wire.jpg",
+      "artworkIds": [
+        "6ef120bc-fff0-8f71-bbbc-0636ace4117a"
+      ]
+    },
+    {
+      "image": "digital-shamans-artur-perzyna-final-interior-whole2.jpg",
+      "artworkIds": [
+        "2c936de0-6ffc-87f7-8d0b-f014c8bad4bf"
+      ]
+    },
+    {
+      "image": "digital-shamans-artur-perzyna-final-interior2-wire-impr.jpg",
+      "artworkIds": [
+        "20647eb1-cda4-8ffa-aeb5-49a9580bd0ff"
+      ]
+    },
+    {
+      "image": "digital-shamans-artur-perzyna-final-interior6-impr.jpg",
+      "artworkIds": [
+        "c8509ce1-1430-8946-9df4-41398ee2c777"
+      ]
+    },
+    {
+      "image": "digital-shamans-artur-perzyna-final-interior8-impr.jpg",
+      "artworkIds": [
+        "ab4e0efb-a9d7-8913-9ccb-5572f7ec6ea2"
+      ]
+    },
+    {
+      "image": "digital-shamans-artur-perzyna-final-interior9-impr.jpg",
+      "artworkIds": [
+        "c3589071-c5d1-848c-bffc-7e0a06ab4ce9"
+      ]
+    },
+    {
+      "image": "digital-shamans-artur-perzyna-final5-impr.jpg",
+      "artworkIds": [
+        "f32be67d-8736-8cae-8551-dcabe738186e"
+      ]
+    },
+    {
+      "image": "digital-shamans-artur-perzyna-final4-impr2.jpg",
+      "artworkIds": [
+        "47d83f71-95ad-8a50-9071-c5de5b61d90b"
+      ]
+    },
+    {
+      "image": "digital-shamans-artur-perzyna-unity-scr21-impr02-4k.jpg",
+      "artworkIds": [
+        "0a9dc1c8-12d1-8599-9ff9-b2f7568d2422"
+      ]
+    },
+    {
+      "image": "digital-shamans-artur-perzyna-unity-scr20-impr02-4k.jpg",
+      "artworkIds": [
+        "392f2b30-cb32-80cd-8d74-07afbb72e79f"
+      ]
+    },
+    {
+      "image": "digital-shamans-artur-perzyna-unity-scr23m-impr.jpg",
+      "artworkIds": [
+        "6dfd49b3-3877-8f37-a2c3-d07f9aa2b755"
+      ]
+    },
+    {
+      "image": "digital-shamans-artur-perzyna-cockpit-01-impr-02-4k.jpg",
+      "artworkIds": [
+        "885de195-b005-8823-a674-2114a8a98d22"
+      ]
+    },
+    {
+      "image": "digital-shamans-chinook-vfx-01-impr04.jpg",
+      "artworkIds": [
+        "d8945f44-617c-86d5-9410-cbbcbbc53321"
+      ]
+    },
+    {
+      "image": "digital-shamans-chinook-vfx-06-impr04.jpg",
+      "artworkIds": [
+        "6dc2972d-e1f7-848f-b23a-9cd537612904"
+      ]
+    },
+    {
+      "image": "digital-shamans-chinook-vfx-07-impr04.jpg",
+      "artworkIds": [
+        "93e79c9b-5042-8eb8-b616-9a76bbb02e10"
+      ]
+    }
+  ],
+  "title": "Vehicles - Aircrafts",
+  "fieldOrigins": {
+    "title": {
+      "source": "manual",
+      "modifiedAt": "2026-12-02T15:10:32Z"
+    },
+    "description": {
+      "source": "manual",
+      "modifiedAt": "2026-12-02T15:10:32Z"
+    },
+    "themes": {
+      "source": "visual",
+      "modifiedAt": "2026-12-02T15:10:32Z",
+      "reference": "/galleries/vehicles-aircrafts/"
+    },
+    "artStyle": {
+      "source": "visual",
+      "modifiedAt": "2026-12-02T15:10:32Z",
+      "reference": "/galleries/vehicles-aircrafts/"
+    },
+    "tags": {
+      "source": "visual",
+      "modifiedAt": "2026-12-02T15:10:32Z",
+      "reference": "/galleries/vehicles-aircrafts/"
+    }
   },
-  {
-    "image": "digital-shamans-cessna206-painter07m-impr05m-4k.jpg",
-    "artworkIds": [
-      "90ed1c42-a328-8407-ad22-c4e579751ef8"
-    ]
-  },
-  {
-    "image": "digital-shamans-cessna206-final-interior1-impr03-4k.jpg",
-    "artworkIds": [
-      "4e6bcf07-2306-8691-9a22-dbbcdb47fb37"
-    ]
-  },
-  {
-    "image": "digital-shamans-cessna206-painter08-impr02-4k.jpg",
-    "artworkIds": [
-      "36c0f9ff-74d8-8e49-90b7-660351016201"
-    ]
-  },
-  {
-    "image": "digital-shamans-cessna206-painter10b-impr01.jpg",
-    "artworkIds": [
-      "eb0ae600-cab0-821b-8d11-c02b72a0c261"
-    ]
-  },
-  {
-    "image": "digital-shamans-sketchfab-cessna340-landed-01.jpg",
-    "artworkIds": [
-      "7e38c371-965d-89e7-8596-37a30c1be4d9"
-    ]
-  },
-  {
-    "image": "digital-shamans-sketchfab-cessna340-01.jpg",
-    "artworkIds": [
-      "66cf1d92-b3d7-833f-bf8a-984ad3d037d3"
-    ]
-  },
-  {
-    "image": "digital-shamans-sketchfab-cessna340-02c.jpg",
-    "artworkIds": [
-      "364207e4-38b5-8f40-b7f6-12507d3da1bc"
-    ]
-  },
-  {
-    "image": "digital-shamans-artur-perzyna-final-interior-whole1-wire.jpg",
-    "artworkIds": [
-      "6ef120bc-fff0-8f71-bbbc-0636ace4117a"
-    ]
-  },
-  {
-    "image": "digital-shamans-artur-perzyna-final-interior-whole2.jpg",
-    "artworkIds": [
-      "2c936de0-6ffc-87f7-8d0b-f014c8bad4bf"
-    ]
-  },
-  {
-    "image": "digital-shamans-artur-perzyna-final-interior2-wire-impr.jpg",
-    "artworkIds": [
-      "20647eb1-cda4-8ffa-aeb5-49a9580bd0ff"
-    ]
-  },
-  {
-    "image": "digital-shamans-artur-perzyna-final-interior6-impr.jpg",
-    "artworkIds": [
-      "c8509ce1-1430-8946-9df4-41398ee2c777"
-    ]
-  },
-  {
-    "image": "digital-shamans-artur-perzyna-final-interior8-impr.jpg",
-    "artworkIds": [
-      "ab4e0efb-a9d7-8913-9ccb-5572f7ec6ea2"
-    ]
-  },
-  {
-    "image": "digital-shamans-artur-perzyna-final-interior9-impr.jpg",
-    "artworkIds": [
-      "c3589071-c5d1-848c-bffc-7e0a06ab4ce9"
-    ]
-  },
-  {
-    "image": "digital-shamans-artur-perzyna-final5-impr.jpg",
-    "artworkIds": [
-      "f32be67d-8736-8cae-8551-dcabe738186e"
-    ]
-  },
-  {
-    "image": "digital-shamans-artur-perzyna-final4-impr2.jpg",
-    "artworkIds": [
-      "47d83f71-95ad-8a50-9071-c5de5b61d90b"
-    ]
-  },
-  {
-    "image": "digital-shamans-artur-perzyna-unity-scr21-impr02-4k.jpg",
-    "artworkIds": [
-      "0a9dc1c8-12d1-8599-9ff9-b2f7568d2422"
-    ]
-  },
-  {
-    "image": "digital-shamans-artur-perzyna-unity-scr20-impr02-4k.jpg",
-    "artworkIds": [
-      "392f2b30-cb32-80cd-8d74-07afbb72e79f"
-    ]
-  },
-  {
-    "image": "digital-shamans-artur-perzyna-unity-scr23m-impr.jpg",
-    "artworkIds": [
-      "6dfd49b3-3877-8f37-a2c3-d07f9aa2b755"
-    ]
-  },
-  {
-    "image": "digital-shamans-artur-perzyna-cockpit-01-impr-02-4k.jpg",
-    "artworkIds": [
-      "885de195-b005-8823-a674-2114a8a98d22"
-    ]
-  },
-  {
-    "image": "digital-shamans-chinook-vfx-01-impr04.jpg",
-    "artworkIds": [
-      "d8945f44-617c-86d5-9410-cbbcbbc53321"
-    ]
-  },
-  {
-    "image": "digital-shamans-chinook-vfx-06-impr04.jpg",
-    "artworkIds": [
-      "6dc2972d-e1f7-848f-b23a-9cd537612904"
-    ]
-  },
-  {
-    "image": "digital-shamans-chinook-vfx-07-impr04.jpg",
-    "artworkIds": [
-      "93e79c9b-5042-8eb8-b616-9a76bbb02e10"
-    ]
-  }
-]
+  "description": "Aircraft models and interiors for Take Off and Phantom: Covert Ops, including the Cessna 206 and 340, Boeing 747-800, and Chinook interior. The gallery includes four interactive 3D models.",
+  "themes": [
+    "Aviation",
+    "Transport"
+  ],
+  "artStyle": "Realistic",
+  "tags": [
+    "Cockpits",
+    "Instrument Panels",
+    "Passenger Cabins"
+  ]
+}

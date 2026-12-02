@@ -1,206 +1,298 @@
-[
-  {
-    "image": "Harbor_Intro_001_4k_Logos.jpg",
-    "artworkIds": [
-      "1a460242-bc58-8b4e-af0c-215a00a18328"
-    ]
+{
+  "schemaVersion": 1,
+  "galleryId": "20c3273b-40fd-5be0-aac7-ab821e2eb3c0",
+  "slug": "hb-harbor",
+  "items": [
+    {
+      "image": "Harbor_Intro_001_4k_Logos.jpg",
+      "artworkIds": [
+        "1a460242-bc58-8b4e-af0c-215a00a18328"
+      ]
+    },
+    {
+      "image": "Harbor_Intro_002_4k_Logos.jpg",
+      "artworkIds": [
+        "febea799-c5ac-88f5-ae47-67f99ac17102"
+      ]
+    },
+    {
+      "image": "Harbor_Intro_003_4k_Logos.jpg",
+      "artworkIds": [
+        "dcf107ae-99d3-8764-871d-a012b930cfaa"
+      ]
+    },
+    {
+      "image": "Harbor_Scene_002_4k_Logos.jpg",
+      "artworkIds": [
+        "e2e5b134-1e21-8fd5-acb7-d8f51b24bea9"
+      ]
+    },
+    {
+      "image": "Harbor_Scene_001_4k_Logos.jpg",
+      "artworkIds": [
+        "bd49e133-8715-8725-96c6-1b3af3845df1"
+      ]
+    },
+    {
+      "image": "Harbor_Scene_012_4k_Logos.jpg",
+      "artworkIds": [
+        "3aa0025d-b754-81ba-bc2f-0d635d3520e8"
+      ]
+    },
+    {
+      "image": "Harbor_Scene_024_4k_Logos.jpg",
+      "artworkIds": [
+        "4de7b9f0-cab7-8863-8675-907dc7e4edfe"
+      ]
+    },
+    {
+      "image": "Harbor_Technical_Wireframe_02_4k_Logos.jpg",
+      "artworkIds": [
+        "0a3fde17-c06d-8525-832c-74f55082fe3d"
+      ]
+    },
+    {
+      "image": "Harbor_Scene_005_4k_Logos.jpg",
+      "artworkIds": [
+        "766c7b71-48b2-83d3-9e6c-3c67cd1ec054"
+      ]
+    },
+    {
+      "image": "Harbor_Technical_Colliders_01_4k_Logos.jpg",
+      "artworkIds": [
+        "1159ca48-859a-8333-9360-582b180f3613"
+      ]
+    },
+    {
+      "image": "Harbor_Technical_LightProbes_02_4k_Logos.jpg",
+      "artworkIds": [
+        "f8155333-a68e-8a25-acfb-5b2ba4741428"
+      ]
+    },
+    {
+      "image": "Harbor_Scene_009_4k_Logos.jpg",
+      "artworkIds": [
+        "97087166-78fa-8bff-8372-9c6c85bfd7fe"
+      ]
+    },
+    {
+      "image": "Harbor_Scene_037_4k_Logos.jpg",
+      "artworkIds": [
+        "0ab03f67-7322-8789-ad75-81413fd7596e"
+      ]
+    },
+    {
+      "image": "Harbor_Scene_033_4k_Logos.jpg",
+      "artworkIds": [
+        "31d4d312-0e51-8115-a859-537de40096b6"
+      ]
+    },
+    {
+      "image": "Harbor_Technical_Wireframe_03_4k_Logos.jpg",
+      "artworkIds": [
+        "95fb3d75-3f51-8289-97d8-be92a2f92d3c"
+      ]
+    },
+    {
+      "image": "Harbor_Scene_036_4k_Logos.jpg",
+      "artworkIds": [
+        "a4d126eb-3bb5-8510-b4cd-5b995755ce5a"
+      ]
+    },
+    {
+      "image": "Harbor_Scene_006_4k_Logos.jpg",
+      "compare": "Harbor_Scene_010_4k_Logos.jpg",
+      "artworkIds": [
+        "b9b753db-3e47-8ea7-a62b-b7dc0da69e11",
+        "a4d19b0e-264e-852d-afcf-3e4ca73a48a1"
+      ]
+    },
+    {
+      "image": "Harbor_Scene_004_4k_Logos.jpg",
+      "artworkIds": [
+        "6966ae55-1428-8b37-8aea-4900afbeabf9"
+      ]
+    },
+    {
+      "image": "Harbor_Scene_025_4k_Logos.jpg",
+      "artworkIds": [
+        "fea52460-68f4-844b-a79b-e262876550ad"
+      ]
+    },
+    {
+      "image": "Harbor_Technical_Colliders_02_4k_Logos.jpg",
+      "artworkIds": [
+        "eec505e9-51fa-8d27-8a7e-635880e71937"
+      ]
+    },
+    {
+      "image": "Harbor_Technical_Bakery_01_4k_Logos.jpg",
+      "artworkIds": [
+        "2992fbe5-aea9-8b68-9de9-49809972137e"
+      ]
+    },
+    {
+      "image": "Harbor_Scene_013_4k_Logos.jpg",
+      "artworkIds": [
+        "178830be-bf6e-81fd-b617-fd8cfd4a6def"
+      ]
+    },
+    {
+      "image": "Harbor_Scene_026_4k_Logos.jpg",
+      "compare": "Harbor_Scene_017_4k_Logos.jpg",
+      "artworkIds": [
+        "75140c56-298f-85be-95e9-8e947198fd0e",
+        "5ce31f3e-b4cf-840b-a3f4-f0bb12824031"
+      ]
+    },
+    {
+      "image": "Harbor_Scene_031_4k_Logos.jpg",
+      "artworkIds": [
+        "87f55e40-2acd-8902-a477-ddd6a6f0d586"
+      ]
+    },
+    {
+      "image": "Harbor_Technical_Wireframe_01_4k_Logos.jpg",
+      "artworkIds": [
+        "8a9a4224-034b-89d4-b9b8-123600525604"
+      ]
+    },
+    {
+      "image": "Harbor_Scene_030_4k_Logos.jpg",
+      "artworkIds": [
+        "9bcda385-11f3-8865-abb7-308b979afb06"
+      ]
+    },
+    {
+      "image": "Harbor_Scene_023_4k_Logos.jpg",
+      "artworkIds": [
+        "4ca6aae2-8bbb-828a-bdb6-e70c5310b425"
+      ]
+    },
+    {
+      "image": "Harbor_Scene_022_4k_Logos.jpg",
+      "artworkIds": [
+        "3dbe6fa7-8614-8de5-ae7b-53189f43caad"
+      ]
+    },
+    {
+      "image": "Harbor_Technical_LightProbes_01_4k_Logos.jpg",
+      "artworkIds": [
+        "e9a52390-0c8d-8ffb-85e6-a6495fdc6cd8"
+      ]
+    },
+    {
+      "image": "Harbor_Scene_007_4k_Logos.jpg",
+      "artworkIds": [
+        "1990b3f2-d3c1-8ce0-bc2d-9a9a84bb13a9"
+      ]
+    },
+    {
+      "image": "Harbor_Scene_038_4k_Logos.jpg",
+      "artworkIds": [
+        "af2579e1-952e-8e91-9ddb-da0d09e8640e"
+      ]
+    },
+    {
+      "image": "Harbor_Scene_032_4k_Logos.jpg",
+      "artworkIds": [
+        "af932a4c-d1ea-820b-b5d6-4b00063a7e44"
+      ]
+    },
+    {
+      "image": "Harbor_Scene_034_4k_Logos.jpg",
+      "compare": "Harbor_Scene_035_4k_Logos.jpg",
+      "artworkIds": [
+        "d79a2f8c-39cc-8d9a-93ba-376b36180496",
+        "0d663126-0850-842a-923e-d2886dfc98ee"
+      ]
+    }
+  ],
+  "title": "Hard Bullet - Harbor",
+  "fieldOrigins": {
+    "title": {
+      "source": "manual",
+      "modifiedAt": "2026-12-02T15:10:32Z"
+    },
+    "description": {
+      "source": "manual",
+      "modifiedAt": "2026-12-02T15:10:32Z"
+    },
+    "themes": {
+      "source": "visual",
+      "modifiedAt": "2026-12-02T15:10:32Z",
+      "reference": "/galleries/hb-harbor/"
+    },
+    "artStyle": {
+      "source": "visual",
+      "modifiedAt": "2026-12-02T15:10:32Z",
+      "reference": "/galleries/hb-harbor/"
+    },
+    "tags": {
+      "source": "visual",
+      "modifiedAt": "2026-12-02T15:10:32Z",
+      "reference": "/galleries/hb-harbor/"
+    },
+    "developer": {
+      "source": "record",
+      "modifiedAt": "2026-12-02T15:10:32Z",
+      "reference": "https://store.steampowered.com/app/1294760/Hard_Bullet/"
+    },
+    "platforms": {
+      "source": "record",
+      "modifiedAt": "2026-12-02T15:10:32Z",
+      "reference": "https://store.steampowered.com/app/1294760/Hard_Bullet/"
+    },
+    "genre": {
+      "source": "record",
+      "modifiedAt": "2026-12-02T15:10:32Z",
+      "reference": "https://store.steampowered.com/app/1294760/Hard_Bullet/"
+    },
+    "externalLinks": {
+      "source": "record",
+      "modifiedAt": "2026-12-02T15:10:32Z",
+      "reference": "https://store.steampowered.com/app/1294760/Hard_Bullet/"
+    },
+    "services": {
+      "source": "record",
+      "modifiedAt": "2026-12-02T15:10:32Z",
+      "reference": "/galleries/hb-harbor/"
+    },
+    "engine": {
+      "source": "record",
+      "modifiedAt": "2026-12-02T15:10:32Z",
+      "reference": "/galleries/hb-harbor/"
+    }
   },
-  {
-    "image": "Harbor_Intro_002_4k_Logos.jpg",
-    "artworkIds": [
-      "febea799-c5ac-88f5-ae47-67f99ac17102"
-    ]
-  },
-  {
-    "image": "Harbor_Intro_003_4k_Logos.jpg",
-    "artworkIds": [
-      "dcf107ae-99d3-8764-871d-a012b930cfaa"
-    ]
-  },
-  {
-    "image": "Harbor_Scene_002_4k_Logos.jpg",
-    "artworkIds": [
-      "e2e5b134-1e21-8fd5-acb7-d8f51b24bea9"
-    ]
-  },
-  {
-    "image": "Harbor_Scene_001_4k_Logos.jpg",
-    "artworkIds": [
-      "bd49e133-8715-8725-96c6-1b3af3845df1"
-    ]
-  },
-  {
-    "image": "Harbor_Scene_012_4k_Logos.jpg",
-    "artworkIds": [
-      "3aa0025d-b754-81ba-bc2f-0d635d3520e8"
-    ]
-  },
-  {
-    "image": "Harbor_Scene_024_4k_Logos.jpg",
-    "artworkIds": [
-      "4de7b9f0-cab7-8863-8675-907dc7e4edfe"
-    ]
-  },
-  {
-    "image": "Harbor_Technical_Wireframe_02_4k_Logos.jpg",
-    "artworkIds": [
-      "0a3fde17-c06d-8525-832c-74f55082fe3d"
-    ]
-  },
-  {
-    "image": "Harbor_Scene_005_4k_Logos.jpg",
-    "artworkIds": [
-      "766c7b71-48b2-83d3-9e6c-3c67cd1ec054"
-    ]
-  },
-  {
-    "image": "Harbor_Technical_Colliders_01_4k_Logos.jpg",
-    "artworkIds": [
-      "1159ca48-859a-8333-9360-582b180f3613"
-    ]
-  },
-  {
-    "image": "Harbor_Technical_LightProbes_02_4k_Logos.jpg",
-    "artworkIds": [
-      "f8155333-a68e-8a25-acfb-5b2ba4741428"
-    ]
-  },
-  {
-    "image": "Harbor_Scene_009_4k_Logos.jpg",
-    "artworkIds": [
-      "97087166-78fa-8bff-8372-9c6c85bfd7fe"
-    ]
-  },
-  {
-    "image": "Harbor_Scene_037_4k_Logos.jpg",
-    "artworkIds": [
-      "0ab03f67-7322-8789-ad75-81413fd7596e"
-    ]
-  },
-  {
-    "image": "Harbor_Scene_033_4k_Logos.jpg",
-    "artworkIds": [
-      "31d4d312-0e51-8115-a859-537de40096b6"
-    ]
-  },
-  {
-    "image": "Harbor_Technical_Wireframe_03_4k_Logos.jpg",
-    "artworkIds": [
-      "95fb3d75-3f51-8289-97d8-be92a2f92d3c"
-    ]
-  },
-  {
-    "image": "Harbor_Scene_036_4k_Logos.jpg",
-    "artworkIds": [
-      "a4d126eb-3bb5-8510-b4cd-5b995755ce5a"
-    ]
-  },
-  {
-    "image": "Harbor_Scene_006_4k_Logos.jpg",
-    "compare": "Harbor_Scene_010_4k_Logos.jpg",
-    "artworkIds": [
-      "b9b753db-3e47-8ea7-a62b-b7dc0da69e11",
-      "a4d19b0e-264e-852d-afcf-3e4ca73a48a1"
-    ]
-  },
-  {
-    "image": "Harbor_Scene_004_4k_Logos.jpg",
-    "artworkIds": [
-      "6966ae55-1428-8b37-8aea-4900afbeabf9"
-    ]
-  },
-  {
-    "image": "Harbor_Scene_025_4k_Logos.jpg",
-    "artworkIds": [
-      "fea52460-68f4-844b-a79b-e262876550ad"
-    ]
-  },
-  {
-    "image": "Harbor_Technical_Colliders_02_4k_Logos.jpg",
-    "artworkIds": [
-      "eec505e9-51fa-8d27-8a7e-635880e71937"
-    ]
-  },
-  {
-    "image": "Harbor_Technical_Bakery_01_4k_Logos.jpg",
-    "artworkIds": [
-      "2992fbe5-aea9-8b68-9de9-49809972137e"
-    ]
-  },
-  {
-    "image": "Harbor_Scene_013_4k_Logos.jpg",
-    "artworkIds": [
-      "178830be-bf6e-81fd-b617-fd8cfd4a6def"
-    ]
-  },
-  {
-    "image": "Harbor_Scene_026_4k_Logos.jpg",
-    "compare": "Harbor_Scene_017_4k_Logos.jpg",
-    "artworkIds": [
-      "75140c56-298f-85be-95e9-8e947198fd0e",
-      "5ce31f3e-b4cf-840b-a3f4-f0bb12824031"
-    ]
-  },
-  {
-    "image": "Harbor_Scene_031_4k_Logos.jpg",
-    "artworkIds": [
-      "87f55e40-2acd-8902-a477-ddd6a6f0d586"
-    ]
-  },
-  {
-    "image": "Harbor_Technical_Wireframe_01_4k_Logos.jpg",
-    "artworkIds": [
-      "8a9a4224-034b-89d4-b9b8-123600525604"
-    ]
-  },
-  {
-    "image": "Harbor_Scene_030_4k_Logos.jpg",
-    "artworkIds": [
-      "9bcda385-11f3-8865-abb7-308b979afb06"
-    ]
-  },
-  {
-    "image": "Harbor_Scene_023_4k_Logos.jpg",
-    "artworkIds": [
-      "4ca6aae2-8bbb-828a-bdb6-e70c5310b425"
-    ]
-  },
-  {
-    "image": "Harbor_Scene_022_4k_Logos.jpg",
-    "artworkIds": [
-      "3dbe6fa7-8614-8de5-ae7b-53189f43caad"
-    ]
-  },
-  {
-    "image": "Harbor_Technical_LightProbes_01_4k_Logos.jpg",
-    "artworkIds": [
-      "e9a52390-0c8d-8ffb-85e6-a6495fdc6cd8"
-    ]
-  },
-  {
-    "image": "Harbor_Scene_007_4k_Logos.jpg",
-    "artworkIds": [
-      "1990b3f2-d3c1-8ce0-bc2d-9a9a84bb13a9"
-    ]
-  },
-  {
-    "image": "Harbor_Scene_038_4k_Logos.jpg",
-    "artworkIds": [
-      "af2579e1-952e-8e91-9ddb-da0d09e8640e"
-    ]
-  },
-  {
-    "image": "Harbor_Scene_032_4k_Logos.jpg",
-    "artworkIds": [
-      "af932a4c-d1ea-820b-b5d6-4b00063a7e44"
-    ]
-  },
-  {
-    "image": "Harbor_Scene_034_4k_Logos.jpg",
-    "compare": "Harbor_Scene_035_4k_Logos.jpg",
-    "artworkIds": [
-      "d79a2f8c-39cc-8d9a-93ba-376b36180496",
-      "0d663126-0850-842a-923e-d2886dfc98ee"
-    ]
-  }
-]
+  "description": "Environment art by Digital Shamans for Hard Bullet's Harbor arena, featured in Artur Perzyna's portfolio. The 4K views show cargo cranes and shipping containers in the container yard at sunset.",
+  "themes": [
+    "Industrial",
+    "Maritime"
+  ],
+  "artStyle": "Realistic",
+  "tags": [
+    "Cargo Cranes",
+    "Shipping Containers",
+    "Sunset"
+  ],
+  "developer": "GexagonVR",
+  "platforms": [
+    "PC VR"
+  ],
+  "genre": [
+    "Action",
+    "Sandbox"
+  ],
+  "externalLinks": [
+    {
+      "label": "HARD BULLET on Steam",
+      "url": "https://store.steampowered.com/app/1294760/Hard_Bullet/"
+    }
+  ],
+  "services": [
+    "Environment Art"
+  ],
+  "engine": [
+    "Unity"
+  ]
+}

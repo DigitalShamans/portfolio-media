@@ -1,38 +1,109 @@
-[
-  {
-    "image": "digital-shamans-nfs-unbound-announce-trailer-04.jpg",
-    "artworkIds": [
-      "c42f67c1-00d1-884e-8b6c-c968d662a6d6"
-    ]
+{
+  "schemaVersion": 1,
+  "galleryId": "ea38b2a2-8446-54e6-86c0-b5ffb2c77ee7",
+  "slug": "nfs-unbound",
+  "items": [
+    {
+      "image": "digital-shamans-nfs-unbound-announce-trailer-04.jpg",
+      "artworkIds": [
+        "c42f67c1-00d1-884e-8b6c-c968d662a6d6"
+      ]
+    },
+    {
+      "image": "digital-shamans-nfs-unbound-announce-trailer-03.jpg",
+      "artworkIds": [
+        "89f0eacc-e917-8316-9f77-e3a98e586964"
+      ]
+    },
+    {
+      "image": "digital-shamans-nfs-unbound-announce-trailer-02.jpg",
+      "artworkIds": [
+        "9cc38aff-53fe-865b-959e-593eeba136cc"
+      ]
+    },
+    {
+      "image": "digital-shamans-nfs-unbound-announce-trailer-06.jpg",
+      "artworkIds": [
+        "dc179d0d-6281-8e66-89ba-a4b1d0b8163d"
+      ]
+    },
+    {
+      "image": "digital-shamans-nfs-unbound-announce-trailer-05.jpg",
+      "artworkIds": [
+        "bc95af28-b6ac-8b7a-87e3-3694c7fca8b2"
+      ]
+    },
+    {
+      "image": "digital-shamans-nfs-unbound-announce-trailer-01.jpg",
+      "artworkIds": [
+        "b7009b01-d146-811e-9bdd-150b7c9468a3"
+      ]
+    }
+  ],
+  "title": "NFS Unbound",
+  "fieldOrigins": {
+    "title": {
+      "source": "manual",
+      "modifiedAt": "2026-12-02T15:10:32Z"
+    },
+    "description": {
+      "source": "manual",
+      "modifiedAt": "2026-12-02T15:10:32Z"
+    },
+    "themes": {
+      "source": "visual",
+      "modifiedAt": "2026-12-02T15:10:32Z",
+      "reference": "/galleries/nfs-unbound/"
+    },
+    "tags": {
+      "source": "visual",
+      "modifiedAt": "2026-12-02T15:10:32Z",
+      "reference": "/galleries/nfs-unbound/"
+    },
+    "developer": {
+      "source": "record",
+      "modifiedAt": "2026-12-02T15:10:32Z",
+      "reference": "https://news.ea.com/press-releases/press-releases-details/2022/The-Next-Generation-Street-Racing-Fantasy-Starts-Today-in-Need-for-Speed-Unbound/default.aspx"
+    },
+    "platforms": {
+      "source": "record",
+      "modifiedAt": "2026-12-02T15:10:32Z",
+      "reference": "https://news.ea.com/press-releases/press-releases-details/2022/The-Next-Generation-Street-Racing-Fantasy-Starts-Today-in-Need-for-Speed-Unbound/default.aspx"
+    },
+    "genre": {
+      "source": "record",
+      "modifiedAt": "2026-12-02T15:10:32Z",
+      "reference": "https://news.ea.com/press-releases/press-releases-details/2022/The-Next-Generation-Street-Racing-Fantasy-Starts-Today-in-Need-for-Speed-Unbound/default.aspx"
+    },
+    "externalLinks": {
+      "source": "record",
+      "modifiedAt": "2026-12-02T15:10:32Z",
+      "reference": "https://news.ea.com/press-releases/press-releases-details/2022/The-Next-Generation-Street-Racing-Fantasy-Starts-Today-in-Need-for-Speed-Unbound/default.aspx"
+    }
   },
-  {
-    "image": "digital-shamans-nfs-unbound-announce-trailer-03.jpg",
-    "artworkIds": [
-      "89f0eacc-e917-8316-9f77-e3a98e586964"
-    ]
-  },
-  {
-    "image": "digital-shamans-nfs-unbound-announce-trailer-02.jpg",
-    "artworkIds": [
-      "9cc38aff-53fe-865b-959e-593eeba136cc"
-    ]
-  },
-  {
-    "image": "digital-shamans-nfs-unbound-announce-trailer-06.jpg",
-    "artworkIds": [
-      "dc179d0d-6281-8e66-89ba-a4b1d0b8163d"
-    ]
-  },
-  {
-    "image": "digital-shamans-nfs-unbound-announce-trailer-05.jpg",
-    "artworkIds": [
-      "bc95af28-b6ac-8b7a-87e3-3694c7fca8b2"
-    ]
-  },
-  {
-    "image": "digital-shamans-nfs-unbound-announce-trailer-01.jpg",
-    "artworkIds": [
-      "b7009b01-d146-811e-9bdd-150b7c9468a3"
-    ]
-  }
-]
+  "description": "Selected 4K shots from the Need for Speed Unbound reveal trailer, along with the official trailer, from the Digital Shamans ArtStation project.",
+  "themes": [
+    "Street Racing",
+    "Urban Nightlife"
+  ],
+  "tags": [
+    "Cars",
+    "Night Lighting",
+    "Reveal Trailer"
+  ],
+  "developer": "Criterion Games",
+  "platforms": [
+    "PC",
+    "PlayStation 5",
+    "Xbox Series X/S"
+  ],
+  "genre": [
+    "Street Racing"
+  ],
+  "externalLinks": [
+    {
+      "label": "Need for Speed Unbound at Electronic Arts",
+      "url": "https://news.ea.com/press-releases/press-releases-details/2022/The-Next-Generation-Street-Racing-Fantasy-Starts-Today-in-Need-for-Speed-Unbound/default.aspx"
+    }
+  ]
+}
