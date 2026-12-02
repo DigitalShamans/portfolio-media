@@ -1657,14 +1657,68 @@ test('desktop middle drag pans straight from a fitted fullscreen image', async t
   }
 });
 
-test('desktop middle drag pans when it starts on a fullscreen navigation arrow', async t => {
+test('side panel starts a fresh gallery visit and Back restores each previous visit', async t => {
+  const second = '/galleries/hb-helipad/';
+  const pages = [gallery, second];
+  const buttons = ['previous', 'next'];
+  const { page, errors, urls } = await openPage(t, {
+    width: 1440,
+    cacheImages: true,
+    reducedMotion: 'reduce',
+    intercept(request, url, urls) {
+      if (url.pathname === second + 'gallery.json') {
+        request.fulfill({ json: manifest });
+        return true;
+      }
+      if (!pages.includes(url.pathname)) return false;
+      const destination = url.pathname === gallery ? second : gallery;
+      const rails = buttons.map(direction => `<a class="gallery-navigation__link gallery-navigation__link--${direction}"
+        href="${destination}" data-gallery-name="Adjacent gallery">${direction}</a>`).join('');
+      const body = pageHtml(url.pathname, { urls })
+        .replace('</body>', `<nav class="gallery-navigation" hidden>${rails}</nav>
+          <script src="/galleries/gallery-desktop-panels.js" defer></script></body>`);
+      request.fulfill({ contentType: 'text/html', body });
+      return true;
+    },
+  });
+  const ready = () => page.evaluate(async () => { await window.GalleryViewer.ready; });
+  const setScroll = top => page.evaluate(async top => {
+    window.scrollTo({ top, behavior: 'instant' });
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  }, top);
+  const checkScroll = top => page.waitForFunction(top => Math.abs(window.scrollY - top) <= 1, top);
+  async function switchGallery(direction, destination) {
+    await page.locator('.gallery-navigation__link--' + direction).press('Enter');
+    await page.waitForURL(urls.portfolio + destination);
+    await ready();
+    await checkScroll(0);
+  }
+
+  await ready();
+  await setScroll(250);
+  await checkScroll(250);
+  await switchGallery('next', second);
+  await setScroll(520);
+  await checkScroll(520);
+  await switchGallery('previous', gallery);
+  await page.goBack();
+  await ready();
+  await checkScroll(520);
+  await page.goBack();
+  await ready();
+  await checkScroll(250);
+  assert.deepEqual(errors, []);
+});
+
+test('desktop fullscreen navigation arrows stay fixed and respond after a middle drag', async t => {
   const { page, errors } = await openPage(t, { width: 1440, height: 900 });
   await page.locator('.shot').first().press('Enter');
   await displayed(page, '#original', preview('First'));
   const stage = await page.locator('#stage').boundingBox();
-  // Zoom near the left edge so the arrow stays within the fullscreen frame.
+  const fitted = await viewerGeometry(page);
   await page.mouse.click(stage.x + 40, stage.y + stage.height * .65);
   await waitForViewerScale(page, 2);
+  assertFixedArrows(fitted, await viewerGeometry(page));
   const arrow = await page.locator('#previous-side').boundingBox();
   const point = { x: arrow.x + arrow.width / 2, y: arrow.y + arrow.height / 2 };
   assert.equal(await page.evaluate(({ x, y }) => document.elementFromPoint(x, y)?.id, point), 'previous-side');
@@ -1675,7 +1729,12 @@ test('desktop middle drag pans when it starts on a fullscreen navigation arrow',
   await page.mouse.move(point.x + 30, point.y + 60, { steps: 3 });
   await page.mouse.up({ button: 'middle' });
   assert.equal((await viewerTransform(page)).y, before.y + 60);
+  assertFixedArrows(fitted, await viewerGeometry(page));
   assert.equal(await page.locator('#counter').textContent(), '1 / 3');
+  await page.locator('#next-side').click();
+  await displayed(page, '#original', preview('Second'));
+  await page.locator('#previous-side').click();
+  await displayed(page, '#original', preview('First'));
   assert.deepEqual(errors, []);
 });
 

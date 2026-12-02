@@ -90,14 +90,6 @@ const frame = document.querySelector('#viewer-frame');
 const stage = document.querySelector('#stage');
 const canvas = document.querySelector('#viewer-canvas');
 const viewerArrows = document.querySelector('.viewer-arrows');
-// Touch navigation stays within reach while only the image canvas zooms and pans.
-// Its placement must not depend on touch-count support for the scroll controller.
-function anchorViewerArrows() {
-  if (viewerArrows.parentElement !== frame) {
-    frame.insertBefore(viewerArrows, frame.querySelector('.viewer-bar'));
-  }
-}
-if (coarsePointer.matches) anchorViewerArrows();
 const original = document.querySelector('#original');
 original.fetchPriority = 'high';
 const previousSide = document.querySelector('#previous-side');
@@ -131,29 +123,26 @@ const imageRetryDelay = 1000;
 const foregroundLoads = new Set();
 let nextBackgroundIndex = 0;
 let backgroundLoading = false;
-const galleryPositionKey = 'gallery-scroll-position:' + window.location.pathname;
-
-function getGalleryPositionStorage() {
+function getGalleryHistory() {
   if (!galleryContent.classList.contains('gallery-content')) return null;
   if (window.location.hash && !/^#show-work=1(?:&|$)/.test(window.location.hash)) return null;
   try {
-    const storage = window.sessionStorage;
-    storage.getItem(galleryPositionKey);
-    window.history.scrollRestoration = 'manual';
-    return storage;
+    const history = window.history;
+    history.scrollRestoration = 'manual';
+    return history;
   } catch {
     return null;
   }
 }
 
-const galleryPositionStorage = getGalleryPositionStorage();
+const galleryHistory = getGalleryHistory();
 
 function readGalleryPosition() {
   if (window.location.hash) return;
   try {
-    const position = JSON.parse(galleryPositionStorage?.getItem(galleryPositionKey) ?? 'null');
+    const position = galleryHistory?.state?.galleryPosition;
     if (Number.isFinite(position?.top) && position.top >= 0) return position;
-  } catch { /* Treat unavailable or unreadable storage as a first visit. */ }
+  } catch { /* Treat an unavailable history entry as a first visit. */ }
 }
 
 function visibleGalleryShot() {
@@ -288,10 +277,11 @@ function trackGalleryPosition() {
   };
 
   function savePosition() {
-    if (!position || !galleryPositionStorage) return;
+    if (!position || !galleryHistory) return;
     try {
-      galleryPositionStorage.setItem(galleryPositionKey, JSON.stringify(position));
-    } catch { /* Navigating still works without storage. */ }
+      // Each visit has its own entry, even when two visits share the same URL.
+      galleryHistory.replaceState({ ...galleryHistory.state, galleryPosition: position }, '');
+    } catch { /* History state may be unavailable while leaving the document. */ }
   }
   capturePosition();
   window.addEventListener('scroll', updatePosition, { passive: true });
@@ -1095,7 +1085,7 @@ function viewerImageBounds(rect = original.getBoundingClientRect()) {
 
 function positionViewerControls() {
   if (!viewerAspect) return;
-  // Use fitted image bounds so touch arrows remain stationary in the frame.
+  // Use fitted image bounds so the arrows remain stationary in the frame.
   // The comparison strip stays in the canvas and follows the image transform.
   const viewport = stage.getBoundingClientRect();
   const { left, top, width, height } = viewerImageBounds(viewport);
@@ -1577,8 +1567,6 @@ function showViewerControls(hideWhenIdle = false) {
 
 for (const type of ['pointermove', 'pointerdown']) {
   frame.addEventListener(type, event => {
-    // Mixed-input devices can report a mouse until the first real touch.
-    if (event.pointerType === 'touch') anchorViewerArrows();
     if (type === 'pointerdown' && (event.pointerType !== 'touch' || !isViewerTapSurface(event.target))) {
       clearViewerTap();
     }
@@ -1829,7 +1817,7 @@ stage.addEventListener('click', event => {
 }, { capture: true });
 
 stage.addEventListener('click', event => {
-  if (event.target.closest('.viewer-arrows, .comparison-indicator') || event.detail === 0) return;
+  if (event.target.closest('.comparison-indicator') || event.detail === 0) return;
   const mouseClick = lastViewerPointer === 'mouse' && event.button === 0;
   // A browser's click count can continue after we've handled a pair.
   if (mouseClick && viewerZoomClickCount && event.detail === viewerZoomClickCount + 1) {
@@ -1874,7 +1862,7 @@ stage.addEventListener('contextmenu', event => {
 });
 
 stage.addEventListener('pointerdown', event => {
-  if (event.target.closest('.viewer-arrows') || (event.pointerType === 'mouse' && event.button === 1)) return;
+  if (event.pointerType === 'mouse' && event.button === 1) return;
   lastViewerPointer = event.pointerType;
   if (event.pointerType !== 'mouse' || event.button !== 0) {
     viewerZoomClickCount = 0;
