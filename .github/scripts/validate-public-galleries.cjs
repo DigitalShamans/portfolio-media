@@ -62,10 +62,14 @@ function readArtworkCatalogue() {
       const local = parts.length === 4 && localImages.get(parts[2])?.names.has(decodeURIComponent(parts[3]));
       const publicPreview = url.startsWith('/galleries/') && target.origin === 'https://digitalshamans.co.uk' &&
         publicFolders.includes(parts[2]) && (local || trackedPaths.includes(decodeURIComponent(target.pathname.slice(1))));
+      const publicProjectPreview = source.role === 'preview' && url.startsWith('/projects/') &&
+        target.origin === 'https://digitalshamans.co.uk' && target.pathname.startsWith('/projects/') &&
+        GalleryData.isImageName(decodeURIComponent(parts.at(-1))) &&
+        trackedPaths.includes(decodeURIComponent(target.pathname.slice(1)));
       const publicOriginal = target.origin === serviceOrigin.origin &&
         ['public-media', 'public-replacements'].includes(parts[1]) &&
         !parts.some(part => ['hb-rzstart', 'protected'].includes(part.toLowerCase()));
-      if (!publicPreview && !publicOriginal) throw new Error(`Artwork ${id} has a non-public media URL.`);
+      if (!publicPreview && !publicProjectPreview && !publicOriginal) throw new Error(`Artwork ${id} has a non-public media URL.`);
     }
   }
   return document.artworks;

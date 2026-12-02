@@ -27,6 +27,14 @@ The catalogue is `{ "schemaVersion": 1, "artworks": { "<uuid>": { ... } } }`. Th
 
 Artwork records support `title`, `description`, `themes`, `tags`, `artStyle`, `contributors`, `externalLinks`, `width`, `height` and `media`. The latter is a list of `{ "role": "original" | "preview", "url": "…" }` references to already approved public assets. Private archive paths and protected-only identities belong behind their existing access controls. Gallery context is joined by artwork ID during retrieval.
 
+## Portfolio tiles and gallery headers
+
+Each tile in `_data/portfolio.json` or `_data/personal_portfolio.json` has its own permanent `tileId`. Its `coverArtworkId` references the UUID of its cover image in `artworks.json`. Use the same cover UUID wherever the same image is used. Each cover has a `preview` URL for the image in `projects/`.
+
+Recent Work banners use `bannerArtworkId` to reference the shared header artwork. The 400px header and any larger crops of the same design share a record, with the displayed preview listed first in `media`. Keep different header designs as distinct artworks.
+
+Published pages resolve images through the artwork UUID. When a file moves, update its `media` URL and keep its UUID. The tile's `cover` path and the banner's `folder` and `banner` fields provide image paths for local builds without generated asset data.
+
 ## Ownership and editing
 
 Optional `fieldOrigins` maps field names to an object with `source` (`manual`, `record`, `visual` or `derived`), `modifiedAt` (UTC timestamp) and optional `reference` (source URL or public path). An existing value of uncertain origin is protected. A cleared field with manual ownership is an intentional blank. `proposals` may hold a replacement `value` and its `source` and optional `reference` without changing the saved value. Reset to automatic applies an available proposal or returns the field to automatic ownership.

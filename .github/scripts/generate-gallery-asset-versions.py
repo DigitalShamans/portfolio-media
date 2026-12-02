@@ -6,10 +6,11 @@ from pathlib import Path, PurePosixPath
 import re
 from shutil import copyfile
 import subprocess
-from urllib.parse import quote
+from urllib.parse import quote, unquote
 
 
 IMAGE_SUFFIXES = {'.jpg', '.jpeg', '.png', '.webp', '.avif', '.gif'}
+UUID_PATTERN = re.compile(r'[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}')
 ROOT = Path(__file__).resolve().parents[2]
 
 
@@ -139,6 +140,41 @@ def banner_versions():
     }
 
 
+def portfolio_card_image_urls(project_versions):
+    catalogue = json.loads((ROOT / 'artworks.json').read_text(encoding='utf-8'))['artworks']
+    seen_tiles = set()
+    image_urls = {}
+    artwork_by_path = {}
+
+    def resolve_preview(artwork_id, label):
+        if not isinstance(artwork_id, str) or artwork_id not in catalogue:
+            raise ValueError(f'{label} needs a registered artwork UUID.')
+        preview = next((media for media in catalogue[artwork_id].get('media', [])
+                        if media.get('role') == 'preview'), None)
+        path = unquote(preview['url']) if preview else ''
+        if path not in project_versions:
+            raise ValueError(f'{label} needs a tracked project image for artwork {artwork_id}.')
+        if artwork_by_path.setdefault(path, artwork_id) != artwork_id:
+            raise ValueError(f'{label} must reuse artwork UUID {artwork_by_path[path]} for {path}.')
+        image_urls[artwork_id] = asset_url(PurePosixPath(path.lstrip('/')), project_versions[path])
+
+    for name in ('portfolio.json', 'personal_portfolio.json'):
+        portfolio = json.loads((ROOT / '_data' / name).read_text(encoding='utf-8'))
+        for banner in portfolio.get('recent', []):
+            resolve_preview(banner.get('bannerArtworkId'), f"{name}: {banner['title']} banner")
+        for tile in portfolio['full']:
+            label = f"{name}: {tile['title']}"
+            tile_id = tile.get('tileId')
+            if (not isinstance(tile_id, str) or not UUID_PATTERN.fullmatch(tile_id) or
+                    tile_id == '00000000-0000-0000-0000-000000000000'):
+                raise ValueError(f'{label} needs a nonzero lowercase tile UUID.')
+            if tile_id in seen_tiles or tile_id in catalogue:
+                raise ValueError(f'{label} repeats UUID {tile_id}.')
+            seen_tiles.add(tile_id)
+            resolve_preview(tile.get('coverArtworkId'), label)
+    return image_urls
+
+
 def portfolio_gallery_preloads(galleries):
     portfolio = json.loads((ROOT / '_data/portfolio.json').read_text(encoding='utf-8'))
     locked_folders = {item['folder'] for item in portfolio['recent'] if item.get('locked')}
@@ -207,12 +243,15 @@ if __name__ == '__main__':
     tracked = dict(tracked_versions('galleries'))
     webps = gallery_webp_versions(tracked, release)
     galleries = gallery_versions(tracked, webps, release.get('releases', {}))
+    banners = banner_versions()
+    card_images = portfolio_card_image_urls(banners)
     generate_personal_vegetation_manifest(galleries)
     for name, versions in (
         ('gallery_asset_versions', galleries),
         ('gallery_webp_asset_versions', webps),
         ('gallery_script_versions', gallery_script_versions()),
-        ('portfolio_banner_versions', banner_versions()),
+        ('portfolio_banner_versions', banners),
+        ('portfolio_card_image_urls', card_images),
         ('portfolio_gallery_preloads', portfolio_gallery_preloads(galleries)),
         ('portfolio_metadata_versions', portfolio_metadata_versions(galleries)),
     ):
