@@ -83,6 +83,8 @@ def main():
     for manifest in manifests:
         local_images = manifest.parent.name in local_galleries
         entries = json.loads(manifest.read_text(encoding='utf-8-sig'))
+        if isinstance(entries, dict):
+            entries = entries.get('items')
         if not isinstance(entries, list) or not entries:
             raise ValueError(f'Invalid gallery manifest: {manifest}')
         for entry in entries:

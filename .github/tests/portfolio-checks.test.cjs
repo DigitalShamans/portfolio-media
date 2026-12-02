@@ -67,7 +67,7 @@ test('syntax failures anywhere in tracked JS, JSON or Python fail the shared che
     const result = fixture(t, { [path]: content });
     assert.notEqual(result.status, 0, path);
     assert.match(result.stderr, /Portfolio checks failed:/, path);
-    assert.ok((result.stdout + result.stderr).includes(path), path);
+    assert.ok((result.stdout + result.stderr).replaceAll('\\', '/').includes(path), path);
     assert.doesNotMatch(result.stdout, /VALIDATOR:/, path);
   }
 });

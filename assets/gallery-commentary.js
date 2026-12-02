@@ -23,8 +23,11 @@
   const back = panel.querySelector('.gallery-commentary__back');
   const restart = panel.querySelector('.gallery-commentary__restart');
   const dialogueEnabled = back && restart;
-  const data = JSON.parse(dock.dataset.commentary);
-  const project = data[voice];
+  const data = JSON.parse(dock.dataset.commentary) ?? {};
+  const project = data[voice]?.note ? data[voice] : {
+    label: dock.dataset.galleryTitle,
+    note: dock.dataset.galleryDescription || dock.dataset.galleryTitle,
+  };
   if (!project?.note) return;
   const staticPage = dock.hasAttribute('data-commentary-page');
   const about = dock.dataset.commentaryAbout ? JSON.parse(dock.dataset.commentaryAbout) : null;
@@ -50,6 +53,8 @@
   let displayed;
   let conversation;
   let topicCatalogue;
+  const metadata = typeof PortfolioMetadata === 'undefined' ? undefined : PortfolioMetadata;
+  let artworkCatalogue;
   let searchRequest = 0;
 
   function enableDockMovement() {
@@ -318,11 +323,14 @@
   }
 
   const searchStopWords = new Set(('a about an and are as at can did do does find for how i in is it me of on or our ' +
-    'please see show tell the this to us was were what where which who with would you your').split(' '));
+    'please see show tell the this to us was were what where which who with would you your ' +
+    'associated demonstrate demonstrating experience featuring project projects theme themed work works').split(' '));
 
   function searchWords(text) {
     const normalized = text.toLowerCase().normalize('NFKD').replace(/\p{M}/gu, '')
-      .replace(/\boptimization\b/g, 'optimisation');
+      .replace(/\boptimization\b/g, 'optimisation')
+      .replace(/\bvirtual reality\b/g, 'vr')
+      .replace(/\bproduction tools?\b/g, 'software');
     const words = normalized.match(/[\p{L}\p{N}]+/gu) ?? [];
     const terms = words.filter(word => !searchStopWords.has(word));
     if (!terms.length && words.includes('about')) return ['about'];
@@ -347,8 +355,9 @@
     return replies;
   }
 
-  function searchTopic(entry) {
+  function searchTopic(entry, evidence) {
     const context = { ...entry.context, label: entry.title };
+    if (evidence) context.note += `\n\n${evidence}`;
     const turns = dialogueTurns(context, context.questions ?? entry.parent?.questions ?? [], entry.parent);
     return { entry, context, turns, replies: searchReplies(turns) };
   }
@@ -362,12 +371,16 @@
     let bestScore = 0;
 
     function matchesWord(terms, word) {
-      return terms.includes(word) || (word.length >= 4 && terms.some(term => term.startsWith(word)));
+      return terms.includes(word) || (word.length >= 4 && terms.some(term => term.startsWith(word) || word === term + 's'));
     }
 
     for (const entry of entries) {
       const names = [entry.title, entry.key, ...(entry.aliases ?? [])].filter(Boolean).map(searchWords);
       const nameWords = names.flat();
+      const fieldWords = fields => (fields ?? []).map(field => ({ ...field, words: searchWords(`${field.label} ${field.value}`) }));
+      const direct = fieldWords(entry.metadataFields);
+      const inherited = fieldWords(entry.galleryFields);
+      const artworkWords = searchWords(entry.artworkEvidence || '');
       const topic = searchTopic(entry);
 
       function consider(reply, labels, text) {
@@ -376,18 +389,23 @@
         let score = isCurrent(entry) ? 1 : 0;
         let matched = 0;
         for (const word of words) {
+          const own = direct.some(field => matchesWord(field.words, word));
           if (matchesWord(nameWords, word)) score += 9;
           else if (matchesWord(labelWords, word)) score += 6;
-          else if (textWords.includes(word)) score += 2;
+          else if (own) score += 8;
+          else if (matchesWord(textWords, word)) score += 2;
+          else if (inherited.some(field => matchesWord(field.words, word))) score += 1;
           else continue;
           matched++;
         }
         if (matched < minimumMatches) return;
+        if (entry.catalogueArtwork && !words.some(word => matchesWord(artworkWords, word) ||
+            direct.some(field => matchesWord(field.words, word)) || matchesWord(labelWords, word))) return;
         // Prefer a named project to passing references, and a matching prompt to general copy.
         if (!reply && names.some(name => name.join(' ') === phrase)) score += 20;
         if (reply && labels.some(label => label.join(' ') === phrase)) score += 12;
         if (score > bestScore) {
-          best = { ...topic, reply };
+          best = { ...searchTopic(entry, metadataEvidence(entry, words, matchesWord)), reply };
           bestScore = score;
         }
       }
@@ -398,8 +416,18 @@
     return best;
   }
 
+  function metadataEvidence(entry, words, matchesWord = (terms, word) => terms.includes(word)) {
+    const describe = fields => (fields ?? [])
+      .filter(field => words.some(word => matchesWord(searchWords(`${field.label} ${field.value}`), word)))
+      .slice(0, 3).map(field => `${field.label}: ${field.value}`).join(' · ');
+    const direct = describe(entry.metadataFields);
+    const inherited = describe(entry.galleryFields);
+    return [direct && (entry.catalogueArtwork ? `Artwork metadata — ${direct}` : direct),
+      inherited && `Gallery context — ${inherited}`].filter(Boolean).join('\n');
+  }
+
   function loadTopics() {
-    topicCatalogue ??= fetch(searchForm.dataset.topics).then(response => {
+    topicCatalogue ??= metadata?.loadTopics(searchForm.dataset.topics, voice) ?? fetch(searchForm.dataset.topics).then(response => {
       if (!response.ok) throw new Error('Could not load portfolio topics');
       return response.json();
     }).then(catalogue => catalogue[voice] ?? []).catch(error => {
@@ -409,8 +437,14 @@
     return topicCatalogue;
   }
 
+  function loadArtworks() {
+    artworkCatalogue ??= metadata?.loadArtworkCatalogue(searchForm.dataset.artworks).catch(() => ({})) ?? Promise.resolve({});
+    return artworkCatalogue;
+  }
+
   async function start() {
     const galleryReady = staticPage ? undefined : window.GalleryViewer?.ready;
+    let searchIndex;
     let rendered;
     let items = [];
     const itemIndex = new Map();
@@ -489,6 +523,25 @@
       return pageKey ? entry.key === pageKey : entry.url === location.pathname;
     }
 
+    function currentTopic() {
+      const title = activeProject.label ?? galleryTitle;
+      return { title, context: activeProject, url: location.pathname, artworks: localArtworks };
+    }
+
+    function loadSearchIndex() {
+      searchIndex ??= Promise.all([loadTopics().catch(() => []), loadArtworks()]).then(async ([topics, catalogue]) => {
+        const entries = metadata
+          ? await metadata.enrichTopics(topics, catalogue, { url: location.pathname, ready: galleryReady })
+          : [...topics];
+        if (!entries.some(isCurrent)) {
+          const topic = currentTopic();
+          if (topic.title) entries.push(metadata?.addGalleryMetadata(topic, await galleryReady, catalogue) ?? topic);
+        }
+        return entries;
+      });
+      return searchIndex;
+    }
+
     function showMatch(match, query, moveFocus, jump = true) {
       const { entry, context, reply } = match;
       searchInput.value = query ?? reply?.question ?? entry.title;
@@ -521,6 +574,21 @@
       });
       match.reply = match.replies.find(reply => reply.id === selection.get('answer'));
       showMatch(match, undefined, false, jump);
+      const query = selection.get('query');
+      if (query && metadata && galleryReady) {
+        const hash = location.hash;
+        const request = searchRequest;
+        void Promise.all([galleryReady, loadArtworks()]).then(([manifest, catalogue]) => {
+          if (hash !== location.hash || request !== searchRequest || !manifest) return;
+          const selected = metadata.addGalleryMetadata(currentTopic(), manifest, catalogue);
+          const candidate = reference
+            ? selected.artworks?.find(item => item.reference === reference) : selected;
+          if (!candidate) return;
+          const enriched = searchTopic({ ...candidate, parent: project }, metadataEvidence(candidate, searchWords(query)));
+          enriched.reply = enriched.replies.find(reply => reply.id === selection.get('answer'));
+          showMatch(enriched, query, false, false);
+        });
+      }
       return true;
     }
 
@@ -532,17 +600,13 @@
       searchStatus.textContent = 'Finding a topic…';
       let topics;
       try {
-        topics = await loadTopics();
+        topics = await loadSearchIndex();
       } catch {
         if (request === searchRequest) searchStatus.textContent = 'Could not load topics. Try again.';
         return;
       }
       if (request !== searchRequest) return;
       const candidates = [...topics];
-      if (!topics.some(isCurrent)) {
-        const title = activeProject.label ?? galleryTitle;
-        if (title) candidates.push({ title, context: activeProject, url: location.pathname, artworks: localArtworks });
-      }
       for (const topic of [...candidates]) {
         for (const artwork of topic.artworks ?? []) {
           candidates.push({ ...artwork, url: topic.url, key: topic.key, parent: topic.context });
@@ -558,6 +622,7 @@
       const selection = new URLSearchParams({ 'show-work': '1' });
       if (entry.reference) selection.set('artwork', entry.reference);
       if (reply) selection.set('answer', reply.id);
+      if (entry.metadataFields?.length || entry.galleryFields?.length) selection.set('query', query);
       url.hash = selection.toString();
       if (url.pathname !== location.pathname) {
         location.assign(url.href);
@@ -630,6 +695,13 @@
           setMode('preview');
         }
       } else setMode('collapsed');
+    }
+
+    // Let the gallery and its visible artwork take priority over background data.
+    if (metadata && searchForm.dataset.artworks) {
+      const prefetch = () => setTimeout(() => { void loadArtworks(); }, 0);
+      if (document.readyState === 'complete') prefetch();
+      else window.addEventListener('load', prefetch, { once: true });
     }
 
     rendered = await galleryReady;

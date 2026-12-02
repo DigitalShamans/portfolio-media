@@ -3,6 +3,7 @@
 import hashlib
 import json
 from pathlib import Path, PurePosixPath
+import re
 from shutil import copyfile
 import subprocess
 from urllib.parse import quote
@@ -37,6 +38,10 @@ def asset_url(path, digest):
     return f'/{encoded}?v={digest}'
 
 
+def manifest_items(document):
+    return document['items'] if isinstance(document, dict) else document
+
+
 def gallery_versions(tracked, webps, releases):
     delivery = json.loads((ROOT / '_data/gallery_delivery.json').read_text(encoding='utf-8'))
     local_galleries = delivery.get('local_galleries', {})
@@ -58,7 +63,10 @@ def gallery_versions(tracked, webps, releases):
             for embed in embeds:
                 if embed['type'] == 'video':
                     files[embed['file']] = tracked[path.parent / embed['file']]
-        entries = json.loads(payload.decode('utf-8-sig'))
+        document = json.loads(payload.decode('utf-8-sig'))
+        entries = manifest_items(document)
+        if isinstance(document, dict):
+            files['presentation'] = {'title': document['title'], 'description': document.get('description') or ''}
         folder = path.parent.name
         source_directory = local_galleries.get(folder)
         replacements = releases.get(folder, {})
@@ -101,12 +109,14 @@ def generate_personal_vegetation_manifest(galleries):
                                   page.read_text(encoding='utf-8').splitlines()
                                   if line.startswith('gallery_exclude:'))))
     folder = ROOT / 'galleries/vegetation'
-    entries = json.loads((folder / 'gallery.json').read_text(encoding='utf-8-sig'))
+    document = json.loads((folder / 'gallery.json').read_text(encoding='utf-8-sig'))
+    entries = manifest_items(document)
     filtered = [entry for entry in entries if entry['image'] not in excluded]
     if not filtered:
         raise ValueError('Personal Vegetation must retain at least one image.')
     name = 'gallery-personal.json'
-    payload = (json.dumps(filtered, indent=2) + '\n').encode('utf-8')
+    output = {**document, 'items': filtered} if isinstance(document, dict) else filtered
+    payload = (json.dumps(output, indent=2) + '\n').encode('utf-8')
     (folder / name).write_bytes(payload)
     galleries['vegetation'][name] = hashlib.sha256(payload).hexdigest()
 
@@ -133,7 +143,7 @@ def portfolio_gallery_preloads(galleries):
             continue
         manifest = ROOT / 'galleries' / folder / 'gallery.json'
         try:
-            entries = json.loads(manifest.read_text(encoding='utf-8-sig'))
+            entries = manifest_items(json.loads(manifest.read_text(encoding='utf-8-sig')))
         except json.JSONDecodeError:
             continue
         if not isinstance(entries, list):
@@ -149,6 +159,42 @@ def portfolio_gallery_preloads(galleries):
     return preloads
 
 
+def portfolio_metadata_versions(galleries):
+    """Version each public payload from the content that determines it."""
+    topics = hashlib.sha256()
+    sources = (
+        ROOT / '_data' / 'gallery_commentary.json',
+        ROOT / '_data' / 'page_commentary.json',
+        ROOT / 'assets' / 'gallery-commentary-topics.liquid',
+    )
+    for path in sources:
+        topics.update(path.read_bytes())
+    topic_fields = {'commentary', 'layout', 'portfolio', 'gallery', 'gallery_title', 'gallery_description',
+                    'gallery_exclude', 'seo_noindex', 'sitemap', 'redirect_to', 'redirect', 'permalink', 'published'}
+    portfolio = json.loads((ROOT / '_data' / 'portfolio.json').read_text(encoding='utf-8'))
+    topics.update(json.dumps(sorted(row['folder'] for row in portfolio['recent'] if row.get('locked'))).encode('utf-8'))
+    for directory in (ROOT, ROOT / 'artur', ROOT / 'galleries', ROOT / 'artur' / 'galleries'):
+        pages = directory.glob('*/index.html') if directory.name == 'galleries' else (
+            directory / 'index.html', directory / 'resume' / 'index.html',
+        )
+        for path in sorted(pages):
+            if path.is_file():
+                _, _, tail = path.read_text(encoding='utf-8-sig').partition('---\n')
+                front_matter, _, _ = tail.partition('\n---')
+                fields = re.split(r'(?m)^([a-zA-Z_]+):', front_matter)
+                metadata = {key: value for key, value in zip(fields[1::2], fields[2::2]) if key in topic_fields}
+                topics.update(str(path.relative_to(ROOT).as_posix()).encode('utf-8'))
+                topics.update(json.dumps(metadata, sort_keys=True).encode('utf-8'))
+    hash_inputs = {slug: {name: files[name] for name in ('gallery.json', 'gallery-personal.json') if name in files}
+                   for slug, files in galleries.items()}
+    topics.update(json.dumps(hash_inputs, sort_keys=True).encode('utf-8'))
+    result = {'topics': topics.hexdigest()}
+    catalogue = ROOT / 'artworks.json'
+    if catalogue.is_file():
+        result['artworks'] = hashlib.sha256(catalogue.read_bytes()).hexdigest()
+    return result
+
+
 if __name__ == '__main__':
     state = ROOT / 'gallery-webp-state.json'
     release = json.loads(state.read_text(encoding='utf-8')) if state.is_file() else {}
@@ -162,6 +208,7 @@ if __name__ == '__main__':
         ('gallery_script_versions', gallery_script_versions()),
         ('portfolio_banner_versions', banner_versions()),
         ('portfolio_gallery_preloads', portfolio_gallery_preloads(galleries)),
+        ('portfolio_metadata_versions', portfolio_metadata_versions(galleries)),
     ):
         destination = ROOT / '_data' / f'{name}.json'
         destination.write_text(json.dumps(versions, sort_keys=True) + '\n', encoding='utf-8')

@@ -34,6 +34,44 @@ const publicFolders = JSON.parse(execFileSync('ruby', [resolve(__dirname, 'publi
   input: pagePaths.join('\0'),
   encoding: 'utf8',
 }));
+const cataloguePath = resolve(root, 'artworks.json');
+
+function readArtworkCatalogue() {
+  const document = JSON.parse(readFileSync(cataloguePath, 'utf8'));
+  if (document?.schemaVersion !== 1 || !document.artworks || Array.isArray(document.artworks) ||
+      typeof document.artworks !== 'object') throw new Error('Invalid public artwork catalogue.');
+  for (const [id, record] of Object.entries(document.artworks)) {
+    if (!GalleryData.isArtworkId(id) || !record || typeof record !== 'object' || Array.isArray(record)) {
+      throw new Error(`Invalid public artwork record: ${id}.`);
+    }
+    for (const field of ['title', 'description']) {
+      if (record[field] != null && typeof record[field] !== 'string') {
+        throw new Error(`Artwork ${id} has a non-text ${field}.`);
+      }
+    }
+    if (record.media !== undefined && !Array.isArray(record.media)) {
+      throw new Error(`Artwork ${id} media must be an array.`);
+    }
+    for (const source of record.media ?? []) {
+      const url = source?.url;
+      if (typeof url !== 'string' || /[\x00-\x1f\\]/.test(url)) {
+        throw new Error(`Artwork ${id} needs a published media URL.`);
+      }
+      const target = new URL(url, 'https://digitalshamans.co.uk');
+      const parts = target.pathname.split('/');
+      const local = parts.length === 4 && localImages.get(parts[2])?.names.has(decodeURIComponent(parts[3]));
+      const publicPreview = url.startsWith('/galleries/') && target.origin === 'https://digitalshamans.co.uk' &&
+        publicFolders.includes(parts[2]) && (local || trackedPaths.includes(decodeURIComponent(target.pathname.slice(1))));
+      const publicOriginal = target.origin === serviceOrigin.origin &&
+        ['public-media', 'public-replacements'].includes(parts[1]) &&
+        !parts.some(part => ['hb-rzstart', 'protected'].includes(part.toLowerCase()));
+      if (!publicPreview && !publicOriginal) throw new Error(`Artwork ${id} has a non-public media URL.`);
+    }
+  }
+  return document.artworks;
+}
+
+const galleryIdentities = new Set();
 const localGalleries = delivery.local_galleries ?? {};
 if (typeof localGalleries !== 'object' || Array.isArray(localGalleries) ||
     Object.entries(localGalleries).some(([folder, directory]) =>
@@ -57,6 +95,7 @@ for (const [folder, directory] of Object.entries(localGalleries)) {
   }
   localImages.set(folder, { names, ambiguous });
 }
+const artworkRecords = existsSync(cataloguePath) ? readArtworkCatalogue() : null;
 if (delivery.gallery_revisions !== undefined) {
   const revisions = delivery.gallery_revisions;
   if (!revisions || typeof revisions !== 'object' || Array.isArray(revisions) ||
@@ -91,7 +130,8 @@ function describeFailure(text, files, message) {
   // The shared parser reports the rule that failed. Locate an invalid entry for the build log.
   let entries;
   try {
-    entries = JSON.parse(text);
+    const document = JSON.parse(text);
+    entries = Array.isArray(document) ? document : document?.items;
   } catch (error) {
     return `${message} Fix the JSON syntax: ${error.message}`;
   }
@@ -107,6 +147,15 @@ function describeFailure(text, files, message) {
 }
 
 function validateManifest(folder, files, text) {
+  const parsed = GalleryData.parseDocument(text);
+  const metadata = parsed.metadata;
+  if (metadata.schemaVersion && metadata.slug !== folder) throw new Error('The gallery slug must match its public folder.');
+  if (artworkRecords) {
+    const missing = parsed.entries.flatMap(row => row.artworkIds ?? []).filter(id => id && !Object.hasOwn(artworkRecords, id));
+    if (missing.length) {
+      console.warn(`Artwork descriptions are pending in ${folder} for ${missing.length} UUID(s).`);
+    }
+  }
   const local = localImages.get(folder);
   if (local) {
     const entries = GalleryData.parse(text, local.names);
@@ -136,6 +185,13 @@ function validateManifest(folder, files, text) {
     previewNames.add(preview);
   }
   return entries;
+}
+
+function validateGalleryIdentity(text) {
+  const { metadata } = GalleryData.parseDocument(text);
+  if (!metadata.galleryId) return;
+  if (galleryIdentities.has(metadata.galleryId)) throw new Error(`Duplicate gallery ID: ${metadata.galleryId}.`);
+  galleryIdentities.add(metadata.galleryId);
 }
 
 async function readPublished(path) {
@@ -186,6 +242,7 @@ async function main() {
 
     try {
       const entries = validateManifest(folder, files, text);
+      validateGalleryIdentity(text);
       console.log(`Validated ${manifest} (${entries.length} entries).`);
     } catch (error) {
       const reason = describeFailure(text, localImages.get(folder)?.names || files, error.message);
@@ -193,6 +250,7 @@ async function main() {
         try {
           const { payload, version } = await publishedManifest(folder);
           validateManifest(folder, files, payload.toString('utf8').replace(/^\uFEFF/, ''));
+          validateGalleryIdentity(payload.toString('utf8'));
           writeFileSync(path, payload);
           heldGalleries[folder] = version;
           const message = `Kept the published gallery. The draft needs attention. ${reason}`;

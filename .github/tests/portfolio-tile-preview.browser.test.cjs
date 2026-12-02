@@ -157,7 +157,8 @@ test('both built homepages preview all 26 Full Portfolio cards with a specific o
       const route = new URL(entry.href);
       const folder = /^\/(?:artur\/)?galleries\/([^/]+)\/$/.exec(route.pathname)?.[1];
       assert.ok(folder, entry.href);
-      const manifest = JSON.parse(readFileSync(join(root, 'galleries', folder, 'gallery.json'), 'utf8'));
+      const document = JSON.parse(readFileSync(join(root, 'galleries', folder, 'gallery.json'), 'utf8'));
+      const manifest = Array.isArray(document) ? document : document.items;
       assert.ok(entry.preview, entry.href + ' has a preview');
       const preview = new URL(entry.preview, origin);
       if (folder === 'hex') {

@@ -1,98 +1,185 @@
-[
-  {
-    "image": "digital-shamans-promo-screen-09-impr.jpg",
-    "artworkIds": [
-      "124cf9f9-c4ab-8d6b-81c2-9690c9a66aa9"
-    ]
+{
+  "schemaVersion": 1,
+  "galleryId": "1b112876-309a-544a-996f-c3fe4c04bd99",
+  "slug": "phantom-covert-ops",
+  "items": [
+    {
+      "image": "digital-shamans-promo-screen-09-impr.jpg",
+      "artworkIds": [
+        "124cf9f9-c4ab-8d6b-81c2-9690c9a66aa9"
+      ]
+    },
+    {
+      "image": "digital-shamans-unreal4-phantom-environments-10-srgb.jpg",
+      "artworkIds": [
+        "9a8e0892-3fd3-8998-b296-31a1a72a1b69"
+      ]
+    },
+    {
+      "image": "digital-shamans-unreal4-phantom-environments-08b-srgb.jpg",
+      "artworkIds": [
+        "f8cb6484-1712-84fc-9a7d-1c9d880ed6e7"
+      ]
+    },
+    {
+      "image": "digital-shamans-chinook-vfx-01-impr05_6k.jpg",
+      "artworkIds": [
+        "30450442-7208-8a8a-8eef-17bc0c57371f"
+      ]
+    },
+    {
+      "image": "digital-shamans-chinook-vfx-06-impr05_6k.jpg",
+      "compare": "digital-shamans-chinook-vfx-07-impr05_6k.jpg",
+      "artworkIds": [
+        "f539acf7-3362-88fc-9fcf-8468d1ac8ddc",
+        "174dd75b-5894-88ed-a869-ed6e5589b7d6"
+      ]
+    },
+    {
+      "image": "digital-shamans-digital-shamans-sm-central-hub-tower-srgb.jpg",
+      "artworkIds": [
+        "4f343838-95eb-8e50-94f4-5135f43791a3"
+      ]
+    },
+    {
+      "image": "digital-shamans-digital-shamans-sm-warehouse-boat-hoist.jpg",
+      "artworkIds": [
+        "297afef7-31a4-8e63-bd48-22259fe5e02f"
+      ]
+    },
+    {
+      "image": "digital-shamans-digital-shamans-sm-pontoon-jack-01.jpg",
+      "artworkIds": [
+        "037af1d0-1522-868d-8006-c325932fd338"
+      ]
+    },
+    {
+      "image": "digital-shamans-digital-shamans-phantom-aksm-unreal4-impr-04.jpg",
+      "artworkIds": [
+        "575cf7fd-7d68-8007-bd87-6f68bd817df8"
+      ]
+    },
+    {
+      "image": "digital-shamans-digital-shamans-phantom-aksm-01-impr-denoised-srgb-02.jpg",
+      "compare": "digital-shamans-digital-shamans-phantom-aksm-02-impr-denoised-srgb.jpg",
+      "artworkIds": [
+        "707d51b6-0070-8c50-af36-033e77d76de1",
+        "7f0e2233-4d12-80c9-8f04-56f2712db294"
+      ]
+    },
+    {
+      "image": "digital-shamans-digital-shamans-noise-maker-01.jpg",
+      "compare": "digital-shamans-digital-shamans-noise-maker-03.jpg",
+      "artworkIds": [
+        "c8b26665-70c7-8031-b315-d4793a141d0e",
+        "41cecf37-2fe0-8402-8456-ba4b0122bb13"
+      ]
+    },
+    {
+      "image": "digital-shamans-unreal4-phantom-environments-16-srgb.jpg",
+      "artworkIds": [
+        "564cb9ee-6efc-8797-a865-d8fd3574e8b6"
+      ]
+    },
+    {
+      "image": "digital-shamans-unreal4-phantom-environments-14-srgb.jpg",
+      "artworkIds": [
+        "d6f5ea4a-1d3c-818a-8449-9ae48a0c5965"
+      ]
+    },
+    {
+      "image": "digital-shamans-unreal4-phantom-environments-11-srgb.jpg",
+      "artworkIds": [
+        "b2736f60-207c-837a-b306-f8e01dad4d02"
+      ]
+    },
+    {
+      "image": "digital-shamans-unreal4-phantom-environments-05-srgb.jpg",
+      "artworkIds": [
+        "e171e1be-6210-8d6e-be78-07941548fd91"
+      ]
+    }
+  ],
+  "title": "Phantom: Covert Ops",
+  "fieldOrigins": {
+    "title": {
+      "source": "manual",
+      "modifiedAt": "2026-12-02T15:10:32Z"
+    },
+    "description": {
+      "source": "manual",
+      "modifiedAt": "2026-12-02T15:10:32Z"
+    },
+    "themes": {
+      "source": "visual",
+      "modifiedAt": "2026-12-02T15:10:32Z",
+      "reference": "/galleries/phantom-covert-ops/"
+    },
+    "artStyle": {
+      "source": "visual",
+      "modifiedAt": "2026-12-02T15:10:32Z",
+      "reference": "/galleries/phantom-covert-ops/"
+    },
+    "tags": {
+      "source": "visual",
+      "modifiedAt": "2026-12-02T15:10:32Z",
+      "reference": "/galleries/phantom-covert-ops/"
+    },
+    "developer": {
+      "source": "record",
+      "modifiedAt": "2026-12-02T15:10:32Z",
+      "reference": "https://ndreams.com/games/phantom-covert-ops/"
+    },
+    "platforms": {
+      "source": "record",
+      "modifiedAt": "2026-12-02T15:10:32Z",
+      "reference": "https://ndreams.com/games/phantom-covert-ops/"
+    },
+    "genre": {
+      "source": "record",
+      "modifiedAt": "2026-12-02T15:10:32Z",
+      "reference": "https://ndreams.com/games/phantom-covert-ops/"
+    },
+    "externalLinks": {
+      "source": "record",
+      "modifiedAt": "2026-12-02T15:10:32Z",
+      "reference": "https://ndreams.com/games/phantom-covert-ops/"
+    },
+    "services": {
+      "source": "record",
+      "modifiedAt": "2026-12-02T15:10:32Z",
+      "reference": "/galleries/phantom-covert-ops/"
+    }
   },
-  {
-    "image": "digital-shamans-unreal4-phantom-environments-10-srgb.jpg",
-    "artworkIds": [
-      "9a8e0892-3fd3-8998-b296-31a1a72a1b69"
-    ]
-  },
-  {
-    "image": "digital-shamans-unreal4-phantom-environments-08b-srgb.jpg",
-    "artworkIds": [
-      "f8cb6484-1712-84fc-9a7d-1c9d880ed6e7"
-    ]
-  },
-  {
-    "image": "digital-shamans-chinook-vfx-01-impr05_6k.jpg",
-    "artworkIds": [
-      "30450442-7208-8a8a-8eef-17bc0c57371f"
-    ]
-  },
-  {
-    "image": "digital-shamans-chinook-vfx-06-impr05_6k.jpg",
-    "compare": "digital-shamans-chinook-vfx-07-impr05_6k.jpg",
-    "artworkIds": [
-      "f539acf7-3362-88fc-9fcf-8468d1ac8ddc",
-      "174dd75b-5894-88ed-a869-ed6e5589b7d6"
-    ]
-  },
-  {
-    "image": "digital-shamans-digital-shamans-sm-central-hub-tower-srgb.jpg",
-    "artworkIds": [
-      "4f343838-95eb-8e50-94f4-5135f43791a3"
-    ]
-  },
-  {
-    "image": "digital-shamans-digital-shamans-sm-warehouse-boat-hoist.jpg",
-    "artworkIds": [
-      "297afef7-31a4-8e63-bd48-22259fe5e02f"
-    ]
-  },
-  {
-    "image": "digital-shamans-digital-shamans-sm-pontoon-jack-01.jpg",
-    "artworkIds": [
-      "037af1d0-1522-868d-8006-c325932fd338"
-    ]
-  },
-  {
-    "image": "digital-shamans-digital-shamans-phantom-aksm-unreal4-impr-04.jpg",
-    "artworkIds": [
-      "575cf7fd-7d68-8007-bd87-6f68bd817df8"
-    ]
-  },
-  {
-    "image": "digital-shamans-digital-shamans-phantom-aksm-01-impr-denoised-srgb-02.jpg",
-    "compare": "digital-shamans-digital-shamans-phantom-aksm-02-impr-denoised-srgb.jpg",
-    "artworkIds": [
-      "707d51b6-0070-8c50-af36-033e77d76de1",
-      "7f0e2233-4d12-80c9-8f04-56f2712db294"
-    ]
-  },
-  {
-    "image": "digital-shamans-digital-shamans-noise-maker-01.jpg",
-    "compare": "digital-shamans-digital-shamans-noise-maker-03.jpg",
-    "artworkIds": [
-      "c8b26665-70c7-8031-b315-d4793a141d0e",
-      "41cecf37-2fe0-8402-8456-ba4b0122bb13"
-    ]
-  },
-  {
-    "image": "digital-shamans-unreal4-phantom-environments-16-srgb.jpg",
-    "artworkIds": [
-      "564cb9ee-6efc-8797-a865-d8fd3574e8b6"
-    ]
-  },
-  {
-    "image": "digital-shamans-unreal4-phantom-environments-14-srgb.jpg",
-    "artworkIds": [
-      "d6f5ea4a-1d3c-818a-8449-9ae48a0c5965"
-    ]
-  },
-  {
-    "image": "digital-shamans-unreal4-phantom-environments-11-srgb.jpg",
-    "artworkIds": [
-      "b2736f60-207c-837a-b306-f8e01dad4d02"
-    ]
-  },
-  {
-    "image": "digital-shamans-unreal4-phantom-environments-05-srgb.jpg",
-    "artworkIds": [
-      "e171e1be-6210-8d6e-be78-07941548fd91"
-    ]
-  }
-]
+  "description": "Environment art, props, and visual effects for Phantom: Covert Ops, with the project video.",
+  "themes": [
+    "Industrial",
+    "Wetlands",
+    "Military"
+  ],
+  "artStyle": "Realistic",
+  "tags": [
+    "Aircraft Interior",
+    "Watchtowers",
+    "Foliage"
+  ],
+  "developer": "nDreams",
+  "platforms": [
+    "Oculus Quest",
+    "Oculus Rift"
+  ],
+  "genre": [
+    "Stealth Action"
+  ],
+  "externalLinks": [
+    {
+      "label": "Phantom: Covert Ops at nDreams",
+      "url": "https://ndreams.com/games/phantom-covert-ops/"
+    }
+  ],
+  "services": [
+    "Environment Art",
+    "Prop Art",
+    "Visual Effects"
+  ]
+}

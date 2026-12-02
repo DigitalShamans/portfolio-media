@@ -67,6 +67,15 @@ class PublicationCleanupTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn('"remove_count": 1', result.stdout)
 
+    def test_metadata_envelope_keeps_selected_files_without_artwork_catalogue(self):
+        (self.gallery / 'gallery.json').write_text(json.dumps({
+            'schemaVersion': 1, 'title': 'Example', 'slug': 'example', 'items': self.entries,
+        }), encoding='utf-8')
+        result = self.run_cleanup()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertFalse((self.gallery / 'Omitted.jpg').exists())
+        self.assertTrue((self.gallery / '1440p' / 'Final.webp').exists())
+
     def test_activated_delivery_excludes_originals_and_preserves_previews_and_public_images(self):
         self.media_config.write_text(json.dumps({'revision': 'a' * 40}), encoding='utf-8')
         (self.gallery / 'Final.jpg').unlink()

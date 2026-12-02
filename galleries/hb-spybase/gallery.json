@@ -1,126 +1,210 @@
-[
-  {
-    "image": "SpyBase_106b_WIP.jpg",
-    "compare": "SpyBase_105a_WIP.jpg",
-    "artworkIds": [
-      "7ee46b33-3821-8ac5-98c4-1a206cb92121",
-      "2b235938-2fb8-863a-9dfb-e469ab152069"
-    ]
+{
+  "schemaVersion": 1,
+  "galleryId": "2d6ed337-aaca-52ed-936b-a5b855d9c83a",
+  "slug": "hb-spybase",
+  "items": [
+    {
+      "image": "SpyBase_106b_WIP.jpg",
+      "compare": "SpyBase_105a_WIP.jpg",
+      "artworkIds": [
+        "7ee46b33-3821-8ac5-98c4-1a206cb92121",
+        "2b235938-2fb8-863a-9dfb-e469ab152069"
+      ]
+    },
+    {
+      "image": "SpyBase_107a_WIP.jpg",
+      "artworkIds": [
+        "142dc868-8818-8a6f-a682-b68213db0613"
+      ]
+    },
+    {
+      "image": "SpyBase_106a_WIP.jpg",
+      "artworkIds": [
+        "4db4ea57-91ec-8ddb-a9ce-79c6e600a75f"
+      ]
+    },
+    {
+      "image": "SpyBase_100a_WIP.jpg",
+      "compare": "SpyBase_111a_WIP.jpg",
+      "artworkIds": [
+        "fd1f57d0-6cc8-8a33-9181-09200266658d",
+        "93ff04e7-5e9d-8af2-b70a-7f17e7688fd9"
+      ]
+    },
+    {
+      "image": "SpyBase_108a_WIP.jpg",
+      "artworkIds": [
+        "42f11d84-37c2-82e3-92eb-25845c405ea1"
+      ]
+    },
+    {
+      "image": "SpyBase_112a_WIP.jpg",
+      "artworkIds": [
+        "a933d3a4-e36e-85c9-8377-55fa37d4ba47"
+      ]
+    },
+    {
+      "image": "SpyBase_115a_WIP.jpg",
+      "compare": "SpyBase_114a_WIP.jpg",
+      "artworkIds": [
+        "a80ae950-71f2-8fc2-b449-8cd3afc5a9f4",
+        "0039db68-7a0e-8d74-96c1-349c998b04ed"
+      ]
+    },
+    {
+      "image": "SpyBase_103a_WIP.jpg",
+      "compare": "SpyBase_102a_WIP.jpg",
+      "artworkIds": [
+        "462041a0-aa7e-817d-9ce4-473a2d3ba8e3",
+        "41ca9d99-9aca-8e7a-b505-3be00a144270"
+      ]
+    },
+    {
+      "image": "SpyBase_101a_WIP.jpg",
+      "compare": "SpyBase_104a_WIP.jpg",
+      "artworkIds": [
+        "f756c071-1249-817e-bc4c-0fb1b4cccdcb",
+        "1458db14-b90f-8ed1-9616-15d3c9a6ba19"
+      ]
+    },
+    {
+      "image": "SpyBase_01.jpg",
+      "compare": "SpyBase_01_Wireframe.jpg",
+      "artworkIds": [
+        "cbe65117-6697-8d9f-8f10-0eedc6f80690",
+        "5c38cd7c-b2c3-8bd1-9b9b-0c244b3465c1"
+      ]
+    },
+    {
+      "image": "SpyBase_03.jpg",
+      "compare": "SpyBase_03_Wireframe.jpg",
+      "artworkIds": [
+        "28eb2353-df43-8880-8107-693dc37b6346",
+        "98cb71ed-755c-8f65-9014-008762eee0c9"
+      ]
+    },
+    {
+      "image": "SpyBase_04.jpg",
+      "compare": "SpyBase_04_Wireframe.jpg",
+      "artworkIds": [
+        "b533f151-6ab5-8134-93a7-252f5b1be43d",
+        "6f43eefc-3c46-8dfb-a0f4-75a2ab98202b"
+      ]
+    },
+    {
+      "image": "SpyBase_05.jpg",
+      "compare": "SpyBase_05_Wireframe.jpg",
+      "artworkIds": [
+        "3e325859-b0f8-86c3-8c8f-89b28d5acfdb",
+        "ae210a27-2f35-87a9-9dfd-55f22fee39f3"
+      ]
+    },
+    {
+      "image": "SpyBase_08.jpg",
+      "compare": "SpyBase_08_Wireframe.jpg",
+      "artworkIds": [
+        "6c0fcb82-74cb-84c2-89bd-97fca93c863f",
+        "f4750e11-2125-8664-9569-e67035e60fe0"
+      ]
+    },
+    {
+      "image": "SpyBase_WindTunnels_Colliders_01.jpg",
+      "artworkIds": [
+        "37cc4942-7244-87cc-a63f-1cba2bb83281"
+      ]
+    },
+    {
+      "image": "SpyBase_32a.jpg",
+      "artworkIds": [
+        "9faab2de-7e17-8368-8eca-67e010617b8f"
+      ]
+    },
+    {
+      "image": "SpyBase_35aa.jpg",
+      "compare": "SpyBase_34a.jpg",
+      "artworkIds": [
+        "9abf8e86-ae20-8484-9d6e-758b4abe23e7",
+        "66a9570a-cec9-80e5-add1-2202109f0c32"
+      ]
+    }
+  ],
+  "title": "Hard Bullet - Spy Base",
+  "fieldOrigins": {
+    "title": {
+      "source": "manual",
+      "modifiedAt": "2026-12-02T15:10:32Z"
+    },
+    "description": {
+      "source": "manual",
+      "modifiedAt": "2026-12-02T15:10:32Z"
+    },
+    "themes": {
+      "source": "visual",
+      "modifiedAt": "2026-12-02T15:10:32Z",
+      "reference": "/galleries/hb-spybase/"
+    },
+    "artStyle": {
+      "source": "visual",
+      "modifiedAt": "2026-12-02T15:10:32Z",
+      "reference": "/galleries/hb-spybase/"
+    },
+    "tags": {
+      "source": "visual",
+      "modifiedAt": "2026-12-02T15:10:32Z",
+      "reference": "/galleries/hb-spybase/"
+    },
+    "developer": {
+      "source": "record",
+      "modifiedAt": "2026-12-02T15:10:32Z",
+      "reference": "https://store.steampowered.com/app/1294760/Hard_Bullet/"
+    },
+    "platforms": {
+      "source": "record",
+      "modifiedAt": "2026-12-02T15:10:32Z",
+      "reference": "https://store.steampowered.com/app/1294760/Hard_Bullet/"
+    },
+    "genre": {
+      "source": "record",
+      "modifiedAt": "2026-12-02T15:10:32Z",
+      "reference": "https://store.steampowered.com/app/1294760/Hard_Bullet/"
+    },
+    "externalLinks": {
+      "source": "record",
+      "modifiedAt": "2026-12-02T15:10:32Z",
+      "reference": "https://store.steampowered.com/app/1294760/Hard_Bullet/"
+    },
+    "services": {
+      "source": "record",
+      "modifiedAt": "2026-12-02T15:10:32Z",
+      "reference": "/galleries/hb-spybase/"
+    }
   },
-  {
-    "image": "SpyBase_107a_WIP.jpg",
-    "artworkIds": [
-      "142dc868-8818-8a6f-a682-b68213db0613"
-    ]
-  },
-  {
-    "image": "SpyBase_106a_WIP.jpg",
-    "artworkIds": [
-      "4db4ea57-91ec-8ddb-a9ce-79c6e600a75f"
-    ]
-  },
-  {
-    "image": "SpyBase_100a_WIP.jpg",
-    "compare": "SpyBase_111a_WIP.jpg",
-    "artworkIds": [
-      "fd1f57d0-6cc8-8a33-9181-09200266658d",
-      "93ff04e7-5e9d-8af2-b70a-7f17e7688fd9"
-    ]
-  },
-  {
-    "image": "SpyBase_108a_WIP.jpg",
-    "artworkIds": [
-      "42f11d84-37c2-82e3-92eb-25845c405ea1"
-    ]
-  },
-  {
-    "image": "SpyBase_112a_WIP.jpg",
-    "artworkIds": [
-      "a933d3a4-e36e-85c9-8377-55fa37d4ba47"
-    ]
-  },
-  {
-    "image": "SpyBase_115a_WIP.jpg",
-    "compare": "SpyBase_114a_WIP.jpg",
-    "artworkIds": [
-      "a80ae950-71f2-8fc2-b449-8cd3afc5a9f4",
-      "0039db68-7a0e-8d74-96c1-349c998b04ed"
-    ]
-  },
-  {
-    "image": "SpyBase_103a_WIP.jpg",
-    "compare": "SpyBase_102a_WIP.jpg",
-    "artworkIds": [
-      "462041a0-aa7e-817d-9ce4-473a2d3ba8e3",
-      "41ca9d99-9aca-8e7a-b505-3be00a144270"
-    ]
-  },
-  {
-    "image": "SpyBase_101a_WIP.jpg",
-    "compare": "SpyBase_104a_WIP.jpg",
-    "artworkIds": [
-      "f756c071-1249-817e-bc4c-0fb1b4cccdcb",
-      "1458db14-b90f-8ed1-9616-15d3c9a6ba19"
-    ]
-  },
-  {
-    "image": "SpyBase_01.jpg",
-    "compare": "SpyBase_01_Wireframe.jpg",
-    "artworkIds": [
-      "cbe65117-6697-8d9f-8f10-0eedc6f80690",
-      "5c38cd7c-b2c3-8bd1-9b9b-0c244b3465c1"
-    ]
-  },
-  {
-    "image": "SpyBase_03.jpg",
-    "compare": "SpyBase_03_Wireframe.jpg",
-    "artworkIds": [
-      "28eb2353-df43-8880-8107-693dc37b6346",
-      "98cb71ed-755c-8f65-9014-008762eee0c9"
-    ]
-  },
-  {
-    "image": "SpyBase_04.jpg",
-    "compare": "SpyBase_04_Wireframe.jpg",
-    "artworkIds": [
-      "b533f151-6ab5-8134-93a7-252f5b1be43d",
-      "6f43eefc-3c46-8dfb-a0f4-75a2ab98202b"
-    ]
-  },
-  {
-    "image": "SpyBase_05.jpg",
-    "compare": "SpyBase_05_Wireframe.jpg",
-    "artworkIds": [
-      "3e325859-b0f8-86c3-8c8f-89b28d5acfdb",
-      "ae210a27-2f35-87a9-9dfd-55f22fee39f3"
-    ]
-  },
-  {
-    "image": "SpyBase_08.jpg",
-    "compare": "SpyBase_08_Wireframe.jpg",
-    "artworkIds": [
-      "6c0fcb82-74cb-84c2-89bd-97fca93c863f",
-      "f4750e11-2125-8664-9569-e67035e60fe0"
-    ]
-  },
-  {
-    "image": "SpyBase_WindTunnels_Colliders_01.jpg",
-    "artworkIds": [
-      "37cc4942-7244-87cc-a63f-1cba2bb83281"
-    ]
-  },
-  {
-    "image": "SpyBase_32a.jpg",
-    "artworkIds": [
-      "9faab2de-7e17-8368-8eca-67e010617b8f"
-    ]
-  },
-  {
-    "image": "SpyBase_35aa.jpg",
-    "compare": "SpyBase_34a.jpg",
-    "artworkIds": [
-      "9abf8e86-ae20-8484-9d6e-758b4abe23e7",
-      "66a9570a-cec9-80e5-add1-2202109f0c32"
-    ]
-  }
-]
+  "description": "Environment art by Digital Shamans for Hard Bullet's Spy Base, featured in Artur Perzyna's portfolio. The 4K screenshots show industrial interiors, red lighting, and a red-lit wind tunnel with an industrial fan.",
+  "themes": [
+    "Industrial",
+    "Interior Architecture"
+  ],
+  "artStyle": "Realistic",
+  "tags": [
+    "Wind Tunnel",
+    "Industrial Fan",
+    "Red Lighting"
+  ],
+  "developer": "GexagonVR",
+  "platforms": [
+    "PC VR"
+  ],
+  "genre": [
+    "Action",
+    "Sandbox"
+  ],
+  "externalLinks": [
+    {
+      "label": "HARD BULLET on Steam",
+      "url": "https://store.steampowered.com/app/1294760/Hard_Bullet/"
+    }
+  ],
+  "services": [
+    "Environment Art"
+  ]
+}

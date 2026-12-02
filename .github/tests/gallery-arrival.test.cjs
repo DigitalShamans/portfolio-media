@@ -482,7 +482,8 @@ test('personal Vegetation excludes the configured images regardless of studio or
   const personal = fs.readFileSync(path.join(root, 'artur/galleries/vegetation/index.html'), 'utf8');
   const studio = fs.readFileSync(path.join(root, 'galleries/vegetation/index.html'), 'utf8');
   const manifest = fs.readFileSync(path.join(root, 'galleries/vegetation/gallery.json'), 'utf8');
-  const original = JSON.parse(manifest);
+  const document = JSON.parse(manifest);
+  const original = Array.isArray(document) ? document : document.items;
   const excluded = JSON.parse(personal.match(/^gallery_exclude: (.+)$/m)[1]);
   assert.doesNotMatch(studio, /^gallery_exclude:/m);
   assert.match(layouts[0], /data-gallery-manifest="gallery-personal\.json"/);
@@ -493,7 +494,7 @@ test('personal Vegetation excludes the configured images regardless of studio or
   assert.ok(start >= 0 && end > start);
   const run = dataset => vm.runInNewContext(
     '(async () => {' + viewer.slice(start, end) + 'return JSON.stringify(entries);})()',
-    { gallery: { dataset }, GalleryData: { parse: JSON.parse }, response: { text: async () => manifest } }
+    { gallery: { dataset }, GalleryData: { parseDocument: () => ({ entries: original }) }, response: { text: async () => manifest } }
   );
   assert.deepEqual(JSON.parse(await run({ galleryExclude: JSON.stringify(excluded) })),
     original.filter(entry => !excluded.includes(entry.image)));

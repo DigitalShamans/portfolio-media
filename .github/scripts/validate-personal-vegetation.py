@@ -33,16 +33,20 @@ personal = GalleryPage(site / 'artur/galleries/vegetation/index.html')
 studio = GalleryPage(site / 'galleries/vegetation/index.html')
 folder = site / 'galleries/vegetation'
 full = json.loads((folder / 'gallery.json').read_text(encoding='utf-8'))
+full_items = full['items'] if isinstance(full, dict) else full
 payload = (folder / 'gallery-personal.json').read_bytes()
 filtered = json.loads(payload)
+filtered_items = filtered['items'] if isinstance(filtered, dict) else filtered
 excluded = set(json.loads(personal.gallery['data-gallery-exclude']))
 assert personal.gallery['data-gallery-manifest'] == 'gallery-personal.json'
 assert urljoin(personal.base, personal.gallery['data-gallery-manifest']) == '/galleries/vegetation/gallery-personal.json'
-assert filtered == [entry for entry in full if entry['image'] not in excluded]
+assert filtered_items == [entry for entry in full_items if entry['image'] not in excluded]
+if isinstance(full, dict):
+    assert filtered == {**full, 'items': filtered_items}
 assert 'data-gallery-manifest' not in studio.gallery and 'data-gallery-exclude' not in studio.gallery
 assert personal.versions['gallery-personal.json'] == hashlib.sha256(payload).hexdigest()
 viewer = (site / 'galleries/gallery-viewer.js').read_bytes()
 for page in (personal, studio):
     assert parse_qs(urlsplit(page.viewer).query)['v'] == [hashlib.sha256(viewer).hexdigest()]
 assert b"galleryAssetUrl(gallery.dataset.galleryManifest || 'gallery.json')" in viewer
-print(f'Built Vegetation verified: personal {len(filtered)}, studio {len(full)}; viewer and manifest revisions match.')
+print(f'Built Vegetation verified: personal {len(filtered_items)}, studio {len(full_items)}; viewer and manifest revisions match.')

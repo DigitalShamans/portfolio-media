@@ -6,6 +6,7 @@
   <aside class="gallery-commentary" aria-label="Behind the Work" hidden
     data-commentary="{{ include.data | jsonify | escape }}" data-voice="{{ include.voice | escape }}"
     {% if show_dialogue %}data-dialogue{% endif %}
+    {% if include.gallery_title %}data-gallery-title="{{ include.gallery_title | escape }}" data-gallery-description="{{ include.gallery_description | escape }}"{% endif %}
     {% if include.page_context %}data-commentary-page="{{ include.page_context | escape }}"{% endif %}
     {% if include.about %}data-commentary-about="{{ include.about | jsonify | escape }}"{% endif %}>
     <div class="gallery-commentary__launcher">
@@ -22,7 +23,10 @@
         </h2>
       </header>
       <form class="gallery-commentary__search" role="search" aria-label="Find a portfolio topic"
-        data-topics="{{ '/assets/gallery-commentary-topics.json' | relative_url }}?v={{ site.github.build_revision | escape }}">
+        data-topics="{{ '/assets/gallery-commentary-topics.json' | relative_url }}?v={{ site.data.portfolio_metadata_versions.topics | escape }}"
+        {% if site.data.portfolio_metadata_versions.artworks %}
+          data-artworks="{{ '/artworks.json' | relative_url }}?v={{ site.data.portfolio_metadata_versions.artworks | escape }}"
+        {% endif %}>
         <label for="gallery-commentary-search">Show me:</label>
         <input id="gallery-commentary-search" class="gallery-commentary__search-input" type="search"
           placeholder="Project or topic" enterkeyhint="search" autocomplete="off" maxlength="120">
