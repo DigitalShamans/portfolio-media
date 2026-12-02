@@ -52,12 +52,12 @@
     },
     "themes": {
       "source": "visual",
-      "modifiedAt": "2026-12-02T15:10:32Z",
+      "modifiedAt": "2026-12-02T17:43:21Z",
       "reference": "/galleries/nfs-unbound/"
     },
     "tags": {
       "source": "visual",
-      "modifiedAt": "2026-12-02T15:10:32Z",
+      "modifiedAt": "2026-12-02T17:43:21Z",
       "reference": "/galleries/nfs-unbound/"
     },
     "developer": {
@@ -83,12 +83,11 @@
   },
   "description": "Selected 4K shots from the Need for Speed Unbound reveal trailer, along with the official trailer, from the Digital Shamans ArtStation project.",
   "themes": [
-    "Street Racing",
-    "Urban Nightlife"
+    "Street Racing"
   ],
   "tags": [
     "Cars",
-    "Night Lighting",
+    "Artificial Lighting",
     "Reveal Trailer"
   ],
   "developer": "Criterion Games",

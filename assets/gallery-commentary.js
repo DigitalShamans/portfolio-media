@@ -54,7 +54,8 @@
   let conversation;
   let topicCatalogue;
   const metadata = typeof PortfolioMetadata === 'undefined' ? undefined : PortfolioMetadata;
-  let artworkCatalogue;
+  const noArtworks = {};
+  const noTopics = [];
   let searchRequest = 0;
 
   function enableDockMovement() {
@@ -324,16 +325,28 @@
 
   const searchStopWords = new Set(('a about an and are as at can did do does find for how i in is it me of on or our ' +
     'please see show tell the this to us was were what where which who with would you your ' +
-    'associated demonstrate demonstrating experience featuring project projects theme themed work works').split(' '));
+    'associated demonstrate demonstrating experience featuring project projects theme themed use used uses using work works').split(' '));
 
   function searchWords(text) {
     const normalized = text.toLowerCase().normalize('NFKD').replace(/\p{M}/gu, '')
       .replace(/\boptimization\b/g, 'optimisation')
       .replace(/\bvirtual reality\b/g, 'vr')
       .replace(/\bproduction tools?\b/g, 'software');
-    const words = normalized.match(/[\p{L}\p{N}]+/gu) ?? [];
-    const terms = words.filter(word => !searchStopWords.has(word));
-    if (!terms.length && words.includes('about')) return ['about'];
+    const words = [...normalized.matchAll(/[\p{L}\p{N}]+/gu)];
+    const terms = [];
+    for (let index = 0; index < words.length; index++) {
+      const token = words[index];
+      const [word] = token;
+      if (searchStopWords.has(word)) continue;
+      // Product and project names such as Quest 3 or Sniper Elite 4 need the word and number together.
+      const next = words[index + 1];
+      if (next && /\p{L}/u.test(word) && /^[0-9]+$/.test(next[0]) &&
+          /^[\s-]+$/.test(normalized.slice(token.index + word.length, next.index))) {
+        terms.push(`${word} ${next[0]}`);
+        index++;
+      } else terms.push(word);
+    }
+    if (!terms.length && words.some(([word]) => word === 'about')) return ['about'];
     return terms;
   }
 
@@ -357,7 +370,7 @@
 
   function searchTopic(entry, evidence) {
     const context = { ...entry.context, label: entry.title };
-    if (evidence) context.note += `\n\n${evidence}`;
+    if (evidence) context.note = [context.note, evidence].filter(Boolean).join('\n\n');
     const turns = dialogueTurns(context, context.questions ?? entry.parent?.questions ?? [], entry.parent);
     return { entry, context, turns, replies: searchReplies(turns) };
   }
@@ -371,21 +384,23 @@
     let bestScore = 0;
 
     function matchesWord(terms, word) {
-      return terms.includes(word) || (word.length >= 4 && terms.some(term => term.startsWith(word) || word === term + 's'));
+      return terms.includes(word) || (!word.includes(' ') && word.length >= 4 &&
+        terms.some(term => term.startsWith(word) || word === term + 's'));
     }
 
     for (const entry of entries) {
-      const names = [entry.title, entry.key, ...(entry.aliases ?? [])].filter(Boolean).map(searchWords);
+      const names = [entry.searchTitle ?? entry.title, entry.key, ...(entry.aliases ?? [])].filter(Boolean).map(searchWords);
       const nameWords = names.flat();
       const fieldWords = fields => (fields ?? []).map(field => ({ ...field, words: searchWords(`${field.label} ${field.value}`) }));
       const direct = fieldWords(entry.metadataFields);
       const inherited = fieldWords(entry.galleryFields);
       const artworkWords = searchWords(entry.artworkEvidence || '');
       const topic = searchTopic(entry);
+      const contextWords = [topic.context.note, entry.description].filter(Boolean).flatMap(searchWords);
 
-      function consider(reply, labels, text) {
+      function consider(reply, labels) {
         const labelWords = labels.flat();
-        const textWords = searchWords(text);
+        const replyWords = reply ? searchWords(reply.answer) : [];
         let score = isCurrent(entry) ? 1 : 0;
         let matched = 0;
         for (const word of words) {
@@ -393,8 +408,9 @@
           if (matchesWord(nameWords, word)) score += 9;
           else if (matchesWord(labelWords, word)) score += 6;
           else if (own) score += 8;
-          else if (matchesWord(textWords, word)) score += 2;
+          else if (matchesWord(replyWords, word) || matchesWord(contextWords, word)) score += 2;
           else if (inherited.some(field => matchesWord(field.words, word))) score += 1;
+          else if (word.includes(' ')) return;
           else continue;
           matched++;
         }
@@ -410,8 +426,8 @@
         }
       }
 
-      consider(null, [], [topic.context.note, entry.description].filter(Boolean).join(' '));
-      for (const reply of topic.replies) consider(reply, [reply.id, ...reply.labels].map(searchWords), reply.answer);
+      consider(null, []);
+      for (const reply of topic.replies) consider(reply, [reply.id, ...reply.labels].map(searchWords));
     }
     return best;
   }
@@ -427,7 +443,8 @@
   }
 
   function loadTopics() {
-    topicCatalogue ??= metadata?.loadTopics(searchForm.dataset.topics, voice) ?? fetch(searchForm.dataset.topics).then(response => {
+    if (metadata) return metadata.loadTopics(searchForm.dataset.topics, voice);
+    topicCatalogue ??= fetch(searchForm.dataset.topics).then(response => {
       if (!response.ok) throw new Error('Could not load portfolio topics');
       return response.json();
     }).then(catalogue => catalogue[voice] ?? []).catch(error => {
@@ -437,18 +454,24 @@
     return topicCatalogue;
   }
 
-  function loadArtworks() {
-    artworkCatalogue ??= metadata?.loadArtworkCatalogue(searchForm.dataset.artworks).catch(() => ({})) ?? Promise.resolve({});
-    return artworkCatalogue;
-  }
-
   async function start() {
     const galleryReady = staticPage ? undefined : window.GalleryViewer?.ready;
     let searchIndex;
+    let catalogue;
     let rendered;
     let items = [];
     const itemIndex = new Map();
     const visible = new Set();
+
+    async function loadArtworks() {
+      if (!metadata || !searchForm.dataset.artworks) return noArtworks;
+      const loaded = await metadata.loadArtworkCatalogue(searchForm.dataset.artworks).catch(() => noArtworks);
+      if (loaded !== catalogue) {
+        catalogue = loaded;
+        schedulePreview();
+      }
+      return loaded;
+    }
 
     function currentImage() {
       const height = document.documentElement.clientHeight;
@@ -471,7 +494,9 @@
       const item = items[index];
       const variant = item.visibleVariant;
       const artworkId = rendered.entries[index].artworkIds?.[variant];
-      return notesById.get(artworkId) ?? notesByFilename.get(item.filenames[variant]) ?? activeProject;
+      if (catalogue === undefined && metadata && searchForm.dataset.artworks) return activeProject;
+      const fallback = notesById.get(artworkId) ?? notesByFilename.get(item.filenames[variant]) ?? activeProject;
+      return metadata?.artworkContext(catalogue?.[artworkId], fallback) ?? fallback;
     }
 
     function updatePreview() {
@@ -528,18 +553,18 @@
       return { title, context: activeProject, url: location.pathname, artworks: localArtworks };
     }
 
-    function loadSearchIndex() {
-      searchIndex ??= Promise.all([loadTopics().catch(() => []), loadArtworks()]).then(async ([topics, catalogue]) => {
-        const entries = metadata
-          ? await metadata.enrichTopics(topics, catalogue, { url: location.pathname, ready: galleryReady })
-          : [...topics];
-        if (!entries.some(isCurrent)) {
-          const topic = currentTopic();
-          if (topic.title) entries.push(metadata?.addGalleryMetadata(topic, await galleryReady, catalogue) ?? topic);
-        }
-        return entries;
-      });
-      return searchIndex;
+    async function loadSearchIndex() {
+      const [topics, artworks] = await Promise.all([loadTopics().catch(() => noTopics), loadArtworks()]);
+      if (searchIndex?.topics === topics && searchIndex.artworks === artworks) return searchIndex.entries;
+      const entries = metadata
+        ? await metadata.enrichTopics(topics, artworks, { url: location.pathname, ready: galleryReady })
+        : [...topics];
+      if (!entries.some(isCurrent)) {
+        const topic = currentTopic();
+        if (topic.title) entries.push(metadata?.addGalleryMetadata(topic, await galleryReady, artworks) ?? topic);
+      }
+      if (entries.every(topic => !topic.manifest || topic.metadataFields)) searchIndex = { topics, artworks, entries };
+      return entries;
     }
 
     function showMatch(match, query, moveFocus, jump = true) {
@@ -549,7 +574,10 @@
       searchBack.hidden = !reply && !entry.reference;
       if (about) activeProject = project;
       showQuestions(context, match, moveFocus);
-      if (!jump) return;
+      if (jump) revealMatch(entry);
+    }
+
+    function revealMatch(entry) {
       if (!entry.reference) {
         window.scrollTo({ top: 0, behavior: 'instant' });
         return;
@@ -567,28 +595,34 @@
       if (selection.get('show-work') !== '1') return false;
       const reference = selection.get('artwork');
       const artwork = localArtworks.find(item => item.reference === reference);
-      const match = searchTopic(artwork ? { ...artwork, parent: project } : {
+      const fallback = artwork ? { ...artwork, parent: project } : {
         title: project.label ?? galleryTitle,
         context: project,
         reference
-      });
-      match.reply = match.replies.find(reply => reply.id === selection.get('answer'));
-      showMatch(match, undefined, false, jump);
+      };
       const query = selection.get('query');
-      if (query && metadata && galleryReady) {
-        const hash = location.hash;
-        const request = searchRequest;
-        void Promise.all([galleryReady, loadArtworks()]).then(([manifest, catalogue]) => {
-          if (hash !== location.hash || request !== searchRequest || !manifest) return;
-          const selected = metadata.addGalleryMetadata(currentTopic(), manifest, catalogue);
-          const candidate = reference
-            ? selected.artworks?.find(item => item.reference === reference) : selected;
-          if (!candidate) return;
-          const enriched = searchTopic({ ...candidate, parent: project }, metadataEvidence(candidate, searchWords(query)));
-          enriched.reply = enriched.replies.find(reply => reply.id === selection.get('answer'));
-          showMatch(enriched, query, false, false);
-        });
+      function showArrival(entry, jumpToImage) {
+        const evidence = query && metadataEvidence(entry, searchWords(query));
+        const match = searchTopic(entry, evidence);
+        match.reply = match.replies.find(reply => reply.id === selection.get('answer'));
+        showMatch(match, query, false, jumpToImage);
       }
+
+      if ((!query && !reference) || !metadata || !galleryReady) {
+        showArrival(fallback, jump);
+        return true;
+      }
+
+      if (jump) revealMatch(fallback);
+      const hash = location.hash;
+      const request = searchRequest;
+      void Promise.all([galleryReady, loadArtworks()]).then(([manifest, artworks]) => {
+        if (hash !== location.hash || request !== searchRequest) return;
+        const selected = metadata.addGalleryMetadata(currentTopic(), manifest, artworks);
+        const candidate = reference
+          ? selected.artworks?.find(item => item.reference === reference) : selected;
+        showArrival(candidate ? { ...candidate, parent: project } : fallback, false);
+      });
       return true;
     }
 
@@ -622,7 +656,7 @@
       const selection = new URLSearchParams({ 'show-work': '1' });
       if (entry.reference) selection.set('artwork', entry.reference);
       if (reply) selection.set('answer', reply.id);
-      if (entry.metadataFields?.length || entry.galleryFields?.length) selection.set('query', query);
+      if (entry.catalogueArtwork || entry.metadataFields?.length || entry.galleryFields?.length) selection.set('query', query);
       url.hash = selection.toString();
       if (url.pathname !== location.pathname) {
         location.assign(url.href);

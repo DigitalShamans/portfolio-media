@@ -490,6 +490,11 @@
       "source": "record",
       "modifiedAt": "2026-12-02T15:10:32Z",
       "reference": "/galleries/hb-egypt/"
+    },
+    "workPlatforms": {
+      "source": "record",
+      "modifiedAt": "2026-12-02T17:43:21Z",
+      "reference": "https://digitalshamans.co.uk/galleries/hb-egypt/"
     }
   },
   "description": "Environment art by Digital Shamans for Hard Bullet's Egypt, featured in Artur Perzyna's portfolio. The 4K screenshots show sandstone architecture and columns, with views of a pyramid.",
@@ -522,5 +527,8 @@
   ],
   "engine": [
     "Unity"
+  ],
+  "workPlatforms": [
+    "Meta Quest 3"
   ]
 }

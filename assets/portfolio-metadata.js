@@ -2,11 +2,13 @@
 
 const PortfolioMetadata = (() => {
   const requests = new Map();
+  const maximumAttempts = 2;
   const cacheName = 'portfolio-public-metadata-v1';
   const fieldLabels = [
     ['developer', 'Developer'], ['client', 'Client'], ['productionPeriod', 'Production period'],
     ['responsibilities', 'Responsibilities'], ['services', 'Services'], ['engine', 'Engine'],
-    ['software', 'Software'], ['platforms', 'Platforms'], ['genre', 'Genre'], ['artStyle', 'Art style'],
+    ['software', 'Software'], ['platforms', 'Platforms'], ['workPlatforms', 'Work platforms'],
+    ['genre', 'Genre'], ['artStyle', 'Art style'],
     ['themes', 'Themes'], ['tags', 'Tags'], ['contributors', 'Contributors'], ['externalLinks', 'Project links'],
   ];
 
@@ -18,31 +20,36 @@ const PortfolioMetadata = (() => {
 
   function read(url, parse, persist = false) {
     const parsed = publicUrl(url);
-    if (!requests.has(parsed.href)) {
-      const request = (async () => {
-        const key = parsed.origin + parsed.pathname;
-        // Keep one last valid copy at the unversioned cache key for an offline refresh.
-        const cache = persist && globalThis.caches
-          ? await globalThis.caches.open(cacheName).catch(() => undefined) : undefined;
+    const previous = requests.get(parsed.href);
+    if (previous && (!previous.failed || previous.attempts >= maximumAttempts)) return previous.promise;
+    const request = { attempts: (previous?.attempts ?? 0) + 1, failed: false };
+    request.promise = (async () => {
+      const key = parsed.origin + parsed.pathname;
+      // Keep one last valid copy at the unversioned cache key for an offline refresh.
+      const cache = persist && globalThis.caches
+        ? await globalThis.caches.open(cacheName).catch(() => undefined) : undefined;
+      try {
+        const response = await fetch(parsed.href, {
+          cache: previous ? 'reload' : parsed.searchParams.get('v') ? 'force-cache' : 'no-cache',
+          signal: AbortSignal.timeout(6000),
+        });
+        if (!response.ok) throw new Error('Portfolio metadata is unavailable.');
+        const copy = cache && response.clone();
+        const value = parse(await response.text());
+        if (copy) void cache.put(key, copy).catch(() => {});
+        return value;
+      } catch (error) {
         try {
-          const response = await fetch(parsed.href, {
-            cache: parsed.searchParams.get('v') ? 'force-cache' : 'no-cache',
-            signal: AbortSignal.timeout(6000),
-          });
-          if (!response.ok) throw new Error('Portfolio metadata is unavailable.');
-          const copy = cache && response.clone();
-          const value = parse(await response.text());
-          if (copy) void cache.put(key, copy).catch(() => {});
-          return value;
-        } catch (error) {
           const saved = cache && await cache.match(key).catch(() => undefined);
           if (saved) return parse(await saved.text());
           throw error;
+        } finally {
+          request.failed = true;
         }
-      })();
-      requests.set(parsed.href, request);
-    }
-    return requests.get(parsed.href);
+      }
+    })();
+    requests.set(parsed.href, request);
+    return request.promise;
   }
 
   function parseCatalogue(text) {
@@ -96,6 +103,18 @@ const PortfolioMetadata = (() => {
       .filter(field => field.value);
   }
 
+  function publishedText(record, field) {
+    const value = typeof record[field] === 'string' ? record[field].trim() : '';
+    if (value || record.fieldOrigins?.[field]?.source === 'manual') return value;
+  }
+
+  function artworkContext(record, fallback) {
+    if (!record) return fallback;
+    const label = publishedText(record, 'title') ?? fallback.label;
+    const note = publishedText(record, 'description') ?? fallback.note;
+    return label === fallback.label && note === fallback.note ? fallback : { ...fallback, label, note };
+  }
+
   function addGalleryMetadata(topic, document, catalogue) {
     if (!document) return topic.excluded?.length ? { ...topic, artworks: [] } : topic;
     const galleryFields = metadataFields(document.metadata);
@@ -114,12 +133,13 @@ const PortfolioMetadata = (() => {
         const authored = artworkById.get(reference) ?? artworkById.get(names[index]);
         artworkById.delete(reference);
         artworkById.delete(names[index]);
-        const title = record.title || authored?.title || `${topic.title}, image ${imageNumber}`;
-        const description = record.description || '';
+        const title = publishedText(record, 'title') ?? authored?.title;
+        const description = publishedText(record, 'description') ?? authored?.context?.note;
         artworks.push({
-          ...authored, reference, title, description,
-          context: { ...authored?.context, note: authored?.context?.note || description || `An artwork in ${topic.title}.` },
-          artworkEvidence: [record.title, description, authored?.title, authored?.context?.note].filter(Boolean).join(' '),
+          ...authored, reference, title: title ?? `${topic.title}, image ${imageNumber}`, searchTitle: title ?? '',
+          description: description ?? '',
+          context: { ...authored?.context, label: title, note: description ?? `An artwork in ${topic.title}.` },
+          artworkEvidence: [title, description].filter(Boolean).join(' '),
           metadataFields: metadataFields(record), galleryFields, catalogueArtwork: true,
         });
       }
@@ -144,5 +164,5 @@ const PortfolioMetadata = (() => {
     return results;
   }
 
-  return { loadArtworkCatalogue, loadTopics, enrichTopics, addGalleryMetadata };
+  return { loadArtworkCatalogue, loadTopics, enrichTopics, addGalleryMetadata, artworkContext };
 })();
