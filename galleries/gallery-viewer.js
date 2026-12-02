@@ -1500,10 +1500,10 @@ async function loadGallery() {
     const response = await (galleryAccess ? galleryAccess.manifest()
       : fetch(galleryAssetUrl(gallery.dataset.galleryManifest || 'gallery.json')));
     if (!response.ok) throw new Error('Gallery order unavailable.');
+    const avifSupported = await avifSupport;
     const excluded = new Set(JSON.parse(gallery.dataset.galleryExclude || '[]'));
     const manifest = GalleryData.parseDocument(await response.text());
     const entries = manifest.entries.filter(entry => !excluded.has(entry.image));
-    const avifSupported = await avifSupport;
     const restoreFocus = fallback && document.activeElement === fallback;
     shots.push(...entries.map((entry, index) => createShot(entry, index, firstImage, avifSupported)));
     gallery.replaceChildren(...shots.map(shot => shot.element));
