@@ -39987,6 +39987,10 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-02T20:21:30.0156161+00:00"
         }
       },
       "tags": [
@@ -39995,7 +39999,8 @@
         "Artificial Lighting"
       ],
       "width": 3840,
-      "height": 2160
+      "height": 2160,
+      "title": "NFS Unbound - Parking Garage"
     },
     "dc946426-1c56-8652-a24b-d81403827307": {
       "media": [
