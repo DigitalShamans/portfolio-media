@@ -10,6 +10,8 @@ python .github/tests/test_metadata_migration.py
 
 The default run lists the proposed file changes. Use `--write` after review. Stage new gallery documents and approved previews in Git before migration so the command can verify their paths, including in sparse checkouts. Gallery images must already have permanent artwork IDs. The command keeps each gallery's item order and reuses a single artwork record across its gallery memberships. It uses the repository's media delivery and approval data. It requires no network requests or image processing.
 
+The command refreshes current media URLs for records with derived media provenance. It preserves manual media values and clears, as well as media of unknown origin. An unchanged rendition retains its exact URL and additional metadata. Prior immutable originals remain governed by the existing media delivery and release records.
+
 Use `--reviewed path/to/proposals.json` to apply optional, publicly shareable enrichment. The input is transient. The values and their provenance are saved in the gallery documents and `artworks.json`.
 
 ```json
@@ -29,5 +31,7 @@ Use `--reviewed path/to/proposals.json` to apply optional, publicly shareable en
 ```
 
 Review sources are `record`, `visual` and `derived`. Existing values and manual clears take precedence. A differing candidate for a manual value is available under `proposals`. Add responsibilities in the editor when confirmed. A repeat with identical input leaves the files byte-identical.
+
+Use the gallery's `platforms` for documented project release platforms and `workPlatforms` for platforms specifically targeted by the portfolio work. Record a gallery-specific source before adding a work platform. The Hard Bullet PC VR and standalone releases are documented on [Steam](https://store.steampowered.com/app/1294760/Hard_Bullet/) and the [Meta Store](https://www.meta.com/experiences/hard-bullet/8116626111777808/).
 
 Review the resulting Git diff and use the repository's portfolio validation and publishing workflow.

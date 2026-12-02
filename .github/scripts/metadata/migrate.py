@@ -15,9 +15,9 @@ from uuid import NAMESPACE_URL, UUID, uuid5
 
 AUTOMATIC_SOURCES = {'record', 'visual', 'derived'}
 GALLERY_FIELDS = {'developer', 'client', 'productionPeriod', 'services', 'engine', 'software', 'platforms',
-                  'genre', 'artStyle', 'themes', 'tags', 'contributors', 'externalLinks'}
+                  'workPlatforms', 'genre', 'artStyle', 'themes', 'tags', 'contributors', 'externalLinks'}
 ARTWORK_FIELDS = {'title', 'description', 'themes', 'tags', 'width', 'height'}
-LIST_FIELDS = {'services', 'engine', 'software', 'platforms', 'genre', 'themes', 'tags'}
+LIST_FIELDS = {'services', 'engine', 'software', 'platforms', 'workPlatforms', 'genre', 'themes', 'tags'}
 IMAGE_SUFFIXES = {'.jpg', '.jpeg', '.png', '.webp', '.avif', '.gif'}
 SLUG_PATTERN = r'[a-z0-9]+(?:-[a-z0-9]+)*'
 
@@ -108,6 +108,29 @@ def apply_candidate(record, field, candidate, timestamp):
     record.setdefault('fieldOrigins', {})[field] = origin
 
 
+def refresh_media(record, media, timestamp):
+    origins = record.get('fieldOrigins', {})
+    if not isinstance(origins, dict):
+        return
+    if 'media' not in record and 'media' not in origins:
+        apply_candidate(record, 'media', {'source': 'derived', 'value': media}, timestamp)
+        return
+    origin = origins.get('media')
+    if not isinstance(origin, dict) or origin.get('source') != 'derived':
+        return
+    existing = record.get('media')
+    if isinstance(existing, list):
+        by_source = {
+            (entry['role'], entry['url']): entry
+            for entry in existing
+            if isinstance(entry, dict) and isinstance(entry.get('role'), str) and isinstance(entry.get('url'), str)
+        }
+        media = [by_source.get((entry['role'], entry['url']), entry) for entry in media]
+    if media != existing:
+        record['media'] = media
+        origin['modifiedAt'] = timestamp
+
+
 def is_https(value):
     if not isinstance(value, str) or re.search(r'[\x00-\x20\\]', value):
         return False
@@ -159,7 +182,9 @@ def planned_changes(root, review, timestamp):
         for slug, directory in delivery.get('local_galleries', {}).items()
     }
     catalogue_path = root / 'artworks.json'
-    catalogue = load(catalogue_path) if catalogue_path.is_file() else {'schemaVersion': 1, 'artworks': {}}
+    before_catalogue = catalogue_path.read_bytes() if catalogue_path.is_file() else None
+    catalogue = (json.loads(before_catalogue.decode('utf-8-sig')) if before_catalogue is not None
+                 else {'schemaVersion': 1, 'artworks': {}})
     if catalogue.get('schemaVersion') != 1:
         raise ValueError('Unsupported artwork catalogue version')
     for identity in catalogue['artworks']:
@@ -215,11 +240,10 @@ def planned_changes(root, review, timestamp):
 
     for identity, media in sorted(media_by_id.items()):
         record = catalogue['artworks'].setdefault(identity, {})
-        apply_candidate(record, 'media', {'source': 'derived', 'value': media}, timestamp)
+        refresh_media(record, media, timestamp)
         apply_review(record, artwork_review.get(identity, {}), ARTWORK_FIELDS, timestamp)
-    before = catalogue_path.read_bytes() if catalogue_path.is_file() else None
-    if before is None or catalogue != json.loads(before.decode('utf-8-sig')):
-        plans.append((catalogue_path, before, catalogue))
+    if before_catalogue is None or catalogue != json.loads(before_catalogue.decode('utf-8-sig')):
+        plans.append((catalogue_path, before_catalogue, catalogue))
     return plans
 
 
