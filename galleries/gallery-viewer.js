@@ -19,6 +19,7 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 let displaySize = `${screen.width}x${screen.height}`;
 let baselinePixelRatio = window.devicePixelRatio;
 let restoreGalleryViewportPosition;
+let captureGalleryPosition;
 
 gallery.addEventListener('mousedown', event => {
   if (event.button !== 1) return;
@@ -263,6 +264,11 @@ function trackGalleryPosition() {
       capturePosition();
     });
   }
+
+  captureGalleryPosition = () => {
+    capturePosition();
+    return position;
+  };
 
   restoreGalleryViewportPosition = () => {
     if (lastViewport && finePointer.matches && !document.hidden && !viewer.open && !document.fullscreenElement &&
@@ -2141,6 +2147,7 @@ function findGalleryImage(reference) {
 // The map uses the same renderer, image loading and fullscreen controls as a normal gallery.
 window.GalleryViewer = {
   ready: loadGallery(),
+  getScrollPosition() { return captureGalleryPosition?.(); },
   openImage(filename, { opener: source, event } = {}) {
     const found = findGalleryImage(filename);
     return found ? openViewer(found.index, { variant: found.variant, source, event }) : false;

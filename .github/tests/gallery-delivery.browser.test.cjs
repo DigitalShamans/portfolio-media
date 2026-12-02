@@ -1657,58 +1657,75 @@ test('desktop middle drag pans straight from a fitted fullscreen image', async t
   }
 });
 
-test('side panel starts a fresh gallery visit and Back restores each previous visit', async t => {
-  const second = '/galleries/hb-helipad/';
-  const pages = [gallery, second];
-  const buttons = ['previous', 'next'];
-  const { page, errors, urls } = await openPage(t, {
-    width: 1440,
-    cacheImages: true,
-    reducedMotion: 'reduce',
-    intercept(request, url, urls) {
-      if (url.pathname === second + 'gallery.json') {
-        request.fulfill({ json: manifest });
+for (const prefix of ['', '/artur']) {
+  test(`side-panel returns and browser Back restore gallery visits on the ${prefix ? 'personal' : 'studio'} portfolio`, async t => {
+    const [first, second, third] = ['sniper-elite-4', 'battlezone-vr', 'props']
+      .map(slug => `${prefix}/galleries/${slug}/`);
+    const pages = [first, second, third];
+    const directions = ['previous', 'next'];
+    const { page, errors, urls } = await openPage(t, {
+      route: first,
+      width: 1440,
+      cacheImages: true,
+      reducedMotion: 'reduce',
+      intercept(request, url, urls) {
+        if (pages.some(route => url.pathname === route + 'gallery.json')) {
+          request.fulfill({ json: manifest });
+          return true;
+        }
+        const index = pages.indexOf(url.pathname);
+        if (index < 0) return false;
+        const rails = directions.map((direction, offset) => {
+          const target = pages[(index + (offset === 0 ? pages.length - 1 : 1)) % pages.length];
+          return `<a class="gallery-navigation__link gallery-navigation__link--${direction}"
+            href="${target}" data-gallery-name="Adjacent gallery">${direction}</a>`;
+        }).join('');
+        const body = pageHtml(url.pathname, { urls })
+          .replace(/<body[^>]*>/, '$&<div id="gallery-edge-arrival"><script src="/galleries/gallery-arrival.js"></script></div>')
+          .replace('</body>', `<nav class="gallery-navigation" data-gallery-loop="full" hidden>${rails}</nav>
+            <script src="/galleries/gallery-desktop-panels.js" defer></script></body>`);
+        request.fulfill({ contentType: 'text/html', body });
         return true;
-      }
-      if (!pages.includes(url.pathname)) return false;
-      const destination = url.pathname === gallery ? second : gallery;
-      const rails = buttons.map(direction => `<a class="gallery-navigation__link gallery-navigation__link--${direction}"
-        href="${destination}" data-gallery-name="Adjacent gallery">${direction}</a>`).join('');
-      const body = pageHtml(url.pathname, { urls })
-        .replace('</body>', `<nav class="gallery-navigation" hidden>${rails}</nav>
-          <script src="/galleries/gallery-desktop-panels.js" defer></script></body>`);
-      request.fulfill({ contentType: 'text/html', body });
-      return true;
-    },
-  });
-  const ready = () => page.evaluate(async () => { await window.GalleryViewer.ready; });
-  const setScroll = top => page.evaluate(async top => {
-    window.scrollTo({ top, behavior: 'instant' });
-    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-  }, top);
-  const checkScroll = top => page.waitForFunction(top => Math.abs(window.scrollY - top) <= 1, top);
-  async function switchGallery(direction, destination) {
-    await page.locator('.gallery-navigation__link--' + direction).press('Enter');
-    await page.waitForURL(urls.portfolio + destination);
-    await ready();
-    await checkScroll(0);
-  }
+      },
+    });
+    const ready = () => page.evaluate(async () => { await window.GalleryViewer.ready; });
+    const setScroll = top => page.evaluate(async top => {
+      window.scrollTo({ top, behavior: 'instant' });
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    }, top);
+    async function checkVisit(destination, top) {
+      await page.waitForURL(urls.portfolio + destination, { waitUntil: 'commit' });
+      await ready();
+      await page.waitForFunction(top => Math.abs(window.scrollY - top) <= 1, top);
+    }
+    async function switchGallery(direction, destination, top) {
+      await page.locator('.gallery-navigation__link--' + direction).press('Enter');
+      await checkVisit(destination, top);
+    }
+    async function back(destination, top) {
+      await page.goBack({ waitUntil: 'commit' });
+      await checkVisit(destination, top);
+    }
 
-  await ready();
-  await setScroll(250);
-  await checkScroll(250);
-  await switchGallery('next', second);
-  await setScroll(520);
-  await checkScroll(520);
-  await switchGallery('previous', gallery);
-  await page.goBack();
-  await ready();
-  await checkScroll(520);
-  await page.goBack();
-  await ready();
-  await checkScroll(250);
-  assert.deepEqual(errors, []);
-});
+    await checkVisit(first, 0);
+    await setScroll(250);
+    await switchGallery('next', second, 0);
+    await setScroll(520);
+    await switchGallery('previous', first, 250);
+    await setScroll(730);
+    await switchGallery('next', second, 520);
+    await switchGallery('next', third, 0);
+    await setScroll(670);
+    await back(second, 520);
+    await switchGallery('next', third, 670);
+    await back(second, 520);
+    await back(first, 730);
+    await back(second, 520);
+    await back(first, 250);
+    await switchGallery('previous', third, 0);
+    assert.deepEqual(errors, []);
+  });
+}
 
 test('desktop fullscreen navigation arrows stay fixed and respond after a middle drag', async t => {
   const { page, errors } = await openPage(t, { width: 1440, height: 900 });

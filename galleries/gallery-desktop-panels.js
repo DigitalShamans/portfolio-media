@@ -20,6 +20,7 @@
   const scrollbarClearance = 24;
   const holdDelay = 500;
   const slideDuration = 420;
+  const departureKey = 'gallery-desktop-edge-departure';
   const editable = 'input, textarea, select, [contenteditable]:not([contenteditable="false"])';
   let direction = null;
   let fromHover = false;
@@ -29,6 +30,8 @@
   let armed = true;
   let startTimer, finishTimer, hideTimer;
   let animationId = 0;
+  const railSource = window.history.state?.galleryRailSource;
+  let restoredFromHistory = false;
 
   function destination(which) {
     const link = navigation.querySelector('.gallery-navigation__link--' + which);
@@ -221,6 +224,32 @@
     return true;
   }
 
+  function currentVisit() {
+    return {
+      pathname: window.location.pathname,
+      position: window.GalleryViewer?.getScrollPosition?.() ?? { top: window.scrollY }
+    };
+  }
+
+  function rememberDeparture() {
+    try {
+      window.sessionStorage.setItem(departureKey, JSON.stringify(currentVisit()));
+    } catch { /* Browser history works without session storage. */ }
+  }
+
+  function previousVisit() {
+    if (!restoredFromHistory) return railSource;
+    try {
+      // The departing document may still be saving its position as pageshow runs.
+      const visit = JSON.parse(window.sessionStorage.getItem(departureKey) || 'null');
+      const fromUrl = window.navigation?.activation?.from?.url;
+      const from = fromUrl ? new URL(fromUrl) : null;
+      if (visit && (!from || (from.origin === window.location.origin && from.pathname === visit.pathname))) {
+        return visit;
+      }
+    } catch { /* The destination can still open at the top. */ }
+  }
+
   function navigate(which, id) {
     if (id !== animationId || navigating) return;
     if (!canContinue(which)) return clear(true);
@@ -230,10 +259,13 @@
       engine: transitionEngine, direction: which, destination: target.pathname
     });
     try {
+      const previous = previousVisit();
       window.sessionStorage.setItem('gallery-desktop-edge-arrival', JSON.stringify({
         direction: which, pathname: target.pathname, at: Date.now(),
         loop: galleryLoop, title: target.title,
-        headerHeight: siteHeader ? Math.ceil(siteHeader.getBoundingClientRect().height) : 0
+        headerHeight: siteHeader ? Math.ceil(siteHeader.getBoundingClientRect().height) : 0,
+        source: currentVisit(),
+        position: previous?.pathname === target.pathname ? previous.position : undefined
       }));
     } catch { /* Page switching must still work without storage. */ }
     window.location.assign(target.href);
@@ -368,6 +400,7 @@
     sizeRails();
   });
   window.addEventListener('pagehide', () => {
+    rememberDeparture();
     // Preserve the completed panel until Chrome captures the outgoing page.
     // pageshow will clear it if this document later returns from BFCache.
     if (!navigating) clear();
@@ -379,7 +412,8 @@
     // History restorations may not rerun the script (BFCache). Keep the
     // stationary pointer from immediately forwarding the user again.
     const historyVisit = window.performance?.getEntriesByType?.('navigation')?.[0]?.type === 'back_forward';
-    if (event.persisted || historyVisit) armed = false;
+    restoredFromHistory = event.persisted || historyVisit;
+    if (restoredFromHistory) armed = false;
     scheduleRailHeight();
   });
   window.addEventListener('popstate', () => {
@@ -391,6 +425,9 @@
     if (event.target.matches?.('.shot-primary')) scheduleRailHeight();
   }, true);
   document.addEventListener('visibilitychange', interrupt);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) rememberDeparture();
+  });
   document.addEventListener('fullscreenchange', interrupt);
   desktop.addEventListener?.('change', () => {
     interrupt();
