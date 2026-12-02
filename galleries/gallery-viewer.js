@@ -1136,7 +1136,7 @@ function setActiveSegment(indicator, index) {
   indicator.children[index].setAttribute('aria-pressed', 'true');
 }
 
-function setupGalleryComparison(entry, link, sources, shotIndex) {
+function setupGalleryComparison(entry, link, sources, shotIndex, useOriginal) {
   let requested = 0;
   let displayed = 0;
   const alternates = [];
@@ -1217,6 +1217,7 @@ function setupGalleryComparison(entry, link, sources, shotIndex) {
   return {
     getImage,
     preload() {
+      if (useOriginal) return;
       for (let index = 1; index < sources.length; index++) getImage(index, 'low');
     },
     isLoading: index => loadingAlternates.has(index),
@@ -1282,7 +1283,9 @@ function loadPrimary(shot, priority) {
 
 function loadNextBackgroundShot() {
   if (backgroundLoading || foregroundLoads.size) return;
-  while (shots[nextBackgroundIndex]?.primaryLoad) nextBackgroundIndex++;
+  while (shots[nextBackgroundIndex]?.primaryLoad || shots[nextBackgroundIndex]?.displayOriginal) {
+    nextBackgroundIndex++;
+  }
   const shot = shots[nextBackgroundIndex];
   if (!shot) return;
 
@@ -1333,6 +1336,8 @@ function loadVisibleShotsFirst(updatePosition) {
 function createShot(entry, index, firstImage) {
   const label = (localImages && entry.label) || title + ' screenshot ' + (index + 1);
   const filenames = GalleryData.images(entry);
+  const useOriginal = !galleryAccess && entry.displayOriginal === true;
+  const resolution = useOriginal ? '4k' : imageResolution;
   const comparisonTopCrop = filenames.length > 1 && entry.comparisonFraming !== 'full' &&
     gallery.hasAttribute('data-comparison-top-crop');
   const hasDimensions = Number.isInteger(entry.width) && entry.width > 0 &&
@@ -1341,7 +1346,7 @@ function createShot(entry, index, firstImage) {
     ? entry.width / entry.height : 0;
   const sources = filenames.map(filename => galleryAccess
     ? { url: filename }
-    : galleryImageSource(filename, imageResolution));
+    : galleryImageSource(filename, resolution));
   const existing = index === 0 && firstImage?.source.url === sources[0].url &&
     firstImage.source.fallbackUrl === sources[0].fallbackUrl ? firstImage : undefined;
   const link = existing?.link ?? document.createElement('a');
@@ -1355,8 +1360,8 @@ function createShot(entry, index, firstImage) {
     link.href = galleryAccess ? '#viewer' : sources[0].url;
     image.className = 'shot-primary';
     image.alt = label;
-    image.width = imageResolution === '4k' ? 3840 : 2560;
-    image.height = imageResolution === '4k' ? 2160 : 1440;
+    image.width = useOriginal && hasDimensions ? entry.width : resolution === '4k' ? 3840 : 2560;
+    image.height = useOriginal && hasDimensions ? entry.height : resolution === '4k' ? 2160 : 1440;
     image.decoding = 'async';
     image.draggable = false;
     link.append(image);
@@ -1375,7 +1380,7 @@ function createShot(entry, index, firstImage) {
     element = document.createElement('div');
     element.className = 'shot-entry';
     element.append(link);
-    comparison = setupGalleryComparison(element, link, sources, index);
+    comparison = setupGalleryComparison(element, link, sources, index, useOriginal);
   }
   if (typeof viewer.showModal === 'function') {
     link.addEventListener('click', event => {
@@ -1408,7 +1413,8 @@ function createShot(entry, index, firstImage) {
     element = asset;
   }
   return { element, image, link, filenames, sources, comparison, comparisonTopCrop, comparisonFullAspect,
-    fullscreenOriginal: entry.fullscreenOriginal === true, artworkIds: entry.artworkIds,
+    displayOriginal: useOriginal, fullscreenOriginal: entry.fullscreenOriginal === true,
+    artworkIds: entry.artworkIds,
     initialLoad: existing?.load };
 }
 
