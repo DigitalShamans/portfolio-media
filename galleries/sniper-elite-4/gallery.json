@@ -11,12 +11,13 @@
     "height": 2116
   },
   {
-    "image": "digital-shamans-sniper-elite4-dockyard-environment-art-036_4K.jpg",
+    "image": "digital-shamans-sniper-elite4-dockyard-environment-art-036_4K-material-reconstruction.jpg",
     "artworkIds": [
-      "24a0b94e-24ec-80bb-aa8f-943ed50dd6e3",
-      "87348b87-9cfa-5485-ac83-a287ec81a60e"
+      "87348b87-9cfa-5485-ac83-a287ec81a60e",
+      "24a0b94e-24ec-80bb-aa8f-943ed50dd6e3"
     ],
-    "compare": "digital-shamans-sniper-elite4-dockyard-environment-art-036_4K-material-reconstruction.jpg"
+    "compare": "digital-shamans-sniper-elite4-dockyard-environment-art-036_4K.jpg",
+    "fullscreenOriginal": true
   },
   {
     "image": "digital-shamans-sniper-elite4-dockyard-environment-art-029_4K.jpg",
@@ -49,45 +50,49 @@
     "height": 2280
   },
   {
-    "image": "digital-shamans-sniper-elite4-dockyard-environment-art-042_4K.jpg",
+    "image": "digital-shamans-sniper-elite4-dockyard-environment-art-042_4K-enhanced.jpg",
     "artworkIds": [
-      "743d7c15-cf66-86a0-b7e3-38a39588feb6",
-      "9248766d-ac05-5a8e-bdaa-fba6c2ec8791"
+      "9248766d-ac05-5a8e-bdaa-fba6c2ec8791",
+      "743d7c15-cf66-86a0-b7e3-38a39588feb6"
     ],
-    "compare": "digital-shamans-sniper-elite4-dockyard-environment-art-042_4K-enhanced.jpg",
+    "compare": "digital-shamans-sniper-elite4-dockyard-environment-art-042_4K.jpg",
     "comparisonFraming": "full",
     "width": 3840,
-    "height": 2280
+    "height": 2280,
+    "fullscreenOriginal": true
   },
   {
-    "image": "digital-shamans-sniper-elite4-dockyard-environment-art-044_4K.jpg",
+    "image": "digital-shamans-sniper-elite4-dockyard-environment-art-044_4K-enhanced.jpg",
     "artworkIds": [
-      "866c23cb-0cf9-87b7-9348-a48b91201088",
-      "2a346491-ef31-5760-aba9-0b5354941fa4"
+      "2a346491-ef31-5760-aba9-0b5354941fa4",
+      "866c23cb-0cf9-87b7-9348-a48b91201088"
     ],
-    "compare": "digital-shamans-sniper-elite4-dockyard-environment-art-044_4K-enhanced.jpg",
+    "compare": "digital-shamans-sniper-elite4-dockyard-environment-art-044_4K.jpg",
     "comparisonFraming": "full",
     "width": 3840,
-    "height": 2280
+    "height": 2280,
+    "fullscreenOriginal": true
   },
   {
-    "image": "digital-shamans-sniper-elite4-dockyard-environment-art-040_4K.jpg",
+    "image": "digital-shamans-sniper-elite4-dockyard-environment-art-040_4K-material-reconstruction.jpg",
     "artworkIds": [
-      "0f63bad6-5f67-8563-9dc8-322d1241167c",
-      "82a53a96-2e01-577f-8cc7-0a4c899c62bf"
+      "82a53a96-2e01-577f-8cc7-0a4c899c62bf",
+      "0f63bad6-5f67-8563-9dc8-322d1241167c"
     ],
-    "compare": "digital-shamans-sniper-elite4-dockyard-environment-art-040_4K-material-reconstruction.jpg"
+    "compare": "digital-shamans-sniper-elite4-dockyard-environment-art-040_4K.jpg",
+    "fullscreenOriginal": true
   },
   {
-    "image": "digital-shamans-sniper-elite4-dockyard-environment-art-002_4K.jpg",
+    "image": "digital-shamans-sniper-elite4-dockyard-environment-art-002_4K-enhanced.jpg",
     "artworkIds": [
-      "8fc62fab-26c6-8b56-988f-34361a79c3a5",
-      "ab673a01-1b59-5903-927c-1d58d0eee3cb"
+      "ab673a01-1b59-5903-927c-1d58d0eee3cb",
+      "8fc62fab-26c6-8b56-988f-34361a79c3a5"
     ],
-    "compare": "digital-shamans-sniper-elite4-dockyard-environment-art-002_4K-enhanced.jpg",
+    "compare": "digital-shamans-sniper-elite4-dockyard-environment-art-002_4K.jpg",
     "comparisonFraming": "full",
     "width": 3840,
-    "height": 2280
+    "height": 2280,
+    "fullscreenOriginal": true
   },
   {
     "image": "digital-shamans-sniper-elite4-dockyard-environment-art-003_4K.jpg",
@@ -98,31 +103,34 @@
     "compare": "digital-shamans-sniper-elite4-dockyard-environment-art-003_4K-material-reconstruction.jpg"
   },
   {
-    "image": "digital-shamans-sniper-elite4-dockyard-environment-art-005_4K.jpg",
+    "image": "digital-shamans-sniper-elite4-dockyard-environment-art-005_4K-material-reconstruction.jpg",
     "artworkIds": [
-      "5b8546f1-0684-889a-b57d-da11cbda8f70",
-      "b4f1aa23-d5a4-5855-970c-89a49a0b6ff8"
+      "b4f1aa23-d5a4-5855-970c-89a49a0b6ff8",
+      "5b8546f1-0684-889a-b57d-da11cbda8f70"
     ],
-    "compare": "digital-shamans-sniper-elite4-dockyard-environment-art-005_4K-material-reconstruction.jpg"
+    "compare": "digital-shamans-sniper-elite4-dockyard-environment-art-005_4K.jpg",
+    "fullscreenOriginal": true
   },
   {
-    "image": "digital-shamans-sniper-elite4-dockyard-environment-art-009_4K.jpg",
+    "image": "digital-shamans-sniper-elite4-dockyard-environment-art-009_4K-enhanced.jpg",
     "artworkIds": [
-      "ff1c7466-60d5-8e42-bdeb-56bebb0c211c",
-      "4d6cfd47-de95-588c-88a3-5e3520ba630f"
+      "4d6cfd47-de95-588c-88a3-5e3520ba630f",
+      "ff1c7466-60d5-8e42-bdeb-56bebb0c211c"
     ],
-    "compare": "digital-shamans-sniper-elite4-dockyard-environment-art-009_4K-enhanced.jpg",
+    "compare": "digital-shamans-sniper-elite4-dockyard-environment-art-009_4K.jpg",
     "comparisonFraming": "full",
     "width": 3840,
-    "height": 2280
+    "height": 2280,
+    "fullscreenOriginal": true
   },
   {
-    "image": "digital-shamans-sniper-elite4-dockyard-environment-art-010_4K.jpg",
+    "image": "digital-shamans-sniper-elite4-dockyard-environment-art-010_4K-material-reconstruction.jpg",
     "artworkIds": [
-      "46bd7312-b099-8785-bfa8-cdcc85da17d6",
-      "c47ffdf3-22f1-54fd-9cbc-b94f9dabb01e"
+      "c47ffdf3-22f1-54fd-9cbc-b94f9dabb01e",
+      "46bd7312-b099-8785-bfa8-cdcc85da17d6"
     ],
-    "compare": "digital-shamans-sniper-elite4-dockyard-environment-art-010_4K-material-reconstruction.jpg"
+    "compare": "digital-shamans-sniper-elite4-dockyard-environment-art-010_4K.jpg",
+    "fullscreenOriginal": true
   },
   {
     "image": "digital-shamans-sniper-elite4-dockyard-environment-art-011_4K.jpg",
@@ -188,15 +196,16 @@
     "height": 2280
   },
   {
-    "image": "digital-shamans-sniper-elite4-dockyard-environment-art-025_4K.jpg",
+    "image": "digital-shamans-sniper-elite4-dockyard-environment-art-025_4K-enhanced.jpg",
     "artworkIds": [
-      "d1bab9b0-5b8d-8b7d-a159-acc22e1a4fc0",
-      "ac7341b7-7f11-55a4-a99e-d1e4c4aecff8"
+      "ac7341b7-7f11-55a4-a99e-d1e4c4aecff8",
+      "d1bab9b0-5b8d-8b7d-a159-acc22e1a4fc0"
     ],
-    "compare": "digital-shamans-sniper-elite4-dockyard-environment-art-025_4K-enhanced.jpg",
+    "compare": "digital-shamans-sniper-elite4-dockyard-environment-art-025_4K.jpg",
     "comparisonFraming": "full",
     "width": 3840,
-    "height": 2280
+    "height": 2280,
+    "fullscreenOriginal": true
   },
   {
     "image": "digital-shamans-sniper-elite4-dockyard-environment-art-022_4K.jpg",
@@ -267,36 +276,40 @@
     "compare": "digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-200-impr-srgb-material-reconstruction.jpg"
   },
   {
-    "image": "digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-050-impr-srgb.jpg",
+    "image": "digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-050-impr-srgb-material-reconstruction.jpg",
     "artworkIds": [
-      "86121fab-6cbf-8aaf-949e-b70432e760ce",
-      "f5388e1d-6869-5f51-9710-42246b23815b"
+      "f5388e1d-6869-5f51-9710-42246b23815b",
+      "86121fab-6cbf-8aaf-949e-b70432e760ce"
     ],
-    "compare": "digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-050-impr-srgb-material-reconstruction.jpg"
+    "compare": "digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-050-impr-srgb.jpg",
+    "fullscreenOriginal": true
   },
   {
-    "image": "digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-043-impr-srgb.jpg",
+    "image": "digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-043-impr-srgb-material-reconstruction.jpg",
     "artworkIds": [
-      "9bdc3b9c-96b0-8c4d-a90b-a50a8bf2c0c7",
-      "d3f2fe1f-0484-5897-a822-bae5da7bd5ac"
+      "d3f2fe1f-0484-5897-a822-bae5da7bd5ac",
+      "9bdc3b9c-96b0-8c4d-a90b-a50a8bf2c0c7"
     ],
-    "compare": "digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-043-impr-srgb-material-reconstruction.jpg"
+    "compare": "digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-043-impr-srgb.jpg",
+    "fullscreenOriginal": true
   },
   {
-    "image": "digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-046-impr-srgb.jpg",
+    "image": "digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-046-impr-srgb-material-reconstruction.jpg",
     "artworkIds": [
-      "607d60df-028e-8808-88f9-30a5b0f88a1b",
-      "a61ac539-b872-55d6-b1ab-b1207f78532e"
+      "a61ac539-b872-55d6-b1ab-b1207f78532e",
+      "607d60df-028e-8808-88f9-30a5b0f88a1b"
     ],
-    "compare": "digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-046-impr-srgb-material-reconstruction.jpg"
+    "compare": "digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-046-impr-srgb.jpg",
+    "fullscreenOriginal": true
   },
   {
-    "image": "digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-051-impr-srgb.jpg",
+    "image": "digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-051-impr-srgb-material-reconstruction.jpg",
     "artworkIds": [
-      "8ab300f3-312d-8405-b7a3-7ba885f50de1",
-      "08e209b5-7d51-52e1-9630-afcc191c8b7e"
+      "08e209b5-7d51-52e1-9630-afcc191c8b7e",
+      "8ab300f3-312d-8405-b7a3-7ba885f50de1"
     ],
-    "compare": "digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-051-impr-srgb-material-reconstruction.jpg"
+    "compare": "digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-051-impr-srgb.jpg",
+    "fullscreenOriginal": true
   },
   {
     "image": "digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-059-impr-srgb.jpg",
@@ -310,56 +323,61 @@
     "height": 2280
   },
   {
-    "image": "digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-058-impr-srgb.jpg",
+    "image": "digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-058-impr-srgb-material-reconstruction.jpg",
     "artworkIds": [
-      "82fe1bc1-1a51-835d-bc15-15f97a25616f",
-      "68d3bf0f-a084-5f6b-8ce3-4d10fc525f75"
+      "68d3bf0f-a084-5f6b-8ce3-4d10fc525f75",
+      "82fe1bc1-1a51-835d-bc15-15f97a25616f"
     ],
-    "compare": "digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-058-impr-srgb-material-reconstruction.jpg"
+    "compare": "digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-058-impr-srgb.jpg",
+    "fullscreenOriginal": true
   },
   {
-    "image": "digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-053-impr-srgb.jpg",
+    "image": "digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-053-impr-srgb-enhanced.jpg",
     "artworkIds": [
-      "585f0db7-5d76-8a77-85d0-de5a2ccc70d3",
-      "d8341434-f0fe-535f-8ce3-365673019019"
+      "d8341434-f0fe-535f-8ce3-365673019019",
+      "585f0db7-5d76-8a77-85d0-de5a2ccc70d3"
     ],
-    "compare": "digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-053-impr-srgb-enhanced.jpg",
+    "compare": "digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-053-impr-srgb.jpg",
     "comparisonFraming": "full",
     "width": 3840,
-    "height": 2280
+    "height": 2280,
+    "fullscreenOriginal": true
   },
   {
-    "image": "digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-060-impr-srgb.jpg",
+    "image": "digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-060-impr-srgb-enhanced.jpg",
     "artworkIds": [
-      "b123087f-ec1c-8a37-ab66-c5026b58fcdc",
-      "3d5c0629-a601-5b3d-94ae-2e281483fa4f"
+      "3d5c0629-a601-5b3d-94ae-2e281483fa4f",
+      "b123087f-ec1c-8a37-ab66-c5026b58fcdc"
     ],
-    "compare": "digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-060-impr-srgb-enhanced.jpg",
+    "compare": "digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-060-impr-srgb.jpg",
     "comparisonFraming": "full",
     "width": 3840,
-    "height": 2280
+    "height": 2280,
+    "fullscreenOriginal": true
   },
   {
-    "image": "digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-068-impr-srgb.jpg",
+    "image": "digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-068-impr-srgb-enhanced.jpg",
     "artworkIds": [
-      "05650e30-2a58-8b81-9798-a3845fba1eb7",
-      "bbb89b71-85f0-51cf-81b0-21c5d9dcdf60"
+      "bbb89b71-85f0-51cf-81b0-21c5d9dcdf60",
+      "05650e30-2a58-8b81-9798-a3845fba1eb7"
     ],
-    "compare": "digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-068-impr-srgb-enhanced.jpg",
+    "compare": "digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-068-impr-srgb.jpg",
     "comparisonFraming": "full",
     "width": 3840,
-    "height": 2280
+    "height": 2280,
+    "fullscreenOriginal": true
   },
   {
-    "image": "digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-069b-impr-srgb.jpg",
+    "image": "digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-069b-impr-srgb-enhanced.jpg",
     "artworkIds": [
-      "5dd2185a-daa8-80eb-8890-d8a7f5aa2c76",
-      "450bd751-aff2-5492-8b83-f966348a1cac"
+      "450bd751-aff2-5492-8b83-f966348a1cac",
+      "5dd2185a-daa8-80eb-8890-d8a7f5aa2c76"
     ],
-    "compare": "digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-069b-impr-srgb-enhanced.jpg",
+    "compare": "digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-069b-impr-srgb.jpg",
     "comparisonFraming": "full",
     "width": 3840,
-    "height": 2280
+    "height": 2280,
+    "fullscreenOriginal": true
   },
   {
     "image": "digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-071-impr-srgb.jpg",
@@ -373,23 +391,25 @@
     "height": 2280
   },
   {
-    "image": "digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-072-impr-srgb.jpg",
+    "image": "digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-072-impr-srgb-material-reconstruction.jpg",
     "artworkIds": [
-      "1440a0b5-7218-8776-99e0-85bb2bf2f7b2",
-      "e72eef57-92e3-59b4-93ce-2a7a3b361b1d"
+      "e72eef57-92e3-59b4-93ce-2a7a3b361b1d",
+      "1440a0b5-7218-8776-99e0-85bb2bf2f7b2"
     ],
-    "compare": "digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-072-impr-srgb-material-reconstruction.jpg"
+    "compare": "digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-072-impr-srgb.jpg",
+    "fullscreenOriginal": true
   },
   {
-    "image": "digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-072b-impr-srgb.jpg",
+    "image": "digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-072b-impr-srgb-enhanced.jpg",
     "artworkIds": [
-      "d8fc030f-da5f-846f-87b9-49810ae6cf60",
-      "6da899c5-b420-5753-a307-162c74c16d46"
+      "6da899c5-b420-5753-a307-162c74c16d46",
+      "d8fc030f-da5f-846f-87b9-49810ae6cf60"
     ],
-    "compare": "digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-072b-impr-srgb-enhanced.jpg",
+    "compare": "digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-072b-impr-srgb.jpg",
     "comparisonFraming": "full",
     "width": 3840,
-    "height": 2280
+    "height": 2280,
+    "fullscreenOriginal": true
   },
   {
     "image": "digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-073-impr02-srgb.jpg",

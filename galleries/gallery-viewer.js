@@ -899,7 +899,9 @@ function showImage(index, variant) {
     viewerAspect = 0;
     original.removeAttribute('src');
   }
-  if (GalleryResolution.current() === '4k') void loadViewerOriginal(shot, initialVariant);
+  if (shot.fullscreenOriginal || GalleryResolution.current() === '4k') {
+    void loadViewerOriginal(shot, initialVariant);
+  }
 
   void primary.then(loaded => {
     if (request !== viewerRequest || !viewer.open || comparisonIndex !== 0) return;
@@ -991,7 +993,9 @@ function selectViewerComparison(index) {
   const shot = shots[current];
   shot.comparison.select(index);
   updateComparison();
-  if (GalleryResolution.current() === '4k') void loadViewerOriginal(shot, index);
+  if (shot.fullscreenOriginal || GalleryResolution.current() === '4k') {
+    void loadViewerOriginal(shot, index);
+  }
 }
 
 function canCompare(event) {
@@ -1404,7 +1408,8 @@ function createShot(entry, index, firstImage) {
     element = asset;
   }
   return { element, image, link, filenames, sources, comparison, comparisonTopCrop, comparisonFullAspect,
-    artworkIds: entry.artworkIds, initialLoad: existing?.load };
+    fullscreenOriginal: entry.fullscreenOriginal === true, artworkIds: entry.artworkIds,
+    initialLoad: existing?.load };
 }
 
 async function loadGallery() {
