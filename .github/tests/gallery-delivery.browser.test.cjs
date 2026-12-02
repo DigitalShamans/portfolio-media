@@ -1657,88 +1657,14 @@ test('desktop middle drag pans straight from a fitted fullscreen image', async t
   }
 });
 
-for (const prefix of ['', '/artur']) {
-  test(`side-panel returns and browser Back restore gallery visits on the ${prefix ? 'personal' : 'studio'} portfolio`, async t => {
-    const [first, second, third] = ['sniper-elite-4', 'battlezone-vr', 'props']
-      .map(slug => `${prefix}/galleries/${slug}/`);
-    const pages = [first, second, third];
-    const directions = ['previous', 'next'];
-    const { page, errors, urls } = await openPage(t, {
-      route: first,
-      width: 1440,
-      cacheImages: true,
-      reducedMotion: 'reduce',
-      intercept(request, url, urls) {
-        if (pages.some(route => url.pathname === route + 'gallery.json')) {
-          request.fulfill({ json: manifest });
-          return true;
-        }
-        const index = pages.indexOf(url.pathname);
-        if (index < 0) return false;
-        const rails = directions.map((direction, offset) => {
-          const target = pages[(index + (offset === 0 ? pages.length - 1 : 1)) % pages.length];
-          return `<a class="gallery-navigation__link gallery-navigation__link--${direction}"
-            href="${target}" data-gallery-name="Adjacent gallery">${direction}</a>`;
-        }).join('');
-        const body = pageHtml(url.pathname, { urls })
-          .replace(/<body[^>]*>/, '$&<div id="gallery-edge-arrival"><script src="/galleries/gallery-arrival.js"></script></div>')
-          .replace('</body>', `<nav class="gallery-navigation" data-gallery-loop="full" hidden>${rails}</nav>
-            <script src="/galleries/gallery-desktop-panels.js" defer></script></body>`);
-        request.fulfill({ contentType: 'text/html', body });
-        return true;
-      },
-    });
-    const ready = () => page.evaluate(async () => { await window.GalleryViewer.ready; });
-    const setScroll = top => page.evaluate(async top => {
-      window.scrollTo({ top, behavior: 'instant' });
-      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-    }, top);
-    async function checkVisit(destination, top) {
-      await page.waitForURL(urls.portfolio + destination, { waitUntil: 'commit' });
-      await ready();
-      await page.waitForFunction(top => Math.abs(window.scrollY - top) <= 1, top);
-    }
-    async function switchGallery(direction, destination, top) {
-      await page.locator('.gallery-navigation__link--' + direction).press('Enter');
-      await checkVisit(destination, top);
-    }
-    async function back(destination, top) {
-      await page.goBack({ waitUntil: 'commit' });
-      await checkVisit(destination, top);
-    }
-
-    await checkVisit(first, 0);
-    await setScroll(250);
-    await switchGallery('next', second, 0);
-    await setScroll(520);
-    await switchGallery('previous', first, 250);
-    await setScroll(730);
-    await switchGallery('next', second, 520);
-    await switchGallery('next', third, 0);
-    await setScroll(670);
-    await back(second, 520);
-    await switchGallery('next', third, 670);
-    await back(second, 520);
-    await back(first, 730);
-    await back(second, 520);
-    await back(first, 250);
-    await switchGallery('previous', third, 0);
-    assert.deepEqual(errors, []);
-  });
-}
-
-test('desktop fullscreen arrows follow the image and respond after a middle drag', async t => {
+test('desktop middle drag pans when it starts on a fullscreen navigation arrow', async t => {
   const { page, errors } = await openPage(t, { width: 1440, height: 900 });
   await page.locator('.shot').first().press('Enter');
   await displayed(page, '#original', preview('First'));
   const stage = await page.locator('#stage').boundingBox();
-  const fitted = await viewerGeometry(page);
-  const arrows = ['#previous-side', '#next-side'];
-  // Zoom near the left edge so the previous arrow stays within the frame.
+  // Zoom near the left edge so the arrow stays within the fullscreen frame.
   await page.mouse.click(stage.x + 40, stage.y + stage.height * .65);
   await waitForViewerScale(page, 2);
-  const zoomed = await viewerGeometry(page);
-  assertAnchored(fitted, zoomed, arrows);
   const arrow = await page.locator('#previous-side').boundingBox();
   const point = { x: arrow.x + arrow.width / 2, y: arrow.y + arrow.height / 2 };
   assert.equal(await page.evaluate(({ x, y }) => document.elementFromPoint(x, y)?.id, point), 'previous-side');
@@ -1749,12 +1675,7 @@ test('desktop fullscreen arrows follow the image and respond after a middle drag
   await page.mouse.move(point.x + 30, point.y + 60, { steps: 3 });
   await page.mouse.up({ button: 'middle' });
   assert.equal((await viewerTransform(page)).y, before.y + 60);
-  assertAnchored(zoomed, await viewerGeometry(page), arrows);
   assert.equal(await page.locator('#counter').textContent(), '1 / 3');
-  await page.locator('#previous-side').click();
-  await displayed(page, '#original', preview('Third'));
-  await page.locator('#next-side').click();
-  await displayed(page, '#original', preview('First'));
   assert.deepEqual(errors, []);
 });
 

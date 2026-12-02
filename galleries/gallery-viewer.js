@@ -19,7 +19,6 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 let displaySize = `${screen.width}x${screen.height}`;
 let baselinePixelRatio = window.devicePixelRatio;
 let restoreGalleryViewportPosition;
-let captureGalleryPosition;
 
 gallery.addEventListener('mousedown', event => {
   if (event.button !== 1) return;
@@ -132,26 +131,29 @@ const imageRetryDelay = 1000;
 const foregroundLoads = new Set();
 let nextBackgroundIndex = 0;
 let backgroundLoading = false;
-function getGalleryHistory() {
+const galleryPositionKey = 'gallery-scroll-position:' + window.location.pathname;
+
+function getGalleryPositionStorage() {
   if (!galleryContent.classList.contains('gallery-content')) return null;
   if (window.location.hash && !/^#show-work=1(?:&|$)/.test(window.location.hash)) return null;
   try {
-    const history = window.history;
-    history.scrollRestoration = 'manual';
-    return history;
+    const storage = window.sessionStorage;
+    storage.getItem(galleryPositionKey);
+    window.history.scrollRestoration = 'manual';
+    return storage;
   } catch {
     return null;
   }
 }
 
-const galleryHistory = getGalleryHistory();
+const galleryPositionStorage = getGalleryPositionStorage();
 
 function readGalleryPosition() {
   if (window.location.hash) return;
   try {
-    const position = galleryHistory?.state?.galleryPosition;
+    const position = JSON.parse(galleryPositionStorage?.getItem(galleryPositionKey) ?? 'null');
     if (Number.isFinite(position?.top) && position.top >= 0) return position;
-  } catch { /* Treat an unavailable history entry as a first visit. */ }
+  } catch { /* Treat unavailable or unreadable storage as a first visit. */ }
 }
 
 function visibleGalleryShot() {
@@ -273,11 +275,6 @@ function trackGalleryPosition() {
     });
   }
 
-  captureGalleryPosition = () => {
-    capturePosition();
-    return position;
-  };
-
   restoreGalleryViewportPosition = () => {
     if (lastViewport && finePointer.matches && !document.hidden && !viewer.open && !document.fullscreenElement &&
         (window.innerWidth !== lastViewport.width || window.innerHeight !== lastViewport.height)) {
@@ -291,11 +288,10 @@ function trackGalleryPosition() {
   };
 
   function savePosition() {
-    if (!position || !galleryHistory) return;
+    if (!position || !galleryPositionStorage) return;
     try {
-      // Each visit has its own entry, even when two visits share the same URL.
-      galleryHistory.replaceState({ ...galleryHistory.state, galleryPosition: position }, '');
-    } catch { /* History state may be unavailable while leaving the document. */ }
+      galleryPositionStorage.setItem(galleryPositionKey, JSON.stringify(position));
+    } catch { /* Navigating still works without storage. */ }
   }
   capturePosition();
   window.addEventListener('scroll', updatePosition, { passive: true });
@@ -1878,14 +1874,7 @@ stage.addEventListener('contextmenu', event => {
 });
 
 stage.addEventListener('pointerdown', event => {
-  if (event.target.closest('.viewer-arrows')) {
-    // A new button press can follow a pan whose trailing click was suppressed.
-    if (event.isPrimary && event.button === 0 && !viewerTouches.size && !mouseGesture) {
-      suppressViewerClick = false;
-    }
-    return;
-  }
-  if (event.pointerType === 'mouse' && event.button === 1) return;
+  if (event.target.closest('.viewer-arrows') || (event.pointerType === 'mouse' && event.button === 1)) return;
   lastViewerPointer = event.pointerType;
   if (event.pointerType !== 'mouse' || event.button !== 0) {
     viewerZoomClickCount = 0;
@@ -2164,7 +2153,6 @@ function findGalleryImage(reference) {
 // The map uses the same renderer, image loading and fullscreen controls as a normal gallery.
 window.GalleryViewer = {
   ready: loadGallery(),
-  getScrollPosition() { return captureGalleryPosition?.(); },
   openImage(filename, { opener: source, event } = {}) {
     const found = findGalleryImage(filename);
     return found ? openViewer(found.index, { variant: found.variant, source, event }) : false;

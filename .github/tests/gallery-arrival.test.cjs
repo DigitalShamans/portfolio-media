@@ -232,7 +232,7 @@ test('both gallery layouts construct the arriving panel before the real header a
   for (const layout of layouts) {
     assert.match(layout, /gallery\.css\?v=\d+"/);
     assert.match(layout, /<link rel="expect" href="#gallery-edge-ready" blocking="render">/);
-    assert.match(layout, /<div id="gallery-edge-arrival"><script src="\.\.\/gallery-arrival\.js\?v=5"><\/script><\/div>/);
+    assert.match(layout, /<div id="gallery-edge-arrival"><script src="\.\.\/gallery-arrival\.js\?v=4"><\/script><\/div>/);
     assert.match(layout, /gallery-edge-arrival[\s\S]*include site-header\.html[\s\S]*gallery-edge-ready/);
   }
   for (const layout of layouts) assert.match(layout, /gallery-viewer\.js\?v={{ gallery_viewer_version(?: \| escape)? }}/);

@@ -16,26 +16,13 @@
   const now = Date.now();
   // Older Hard Bullet markers have no loop field; keep their original behavior.
   const loop = arrival?.loop ?? 'hard-bullet';
-  const route = loop === 'hard-bullet' ? /^\/(?:artur\/)?galleries\/hb-[a-z0-9-]+\/$/
-    : loop === 'full' ? /^\/(?:artur\/)?galleries\/(?!hb-)[a-z0-9-]+\/$/ : null;
+  const validRoute = loop === 'hard-bullet'
+    ? /^\/(?:artur\/)?galleries\/hb-[a-z0-9-]+\/$/.test(arrival?.pathname)
+    : loop === 'full' && /^\/(?:artur\/)?galleries\/(?!hb-)[a-z0-9-]+\/$/.test(arrival?.pathname);
   if (!arrival || !['next', 'previous'].includes(arrival.direction) ||
-      arrival.pathname !== window.location.pathname || !route?.test(arrival.pathname) ||
+      arrival.pathname !== window.location.pathname || !validRoute ||
       !Number.isFinite(arrival.at) || now < arrival.at || now - arrival.at > 10000 ||
       typeof arrival.title !== 'string' || !arrival.title || arrival.title.length > 160) return;
-
-  const source = arrival.source;
-  if (typeof source?.pathname === 'string' && route.test(source.pathname) &&
-      source.pathname !== arrival.pathname &&
-      source.pathname.split('/galleries/')[0] === arrival.pathname.split('/galleries/')[0]) {
-    try {
-      // The viewer reads this entry after it has loaded the gallery rows.
-      const state = { ...window.history.state, galleryRailSource: source };
-      if (Number.isFinite(arrival.position?.top) && arrival.position.top >= 0) {
-        state.galleryPosition = arrival.position;
-      }
-      window.history.replaceState(state, '');
-    } catch { /* The destination can still open without saved history state. */ }
-  }
 
   // Still disarm stationary edge pointers on arrival, including reduced motion.
   window.__galleryDesktopEdgeArrived = true;
