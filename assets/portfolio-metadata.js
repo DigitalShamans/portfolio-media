@@ -67,6 +67,20 @@ const PortfolioMetadata = (() => {
     return read(url, text => {
       const topics = JSON.parse(text);
       if (!Array.isArray(topics?.studio) || !Array.isArray(topics.personal)) throw new Error('Invalid portfolio topics.');
+      // Share factual evidence only for gallery topics discoverable in the requested voice.
+      const evidence = new Map();
+      for (const topic of [...topics.studio, ...topics.personal]) {
+        if (!topic.manifest) continue;
+        const context = topic.context ?? {};
+        const texts = [topic.description, context.note, ...(context.questions ?? []).map(item => item.answer),
+          ...Object.values(context.dialogue ?? {}).map(item => item.reply)].filter(value => typeof value === 'string');
+        evidence.set(topic.key, [...(evidence.get(topic.key) ?? []), ...texts]);
+      }
+      for (const entries of [topics.studio, topics.personal]) {
+        for (const topic of entries) {
+          if (topic.manifest) topic.authoredGalleryEvidence = evidence.get(topic.key);
+        }
+      }
       return topics;
     }, true).then(topics => topics[voice] ?? []);
   }
@@ -144,7 +158,10 @@ const PortfolioMetadata = (() => {
         });
       }
     }
-    return { ...topic, metadataFields: galleryFields, artworks: [...artworkById.values(), ...artworks] };
+    const authoredArtworks = [...artworkById.values()].map(artwork => ({
+      ...artwork, galleryFields, artworkEvidence: [artwork.title, artwork.context?.note].filter(Boolean).join(' '),
+    }));
+    return { ...topic, metadataFields: galleryFields, artworks: [...authoredArtworks, ...artworks] };
   }
 
   async function enrichTopics(topics, catalogue, current) {

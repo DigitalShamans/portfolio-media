@@ -114,15 +114,17 @@ test('Assistant uses real artwork tags and distinguishes gallery-only evidence',
   assert.equal(match('Responsibilities'), undefined);
 });
 
-test('ordinary Unity and Quest 3 searches find published work in both portfolios', () => {
-  const { GalleryData, PortfolioMetadata } = initialize();
+test('ordinary production tool and work platform searches find published work in both portfolios', async () => {
+  const rawTopics = {};
+  const { GalleryData, PortfolioMetadata } = initialize(async () => response(rawTopics));
   const findTopic = initializeSearch();
   const catalogue = JSON.parse(source('artworks.json')).artworks;
   const commentary = JSON.parse(source('_data/gallery_commentary.json'));
   const pages = JSON.parse(source('_data/page_commentary.json'));
   const galleries = readdirSync(join(root, 'galleries'), { withFileTypes: true });
+  const documents = new Map();
   for (const [voice, prefix] of [['studio', ''], ['personal', '/artur']]) {
-    const candidates = Object.entries(pages).filter(([, page]) => page[voice]?.note)
+    rawTopics[voice] = Object.entries(pages).filter(([, page]) => page[voice]?.note)
       .map(([key, page]) => ({ key, title: page[voice].label, context: page[voice], url: key === 'about' ? `${prefix}/#about-us` : `${prefix}/` }));
     for (const gallery of galleries) {
       const { name: key } = gallery;
@@ -133,16 +135,38 @@ test('ordinary Unity and Quest 3 searches find published work in both portfolios
       const frontMatter = source(pagePath).split('---', 3)[1] ?? '';
       if (!/^layout: (?:gallery|"gallery")\s*$/m.test(frontMatter) ||
           /^(?:seo_noindex: true|sitemap: false|published: false)$/m.test(frontMatter)) continue;
-      const document = GalleryData.parseDocument(source(manifestPath));
+      if (!documents.has(key)) documents.set(key, GalleryData.parseDocument(source(manifestPath)));
+      const document = documents.get(key);
       const { title, description } = document.metadata;
       const authored = commentary[key];
       const artworks = (authored?.artworks ?? []).filter(artwork => artwork[voice]?.note)
         .map(artwork => ({ reference: artwork.artworkId ?? artwork.image, title: artwork.label, context: artwork[voice] }));
-      const topic = PortfolioMetadata.addGalleryMetadata({ key, title, description, url, aliases: authored?.aliases,
-        context: authored?.[voice] ?? { note: description || title }, artworks }, document, catalogue);
-      candidates.push(topic, ...topic.artworks.map(artwork => ({ ...artwork, url, key, parent: topic.context })));
+      rawTopics[voice].push({ key, title, description, url, aliases: authored?.aliases, manifest: manifestPath,
+        context: authored?.[voice] ?? { note: description || title }, artworks });
     }
+  }
+  for (const [voice, prefix] of [['studio', ''], ['personal', '/artur']]) {
+    const topicsUrl = '/assets/gallery-commentary-topics.json?v=published';
+    const topics = await PortfolioMetadata.loadTopics(topicsUrl, voice);
+    assert.strictEqual(await PortfolioMetadata.loadTopics(topicsUrl, voice), topics);
+    assert.ok(topics.every(topic => !topic.url.includes('hb-rzstart')));
+    const candidates = topics.flatMap(entry => {
+      if (!entry.manifest) return [entry];
+      const gallery = PortfolioMetadata.addGalleryMetadata(entry, documents.get(entry.key), catalogue);
+      return [gallery, ...gallery.artworks.map(artwork => ({ ...artwork, url: entry.url, key: entry.key, parent: gallery.context }))];
+    });
     const match = input => findTopic(input, candidates, () => false);
+    for (const query of ['SpeedTree', 'Show me work using SpeedTree', 'Show me artwork using SpeedTree', 'Show me artworks created with SpeedTree']) {
+      const answer = match(query);
+      assert.equal(answer?.entry.url, `${prefix}/galleries/vegetation/`, `${voice}: ${query}`);
+      assert.match(answer.context.note, /Software: SpeedTree/);
+      assert.equal(answer.entry.reference, undefined);
+    }
+    const standalone = match('Show me standalone VR work');
+    assert.equal(standalone?.entry.url, `${prefix}/galleries/hb-egypt/`, voice);
+    assert.match(standalone.context.note, /Work platforms: Meta Quest 3.*standalone VR headset/s);
+    assert.doesNotMatch(standalone.context.note, /Platforms: PC VR/);
+    assert.ok(standalone.context.note.startsWith(commentary['hb-egypt'][voice].note));
     for (const query of ['Unity', 'Show me projects using Unity']) {
       const answer = match(query);
       assert.match(answer?.entry.url ?? '', /\/galleries\/hb-/, `${voice}: ${query}`);
@@ -155,6 +179,45 @@ test('ordinary Unity and Quest 3 searches find published work in both portfolios
       assert.match([answer.context.note, answer.reply?.answer].join('\n'), /Quest 3/i);
     }
   }
+});
+
+test('standalone VR requires affirmative gallery evidence for a recorded work platform', async () => {
+  const { GalleryData, PortfolioMetadata } = initialize(async () => response({
+    studio: [{ ...topic, context: { note: 'We designed this arena for a standalone VR headset. We built and profiled it on PICO 4.' } },
+      { ...topic, key: 'other-voice-only', url: '/galleries/other-voice-only/' }],
+    personal: [topic],
+  }));
+  const entries = await PortfolioMetadata.loadTopics('/assets/gallery-commentary-topics.json', 'personal');
+  assert.deepEqual(asObject(entries.map(entry => entry.url)), [topic.url]);
+  assert.equal(entries[0].context.note, topic.context.note);
+  const findTopic = initializeSearch();
+  const match = (fields, entry = entries[0]) => {
+    const document = GalleryData.parseDocument(JSON.stringify({ ...album, platforms: ['PC VR'], ...fields }));
+    return findTopic('Show me work for stand-alone virtual reality headsets',
+      [PortfolioMetadata.addGalleryMetadata(entry, document, data.artworks)], () => false);
+  };
+  assert.match(match({ workPlatforms: ['PICO 4', 'PICO 5'] }).context.note, /Work platforms: PICO 4\./);
+  assert.equal(match({}), undefined);
+  assert.equal(match({ workPlatforms: ['PC VR'] }), undefined);
+  assert.equal(match({ workPlatforms: ['PICO 5'] }), undefined);
+  assert.equal(match({ fieldOrigins: { workPlatforms: { source: 'manual' } },
+    proposals: { workPlatforms: { value: ['PICO 4'], source: 'record' } } }), undefined);
+  assert.equal(match({ workPlatforms: ['PICO 4'] }, { ...topic,
+    authoredGalleryEvidence: ['We tested the PC VR release using PICO 4.'] }), undefined);
+  assert.equal(match({ workPlatforms: ['PICO 4'] }, { ...topic,
+    authoredGalleryEvidence: ['We did not develop it for a standalone VR headset. We tested on PICO 4.'] }), undefined);
+});
+
+test('a gallery software field cannot establish how an individual artwork was made', () => {
+  const { GalleryData, PortfolioMetadata } = initialize();
+  const findTopic = initializeSearch();
+  const document = GalleryData.parseDocument(JSON.stringify(album));
+  const gallery = PortfolioMetadata.addGalleryMetadata(topic, document, data.artworks);
+  const query = 'Show me industrial artworks created with Blender';
+  assert.equal(findTopic(query, gallery.artworks, () => false), undefined);
+  const direct = PortfolioMetadata.addGalleryMetadata(topic, document,
+    { [artworkId]: { ...data.artworks[artworkId], software: ['Blender'] } });
+  assert.equal(findTopic(query, direct.artworks, () => false)?.entry.reference, artworkId);
 });
 
 test('a generated image number cannot substitute for part of a named platform', () => {
@@ -248,7 +311,7 @@ test('a transient catalogue failure rebuilds the Assistant index and retries onl
   assert.equal(calls.filter(call => call.search === '?v=unavailable').length, 2);
 });
 
-test('opening a search result reveals the image while waiting for online artwork text', async () => {
+test('opening a search result expands the panel and reveals the image before online artwork text loads', async () => {
   const { GalleryData, PortfolioMetadata } = initialize();
   const document = GalleryData.parseDocument(JSON.stringify(album));
   const { promise, resolve } = Promise.withResolvers();
@@ -259,7 +322,8 @@ test('opening a search result reveals the image while waiting for online artwork
     '\nopenMatchFromUrl', {
       localArtworks: [artwork], project: topic.context, metadata: PortfolioMetadata,
       galleryReady: Promise.resolve(document), loadArtworks: () => promise,
-      searchRequest: 0, location: { hash: `#show-work=1&artwork=${artworkId}` }, URLSearchParams,
+      searchRequest: 0, searchStatus: {}, standaloneVR: 'standalone vr',
+      location: { hash: `#show-work=1&artwork=${artworkId}` }, URLSearchParams,
       currentTopic: () => ({ ...topic, artworks: [artwork] }),
       searchTopic: entry => ({ entry, replies: [] }),
       revealMatch: entry => recorded.push({ revealed: entry.reference }),
@@ -267,10 +331,38 @@ test('opening a search result reveals the image while waiting for online artwork
     },
   );
   assert.equal(openMatchFromUrl(), true);
-  assert.deepEqual(recorded, [{ revealed: artworkId }]);
+  assert.deepEqual(recorded, [{ shown: '', note: '', jump: false }, { revealed: artworkId }]);
   resolve({ [artworkId]: { fieldOrigins: { title: { source: 'manual' }, description: { source: 'manual' } } } });
   await new Promise(setImmediate);
-  assert.deepEqual(recorded, [{ revealed: artworkId }, { shown: '', note: '', jump: false }]);
+  assert.deepEqual(recorded, [{ shown: '', note: '', jump: false }, { revealed: artworkId },
+    { shown: '', note: '', jump: false }]);
+});
+
+test('arrival restores standalone work-platform evidence in the selected portfolio voice', async () => {
+  const { GalleryData, PortfolioMetadata } = initialize();
+  const document = GalleryData.parseDocument(JSON.stringify({ ...album, platforms: ['PC VR'], workPlatforms: ['PICO 4'] }));
+  const gallery = { ...topic, context: { label: album.title, note: 'Personal notes for this arena.' } };
+  const query = 'Show me standalone VR work';
+  const evidence = ['We built this arena for standalone VR on PICO 4.'];
+  const matches = [];
+  const openMatchFromUrl = runInNewContext([
+    commentaryScript.slice(commentaryScript.indexOf('  function dialogueTurns('), commentaryScript.indexOf('  function showTurn(')),
+    commentaryScript.slice(commentaryScript.indexOf('  const searchStopWords'), commentaryScript.indexOf('  function loadTopics')),
+    commentaryScript.slice(commentaryScript.indexOf('    function openMatchFromUrl('), commentaryScript.indexOf('    searchForm.addEventListener(\'submit\'')),
+    'openMatchFromUrl',
+  ].join('\n'), {
+    localArtworks: [], project: gallery.context, metadata: PortfolioMetadata,
+    galleryReady: Promise.resolve(document), loadArtworks: async () => data.artworks,
+    loadTopics: async () => [{ ...gallery, authoredGalleryEvidence: evidence }], searchRequest: 0,
+    currentTopic: () => gallery, searchStatus: {}, URLSearchParams,
+    location: { pathname: gallery.url, hash: `#show-work=1&query=${encodeURIComponent(query)}` },
+    revealMatch() {}, showMatch: match => matches.push(match.context.note),
+  });
+  assert.equal(openMatchFromUrl(), true);
+  assert.deepEqual(matches, ['']);
+  await new Promise(setImmediate);
+  assert.match(matches[1], /^Personal notes for this arena\.\n\nWork platforms: PICO 4.*standalone VR headset/s);
+  assert.doesNotMatch(matches[1], /PC VR|We built this arena/);
 });
 
 test('missing extended data leaves lightweight order and cached authored topics usable', async () => {

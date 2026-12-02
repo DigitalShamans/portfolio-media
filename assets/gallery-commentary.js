@@ -325,7 +325,10 @@
 
   const searchStopWords = new Set(('a about an and are as at can did do does find for how i in is it me of on or our ' +
     'please see show tell the this to us was were what where which who with would you your ' +
-    'associated demonstrate demonstrating experience featuring project projects theme themed use used uses using work works').split(' '));
+    'artwork artworks associated demonstrate demonstrating experience featuring project projects theme themed ' +
+    'use used uses using work works').split(' '));
+  const standaloneVR = 'standalone vr';
+  const standaloneWording = /\bstand[\s-]*alone[\s-]+(?:(?:vr|virtual[\s-]+reality)(?:[\s-]+headsets?)?|headsets?)\b/i;
 
   function searchWords(text) {
     const normalized = text.toLowerCase().normalize('NFKD').replace(/\p{M}/gu, '')
@@ -348,6 +351,32 @@
     }
     if (!terms.length && words.some(([word]) => word === 'about')) return ['about'];
     return terms;
+  }
+
+  function queryWords(query) {
+    const content = query.replace(/\b(?:created|made|built|produced)\s+(?:with|using)\b/gi, '');
+    const words = searchWords(content.replace(standaloneWording, ''));
+    if (standaloneWording.test(content)) words.push(standaloneVR);
+    return words;
+  }
+
+  function standalonePlatforms(entry) {
+    const workPlatforms = entry.metadataFields?.find(field => field.label === 'Work platforms')?.value;
+    if (!workPlatforms || entry.reference) return [];
+    const evidence = (entry.authoredGalleryEvidence ?? []).filter(text => text.split(/(?<=[.!?])\s+/).some(sentence => {
+      const match = standaloneWording.exec(sentence);
+      if (!match) return false;
+      const lead = sentence.slice(0, match.index);
+      return /\b(?:built|created|designed|developed|made|optimi[sz]ed|produced|targets?|targeted)\b/i.test(lead) &&
+        /\b(?:for|targets?|targeted)\s+(?:(?:an?|the)\s+)?$/i.test(lead) &&
+        !/\b(?:not|never|without)\b|n['’]t\b/i.test(lead);
+    })).map(searchWords);
+    return workPlatforms.split(',').map(value => value.trim()).filter(value => {
+      const name = searchWords(value).filter(word => !['pc', 'vr', 'headset', 'headsets'].includes(word));
+      const numbered = name.filter(word => /[0-9]/.test(word));
+      const identity = numbered.length ? numbered : name;
+      return identity.length && evidence.some(terms => identity.every(word => terms.includes(word)));
+    });
   }
 
   function searchReplies(turns) {
@@ -376,7 +405,7 @@
   }
 
   function findTopic(query, entries, isCurrent) {
-    const words = [...new Set(searchWords(query))];
+    const words = [...new Set(queryWords(query))];
     if (!words.length) return;
     const phrase = words.join(' ');
     const minimumMatches = Math.ceil(words.length * 2 / 3);
@@ -389,12 +418,16 @@
     }
 
     for (const entry of entries) {
+      if (words.includes(standaloneVR) && !standalonePlatforms(entry).length) continue;
       const names = [entry.searchTitle ?? entry.title, entry.key, ...(entry.aliases ?? [])].filter(Boolean).map(searchWords);
       const nameWords = names.flat();
       const fieldWords = fields => (fields ?? []).map(field => ({ ...field, words: searchWords(`${field.label} ${field.value}`) }));
       const direct = fieldWords(entry.metadataFields);
       const inherited = fieldWords(entry.galleryFields);
       const artworkWords = searchWords(entry.artworkEvidence || '');
+      if (entry.reference && words.some(word =>
+        inherited.some(field => field.label === 'Software' && matchesWord(field.words, word)) &&
+        !direct.some(field => matchesWord(field.words, word)) && !matchesWord(artworkWords, word))) continue;
       const topic = searchTopic(entry);
       const contextWords = [topic.context.note, entry.description].filter(Boolean).flatMap(searchWords);
 
@@ -405,7 +438,8 @@
         let matched = 0;
         for (const word of words) {
           const own = direct.some(field => matchesWord(field.words, word));
-          if (matchesWord(nameWords, word)) score += 9;
+          if (word === standaloneVR) score += 8;
+          else if (matchesWord(nameWords, word)) score += 9;
           else if (matchesWord(labelWords, word)) score += 6;
           else if (own) score += 8;
           else if (matchesWord(replyWords, word) || matchesWord(contextWords, word)) score += 2;
@@ -438,7 +472,9 @@
       .slice(0, 3).map(field => `${field.label}: ${field.value}`).join(' · ');
     const direct = describe(entry.metadataFields);
     const inherited = describe(entry.galleryFields);
-    return [direct && (entry.catalogueArtwork ? `Artwork metadata — ${direct}` : direct),
+    const standalone = words.includes(standaloneVR) ? standalonePlatforms(entry) : [];
+    return [standalone.length && `Work platforms: ${standalone.join(', ')}. The project commentary documents work for a standalone VR headset.`,
+      direct && (entry.catalogueArtwork ? `Artwork metadata — ${direct}` : direct),
       inherited && `Gallery context — ${inherited}`].filter(Boolean).join('\n');
   }
 
@@ -601,8 +637,9 @@
         reference
       };
       const query = selection.get('query');
+      const words = query ? queryWords(query) : [];
       function showArrival(entry, jumpToImage) {
-        const evidence = query && metadataEvidence(entry, searchWords(query));
+        const evidence = words.length && metadataEvidence(entry, words);
         const match = searchTopic(entry, evidence);
         match.reply = match.replies.find(reply => reply.id === selection.get('answer'));
         showMatch(match, query, false, jumpToImage);
@@ -613,12 +650,20 @@
         return true;
       }
 
+      // Open the panel without restoring older artwork text that may have been cleared online.
+      const pending = { title: '', context: { note: '', questions: [] }, reference };
+      showMatch(searchTopic(pending), query ?? '', false, false);
+      searchStatus.textContent = 'Loading artwork information…';
       if (jump) revealMatch(fallback);
       const hash = location.hash;
       const request = searchRequest;
-      void Promise.all([galleryReady, loadArtworks()]).then(([manifest, artworks]) => {
+      const galleryEvidence = words.includes(standaloneVR)
+        ? loadTopics().then(topics => topics.find(topic => topic.url === location.pathname)?.authoredGalleryEvidence)
+          .catch(() => undefined)
+        : undefined;
+      void Promise.all([galleryReady, loadArtworks(), galleryEvidence]).then(([manifest, artworks, authoredGalleryEvidence]) => {
         if (hash !== location.hash || request !== searchRequest) return;
-        const selected = metadata.addGalleryMetadata(currentTopic(), manifest, artworks);
+        const selected = metadata.addGalleryMetadata({ ...currentTopic(), authoredGalleryEvidence }, manifest, artworks);
         const candidate = reference
           ? selected.artworks?.find(item => item.reference === reference) : selected;
         showArrival(candidate ? { ...candidate, parent: project } : fallback, false);
