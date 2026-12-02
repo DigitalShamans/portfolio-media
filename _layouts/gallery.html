@@ -29,7 +29,7 @@
   {% endif %}
   {% include site-favicon.html %}
   <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}?v=15">
-  <link rel="stylesheet" href="../gallery.css?v=53">
+  <link rel="stylesheet" href="../gallery.css?v=54">
   {% if commentary[commentary_voice] %}<link rel="stylesheet" href="{{ '/assets/gallery-commentary.css' | relative_url }}?v=7">{% endif %}
   {% if gallery_page.gallery_stylesheet %}<link rel="stylesheet" href="{{ gallery_page.gallery_stylesheet | relative_url }}?v=2">{% endif %}
   {% if gallery_page.gallery_captions %}<link rel="stylesheet" href="../gallery-captions.css?v=1">{% endif %}
@@ -62,6 +62,7 @@
       <template id="gallery-caption-data">{% for caption in gallery_page.gallery_captions %}<span data-image="{{ caption[0] | escape }}">{{ caption[1] | escape }}</span>{% endfor %}</template>
       {% endif %}
       <section class="gallery" data-grouped-image-scroll
+        {% if gallery_page.gallery_comparison_top_crop %}data-comparison-top-crop{% endif %}
         {% if page.gallery_exclude %}data-gallery-exclude="{{ page.gallery_exclude | jsonify | escape }}"{% endif %}
         {% if page.portfolio == "personal" and page.gallery == "vegetation" and gallery_asset_versions["gallery-personal.json"] %}data-gallery-manifest="gallery-personal.json"{% endif %}
         {% if gallery_page.gallery_scroll_ease %}data-gallery-scroll-ease="{{ gallery_page.gallery_scroll_ease | escape }}"{% endif %}
