@@ -14,6 +14,7 @@ $RECYCLE.BIN/
 /_data/gallery_asset_versions.json
 /_data/gallery_webp_asset_versions.json
 /_data/portfolio_banner_versions.json
+/_data/portfolio_card_image_urls.json
 /_data/portfolio_gallery_preloads.json
 /_data/portfolio_metadata_versions.json
 /gallery-webp-state.json

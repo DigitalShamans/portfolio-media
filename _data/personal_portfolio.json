@@ -7,67 +7,93 @@
     {
       "title": "The Need For Speed Unbound - Reveal Trailer",
       "url": "/artur/galleries/nfs-unbound/",
-      "cover": "/projects/nfs-unbound/nfs-unbound-studio-tile.webp"
+      "cover": "/projects/nfs-unbound/nfs-unbound-studio-tile.webp",
+      "tileId": "5029c96b-d58d-4c18-a230-03df3c68fe47",
+      "coverArtworkId": "bbe11d1e-af71-4870-88e2-008915107109"
     },
     {
       "title": "Phantom: Covert Ops - Oculus VR",
       "url": "/artur/galleries/phantom-covert-ops/",
-      "cover": "/projects/phantom-covert-ops/phantom-covert-ops-tile.webp"
+      "cover": "/projects/phantom-covert-ops/phantom-covert-ops-tile.webp",
+      "tileId": "f0790705-52fb-4ba1-8747-915b77ab8b24",
+      "coverArtworkId": "bd6cdd72-c542-415e-933d-2f845560bd14"
     },
     {
       "title": "Strange Brigade - Environment Art",
       "url": "/artur/galleries/strange-brigade-environment-art/",
-      "cover": "/projects/strangebrigade/strange-brigade-environment-art-tile.webp"
+      "cover": "/projects/strangebrigade/strange-brigade-environment-art-tile.webp",
+      "tileId": "69b5f84f-39c6-4407-8c0c-6b049adc3729",
+      "coverArtworkId": "98ea2e87-a815-4e09-9dd1-2c9b2ece7733"
     },
     {
       "title": "Sniper Elite 4 - Environment Art #2",
       "url": "/artur/galleries/sniper-elite-4/",
-      "cover": "/projects/sniper-elite-4/sniper-elite-4-tile.webp"
+      "cover": "/projects/sniper-elite-4/sniper-elite-4-tile.webp",
+      "tileId": "c7e4b916-a72b-4a0f-85b2-4ac3ab17af8e",
+      "coverArtworkId": "f42dee2f-5afa-40d5-88f0-c13b73b96c29"
     },
     {
       "title": "Battlezone - Playstation VR",
       "url": "/artur/galleries/battlezone-vr/",
-      "cover": "/projects/battlezone-vr/battlezone-vr-tile.webp"
+      "cover": "/projects/battlezone-vr/battlezone-vr-tile.webp",
+      "tileId": "f789d143-6572-4b56-8f6f-b38a7e036398",
+      "coverArtworkId": "e5a3a2c4-95de-4b92-b114-38b1a1158744"
     },
     {
       "title": "Stylised Artworks",
       "url": "/artur/galleries/stylised-artworks/",
-      "cover": "/projects/stylised-artworks/stylised-artworks-tile.webp"
+      "cover": "/projects/stylised-artworks/stylised-artworks-tile.webp",
+      "tileId": "091ed7c1-947b-4f88-87c4-4753c78f2349",
+      "coverArtworkId": "ed0f4005-d0d4-4341-8fbc-4be86ade825c"
     },
     {
       "title": "Strange Brigade Weapons New",
       "url": "/artur/galleries/strange-brigade-ancient-weapons/",
-      "cover": "/projects/strangebrigade/strange-brigade-ancient-weapons-tile.webp"
+      "cover": "/projects/strangebrigade/strange-brigade-ancient-weapons-tile.webp",
+      "tileId": "7dfb3ea7-c495-4fbb-8f5a-4779888f3392",
+      "coverArtworkId": "5bef3d78-d611-4e86-8514-f6fc11dfd109"
     },
     {
       "title": "Vegetation: SpeedTree",
       "url": "/artur/galleries/vegetation/",
-      "cover": "/projects/vegetation/vegetation-tile.webp"
+      "cover": "/projects/vegetation/vegetation-tile.webp",
+      "tileId": "12397001-8c3d-4b22-9ce4-e151b56f9987",
+      "coverArtworkId": "d2f9df47-355a-4a81-b1e9-c8a2ff1590f3"
     },
     {
       "title": "Props",
       "url": "/artur/galleries/props/",
-      "cover": "/projects/props/props-tile.webp"
+      "cover": "/projects/props/props-tile.webp",
+      "tileId": "00577db7-40ca-4069-a27d-2f9ad3d02d3a",
+      "coverArtworkId": "04644b50-7639-4998-ba08-23f5f0b10401"
     },
     {
       "title": "Airplanes",
       "url": "/artur/galleries/vehicles-aircrafts/",
-      "cover": "/projects/vehicles-aircrafts/vehicles-aircrafts-tile.webp"
+      "cover": "/projects/vehicles-aircrafts/vehicles-aircrafts-tile.webp",
+      "tileId": "aa39dbb8-6910-44c6-849e-a6573ada16b8",
+      "coverArtworkId": "e5da3534-21e1-4e3d-b96b-7e1fa86718dc"
     },
     {
       "title": "Firearms",
       "url": "/artur/galleries/firearms/",
-      "cover": "/projects/firearms/firearms-tile.webp"
+      "cover": "/projects/firearms/firearms-tile.webp",
+      "tileId": "0525601f-dc20-44ec-b303-ecdf4003faaa",
+      "coverArtworkId": "4a92a487-9a39-45fc-8d05-754511578de3"
     },
     {
       "title": "High-Poly Models",
       "url": "/artur/galleries/high-poly-models/",
-      "cover": "/projects/high-poly-models/high-poly-models-tile.webp"
+      "cover": "/projects/high-poly-models/high-poly-models-tile.webp",
+      "tileId": "fd3ca9cc-0004-4dd6-842c-579261497f0e",
+      "coverArtworkId": "a558d10f-1b80-4506-b42e-3a8677e1f6a6"
     },
     {
       "title": "Hex: The Journey",
       "url": "/artur/galleries/hex/",
-      "cover": "/projects/hex/hex-the-journey-tile.webp"
+      "cover": "/projects/hex/hex-the-journey-tile.webp",
+      "tileId": "76c873d0-4c1e-44b3-996c-06b6270ade87",
+      "coverArtworkId": "a338ec42-852a-4f16-add0-cae39f5196eb"
     }
   ]
 }

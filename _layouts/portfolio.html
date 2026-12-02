@@ -69,12 +69,16 @@
         <ul class="recent-gallery-list">
           {% for gallery in site.data.portfolio.recent %}
             {% assign gallery_url = gallery_prefix | append: gallery.folder | append: '/' %}
-            {% assign banner_url = '/projects/' | append: gallery.folder | append: '/' | append: gallery.banner %}
-            {% assign banner_version = site.data.portfolio_banner_versions[banner_url] %}
+            {% assign banner_url = site.data.portfolio_card_image_urls[gallery.bannerArtworkId] %}
+            {% unless banner_url %}
+              {% assign banner_url = '/projects/' | append: gallery.folder | append: '/' | append: gallery.banner %}
+              {% assign banner_version = site.data.portfolio_banner_versions[banner_url] %}
+              {% if gallery.locked %}
+                {% assign banner_version = banner_version | default: site.github.build_revision %}
+              {% endif %}
+              {% if banner_version %}{% assign banner_url = banner_url | append: '?v=' | append: banner_version %}{% endif %}
+            {% endunless %}
             {% assign gallery_preloads = site.data.portfolio_gallery_preloads[gallery.folder] %}
-            {% if gallery.locked %}
-              {% assign banner_version = banner_version | default: site.github.build_revision %}
-            {% endif %}
             <li>
               <a class="recent-gallery" href="{{ gallery_url | relative_url }}"{% include gallery-description-tooltip.html url=gallery_url %}
                 {% unless gallery.locked %}
@@ -82,7 +86,7 @@
                     data-gallery-preloads="{{ gallery_preloads | jsonify | escape }}"
                   {% endif %}
                 {% endunless %}>
-                <img src="{{ banner_url | relative_url }}{% if banner_version %}?v={{ banner_version | escape }}{% endif %}" width="2000" height="400" alt="{{ gallery.title | escape }}" decoding="async"{% if forloop.index > 6 %} loading="lazy"{% endif %}>
+                <img src="{{ banner_url | relative_url | escape }}" data-artwork-id="{{ gallery.bannerArtworkId | escape }}" width="2000" height="400" alt="{{ gallery.title | escape }}" decoding="async"{% if forloop.index > 6 %} loading="lazy"{% endif %}>
                 {% if gallery.locked %}
                   <span class="recent-gallery__locked"><span class="lock-icon" aria-hidden="true"></span>Password required</span>
                 {% endif %}
@@ -114,9 +118,9 @@
                 {% endunless %}
               {% endif %}
             {% endif %}
-            {% assign cover_version = site.data.portfolio_banner_versions[project.cover] %}
-            <a class="portfolio-card" href="{{ project.url | default: studio_project_url | escape }}"{% if project.url %}{% include gallery-description-tooltip.html url=project.url %}{% endif %}{% if preview_url %} data-gallery-preview="{{ preview_url | escape }}"{% endif %}>
-              <img src="{{ project.cover | escape }}{% if cover_version %}?v={{ cover_version | escape }}{% endif %}" width="400" height="400" loading="lazy" decoding="async" alt="{{ project.title | escape }}">
+            {% assign cover_url = site.data.portfolio_card_image_urls[project.coverArtworkId] | default: project.cover %}
+            <a class="portfolio-card" data-tile-id="{{ project.tileId | escape }}" href="{{ project.url | default: studio_project_url | escape }}"{% if project.url %}{% include gallery-description-tooltip.html url=project.url %}{% endif %}{% if preview_url %} data-gallery-preview="{{ preview_url | escape }}"{% endif %}>
+              <img src="{{ cover_url | escape }}" data-artwork-id="{{ project.coverArtworkId | escape }}" width="400" height="400" loading="lazy" decoding="async" alt="{{ project.title | escape }}">
             </a>
           </li>
         {% endfor %}

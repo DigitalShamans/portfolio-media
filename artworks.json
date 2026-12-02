@@ -47200,6 +47200,1145 @@
       ],
       "width": 3840,
       "height": 2280
+    },
+    "04644b50-7639-4998-ba08-23f5f0b10401": {
+      "fieldOrigins": {
+        "height": {
+          "modifiedAt": "2026-12-02T21:36:02Z",
+          "reference": "/projects/props/props-tile.webp",
+          "source": "derived"
+        },
+        "media": {
+          "modifiedAt": "2026-12-02T21:36:02Z",
+          "reference": "/projects/props/props-tile.webp",
+          "source": "derived"
+        },
+        "title": {
+          "modifiedAt": "2026-12-02T21:36:02Z",
+          "reference": "/projects/props/props-tile.webp",
+          "source": "record"
+        },
+        "width": {
+          "modifiedAt": "2026-12-02T21:36:02Z",
+          "reference": "/projects/props/props-tile.webp",
+          "source": "derived"
+        }
+      },
+      "height": 400,
+      "media": [
+        {
+          "role": "preview",
+          "url": "/projects/props/props-tile.webp"
+        }
+      ],
+      "title": "Props portfolio cover",
+      "width": 400
+    },
+    "1999d6e6-3633-412e-b65b-3fddeeacfbf7": {
+      "fieldOrigins": {
+        "height": {
+          "modifiedAt": "2026-12-02T21:36:02Z",
+          "reference": "/projects/carve-snowboarding-vr-concept-art-design/carve-snowboarding-vr-tile.webp",
+          "source": "derived"
+        },
+        "media": {
+          "modifiedAt": "2026-12-02T21:36:02Z",
+          "reference": "/projects/carve-snowboarding-vr-concept-art-design/carve-snowboarding-vr-tile.webp",
+          "source": "derived"
+        },
+        "title": {
+          "modifiedAt": "2026-12-02T21:36:02Z",
+          "reference": "/projects/carve-snowboarding-vr-concept-art-design/carve-snowboarding-vr-tile.webp",
+          "source": "record"
+        },
+        "width": {
+          "modifiedAt": "2026-12-02T21:36:02Z",
+          "reference": "/projects/carve-snowboarding-vr-concept-art-design/carve-snowboarding-vr-tile.webp",
+          "source": "derived"
+        }
+      },
+      "height": 400,
+      "media": [
+        {
+          "role": "preview",
+          "url": "/projects/carve-snowboarding-vr-concept-art-design/carve-snowboarding-vr-tile.webp"
+        }
+      ],
+      "title": "Carve Snowboarding VR - Concept Art Design portfolio cover",
+      "width": 400
+    },
+    "244fd9d0-9849-4587-baa5-fd8df22c3371": {
+      "fieldOrigins": {
+        "height": {
+          "modifiedAt": "2026-12-02T21:36:02Z",
+          "reference": "/projects/survisland/survisland-tile.webp",
+          "source": "derived"
+        },
+        "media": {
+          "modifiedAt": "2026-12-02T21:36:02Z",
+          "reference": "/projects/survisland/survisland-tile.webp",
+          "source": "derived"
+        },
+        "title": {
+          "modifiedAt": "2026-12-02T21:36:02Z",
+          "reference": "/projects/survisland/survisland-tile.webp",
+          "source": "record"
+        },
+        "width": {
+          "modifiedAt": "2026-12-02T21:36:02Z",
+          "reference": "/projects/survisland/survisland-tile.webp",
+          "source": "derived"
+        }
+      },
+      "height": 400,
+      "media": [
+        {
+          "role": "preview",
+          "url": "/projects/survisland/survisland-tile.webp"
+        }
+      ],
+      "title": "Survisland – Concept Art portfolio cover",
+      "width": 400
+    },
+    "4a92a487-9a39-45fc-8d05-754511578de3": {
+      "fieldOrigins": {
+        "height": {
+          "modifiedAt": "2026-12-02T21:36:02Z",
+          "reference": "/projects/firearms/firearms-tile.webp",
+          "source": "derived"
+        },
+        "media": {
+          "modifiedAt": "2026-12-02T21:36:02Z",
+          "reference": "/projects/firearms/firearms-tile.webp",
+          "source": "derived"
+        },
+        "title": {
+          "modifiedAt": "2026-12-02T21:36:02Z",
+          "reference": "/projects/firearms/firearms-tile.webp",
+          "source": "record"
+        },
+        "width": {
+          "modifiedAt": "2026-12-02T21:36:02Z",
+          "reference": "/projects/firearms/firearms-tile.webp",
+          "source": "derived"
+        }
+      },
+      "height": 400,
+      "media": [
+        {
+          "role": "preview",
+          "url": "/projects/firearms/firearms-tile.webp"
+        }
+      ],
+      "title": "Firearms portfolio cover",
+      "width": 400
+    },
+    "5bef3d78-d611-4e86-8514-f6fc11dfd109": {
+      "fieldOrigins": {
+        "height": {
+          "modifiedAt": "2026-12-02T21:36:02Z",
+          "reference": "/projects/strangebrigade/strange-brigade-ancient-weapons-tile.webp",
+          "source": "derived"
+        },
+        "media": {
+          "modifiedAt": "2026-12-02T21:36:02Z",
+          "reference": "/projects/strangebrigade/strange-brigade-ancient-weapons-tile.webp",
+          "source": "derived"
+        },
+        "title": {
+          "modifiedAt": "2026-12-02T21:36:02Z",
+          "reference": "/projects/strangebrigade/strange-brigade-ancient-weapons-tile.webp",
+          "source": "record"
+        },
+        "width": {
+          "modifiedAt": "2026-12-02T21:36:02Z",
+          "reference": "/projects/strangebrigade/strange-brigade-ancient-weapons-tile.webp",
+          "source": "derived"
+        }
+      },
+      "height": 400,
+      "media": [
+        {
+          "role": "preview",
+          "url": "/projects/strangebrigade/strange-brigade-ancient-weapons-tile.webp"
+        }
+      ],
+      "title": "Ancient Weapons portfolio cover",
+      "width": 400
+    },
+    "98ea2e87-a815-4e09-9dd1-2c9b2ece7733": {
+      "fieldOrigins": {
+        "height": {
+          "modifiedAt": "2026-12-02T21:36:02Z",
+          "reference": "/projects/strangebrigade/strange-brigade-environment-art-tile.webp",
+          "source": "derived"
+        },
+        "media": {
+          "modifiedAt": "2026-12-02T21:36:02Z",
+          "reference": "/projects/strangebrigade/strange-brigade-environment-art-tile.webp",
+          "source": "derived"
+        },
+        "title": {
+          "modifiedAt": "2026-12-02T21:36:02Z",
+          "reference": "/projects/strangebrigade/strange-brigade-environment-art-tile.webp",
+          "source": "record"
+        },
+        "width": {
+          "modifiedAt": "2026-12-02T21:36:02Z",
+          "reference": "/projects/strangebrigade/strange-brigade-environment-art-tile.webp",
+          "source": "derived"
+        }
+      },
+      "height": 400,
+      "media": [
+        {
+          "role": "preview",
+          "url": "/projects/strangebrigade/strange-brigade-environment-art-tile.webp"
+        }
+      ],
+      "title": "Strange Brigade - Environment Art portfolio cover",
+      "width": 400
+    },
+    "a338ec42-852a-4f16-add0-cae39f5196eb": {
+      "fieldOrigins": {
+        "height": {
+          "modifiedAt": "2026-12-02T21:36:02Z",
+          "reference": "/projects/hex/hex-the-journey-tile.webp",
+          "source": "derived"
+        },
+        "media": {
+          "modifiedAt": "2026-12-02T21:36:02Z",
+          "reference": "/projects/hex/hex-the-journey-tile.webp",
+          "source": "derived"
+        },
+        "title": {
+          "modifiedAt": "2026-12-02T21:36:02Z",
+          "reference": "/projects/hex/hex-the-journey-tile.webp",
+          "source": "record"
+        },
+        "width": {
+          "modifiedAt": "2026-12-02T21:36:02Z",
+          "reference": "/projects/hex/hex-the-journey-tile.webp",
+          "source": "derived"
+        }
+      },
+      "height": 400,
+      "media": [
+        {
+          "role": "preview",
+          "url": "/projects/hex/hex-the-journey-tile.webp"
+        }
+      ],
+      "title": "Hex: The Journey portfolio cover",
+      "width": 400
+    },
+    "a558d10f-1b80-4506-b42e-3a8677e1f6a6": {
+      "fieldOrigins": {
+        "height": {
+          "modifiedAt": "2026-12-02T21:36:02Z",
+          "reference": "/projects/high-poly-models/high-poly-models-tile.webp",
+          "source": "derived"
+        },
+        "media": {
+          "modifiedAt": "2026-12-02T21:36:02Z",
+          "reference": "/projects/high-poly-models/high-poly-models-tile.webp",
+          "source": "derived"
+        },
+        "title": {
+          "modifiedAt": "2026-12-02T21:36:02Z",
+          "reference": "/projects/high-poly-models/high-poly-models-tile.webp",
+          "source": "record"
+        },
+        "width": {
+          "modifiedAt": "2026-12-02T21:36:02Z",
+          "reference": "/projects/high-poly-models/high-poly-models-tile.webp",
+          "source": "derived"
+        }
+      },
+      "height": 400,
+      "media": [
+        {
+          "role": "preview",
+          "url": "/projects/high-poly-models/high-poly-models-tile.webp"
+        }
+      ],
+      "title": "High-Poly Models portfolio cover",
+      "width": 400
+    },
+    "bbe11d1e-af71-4870-88e2-008915107109": {
+      "fieldOrigins": {
+        "height": {
+          "modifiedAt": "2026-12-02T21:36:02Z",
+          "reference": "/projects/nfs-unbound/nfs-unbound-studio-tile.webp",
+          "source": "derived"
+        },
+        "media": {
+          "modifiedAt": "2026-12-02T21:36:02Z",
+          "reference": "/projects/nfs-unbound/nfs-unbound-studio-tile.webp",
+          "source": "derived"
+        },
+        "title": {
+          "modifiedAt": "2026-12-02T21:36:02Z",
+          "reference": "/projects/nfs-unbound/nfs-unbound-studio-tile.webp",
+          "source": "record"
+        },
+        "width": {
+          "modifiedAt": "2026-12-02T21:36:02Z",
+          "reference": "/projects/nfs-unbound/nfs-unbound-studio-tile.webp",
+          "source": "derived"
+        }
+      },
+      "height": 400,
+      "media": [
+        {
+          "role": "preview",
+          "url": "/projects/nfs-unbound/nfs-unbound-studio-tile.webp"
+        }
+      ],
+      "title": "The Need For Speed Unbound - Reveal Trailer portfolio cover",
+      "width": 400
+    },
+    "bd6cdd72-c542-415e-933d-2f845560bd14": {
+      "fieldOrigins": {
+        "height": {
+          "modifiedAt": "2026-12-02T21:36:02Z",
+          "reference": "/projects/phantom-covert-ops/phantom-covert-ops-tile.webp",
+          "source": "derived"
+        },
+        "media": {
+          "modifiedAt": "2026-12-02T21:36:02Z",
+          "reference": "/projects/phantom-covert-ops/phantom-covert-ops-tile.webp",
+          "source": "derived"
+        },
+        "title": {
+          "modifiedAt": "2026-12-02T21:36:02Z",
+          "reference": "/projects/phantom-covert-ops/phantom-covert-ops-tile.webp",
+          "source": "record"
+        },
+        "width": {
+          "modifiedAt": "2026-12-02T21:36:02Z",
+          "reference": "/projects/phantom-covert-ops/phantom-covert-ops-tile.webp",
+          "source": "derived"
+        }
+      },
+      "height": 400,
+      "media": [
+        {
+          "role": "preview",
+          "url": "/projects/phantom-covert-ops/phantom-covert-ops-tile.webp"
+        }
+      ],
+      "title": "Phantom: Covert Ops portfolio cover",
+      "width": 400
+    },
+    "d2f9df47-355a-4a81-b1e9-c8a2ff1590f3": {
+      "fieldOrigins": {
+        "height": {
+          "modifiedAt": "2026-12-02T21:36:02Z",
+          "reference": "/projects/vegetation/vegetation-tile.webp",
+          "source": "derived"
+        },
+        "media": {
+          "modifiedAt": "2026-12-02T21:36:02Z",
+          "reference": "/projects/vegetation/vegetation-tile.webp",
+          "source": "derived"
+        },
+        "title": {
+          "modifiedAt": "2026-12-02T21:36:02Z",
+          "reference": "/projects/vegetation/vegetation-tile.webp",
+          "source": "record"
+        },
+        "width": {
+          "modifiedAt": "2026-12-02T21:36:02Z",
+          "reference": "/projects/vegetation/vegetation-tile.webp",
+          "source": "derived"
+        }
+      },
+      "height": 400,
+      "media": [
+        {
+          "role": "preview",
+          "url": "/projects/vegetation/vegetation-tile.webp"
+        }
+      ],
+      "title": "Vegetation portfolio cover",
+      "width": 400
+    },
+    "e5a3a2c4-95de-4b92-b114-38b1a1158744": {
+      "fieldOrigins": {
+        "height": {
+          "modifiedAt": "2026-12-02T21:36:02Z",
+          "reference": "/projects/battlezone-vr/battlezone-vr-tile.webp",
+          "source": "derived"
+        },
+        "media": {
+          "modifiedAt": "2026-12-02T21:36:02Z",
+          "reference": "/projects/battlezone-vr/battlezone-vr-tile.webp",
+          "source": "derived"
+        },
+        "title": {
+          "modifiedAt": "2026-12-02T21:36:02Z",
+          "reference": "/projects/battlezone-vr/battlezone-vr-tile.webp",
+          "source": "record"
+        },
+        "width": {
+          "modifiedAt": "2026-12-02T21:36:02Z",
+          "reference": "/projects/battlezone-vr/battlezone-vr-tile.webp",
+          "source": "derived"
+        }
+      },
+      "height": 400,
+      "media": [
+        {
+          "role": "preview",
+          "url": "/projects/battlezone-vr/battlezone-vr-tile.webp"
+        }
+      ],
+      "title": "Battlezone VR portfolio cover",
+      "width": 400
+    },
+    "e5da3534-21e1-4e3d-b96b-7e1fa86718dc": {
+      "fieldOrigins": {
+        "height": {
+          "modifiedAt": "2026-12-02T21:36:02Z",
+          "reference": "/projects/vehicles-aircrafts/vehicles-aircrafts-tile.webp",
+          "source": "derived"
+        },
+        "media": {
+          "modifiedAt": "2026-12-02T21:36:02Z",
+          "reference": "/projects/vehicles-aircrafts/vehicles-aircrafts-tile.webp",
+          "source": "derived"
+        },
+        "title": {
+          "modifiedAt": "2026-12-02T21:36:02Z",
+          "reference": "/projects/vehicles-aircrafts/vehicles-aircrafts-tile.webp",
+          "source": "record"
+        },
+        "width": {
+          "modifiedAt": "2026-12-02T21:36:02Z",
+          "reference": "/projects/vehicles-aircrafts/vehicles-aircrafts-tile.webp",
+          "source": "derived"
+        }
+      },
+      "height": 400,
+      "media": [
+        {
+          "role": "preview",
+          "url": "/projects/vehicles-aircrafts/vehicles-aircrafts-tile.webp"
+        }
+      ],
+      "title": "Vehicles - Aircrafts portfolio cover",
+      "width": 400
+    },
+    "ed0f4005-d0d4-4341-8fbc-4be86ade825c": {
+      "fieldOrigins": {
+        "height": {
+          "modifiedAt": "2026-12-02T21:36:02Z",
+          "reference": "/projects/stylised-artworks/stylised-artworks-tile.webp",
+          "source": "derived"
+        },
+        "media": {
+          "modifiedAt": "2026-12-02T21:36:02Z",
+          "reference": "/projects/stylised-artworks/stylised-artworks-tile.webp",
+          "source": "derived"
+        },
+        "title": {
+          "modifiedAt": "2026-12-02T21:36:02Z",
+          "reference": "/projects/stylised-artworks/stylised-artworks-tile.webp",
+          "source": "record"
+        },
+        "width": {
+          "modifiedAt": "2026-12-02T21:36:02Z",
+          "reference": "/projects/stylised-artworks/stylised-artworks-tile.webp",
+          "source": "derived"
+        }
+      },
+      "height": 400,
+      "media": [
+        {
+          "role": "preview",
+          "url": "/projects/stylised-artworks/stylised-artworks-tile.webp"
+        }
+      ],
+      "title": "Stylised Artworks portfolio cover",
+      "width": 400
+    },
+    "f42dee2f-5afa-40d5-88f0-c13b73b96c29": {
+      "fieldOrigins": {
+        "height": {
+          "modifiedAt": "2026-12-02T21:36:02Z",
+          "reference": "/projects/sniper-elite-4/sniper-elite-4-tile.webp",
+          "source": "derived"
+        },
+        "media": {
+          "modifiedAt": "2026-12-02T21:36:02Z",
+          "reference": "/projects/sniper-elite-4/sniper-elite-4-tile.webp",
+          "source": "derived"
+        },
+        "title": {
+          "modifiedAt": "2026-12-02T21:36:02Z",
+          "reference": "/projects/sniper-elite-4/sniper-elite-4-tile.webp",
+          "source": "record"
+        },
+        "width": {
+          "modifiedAt": "2026-12-02T21:36:02Z",
+          "reference": "/projects/sniper-elite-4/sniper-elite-4-tile.webp",
+          "source": "derived"
+        }
+      },
+      "height": 400,
+      "media": [
+        {
+          "role": "preview",
+          "url": "/projects/sniper-elite-4/sniper-elite-4-tile.webp"
+        }
+      ],
+      "title": "Sniper Elite 4 - Environment Art portfolio cover",
+      "width": 400
+    },
+    "01e71ebd-ffe7-4557-ad32-b5ff33808b24": {
+      "fieldOrigins": {
+        "height": {
+          "modifiedAt": "2026-12-02T21:41:36Z",
+          "reference": "/projects/hb-harbor/hb_harbor_header_400.jpg",
+          "source": "derived"
+        },
+        "media": {
+          "modifiedAt": "2026-12-02T21:41:36Z",
+          "reference": "/projects/hb-harbor/hb_harbor_header_400.jpg",
+          "source": "derived"
+        },
+        "title": {
+          "modifiedAt": "2026-12-02T21:41:36Z",
+          "reference": "/projects/hb-harbor/hb_harbor_header_400.jpg",
+          "source": "record"
+        },
+        "width": {
+          "modifiedAt": "2026-12-02T21:41:36Z",
+          "reference": "/projects/hb-harbor/hb_harbor_header_400.jpg",
+          "source": "derived"
+        }
+      },
+      "height": 400,
+      "media": [
+        {
+          "height": 400,
+          "role": "preview",
+          "url": "/projects/hb-harbor/hb_harbor_header_400.jpg",
+          "width": 2000
+        },
+        {
+          "height": 920,
+          "role": "preview",
+          "url": "/projects/hb-harbor/hb_harbor_header_920.jpg",
+          "width": 3840
+        }
+      ],
+      "title": "Hard Bullet – Harbor gallery header",
+      "width": 2000
+    },
+    "0f6cdccc-3535-4711-a449-dfc0d37e9501": {
+      "fieldOrigins": {
+        "height": {
+          "modifiedAt": "2026-12-02T21:41:36Z",
+          "reference": "/projects/hb-rzstart/hb_rzstart_header_400.jpg",
+          "source": "derived"
+        },
+        "media": {
+          "modifiedAt": "2026-12-02T21:41:36Z",
+          "reference": "/projects/hb-rzstart/hb_rzstart_header_400.jpg",
+          "source": "derived"
+        },
+        "title": {
+          "modifiedAt": "2026-12-02T21:41:36Z",
+          "reference": "/projects/hb-rzstart/hb_rzstart_header_400.jpg",
+          "source": "record"
+        },
+        "width": {
+          "modifiedAt": "2026-12-02T21:41:36Z",
+          "reference": "/projects/hb-rzstart/hb_rzstart_header_400.jpg",
+          "source": "derived"
+        }
+      },
+      "height": 400,
+      "media": [
+        {
+          "height": 400,
+          "role": "preview",
+          "url": "/projects/hb-rzstart/hb_rzstart_header_400.jpg",
+          "width": 2000
+        }
+      ],
+      "title": "Hard Bullet – RZ Start gallery header",
+      "width": 2000
+    },
+    "200f5262-2493-4cfd-9f86-009a2633d99a": {
+      "fieldOrigins": {
+        "height": {
+          "modifiedAt": "2026-12-02T21:41:36Z",
+          "reference": "/projects/strangebrigade/strange_brigade_header_01_400.jpg",
+          "source": "derived"
+        },
+        "media": {
+          "modifiedAt": "2026-12-02T21:41:36Z",
+          "reference": "/projects/strangebrigade/strange_brigade_header_01_400.jpg",
+          "source": "derived"
+        },
+        "title": {
+          "modifiedAt": "2026-12-02T21:41:36Z",
+          "reference": "/projects/strangebrigade/strange_brigade_header_01_400.jpg",
+          "source": "record"
+        },
+        "width": {
+          "modifiedAt": "2026-12-02T21:41:36Z",
+          "reference": "/projects/strangebrigade/strange_brigade_header_01_400.jpg",
+          "source": "derived"
+        }
+      },
+      "height": 400,
+      "media": [
+        {
+          "height": 400,
+          "role": "preview",
+          "url": "/projects/strangebrigade/strange_brigade_header_01_400.jpg",
+          "width": 2000
+        },
+        {
+          "height": 920,
+          "role": "preview",
+          "url": "/projects/strangebrigade/strange_brigade_header_01_920.jpg",
+          "width": 3840
+        }
+      ],
+      "title": "Strange Brigade gallery header 01",
+      "width": 2000
+    },
+    "2cefbaed-0c61-4f82-a2ac-25e2daef30e7": {
+      "fieldOrigins": {
+        "height": {
+          "modifiedAt": "2026-12-02T21:41:36Z",
+          "reference": "/projects/hb-helipad/hb_helipad_01_header_400.jpg",
+          "source": "derived"
+        },
+        "media": {
+          "modifiedAt": "2026-12-02T21:41:36Z",
+          "reference": "/projects/hb-helipad/hb_helipad_01_header_400.jpg",
+          "source": "derived"
+        },
+        "title": {
+          "modifiedAt": "2026-12-02T21:41:36Z",
+          "reference": "/projects/hb-helipad/hb_helipad_01_header_400.jpg",
+          "source": "record"
+        },
+        "width": {
+          "modifiedAt": "2026-12-02T21:41:36Z",
+          "reference": "/projects/hb-helipad/hb_helipad_01_header_400.jpg",
+          "source": "derived"
+        }
+      },
+      "height": 400,
+      "media": [
+        {
+          "height": 400,
+          "role": "preview",
+          "url": "/projects/hb-helipad/hb_helipad_01_header_400.jpg",
+          "width": 2000
+        },
+        {
+          "height": 920,
+          "role": "preview",
+          "url": "/projects/hb-helipad/hb_helipad_01_header_920.jpg",
+          "width": 3840
+        }
+      ],
+      "title": "Hard Bullet – Helipad gallery header 01",
+      "width": 2000
+    },
+    "45377b87-fc43-4a80-9f86-39bd117ddc58": {
+      "fieldOrigins": {
+        "height": {
+          "modifiedAt": "2026-12-02T21:41:36Z",
+          "reference": "/projects/strangebrigade/strange_brigade_header_02_400.jpg",
+          "source": "derived"
+        },
+        "media": {
+          "modifiedAt": "2026-12-02T21:41:36Z",
+          "reference": "/projects/strangebrigade/strange_brigade_header_02_400.jpg",
+          "source": "derived"
+        },
+        "title": {
+          "modifiedAt": "2026-12-02T21:41:36Z",
+          "reference": "/projects/strangebrigade/strange_brigade_header_02_400.jpg",
+          "source": "record"
+        },
+        "width": {
+          "modifiedAt": "2026-12-02T21:41:36Z",
+          "reference": "/projects/strangebrigade/strange_brigade_header_02_400.jpg",
+          "source": "derived"
+        }
+      },
+      "height": 400,
+      "media": [
+        {
+          "height": 400,
+          "role": "preview",
+          "url": "/projects/strangebrigade/strange_brigade_header_02_400.jpg",
+          "width": 2000
+        },
+        {
+          "height": 920,
+          "role": "preview",
+          "url": "/projects/strangebrigade/strange_brigade_header_02_920.jpg",
+          "width": 3840
+        }
+      ],
+      "title": "Strange Brigade gallery header 02",
+      "width": 2000
+    },
+    "5d255256-366f-4c25-b2e5-4e3e527828d3": {
+      "fieldOrigins": {
+        "height": {
+          "modifiedAt": "2026-12-02T21:41:36Z",
+          "reference": "/projects/hb-spybase/hb_spybase_header_400.jpg",
+          "source": "derived"
+        },
+        "media": {
+          "modifiedAt": "2026-12-02T21:41:36Z",
+          "reference": "/projects/hb-spybase/hb_spybase_header_400.jpg",
+          "source": "derived"
+        },
+        "title": {
+          "modifiedAt": "2026-12-02T21:41:36Z",
+          "reference": "/projects/hb-spybase/hb_spybase_header_400.jpg",
+          "source": "record"
+        },
+        "width": {
+          "modifiedAt": "2026-12-02T21:41:36Z",
+          "reference": "/projects/hb-spybase/hb_spybase_header_400.jpg",
+          "source": "derived"
+        }
+      },
+      "height": 400,
+      "media": [
+        {
+          "height": 400,
+          "role": "preview",
+          "url": "/projects/hb-spybase/hb_spybase_header_400.jpg",
+          "width": 2000
+        },
+        {
+          "height": 920,
+          "role": "preview",
+          "url": "/projects/hb-spybase/hb_spybase_header_920.jpg",
+          "width": 3840
+        }
+      ],
+      "title": "Hard Bullet – Spy Base gallery header",
+      "width": 2000
+    },
+    "650ec4d5-a52a-4ff6-88bf-6785a397d491": {
+      "fieldOrigins": {
+        "height": {
+          "modifiedAt": "2026-12-02T21:41:36Z",
+          "reference": "/projects/hb-helipad/hb_helipad_02_header_400.jpg",
+          "source": "derived"
+        },
+        "media": {
+          "modifiedAt": "2026-12-02T21:41:36Z",
+          "reference": "/projects/hb-helipad/hb_helipad_02_header_400.jpg",
+          "source": "derived"
+        },
+        "title": {
+          "modifiedAt": "2026-12-02T21:41:36Z",
+          "reference": "/projects/hb-helipad/hb_helipad_02_header_400.jpg",
+          "source": "record"
+        },
+        "width": {
+          "modifiedAt": "2026-12-02T21:41:36Z",
+          "reference": "/projects/hb-helipad/hb_helipad_02_header_400.jpg",
+          "source": "derived"
+        }
+      },
+      "height": 400,
+      "media": [
+        {
+          "height": 400,
+          "role": "preview",
+          "url": "/projects/hb-helipad/hb_helipad_02_header_400.jpg",
+          "width": 2000
+        },
+        {
+          "height": 920,
+          "role": "preview",
+          "url": "/projects/hb-helipad/hb_helipad_02_header_920.jpg",
+          "width": 3840
+        }
+      ],
+      "title": "Hard Bullet – Helipad gallery header 02",
+      "width": 2000
+    },
+    "67941d09-6446-4afa-9c95-5aafd82e7225": {
+      "fieldOrigins": {
+        "height": {
+          "modifiedAt": "2026-12-02T21:41:36Z",
+          "reference": "/projects/hb-barchurch/hb_barchurch_header_400.jpg",
+          "source": "derived"
+        },
+        "media": {
+          "modifiedAt": "2026-12-02T21:41:36Z",
+          "reference": "/projects/hb-barchurch/hb_barchurch_header_400.jpg",
+          "source": "derived"
+        },
+        "title": {
+          "modifiedAt": "2026-12-02T21:41:36Z",
+          "reference": "/projects/hb-barchurch/hb_barchurch_header_400.jpg",
+          "source": "record"
+        },
+        "width": {
+          "modifiedAt": "2026-12-02T21:41:36Z",
+          "reference": "/projects/hb-barchurch/hb_barchurch_header_400.jpg",
+          "source": "derived"
+        }
+      },
+      "height": 400,
+      "media": [
+        {
+          "height": 400,
+          "role": "preview",
+          "url": "/projects/hb-barchurch/hb_barchurch_header_400.jpg",
+          "width": 2000
+        },
+        {
+          "height": 920,
+          "role": "preview",
+          "url": "/projects/hb-barchurch/hb_barchurch_header_920.jpg",
+          "width": 3840
+        }
+      ],
+      "title": "Hard Bullet – Bar & Church gallery header",
+      "width": 2000
+    },
+    "68eca5a7-7c40-44ff-b1fc-816ddc95e308": {
+      "fieldOrigins": {
+        "height": {
+          "modifiedAt": "2026-12-02T21:41:36Z",
+          "reference": "/projects/strangebrigade/strange_brigade_header_05_400.jpg",
+          "source": "derived"
+        },
+        "media": {
+          "modifiedAt": "2026-12-02T21:41:36Z",
+          "reference": "/projects/strangebrigade/strange_brigade_header_05_400.jpg",
+          "source": "derived"
+        },
+        "title": {
+          "modifiedAt": "2026-12-02T21:41:36Z",
+          "reference": "/projects/strangebrigade/strange_brigade_header_05_400.jpg",
+          "source": "record"
+        },
+        "width": {
+          "modifiedAt": "2026-12-02T21:41:36Z",
+          "reference": "/projects/strangebrigade/strange_brigade_header_05_400.jpg",
+          "source": "derived"
+        }
+      },
+      "height": 400,
+      "media": [
+        {
+          "height": 400,
+          "role": "preview",
+          "url": "/projects/strangebrigade/strange_brigade_header_05_400.jpg",
+          "width": 2000
+        },
+        {
+          "height": 920,
+          "role": "preview",
+          "url": "/projects/strangebrigade/strange_brigade_header_05_920.jpg",
+          "width": 3840
+        }
+      ],
+      "title": "Strange Brigade gallery header 05",
+      "width": 2000
+    },
+    "86214c6a-1340-4f3e-afe1-6f0f82dbaf5c": {
+      "fieldOrigins": {
+        "height": {
+          "modifiedAt": "2026-12-02T21:41:36Z",
+          "reference": "/projects/strangebrigade/strange_brigade_header_03b_400.jpg",
+          "source": "derived"
+        },
+        "media": {
+          "modifiedAt": "2026-12-02T21:41:36Z",
+          "reference": "/projects/strangebrigade/strange_brigade_header_03b_400.jpg",
+          "source": "derived"
+        },
+        "title": {
+          "modifiedAt": "2026-12-02T21:41:36Z",
+          "reference": "/projects/strangebrigade/strange_brigade_header_03b_400.jpg",
+          "source": "record"
+        },
+        "width": {
+          "modifiedAt": "2026-12-02T21:41:36Z",
+          "reference": "/projects/strangebrigade/strange_brigade_header_03b_400.jpg",
+          "source": "derived"
+        }
+      },
+      "height": 400,
+      "media": [
+        {
+          "height": 400,
+          "role": "preview",
+          "url": "/projects/strangebrigade/strange_brigade_header_03b_400.jpg",
+          "width": 2000
+        }
+      ],
+      "title": "Strange Brigade gallery header 03b",
+      "width": 2000
+    },
+    "9bc6f050-07d1-4a33-bc32-a835a8c9a2cb": {
+      "fieldOrigins": {
+        "height": {
+          "modifiedAt": "2026-12-02T21:41:36Z",
+          "reference": "/projects/hb-egypt/hb_egypt_header_400.jpg",
+          "source": "derived"
+        },
+        "media": {
+          "modifiedAt": "2026-12-02T21:41:36Z",
+          "reference": "/projects/hb-egypt/hb_egypt_header_400.jpg",
+          "source": "derived"
+        },
+        "title": {
+          "modifiedAt": "2026-12-02T21:41:36Z",
+          "reference": "/projects/hb-egypt/hb_egypt_header_400.jpg",
+          "source": "record"
+        },
+        "width": {
+          "modifiedAt": "2026-12-02T21:41:36Z",
+          "reference": "/projects/hb-egypt/hb_egypt_header_400.jpg",
+          "source": "derived"
+        }
+      },
+      "height": 400,
+      "media": [
+        {
+          "height": 400,
+          "role": "preview",
+          "url": "/projects/hb-egypt/hb_egypt_header_400.jpg",
+          "width": 2000
+        },
+        {
+          "height": 920,
+          "role": "preview",
+          "url": "/projects/hb-egypt/hb_egypt_header_920.jpg",
+          "width": 3840
+        }
+      ],
+      "title": "Hard Bullet – Egypt gallery header",
+      "width": 2000
+    },
+    "9fe1e74c-e7d0-4229-864a-8ba1bf928ef8": {
+      "fieldOrigins": {
+        "height": {
+          "modifiedAt": "2026-12-02T21:41:36Z",
+          "reference": "/projects/hb-atrium/hb_atrium_header_400.jpg",
+          "source": "derived"
+        },
+        "media": {
+          "modifiedAt": "2026-12-02T21:41:36Z",
+          "reference": "/projects/hb-atrium/hb_atrium_header_400.jpg",
+          "source": "derived"
+        },
+        "title": {
+          "modifiedAt": "2026-12-02T21:41:36Z",
+          "reference": "/projects/hb-atrium/hb_atrium_header_400.jpg",
+          "source": "record"
+        },
+        "width": {
+          "modifiedAt": "2026-12-02T21:41:36Z",
+          "reference": "/projects/hb-atrium/hb_atrium_header_400.jpg",
+          "source": "derived"
+        }
+      },
+      "height": 400,
+      "media": [
+        {
+          "height": 400,
+          "role": "preview",
+          "url": "/projects/hb-atrium/hb_atrium_header_400.jpg",
+          "width": 2000
+        },
+        {
+          "height": 920,
+          "role": "preview",
+          "url": "/projects/hb-atrium/hb_atrium_header_920.jpg",
+          "width": 3840
+        }
+      ],
+      "title": "Hard Bullet – Atrium gallery header",
+      "width": 2000
+    },
+    "b5721567-c1ca-45d4-9e8d-3b55bcb2313d": {
+      "fieldOrigins": {
+        "height": {
+          "modifiedAt": "2026-12-02T21:41:36Z",
+          "reference": "/projects/hb-airplanes/hb_airplanes_header_400.jpg",
+          "source": "derived"
+        },
+        "media": {
+          "modifiedAt": "2026-12-02T21:41:36Z",
+          "reference": "/projects/hb-airplanes/hb_airplanes_header_400.jpg",
+          "source": "derived"
+        },
+        "title": {
+          "modifiedAt": "2026-12-02T21:41:36Z",
+          "reference": "/projects/hb-airplanes/hb_airplanes_header_400.jpg",
+          "source": "record"
+        },
+        "width": {
+          "modifiedAt": "2026-12-02T21:41:36Z",
+          "reference": "/projects/hb-airplanes/hb_airplanes_header_400.jpg",
+          "source": "derived"
+        }
+      },
+      "height": 400,
+      "media": [
+        {
+          "height": 400,
+          "role": "preview",
+          "url": "/projects/hb-airplanes/hb_airplanes_header_400.jpg",
+          "width": 2000
+        },
+        {
+          "height": 920,
+          "role": "preview",
+          "url": "/projects/hb-airplanes/hb_airplanes_header_920.jpg",
+          "width": 3840
+        }
+      ],
+      "title": "Hard Bullet – Airplanes gallery header",
+      "width": 2000
+    },
+    "ceceeee4-cc3e-48fb-a86e-b75a06203243": {
+      "fieldOrigins": {
+        "height": {
+          "modifiedAt": "2026-12-02T21:41:36Z",
+          "reference": "/projects/strangebrigade/strange_brigade_header_04_400.jpg",
+          "source": "derived"
+        },
+        "media": {
+          "modifiedAt": "2026-12-02T21:41:36Z",
+          "reference": "/projects/strangebrigade/strange_brigade_header_04_400.jpg",
+          "source": "derived"
+        },
+        "title": {
+          "modifiedAt": "2026-12-02T21:41:36Z",
+          "reference": "/projects/strangebrigade/strange_brigade_header_04_400.jpg",
+          "source": "record"
+        },
+        "width": {
+          "modifiedAt": "2026-12-02T21:41:36Z",
+          "reference": "/projects/strangebrigade/strange_brigade_header_04_400.jpg",
+          "source": "derived"
+        }
+      },
+      "height": 400,
+      "media": [
+        {
+          "height": 400,
+          "role": "preview",
+          "url": "/projects/strangebrigade/strange_brigade_header_04_400.jpg",
+          "width": 2000
+        },
+        {
+          "height": 920,
+          "role": "preview",
+          "url": "/projects/strangebrigade/strange_brigade_header_04_920.jpg",
+          "width": 3840
+        }
+      ],
+      "title": "Strange Brigade gallery header 04",
+      "width": 2000
+    },
+    "db601adf-c1b0-4ca2-a830-e3c6add6065b": {
+      "fieldOrigins": {
+        "height": {
+          "modifiedAt": "2026-12-02T21:41:36Z",
+          "reference": "/projects/strangebrigade/strange_brigade_header_03_400.jpg",
+          "source": "derived"
+        },
+        "media": {
+          "modifiedAt": "2026-12-02T21:41:36Z",
+          "reference": "/projects/strangebrigade/strange_brigade_header_03_400.jpg",
+          "source": "derived"
+        },
+        "title": {
+          "modifiedAt": "2026-12-02T21:41:36Z",
+          "reference": "/projects/strangebrigade/strange_brigade_header_03_400.jpg",
+          "source": "record"
+        },
+        "width": {
+          "modifiedAt": "2026-12-02T21:41:36Z",
+          "reference": "/projects/strangebrigade/strange_brigade_header_03_400.jpg",
+          "source": "derived"
+        }
+      },
+      "height": 400,
+      "media": [
+        {
+          "height": 400,
+          "role": "preview",
+          "url": "/projects/strangebrigade/strange_brigade_header_03_400.jpg",
+          "width": 2000
+        },
+        {
+          "height": 920,
+          "role": "preview",
+          "url": "/projects/strangebrigade/strange_brigade_header_03_920.jpg",
+          "width": 3840
+        }
+      ],
+      "title": "Strange Brigade gallery header 03",
+      "width": 2000
+    },
+    "ee7366fb-7a7c-4451-ab8c-b4f89fb86349": {
+      "fieldOrigins": {
+        "height": {
+          "modifiedAt": "2026-12-02T21:41:36Z",
+          "reference": "/projects/hb-helipad/hb_helipad_03_header_400.jpg",
+          "source": "derived"
+        },
+        "media": {
+          "modifiedAt": "2026-12-02T21:41:36Z",
+          "reference": "/projects/hb-helipad/hb_helipad_03_header_400.jpg",
+          "source": "derived"
+        },
+        "title": {
+          "modifiedAt": "2026-12-02T21:41:36Z",
+          "reference": "/projects/hb-helipad/hb_helipad_03_header_400.jpg",
+          "source": "record"
+        },
+        "width": {
+          "modifiedAt": "2026-12-02T21:41:36Z",
+          "reference": "/projects/hb-helipad/hb_helipad_03_header_400.jpg",
+          "source": "derived"
+        }
+      },
+      "height": 400,
+      "media": [
+        {
+          "height": 400,
+          "role": "preview",
+          "url": "/projects/hb-helipad/hb_helipad_03_header_400.jpg",
+          "width": 2000
+        },
+        {
+          "height": 920,
+          "role": "preview",
+          "url": "/projects/hb-helipad/hb_helipad_03_header_920.jpg",
+          "width": 3840
+        }
+      ],
+      "title": "Hard Bullet – Helipad gallery header 03",
+      "width": 2000
     }
   }
 }

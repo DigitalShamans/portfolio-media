@@ -14,6 +14,69 @@ spec.loader.exec_module(versions)
 
 
 class GalleryScriptVersionsTests(unittest.TestCase):
+    def test_tile_ids_keep_the_shared_cover_when_the_image_and_gallery_move(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            data = root / '_data'
+            data.mkdir()
+            studio_id = 'e067a1a1-38b1-443b-a23a-c9f951726134'
+            personal_id = 'e9143df2-09f9-4afa-8312-5610a9e31d72'
+            cover_id = '873329e9-81e9-41e3-93ca-3f2274c33388'
+            old_path = '/projects/old/cover.webp'
+            new_path = '/projects/new/Cover Art.webp'
+
+            def write_tiles(studio_url, personal_tile_id=personal_id):
+                for name, tile_id, url in (
+                    ('portfolio.json', studio_id, studio_url),
+                    ('personal_portfolio.json', personal_tile_id, '/artur/galleries/example/'),
+                ):
+                    tile = {'title': 'Example', 'tileId': tile_id, 'coverArtworkId': cover_id,
+                            'cover': old_path, 'url': url}
+                    (data / name).write_text(json.dumps({'full': [tile]}))
+
+            def write_cover(url):
+                artwork = {'media': [{'role': 'preview', 'url': url}]}
+                (root / 'artworks.json').write_text(json.dumps({'artworks': {cover_id: artwork}}))
+
+            with patch.object(versions, 'ROOT', root):
+                write_tiles('/galleries/old/')
+                write_cover(old_path)
+                self.assertEqual(versions.portfolio_card_image_urls({old_path: 'first'}), {
+                    cover_id: f'{old_path}?v=first',
+                })
+
+                write_tiles('/galleries/new/')
+                write_cover('/projects/new/Cover%20Art.webp')
+                self.assertEqual(versions.portfolio_card_image_urls({new_path: 'second'}), {
+                    cover_id: '/projects/new/Cover%20Art.webp?v=second',
+                })
+                with self.assertRaisesRegex(ValueError, 'needs a tracked project image'):
+                    versions.portfolio_card_image_urls({old_path: 'first'})
+
+                write_tiles('/galleries/new/', personal_tile_id=studio_id)
+                with self.assertRaisesRegex(ValueError, 'repeats UUID'):
+                    versions.portfolio_card_image_urls({new_path: 'second'})
+
+    def test_header_renditions_share_an_artwork_id_and_the_first_preview_is_displayed(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            data = root / '_data'
+            data.mkdir()
+            header_id = 'e8114429-45f1-401a-bdf1-c7241aeec9d9'
+            small = '/projects/example/header_400.jpg'
+            large = '/projects/example/header_920.jpg'
+            (data / 'portfolio.json').write_text(json.dumps({
+                'full': [], 'recent': [{'title': 'Example', 'bannerArtworkId': header_id}],
+            }))
+            (data / 'personal_portfolio.json').write_text('{"full": []}')
+            (root / 'artworks.json').write_text(json.dumps({'artworks': {header_id: {
+                'media': [{'role': 'preview', 'url': url} for url in (small, large)],
+            }}}))
+            with patch.object(versions, 'ROOT', root):
+                self.assertEqual(versions.portfolio_card_image_urls({small: 'small', large: 'large'}), {
+                    header_id: f'{small}?v=small',
+                })
+
     def test_revision_tracks_only_viewer_bytes(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

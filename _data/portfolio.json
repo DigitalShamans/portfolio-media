@@ -1,79 +1,146 @@
 {
   "recent": [
-    { "title": "Egypt", "folder": "hb-egypt", "banner": "hb_egypt_header_400.jpg" },
-    { "title": "Helipad", "folder": "hb-helipad", "banner": "hb_helipad_03_header_400.jpg" },
-    { "title": "Airplanes", "folder": "hb-airplanes", "banner": "hb_airplanes_header_400.jpg" },
-    { "title": "Bar & Church", "folder": "hb-barchurch", "banner": "hb_barchurch_header_400.jpg" },
-    { "title": "Harbor", "folder": "hb-harbor", "banner": "hb_harbor_header_400.jpg" },
-    { "title": "Atrium", "folder": "hb-atrium", "banner": "hb_atrium_header_400.jpg" },
-    { "title": "Spy Base", "folder": "hb-spybase", "banner": "hb_spybase_header_400.jpg" },
-    { "title": "RZ Start", "folder": "hb-rzstart", "banner": "hb_rzstart_header_400.jpg", "locked": true }
+    {
+      "title": "Egypt",
+      "folder": "hb-egypt",
+      "banner": "hb_egypt_header_400.jpg",
+      "bannerArtworkId": "9bc6f050-07d1-4a33-bc32-a835a8c9a2cb"
+    },
+    {
+      "title": "Helipad",
+      "folder": "hb-helipad",
+      "banner": "hb_helipad_03_header_400.jpg",
+      "bannerArtworkId": "ee7366fb-7a7c-4451-ab8c-b4f89fb86349"
+    },
+    {
+      "title": "Airplanes",
+      "folder": "hb-airplanes",
+      "banner": "hb_airplanes_header_400.jpg",
+      "bannerArtworkId": "b5721567-c1ca-45d4-9e8d-3b55bcb2313d"
+    },
+    {
+      "title": "Bar & Church",
+      "folder": "hb-barchurch",
+      "banner": "hb_barchurch_header_400.jpg",
+      "bannerArtworkId": "67941d09-6446-4afa-9c95-5aafd82e7225"
+    },
+    {
+      "title": "Harbor",
+      "folder": "hb-harbor",
+      "banner": "hb_harbor_header_400.jpg",
+      "bannerArtworkId": "01e71ebd-ffe7-4557-ad32-b5ff33808b24"
+    },
+    {
+      "title": "Atrium",
+      "folder": "hb-atrium",
+      "banner": "hb_atrium_header_400.jpg",
+      "bannerArtworkId": "9fe1e74c-e7d0-4229-864a-8ba1bf928ef8"
+    },
+    {
+      "title": "Spy Base",
+      "folder": "hb-spybase",
+      "banner": "hb_spybase_header_400.jpg",
+      "bannerArtworkId": "5d255256-366f-4c25-b2e5-4e3e527828d3"
+    },
+    {
+      "title": "RZ Start",
+      "folder": "hb-rzstart",
+      "banner": "hb_rzstart_header_400.jpg",
+      "locked": true,
+      "bannerArtworkId": "0f6cdccc-3535-4711-a449-dfc0d37e9501"
+    }
   ],
   "full": [
     {
       "title": "The Need For Speed Unbound - Reveal Trailer",
       "url": "/galleries/nfs-unbound/",
-      "cover": "/projects/nfs-unbound/nfs-unbound-studio-tile.webp"
+      "cover": "/projects/nfs-unbound/nfs-unbound-studio-tile.webp",
+      "tileId": "2641dfda-4041-41cf-abbf-4b626ca6c17d",
+      "coverArtworkId": "bbe11d1e-af71-4870-88e2-008915107109"
     },
     {
       "title": "Vehicles - Aircrafts",
       "url": "/galleries/vehicles-aircrafts/",
-      "cover": "/projects/vehicles-aircrafts/vehicles-aircrafts-tile.webp"
+      "cover": "/projects/vehicles-aircrafts/vehicles-aircrafts-tile.webp",
+      "tileId": "66f1fd4e-97c4-4612-a392-a7ff0c692d2c",
+      "coverArtworkId": "e5da3534-21e1-4e3d-b96b-7e1fa86718dc"
     },
     {
       "title": "Phantom: Covert Ops",
       "url": "/galleries/phantom-covert-ops/",
-      "cover": "/projects/phantom-covert-ops/phantom-covert-ops-tile.webp"
+      "cover": "/projects/phantom-covert-ops/phantom-covert-ops-tile.webp",
+      "tileId": "884f2172-0fab-41fd-acff-01ddd4386c55",
+      "coverArtworkId": "bd6cdd72-c542-415e-933d-2f845560bd14"
     },
     {
       "title": "Props",
       "url": "/galleries/props/",
-      "cover": "/projects/props/props-tile.webp"
+      "cover": "/projects/props/props-tile.webp",
+      "tileId": "f5816da2-0405-41e5-ba57-bd5509ecc198",
+      "coverArtworkId": "04644b50-7639-4998-ba08-23f5f0b10401"
     },
     {
       "title": "Sniper Elite 4 - Environment Art",
       "url": "/galleries/sniper-elite-4/",
-      "cover": "/projects/sniper-elite-4/sniper-elite-4-tile.webp"
+      "cover": "/projects/sniper-elite-4/sniper-elite-4-tile.webp",
+      "tileId": "80dd97b2-542f-4132-a75a-b18038486f5b",
+      "coverArtworkId": "f42dee2f-5afa-40d5-88f0-c13b73b96c29"
     },
     {
       "title": "Battlezone VR",
       "url": "/galleries/battlezone-vr/",
-      "cover": "/projects/battlezone-vr/battlezone-vr-tile.webp"
+      "cover": "/projects/battlezone-vr/battlezone-vr-tile.webp",
+      "tileId": "f12912a7-daad-4a9a-86d6-1c596adb6612",
+      "coverArtworkId": "e5a3a2c4-95de-4b92-b114-38b1a1158744"
     },
     {
       "title": "Carve Snowboarding VR - Concept Art Design",
       "url": "/galleries/carve-snowboarding-vr-concept-art-design/",
-      "cover": "/projects/carve-snowboarding-vr-concept-art-design/carve-snowboarding-vr-tile.webp"
+      "cover": "/projects/carve-snowboarding-vr-concept-art-design/carve-snowboarding-vr-tile.webp",
+      "tileId": "18f9bf49-d575-447f-818e-76c40bb06fa2",
+      "coverArtworkId": "1999d6e6-3633-412e-b65b-3fddeeacfbf7"
     },
     {
       "title": "Concept Art",
       "url": "/galleries/survisland/",
-      "cover": "/projects/survisland/survisland-tile.webp"
+      "cover": "/projects/survisland/survisland-tile.webp",
+      "tileId": "8532c326-b230-4ad0-99ea-d53398a813c3",
+      "coverArtworkId": "244fd9d0-9849-4587-baa5-fd8df22c3371"
     },
     {
       "title": "Hex: The Journey",
       "url": "/galleries/hex/",
-      "cover": "/projects/hex/hex-the-journey-tile.webp"
+      "cover": "/projects/hex/hex-the-journey-tile.webp",
+      "tileId": "85e325d0-db2f-45fa-87fc-e006fa01b519",
+      "coverArtworkId": "a338ec42-852a-4f16-add0-cae39f5196eb"
     },
     {
       "title": "Ancient Weapons",
       "url": "/galleries/strange-brigade-ancient-weapons/",
-      "cover": "/projects/strangebrigade/strange-brigade-ancient-weapons-tile.webp"
+      "cover": "/projects/strangebrigade/strange-brigade-ancient-weapons-tile.webp",
+      "tileId": "7d461b62-936f-4fdf-9905-40b869e48f2b",
+      "coverArtworkId": "5bef3d78-d611-4e86-8514-f6fc11dfd109"
     },
     {
       "title": "Firearms",
       "url": "/galleries/firearms/",
-      "cover": "/projects/firearms/firearms-tile.webp"
+      "cover": "/projects/firearms/firearms-tile.webp",
+      "tileId": "75ccf414-391c-4449-9edd-9ce14e380d30",
+      "coverArtworkId": "4a92a487-9a39-45fc-8d05-754511578de3"
     },
     {
       "title": "Vegetation",
       "url": "/galleries/vegetation/",
-      "cover": "/projects/vegetation/vegetation-tile.webp"
+      "cover": "/projects/vegetation/vegetation-tile.webp",
+      "tileId": "4501de1b-5585-44b2-8d1e-6194490b3816",
+      "coverArtworkId": "d2f9df47-355a-4a81-b1e9-c8a2ff1590f3"
     },
     {
       "title": "Strange Brigade - Environment Art",
       "url": "/galleries/strange-brigade-environment-art/",
-      "cover": "/projects/strangebrigade/strange-brigade-environment-art-tile.webp"
+      "cover": "/projects/strangebrigade/strange-brigade-environment-art-tile.webp",
+      "tileId": "3a0c3064-8978-48b6-aa6d-1906dea32c05",
+      "coverArtworkId": "98ea2e87-a815-4e09-9dd1-2c9b2ece7733"
     }
   ]
 }

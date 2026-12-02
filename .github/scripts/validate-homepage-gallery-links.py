@@ -1,7 +1,8 @@
-"""Check Recent Work gallery links in the generated portfolio homepages."""
+"""Check Recent Work links and Full Portfolio covers on the generated homepages."""
 
 import argparse
 from html.parser import HTMLParser
+import json
 from pathlib import Path
 import sys
 from urllib.parse import unquote, urljoin, urlsplit
@@ -10,17 +11,30 @@ from urllib.parse import unquote, urljoin, urlsplit
 HOMEPAGES = (Path('index.html'), Path('artur/index.html'))
 
 
-class RecentGalleryLinks(HTMLParser):
+class HomepageGalleryLinks(HTMLParser):
     def __init__(self):
         super().__init__()
-        self.links = []
+        self.banners = []
+        self.tiles = []
+        self.active_card = None
 
     def handle_starttag(self, tag, attrs):
-        if tag != 'a':
-            return
-        anchor = dict(attrs)
-        if 'recent-gallery' in (anchor.get('class') or '').split():
-            self.links.append(anchor.get('href'))
+        if tag == 'a':
+            anchor = dict(attrs)
+            classes = (anchor.get('class') or '').split()
+            if 'recent-gallery' in classes:
+                self.active_card = {'href': anchor.get('href')}
+                self.banners.append(self.active_card)
+            elif 'portfolio-card' in classes:
+                self.active_card = {'tile_id': anchor.get('data-tile-id'), 'href': anchor.get('href')}
+                self.tiles.append(self.active_card)
+        elif tag == 'img' and self.active_card is not None:
+            image = dict(attrs)
+            self.active_card.update(artwork_id=image.get('data-artwork-id'), src=image.get('src'))
+
+    def handle_endtag(self, tag):
+        if tag == 'a':
+            self.active_card = None
 
 
 def has_gallery_page(site, homepage, href):
@@ -41,13 +55,34 @@ def has_gallery_page(site, homepage, href):
         return False
 
 
+def has_registered_image(site, card, catalogue):
+    src = card.get('src')
+    artwork = catalogue.get(card.get('artwork_id'))
+    if not src or not artwork:
+        return False
+    try:
+        url = urlsplit(src)
+        if url.scheme or url.netloc or not url.path.startswith('/projects/'):
+            return False
+        preview = next((media for media in artwork.get('media', []) if media.get('role') == 'preview'), None)
+        path = unquote(url.path)
+        if not preview or path != unquote(urlsplit(preview['url']).path):
+            return False
+        file = (site / path.lstrip('/')).resolve()
+        return file.is_relative_to(site / 'projects') and file.is_file()
+    except (OSError, ValueError):
+        return False
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('site', type=Path, help='Jekyll output directory')
     site = parser.parse_args().site.resolve()
-    checked = failures = 0
+    catalogue = json.loads((site / 'artworks.json').read_text(encoding='utf-8'))['artworks']
+    banners = failures = 0
+    tile_ids = set()
     for homepage in HOMEPAGES:
-        links = RecentGalleryLinks()
+        links = HomepageGalleryLinks()
         try:
             links.feed((site / homepage).read_text(encoding='utf-8'))
             links.close()
@@ -56,8 +91,13 @@ def main():
             failures += 1
             continue
 
-        for href in links.links:
-            checked += 1
+        if not links.banners or not links.tiles:
+            print(f'Missing Recent Work banners or Full Portfolio tiles in {homepage}.', file=sys.stderr)
+            failures += 1
+
+        for banner in links.banners:
+            banners += 1
+            href = banner['href']
             if not has_gallery_page(site, homepage, href):
                 print(
                     f'Gallery link {href!r} on {homepage} has no matching gallery page in the build.',
@@ -65,9 +105,19 @@ def main():
                 )
                 failures += 1
 
+        for tile in links.tiles:
+            if not tile['tile_id'] or tile['tile_id'] in tile_ids:
+                print(f'Tile {tile["href"]!r} in {homepage} needs a unique tile ID.', file=sys.stderr)
+                failures += 1
+            tile_ids.add(tile['tile_id'])
+        for card in links.banners + links.tiles:
+            if not has_registered_image(site, card, catalogue):
+                print(f'Card {card["href"]!r} in {homepage} has no registered image in the build.', file=sys.stderr)
+                failures += 1
+
     if failures:
         return 1
-    print(f'Validated {checked} Recent Work gallery links across both homepages.')
+    print(f'Validated {banners} Recent Work banners and {len(tile_ids)} Full Portfolio tiles across both homepages.')
     return 0
 
 
