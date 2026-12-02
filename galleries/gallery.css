@@ -346,8 +346,7 @@ body.gallery-edge-header-visible > .gallery-navigation { z-index: 32; }
 body:has(dialog[open]) .gallery-navigation { display: none; }
 .gallery-navigation__link {
   position: absolute;
-  /* The lower gap leaves room for Back to top on shorter windows. */
-  inset-block: 7% max(7%, 66px);
+  inset-block: var(--gallery-edge-artwork-start, 7%) var(--gallery-edge-artwork-end, max(7%, 66px));
   width: calc(var(--gallery-edge-rail-width) * 1.5);
   max-width: var(--gallery-edge-rail-available-width);
   display: grid;
