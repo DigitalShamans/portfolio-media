@@ -177,6 +177,11 @@
       "source": "record",
       "modifiedAt": "2026-12-02T15:10:32Z",
       "reference": "/galleries/hb-spybase/"
+    },
+    "workPlatforms": {
+      "source": "record",
+      "reference": "https://digitalshamans.co.uk/galleries/hb-spybase/",
+      "modifiedAt": "2026-12-02T23:19:53Z"
     }
   },
   "description": "Environment art by Digital Shamans for Hard Bullet's Spy Base, featured in Artur Perzyna's portfolio. The 4K screenshots show industrial interiors, red lighting, and a red-lit wind tunnel with an industrial fan.",
@@ -206,5 +211,8 @@
   ],
   "services": [
     "Environment Art"
+  ],
+  "workPlatforms": [
+    "Meta Quest 3"
   ]
 }
