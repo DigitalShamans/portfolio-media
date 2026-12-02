@@ -1,128 +1,254 @@
 [
   {
-    "image": "digital-shamans-radio-02.jpg"
+    "image": "digital-shamans-radio-02.jpg",
+    "artworkIds": [
+      "45674515-7afa-8b3f-9cf3-cb55f687846c"
+    ]
   },
   {
-    "image": "digital-shamans-radio-01.jpg"
+    "image": "digital-shamans-radio-01.jpg",
+    "artworkIds": [
+      "d7bd90bd-e4f8-8901-b332-a608882431ac"
+    ]
   },
   {
-    "image": "digital-shamans-mine-cart-04.jpg"
+    "image": "digital-shamans-mine-cart-04.jpg",
+    "artworkIds": [
+      "2aea1a12-a31d-8d57-8e06-4581116c6f2c"
+    ]
   },
   {
-    "image": "digital-shamans-mine-cart-01.jpg"
+    "image": "digital-shamans-mine-cart-01.jpg",
+    "artworkIds": [
+      "187632ed-c258-8e07-a323-aa3ecb1a0772"
+    ]
   },
   {
-    "image": "digital-shamans-airship-01.jpg"
+    "image": "digital-shamans-airship-01.jpg",
+    "artworkIds": [
+      "cf7af01e-556b-8594-b03c-a32c773214c8"
+    ]
   },
   {
-    "image": "digital-shamans-airship-02.jpg"
+    "image": "digital-shamans-airship-02.jpg",
+    "artworkIds": [
+      "7c961628-22f8-8948-a3c2-be7b917f61e0"
+    ]
   },
   {
-    "image": "digital-shamans-artur-perzyna-5-beauty-shot-4k-only-denoised-srgb.jpg"
+    "image": "digital-shamans-artur-perzyna-5-beauty-shot-4k-only-denoised-srgb.jpg",
+    "artworkIds": [
+      "8cf1ad6a-d6ec-8dd8-9338-fe95484a0940"
+    ]
   },
   {
-    "image": "digital-shamans-artur-perzyna-6-beauty-technical-4k-denoised-srgb.jpg"
+    "image": "digital-shamans-artur-perzyna-6-beauty-technical-4k-denoised-srgb.jpg",
+    "artworkIds": [
+      "555fbb83-e4b0-80e1-b402-96cb5c219d60"
+    ]
   },
   {
-    "image": "digital-shamans-digital-shamans-sm-central-hub-tower-srgb.jpg"
+    "image": "digital-shamans-digital-shamans-sm-central-hub-tower-srgb.jpg",
+    "artworkIds": [
+      "8a432b5c-bccd-85de-bec9-888fd16641be"
+    ]
   },
   {
-    "image": "digital-shamans-digital-shamans-sm-warehouse-boat-hoist.jpg"
+    "image": "digital-shamans-digital-shamans-sm-warehouse-boat-hoist.jpg",
+    "artworkIds": [
+      "3be3aaab-1072-8f5d-9ce2-a4a53ce2c20a"
+    ]
   },
   {
-    "image": "digital-shamans-digital-shamans-sm-pontoon-jack-01.jpg"
+    "image": "digital-shamans-digital-shamans-sm-pontoon-jack-01.jpg",
+    "artworkIds": [
+      "da9ad4c0-6584-8d82-986f-fba734ab7061"
+    ]
   },
   {
-    "image": "digital-shamans-digital-shamans-sm-concrete-blocks-and-razowire-fence-and-power-generators.jpg"
+    "image": "digital-shamans-digital-shamans-sm-concrete-blocks-and-razowire-fence-and-power-generators.jpg",
+    "artworkIds": [
+      "6da0df12-d4ab-89ce-a938-cf1ecf656863"
+    ]
   },
   {
-    "image": "digital-shamans-cargo-nets.jpg"
+    "image": "digital-shamans-cargo-nets.jpg",
+    "artworkIds": [
+      "2f33123f-3b69-8f6a-8a63-e93833bb4efa"
+    ]
   },
   {
-    "image": "digital-shamans-digitalshamans-powder-props-03.jpg"
+    "image": "digital-shamans-digitalshamans-powder-props-03.jpg",
+    "artworkIds": [
+      "c5490b4a-3326-87b9-b38b-2752fbcefb68"
+    ]
   },
   {
-    "image": "digital-shamans-digitalshamans-powder-props-02.jpg"
+    "image": "digital-shamans-digitalshamans-powder-props-02.jpg",
+    "artworkIds": [
+      "9ef1e425-ca8a-8073-969b-b09d2f3eabe0"
+    ]
   },
   {
-    "image": "digital-shamans-digitalshamans-powder-props-01.jpg"
+    "image": "digital-shamans-digitalshamans-powder-props-01.jpg",
+    "artworkIds": [
+      "3816ca7b-66f1-8f2a-9b14-2ef81c8f9130"
+    ]
   },
   {
-    "image": "digital-shamans-digitalshamans-powder-cabin-props-01.jpg"
+    "image": "digital-shamans-digitalshamans-powder-cabin-props-01.jpg",
+    "artworkIds": [
+      "3d069094-8072-87e7-9d90-be42329e6b65"
+    ]
   },
   {
-    "image": "digital-shamans-digitalshamans-powder-cabin-props-03.jpg"
+    "image": "digital-shamans-digitalshamans-powder-cabin-props-03.jpg",
+    "artworkIds": [
+      "473526b3-c45e-8ddc-b3af-4433d647e134"
+    ]
   },
   {
-    "image": "digital-shamans-digitalshamans-powder-cabin-props-02.jpg"
+    "image": "digital-shamans-digitalshamans-powder-cabin-props-02.jpg",
+    "artworkIds": [
+      "70444015-f09e-88b6-8783-9dc346558f61"
+    ]
   },
   {
-    "image": "digital-shamans-digitalshamans-powder-cabin-props-04.jpg"
+    "image": "digital-shamans-digitalshamans-powder-cabin-props-04.jpg",
+    "artworkIds": [
+      "4282e44d-6e4f-8ab0-b755-419e36c04a17"
+    ]
   },
   {
-    "image": "digital-shamans-digital-shamans-digital-shamans-legacy-priloom-spindle-linenroll-unity2560.jpg"
+    "image": "digital-shamans-digital-shamans-digital-shamans-legacy-priloom-spindle-linenroll-unity2560.jpg",
+    "artworkIds": [
+      "d71c9c7f-842a-8d2e-85f0-f24b2921dbd1"
+    ]
   },
   {
-    "image": "digital-shamans-digital-shamans-rat-lair2560.jpg"
+    "image": "digital-shamans-digital-shamans-rat-lair2560.jpg",
+    "artworkIds": [
+      "2dfbe939-50b7-8a9f-8ba8-3f85ea8539e0"
+    ]
   },
   {
-    "image": "digital-shamans-non-pbr.jpg"
+    "image": "digital-shamans-non-pbr.jpg",
+    "artworkIds": [
+      "aa7291eb-8e92-8de7-858e-62c37732ea80"
+    ]
   },
   {
-    "image": "digital-shamans-nonpbr-props-compose-17.jpg"
+    "image": "digital-shamans-nonpbr-props-compose-17.jpg",
+    "artworkIds": [
+      "25363a27-379e-8501-89ce-510641284f39"
+    ]
   },
   {
-    "image": "digital-shamans-nonpbr-props-compose-02.jpg"
+    "image": "digital-shamans-nonpbr-props-compose-02.jpg",
+    "artworkIds": [
+      "83c83182-0a9d-8efc-b3a9-7099d777ad91"
+    ]
   },
   {
-    "image": "digital-shamans-nonpbr-props-compose-03.jpg"
+    "image": "digital-shamans-nonpbr-props-compose-03.jpg",
+    "artworkIds": [
+      "b76c8db1-3793-8113-806e-aa12745c7e2a"
+    ]
   },
   {
-    "image": "digital-shamans-nonpbr-props-compose-04.jpg"
+    "image": "digital-shamans-nonpbr-props-compose-04.jpg",
+    "artworkIds": [
+      "1125c68a-5a30-83d7-8281-d64612e1f2e8"
+    ]
   },
   {
-    "image": "digital-shamans-nonpbr-props-compose-03b.jpg"
+    "image": "digital-shamans-nonpbr-props-compose-03b.jpg",
+    "artworkIds": [
+      "b4163916-b5c9-8d2f-acec-0b2bd71c4fdd"
+    ]
   },
   {
-    "image": "digital-shamans-nonpbr-props-compose-01.jpg"
+    "image": "digital-shamans-nonpbr-props-compose-01.jpg",
+    "artworkIds": [
+      "9cccaeba-d479-818c-b1ee-bdb11e51446c"
+    ]
   },
   {
-    "image": "digital-shamans-nonpbr-props-compose-11.jpg"
+    "image": "digital-shamans-nonpbr-props-compose-11.jpg",
+    "artworkIds": [
+      "8ceedb3c-1ee5-8bea-97e3-eef866a17952"
+    ]
   },
   {
-    "image": "digital-shamans-nonpbr-props-compose-12.jpg"
+    "image": "digital-shamans-nonpbr-props-compose-12.jpg",
+    "artworkIds": [
+      "165e9143-5d96-80ca-a484-24ad1be0d986"
+    ]
   },
   {
-    "image": "digital-shamans-nonpbr-props-compose-13.jpg"
+    "image": "digital-shamans-nonpbr-props-compose-13.jpg",
+    "artworkIds": [
+      "02ca186a-372c-8bae-807c-cab869f80408"
+    ]
   },
   {
-    "image": "digital-shamans-nonpbr-props-compose-07.jpg"
+    "image": "digital-shamans-nonpbr-props-compose-07.jpg",
+    "artworkIds": [
+      "8afecf0b-fa91-8c99-88db-873f76149bc8"
+    ]
   },
   {
-    "image": "digital-shamans-nonpbr-props-compose-08.jpg"
+    "image": "digital-shamans-nonpbr-props-compose-08.jpg",
+    "artworkIds": [
+      "c3986344-9faa-8fde-bba8-c005d068c50d"
+    ]
   },
   {
-    "image": "digital-shamans-nonpbr-props-compose-10.jpg"
+    "image": "digital-shamans-nonpbr-props-compose-10.jpg",
+    "artworkIds": [
+      "ba0d54ee-cf8d-8d76-b317-d00e82b78714"
+    ]
   },
   {
-    "image": "digital-shamans-nonpbr-props-compose-09.jpg"
+    "image": "digital-shamans-nonpbr-props-compose-09.jpg",
+    "artworkIds": [
+      "9e8d8f09-5b1e-8c13-9542-97a7ce446dd8"
+    ]
   },
   {
-    "image": "digital-shamans-nonpbr-props-compose-14.jpg"
+    "image": "digital-shamans-nonpbr-props-compose-14.jpg",
+    "artworkIds": [
+      "0d358f0d-0971-88cb-96bd-337003854da4"
+    ]
   },
   {
-    "image": "digital-shamans-nonpbr-props-compose-15.jpg"
+    "image": "digital-shamans-nonpbr-props-compose-15.jpg",
+    "artworkIds": [
+      "c19fffe5-5b8d-8c94-914e-864ba04aefda"
+    ]
   },
   {
-    "image": "digital-shamans-artur-perzyna-barriers-compose1-srgb.jpg"
+    "image": "digital-shamans-artur-perzyna-barriers-compose1-srgb.jpg",
+    "artworkIds": [
+      "737e20ed-e470-80a2-9969-52c4f484e44d"
+    ]
   },
   {
-    "image": "digital-shamans-artur-perzyna-barriers-compose3-srgb.jpg"
+    "image": "digital-shamans-artur-perzyna-barriers-compose3-srgb.jpg",
+    "artworkIds": [
+      "8a066528-6c7b-8a81-a932-836f08260a44"
+    ]
   },
   {
-    "image": "digital-shamans-artur-perzyna-barriers-compose5-srgb.jpg"
+    "image": "digital-shamans-artur-perzyna-barriers-compose5-srgb.jpg",
+    "artworkIds": [
+      "7f6100e5-89e5-8f20-9427-d3cbeb72d628"
+    ]
   },
   {
-    "image": "digital-shamans-artur-perzyna-barriers-compose6-srgb.jpg"
+    "image": "digital-shamans-artur-perzyna-barriers-compose6-srgb.jpg",
+    "artworkIds": [
+      "4eea4031-3e64-871c-8cdd-7a1f41985596"
+    ]
   }
 ]

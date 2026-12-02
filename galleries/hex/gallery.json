@@ -1,44 +1,83 @@
 [
   {
     "image": "Hex-Character-Skins-3D-03.jpg",
-    "compare": "C_Hex_Character_design_01.jpg"
+    "compare": "C_Hex_Character_design_01.jpg",
+    "artworkIds": [
+      "4b5ddbf5-5108-8512-98ae-460615888434",
+      "03fa63e0-165c-8ccf-86c2-487f3bee3de3"
+    ]
   },
   {
     "image": "Hex-Character-Skins-3D-02.jpg",
-    "compare": "C_Hex_Character_design_02.jpg"
+    "compare": "C_Hex_Character_design_02.jpg",
+    "artworkIds": [
+      "29ec661d-3a2a-8810-807e-a00c871d0393",
+      "f8cf6667-1c27-8eee-bf1b-ca4fbf555371"
+    ]
   },
   {
     "image": "Hex-Character-Skins-3D-01.jpg",
-    "compare": "C_Hex_Character_design_04.jpg"
+    "compare": "C_Hex_Character_design_04.jpg",
+    "artworkIds": [
+      "26d2f97e-d60a-84a9-9dea-48e77488a2b5",
+      "69754912-81eb-875b-9d04-85636b1ff7da"
+    ]
   },
   {
-    "image": "C_Hex_Character_design_05.jpg"
+    "image": "C_Hex_Character_design_05.jpg",
+    "artworkIds": [
+      "239f56ab-bea1-8e66-99e7-8e4f03100008"
+    ]
   },
   {
-    "image": "C_Hex_Character_design_06.jpg"
+    "image": "C_Hex_Character_design_06.jpg",
+    "artworkIds": [
+      "5cedb1dc-2eee-8b6d-91b5-6372e410040b"
+    ]
   },
   {
     "image": "C_Hex_Character_design_07.jpg",
     "compare": "C_Hex_Character_design_08.jpg",
     "additionalImages": [
       "C_Hex_Character_design_03.jpg"
+    ],
+    "artworkIds": [
+      "6954da02-0c33-84bb-94cb-bff94d332dff",
+      "92cf5296-2a46-84cb-bbc5-38642c6167a1",
+      "96e23888-e812-844d-b64c-e0a58c2ea3be"
     ]
   },
   {
     "image": "DS_CaveGames_ConceptArt_CharacterSkins_May_01.jpg",
-    "compare": "DS_CaveGames_ConceptArt_CharacterSkins_May_02.jpg"
+    "compare": "DS_CaveGames_ConceptArt_CharacterSkins_May_02.jpg",
+    "artworkIds": [
+      "9026b3e1-2bb8-853c-9335-0e2d62676ead",
+      "0d6447a4-212d-865f-a5ff-e5232083a897"
+    ]
   },
   {
     "image": "DS_CaveGames_ConceptArt_CharacterSkins_May_04.jpg",
-    "compare": "DS_CaveGames_ConceptArt_CharacterSkins_May_03.jpg"
+    "compare": "DS_CaveGames_ConceptArt_CharacterSkins_May_03.jpg",
+    "artworkIds": [
+      "68469063-5ea6-8b93-90ff-e5cafb16b713",
+      "1370081c-69d8-86e2-bcb6-0011a88aa4e1"
+    ]
   },
   {
     "image": "DS_CaveGames_ConceptArt_CharacterSkins_May_05.jpg",
-    "compare": "DS_CaveGames_ConceptArt_CharacterSkins_May_06.jpg"
+    "compare": "DS_CaveGames_ConceptArt_CharacterSkins_May_06.jpg",
+    "artworkIds": [
+      "c3f6495a-47c5-8db5-b95d-49fb08891c76",
+      "dc946426-1c56-8652-a24b-d81403827307"
+    ]
   },
   {
     "image": "DS_CaveGames_ConceptArt_CharacterSkins_May_11.jpg",
-    "compare": "DS_CaveGames_ConceptArt_CharacterSkins_May_09.jpg"
+    "compare": "DS_CaveGames_ConceptArt_CharacterSkins_May_09.jpg",
+    "artworkIds": [
+      "b3b0e839-98f6-83db-8f4b-9816cdc018cc",
+      "600f1534-1b0a-8469-902e-7eeca6c331a1"
+    ]
   },
   {
     "image": "DS_CaveGames_ConceptArt_CharacterSkins_May_07.jpg",
@@ -46,6 +85,12 @@
     "additionalImages": [
       "DS_CaveGames_ConceptArt_CharacterSkins_May_12.jpg",
       "DS_CaveGames_ConceptArt_CharacterSkins_May_13.jpg"
+    ],
+    "artworkIds": [
+      "0b08531a-f7e6-8430-a90f-48987090db10",
+      "c4fdd116-4f9c-8d01-9ca9-94765cda1093",
+      "61a733d2-0077-82ae-83f9-b11ba40e1715",
+      "0ee143fa-2e58-8a6e-81c4-54631488f605"
     ]
   },
   {
@@ -54,6 +99,12 @@
     "additionalImages": [
       "DS_CaveGames_ConceptArt_Character-Skins_1.jpg",
       "DS_CaveGames_ConceptArt_Character-Skins_2.jpg"
+    ],
+    "artworkIds": [
+      "10309101-3590-8708-ab32-75ae9c779f7a",
+      "d8219605-be1c-849c-adc5-497225c58c0c",
+      "56732d85-f31b-8615-8acc-1cc82a54182a",
+      "46224cc6-e185-8017-bb3f-be1b0ad66281"
     ]
   },
   {
@@ -61,6 +112,11 @@
     "compare": "C_Hex_Environment_Assets_Boxes_02.jpg",
     "additionalImages": [
       "C_Hex_Environment_Assets_Boxes_03.jpg"
+    ],
+    "artworkIds": [
+      "1fbafaf4-6ee7-89d0-95df-8d4f6a02d4d4",
+      "2f5a73bc-fcb5-8857-8372-4d96050565fa",
+      "f57c9017-8090-86a0-9a46-306288fac10f"
     ]
   },
   {
@@ -68,55 +124,103 @@
     "compare": "P_Hex_Environment_3DAssets_ChestA_Hex01.jpg",
     "additionalImages": [
       "P_Hex_Environment_3DAssets_ChestA_Hex02.jpg"
+    ],
+    "artworkIds": [
+      "9c5194b3-a9d5-86d0-a862-0092f7af5d46",
+      "de049ad7-c857-8e22-8b7e-18fc197553df",
+      "8afada2e-43e7-8f50-a20f-f21aa6ebe738"
     ]
   },
   {
     "image": "P_Hex_Environment_3DAssets_01A.jpg",
-    "compare": "P_Hex_Environment_3DAssets_01A_Hex.jpg"
+    "compare": "P_Hex_Environment_3DAssets_01A_Hex.jpg",
+    "artworkIds": [
+      "3693bdf1-99bc-8864-bc80-048488bbed36",
+      "9d9a54a5-476f-83bc-a1f0-bf05eda59323"
+    ]
   },
   {
     "image": "P_Hex_Environment_3DAssets_01C.jpg",
-    "compare": "P_Hex_Environment_3DAssets_01C_Hex.jpg"
+    "compare": "P_Hex_Environment_3DAssets_01C_Hex.jpg",
+    "artworkIds": [
+      "d07d3ef7-e2a6-8840-bc7a-c0d706d3080c",
+      "d488e1f3-a298-8c19-8e84-8a0b4fa03d0a"
+    ]
   },
   {
     "image": "P_Hex_Environment_3DAssets_01D.jpg",
     "compare": "P_Hex_Environment_3DAssets_01D_Hex01.jpg",
     "additionalImages": [
       "P_Hex_Environment_3DAssets_01D_Hex02.jpg"
+    ],
+    "artworkIds": [
+      "fdae4149-86d2-8f02-8b58-89fbf32adddb",
+      "a82be2e4-fe69-8af2-b26b-6790ed9c5d21",
+      "404aa179-9037-81ee-9e3c-6f0d5add2a76"
     ]
   },
   {
     "image": "P_Hex_Environment_3DAssets_02A.jpg",
-    "compare": "P_Hex_Environment_3DAssets_02A_Hex01.jpg"
+    "compare": "P_Hex_Environment_3DAssets_02A_Hex01.jpg",
+    "artworkIds": [
+      "351e5555-bad8-8be6-a418-d29d4be3c585",
+      "cbb571ba-3351-8328-b0b4-c8f3ef0bb938"
+    ]
   },
   {
     "image": "P_Hex_Environment_3DAssets_02B.jpg",
-    "compare": "P_Hex_Environment_3DAssets_02B_Hex01.jpg"
+    "compare": "P_Hex_Environment_3DAssets_02B_Hex01.jpg",
+    "artworkIds": [
+      "cbe40619-fe7d-8014-b826-85625c26ed15",
+      "d8a0fa75-2f7c-8ae5-a98c-077941051119"
+    ]
   },
   {
     "image": "P_Hex_Environment_3DAssets_02C.jpg",
     "compare": "P_Hex_Environment_3DAssets_02C_Hex01.jpg",
     "additionalImages": [
       "P_Hex_Environment_3DAssets_02C_Hex02.jpg"
+    ],
+    "artworkIds": [
+      "9ff23d91-a723-8663-9d18-7a873f4a99e0",
+      "53fc55fc-878c-8c57-838d-d557653ececf",
+      "05a3c30c-00c5-87cc-b309-697dfa645da0"
     ]
   },
   {
     "image": "P_Hex_Environment_3DAssets_03A.jpg",
-    "compare": "P_Hex_Environment_3DAssets_03A_Hex01.jpg"
+    "compare": "P_Hex_Environment_3DAssets_03A_Hex01.jpg",
+    "artworkIds": [
+      "72c89155-0518-8a3a-96c9-21fbf06f0ea3",
+      "940da9cf-9013-8515-8d01-b4491f4133f6"
+    ]
   },
   {
     "image": "P_Hex_Environment_3DAssets_03B.jpg",
-    "compare": "P_Hex_Environment_3DAssets_03B_Hex03.jpg"
+    "compare": "P_Hex_Environment_3DAssets_03B_Hex03.jpg",
+    "artworkIds": [
+      "d6568c4d-310b-8e2b-a91d-5664494c694d",
+      "b7c5889d-7d50-83a7-86f0-9e0654c77322"
+    ]
   },
   {
     "image": "P_Hex_Environment_3DAssets_03C.jpg",
-    "compare": "P_Hex_Environment_3DAssets_03C_Hex02.jpg"
+    "compare": "P_Hex_Environment_3DAssets_03C_Hex02.jpg",
+    "artworkIds": [
+      "9c4f866d-71bf-8a29-bec4-50b9789d8ec5",
+      "49fc80dc-e53c-824f-afb9-648c06972d8c"
+    ]
   },
   {
     "image": "P_Hex_Environment_3DAssets_04A.jpg",
     "compare": "P_Hex_Environment_3DAssets_04A_Hex01.jpg",
     "additionalImages": [
       "P_Hex_Environment_3DAssets_04A_Hex02.jpg"
+    ],
+    "artworkIds": [
+      "40d4cf0d-1f82-835a-9632-c90f88cd653e",
+      "2351fe70-5494-8f61-8ca7-eff19f5a2f5b",
+      "a10dd112-edcb-8bf1-b958-930928906c39"
     ]
   },
   {
@@ -124,6 +228,11 @@
     "compare": "P_Hex_Environment_3DAssets_04B_Hex01.jpg",
     "additionalImages": [
       "P_Hex_Environment_3DAssets_04B_Hex02.jpg"
+    ],
+    "artworkIds": [
+      "db5eb4a8-9e1f-8f83-8b51-030914ed88a2",
+      "4d1d3e1b-7300-84dc-a9d7-b684ed155a6b",
+      "59e6878a-0495-8700-9465-c58302b6e789"
     ]
   },
   {
@@ -131,6 +240,11 @@
     "compare": "P_Hex_Environment_3DAssets_04C_Hex01.jpg",
     "additionalImages": [
       "P_Hex_Environment_3DAssets_04C_Hex02.jpg"
+    ],
+    "artworkIds": [
+      "16a88f79-2a60-8ee6-8463-1893c46d0d34",
+      "f96abfae-bcc9-880d-97aa-ca834fac4c8d",
+      "7498fbef-78f0-8ed2-ac05-dd60ce7ad2b2"
     ]
   },
   {
@@ -138,6 +252,11 @@
     "compare": "P_Hex_Environment_3DAssets_05A_Hex01.jpg",
     "additionalImages": [
       "P_Hex_Environment_3DAssets_05A_Hex02.jpg"
+    ],
+    "artworkIds": [
+      "201efcf1-5de1-8d25-ac8d-a4e9043058fe",
+      "df7b1847-9f63-828e-8c6a-116e2d2871f7",
+      "0e642b78-3c2e-898c-8e0c-e2f6b212d97e"
     ]
   },
   {
@@ -145,6 +264,11 @@
     "compare": "P_Hex_Environment_3DAssets_05B_Hex01.jpg",
     "additionalImages": [
       "P_Hex_Environment_3DAssets_05B_Hex02.jpg"
+    ],
+    "artworkIds": [
+      "19157778-8d6e-86df-a558-6d4c7cd6aee5",
+      "d34675ff-086e-87f5-b6d3-30e6422f3581",
+      "1da9191e-8f7e-8bf6-8e7f-81991aadafa9"
     ]
   },
   {
@@ -152,6 +276,11 @@
     "compare": "P_Hex_Environment_3DAssets_05C_Hex01.jpg",
     "additionalImages": [
       "P_Hex_Environment_3DAssets_05C_Hex02.jpg"
+    ],
+    "artworkIds": [
+      "671c93b7-7315-8b27-8eb6-12d1205cf550",
+      "f0c9bccd-600a-8b53-87ce-0327aef6490e",
+      "36251194-8e1c-87bf-af7a-a97ecefce257"
     ]
   },
   {
@@ -159,6 +288,11 @@
     "compare": "P_Hex_Environment_3DAssets_06A_Hex01.jpg",
     "additionalImages": [
       "P_Hex_Environment_3DAssets_06A_Hex02.jpg"
+    ],
+    "artworkIds": [
+      "b3aa1702-9951-85fe-81c4-72038381b815",
+      "525524fc-cff2-812f-a38c-5a2ddbbf504b",
+      "cab68fb0-a10c-810b-bad4-552bc0ff3bc4"
     ]
   },
   {
@@ -166,6 +300,11 @@
     "compare": "P_Hex_Environment_3DAssets_06B_Hex01.jpg",
     "additionalImages": [
       "P_Hex_Environment_3DAssets_06B_Hex02.jpg"
+    ],
+    "artworkIds": [
+      "fc870e0f-2a36-8332-85cf-38c67d829308",
+      "2414ec7f-e9c9-8f36-b293-4619e633445a",
+      "3e4a9339-262c-8615-b1ca-bba9f2824fb6"
     ]
   },
   {
@@ -173,6 +312,11 @@
     "compare": "P_Hex_Environment_3DAssets_06C_Hex01.jpg",
     "additionalImages": [
       "P_Hex_Environment_3DAssets_06C_Hex02.jpg"
+    ],
+    "artworkIds": [
+      "681e5b01-9758-826d-a917-cd02c09d697a",
+      "0c537a0a-8211-821a-8d5f-646d3b2dcab7",
+      "5e63f022-5c17-8119-936d-de95e9c3b0b3"
     ]
   },
   {
@@ -180,6 +324,11 @@
     "compare": "P_Hex_Environment_3DAssets_07AA_Hex01.jpg",
     "additionalImages": [
       "P_Hex_Environment_3DAssets_07AA_Hex02.jpg"
+    ],
+    "artworkIds": [
+      "15d64517-4751-8892-9943-c467c87b1a33",
+      "a21ddb13-653a-8867-aead-c256c8088bc0",
+      "deb8392b-17f4-8131-b5a1-e86c7ab19249"
     ]
   },
   {
@@ -187,6 +336,11 @@
     "compare": "P_Hex_Environment_3DAssets_07AB_Hex01.jpg",
     "additionalImages": [
       "P_Hex_Environment_3DAssets_07AB_Hex02.jpg"
+    ],
+    "artworkIds": [
+      "72080626-7a0a-819f-b188-2910bfb35a0b",
+      "e5ea0049-3ff8-820c-91c1-71a10c96ce28",
+      "0fd7a97e-3408-8ec4-8d01-60d65366911d"
     ]
   },
   {
@@ -194,6 +348,11 @@
     "compare": "P_Hex_Environment_3DAssets_07CA_Hex01.jpg",
     "additionalImages": [
       "P_Hex_Environment_3DAssets_07CA_Hex02.jpg"
+    ],
+    "artworkIds": [
+      "a4c134c4-5707-8faa-ad3b-7411940ed813",
+      "35dbd643-6ab5-8ab6-aa92-e74c32a22b67",
+      "ea2d5277-1dfd-87a6-b86f-ae7c313e8311"
     ]
   },
   {
@@ -201,6 +360,11 @@
     "compare": "P_Hex_Environment_3DAssets_07CB_Hex01.jpg",
     "additionalImages": [
       "P_Hex_Environment_3DAssets_07CB_Hex02.jpg"
+    ],
+    "artworkIds": [
+      "82ced280-b847-824f-b3ad-34e356be0577",
+      "d4955a68-d638-81fb-846d-105a6142f17e",
+      "2d55c169-8501-896a-a765-34d02340faae"
     ]
   },
   {
@@ -208,6 +372,11 @@
     "compare": "P_Hex_Environment_3DAssets_07CC_Hex01.jpg",
     "additionalImages": [
       "P_Hex_Environment_3DAssets_07CC_Hex02.jpg"
+    ],
+    "artworkIds": [
+      "8c2067af-586f-8349-967e-40bd9884b389",
+      "20a9b157-9fd9-87c9-ae26-53a865d612e2",
+      "b32a3842-6aa4-8269-aee1-7190c1003dc0"
     ]
   },
   {
@@ -215,6 +384,11 @@
     "compare": "P_Hex_Environment_3DAssets_08A_Hex01.jpg",
     "additionalImages": [
       "P_Hex_Environment_3DAssets_08A_Hex02.jpg"
+    ],
+    "artworkIds": [
+      "ba5ca162-7ed4-8eaf-b19a-74c3f0fe3fd5",
+      "540dc68e-dce6-8472-a2da-77ec58dbed2b",
+      "c5955d64-65ac-8122-9548-f07589d65ad1"
     ]
   },
   {
@@ -222,6 +396,11 @@
     "compare": "P_Hex_Environment_3DAssets_08B_Hex01.jpg",
     "additionalImages": [
       "P_Hex_Environment_3DAssets_08B_Hex02.jpg"
+    ],
+    "artworkIds": [
+      "d634fdd8-2cf5-8d9c-9d3c-8c6b7cd5e687",
+      "d6c0262d-0e28-89ce-93c9-0a757ff8acad",
+      "f5c79045-d3b4-8f9f-8ede-b6a9414174f6"
     ]
   },
   {
@@ -229,6 +408,11 @@
     "compare": "P_Hex_Environment_3DAssets_08C_Hex01.jpg",
     "additionalImages": [
       "P_Hex_Environment_3DAssets_08C_Hex02.jpg"
+    ],
+    "artworkIds": [
+      "43af1a40-30c4-869f-9d33-436d63df557e",
+      "935ef322-65c2-8737-bfd2-2bcf006796c4",
+      "00655683-9e7b-8c83-8ead-5929d6bdb8ac"
     ]
   },
   {
@@ -236,6 +420,11 @@
     "compare": "P_Hex_Environment_3DAssets_09A_Hex01.jpg",
     "additionalImages": [
       "P_Hex_Environment_3DAssets_09A_Hex02.jpg"
+    ],
+    "artworkIds": [
+      "91af6887-20c2-893f-a4ee-0abec21a38f6",
+      "5edc09c9-ffdb-8923-805b-1e7981677bc7",
+      "66e72be1-a1aa-8c8c-91e9-39d0e7146247"
     ]
   },
   {
@@ -243,6 +432,11 @@
     "compare": "P_Hex_Environment_3DAssets_09B_hex01.jpg",
     "additionalImages": [
       "P_Hex_Environment_3DAssets_09B_hex02.jpg"
+    ],
+    "artworkIds": [
+      "16cc9f00-5c5a-81b6-aeef-13e5a9fd5650",
+      "ca58c60a-f81e-8605-85ba-63fd2f7cbb61",
+      "87680991-1975-8cf4-9707-cd5b1ef6df7a"
     ]
   },
   {
@@ -250,111 +444,215 @@
     "compare": "P_Hex_Environment_3DAssets_09C_Hex01.jpg",
     "additionalImages": [
       "P_Hex_Environment_3DAssets_09C_Hex02.jpg"
+    ],
+    "artworkIds": [
+      "77f16355-a46e-8d72-845f-fb857a075ddb",
+      "0a74e9c5-6de8-846b-9613-cf6d7555aa7f",
+      "7772fc94-11c1-84a3-ac0b-d8e7295801df"
     ]
   },
   {
     "image": "P_Hex_Environment_3DAssets_13A.jpg",
-    "compare": "P_Hex_Environment_3DAssets_13A_Hex01.jpg"
+    "compare": "P_Hex_Environment_3DAssets_13A_Hex01.jpg",
+    "artworkIds": [
+      "cfdd2724-4342-8df0-8392-4b58a8d38897",
+      "ad07ac29-426d-8514-a787-d8058fd289b7"
+    ]
   },
   {
     "image": "P_Hex_Environment_3DAssets_14Ab.jpg",
-    "compare": "P_Hex_Environment_3DAssets_14A_Hex01.jpg"
+    "compare": "P_Hex_Environment_3DAssets_14A_Hex01.jpg",
+    "artworkIds": [
+      "db541aa7-cad4-8c0d-aa5f-a14d639d8e40",
+      "b3c3cabc-29ac-8d95-ae22-70a12ef3d91c"
+    ]
   },
   {
     "image": "P_Hex_Environment_3DAssets_14B.jpg",
-    "compare": "P_Hex_Environment_3DAssets_14B_Hex01.jpg"
+    "compare": "P_Hex_Environment_3DAssets_14B_Hex01.jpg",
+    "artworkIds": [
+      "71a3106a-2852-88a9-8290-276b9e3a2248",
+      "58edd959-1e55-8e26-9b82-6f113ccec0b2"
+    ]
   },
   {
     "image": "P_Hex_Environment_3DAssets_15A.jpg",
-    "compare": "P_Hex_Environment_3DAssets_15A_Hex01.jpg"
+    "compare": "P_Hex_Environment_3DAssets_15A_Hex01.jpg",
+    "artworkIds": [
+      "e3549761-2d5d-8a3c-8ff4-f01360e822c2",
+      "1402a497-5ca7-8252-80e8-223fcb671186"
+    ]
   },
   {
     "image": "P_Hex_Environment_3DAssets_15C.jpg",
-    "compare": "P_Hex_Environment_3DAssets_15C_Hex01.jpg"
+    "compare": "P_Hex_Environment_3DAssets_15C_Hex01.jpg",
+    "artworkIds": [
+      "424442ea-d971-8785-9bf1-e2504b2577ba",
+      "7a87f0ce-7685-8de5-8294-95b21a344218"
+    ]
   },
   {
     "image": "P_Hex_Environment_3DAssets_13C.jpg",
-    "compare": "P_Hex_Environment_3DAssets_13C_Hex01.jpg"
+    "compare": "P_Hex_Environment_3DAssets_13C_Hex01.jpg",
+    "artworkIds": [
+      "faf4c601-51c9-8ac5-b5df-5baab40b64b6",
+      "395295ab-2400-8914-b003-166c6905fda8"
+    ]
   },
   {
     "image": "P_Hex_Environment_3DAssets_15B.jpg",
     "compare": "P_Hex_Environment_3DAssets_13B_Hex01.jpg",
     "additionalImages": [
       "P_Hex_Environment_3DAssets_15B_Hex01.jpg"
+    ],
+    "artworkIds": [
+      "49c0af30-8ee1-82b4-b9f8-28e03ba2a4c9",
+      "54612649-e66c-84dc-94c9-c68e0ba16f72",
+      "97d55318-f590-866f-ba6d-4fff513d8930"
     ]
   },
   {
     "image": "P_Hex_Environment_3DAssets_17A.jpg",
-    "compare": "P_Hex_Environment_3DAssets_17A_Hex01.jpg"
+    "compare": "P_Hex_Environment_3DAssets_17A_Hex01.jpg",
+    "artworkIds": [
+      "6442daeb-502e-86c7-8310-43aa4703daaf",
+      "69c6478e-ed90-8180-8758-f411a1671143"
+    ]
   },
   {
     "image": "P_Hex_Environment_3DAssets_17B.jpg",
     "compare": "P_Hex_Environment_3DAssets_17B_Hex01.jpg",
     "additionalImages": [
       "P_Hex_Environment_3DAssets_17B_Hex01b.jpg"
+    ],
+    "artworkIds": [
+      "5f70ee1e-e6fd-8ffb-86c5-71f6b93b5b98",
+      "97d4f0cf-69fc-8d1d-b1ed-5ad0b13111e3",
+      "79f50621-717d-8b04-bfe9-1736e9b824f9"
     ]
   },
   {
     "image": "P_Hex_Environment_3DAssets_17C.jpg",
-    "compare": "P_Hex_Environment_3DAssets_17C_Hex01.jpg"
+    "compare": "P_Hex_Environment_3DAssets_17C_Hex01.jpg",
+    "artworkIds": [
+      "74716b92-e848-8a96-ab0d-501671e0578c",
+      "dcc38c2a-b4f4-8efa-96af-7df196a7ad6d"
+    ]
   },
   {
     "image": "P_Hex_Environment_3DAssets_22A.jpg",
-    "compare": "P_Hex_Environment_3DAssets_22A_Hex01.jpg"
+    "compare": "P_Hex_Environment_3DAssets_22A_Hex01.jpg",
+    "artworkIds": [
+      "9cc86c09-8c3e-88ac-8e18-7ba2765fc0d8",
+      "28524862-1be1-864a-b32f-d2fad50d640a"
+    ]
   },
   {
     "image": "P_Hex_Environment_3DAssets_23A.jpg",
-    "compare": "P_Hex_Environment_3DAssets_23A_Hex01.jpg"
+    "compare": "P_Hex_Environment_3DAssets_23A_Hex01.jpg",
+    "artworkIds": [
+      "28a23923-8c6e-8be1-bd39-e2c517511843",
+      "b86a0279-2c08-8822-ac91-9ee71f71eafd"
+    ]
   },
   {
     "image": "P_Hex_Environment_3DAssets_23B.jpg",
-    "compare": "P_Hex_Environment_3DAssets_23B_Hex01.jpg"
+    "compare": "P_Hex_Environment_3DAssets_23B_Hex01.jpg",
+    "artworkIds": [
+      "32655839-5496-82f3-8d9f-56cd4e869d5e",
+      "e489f5b3-816f-8710-8f48-d366e200405a"
+    ]
   },
   {
     "image": "P_Hex_Environment_3DAssets_24A.jpg",
-    "compare": "P_Hex_Environment_3DAssets_24A_Hex01.jpg"
+    "compare": "P_Hex_Environment_3DAssets_24A_Hex01.jpg",
+    "artworkIds": [
+      "86084dff-1f2d-8c7a-89ca-c21657db07a3",
+      "a1abf4b9-8a81-8700-b5e3-8e485107096f"
+    ]
   },
   {
     "image": "P_Hex_Environment_3DAssets_26.jpg",
-    "compare": "P_Hex_Environment_3DAssets_26_Hex01.jpg"
+    "compare": "P_Hex_Environment_3DAssets_26_Hex01.jpg",
+    "artworkIds": [
+      "2550ac3b-0a48-8e8c-9216-67375092d989",
+      "b4984c33-5702-878a-bf0f-7ef9a7286053"
+    ]
   },
   {
     "image": "P_Hex_Environment_3DAssets_27A.jpg",
-    "compare": "P_Hex_Environment_3DAssets_27A_Hex01.jpg"
+    "compare": "P_Hex_Environment_3DAssets_27A_Hex01.jpg",
+    "artworkIds": [
+      "29b2a0ef-dc78-8f22-b1bd-14b3889a4010",
+      "6a0bb26b-004a-8e9a-9e47-1b8be10f207c"
+    ]
   },
   {
     "image": "P_Hex_Environment_3DAssets_27B.jpg",
-    "compare": "P_Hex_Environment_3DAssets_27B_Hex01.jpg"
+    "compare": "P_Hex_Environment_3DAssets_27B_Hex01.jpg",
+    "artworkIds": [
+      "829e7b38-10fb-8c09-b67c-5e8e60077a5a",
+      "8fe5c47a-d06d-84b8-9171-2b3e4f74ae28"
+    ]
   },
   {
     "image": "P_Hex_Environment_3DAssets_28A.jpg",
-    "compare": "P_Hex_Environment_3DAssets_28A_Hex01.jpg"
+    "compare": "P_Hex_Environment_3DAssets_28A_Hex01.jpg",
+    "artworkIds": [
+      "080cb49e-fd4e-82e8-8b68-fa84f0102398",
+      "7453ee62-80f6-88fe-aee0-2c9e5504396f"
+    ]
   },
   {
     "image": "P_Hex_Environment_3DAssets_28B.jpg",
-    "compare": "P_Hex_Environment_3DAssets_28B_Hex01.jpg"
+    "compare": "P_Hex_Environment_3DAssets_28B_Hex01.jpg",
+    "artworkIds": [
+      "c02ea715-745a-8c27-b5d0-686c970698ea",
+      "d8d64eca-f4dc-833c-90f7-daecd9005089"
+    ]
   },
   {
     "image": "P_Hex_Environment_3DAssets_29B.jpg",
-    "compare": "P_Hex_Environment_3DAssets_29B_Hex01.jpg"
+    "compare": "P_Hex_Environment_3DAssets_29B_Hex01.jpg",
+    "artworkIds": [
+      "29770c30-0fd3-83fa-8c2d-b60044fd16a6",
+      "d2c960c1-dc72-88c2-abff-b2489de544ea"
+    ]
   },
   {
     "image": "P_Hex_Environment_3DAssets_30.jpg",
-    "compare": "P_Hex_Environment_3DAssets_30_Hex01.jpg"
+    "compare": "P_Hex_Environment_3DAssets_30_Hex01.jpg",
+    "artworkIds": [
+      "b0b24b6a-8116-82d3-bf2d-2957d00fd98c",
+      "004e094d-d254-807a-9302-d1d8826f18f1"
+    ]
   },
   {
     "image": "P_Hex_Environment_3DAssets_31.jpg",
-    "compare": "P_Hex_Environment_3DAssets_31_Hex01.jpg"
+    "compare": "P_Hex_Environment_3DAssets_31_Hex01.jpg",
+    "artworkIds": [
+      "20c500f1-e8c5-8d05-81ae-d25c99b86642",
+      "c5bd17c6-ba0a-867e-ab8b-0c2916b271df"
+    ]
   },
   {
     "image": "P_Hex_Environment_3DAssets_32a.jpg",
-    "compare": "P_Hex_Environment_3DAssets_32a_Hex01.jpg"
+    "compare": "P_Hex_Environment_3DAssets_32a_Hex01.jpg",
+    "artworkIds": [
+      "f6a37473-a2ac-8ba9-878c-92cc6e67fd5f",
+      "025f1f3a-c410-8852-86d2-9dd2acd25ca9"
+    ]
   },
   {
     "image": "P_Hex_Environment_3DAssets_34a.jpg",
     "compare": "P_Hex_Environment_3DAssets_34a_Hex02.jpg",
     "additionalImages": [
       "P_Hex_Environment_3DAssets_34a_Hex01.jpg"
+    ],
+    "artworkIds": [
+      "3d6b7c70-3bd0-8b20-b7ce-6daa052378bb",
+      "7e837ee2-e33f-833f-813c-5e4db7e76ef3",
+      "b8ce3c93-3b93-8672-8bd4-d9a4299d9fc8"
     ]
   },
   {
@@ -362,6 +660,11 @@
     "compare": "P_Hex_Environment_3DAssets_34b_Hex02.jpg",
     "additionalImages": [
       "P_Hex_Environment_3DAssets_34b_Hex01.jpg"
+    ],
+    "artworkIds": [
+      "624cbb7d-b336-8104-928c-76f1a9e285d5",
+      "b9d7e156-34ad-8733-8960-b4a3dabb4545",
+      "9cad5f62-1696-87c0-8716-73fe21903954"
     ]
   },
   {
@@ -369,29 +672,54 @@
     "compare": "P_Hex_Environment_3DAssets_32b_Hex02.jpg",
     "additionalImages": [
       "P_Hex_Environment_3DAssets_32b_Hex01.jpg"
+    ],
+    "artworkIds": [
+      "38f7a8d3-7219-897a-8e43-f081df646c14",
+      "e171df48-9845-8600-afec-2407b0142a30",
+      "8b32d76b-b3c3-8046-9679-b8025225ca93"
     ]
   },
   {
     "image": "P_Hex_Environment_3DAssets_ChestB.jpg",
-    "compare": "P_Hex_Environment_3DAssets_ChestB_Hex01.jpg"
+    "compare": "P_Hex_Environment_3DAssets_ChestB_Hex01.jpg",
+    "artworkIds": [
+      "0f9cd81b-f60f-8ab8-9a2a-aa35059c3fee",
+      "807abdb6-6128-89e4-a065-2c1d5eb903e1"
+    ]
   },
   {
-    "image": "Lockpicking_mockup01g.jpg"
+    "image": "Lockpicking_mockup01g.jpg",
+    "artworkIds": [
+      "8d02831c-79e4-863e-8b4b-7631f8bf97d2"
+    ]
   },
   {
     "image": "Hex-UI-S_v0.6.jpg",
-    "compare": "Hex-UI-S_CRAFT_INVENTORY_V0.4_no.jpg"
+    "compare": "Hex-UI-S_CRAFT_INVENTORY_V0.4_no.jpg",
+    "artworkIds": [
+      "9387ae1d-8724-89ae-9c5b-adbdd5b577c7",
+      "9b09208f-df91-8d1b-9e49-9fd553ca02bf"
+    ]
   },
   {
     "image": "Hex-UI-S_CRAFT_INVENTORY_V0.4.jpg",
     "compare": "Hex-UI-S_CRAFT_INVENTORY_V0.4_yes.jpg",
     "additionalImages": [
       "Hex-UI-S_SKINS_INVENTORY_V03.jpg"
+    ],
+    "artworkIds": [
+      "082f88e4-3c8c-8ce1-af02-4bffb3b5e458",
+      "e0e8ae4d-d061-8daa-b9d0-cc1d8440a927",
+      "b41ff4ca-2ff9-8c68-b358-ff654f6fb7ad"
     ]
   },
   {
     "image": "Hex-UI-S_UNLOCK_V0.4.jpg",
-    "compare": "Hex-UI-S_UNLOCK_V0.5.jpg"
+    "compare": "Hex-UI-S_UNLOCK_V0.5.jpg",
+    "artworkIds": [
+      "b0d539d5-1ca5-8e09-9558-24858b0d08a5",
+      "c96f9897-1cf7-8ea5-b85b-bf68dd5e1bd2"
+    ]
   },
   {
     "image": "UI_HEX_A_1-5.jpg",
@@ -399,6 +727,12 @@
     "additionalImages": [
       "UI_HEX_A_1-7.jpg",
       "UI_HEX_A_1-8.jpg"
+    ],
+    "artworkIds": [
+      "3e31f790-e4ff-81c3-b364-83980875738a",
+      "44bbd74d-138f-8085-a372-1dab5e0ddaac",
+      "d5ad3300-02ac-8df9-863b-2a507d94600b",
+      "6a974697-8415-8079-9b12-1a5b7b7cbdab"
     ]
   },
   {
@@ -408,6 +742,13 @@
       "UI_HEX_A_1-12.jpg",
       "UI_HEX_A_1-13.jpg",
       "UI_HEX_A_1-14.jpg"
+    ],
+    "artworkIds": [
+      "68a843f4-b905-8dbc-b27a-8693fb83f465",
+      "3ed195c4-f33f-8840-af33-721a16226b27",
+      "72c56697-2657-8852-9c24-1d6f1d40898d",
+      "dee1f35e-8efd-87d3-bc6f-650e244c49c7",
+      "73778fb8-f960-8881-8d53-9644da882f61"
     ]
   }
 ]

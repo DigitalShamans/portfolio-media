@@ -1,20 +1,38 @@
 [
   {
-    "image": "digital-shamans-nfs-unbound-announce-trailer-04.jpg"
+    "image": "digital-shamans-nfs-unbound-announce-trailer-04.jpg",
+    "artworkIds": [
+      "c42f67c1-00d1-884e-8b6c-c968d662a6d6"
+    ]
   },
   {
-    "image": "digital-shamans-nfs-unbound-announce-trailer-03.jpg"
+    "image": "digital-shamans-nfs-unbound-announce-trailer-03.jpg",
+    "artworkIds": [
+      "89f0eacc-e917-8316-9f77-e3a98e586964"
+    ]
   },
   {
-    "image": "digital-shamans-nfs-unbound-announce-trailer-02.jpg"
+    "image": "digital-shamans-nfs-unbound-announce-trailer-02.jpg",
+    "artworkIds": [
+      "9cc38aff-53fe-865b-959e-593eeba136cc"
+    ]
   },
   {
-    "image": "digital-shamans-nfs-unbound-announce-trailer-06.jpg"
+    "image": "digital-shamans-nfs-unbound-announce-trailer-06.jpg",
+    "artworkIds": [
+      "dc179d0d-6281-8e66-89ba-a4b1d0b8163d"
+    ]
   },
   {
-    "image": "digital-shamans-nfs-unbound-announce-trailer-05.jpg"
+    "image": "digital-shamans-nfs-unbound-announce-trailer-05.jpg",
+    "artworkIds": [
+      "bc95af28-b6ac-8b7a-87e3-3694c7fca8b2"
+    ]
   },
   {
-    "image": "digital-shamans-nfs-unbound-announce-trailer-01.jpg"
+    "image": "digital-shamans-nfs-unbound-announce-trailer-01.jpg",
+    "artworkIds": [
+      "b7009b01-d146-811e-9bdd-150b7c9468a3"
+    ]
   }
 ]

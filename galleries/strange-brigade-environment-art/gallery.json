@@ -1,101 +1,200 @@
 [
   {
-    "image": "digital-shamans-1-impr-03-srgb.jpg"
+    "image": "digital-shamans-1-impr-03-srgb.jpg",
+    "artworkIds": [
+      "a87364f8-1745-8249-82e5-748546b9b2ff"
+    ]
   },
   {
-    "image": "digital-shamans-2-impr-03-srgb.jpg"
+    "image": "digital-shamans-2-impr-03-srgb.jpg",
+    "artworkIds": [
+      "2d8afea0-16f0-85e9-a4d4-0885183b66f6"
+    ]
   },
   {
-    "image": "digital-shamans-3-impr02-srgb.jpg"
+    "image": "digital-shamans-3-impr02-srgb.jpg",
+    "artworkIds": [
+      "febd5d78-d128-8dbb-93a4-56631b96e2ba"
+    ]
   },
   {
-    "image": "digital-shamans-4-impr02-srgb.jpg"
+    "image": "digital-shamans-4-impr02-srgb.jpg",
+    "artworkIds": [
+      "5b5de54a-2ed8-84f0-b019-5fe5630645a6"
+    ]
   },
   {
-    "image": "digital-shamans-5-impr04-srgb.jpg"
+    "image": "digital-shamans-5-impr04-srgb.jpg",
+    "artworkIds": [
+      "efd4e361-9f4a-8fb6-84fd-3a82c9f76998"
+    ]
   },
   {
-    "image": "digital-shamans-7-impr-srgb.jpg"
+    "image": "digital-shamans-7-impr-srgb.jpg",
+    "artworkIds": [
+      "61492dcc-bced-84a3-b2c2-e19a72c2e603"
+    ]
   },
   {
-    "image": "digital-shamans-12-impr-srgb-denoised.jpg"
+    "image": "digital-shamans-12-impr-srgb-denoised.jpg",
+    "artworkIds": [
+      "863b6de5-1a20-86f1-a51b-8c750f0646ae"
+    ]
   },
   {
-    "image": "digital-shamans-13-impr-srgb-denoised.jpg"
+    "image": "digital-shamans-13-impr-srgb-denoised.jpg",
+    "artworkIds": [
+      "984df65d-bdee-8424-8d10-4bf65809f255"
+    ]
   },
   {
-    "image": "digital-shamans-14-impr02-srgb.jpg"
+    "image": "digital-shamans-14-impr02-srgb.jpg",
+    "artworkIds": [
+      "8107bb9a-0cdd-89a3-b4ac-2410b4500156"
+    ]
   },
   {
-    "image": "digital-shamans-15.jpg"
+    "image": "digital-shamans-15.jpg",
+    "artworkIds": [
+      "75dfdeb3-b713-842e-93ec-3093bced34ff"
+    ]
   },
   {
-    "image": "digital-shamans-16.jpg"
+    "image": "digital-shamans-16.jpg",
+    "artworkIds": [
+      "127a7883-be17-894e-8455-860f4f8c5b2b"
+    ]
   },
   {
-    "image": "digital-shamans-17.jpg"
+    "image": "digital-shamans-17.jpg",
+    "artworkIds": [
+      "16cd7840-e31f-8b27-9f8e-5656585ec5e5"
+    ]
   },
   {
-    "image": "digital-shamans-outdoor-02-impr-denoised-srgb.jpg"
+    "image": "digital-shamans-outdoor-02-impr-denoised-srgb.jpg",
+    "artworkIds": [
+      "2a9bb30c-70a8-8aa9-95a2-9ea840b2c972"
+    ]
   },
   {
-    "image": "digital-shamans-checkpoint-before-passage-of-death-07-impr-denoised-srgb3.jpg"
+    "image": "digital-shamans-checkpoint-before-passage-of-death-07-impr-denoised-srgb3.jpg",
+    "artworkIds": [
+      "0a8cb846-207d-871b-8334-26d1792826bc"
+    ]
   },
   {
-    "image": "digital-shamans-starting-corridor-05-impr02-srgb.jpg"
+    "image": "digital-shamans-starting-corridor-05-impr02-srgb.jpg",
+    "artworkIds": [
+      "37f9b4ee-b485-81fc-9cab-16e7c1e87465"
+    ]
   },
   {
-    "image": "digital-shamans-starting-corridor-03-impr-denoised-impr-srgb.jpg"
+    "image": "digital-shamans-starting-corridor-03-impr-denoised-impr-srgb.jpg",
+    "artworkIds": [
+      "f19cf1e6-8a57-8cc2-be9d-d621a6d12e5a"
+    ]
   },
   {
-    "image": "digital-shamans-main-hall-01-impr-denoised-srgb.jpg"
+    "image": "digital-shamans-main-hall-01-impr-denoised-srgb.jpg",
+    "artworkIds": [
+      "c7943c2c-7739-8705-b83b-240cd117130e"
+    ]
   },
   {
-    "image": "digital-shamans-main-hall-03-impr-srgb.jpg"
+    "image": "digital-shamans-main-hall-03-impr-srgb.jpg",
+    "artworkIds": [
+      "bac5a47b-ff2b-8289-b7fe-39e8c66ffc84"
+    ]
   },
   {
-    "image": "digital-shamans-the-moon-corridor-02-srgb.jpg"
+    "image": "digital-shamans-the-moon-corridor-02-srgb.jpg",
+    "artworkIds": [
+      "92ff75b5-710d-898f-9fc5-eba0e4030443"
+    ]
   },
   {
-    "image": "digital-shamans-entry-room-to-corridor-09m-impr-srgb.jpg"
+    "image": "digital-shamans-entry-room-to-corridor-09m-impr-srgb.jpg",
+    "artworkIds": [
+      "beee826e-fd50-8a1f-acbd-eb88f1c37a66"
+    ]
   },
   {
-    "image": "digital-shamans-entry-room-to-corridor-08impr-denoised-srgb.jpg"
+    "image": "digital-shamans-entry-room-to-corridor-08impr-denoised-srgb.jpg",
+    "artworkIds": [
+      "7347ed61-5cb9-8c9d-92c1-5283ac962c20"
+    ]
   },
   {
-    "image": "digital-shamans-the-moon-corridor-10-impr03-srgb.jpg"
+    "image": "digital-shamans-the-moon-corridor-10-impr03-srgb.jpg",
+    "artworkIds": [
+      "b5a3ad4b-b7fc-849e-aa8f-1fefd7b149f6"
+    ]
   },
   {
-    "image": "digital-shamans-the-moon-corridor-12b-impr-srgb.jpg"
+    "image": "digital-shamans-the-moon-corridor-12b-impr-srgb.jpg",
+    "artworkIds": [
+      "22aa81a9-6b63-89fd-b6f2-231575bb36e0"
+    ]
   },
   {
-    "image": "digital-shamans-corridor-05m-too-orangy-impr04-srgb.jpg"
+    "image": "digital-shamans-corridor-05m-too-orangy-impr04-srgb.jpg",
+    "artworkIds": [
+      "32e97f1c-2e42-8ec5-a763-982cacb71989"
+    ]
   },
   {
-    "image": "digital-shamans-entry-room-to-corridor-01c-impr02-srgb.jpg"
+    "image": "digital-shamans-entry-room-to-corridor-01c-impr02-srgb.jpg",
+    "artworkIds": [
+      "33b2dd42-bbd8-8718-b1bc-995193dd5c8a"
+    ]
   },
   {
-    "image": "digital-shamans-corridor-01-srgb.jpg"
+    "image": "digital-shamans-corridor-01-srgb.jpg",
+    "artworkIds": [
+      "2084d9f9-162b-83ac-a748-251f82a9303e"
+    ]
   },
   {
-    "image": "digital-shamans-corridor-04b-srgb.jpg"
+    "image": "digital-shamans-corridor-04b-srgb.jpg",
+    "artworkIds": [
+      "2018aabf-03bf-8ff0-ace0-03f6b7090b7a"
+    ]
   },
   {
-    "image": "digital-shamans-entry-room-to-corridor-10-impr03-denoised-srgb.jpg"
+    "image": "digital-shamans-entry-room-to-corridor-10-impr03-denoised-srgb.jpg",
+    "artworkIds": [
+      "41d37f39-d3a2-8571-aa66-d1641ddbb71b"
+    ]
   },
   {
-    "image": "digital-shamans-the-moon-corridor-04m-mirror-impr-srgb.jpg"
+    "image": "digital-shamans-the-moon-corridor-04m-mirror-impr-srgb.jpg",
+    "artworkIds": [
+      "2c08b093-29d4-8aa1-a4ee-dec04661880f"
+    ]
   },
   {
-    "image": "digital-shamans-rightwing-room-03-impr-srgb.jpg"
+    "image": "digital-shamans-rightwing-room-03-impr-srgb.jpg",
+    "artworkIds": [
+      "7a98424f-d98d-83d6-b458-2084d87553c1"
+    ]
   },
   {
-    "image": "digital-shamans-corridor-06-mirror-impr02-srgb.jpg"
+    "image": "digital-shamans-corridor-06-mirror-impr02-srgb.jpg",
+    "artworkIds": [
+      "1a551214-45c3-83cb-9749-b6ede4399fff"
+    ]
   },
   {
-    "image": "digital-shamans-circle-room-01-impr4-denoised-srgb.jpg"
+    "image": "digital-shamans-circle-room-01-impr4-denoised-srgb.jpg",
+    "artworkIds": [
+      "161f4c7d-2ae3-8d82-bdfc-fecbeccc79a4"
+    ]
   },
   {
-    "image": "digital-shamans-rightwing-room-02-srgb.jpg"
+    "image": "digital-shamans-rightwing-room-02-srgb.jpg",
+    "artworkIds": [
+      "a5565eb6-8870-812b-a97c-7d9066d12191"
+    ]
   }
 ]
