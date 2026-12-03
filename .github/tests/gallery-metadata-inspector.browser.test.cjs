@@ -17,6 +17,7 @@ const galleryStylesheet = '/galleries/gallery.css';
 const cataloguePath = '/artworks.json';
 const primaryId = '647b0b10-3f21-4973-93ca-91cb298b9fa5';
 const comparisonId = 'baf32eab-f45f-4052-9192-511c31896099';
+const previewUrl = 'https://assets.example.test/gallery/originals/preview-with-a-long-filename-used-by-the-artwork-metadata-card.webp?variant=01&revision=abc123#image';
 const artworkFieldLabels = [
   'Title', 'Project', 'Engine', 'Release platforms', 'Work platforms', 'Art style',
   'Description', 'Caption', 'Notes', 'Themes', 'Tags', 'Contributors', 'Project links', 'Width', 'Height', 'Image files',
@@ -43,7 +44,7 @@ const catalogue = {
       contributors: [{ name: 'Mara Voss', role: 'Concept artist' }, { name: 'Quinn Shore' }],
       externalLinks: [{ label: 'Catalogue source', url: 'https://records.example.test/gallery' }],
       media: [
-        { role: 'preview', url: 'https://assets.example.test/preview.webp' },
+        { role: 'preview', url: previewUrl },
         { role: 'original', url: 'https://assets.example.test/source.tif' },
       ],
       fieldOrigins: {
@@ -279,7 +280,7 @@ test('technical groups can be expanded while Ctrl and Shift are held', async t =
 
   for (const [label, content] of [
     ['Project links', ['Catalogue source', 'https://records.example.test/gallery']],
-    ['Image files', ['preview', 'original', 'https://assets.example.test/preview.webp', 'https://assets.example.test/source.tif']],
+    ['Image files', ['preview', 'original', previewUrl, 'https://assets.example.test/source.tif']],
   ]) {
     const term = record.locator(':scope > dt').filter({ hasText: new RegExp(`^${label}$`) });
     const details = term.locator('xpath=following-sibling::dd[1]').locator('details').first();
@@ -324,7 +325,7 @@ test('the same artwork UUID presents the same fields in two galleries', async t 
   assert.deepEqual(records[0], records[1]);
 });
 
-test('keeping a comparison open allows selecting a URL and closes on demand', async t => {
+test('keeping a comparison open allows copying a complete wrapped URL and closes on demand', async t => {
   const { page, panel, errors } = await openGallery(t);
   await page.locator('#comparison img').hover();
   await page.keyboard.down('Control');
@@ -338,7 +339,7 @@ test('keeping a comparison open allows selecting a URL and closes on demand', as
   await page.locator('#unlisted img').hover();
   await assertRecord(panel, comparisonId, 'detail.jpg');
   await panel.getByText('Preview, Original', { exact: true }).click();
-  const url = panel.getByText('https://assets.example.test/preview.webp', { exact: true });
+  const url = panel.getByText(previewUrl, { exact: true });
   assert.equal(await panel.evaluate(element => getComputedStyle(element).userSelect), 'text');
   const selected = await url.evaluate(element => {
     const range = document.createRange();
@@ -346,9 +347,20 @@ test('keeping a comparison open allows selecting a URL and closes on demand', as
     const selection = getSelection();
     selection.removeAllRanges();
     selection.addRange(range);
-    return selection.toString();
+    document.addEventListener('copy', event => {
+      // Capture the real browser copy action without writing the user's system clipboard.
+      const selectedText = getSelection().toString();
+      event.clipboardData.setData('text/plain', selectedText);
+      window.fixtureCopy = { trusted: event.isTrusted, text: event.clipboardData.getData('text/plain') };
+      event.preventDefault();
+    }, { once: true });
+    return { text: selection.toString(), lines: range.getClientRects().length };
   });
-  assert.equal(selected, 'https://assets.example.test/preview.webp');
+  assert.equal(selected.text, previewUrl);
+  assert.ok(selected.lines > 1, 'long URL wraps without adding characters to the selection');
+  await page.keyboard.press('Control+c');
+  await page.waitForFunction(() => window.fixtureCopy);
+  assert.deepEqual(await page.evaluate(() => window.fixtureCopy), { trusted: true, text: previewUrl });
   await panel.getByRole('button', { name: 'Close', exact: true }).click();
   await panel.waitFor({ state: 'hidden' });
   assert.deepEqual(errors, []);
@@ -377,5 +389,6 @@ test('Ctrl+Shift hover inspects the current fullscreen image and release keeps t
   await panel.getByRole('button', { name: 'Close', exact: true }).click();
   await panel.waitFor({ state: 'hidden' });
   assert.equal(await page.locator('#viewer').evaluate(viewer => viewer.open), true);
+  assert.equal(await page.evaluate(() => document.fullscreenElement?.id), 'viewer-frame');
   assert.deepEqual(errors, []);
 });
