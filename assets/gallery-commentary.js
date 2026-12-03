@@ -707,9 +707,10 @@
       if (mode === 'preview') timer = setTimeout(updatePreview, 420);
     }
 
-    function collapse() {
+    function collapse(event) {
       setMode('collapsed');
-      trigger.focus({ preventScroll: true });
+      // Escape and native keyboard activation return focus to the launcher.
+      if (!event || (event.detail === 0 && event.isTrusted)) trigger.focus({ preventScroll: true });
     }
 
     function selectSection(section) {
