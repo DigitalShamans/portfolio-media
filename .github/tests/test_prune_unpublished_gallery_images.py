@@ -76,10 +76,17 @@ class PublicationCleanupTests(unittest.TestCase):
         self.assertFalse((self.gallery / 'Omitted.jpg').exists())
         self.assertTrue((self.gallery / '1440p' / 'Final.webp').exists())
 
-    def test_site_desktop_original_keeps_avif_and_webp_but_discards_temporary_jpgs(self):
+    def test_gateway_delivery_keeps_avif_and_webp_and_removes_pages_originals(self):
+        gateway = 'https://images.example'
+        revision = 'a' * 40
         self.media_config.write_text(json.dumps({
-            'revision': 'a' * 40, 'public_mode': 'site-previews', 'site_original_galleries': ['example'],
+            'revision': revision, 'public_mode': 'site-previews', 'public_originals_origin': gateway,
         }), encoding='utf-8')
+        (self.site / 'index.html').write_text(
+            '<html data-gallery-site-previews="true"><div data-gallery-asset-versions="'
+            f'{{&quot;original&quot;:&quot;{gateway}/public-media/{revision}/example/Final.jpg&quot;}}"></div>'
+            f'<script type="application/json">"{gateway}/public-replacements/example/{revision}/Final.JPG"</script>',
+            encoding='utf-8')
         (self.site / 'artworks.json').write_text('{"artworks": {}}', encoding='utf-8')
         (self.gallery / 'gallery.json').write_text(json.dumps({
             'schemaVersion': 1, 'items': [{'image': 'Final.jpg'}],
@@ -94,12 +101,37 @@ class PublicationCleanupTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertTrue(selected.exists())
         self.assertFalse(comparison_jpg.exists())
-        self.assertTrue(original.exists())
+        self.assertFalse(original.exists())
         self.assertFalse(extra_original.exists())
         self.assertTrue((self.gallery / '1440p' / 'Final.webp').exists())
         self.assertFalse(omitted.exists())
         self.assertFalse(omitted_jpg.exists())
         self.assertFalse((self.gallery / 'Final.jpg').exists())
+
+    def test_site_previews_reject_original_urls_outside_the_gateway(self):
+        revision = 'a' * 40
+        gateway = 'https://images.example'
+        self.media_config.write_text(json.dumps({
+            'revision': revision, 'public_mode': 'site-previews', 'public_originals_origin': gateway,
+        }), encoding='utf-8')
+        (self.site / 'artworks.json').write_text('{"artworks": {}}', encoding='utf-8')
+        for prefix, folder in [(gateway + '.invalid', 'example'),
+                               ('https://legacy.example', 'example'),
+                               ('', 'example'), (gateway, 'protected')]:
+            with self.subTest(prefix=prefix, folder=folder):
+                (self.site / 'index.html').write_text(
+                    f'<script type="application/json">"{prefix}/public-media/{revision}/{folder}/Final.jpg"</script>',
+                    encoding='utf-8')
+                self.assertIn('exposes an original media URL', self.assert_safe_failure().stderr)
+
+    def test_copied_original_href_aborts_before_deletion(self):
+        self.media_config.write_text(json.dumps({
+            'revision': 'a' * 40, 'public_mode': 'site-previews',
+        }), encoding='utf-8')
+        (self.site / 'artworks.json').write_text('{"artworks": {}}', encoding='utf-8')
+        self.image('4k/Final.jpg')
+        (self.site / 'index.html').write_text('<a href="/galleries/example/4k/Final.jpg">Image</a>', encoding='utf-8')
+        self.assertIn('markup still points to migrated original', self.assert_safe_failure().stderr)
 
     def test_activated_delivery_excludes_originals_and_preserves_previews_and_public_images(self):
         self.media_config.write_text(json.dumps({'revision': 'a' * 40}), encoding='utf-8')

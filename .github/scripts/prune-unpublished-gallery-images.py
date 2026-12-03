@@ -1,5 +1,6 @@
 """Prune unused public gallery images from Jekyll output; source files stay intact."""
 import argparse
+from html import unescape
 from html.parser import HTMLParser
 import json
 from pathlib import Path
@@ -8,6 +9,22 @@ from urllib.parse import unquote, urljoin, urlsplit
 
 IMAGE_SUFFIXES = {'.jpg', '.jpeg', '.png', '.webp', '.avif', '.gif'}
 ORIGIN = 'https://digitalshamans.co.uk/'
+ORIGINAL_ROUTE = re.compile(r'/public-(?:media|replacements)/')
+
+
+def unapproved_original_url(markup, gateway):
+    if gateway:
+        # Match complete image URLs in markup and embedded delivery metadata.
+        revision = r'[a-f0-9]{40}'
+        gallery = r'(?!hb-rzstart/|protected/)[a-z0-9-]+'
+        filename = r'[A-Za-z0-9][A-Za-z0-9_.-]*\.[jJ][pP][gG]'
+        approved = (
+            r'''(?<![^\s"'(>])''' + re.escape(gateway.rstrip('/')) +
+            rf'/(?:public-media/{revision}/{gallery}|public-replacements/{gallery}/{revision})/{filename}' +
+            r'''(?=$|[\s"'<>),])'''
+        )
+        markup = re.sub(approved, '', unescape(markup))
+    return ORIGINAL_ROUTE.search(markup) is not None
 
 
 def css_urls(css):
@@ -71,7 +88,9 @@ def main():
     remote_originals = delivery['revision'] is not None
     site_previews = delivery.get('public_mode') == 'site-previews'
     local_galleries = delivery.get('local_galleries', {})
-    site_original_galleries = set(delivery.get('site_original_galleries', []))
+    gateway = delivery.get('public_originals_origin')
+    if delivery.get('site_original_galleries'):
+        raise ValueError('Store 4K gallery JPGs in the private media repository.')
     required = set()
     migrated = set()
     manifests = sorted((site / 'galleries').glob('*/gallery.json'))
@@ -84,6 +103,9 @@ def main():
                 raise ValueError(f'Protected media found in public output: {path}')
     for manifest in manifests:
         local_images = manifest.parent.name in local_galleries
+        if site_previews:
+            migrated.update(path.resolve() for path in (manifest.parent / '4k').rglob('*')
+                            if path.is_file() and path.suffix.lower() in ('.jpg', '.jpeg'))
         entries = json.loads(manifest.read_text(encoding='utf-8-sig'))
         if isinstance(entries, dict):
             entries = entries.get('items')
@@ -113,8 +135,6 @@ def main():
                     avif = preview.with_suffix('.avif')
                     if avif.is_file():
                         paths += (avif,)
-                    if manifest.parent.name in site_original_galleries:
-                        paths += (manifest.parent / '4k' / name,)
                 for path in paths:
                     path = path.resolve(strict=True)
                     if not path.is_relative_to(site) or not path.is_file():
@@ -147,7 +167,8 @@ def main():
     for page in site.rglob('*.html'):
         document = References()
         markup = page.read_text(encoding='utf-8')
-        if site_previews and 'data-gallery-site-previews="true"' in markup and re.search(r'/public-(?:media|replacements)/', markup):
+        if (site_previews and (gateway or 'data-gallery-site-previews="true"' in markup)
+                and unapproved_original_url(markup, gateway)):
             raise ValueError(f'Public gallery page exposes an original media URL: {page.relative_to(site)}')
         document.feed(markup)
         base = urljoin(ORIGIN, page.relative_to(site).as_posix())
