@@ -325,10 +325,13 @@
 
   const searchStopWords = new Set(('a about an and are as at can did do does find for how i in is it me of on or our ' +
     'please see show tell the this to us was were what where which who with would you your ' +
-    'artwork artworks associated demonstrate demonstrating experience featuring project projects theme themed ' +
+    'artwork artworks associated demonstrate demonstrating experience featuring game games project projects theme themed ' +
     'use used uses using work works').split(' '));
   const standaloneVR = 'standalone vr';
   const standaloneWording = /\bstand[\s-]*alone[\s-]+(?:(?:vr|virtual[\s-]+reality)(?:[\s-]+headsets?)?|headsets?)\b/i;
+  const technicalFacets = [['Engine'], ['Software'], ['Work platforms', 'Platforms']];
+  const exclusionFacets = [...technicalFacets, ['Art style', 'Genre', 'Themes']];
+  const creationPhrase = /\b(?:created|made|built|developed|produced)\s+(?:in|with|using)\b/gi;
 
   function searchWords(text) {
     const normalized = text.toLowerCase().normalize('NFKD').replace(/\p{M}/gu, '')
@@ -354,10 +357,76 @@
   }
 
   function queryWords(query) {
-    const content = query.replace(/\b(?:created|made|built|produced)\s+(?:with|using)\b/gi, '');
+    const content = query.replace(creationPhrase, ' ').replace(/\breleased\s+(?:on|for)\b/gi, ' ');
     const words = searchWords(content.replace(standaloneWording, ''));
     if (standaloneWording.test(content)) words.push(standaloneVR);
     return words;
+  }
+
+  function parseSearchQuery(query) {
+    const [request, ...omissions] = query.split(/\b(?:but\s+not|without|excluding|except|not)\b/i);
+    const words = [...new Set(queryWords(request))];
+    const exclusions = omissions.map(clause => {
+      const value = clause.replace(/\b(?:and|but)\s*$/i, '').replace(creationPhrase, ' ').trim().replace(/^using\s+/i, '');
+      return /\b(?:and|or|but|no|only|unless|with|using)\b/i.test(value) ? [] : searchWords(value);
+    });
+    const platformScope = /\breleased\s+(?:on|for)\b/i.test(request) ? 'Platforms'
+      : /\b(?:work|artworks?|environments?|targets?|targeted|targeting)\b/i.test(request) ? 'Work platforms' : undefined;
+    return { words, exclusions, platformScope, ambiguousExclusion: exclusions.some(clause => !clause.length) ||
+      (exclusions.length > 0 && !words.length) };
+  }
+
+  function matchesWord(terms, word) {
+    return terms.includes(word) || (!word.includes(' ') && word.length >= 4 &&
+      terms.some(term => term.startsWith(word) || word === term + 's'));
+  }
+
+  function searchFields(entry) {
+    return (entry.metadataFields ?? []).map(field => ({
+      label: field.label, terms: searchWords(`${field.label} ${field.value}`),
+      values: field.value.split(',').map(searchWords).filter(terms => terms.length),
+    }));
+  }
+
+  function matchesValue(field, words) {
+    return field.values.some(terms => words.every(word => terms.includes(word)));
+  }
+
+  function mayMatchUnspecifiedVersion(field, words) {
+    const versioned = words.some(word => / [0-9]+$/.test(word));
+    if (!versioned) return false;
+    const product = words.map(word => word.replace(/ [0-9]+$/, '')).filter(word => word !== 'engine');
+    return field.values.some(terms => !terms.some(term => / [0-9]+$/.test(term)) &&
+      product.every(word => terms.includes(word)));
+  }
+
+  function technicalRequirements(words, fields, platformScope) {
+    const grouped = new Map();
+    for (const word of words) {
+      if (['engine', 'software', 'platform', 'platforms'].includes(word)) continue;
+      const facet = technicalFacets.find(labels =>
+        fields.some(field => labels.includes(field.label) && matchesValue(field, [word])));
+      if (!facet) continue;
+      const labels = facet.includes('Platforms') && (platformScope === 'Platforms' ||
+          (word.includes(' ') && platformScope === 'Work platforms')) ? [platformScope] : facet;
+      const key = labels.join('|');
+      if (!grouped.has(key)) grouped.set(key, { labels, words: [] });
+      grouped.get(key).words.push(word);
+    }
+    return [...grouped.values()];
+  }
+
+  function documentedExclusion(words, fields, platformScope) {
+    for (const facet of exclusionFacets) {
+      const labels = facet.filter(label => fields.some(field => field.label === label && matchesValue(field, words)));
+      if (!labels.length) continue;
+      if (facet.includes('Platforms') && (platformScope === 'Platforms' ||
+          (words.some(word => word.includes(' ')) && platformScope === 'Work platforms'))) {
+        return labels.filter(label => label === platformScope);
+      }
+      return labels;
+    }
+    return [];
   }
 
   function standalonePlatforms(entry) {
@@ -408,38 +477,47 @@
   }
 
   function findTopic(query, entries, isCurrent) {
-    const words = [...new Set(queryWords(query))];
-    if (!words.length) return;
+    const { words, exclusions, platformScope, ambiguousExclusion } = typeof query === 'string' ? parseSearchQuery(query) : query;
+    if (!words.length || ambiguousExclusion) return;
     const phrase = words.join(' ');
-    const minimumGalleryMatches = Math.ceil(words.length * 2 / 3);
+    const candidates = entries.map(entry => ({ entry, fields: searchFields(entry) }));
+    const availableFields = candidates.flatMap(candidate => candidate.fields);
+    const exclusionScopes = exclusions.map(terms => ({ terms, labels: documentedExclusion(terms, availableFields, platformScope) }));
+    if (exclusionScopes.some(scope => !scope.labels.length)) return;
+    const technical = technicalRequirements(words, availableFields, platformScope);
     let best;
     let bestScore = 0;
 
-    function matchesWord(terms, word) {
-      return terms.includes(word) || (!word.includes(' ') && word.length >= 4 &&
-        terms.some(term => term.startsWith(word) || word === term + 's'));
-    }
-
-    for (const entry of entries) {
+    for (const { entry, fields } of candidates) {
       if (words.includes(standaloneVR) && !standalonePlatforms(entry).length) continue;
+      if (technical.some(requirement => !fields.some(field =>
+        requirement.labels.includes(field.label) && matchesValue(field, requirement.words)))) continue;
+      // A gallery with several engines does not say which one belongs to a separately listed platform or tool.
+      if (!entry.reference && technical.length > 1 && technical.some(requirement => requirement.labels.includes('Engine')) &&
+          fields.some(field => field.label === 'Engine' && field.values.length > 1)) continue;
+      const supportingFields = exclusionScopes.map(({ terms, labels }) => {
+        if (fields.some(field => matchesValue(field, terms))) return undefined;
+        const inScope = fields.filter(field => labels.includes(field.label) && field.values.length);
+        if (inScope.some(field => mayMatchUnspecifiedVersion(field, terms))) return undefined;
+        return inScope[0]?.label;
+      });
+      if (supportingFields.some(label => !label)) continue;
       const artwork = Boolean(entry.reference);
       const names = (artwork ? [entry.searchTitle ?? entry.title] : [entry.title, entry.key, ...(entry.aliases ?? [])])
         .filter(Boolean).map(searchWords);
       const nameWords = names.flat();
-      const direct = (entry.metadataFields ?? []).map(field => searchWords(`${field.label} ${field.value}`));
+      const direct = fields.map(field => field.terms);
       const contextWords = artwork
         ? searchWords(entry.artworkEvidence ?? entry.context?.note ?? '')
         : [entry.context.note, entry.description].filter(Boolean).flatMap(searchWords);
       const replies = artwork
         ? searchReplies(dialogueTurns(entry.context, entry.context.questions ?? []))
         : searchTopic(entry).replies;
-      const minimumMatches = artwork ? words.length : minimumGalleryMatches;
 
       function consider(reply, labels) {
         const labelWords = labels.flat();
         const replyWords = reply ? searchWords(reply.answer) : [];
         let score = isCurrent(entry) ? 1 : 0;
-        let matched = 0;
         for (const word of words) {
           const own = direct.some(terms => matchesWord(terms, word));
           if (word === standaloneVR) score += 8;
@@ -447,16 +525,13 @@
           else if (matchesWord(labelWords, word)) score += 6;
           else if (own) score += 8;
           else if (matchesWord(replyWords, word) || matchesWord(contextWords, word)) score += 2;
-          else if (word.includes(' ')) return;
-          else continue;
-          matched++;
+          else return;
         }
-        if (matched < minimumMatches) return;
         // Prefer a named project to passing references, and a matching prompt to general copy.
         if (!reply && names.some(name => name.join(' ') === phrase)) score += 20;
         if (reply && labels.some(label => label.join(' ') === phrase)) score += 12;
         if (score > bestScore) {
-          best = { ...searchTopic(entry, metadataEvidence(entry, words, matchesWord)), reply };
+          best = { ...searchTopic(entry, metadataEvidence(entry, words, supportingFields)), reply, supportingFields };
           bestScore = score;
         }
       }
@@ -467,11 +542,14 @@
     return best;
   }
 
-  function metadataEvidence(entry, words, matchesWord = (terms, word) => terms.includes(word)) {
-    const direct = (entry.metadataFields ?? [])
+  function metadataEvidence(entry, words, supportingFields = []) {
+    const fields = entry.metadataFields ?? [];
+    const relevant = fields
       .filter(field => field.label !== 'Caption' || field.value !== entry.context?.note)
       .filter(field => words.some(word => matchesWord(searchWords(`${field.label} ${field.value}`), word)))
-      .slice(0, 3).map(field => `${field.label}: ${field.value}`).join(' · ');
+      .slice(0, 3);
+    const supporting = fields.filter(field => supportingFields.includes(field.label));
+    const direct = [...new Set([...relevant, ...supporting])].map(field => `${field.label}: ${field.value}`).join(' · ');
     const standalone = words.includes(standaloneVR) ? standalonePlatforms(entry) : [];
     const standaloneSource = entry.reference ? 'artwork documentation' : 'project commentary';
     return [standalone.length && `Work platforms: ${standalone.join(', ')}. The ${standaloneSource} documents work for a standalone VR headset.`,
@@ -640,9 +718,11 @@
         reference
       };
       const query = selection.get('query');
-      const words = query ? queryWords(query) : [];
+      const { words, exclusions } = query ? parseSearchQuery(query) : { words: [], exclusions: [] };
+      const supportingFields = exclusions.length ? selection.getAll('evidence').filter(label =>
+        exclusionFacets.some(group => group.includes(label))) : [];
       function showArrival(entry, jumpToImage) {
-        const evidence = words.length && metadataEvidence(entry, words);
+        const evidence = words.length && metadataEvidence(entry, words, supportingFields);
         const match = searchTopic(entry, evidence);
         match.reply = match.replies.find(reply => reply.id === selection.get('answer'));
         showMatch(match, query, false, jumpToImage);
@@ -679,6 +759,11 @@
       const query = searchInput.value.trim();
       if (!query) return;
       const request = ++searchRequest;
+      const conditions = parseSearchQuery(query);
+      if (conditions.ambiguousExclusion) {
+        searchStatus.textContent = 'Name what you want to find and state each exclusion separately.';
+        return;
+      }
       searchStatus.textContent = 'Finding a topic…';
       let topics;
       try {
@@ -694,9 +779,9 @@
           candidates.push({ ...artwork, url: topic.url, parent: topic.context });
         }
       }
-      const match = findTopic(query, candidates, isCurrent);
+      const match = findTopic(conditions, candidates, isCurrent);
       if (!match) {
-        searchStatus.textContent = 'No matching topic. Try a project name or a term like “lighting”.';
+        searchStatus.textContent = 'No documented match satisfies all of those conditions.';
         return;
       }
       const { entry, reply } = match;
@@ -705,6 +790,7 @@
       if (entry.reference) selection.set('artwork', entry.reference);
       if (reply) selection.set('answer', reply.id);
       if (entry.catalogueArtwork || entry.metadataFields?.length) selection.set('query', query);
+      for (const field of new Set(match.supportingFields)) selection.append('evidence', field);
       url.hash = selection.toString();
       if (url.pathname !== location.pathname) {
         location.assign(url.href);

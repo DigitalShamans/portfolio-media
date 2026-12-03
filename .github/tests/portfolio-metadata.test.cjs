@@ -166,17 +166,117 @@ test('ordinary production tool and work platform searches find published work in
     assert.match(standalone.context.note, /Work platforms: Meta Quest 3.*standalone VR headset/s);
     assert.doesNotMatch(standalone.context.note, /Platforms: PC VR/);
     assert.ok(standalone.context.note.startsWith(commentary['hb-egypt'][voice].note));
-    for (const query of ['Unity', 'Show me projects using Unity']) {
+    const unityQueries = ['Unity', 'Show me projects using Unity', 'Show me projects made in Unity',
+      'Show me projects created in Unity', 'Show me work built in Unity', 'Show me games developed with Unity'];
+    const unityDestinations = new Set();
+    for (const query of unityQueries) {
       const answer = match(query);
       assert.match(answer?.entry.url ?? '', /\/galleries\/hb-/, `${voice}: ${query}`);
       assert.match(answer.context.note, /Engine: Unity/);
       assert.equal(answer.entry.reference, undefined);
+      unityDestinations.add(answer.entry.url);
     }
+    assert.equal(unityDestinations.size, 1, voice);
     for (const query of ['Quest 3', 'Show me Quest 3 environments']) {
       const answer = match(query);
       assert.match(answer?.entry.url ?? '', /\/galleries\/hb-/, `${voice}: ${query}`);
       assert.match([answer.context.note, answer.reply?.answer].join('\n'), /Quest 3/i);
     }
+    assert.equal(match('Show me Quest 3 environments using Unreal'), undefined, voice);
+    assert.equal(match('Show me Unity environments with dinosaurs'), undefined, voice);
+    const nonUnity = match('Show me VR work without Unity');
+    assert.match(nonUnity.entry.url, new RegExp(`^${prefix}/galleries/`), voice);
+    assert.ok(nonUnity.entry.metadataFields.some(field => field.label === 'Engine' && !/Unity/i.test(field.value)));
+    assert.match(nonUnity.context.note, /Engine: [^\n]+/);
+    const scienceFiction = match('Show me science fiction, not fantasy');
+    assert.match(scienceFiction.entry.url, new RegExp(`^${prefix}/galleries/`), voice);
+    assert.doesNotMatch(scienceFiction.context.note, /\bFantasy\b/i);
+    assert.match(scienceFiction.context.note, /Science Fiction/i);
+  }
+});
+
+test('compound searches require matching technical evidence and subjects on the same entry', () => {
+  const findTopic = initializeSearch();
+  const field = (label, value) => ({ label, value });
+  const item = (title, metadataFields, note = '') => ({ title, metadataFields, context: { note }, url: `/${title}/` });
+  const unity = item('Arena', [field('Engine', 'Unity'), field('Work platforms', 'Meta Quest 3'), field('Tags', 'Environment')],
+    'We compared against a separate Unreal project.');
+  const release = item('Preview', [field('Engine', 'Unreal Engine 4'), field('Platforms', 'Meta Quest 3'), field('Tags', 'Environment')]);
+  const studio = item('Environment', [field('Engine', 'Unreal Engine 4, Example Engine 5'), field('Tags', 'Environment')]);
+  const request = 'Show me Quest 3 environments using Unreal';
+  const match = (query, entries) => findTopic(query, entries, () => false);
+  assert.equal(match(request, [unity, release, studio]), undefined);
+  const mixed = item('Combined overview', [field('Engine', 'Unity, Unreal Engine 4'),
+    field('Work platforms', 'Meta Quest 3'), field('Tags', 'Environment')]);
+  assert.equal(match(request, [unity, release, mixed]), undefined);
+  const verified = item('Documented scene', [field('Engine', 'Unreal Engine 4'), field('Work platforms', 'Meta Quest 3'), field('Tags', 'Environment')]);
+  assert.equal(match(request, [unity, release, verified]).entry, verified);
+  assert.equal(match('Show me Unity environments with dinosaurs', [unity]), undefined);
+  const dinosaur = { ...unity, metadataFields: [...unity.metadataFields, field('Tags', 'Dinosaurs')] };
+  assert.equal(match('Show me Unity environments with dinosaurs', [unity, dinosaur]).entry, dinosaur);
+  assert.equal(match('Unreal Engine 5 environments', [studio]), undefined);
+});
+
+test('exclusions require a documented alternative on the same facet and reject ambiguous syntax', () => {
+  const findTopic = initializeSearch();
+  const field = (label, value) => ({ label, value });
+  const item = (title, metadataFields) => ({ title, metadataFields, context: { note: 'Authored note.' }, url: `/${title}/` });
+  const unity = item('VR', [field('Engine', 'Unity'), field('Platforms', 'PC VR')]);
+  const noEngine = item('VR study', [field('Platforms', 'PC VR')]);
+  const documented = item('Known work', [field('Engine', 'Asura'), field('Platforms', 'PlayStation VR')]);
+  const query = 'Show me VR work without Unity';
+  const match = (request, entries) => findTopic(request, entries, () => false);
+  assert.equal(match(query, [unity, noEngine]), undefined);
+  assert.equal(match(query, [unity, noEngine, documented]).entry, documented);
+  assert.match(match('Show me VR work without using Unity', [unity, documented]).context.note, /Engine: Asura/);
+  assert.equal(match('Show me VR work without Unity or Asura', [unity, documented]), undefined);
+  assert.equal(match('Show me VR work without', [unity, documented]), undefined);
+  const unreal5 = item('UE5', [field('Engine', 'Unreal Engine 5'), field('Platforms', 'PC VR')]);
+  const unrealUnknown = item('Unversioned', [field('Engine', 'Unreal'), field('Platforms', 'PC VR')]);
+  const unreal4 = item('UE4', [field('Engine', 'Unreal Engine 4'), field('Platforms', 'PC VR')]);
+  assert.equal(match('Show me VR work without Unreal Engine 5', [unreal5, unrealUnknown]), undefined);
+  assert.equal(match('Show me VR work without Unreal Engine 5', [unreal5, unrealUnknown, unreal4]).entry, unreal4);
+
+  const mixed = item('Science Fiction Fantasy', [field('Themes', 'Science Fiction, Fantasy')]);
+  const sciFi = item('Space', [field('Themes', 'Science Fiction')]);
+  const noClassification = { ...noEngine, context: { note: 'Science fiction environment.' } };
+  const onlyStyle = { ...noClassification, metadataFields: [field('Art style', 'Stylised')] };
+  const sciFiQuery = 'Show me science fiction, not fantasy';
+  assert.equal(match(sciFiQuery, [mixed, noClassification, onlyStyle]), undefined);
+  assert.equal(match(sciFiQuery, [mixed, noClassification, onlyStyle, sciFi]).entry, sciFi);
+});
+
+test('GO reports unsupported conditions and navigates to the matching portfolio with supporting evidence', async () => {
+  for (const prefix of ['', '/artur']) {
+    const navigation = [];
+    const searchInput = {};
+    const searchStatus = {};
+    let submit;
+    const candidate = (key, engine) => ({ key, title: key, url: `${prefix}/galleries/${key}/`, context: { note: 'Authored work' },
+      metadataFields: [{ label: 'Engine', value: engine }, { label: 'Platforms', value: 'PC VR' }] });
+    runInNewContext([
+      commentaryScript.slice(commentaryScript.indexOf('  function dialogueTurns('), commentaryScript.indexOf('  function showTurn(')),
+      commentaryScript.slice(commentaryScript.indexOf('  const searchStopWords'), commentaryScript.indexOf('  function loadTopics')),
+      commentaryScript.slice(commentaryScript.indexOf("    searchForm.addEventListener('submit'"), commentaryScript.indexOf("    searchInput.addEventListener('input'")),
+    ].join('\n'), {
+      searchInput, searchStatus, searchRequest: 0, URL, URLSearchParams, isCurrent: () => false,
+      searchForm: { addEventListener(_type, handler) { submit = handler; } },
+      loadSearchIndex: async () => [candidate('unity-work', 'Unity'), candidate('asura-work', 'Asura')],
+      location: { pathname: `${prefix}/`, href: `${origin}${prefix}/`, assign: href => navigation.push(new URL(href)) },
+    });
+    const go = query => { searchInput.value = query; return submit({ preventDefault() {} }); };
+    await go('Show me VR work using Unity with dinosaurs');
+    assert.match(searchStatus.textContent, /No documented match/);
+    await go('Show me VR work without Unity or Asura');
+    assert.match(searchStatus.textContent, /state each exclusion separately/);
+    assert.deepEqual(navigation, []);
+    const valid = 'Show me VR work without Unity';
+    await go(valid);
+    assert.equal(navigation[0].pathname, `${prefix}/galleries/asura-work/`);
+    const selection = new URLSearchParams(navigation[0].hash.slice(1));
+    assert.equal(selection.get('show-work'), '1');
+    assert.equal(selection.get('query'), valid);
+    assert.equal(selection.get('evidence'), 'Engine');
   }
 });
 
