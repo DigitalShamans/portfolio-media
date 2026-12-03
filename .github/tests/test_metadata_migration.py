@@ -143,6 +143,15 @@ class PublicMetadataMigrationTest(unittest.TestCase):
         self.assertIn('not eligible for public enrichment: responsibilities', result.stderr)
         self.assertFalse((self.root / 'artworks.json').exists())
         self.assertIsInstance(self.read_json('galleries/one/gallery.json'), list)
+
+        reviewed = self.write_json('review.json', {'artworks': {ARTWORK_ID: {
+            'notes': {'value': 'Retired fixture note', 'source': 'record'},
+        }}})
+        result = self.run_migration('--write', '--reviewed', str(reviewed))
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('not eligible for public enrichment: notes', result.stderr)
+        self.assertFalse((self.root / 'artworks.json').exists())
+
         self.write_json('_data/public-gallery-originals.json', {'galleries': {}})
         result = self.run_migration('--write')
         self.assertNotEqual(result.returncode, 0)

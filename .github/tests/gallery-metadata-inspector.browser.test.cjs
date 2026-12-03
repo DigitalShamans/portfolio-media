@@ -20,7 +20,7 @@ const comparisonId = 'baf32eab-f45f-4052-9192-511c31896099';
 const previewUrl = 'https://assets.example.test/gallery/originals/preview-with-a-long-filename-used-by-the-artwork-metadata-card.webp?variant=01&revision=abc123#image';
 const artworkFieldLabels = [
   'Title', 'Project', 'Engine', 'Platforms', 'Art style',
-  'Description', 'Caption', 'Notes', 'Themes', 'Tags', 'Responsibilities', 'Contributors', 'Project links', 'Width', 'Height', 'Image Versions',
+  'Description', 'Caption', 'Themes', 'Tags', 'Responsibilities', 'Contributors', 'Project links', 'Width', 'Height', 'Image Versions',
 ];
 const emptyArtworkFields = Object.fromEntries(artworkFieldLabels.map(label => [label, 'Not set']));
 const catalogue = {
@@ -36,7 +36,7 @@ const catalogue = {
       platformEvidence: { roles: { 'Oculus VR': ['release'], 'Meta Quest 3': ['work'] } },
       description: '<b>Read as text</b>',
       caption: 'An annotated colour study.',
-      notes: 'Public production context.',
+      notes: 'Retired note text.',
       width: 96,
       height: 64,
       artStyle: 'Painterly',
@@ -52,8 +52,12 @@ const catalogue = {
       fieldOrigins: {
         media: { source: 'derived' },
         title: { source: 'record', reference: 'https://archive.example.test/provenance' },
+        notes: { source: 'manual', reference: 'https://archive.example.test/retired-note-source' },
       },
-      proposals: { description: { source: 'visual', value: 'Unconfirmed draft description' } },
+      proposals: {
+        description: { source: 'visual', value: 'Unconfirmed draft description' },
+        notes: { source: 'record', value: 'Retired note proposal.' },
+      },
     },
   },
 };
@@ -178,7 +182,6 @@ async function assertRecord(panel, id, filename) {
     assert.equal(metadata.Platforms, 'Oculus VR, Meta Quest 3, PC VR');
     assert.equal(metadata.Description, expected.description);
     assert.equal(metadata.Caption, expected.caption);
-    assert.equal(metadata.Notes, expected.notes);
     assert.equal(await record.locator('b').count(), 0, 'metadata is displayed as text');
     assert.equal(metadata['Art style'], 'Painterly');
     assert.equal(metadata.Themes, 'Winter, Coastal settlement');
@@ -306,6 +309,7 @@ test('technical groups can be expanded while Ctrl and Shift are held', async t =
   assert.match(await bookkeeping.innerText(), /Meta Quest 3\s+work/i);
   await bookkeeping.getByText('1 field', { exact: true }).click();
   assert.match(await bookkeeping.innerText(), /Unconfirmed draft description/);
+  assert.doesNotMatch(await panel.textContent(), /retired.note/i);
 
   await page.locator('#open-viewer').hover();
   await panel.waitFor({ state: 'hidden' });

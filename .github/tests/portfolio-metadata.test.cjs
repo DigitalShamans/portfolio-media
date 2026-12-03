@@ -334,9 +334,12 @@ test('one artwork has the same project facts and search evidence in every galler
   assert.deepEqual(asObject(first.metadataFields), asObject(second.metadataFields));
   for (const artwork of [first, second]) {
     const match = input => findTopic(input, [artwork], () => false);
-    assert.match(match('Harbour Project Asura architecture').context.note, /Project: Harbour Project · Engine: Asura/);
+    const result = match('Harbour Project Asura architecture');
+    assert.match(result.context.note, /Project: Harbour Project · Engine: Asura/);
+    assert.doesNotMatch(result.context.note, /Original lighting pass|Notes:/);
+    assert.ok(!result.entry.metadataFields.some(field => field.label === 'Notes'));
     assert.equal(match('Courtyard').context.note, record.caption);
-    assert.match(match('original lighting pass').context.note, /Notes: Original lighting pass/);
+    assert.equal(match('original lighting pass'), undefined);
     assert.match(match('Xbox').context.note, /Platforms: PC, Xbox/);
     assert.match(match('Show me artwork targeting Xbox').context.note, /Platforms: Xbox/);
     assert.equal(match('industrial architecture using Unity'), undefined);
@@ -388,8 +391,8 @@ test('standalone artwork evidence requires a current work role and displays one 
   const findTopic = initializeSearch();
   const document = GalleryData.parseDocument(JSON.stringify({ ...album, workPlatforms: ['Meta Quest 3'] }));
   const description = 'We built this scene for a standalone VR headset. We profiled the build on Meta Quest 3.';
-  const match = (platforms, roles) => {
-    const catalogue = { [artworkId]: { description, platforms, platformEvidence: { roles } } };
+  const match = (platforms, roles, text = { description }) => {
+    const catalogue = { [artworkId]: { ...text, platforms, platformEvidence: { roles } } };
     const gallery = PortfolioMetadata.addGalleryMetadata(topic, document, catalogue);
     return findTopic('Show me standalone VR work', gallery.artworks, () => false);
   };
@@ -399,6 +402,25 @@ test('standalone artwork evidence requires a current work role and displays one 
   assert.equal(match(['Meta Quest 3'], { 'Meta Quest 3': ['release'] }), undefined);
   assert.equal(match(['Meta Quest 3'], {}), undefined);
   assert.equal(match(['Windows'], { 'Meta Quest 3': ['work'] }), undefined);
+  assert.equal(match(['Meta Quest 3'], { 'Meta Quest 3': ['work'] }, { notes: description }), undefined);
+  assert.ok(match(['Meta Quest 3'], { 'Meta Quest 3': ['work'] }, { description: 'Indoor scene.', caption: description }));
+});
+
+test('Assistant projection never reads retired notes and preserves description, caption and authored gallery text', () => {
+  const { GalleryData, PortfolioMetadata } = initialize();
+  const findTopic = initializeSearch();
+  const document = GalleryData.parseDocument(JSON.stringify(album));
+  const gallery = PortfolioMetadata.addGalleryMetadata({ ...topic, context: { note: 'Authored gallery commentary about masonry.' } },
+    document, { [artworkId]: {
+      description: 'Ceramic tile study.', caption: 'Backlit stained glass.',
+      get notes() { throw new Error('Public Notes were read.'); },
+    } });
+  const [artwork] = gallery.artworks;
+  const match = (query, entries) => findTopic(query, entries, () => false);
+  assert.equal(match('masonry', [gallery]).context.note, 'Authored gallery commentary about masonry.');
+  assert.equal(match('masonry', [artwork]), undefined);
+  assert.equal(match('Ceramic tile', [artwork]).context.note, 'Ceramic tile study.');
+  assert.match(match('stained glass', [artwork]).context.note, /Ceramic tile study\.[\s\S]*Caption: Backlit stained glass\./);
 });
 
 test('artwork responsibilities are authored separately from contributors', () => {

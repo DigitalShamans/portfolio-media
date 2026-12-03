@@ -13,7 +13,7 @@ const PortfolioMetadata = (() => {
   ];
   const artworkFieldLabels = [
     ['project', 'Project'], ...fieldLabels.filter(([key]) => key !== 'workPlatforms'),
-    ['caption', 'Caption'], ['notes', 'Notes'],
+    ['caption', 'Caption'],
   ];
 
   function publicUrl(url) {
@@ -116,8 +116,8 @@ const PortfolioMetadata = (() => {
     return '';
   }
 
-  function metadataFields(record, labels = fieldLabels) {
-    return labels.map(([key, label]) => ({ label, value: fieldText(record?.[key]) }))
+  function metadataFields(record, labels = fieldLabels, overrides = {}) {
+    return labels.map(([key, label]) => ({ label, value: fieldText(overrides[key] ?? record?.[key]) }))
       .filter(field => field.value);
   }
 
@@ -196,7 +196,7 @@ const PortfolioMetadata = (() => {
           description: description ?? '',
           context: { ...context, label: title, note: description ?? `An artwork in ${topic.title}.` },
           artworkEvidence: [title, description].filter(Boolean).join(' '),
-          metadataFields: metadataFields({ ...record, platforms: artworkPlatforms.values }, artworkFieldLabels),
+          metadataFields: metadataFields(record, artworkFieldLabels, { platforms: artworkPlatforms.values }),
           artworkPlatforms, catalogueArtwork: true,
         });
       }

@@ -45,6 +45,10 @@ function readArtworkCatalogue() {
     if (!GalleryData.isArtworkId(id) || !record || typeof record !== 'object' || Array.isArray(record)) {
       throw new Error(`Invalid public artwork record: ${id}.`);
     }
+    if ([record, record.fieldOrigins ?? {}, record.proposals ?? {}].some(fields =>
+      ['notes', 'publicNotes', 'privateNotes'].some(field => Object.hasOwn(fields, field)))) {
+      throw new Error(`Artwork ${id} has a retired notes field in the public catalogue.`);
+    }
     for (const field of ['title', 'description']) {
       if (record[field] != null && typeof record[field] !== 'string') {
         throw new Error(`Artwork ${id} has a non-text ${field}.`);

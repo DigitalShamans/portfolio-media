@@ -451,7 +451,7 @@
       entry.metadataFields?.find(field => field.label === 'Work platforms')?.value.split(',').map(value => value.trim()) ?? [];
     if (!workPlatforms.length) return [];
     const textSources = entry.reference
-      ? [entry.artworkEvidence ?? '', ...(entry.metadataFields ?? []).filter(field => /^(?:Caption|Notes)$/.test(field.label)).map(field => field.value)]
+      ? [entry.artworkEvidence ?? '', entry.metadataFields?.find(field => field.label === 'Caption')?.value ?? '']
       : entry.authoredGalleryEvidence ?? [];
     const evidence = textSources.filter(text => text.split(/(?<=[.!?])\s+/).some(sentence => {
       const match = standaloneWording.exec(sentence);

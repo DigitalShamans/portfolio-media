@@ -34,7 +34,7 @@ Review sources are `record`, `visual` and `derived`. Existing values and manual 
 
 Use the gallery's `platforms` for documented project release platforms and `workPlatforms` for platforms specifically targeted by the portfolio work. Record a gallery-specific source before adding a work platform. The Hard Bullet PC VR and standalone releases are documented on [Steam](https://store.steampowered.com/app/1294760/Hard_Bullet/) and the [Meta Store](https://www.meta.com/experiences/hard-bullet/8116626111777808/).
 
-For artwork enrichment, use the permanent artwork UUID and a source that identifies that artwork. `project`, `engine`, `artStyle`, `description`, `caption` and `notes` are text. `platforms` is a single term list. The artwork owner can enter contributions in the editors' **Responsibilities** field. Include only public notes in a reviewed input.
+For artwork enrichment, use the permanent artwork UUID and a source that identifies that artwork. `project`, `engine`, `artStyle`, `description` and `caption` are text. `platforms` is a single term list. The artwork owner can enter contributions in the editors' **Responsibilities** field. The artwork **Notes** field belongs to the local Artwork Manager catalogue.
 
 Run `python .github/scripts/metadata/migrate_artwork_platforms.py artworks.json` to preview consolidation of legacy artwork platform lists. Add `--write` to apply the checked changes. The command keeps platform evidence with the same artwork UUID and leaves gallery files alone.
 
