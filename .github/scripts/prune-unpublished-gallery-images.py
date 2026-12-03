@@ -71,6 +71,7 @@ def main():
     remote_originals = delivery['revision'] is not None
     site_previews = delivery.get('public_mode') == 'site-previews'
     local_galleries = delivery.get('local_galleries', {})
+    site_original_galleries = set(delivery.get('site_original_galleries', []))
     required = set()
     migrated = set()
     manifests = sorted((site / 'galleries').glob('*/gallery.json'))
@@ -84,7 +85,6 @@ def main():
     for manifest in manifests:
         local_images = manifest.parent.name in local_galleries
         entries = json.loads(manifest.read_text(encoding='utf-8-sig'))
-        compare_formats = isinstance(entries, dict) and entries.get('comparePreviewFormats') is True
         if isinstance(entries, dict):
             entries = entries.get('items')
         if not isinstance(entries, list) or not entries:
@@ -109,11 +109,12 @@ def main():
                     paths = (preview,)
                 else:
                     paths = (original, preview)
-                if compare_formats:
-                    paths += (preview.with_suffix('.avif'),)
-                    jpeg = preview.with_suffix('.jpg')
-                    if jpeg.is_file():
-                        paths += (jpeg,)
+                if not local_images:
+                    avif = preview.with_suffix('.avif')
+                    if avif.is_file():
+                        paths += (avif,)
+                    if manifest.parent.name in site_original_galleries:
+                        paths += (manifest.parent / '4k' / name,)
                 for path in paths:
                     path = path.resolve(strict=True)
                     if not path.is_relative_to(site) or not path.is_file():

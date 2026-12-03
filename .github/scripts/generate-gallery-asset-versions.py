@@ -47,6 +47,7 @@ def gallery_versions(tracked, webps, releases):
     delivery = json.loads((ROOT / '_data/gallery_delivery.json').read_text(encoding='utf-8'))
     local_galleries = delivery.get('local_galleries', {})
     site_previews = delivery.get('public_mode') == 'site-previews'
+    site_original_galleries = set(delivery.get('site_original_galleries', []))
     versions = {}
     for path in tracked:
         if len(path.parts) != 3 or path.name != 'gallery.json':
@@ -67,9 +68,6 @@ def gallery_versions(tracked, webps, releases):
                     files[embed['file']] = tracked[path.parent / embed['file']]
         document = json.loads(payload.decode('utf-8-sig'))
         entries = manifest_items(document)
-        compare_formats = isinstance(document, dict) and document.get('comparePreviewFormats') is True
-        if compare_formats:
-            files['comparePreviewFormats'] = True
         if isinstance(document, dict):
             files['presentation'] = {'title': document['title'], 'description': document.get('description') or ''}
         folder = path.parent.name
@@ -96,7 +94,10 @@ def gallery_versions(tracked, webps, releases):
                     continue
                 preview = path.parent / '1440p' / PurePosixPath(name).with_suffix('.webp').name
                 images[name] = {'preview': asset_url(preview, webps[f'/{preview}'])}
-                if not site_previews:
+                if folder in site_original_galleries:
+                    original = path.parent / '4k' / name
+                    images[name]['original'] = asset_url(original, tracked[original])
+                elif not site_previews:
                     name_url = quote(name, safe="~!*'()")
                     if not delivery['revision']:
                         original = asset_url(path.parent / name, tracked[path.parent / name])
@@ -105,12 +106,9 @@ def gallery_versions(tracked, webps, releases):
                     else:
                         original = f"{delivery['service_origin']}/public-media/{revision}/{folder}/{name_url}"
                     images[name]['original'] = original
-                if compare_formats:
-                    avif = preview.with_suffix('.avif')
+                avif = preview.with_suffix('.avif')
+                if avif in tracked:
                     images[name]['avif'] = asset_url(avif, tracked[avif])
-                    jpeg = preview.with_suffix('.jpg')
-                    if jpeg in tracked:
-                        images[name]['jpeg'] = asset_url(jpeg, tracked[jpeg])
         versions[folder] = files
     return versions
 
