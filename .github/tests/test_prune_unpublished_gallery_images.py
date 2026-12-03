@@ -76,19 +76,26 @@ class PublicationCleanupTests(unittest.TestCase):
         self.assertFalse((self.gallery / 'Omitted.jpg').exists())
         self.assertTrue((self.gallery / '1440p' / 'Final.webp').exists())
 
-    def test_preview_format_comparison_retains_only_selected_formats(self):
-        self.media_config.write_text(json.dumps({'revision': 'a' * 40}), encoding='utf-8')
+    def test_site_desktop_original_keeps_avif_and_webp_but_discards_temporary_jpgs(self):
+        self.media_config.write_text(json.dumps({
+            'revision': 'a' * 40, 'public_mode': 'site-previews', 'site_original_galleries': ['example'],
+        }), encoding='utf-8')
+        (self.site / 'artworks.json').write_text('{"artworks": {}}', encoding='utf-8')
         (self.gallery / 'gallery.json').write_text(json.dumps({
-            'schemaVersion': 1, 'comparePreviewFormats': True, 'items': [{'image': 'Final.jpg'}],
+            'schemaVersion': 1, 'items': [{'image': 'Final.jpg'}],
         }), encoding='utf-8')
         selected = self.image('1440p/Final.avif')
         comparison_jpg = self.image('1440p/Final.jpg')
+        original = self.image('4k/Final.jpg')
+        extra_original = self.image('4k/Omitted.jpg')
         omitted = self.image('1440p/Omitted.avif')
         omitted_jpg = self.image('1440p/Omitted.jpg')
         result = self.run_cleanup()
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertTrue(selected.exists())
-        self.assertTrue(comparison_jpg.exists())
+        self.assertFalse(comparison_jpg.exists())
+        self.assertTrue(original.exists())
+        self.assertFalse(extra_original.exists())
         self.assertTrue((self.gallery / '1440p' / 'Final.webp').exists())
         self.assertFalse(omitted.exists())
         self.assertFalse(omitted_jpg.exists())

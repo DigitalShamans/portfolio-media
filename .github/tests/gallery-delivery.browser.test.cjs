@@ -16,8 +16,7 @@ assert.ok(['chromium', 'webkit'].includes(browserEngine), 'Unsupported gallery t
 const root = resolve(__dirname, '../..');
 const read = path => readFileSync(resolve(root, path), 'utf8');
 const galleryLayout = read('_layouts/gallery.html');
-const responsiveFallback = galleryLayout.match(/<a class="shot" data-gallery-fallback[^>]*>\s*<picture>\s*<source media=[\s\S]*?<\/a>/)[0];
-const formatFallback = galleryLayout.match(/<a class="shot" data-gallery-fallback[^>]*>\s*<picture>\s*<source type="image\/avif"[\s\S]*?<\/a>/)[0];
+const responsiveFallback = galleryLayout.match(/<a class="shot" data-gallery-fallback[^>]*>\s*<picture>[\s\S]*?<\/a>/)[0];
 const lockedLayout = read('_layouts/locked-gallery.html');
 const mapLayout = read('_layouts/gallery-map.html');
 const backToTop = read('_includes/gallery-back-to-top.html');
@@ -111,7 +110,8 @@ function pageHtml(path, { embeds, assetVersions = {}, map = false, diagnostics =
       .replace('{{ site.data.gallery_delivery.service_origin | jsonify }}', JSON.stringify(media))
     : `<div class="gallery-content"><header class="intro"><h1>Hard Bullet - Egypt</h1></header>
         <p id="gallery-status" hidden></p>
-        <section class="gallery" data-grouped-image-scroll${embeds ? ' data-gallery-embeds="gallery-embeds.json"' : ''}>${(assetVersions.comparePreviewFormats ? formatFallback : responsiveFallback)
+        <section class="gallery" data-grouped-image-scroll${embeds ? ' data-gallery-embeds="gallery-embeds.json"' : ''}>${responsiveFallback
+          .replace(/{% if first_image\.(original|avif) %}([\s\S]*?){% endif %}/g, (_, field, markup) => first[field] ? markup : '')
           .replace('{{ first_image.name | escape }}', firstName)
           .replace('{{ first_image.avif | relative_url | escape }}', first.avif ?? '')
           .replaceAll('{{ preview }}', first.preview.replaceAll('&', '&amp;'))
@@ -419,160 +419,57 @@ test('inspector follows each true gallery comparison and closes without exiting 
   assert.deepEqual(errors, []);
 });
 
-test('Sniper Elite 4 inspector keeps the artwork UUID when its delivery format changes', async t => {
-  const route = '/galleries/sniper-elite-4/';
-  const { items } = JSON.parse(read(`${route.slice(1)}gallery.json`));
-  const entry = items.find(row => row.artworkIds?.length === 1 && !row.compare && !row.additionalImages);
-  assert.ok(entry, 'Sniper Elite 4 has an artwork with interchangeable delivery formats');
-  const [id] = entry.artworkIds;
-  const name = entry.image.slice(0, entry.image.lastIndexOf('.'));
-  const directory = portfolio + route + '1440p/' + name;
-  const formats = { WebP: directory + '.webp', JPG: directory + '.jpg', AVIF: directory + '.avif' };
-  const title = 'The same Sniper Elite 4 artwork';
-  const { page, errors } = await openPage(t, {
-    route, width: 1440, galleryEntries: [entry], artworkRecords: { [id]: { title } },
-    assetVersions: { comparePreviewFormats: true, images: { [entry.image]: {
-      preview: formats.WebP, avif: formats.AVIF, jpeg: formats.JPG, original: originals(name),
-    }}},
-  });
-  const controls = page.locator('.gallery').getByRole('group', { name: 'Preview format' });
-  await controls.waitFor({ state: 'visible' });
-  const available = await controls.getByRole('button').allTextContents();
-  assert.ok(available.includes('WebP') && available.includes('JPG'));
-  if (!available.includes('AVIF')) t.diagnostic('Native AVIF decoding is unavailable in this browser.');
-  const shot = page.locator('.gallery .shot');
-  for (const [index, format] of available.entries()) {
-    await controls.getByRole('button', { name: `Show ${format}` }).press('Enter');
-    await displayed(page, index === 0 ? '.shot-primary' : '.shot-comparison.is-visible', formats[format]);
-    await releaseInspector(page, await inspectArtwork(page, shot, id, entry.image, title));
-  }
-  await shot.press('Enter');
-  await page.waitForFunction(() => document.fullscreenElement?.id === 'viewer-frame');
-  const viewer = page.locator('#viewer');
-  const original = viewer.locator('#original');
-  for (const format of [...available].reverse()) {
-    await viewer.getByRole('button', { name: `Show ${format}` }).press('Enter');
-    await displayed(page, '#original', formats[format]);
-    await releaseInspector(page, await inspectArtwork(page, original, id, entry.image, title));
-  }
-  assert.equal(await shot.count(), 1);
-  assert.equal(await page.evaluate(() => document.fullscreenElement?.id), 'viewer-frame');
-  assert.deepEqual(errors, []);
-});
+const sniperGallery = '/galleries/sniper-elite-4/';
+const sniperEntry = JSON.parse(read(sniperGallery.slice(1) + 'gallery.json')).items[0];
+const sniperPreview = portfolio + sniperGallery + '1440p/' + sniperEntry.image.replace(/\.jpg$/, '');
+const sniperFormats = {
+  original: portfolio + sniperGallery + '4k/' + sniperEntry.image,
+  preview: sniperPreview + '.webp',
+  avif: sniperPreview + '.avif',
+};
 
-test('AVIF and WebP share one shot and stay comparable in fullscreen when supported', async t => {
-  const firstAvif = portfolio + gallery + '1440p/First.avif';
-  const firstWebp = preview('First');
-  const galleryEntries = [{ image: 'First.jpg', artworkIds: ['e9b5334d-766a-4f2e-9166-789d043cccbb'] }];
-  const { page, requests, errors } = await openPage(t, {
-    galleryEntries,
-    assetVersions: {
-      comparePreviewFormats: true,
-      images: { 'First.jpg': { preview: firstWebp, avif: firstAvif, original: originals('First') } }
-    }
-  });
-  const decoderAvailable = await page.evaluate(async url => {
-    const image = new Image();
-    image.src = url;
-    try {
-      await image.decode();
-      return image.naturalWidth > 0;
-    } catch {
-      return false;
-    }
-  }, firstAvif);
-  if (!decoderAvailable) {
-    await displayed(page, '.shot-primary', firstWebp);
-    assert.equal(await page.getByRole('group', { name: 'Preview format' }).count(), 0);
-    t.diagnostic('This browser build does not decode AVIF. The actual decoder failure uses WebP.');
-    return;
-  }
-  await displayed(page, '.shot-primary', firstAvif);
-  const shot = page.locator('.gallery .shot');
-  const controls = page.locator('.gallery').getByRole('group', { name: 'Preview format' });
-  await controls.getByRole('button', { name: 'Show WebP' }).click();
-  await displayed(page, '.shot-comparison.is-visible', firstWebp);
-  await shot.click({ position: { x: 30, y: 30 } });
-  await displayed(page, '#original', firstWebp);
-  const viewer = page.locator('#viewer');
-  await viewer.getByRole('button', { name: 'Show AVIF' }).click();
-  await displayed(page, '#original', firstAvif);
-  assert.equal(await shot.count(), 1);
-  assert.equal(requests.includes(originals('First')), false);
-  assert.deepEqual(errors, []);
-});
-
-for (const missing of ['decoder', 'image']) {
-  test('AVIF falls back to WebP when the ' + missing + ' is unavailable', async t => {
-    const firstAvif = portfolio + gallery + '1440p/First.avif';
-    const firstWebp = preview('First');
+for (const { label, width, chosen, reject } of [
+  { label: '4K desktop', width: 3840, chosen: 'original' },
+  { label: 'narrow desktop', width: 1400, chosen: 'avif' },
+  { label: 'AVIF unavailable', width: 1400, chosen: 'preview', reject: 'decoder' },
+  { label: 'AVIF damaged', width: 1400, chosen: 'preview', reject: 'avif' },
+  { label: '4K JPG unavailable', width: 3840, chosen: 'preview', reject: 'original' },
+]) {
+  test('Sniper Elite 4 uses one rendition on ' + label, async t => {
+    const [id] = sniperEntry.artworkIds;
+    const title = 'The same Sniper Elite 4 artwork';
     const { page, requests, errors } = await openPage(t, {
-      galleryEntries: [{ image: 'First.jpg' }],
-      assetVersions: {
-        comparePreviewFormats: true,
-        images: { 'First.jpg': { preview: firstWebp, avif: firstAvif, original: originals('First') } }
-      },
-      pageHeaders: missing === 'decoder' ? { 'Content-Security-Policy': "img-src 'self'" } : undefined,
+      route: sniperGallery,
+      width,
+      galleryEntries: [sniperEntry],
+      artworkRecords: { [id]: { title } },
+      assetVersions: { images: { [sniperEntry.image]: sniperFormats } },
+      pageHeaders: reject === 'decoder' ? { 'Content-Security-Policy': "img-src 'self'" } : undefined,
       intercept(request, url) {
-        if (missing !== 'image' || url.href !== firstAvif) return false;
-        request.fulfill({ status: 404 });
+        if (url.href !== sniperFormats[reject]) return false;
+        request.fulfill({ status: 503 });
         return true;
-      }
-    });
-    await displayed(page, '.shot-primary', firstWebp);
-    await page.locator('.gallery .shot').click();
-    await displayed(page, '#original', firstWebp);
-    assert.equal(await page.getByRole('group', { name: 'Preview format' }).count(), 0);
-    assert.equal(requests.includes(originals('First')), false);
-    assert.deepEqual(errors, []);
-  });
-}
-
-for (const avifState of ['available', 'unsupported', 'damaged']) {
-  test(`JPG stays selectable on the same artwork with AVIF ${avifState}`, async t => {
-    const firstAvif = portfolio + gallery + '1440p/First.avif';
-    const firstJpg = portfolio + gallery + '1440p/First.jpg';
-    const firstWebp = preview('First');
-    const { page, requests, errors } = await openPage(t, {
-      galleryEntries: [{ image: 'First.jpg', artworkIds: ['e9b5334d-766a-4f2e-9166-789d043cccbb'] }],
-      assetVersions: {
-        comparePreviewFormats: true,
-        images: { 'First.jpg': { preview: firstWebp, avif: firstAvif, jpeg: firstJpg, original: originals('First') } },
       },
-      pageHeaders: avifState === 'unsupported' ? { 'Content-Security-Policy': "img-src 'self'" } : undefined,
-      intercept(request, url) {
-        if (avifState !== 'damaged' || url.href !== firstAvif) return false;
-        request.fulfill({ contentType: 'image/avif', body: 'Damaged AVIF fixture' });
-        return true;
-      }
     });
-    const avifAvailable = avifState === 'available' && await page.evaluate(async url => {
-      const image = new Image();
-      image.src = url;
-      return image.decode().then(() => true, () => false);
-    }, firstAvif);
-    await displayed(page, '.shot-primary', avifAvailable ? firstAvif : firstWebp);
-    const controls = page.locator('.gallery').getByRole('group', { name: 'Preview format' });
-    assert.deepEqual(await controls.getByRole('button').allTextContents(),
-      avifAvailable ? ['AVIF', 'WebP', 'JPG'] : ['WebP', 'JPG']);
-    assert.equal(requests.includes(firstJpg), false);
-    await controls.getByRole('button', { name: 'Show JPG' }).press('Enter');
-    await displayed(page, '.shot-comparison.is-visible', firstJpg);
-
+    let expected = sniperFormats[chosen];
+    if (chosen === 'avif') {
+      const supported = await page.evaluate(async url => {
+        const image = new Image();
+        image.src = url;
+        return image.decode().then(() => true, () => false);
+      }, expected);
+      if (!supported) expected = sniperFormats.preview;
+    }
+    await displayed(page, '.shot-primary', expected);
     const shot = page.locator('.gallery .shot');
     assert.equal(await shot.count(), 1);
-    await shot.click({ position: { x: 30, y: 30 } });
-    await displayed(page, '#original', firstJpg);
-    const viewer = page.locator('#viewer');
-    await viewer.getByRole('button', { name: 'Show WebP' }).press('Enter');
-    await displayed(page, '#original', firstWebp);
-    if (avifAvailable) {
-      await viewer.getByRole('button', { name: 'Show AVIF' }).press('Enter');
-      await displayed(page, '#original', firstAvif);
-    }
-    await viewer.getByRole('button', { name: 'Show JPG' }).press('Enter');
-    await displayed(page, '#original', firstJpg);
-    assert.equal(requests.includes(originals('First')), false);
+    assert.equal(await page.locator('.comparison-indicator').count(), 0);
+    if (!reject) await releaseInspector(page, await inspectArtwork(page, shot, id, sniperEntry.image, title));
+    await shot.press('Enter');
+    await displayed(page, '#original', expected);
+    assert.equal(await page.locator('.comparison-indicator').count(), 0);
+    if (width === 3840) assert.ok(!requests.includes(sniperFormats.avif));
+    else assert.ok(!requests.includes(sniperFormats.original));
     assert.deepEqual(errors, []);
   });
 }
