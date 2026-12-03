@@ -105,6 +105,9 @@ def gallery_versions(tracked, webps, releases):
                 if compare_formats:
                     avif = preview.with_suffix('.avif')
                     images[name]['avif'] = asset_url(avif, tracked[avif])
+                    jpeg = preview.with_suffix('.jpg')
+                    if jpeg in tracked:
+                        images[name]['jpeg'] = asset_url(jpeg, tracked[jpeg])
         versions[folder] = files
     return versions
 

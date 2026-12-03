@@ -880,7 +880,7 @@ function showImage(index, variant) {
   const shot = shots[index];
   const initialVariant = variant ?? shot.comparison?.visibleVariant ?? 0;
   const { image, sources } = shot;
-  const comparing = Boolean(shot.comparison && !shot.comparisonUnavailable);
+  const comparing = sources.length > 1;
   const primary = prioritizeShot(shot);
   const request = ++viewerRequest;
   // An arrow can change images before the remaining pinch fingers are lifted.
@@ -1008,9 +1008,10 @@ function updateComparison() {
 }
 
 function selectViewerComparison(index) {
+  const shot = shots[current];
+  if (!shot.sources[index]) return;
   if (index !== comparisonIndex) viewerOriginalRequest = undefined;
   comparisonIndex = index;
-  const shot = shots[current];
   shot.comparison.select(index);
   updateComparison();
   if (shot.fullscreenOriginal || GalleryResolution.current() === '4k') {
@@ -1143,17 +1144,18 @@ function createComparisonIndicator(sources, select, initialVariant = 0) {
   indicator.setAttribute('aria-label', labeled ? 'Preview format' : 'Comparison images');
   const count = sources.length;
   for (let index = 0; index < count; index++) {
+    const source = sources[index];
     const button = document.createElement('button');
     button.type = 'button';
     if (labeled) {
-      const format = sources[index].format;
+      const { format } = source;
       button.textContent = format;
       button.setAttribute('aria-label', 'Show ' + format);
     } else {
       button.setAttribute('aria-label', 'Show variant ' + (index + 1) + ' of ' + count);
     }
     button.setAttribute('aria-pressed', 'false');
-    button.addEventListener('click', () => select(index));
+    button.addEventListener('click', () => select(sources.indexOf(source)));
     indicator.append(button);
   }
   setActiveSegment(indicator, initialVariant);
@@ -1169,14 +1171,14 @@ function setupGalleryComparison(entry, link, sources, shotIndex, useOriginal) {
   let requested = 0;
   let displayed = 0;
   let enabled = true;
-  const alternates = [];
+  const alternates = new Map();
   const loadingAlternates = new Set();
   const indicator = createComparisonIndicator(sources, select);
   entry.append(indicator);
 
   function show(index) {
-    alternates[displayed]?.classList.remove('is-visible');
-    alternates[index]?.classList.add('is-visible');
+    alternates.get(sources[displayed])?.classList.remove('is-visible');
+    alternates.get(sources[index])?.classList.add('is-visible');
     displayed = index;
     setActiveSegment(indicator, index);
     link.dispatchEvent(new Event('gallery-artworkchange', { bubbles: true }));
@@ -1184,12 +1186,13 @@ function setupGalleryComparison(entry, link, sources, shotIndex, useOriginal) {
 
   // The tile and fullscreen viewer share each alternate image and its in-flight request.
   function getImage(index, priority) {
-    const existing = alternates[index];
+    const source = sources[index];
+    const existing = alternates.get(source);
     if (!priority) return existing;
     if (existing) {
       // A failed preload gets one new attempt when the viewer requests it.
       const retryPreload = priority === 'high' && existing.fetchPriority === 'low' &&
-        !loadingAlternates.has(index) && !existing.naturalWidth;
+        !loadingAlternates.has(source) && !existing.naturalWidth;
       if (!retryPreload) {
         if (priority === 'high') existing.fetchPriority = priority;
         return existing;
@@ -1201,27 +1204,26 @@ function setupGalleryComparison(entry, link, sources, shotIndex, useOriginal) {
     alternate.alt = '';
     alternate.setAttribute('aria-hidden', 'true');
     alternate.draggable = false;
-    alternates[index] = alternate;
+    alternates.set(source, alternate);
 
-    const source = sources[index];
     link.append(alternate);
-    loadingAlternates.add(index);
+    loadingAlternates.add(source);
     void loadImage(alternate, source).then(loaded => {
-      loadingAlternates.delete(index);
+      loadingAlternates.delete(source);
       if (loaded) {
-        if (requested === index) show(index);
+        if (requested > 0 && sources[requested] === source) show(requested);
       } else {
         // Keep an exhausted 4K/WebP pair from restarting on every hover or toggle.
-        if (!source.fallbackUrl && alternate.fetchPriority === 'high') delete alternates[index];
+        if (!source.fallbackUrl && alternate.fetchPriority === 'high') alternates.delete(source);
         alternate.remove();
       }
-      if (shots[current]?.link === link && comparisonIndex === index) updateComparison();
+      if (shots[current]?.link === link && sources[comparisonIndex] === source) updateComparison();
     });
     return alternate;
   }
 
   function select(index) {
-    if (!enabled) return;
+    if (!enabled || !sources[index]) return;
     requested = index;
     if (index === 0) {
       const shot = shots[shotIndex];
@@ -1249,16 +1251,25 @@ function setupGalleryComparison(entry, link, sources, shotIndex, useOriginal) {
     getImage,
     preload() {
       if (useOriginal || !enabled) return;
-      for (let index = 1; index < sources.length; index++) getImage(index, 'low');
+      for (let index = 1; index < sources.length; index++) {
+        if (sources[index].format !== 'JPG') getImage(index, 'low');
+      }
     },
-    disable() {
-      enabled = false;
-      requested = 0;
-      if (displayed !== 0) show(0);
-      indicator.hidden = true;
-      link.classList.remove('has-comparison');
+    useWebpFallback() {
+      // The WebP already loaded into the primary image. Keep the optional JPG selectable.
+      const webp = sources[1];
+      alternates.get(webp)?.remove();
+      alternates.delete(webp);
+      sources.shift();
+      requested = Math.max(0, requested - 1);
+      displayed = Math.max(0, displayed - 1);
+      indicator.firstElementChild.remove();
+      enabled = sources.length > 1;
+      indicator.hidden = !enabled;
+      link.classList.toggle('has-comparison', enabled);
+      if (enabled) setActiveSegment(indicator, displayed);
     },
-    isLoading: index => loadingAlternates.has(index),
+    isLoading: index => loadingAlternates.has(sources[index]),
     select,
     primaryLoaded() {
       if (requested === 0 && displayed !== 0) show(0);
@@ -1280,10 +1291,17 @@ function galleryImageSource(filename, resolution) {
 
 function previewSources(filename, avifSupported) {
   const webp = { ...galleryImageSource(filename, '1440p'), format: 'WebP' };
-  const avif = galleryAssetVersions.images?.[filename]?.avif;
-  if (!avifSupported || !avif) return [webp];
-  const { url } = GalleryResolution.select({ preview: avif }, '1440p');
-  return [{ url, fallbackUrl: webp.url, format: 'AVIF' }, webp];
+  const versions = galleryAssetVersions.images?.[filename];
+  const formats = [webp];
+  if (versions?.jpeg) {
+    const { url } = GalleryResolution.select({ preview: versions.jpeg }, '1440p');
+    formats.push({ url, format: 'JPG' });
+  }
+  if (avifSupported && versions?.avif) {
+    const { url } = GalleryResolution.select({ preview: versions.avif }, '1440p');
+    formats.unshift({ url, fallbackUrl: webp.url, format: 'AVIF' });
+  }
+  return formats;
 }
 
 function primaryIsVisible(shot) {
@@ -1315,13 +1333,19 @@ function loadPrimary(shot, priority) {
     shot.primaryFailed = !loaded;
     if (loaded) {
       if (source.format === 'AVIF' && imageUrl(image) === source.fallbackUrl) {
-        shot.comparisonUnavailable = true;
-        shot.comparison.disable();
+        shot.comparison.useWebpFallback();
         if (viewer.open && shots[current] === shot) {
-          viewerIndicator?.remove();
-          viewerIndicator = null;
-          stage.classList.remove('has-comparison');
-          comparisonIndex = displayedComparison = 0;
+          comparisonIndex = Math.max(0, comparisonIndex - 1);
+          displayedComparison = Math.max(0, displayedComparison - 1);
+          if (sources.length > 1 && viewerIndicator) {
+            viewerIndicator.firstElementChild.remove();
+            setActiveSegment(viewerIndicator, displayedComparison);
+            updateComparison();
+          } else {
+            viewerIndicator?.remove();
+            viewerIndicator = null;
+            stage.classList.remove('has-comparison');
+          }
         }
       }
       shot.comparison?.primaryLoaded();
