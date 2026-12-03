@@ -890,30 +890,30 @@
       return entries;
     }
 
-    function showMatch(match, query, moveFocus, jump = true) {
+    function showMatch(match, query, moveFocus, jump = true, scrollTop) {
       const { entry, context, reply } = match;
       searchInput.value = query ?? reply?.question ?? entry.title;
       searchStatus.textContent = '';
       searchBack.hidden = !reply && !entry.reference;
       if (about) activeProject = project;
       showQuestions(context, match, moveFocus);
-      if (jump) revealMatch(entry);
+      if (jump) revealMatch(entry, scrollTop);
     }
 
-    function revealMatch(entry) {
+    function revealMatch(entry, scrollTop) {
       if (!entry.reference) {
-        window.scrollTo({ top: 0, behavior: 'instant' });
+        window.scrollTo({ top: scrollTop ?? 0, behavior: 'instant' });
         return;
       }
       const hash = location.hash;
       void Promise.resolve(galleryReady).then(gallery => {
-        if (location.hash === hash && !gallery?.revealImage?.(entry.reference)) {
+        if (location.hash === hash && !gallery?.revealImage?.(entry.reference, scrollTop)) {
           searchStatus.textContent = 'This artwork is unavailable in the gallery.';
         }
       });
     }
 
-    function openMatchFromUrl(jump = true) {
+    function openMatchFromUrl(jump = true, scrollTop) {
       const selection = new URLSearchParams(location.hash.slice(1));
       if (selection.get('show-work') !== '1') return false;
       const reference = selection.get('artwork');
@@ -931,7 +931,7 @@
         const evidence = words.length && metadataEvidence(entry, words, supportingFields, platformScope, explicitWorkTarget);
         const match = searchTopic(entry, evidence);
         match.reply = match.replies.find(reply => reply.id === selection.get('answer'));
-        showMatch(match, query, false, jumpToImage);
+        showMatch(match, query, false, jumpToImage, scrollTop);
       }
 
       if ((!query && !reference) || !metadata || !galleryReady) {
@@ -943,7 +943,7 @@
       const pending = { title: '', context: { note: '', questions: [] }, reference };
       showMatch(searchTopic(pending), query ?? '', false, false);
       searchStatus.textContent = 'Loading artwork information…';
-      if (jump) revealMatch(fallback);
+      if (jump) revealMatch(fallback, scrollTop);
       const hash = location.hash;
       const request = searchRequest;
       const galleryEvidence = words.includes(standaloneVR)
@@ -1049,19 +1049,16 @@
       updateLocationBack();
       if (!entry || visitState() === 'dismissed') return false;
       searchRequest++;
-      const openSearchLocation = openMatchFromUrl(entry.destination === 'search');
       // Revisit a previous search match with its selected comparison, if any.
-      if (openSearchLocation && entry.destination === 'search') return true;
-      if (!openSearchLocation) {
-        activeProject = entry.about && about ? about : project;
-        const restoredMode = entry.mode ?? (entry.destination === 'grid' ? 'questions' : 'collapsed');
-        if (restoredMode === 'opening' || restoredMode === 'questions') {
-          exploredPortfolio = restoredMode === 'questions';
-          openCurrent(activeProject, false);
-        } else {
-          if (restoredMode === 'preview') showNote(activeProject);
-          setMode(restoredMode);
-        }
+      if (openMatchFromUrl(true, entry.top)) return true;
+      activeProject = entry.about && about ? about : project;
+      const restoredMode = entry.mode ?? (entry.destination === 'grid' ? 'questions' : 'collapsed');
+      if (restoredMode === 'opening' || restoredMode === 'questions') {
+        exploredPortfolio = restoredMode === 'questions';
+        openCurrent(activeProject, false);
+      } else {
+        if (restoredMode === 'preview') showNote(activeProject);
+        setMode(restoredMode);
       }
       if (Number.isFinite(entry.top)) {
         const scroll = () => window.requestAnimationFrame(() => {

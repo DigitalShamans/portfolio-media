@@ -1638,14 +1638,14 @@ async function loadGallery() {
         element: shot.element, link: shot.link, image: shot.image, filenames: shot.filenames,
         get visibleVariant() { return shot.comparison?.visibleVariant ?? 0; }
       })),
-      revealImage(reference) {
+      revealImage(reference, scrollTop) {
         const found = findGalleryImage(reference);
         if (!found) return false;
         const { shot, variant } = found;
         const hash = window.location.hash;
         const center = () => {
           if (window.location.hash !== hash) return;
-          const top = scrollTopForGalleryRow(shot.element, .5);
+          const top = scrollTop ?? scrollTopForGalleryRow(shot.element, .5);
           window.scrollTo({ top, behavior: 'instant' });
         };
         const ready = prioritizeShot(shot);
