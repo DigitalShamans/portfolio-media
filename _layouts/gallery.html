@@ -72,6 +72,7 @@
         data-artworks="{{ '/artworks.json' | relative_url }}?v={{ site.data.portfolio_metadata_versions.artworks | escape }}"{% endif %}>{% for caption in gallery_page.gallery_captions %}<span data-image="{{ caption[0] | escape }}">{{ caption[1] | escape }}</span>{% endfor %}</template>
       {% endif %}
       <section class="gallery" data-grouped-image-scroll
+        {% if site_originals %}data-gallery-responsive{% endif %}
         {% if gallery_page.gallery_comparison_top_crop %}data-comparison-top-crop{% endif %}
         {% if page.gallery_exclude %}data-gallery-exclude="{{ page.gallery_exclude | jsonify | escape }}"{% endif %}
         {% if page.portfolio == "personal" and page.gallery == "vegetation" and gallery_asset_versions["gallery-personal.json"] %}data-gallery-manifest="gallery-personal.json"{% endif %}
@@ -82,6 +83,18 @@
           {% assign preview = first_image.preview | relative_url | escape %}
           <a class="shot" data-gallery-fallback data-gallery-image="{{ first_image.name | escape }}" href="{{ preview }}">
             <img class="shot-primary" src="{{ preview }}" alt="{{ gallery_title | escape }}" decoding="async" fetchpriority="high" draggable="false">
+          </a>
+        {% elsif site_originals and first_image %}
+          {% assign preview = first_image.preview | relative_url | escape %}
+          {% assign label = gallery_title | append: ' screenshot 1' | escape %}
+          <a class="shot" data-gallery-fallback data-gallery-image="{{ first_image.name | escape }}" href="{{ preview }}" aria-label="Open {{ label }}">
+            <template><img class="shot-primary" width="2560" height="1440" alt="{{ label }}" decoding="async" draggable="false"></template>
+            <noscript>
+              <picture>
+                {% if first_image.avif %}<source type="image/avif" srcset="{{ first_image.avif | relative_url | escape }}">{% endif %}
+                <img class="shot-primary" src="{{ preview }}" width="2560" height="1440" alt="{{ label }}" decoding="async" fetchpriority="high" draggable="false">
+              </picture>
+            </noscript>
           </a>
         {% elsif first_image.original or first_image.avif %}
           {% assign preview = first_image.preview | relative_url | escape %}
