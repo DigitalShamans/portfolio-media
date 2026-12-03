@@ -51,6 +51,28 @@ const GalleryEmbeds = (() => {
     return embeds;
   }
 
+  function createPlayerPreview(frame, type) {
+    const player = document.createElement('div');
+    player.className = 'gallery-embed-frame';
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'gallery-embed-activate';
+    const sketchfab = type === 'sketchfab';
+    button.setAttribute('aria-label', sketchfab ? 'Open ' + frame.title + ' in 3D' : 'Play ' + frame.title);
+    // Let wheel input reach the gallery while the iframe shows its preview.
+    frame.inert = true;
+    player.append(frame, button);
+    button.addEventListener('click', () => {
+      const url = new URL(frame.src);
+      url.searchParams.set(sketchfab ? 'autostart' : 'autoplay', '1');
+      frame.src = url.href;
+      frame.inert = false;
+      button.remove();
+      frame.focus({ preventScroll: true });
+    }, { once: true });
+    return player;
+  }
+
   async function mount(gallery, entries, elements, url, assetUrl) {
     try {
       const response = await fetch(url);
@@ -69,10 +91,12 @@ const GalleryEmbeds = (() => {
         media.title = embed.title;
         media.width = 1280;
         media.height = 720;
+        section.append(heading);
         if (embed.type === 'video') {
           media.controls = true;
           media.playsInline = true;
           media.preload = 'metadata';
+          section.append(media);
         } else {
           media.loading = 'lazy';
           media.allow = embed.type === 'sketchfab'
@@ -80,8 +104,8 @@ const GalleryEmbeds = (() => {
             : 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
           media.allowFullscreen = true;
           media.referrerPolicy = 'strict-origin-when-cross-origin';
+          section.append(createPlayerPreview(media, embed.type));
         }
-        section.append(heading, media);
         if (embed.caption) {
           const caption = document.createElement('p');
           caption.textContent = embed.caption;

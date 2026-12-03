@@ -34,6 +34,7 @@ function element(tagName) {
       this.parent.children.splice(this.parent.children.indexOf(this) + 1, 0, child);
     },
     setAttribute(name, value) { this.attributes[name] = value; },
+    addEventListener() {},
   };
 }
 
@@ -48,8 +49,10 @@ async function mount(entries, embeds, { ok = true, body = JSON.stringify(embeds)
     console: { error: (...args) => errors.push(args) },
   });
   await api.mount(gallery, entries, images, 'gallery-embeds.json', assetUrl);
-  const sequence = gallery.children.map(child => child.image ??
-    (child.className === 'gallery-embed' ? child.children[1].src : child.className));
+  const sequence = gallery.children.map(child => {
+    const media = child.children[1];
+    return child.image ?? media?.src ?? media?.children[0]?.src ?? child.className;
+  });
   return { gallery, images, errors, sequence };
 }
 
@@ -180,8 +183,10 @@ test('mounts a before-only YouTube trailer at its exact image anchor', async () 
   const entries = [{ image: 'first.jpg' }, { image: 'second.jpg' }];
   const result = await mount(entries, [trailer]);
   assert.deepEqual(result.sequence, [trailerUrl, 'first.jpg', 'second.jpg']);
-  const iframe = result.gallery.children[0].children[1];
+  const [iframe, button] = result.gallery.children[0].children[1].children;
   assert.equal(iframe.title, trailer.title);
+  assert.equal(iframe.inert, true);
+  assert.equal(button.attributes['aria-label'], 'Play ' + trailer.title);
   assert.equal(iframe.allowFullscreen, true);
   assert.equal(iframe.referrerPolicy, 'strict-origin-when-cross-origin');
   assert.deepEqual(result.errors, []);
