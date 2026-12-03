@@ -132,7 +132,7 @@ const PortfolioMetadata = (() => {
     const migrated = evidence && typeof evidence === 'object' && !Array.isArray(evidence);
     const legacy = !migrated && (Object.hasOwn(record, 'workPlatforms') ||
       Object.hasOwn(record.fieldOrigins ?? {}, 'workPlatforms'));
-    const legacyWork = platformTerms(record.workPlatforms);
+    const legacyWork = migrated ? [] : platformTerms(record.workPlatforms);
     const names = new Map();
     const rolesByName = new Map();
     for (const value of [...canonical, ...legacyWork]) {

@@ -88,7 +88,9 @@ export function enableGalleryMetadataInspector({ catalogueUrl, stylesheetUrl, on
   }
 
   function platforms(artwork) {
-    const values = [artwork.platforms, artwork.workPlatforms].flat().map(text).filter(Boolean);
+    const evidence = artwork.platformEvidence;
+    const migrated = evidence && typeof evidence === 'object' && !Array.isArray(evidence);
+    const values = [artwork.platforms, migrated ? [] : artwork.workPlatforms].flat().map(text).filter(Boolean);
     const seen = new Set();
     return values.filter(value => {
       const key = value.toLowerCase();

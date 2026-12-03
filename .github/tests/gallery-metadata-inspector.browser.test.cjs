@@ -26,7 +26,9 @@ const emptyArtworkFields = Object.fromEntries(artworkFieldLabels.map(label => [l
 const catalogue = {
   schemaVersion: 1,
   artworks: {
-    [primaryId]: { title: 'Primary artwork', description: '', themes: [], tags: ['Landscape'], width: 96 },
+    [primaryId]: { title: 'Primary artwork', description: '', themes: [], tags: ['Landscape'], width: 96,
+      platforms: [], workPlatforms: ['PC VR'], platformEvidence: { roles: { 'PC VR': ['work'] } },
+      fieldOrigins: { platforms: { source: 'manual' } } },
     [comparisonId]: {
       title: 'Comparison artwork',
       project: 'Snowboarding concept art',
@@ -179,7 +181,7 @@ async function assertRecord(panel, id, filename) {
     assert.equal(metadata.Title, expected.title);
     assert.equal(metadata.Project, expected.project);
     assert.equal(metadata.Engine, expected.engine);
-    assert.equal(metadata.Platforms, 'Oculus VR, Meta Quest 3, PC VR');
+    assert.equal(metadata.Platforms, 'Oculus VR, Meta Quest 3');
     assert.equal(metadata.Description, expected.description);
     assert.equal(metadata.Caption, expected.caption);
     assert.equal(await record.locator('b').count(), 0, 'metadata is displayed as text');
