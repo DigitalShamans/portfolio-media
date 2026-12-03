@@ -8,6 +8,7 @@ const galleryRevision = document.body.dataset.galleryRevision;
 const galleryAccess = window.galleryAccess;
 const imageResolution = galleryAccess?.resolution ?? GalleryResolution.current();
 const galleryAssetVersions = JSON.parse(document.body.dataset.galleryAssetVersions || '{}');
+const responsiveImages = gallery.hasAttribute('data-gallery-responsive');
 const localImages = document.documentElement.dataset.galleryLocalImages === 'true';
 const title = document.querySelector('.intro h1, #map-title').textContent;
 
@@ -844,7 +845,7 @@ async function loadImage(image, source, { link, picture } = {}) {
 let viewerOriginalRequest;
 
 async function loadViewerOriginal(shot, variant) {
-  if (viewerOriginalRequest?.variant === variant) return;
+  if (shot.sources[variant].original || viewerOriginalRequest?.variant === variant) return;
   const filename = shot.filenames[variant];
   const source = galleryAccess ? filename : galleryImageSource(filename, '4k').url;
   if (galleryAccess ? galleryAccess.resolution === '4k' : source === shot.sources[variant].url) return;
@@ -866,6 +867,36 @@ async function loadViewerOriginal(shot, variant) {
     // Keep the fitted preview available if the original cannot load.
   }
   if (viewerOriginalRequest === request) viewerOriginalRequest = undefined;
+}
+
+function refreshViewerRendition() {
+  if (!viewer.open) return;
+  const shot = shots[current];
+  const variant = comparisonIndex;
+  const source = shot.sources[variant];
+  if (!source.original) return;
+
+  const fitted = variant === 0
+    ? (shot.image.naturalWidth ? shot.image : shot.primaryRendition?.image)
+    : shot.comparison.getImage(variant, 'high');
+  if (!fitted?.naturalWidth) {
+    if (variant === 0 && shot.primaryFailed && !original.naturalWidth) {
+      showStatus('This image could not be loaded.');
+    }
+    return;
+  }
+  const aspect = shot.comparisonTopCrop ? 16 / 9 :
+    (shot.comparisonFullAspect || fitted.naturalWidth / fitted.naturalHeight);
+  const { width } = viewerImageBounds(stage.getBoundingClientRect(), aspect);
+  const rendition = requestRendition(source, renditionSource(source, width * viewerZoom.scale), 'high');
+  if (viewerOriginalRequest?.rendition === rendition) return;
+  const request = { variant, image: rendition.image, rendition };
+  viewerOriginalRequest = request;
+  void rendition.ready.then(loaded => {
+    if (!viewer.open || viewerOriginalRequest !== request) return;
+    if (loaded) displayOriginal(request.image);
+    else if (!original.naturalWidth) showStatus('This image could not be loaded.');
+  });
 }
 
 function preferredViewerImage(preview, variant) {
@@ -907,6 +938,12 @@ function showImage(index, variant) {
   previousSide.disabled = nextSide.disabled = shots.length < 2;
   counter.textContent = (index + 1) + ' / ' + shots.length;
   showStatus('Loading image…');
+  if (sources[initialVariant].original) {
+    viewerAspect = 0;
+    original.removeAttribute('src');
+    refreshViewerRendition();
+    return;
+  }
   const selectedImage = initialVariant === 0 ? image : shot.comparison.getImage(initialVariant, 'high');
   if (selectedImage?.naturalWidth) {
     displayOriginal(selectedImage);
@@ -997,6 +1034,11 @@ function updateComparisonStatus() {
 function updateComparison() {
   if (!viewer.open || !viewerIndicator) return;
   const shot = shots[current];
+  if (shot.sources[comparisonIndex].original) {
+    updateComparisonStatus();
+    refreshViewerRendition();
+    return;
+  }
   const preview = comparisonIndex === 0
     ? shot.image : shot.comparison.getImage(comparisonIndex);
   const image = preferredViewerImage(preview, comparisonIndex);
@@ -1085,9 +1127,9 @@ function setupImageTouch(surface, getInteraction) {
   }, { capture: true });
 }
 
-function viewerImageBounds(rect = original.getBoundingClientRect()) {
-  const width = Math.min(rect.width, rect.height * viewerAspect);
-  const height = viewerAspect ? width / viewerAspect : 0;
+function viewerImageBounds(rect = original.getBoundingClientRect(), aspect = viewerAspect) {
+  const width = Math.min(rect.width, rect.height * aspect);
+  const height = aspect ? width / aspect : 0;
   return { left: rect.left + (rect.width - width) / 2, top: rect.top + (rect.height - height) / 2, width, height };
 }
 
@@ -1109,6 +1151,7 @@ function positionViewerControls() {
 new ResizeObserver(() => {
   if (viewerZoom.scale > 1) setViewerZoom(viewerZoom.scale, viewerZoom.x, viewerZoom.y);
   positionViewerControls();
+  refreshViewerRendition();
 }).observe(stage);
 
 function isInsideImage(event, { left, top, width, height }) {
@@ -1158,14 +1201,21 @@ function setActiveSegment(indicator, index) {
 function setupGalleryComparison(entry, link, sources, shotIndex, useOriginal) {
   let requested = 0;
   let displayed = 0;
+  let visibleAlternate;
   const alternates = new Map();
   const loadingAlternates = new Set();
   const indicator = createComparisonIndicator(sources, select);
   entry.append(indicator);
 
+  function inlineSource(index) {
+    const source = sources[index];
+    return source?.original ? renditionSource(source, link.getBoundingClientRect().width) : source;
+  }
+
   function show(index) {
-    alternates.get(sources[displayed])?.classList.remove('is-visible');
-    alternates.get(sources[index])?.classList.add('is-visible');
+    visibleAlternate?.classList.remove('is-visible');
+    visibleAlternate = index > 0 ? alternates.get(inlineSource(index)) : undefined;
+    visibleAlternate?.classList.add('is-visible');
     displayed = index;
     setActiveSegment(indicator, index);
     link.dispatchEvent(new Event('gallery-artworkchange', { bubbles: true }));
@@ -1173,7 +1223,7 @@ function setupGalleryComparison(entry, link, sources, shotIndex, useOriginal) {
 
   // The tile and fullscreen viewer share each alternate image and its in-flight request.
   function getImage(index, priority) {
-    const source = sources[index];
+    const source = inlineSource(index);
     const existing = alternates.get(source);
     if (!priority) return existing;
     if (existing) {
@@ -1195,16 +1245,21 @@ function setupGalleryComparison(entry, link, sources, shotIndex, useOriginal) {
 
     link.append(alternate);
     loadingAlternates.add(source);
-    void loadImage(alternate, source).then(loaded => {
+    const variants = sources[index];
+    const rendition = variants.original ? requestRendition(variants, source, priority) : undefined;
+    const ready = rendition
+      ? rendition.ready.then(loaded => loaded && loadImageSource(alternate, imageUrl(rendition.image)))
+      : loadImage(alternate, source);
+    void ready.then(loaded => {
       loadingAlternates.delete(source);
       if (loaded) {
-        if (requested > 0 && sources[requested] === source) show(requested);
+        if (requested > 0 && inlineSource(requested) === source) show(requested);
       } else {
         // Keep an exhausted 4K/WebP pair from restarting on every hover or toggle.
         if (!source.fallbackUrl && alternate.fetchPriority === 'high') alternates.delete(source);
         alternate.remove();
       }
-      if (shots[current]?.link === link && sources[comparisonIndex] === source) updateComparison();
+      if (shots[current]?.link === link && inlineSource(comparisonIndex) === source) updateComparison();
     });
     return alternate;
   }
@@ -1219,7 +1274,12 @@ function setupGalleryComparison(entry, link, sources, shotIndex, useOriginal) {
         return;
       }
     }
-    if (index !== displayed && (index === 0 || getImage(index, 'high')?.naturalWidth)) show(index);
+    if (index === 0) {
+      if (displayed !== 0) show(0);
+    } else {
+      const alternate = getImage(index, 'high');
+      if (alternate?.naturalWidth && alternate !== visibleAlternate) show(index);
+    }
   }
 
   entry.addEventListener('pointermove', event => {
@@ -1240,7 +1300,10 @@ function setupGalleryComparison(entry, link, sources, shotIndex, useOriginal) {
       if (useOriginal) return;
       for (let index = 1; index < sources.length; index++) getImage(index, 'low');
     },
-    isLoading: index => loadingAlternates.has(sources[index]),
+    isLoading: index => loadingAlternates.has(inlineSource(index)),
+    refreshRendition() {
+      if (requested > 0 && sources[requested].original) select(requested);
+    },
     select,
     primaryLoaded() {
       if (requested === 0 && displayed !== 0) show(0);
@@ -1266,6 +1329,67 @@ function galleryImageSource(filename, resolution, avifSupported = false) {
   return source;
 }
 
+function galleryShotSource(filename, resolution, avifSupported, useOriginal) {
+  if (!responsiveImages || useOriginal || !galleryAssetVersions.images?.[filename]?.original) {
+    return galleryImageSource(filename, resolution, avifSupported);
+  }
+  return {
+    ...galleryImageSource(filename, '1440p', avifSupported),
+    original: galleryImageSource(filename, '4k'),
+    requests: new Map(),
+  };
+}
+
+function renditionSource(source, displayedWidth) {
+  return displayedWidth * window.devicePixelRatio > 2560 ? source.original : source;
+}
+
+function requestRendition(variants, source, priority) {
+  // The grid and fullscreen can request different widths while sharing an in-flight rendition.
+  let request = variants.requests.get(source);
+  if (!request) {
+    const image = new Image();
+    image.decoding = 'async';
+    image.fetchPriority = priority;
+    request = { image, ready: loadImage(image, source) };
+    variants.requests.set(source, request);
+  } else if (priority === 'high') {
+    request.image.fetchPriority = priority;
+  }
+  return request;
+}
+
+function displayGalleryRendition(image, link, rendition) {
+  const url = imageUrl(rendition.image);
+  if (image.src !== url) image.src = url;
+  link.href = url;
+}
+
+function refreshGalleryRenditions() {
+  for (const shot of shots) {
+    if (!shot.inViewport) continue;
+    const source = shot.sources[0];
+    if (source.original && shot.primarySource !==
+        renditionSource(source, shot.image.getBoundingClientRect().width)) prioritizeShot(shot);
+    shot.comparison?.refreshRendition();
+  }
+}
+
+function watchPixelRatio() {
+  const query = window.matchMedia(`(resolution: ${window.devicePixelRatio}dppx)`);
+  query.addEventListener('change', () => {
+    fitGallery();
+    refreshGalleryRenditions();
+    refreshViewerRendition();
+    watchPixelRatio();
+  }, { once: true });
+}
+
+if (responsiveImages) {
+  new ResizeObserver(refreshGalleryRenditions).observe(gallery);
+  watchPixelRatio();
+}
+
 function primaryIsVisible(shot) {
   return shot.inViewport || (viewer.open && shots[current] === shot && comparisonIndex === 0);
 }
@@ -1282,29 +1406,42 @@ function scheduleVisibleRetry(shot) {
 
 function loadPrimary(shot, priority) {
   const { image, link, sources } = shot;
-  const source = sources[0];
+  const variants = sources[0];
+  const source = variants.original ? renditionSource(variants, image.getBoundingClientRect().width) : variants;
+  const sameSource = shot.primarySource === source;
   if (priority === 'high' || !shot.primaryLoad) image.fetchPriority = priority;
-  if (shot.primaryLoad && (!shot.primaryFailed || priority !== 'high' || source.fallbackUrl)) return shot.primaryLoad;
+  if (sameSource && shot.primaryLoad && (!shot.primaryFailed || priority !== 'high' || source.fallbackUrl)) {
+    if (shot.primaryRendition && priority === 'high') shot.primaryRendition.image.fetchPriority = priority;
+    return shot.primaryLoad;
+  }
 
   clearTimeout(shot.retryTimer);
   shot.retryTimer = undefined;
+  if (sameSource && shot.primaryFailed) variants.requests?.delete(source);
   shot.primaryFailed = false;
-  const request = shot.initialLoad ?? loadImage(image, source, { link });
+  shot.primarySource = source;
+  const rendition = variants.original ? requestRendition(variants, source, priority) : undefined;
+  shot.primaryRendition = rendition;
+  const request = rendition?.ready ?? shot.initialLoad ?? loadImage(image, source, { link });
   shot.initialLoad = undefined;
-  shot.primaryLoad = request.then(loaded => {
+  const result = request.then(loaded => {
+    if (shot.primaryLoad !== result) return loaded;
     shot.primaryFailed = !loaded;
     if (loaded) {
+      if (rendition) displayGalleryRendition(image, link, rendition);
       shot.comparison?.primaryLoaded();
-      if (viewer.open && shots[current] === shot && comparisonIndex === 0) {
-        displayOriginal(preferredViewerImage(image, 0));
-      }
-    } else {
-      if (!source.fallbackUrl) scheduleVisibleRetry(shot);
-      if (viewer.open && shots[current] === shot && comparisonIndex === 0) updateComparisonStatus();
+    } else if (!source.fallbackUrl) {
+      scheduleVisibleRetry(shot);
+    }
+    if (viewer.open && shots[current] === shot && comparisonIndex === 0) {
+      if (rendition) refreshViewerRendition();
+      else if (loaded) displayOriginal(preferredViewerImage(image, 0));
+      else updateComparisonStatus();
     }
     return loaded;
   });
-  return shot.primaryLoad;
+  shot.primaryLoad = result;
+  return result;
 }
 
 function loadNextBackgroundShot() {
@@ -1372,9 +1509,11 @@ function createShot(entry, index, firstImage, avifSupported) {
     ? entry.width / entry.height : 0;
   const sources = filenames.map(filename => galleryAccess
     ? { url: filename }
-    : galleryImageSource(filename, resolution, avifSupported));
+    : galleryShotSource(filename, resolution, avifSupported, useOriginal));
   const existing = index === 0 && firstImage?.source?.url === sources[0].url &&
-    firstImage.source.fallbackUrl === sources[0].fallbackUrl ? firstImage : undefined;
+    firstImage.source.fallbackUrl === sources[0].fallbackUrl &&
+    firstImage.source.original?.url === sources[0].original?.url ? firstImage : undefined;
+  if (existing) sources[0] = existing.source;
   const link = existing?.link ?? document.createElement('a');
   link.className = 'shot';
   link.classList.toggle('comparison-top-crop', comparisonTopCrop);
@@ -1448,15 +1587,26 @@ async function loadGallery() {
   galleryStatus.textContent = 'Loading gallery…';
   galleryStatus.hidden = false;
   try {
-    const avifSupported = !galleryAccess && imageResolution === '1440p' &&
+    const avifSupported = !galleryAccess && (responsiveImages || imageResolution === '1440p') &&
       Object.values(galleryAssetVersions.images ?? {}).some(files => files.avif) && await canDecodeAvif();
     let firstImage;
     if (fallback) {
-      const image = fallback.querySelector('img');
+      const placeholder = fallback.querySelector('template');
+      const image = placeholder?.content.firstElementChild.cloneNode() ?? fallback.querySelector('img');
       const picture = fallback.querySelector('picture');
       const filename = fallback.dataset.galleryImage;
-      const source = galleryImageSource(filename, imageResolution, avifSupported);
-      firstImage = { image, link: fallback, source, load: loadImage(image, source, { link: fallback, picture }) };
+      const source = galleryShotSource(filename, imageResolution, avifSupported);
+      if (placeholder) fallback.replaceChildren(image);
+      firstImage = { image, link: fallback, source };
+      if (source.original) {
+        const selected = renditionSource(source, image.getBoundingClientRect().width);
+        const rendition = requestRendition(source, selected, 'high');
+        void rendition.ready.then(loaded => {
+          if (loaded && !shots.length) displayGalleryRendition(image, fallback, rendition);
+        });
+      } else {
+        firstImage.load = loadImage(image, source, { link: fallback, picture });
+      }
     }
     const response = await (galleryAccess ? galleryAccess.manifest()
       : fetch(galleryAssetUrl(gallery.dataset.galleryManifest || 'gallery.json')));
@@ -1568,11 +1718,13 @@ function setViewerZoom(scale, x, y) {
   const bounds = viewerImageBounds(viewport);
   const maxX = scale > 1 && viewerAspect ? Math.max(0, (bounds.width * scale - viewport.width) / 2) : 0;
   const maxY = scale > 1 && viewerAspect ? Math.max(0, (bounds.height * scale - viewport.height) / 2) : 0;
+  const resized = viewerZoom.scale !== scale;
   viewerZoom.scale = scale;
   viewerZoom.x = Math.max(-maxX, Math.min(maxX, x));
   viewerZoom.y = Math.max(-maxY, Math.min(maxY, y));
   stage.classList.toggle('zoomed', scale > 1);
   canvas.style.transform = scale === 1 ? '' : `translate(${viewerZoom.x}px, ${viewerZoom.y}px) scale(${scale})`;
+  if (resized) refreshViewerRendition();
   viewer.dispatchEvent(new CustomEvent('gallery-zoomchange', { detail: { ...viewerZoom } }));
 }
 
@@ -2093,6 +2245,7 @@ function openViewer(index, { variant, source, event } = {}) {
   showImage(index, variant);
   if (!viewer.open) {
     viewer.showModal();
+    refreshViewerRendition();
     const openedWithMouse = event?.pointerType ? event.pointerType === 'mouse' : event?.detail > 0;
     showViewerControls(openedWithMouse);
   }
