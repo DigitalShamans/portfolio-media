@@ -45,7 +45,7 @@
   {% if gallery_page.gallery_stylesheet %}<link rel="stylesheet" href="{{ gallery_page.gallery_stylesheet | relative_url }}?v=2">{% endif %}
   {% if gallery_page.gallery_captions %}<link rel="stylesheet" href="../gallery-captions.css?v=1">{% endif %}
   <link rel="expect" href="#gallery-edge-ready" blocking="render">
-  {% if gallery_page.gallery_embeds %}<link rel="stylesheet" href="../gallery-embeds.css?v=2">{% endif %}
+  {% if gallery_page.gallery_embeds %}<link rel="stylesheet" href="../gallery-embeds.css?v=3">{% endif %}
   {% if gallery_page.gallery_youtube_id %}<link rel="stylesheet" href="{{ '/assets/gallery-video.css' | relative_url }}?v=1">{% endif %}
   {% if recent_gallery %}
     <link rel="stylesheet" href="{{ '/assets/portfolio-gallery-transition.css' | relative_url }}?v=6">
@@ -139,7 +139,7 @@
 
   <script src="{{ '/assets/gallery-resolution.js' | relative_url }}?v=11"></script>
   <script src="../gallery-data.js?v=5"></script>
-  {% if gallery_page.gallery_embeds %}<script src="../gallery-embeds.js?v=4"></script>{% endif %}
+  {% if gallery_page.gallery_embeds %}<script src="../gallery-embeds.js?v=5"></script>{% endif %}
   <script src="../gallery-viewer.js?v={{ gallery_viewer_version | escape }}"></script>
   {% if commentary[commentary_voice] or gallery_metadata %}
     <script src="{{ '/assets/portfolio-metadata.js' | relative_url }}?v=6" defer></script>

@@ -1170,6 +1170,65 @@ async function completedGalleryStep(page, target, completed) {
   }, { target, completed });
 }
 
+test('Sketchfab and YouTube previews retain gallery wheel stepping until activation', async t => {
+  const cases = [
+    { type: 'sketchfab', id: '5db8dc613bc2456da7a0a84d908396b0', title: 'Cessna 340', start: 'autostart' },
+    { type: 'youtube', id: 'eWHDcWZnTMY', title: 'Game trailer', start: 'autoplay' },
+  ];
+  for (const { type, id, title, start } of cases) {
+    await t.test(type, async t => {
+      const { page, errors } = await openPage(t, {
+        width: 1440, diagnostics: true, reducedMotion: 'no-preference',
+        embeds: [{ type, id, title, after: 'First.jpg' }],
+        async intercept(request, url) {
+          if (!['sketchfab.com', 'www.youtube-nocookie.com'].includes(url.hostname)) return false;
+          await request.fulfill({ contentType: 'text/html', body: `<!doctype html>
+            <button type="button">${url.searchParams.get(start) === '1' ? 'Player ready' : 'Preview'}</button>
+            <script>
+              addEventListener('wheel', event => {
+                event.preventDefault();
+                document.body.dataset.wheel = String(event.isTrusted);
+              }, { passive: false });
+            </script>` });
+          return true;
+        },
+      });
+      const frameSelector = '.gallery-embed iframe';
+      const frame = page.locator(frameSelector);
+      const player = page.frameLocator(frameSelector);
+      const activate = page.getByRole('button', { name: type === 'sketchfab' ? 'Open ' + title + ' in 3D' : 'Play ' + title });
+      await activate.waitFor();
+      await player.getByRole('button', { name: 'Preview' }).waitFor();
+      const previewUrl = new URL(await frame.getAttribute('src'));
+      assert.equal(previewUrl.searchParams.has(start), false);
+      assert.equal(await frame.evaluate(element => element.inert), true);
+
+      const [first, embed] = await galleryScrollTargets(page, '.gallery');
+      await page.evaluate(top => window.scrollTo({ top, behavior: 'instant' }), embed);
+      const { x, y, width, height } = await activate.boundingBox();
+      await page.mouse.move(x + width / 2, y + height / 2);
+      await page.mouse.wheel(0, -120);
+      await completedGalleryStep(page, first, 1);
+
+      await page.evaluate(top => window.scrollTo({ top, behavior: 'instant' }), embed);
+      if (type === 'youtube') await activate.press('Enter');
+      else await activate.click();
+      await player.getByRole('button', { name: 'Player ready' }).waitFor();
+      assert.equal(await activate.count(), 0);
+      assert.equal(await frame.evaluate(element => element.inert), false);
+      previewUrl.searchParams.set(start, '1');
+      assert.equal(await frame.getAttribute('src'), previewUrl.href);
+      assert.ok(Math.abs(await page.evaluate(() => scrollY) - embed) < 1);
+
+      await page.mouse.move(x + width / 2, y + height / 2);
+      await page.mouse.wheel(0, -120);
+      await player.locator('body[data-wheel="true"]').waitFor({ state: 'attached' });
+      assert.ok(Math.abs(await page.evaluate(() => scrollY) - embed) < 1);
+      assert.deepEqual(errors, []);
+    });
+  }
+});
+
 test('Atrium ScrollSmoother moves shared wheel steps once and smooths independent small trackpad deltas', { timeout: 20_000 }, async t => {
   const { page, requests, errors } = await openPage(t, {
     map: true, width: 1440, diagnostics: true, reducedMotion: 'no-preference',
