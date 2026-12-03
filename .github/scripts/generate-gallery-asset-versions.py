@@ -6,7 +6,7 @@ from pathlib import Path, PurePosixPath
 import re
 from shutil import copyfile
 import subprocess
-from urllib.parse import quote, unquote
+from urllib.parse import quote, unquote, urlsplit
 
 
 IMAGE_SUFFIXES = {'.jpg', '.jpeg', '.png', '.webp', '.avif', '.gif'}
@@ -48,6 +48,16 @@ def gallery_versions(tracked, webps, releases):
     local_galleries = delivery.get('local_galleries', {})
     site_previews = delivery.get('public_mode') == 'site-previews'
     site_original_galleries = set(delivery.get('site_original_galleries', []))
+    public_originals_origin = delivery.get('public_originals_origin')
+    public_originals_revision = delivery.get('public_originals_revision')
+    if public_originals_origin:
+        origin = urlsplit(public_originals_origin)
+        if (origin.scheme != 'https' or not origin.hostname or origin.username is not None or
+                origin.path not in ('', '/') or origin.query or origin.fragment or
+                not re.fullmatch(r'[a-f0-9]{40}', public_originals_revision or '')):
+            raise ValueError('Public JPG delivery needs an HTTPS origin and a private media revision.')
+        public_originals_origin = origin.geturl().rstrip('/')
+    original_origin = public_originals_origin or delivery.get('service_origin')
     versions = {}
     for path in tracked:
         if len(path.parts) != 3 or path.name != 'gallery.json':
@@ -73,7 +83,8 @@ def gallery_versions(tracked, webps, releases):
         folder = path.parent.name
         source_directory = local_galleries.get(folder)
         replacements = releases.get(folder, {})
-        revision = delivery.get('gallery_revisions', {}).get(folder, delivery['revision'])
+        revision = (public_originals_revision if public_originals_origin else
+                    delivery.get('gallery_revisions', {}).get(folder, delivery['revision']))
         local_assets = {}
         if source_directory:
             for asset, digest in tracked_versions(source_directory):
@@ -97,14 +108,14 @@ def gallery_versions(tracked, webps, releases):
                 if folder in site_original_galleries:
                     original = path.parent / '4k' / name
                     images[name]['original'] = asset_url(original, tracked[original])
-                elif not site_previews:
+                elif public_originals_origin or not site_previews:
                     name_url = quote(name, safe="~!*'()")
-                    if not delivery['revision']:
+                    if not delivery['revision'] and not public_originals_origin:
                         original = asset_url(path.parent / name, tracked[path.parent / name])
                     elif name in replacements:
-                        original = f"{delivery['service_origin']}/public-replacements/{folder}/{replacements[name]}/{name_url}"
+                        original = f'{original_origin}/public-replacements/{folder}/{replacements[name]}/{name_url}'
                     else:
-                        original = f"{delivery['service_origin']}/public-media/{revision}/{folder}/{name_url}"
+                        original = f'{original_origin}/public-media/{revision}/{folder}/{name_url}'
                     images[name]['original'] = original
                 avif = preview.with_suffix('.avif')
                 if avif in tracked:

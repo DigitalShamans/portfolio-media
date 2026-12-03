@@ -118,6 +118,37 @@ class GalleryScriptVersionsTests(unittest.TestCase):
                     {'name': 'First.jpg', **images['First.jpg']},
                 ])
 
+    def test_site_previews_can_use_a_separate_gateway_for_approved_originals(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            manifest = PurePosixPath('galleries/example/gallery.json')
+            (root / manifest.parent).mkdir(parents=True)
+            (root / manifest).write_text('[{"image":"First.jpg","compare":"Compare.jpg"}]')
+            (root / '_data').mkdir()
+            config = root / '_data/gallery_delivery.json'
+            settings = {
+                'public_mode': 'site-previews', 'revision': 'a' * 40,
+                'service_origin': 'https://protected.example', 'gallery_revisions': {'example': 'b' * 40},
+            }
+            webps = {f'/galleries/example/1440p/{name}.webp': name for name in ('First', 'Compare')}
+            with patch.object(versions, 'ROOT', root):
+                config.write_text(json.dumps(settings))
+                no_gateway = versions.gallery_versions({manifest: 'manifest'}, webps, {})
+                self.assertEqual(no_gateway['example']['images']['First.jpg'], {
+                    'preview': '/galleries/example/1440p/First.webp?v=First',
+                })
+                origin = 'https://artwork.example'
+                config.write_text(json.dumps({
+                    **settings, 'public_originals_origin': origin + '/', 'public_originals_revision': 'd' * 40,
+                }))
+                delivery = versions.gallery_versions({manifest: 'manifest'}, webps, {'example': {'First.jpg': 'c' * 40}})
+                images = delivery['example']['images']
+                self.assertEqual(images['First.jpg'], {
+                    'preview': '/galleries/example/1440p/First.webp?v=First',
+                    'original': f'{origin}/public-replacements/example/{"c" * 40}/First.jpg',
+                })
+                self.assertEqual(images['Compare.jpg']['original'], f'{origin}/public-media/{"d" * 40}/example/Compare.jpg')
+
     def test_artwork_catalogue_and_gallery_revisions_change_independently_of_style_and_images(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
