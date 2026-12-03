@@ -8,8 +8,9 @@ const { runInNewContext } = require('node:vm');
 
 const root = resolve(__dirname, '../..');
 const delivery = JSON.parse(readFileSync(resolve(root, '_data/gallery_delivery.json'), 'utf8'));
-const serviceOrigin = new URL(delivery.service_origin);
-if (serviceOrigin.protocol !== 'https:' || serviceOrigin.origin !== delivery.service_origin ||
+const sitePreviews = delivery.public_mode === 'site-previews';
+const serviceOrigin = sitePreviews ? null : new URL(delivery.service_origin);
+if ((serviceOrigin && (serviceOrigin.protocol !== 'https:' || serviceOrigin.origin !== delivery.service_origin)) ||
     (delivery.revision !== null && !/^[a-f0-9]{40}$/.test(delivery.revision || ''))) {
   throw new Error('Gallery delivery requires an HTTPS service origin and an immutable revision or null.');
 }
@@ -61,12 +62,14 @@ function readArtworkCatalogue() {
       const parts = target.pathname.split('/');
       const local = parts.length === 4 && localImages.get(parts[2])?.names.has(decodeURIComponent(parts[3]));
       const publicPreview = url.startsWith('/galleries/') && target.origin === 'https://digitalshamans.co.uk' &&
-        publicFolders.includes(parts[2]) && (local || trackedPaths.includes(decodeURIComponent(target.pathname.slice(1))));
+        publicFolders.includes(parts[2]) && (local || (
+          (!sitePreviews || (source.role === 'preview' && parts.length === 5 && parts[3] === '1440p')) &&
+          trackedPaths.includes(decodeURIComponent(target.pathname.slice(1)))));
       const publicProjectPreview = source.role === 'preview' && url.startsWith('/projects/') &&
         target.origin === 'https://digitalshamans.co.uk' && target.pathname.startsWith('/projects/') &&
         GalleryData.isImageName(decodeURIComponent(parts.at(-1))) &&
         trackedPaths.includes(decodeURIComponent(target.pathname.slice(1)));
-      const publicOriginal = target.origin === serviceOrigin.origin &&
+      const publicOriginal = !sitePreviews && target.origin === serviceOrigin.origin &&
         ['public-media', 'public-replacements'].includes(parts[1]) &&
         !parts.some(part => ['hb-rzstart', 'protected'].includes(part.toLowerCase()));
       if (!publicPreview && !publicProjectPreview && !publicOriginal) throw new Error(`Artwork ${id} has a non-public media URL.`);

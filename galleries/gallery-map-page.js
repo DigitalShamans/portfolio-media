@@ -43,11 +43,10 @@
     const resolveImage = name => {
       const image = new URL(encodeURIComponent(name), root);
       if (versions[name]) image.searchParams.set('v', versions[name]);
-      return {
-        src: GalleryResolution.publicImageUrl(image.href, '1440p', versions.images?.[name]),
-        original: GalleryResolution.publicImageUrl(image.href, '4k', versions.images?.[name]),
-        media: options.media
-      };
+      const files = versions.images?.[name];
+      const src = GalleryResolution.publicImageUrl(image.href, '1440p', files);
+      const original = GalleryResolution.publicImageUrl(image.href, '4k', files);
+      return src === original ? { src } : { src, original, media: options.media };
     };
     document.querySelector('#map-title').textContent = gallery.title;
     const link = document.querySelector('#map-gallery-link');

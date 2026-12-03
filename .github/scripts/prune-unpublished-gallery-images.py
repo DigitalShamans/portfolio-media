@@ -69,6 +69,7 @@ def main():
         raise ValueError('No built homepage found; refusing to prune.')
     delivery = json.loads(options.media_config.read_text(encoding='utf-8'))
     remote_originals = delivery['revision'] is not None
+    site_previews = delivery.get('public_mode') == 'site-previews'
     local_galleries = delivery.get('local_galleries', {})
     required = set()
     migrated = set()
@@ -103,7 +104,7 @@ def main():
                 preview = manifest.parent / '1440p' / Path(name).with_suffix('.webp')
                 if local_images:
                     paths = (original,)
-                elif remote_originals:
+                elif remote_originals or site_previews:
                     migrated.add(original.resolve())
                     paths = (preview,)
                 else:
@@ -131,11 +132,23 @@ def main():
         if path.is_relative_to(site) and path.is_file():
             required.add(path)
 
+    if site_previews:
+        catalogue = json.loads((site / 'artworks.json').read_text(encoding='utf-8'))['artworks']
+        for artwork in catalogue.values():
+            for rendition in artwork.get('media', []):
+                url = rendition['url']
+                if not url.startswith(('/galleries/', '/projects/')):
+                    raise ValueError(f'Public artwork catalogue points outside the published artwork: {url}')
+                retain_url(url, ORIGIN)
+
     # Preserve SEO images, fallback pictures, and any explicit page/CSS image links.
     # Asset-version data attributes are metadata, not image references.
     for page in site.rglob('*.html'):
         document = References()
-        document.feed(page.read_text(encoding='utf-8'))
+        markup = page.read_text(encoding='utf-8')
+        if site_previews and 'data-gallery-site-previews="true"' in markup and re.search(r'/public-(?:media|replacements)/', markup):
+            raise ValueError(f'Public gallery page exposes an original media URL: {page.relative_to(site)}')
+        document.feed(markup)
         base = urljoin(ORIGIN, page.relative_to(site).as_posix())
         base = urljoin(base, document.base)
         for value in document.urls:
