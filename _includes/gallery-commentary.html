@@ -36,6 +36,7 @@
       {% if opening.title %}{{ invitation }}{% endif %}
       <form class="gallery-commentary__search" role="search" aria-label="Find a portfolio topic"
         data-topics="{{ '/assets/gallery-commentary-topics.json' | relative_url }}?v={{ site.data.portfolio_metadata_versions.topics | escape }}"
+        data-fallback-galleries="{{ site.data.assistant_fallback_galleries | jsonify | escape }}"
         {% if site.data.portfolio_metadata_versions.artworks %}
           data-artworks="{{ '/artworks.json' | relative_url }}?v={{ site.data.portfolio_metadata_versions.artworks | escape }}"
         {% endif %}>
