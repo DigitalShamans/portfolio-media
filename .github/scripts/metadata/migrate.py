@@ -16,7 +16,7 @@ from uuid import NAMESPACE_URL, UUID, uuid5
 AUTOMATIC_SOURCES = {'record', 'visual', 'derived'}
 GALLERY_FIELDS = {'developer', 'client', 'productionPeriod', 'services', 'engine', 'software', 'platforms',
                   'workPlatforms', 'genre', 'artStyle', 'themes', 'tags', 'contributors', 'externalLinks'}
-ARTWORK_FIELDS = {'title', 'project', 'engine', 'platforms', 'workPlatforms', 'artStyle',
+ARTWORK_FIELDS = {'title', 'project', 'engine', 'platforms', 'artStyle',
                   'description', 'caption', 'notes', 'themes', 'tags', 'width', 'height'}
 LIST_FIELDS = {'services', 'engine', 'software', 'platforms', 'workPlatforms', 'genre', 'themes', 'tags'}
 IMAGE_SUFFIXES = {'.jpg', '.jpeg', '.png', '.webp', '.avif', '.gif'}

@@ -337,10 +337,83 @@ test('one artwork has the same project facts and search evidence in every galler
     assert.match(match('Harbour Project Asura architecture').context.note, /Project: Harbour Project · Engine: Asura/);
     assert.equal(match('Courtyard').context.note, record.caption);
     assert.match(match('original lighting pass').context.note, /Notes: Original lighting pass/);
-    assert.match(match('Xbox').context.note, /Work platforms: Xbox/);
+    assert.match(match('Xbox').context.note, /Platforms: PC, Xbox/);
+    assert.match(match('Show me artwork targeting Xbox').context.note, /Platforms: Xbox/);
     assert.equal(match('industrial architecture using Unity'), undefined);
     assert.equal(match('Unreal architecture'), undefined);
   }
+});
+
+test('artwork platform projection merges legacy fields and keeps only current canonical role evidence', () => {
+  const { GalleryData, PortfolioMetadata } = initialize();
+  const findTopic = initializeSearch();
+  const document = GalleryData.parseDocument(JSON.stringify(album));
+  const project = record => PortfolioMetadata.addGalleryMetadata(topic, document, { [artworkId]: record }).artworks[0];
+  const legacy = project({ platforms: ['Windows', 'Meta Quest 3'], workPlatforms: ['meta quest 3', 'PICO 4'] });
+  assert.deepEqual(asObject(legacy.metadataFields), [{ label: 'Platforms', value: 'Windows, Meta Quest 3, PICO 4' }]);
+  assert.deepEqual(asObject(legacy.artworkPlatforms), {
+    values: ['Windows', 'Meta Quest 3', 'PICO 4'], release: ['Windows', 'Meta Quest 3'], work: ['Meta Quest 3', 'PICO 4'],
+  });
+  const input = {
+    platforms: ['Windows', 'Meta Quest 3', 'Cloud Deck 9'], workPlatforms: ['PICO 4'],
+    platformEvidence: { roles: { Windows: ['release'], 'Meta Quest 3': ['work'], 'PICO 4': ['release'], 'Ghost VR': ['work'] },
+      releaseOrigin: { source: 'record', reference: 'https://example.test/release' } },
+  };
+  const original = JSON.stringify(input);
+  const migrated = project(input);
+  assert.equal(JSON.stringify(input), original);
+  assert.deepEqual(asObject(migrated.metadataFields), [{ label: 'Platforms', value: 'Windows, Meta Quest 3, Cloud Deck 9, PICO 4' }]);
+  assert.deepEqual(asObject(migrated.artworkPlatforms), {
+    values: ['Windows', 'Meta Quest 3', 'Cloud Deck 9', 'PICO 4'], release: ['Windows'], work: ['Meta Quest 3', 'PICO 4'],
+  });
+  const match = input => findTopic(input, [migrated], () => false);
+  assert.match(match('Show me artwork released on Windows').context.note, /Platforms: Windows$/);
+  assert.match(match('Show me artwork targeting PICO 4').context.note, /Platforms: Meta Quest 3, PICO 4$/);
+  assert.equal(match('Show me artwork released on PICO 4'), undefined);
+  assert.equal(match('Show me artwork targeting Windows'), undefined);
+  assert.equal(match('Show me artwork targeting Ghost VR'), undefined);
+  assert.ok(match('Show me artwork Cloud Deck 9'));
+  assert.equal(match('Show me artwork targeting Cloud Deck 9'), undefined);
+  assert.equal(match('Show me artwork released on Cloud Deck 9'), undefined);
+  const generic = project({ platforms: ['Cloud Deck 9'] });
+  assert.ok(findTopic('Cloud Deck 9', [generic], () => false));
+  assert.equal(findTopic('Show me artwork released on Cloud Deck 9', [generic], () => false), undefined);
+});
+
+test('standalone artwork evidence requires a current work role and displays one Platforms field', () => {
+  const { GalleryData, PortfolioMetadata } = initialize();
+  const findTopic = initializeSearch();
+  const document = GalleryData.parseDocument(JSON.stringify({ ...album, workPlatforms: ['Meta Quest 3'] }));
+  const description = 'We built this scene for a standalone VR headset. We profiled the build on Meta Quest 3.';
+  const match = (platforms, roles) => {
+    const catalogue = { [artworkId]: { description, platforms, platformEvidence: { roles } } };
+    const gallery = PortfolioMetadata.addGalleryMetadata(topic, document, catalogue);
+    return findTopic('Show me standalone VR work', gallery.artworks, () => false);
+  };
+  const result = match(['Windows', 'Meta Quest 3'], { Windows: ['release'], 'Meta Quest 3': ['work'] });
+  assert.match(result.context.note, /Platforms: Meta Quest 3.*artwork documentation.*standalone VR headset/s);
+  assert.doesNotMatch(result.context.note, /Work platforms:|Windows/);
+  assert.equal(match(['Meta Quest 3'], { 'Meta Quest 3': ['release'] }), undefined);
+  assert.equal(match(['Meta Quest 3'], {}), undefined);
+  assert.equal(match(['Windows'], { 'Meta Quest 3': ['work'] }), undefined);
+});
+
+test('artwork responsibilities are authored separately from contributors', () => {
+  const { GalleryData, PortfolioMetadata } = initialize();
+  const findTopic = initializeSearch();
+  const document = GalleryData.parseDocument(JSON.stringify({ ...album, responsibilities: ['Gallery scheduling'] }));
+  const contributors = [{ name: 'Avery', role: 'Art lead' }];
+  const project = record => PortfolioMetadata.addGalleryMetadata(topic, document, { [artworkId]: record }).artworks[0];
+  const artwork = project({ responsibilities: ['Lighting', 'Set dressing'], contributors });
+  assert.deepEqual(asObject(artwork.metadataFields), [
+    { label: 'Responsibilities', value: 'Lighting, Set dressing' }, { label: 'Contributors', value: 'Avery — Art lead' },
+  ]);
+  const match = (query, record = artwork) => findTopic(query, [record], () => false);
+  assert.match(match('Lighting').context.note, /Responsibilities: Lighting, Set dressing/);
+  assert.match(match('Avery').context.note, /Contributors: Avery — Art lead/);
+  assert.equal(match('Gallery scheduling'), undefined);
+  const cleared = project({ contributors, fieldOrigins: { responsibilities: { source: 'manual' } } });
+  assert.equal(match('Responsibilities', cleared), undefined);
 });
 
 test('artwork search keeps authored answers while leaving inherited discussion out of artwork facts', () => {

@@ -19,8 +19,8 @@ const primaryId = '647b0b10-3f21-4973-93ca-91cb298b9fa5';
 const comparisonId = 'baf32eab-f45f-4052-9192-511c31896099';
 const previewUrl = 'https://assets.example.test/gallery/originals/preview-with-a-long-filename-used-by-the-artwork-metadata-card.webp?variant=01&revision=abc123#image';
 const artworkFieldLabels = [
-  'Title', 'Project', 'Engine', 'Release platforms', 'Work platforms', 'Art style',
-  'Description', 'Caption', 'Notes', 'Themes', 'Tags', 'Contributors', 'Project links', 'Width', 'Height', 'Image files',
+  'Title', 'Project', 'Engine', 'Platforms', 'Art style',
+  'Description', 'Caption', 'Notes', 'Themes', 'Tags', 'Responsibilities', 'Contributors', 'Project links', 'Width', 'Height', 'Image Versions',
 ];
 const emptyArtworkFields = Object.fromEntries(artworkFieldLabels.map(label => [label, 'Not set']));
 const catalogue = {
@@ -31,8 +31,9 @@ const catalogue = {
       title: 'Comparison artwork',
       project: 'Snowboarding concept art',
       engine: 'Unreal Engine 4',
-      platforms: ['Oculus VR'],
-      workPlatforms: ['Oculus VR'],
+      platforms: ['Oculus VR', 'Meta Quest 3'],
+      workPlatforms: ['oculus vr', 'PC VR'],
+      platformEvidence: { roles: { 'Oculus VR': ['release'], 'Meta Quest 3': ['work'] } },
       description: '<b>Read as text</b>',
       caption: 'An annotated colour study.',
       notes: 'Public production context.',
@@ -41,6 +42,7 @@ const catalogue = {
       artStyle: 'Painterly',
       themes: ['Winter', 'Coastal settlement'],
       tags: ['Snow', 'Cabin'],
+      responsibilities: ['Concept art', 'Colour studies'],
       contributors: [{ name: 'Mara Voss', role: 'Concept artist' }, { name: 'Quinn Shore' }],
       externalLinks: [{ label: 'Catalogue source', url: 'https://records.example.test/gallery' }],
       media: [
@@ -173,8 +175,7 @@ async function assertRecord(panel, id, filename) {
     assert.equal(metadata.Title, expected.title);
     assert.equal(metadata.Project, expected.project);
     assert.equal(metadata.Engine, expected.engine);
-    assert.equal(metadata['Release platforms'], expected.platforms.join(', '));
-    assert.equal(metadata['Work platforms'], expected.workPlatforms.join(', '));
+    assert.equal(metadata.Platforms, 'Oculus VR, Meta Quest 3, PC VR');
     assert.equal(metadata.Description, expected.description);
     assert.equal(metadata.Caption, expected.caption);
     assert.equal(metadata.Notes, expected.notes);
@@ -182,11 +183,12 @@ async function assertRecord(panel, id, filename) {
     assert.equal(metadata['Art style'], 'Painterly');
     assert.equal(metadata.Themes, 'Winter, Coastal settlement');
     assert.equal(metadata.Tags, 'Snow, Cabin');
+    assert.equal(metadata.Responsibilities, 'Concept art, Colour studies');
     assert.match(metadata.Contributors, /Mara Voss.+Concept artist.+Quinn Shore/s);
     assert.equal(metadata.Width, '96 px');
     assert.equal(metadata.Height, '64 px');
     assert.equal(metadata['Project links'], '1 link');
-    assert.equal(metadata['Image files'], 'Preview, Original');
+    assert.equal(metadata['Image Versions'], 'Preview, Original');
   } else {
     assert.deepEqual(metadata, { ...emptyArtworkFields, Title: expected.title, Width: '96 px', Tags: 'Landscape' });
   }
@@ -280,7 +282,7 @@ test('technical groups can be expanded while Ctrl and Shift are held', async t =
 
   for (const [label, content] of [
     ['Project links', ['Catalogue source', 'https://records.example.test/gallery']],
-    ['Image files', ['preview', 'original', previewUrl, 'https://assets.example.test/source.tif']],
+    ['Image Versions', ['preview', 'original', previewUrl, 'https://assets.example.test/source.tif']],
   ]) {
     const term = record.locator(':scope > dt').filter({ hasText: new RegExp(`^${label}$`) });
     const details = term.locator('xpath=following-sibling::dd[1]').locator('details').first();
@@ -297,9 +299,11 @@ test('technical groups can be expanded while Ctrl and Shift are held', async t =
   await technical.getByText('Technical metadata', { exact: true }).click();
   const bookkeeping = technical.locator('[data-inspector-bookkeeping]');
   const groups = await bookkeeping.locator(':scope > dt').allTextContents();
-  assert.deepEqual(groups, ['Metadata sources', 'Proposed changes']);
-  await bookkeeping.getByText('Image files, Title', { exact: true }).click();
+  assert.deepEqual(groups, ['Metadata sources', 'Proposed changes', 'Platform evidence']);
+  await bookkeeping.getByText('Image Versions, Title', { exact: true }).click();
   assert.match(await bookkeeping.innerText(), /https:\/\/archive\.example\.test\/provenance/);
+  await bookkeeping.locator('summary').filter({ hasText: /^Roles$/ }).click();
+  assert.match(await bookkeeping.innerText(), /Meta Quest 3\s+work/i);
   await bookkeeping.getByText('1 field', { exact: true }).click();
   assert.match(await bookkeeping.innerText(), /Unconfirmed draft description/);
 

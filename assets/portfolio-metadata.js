@@ -12,7 +12,8 @@ const PortfolioMetadata = (() => {
     ['themes', 'Themes'], ['tags', 'Tags'], ['contributors', 'Contributors'], ['externalLinks', 'Project links'],
   ];
   const artworkFieldLabels = [
-    ['project', 'Project'], ...fieldLabels, ['caption', 'Caption'], ['notes', 'Notes'],
+    ['project', 'Project'], ...fieldLabels.filter(([key]) => key !== 'workPlatforms'),
+    ['caption', 'Caption'], ['notes', 'Notes'],
   ];
 
   function publicUrl(url) {
@@ -120,6 +121,42 @@ const PortfolioMetadata = (() => {
       .filter(field => field.value);
   }
 
+  function platformTerms(value) {
+    const terms = typeof value === 'string' ? value.split(',') : value;
+    return Array.isArray(terms) ? terms.filter(term => typeof term === 'string').map(term => term.trim()).filter(Boolean) : [];
+  }
+
+  function artworkPlatformValues(record) {
+    const canonical = platformTerms(record.platforms);
+    const evidence = record.platformEvidence;
+    const migrated = evidence && typeof evidence === 'object' && !Array.isArray(evidence);
+    const legacy = !migrated && (Object.hasOwn(record, 'workPlatforms') ||
+      Object.hasOwn(record.fieldOrigins ?? {}, 'workPlatforms'));
+    const legacyWork = platformTerms(record.workPlatforms);
+    const names = new Map();
+    const rolesByName = new Map();
+    for (const value of [...canonical, ...legacyWork]) {
+      const key = value.toLowerCase();
+      if (!names.has(key)) names.set(key, value);
+    }
+    if (migrated) {
+      const canonicalNames = new Set(canonical.map(value => value.toLowerCase()));
+      for (const [platform, roles] of Object.entries(evidence.roles ?? {})) {
+        const key = platform.trim().toLowerCase();
+        if (canonicalNames.has(key) && Array.isArray(roles)) rolesByName.set(key, roles);
+      }
+    } else if (legacy) {
+      for (const value of canonical) rolesByName.set(value.toLowerCase(), ['release']);
+    }
+    for (const value of legacyWork) {
+      const key = value.toLowerCase();
+      rolesByName.set(key, [...(rolesByName.get(key) ?? []), 'work']);
+    }
+    const values = [...names.values()];
+    const withRole = role => values.filter(value => rolesByName.get(value.toLowerCase())?.includes(role));
+    return { values, release: withRole('release'), work: withRole('work') };
+  }
+
   function publishedText(record, field) {
     const value = typeof record[field] === 'string' ? record[field].trim() : '';
     if (value || record.fieldOrigins?.[field]?.source === 'manual') return value;
@@ -153,12 +190,14 @@ const PortfolioMetadata = (() => {
         const context = artworkContext(record, authored && { ...authored.context, label: authored.title });
         const title = context?.label;
         const description = context?.note;
+        const artworkPlatforms = artworkPlatformValues(record);
         artworks.push({
           ...authored, reference, title: title ?? `${topic.title}, image ${imageNumber}`, searchTitle: title ?? '',
           description: description ?? '',
           context: { ...context, label: title, note: description ?? `An artwork in ${topic.title}.` },
           artworkEvidence: [title, description].filter(Boolean).join(' '),
-          metadataFields: metadataFields(record, artworkFieldLabels), catalogueArtwork: true,
+          metadataFields: metadataFields({ ...record, platforms: artworkPlatforms.values }, artworkFieldLabels),
+          artworkPlatforms, catalogueArtwork: true,
         });
       }
     }
