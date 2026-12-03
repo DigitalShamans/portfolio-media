@@ -247,6 +247,18 @@ class PreparationTests(unittest.TestCase):
         self.assertEqual(patches[2]["c" * 40], old_catalog["c" * 40])
         self.assertEqual(set(patches[2]["d" * 40]["galleries"]), {"example"})
         self.assertEqual(len(plan["service_requests"]), 1)
+
+        tool.write(paths[1], tool.encoded({**old_delivery, "public_mode": "site-previews"}))
+        args.service_source = None
+        tool.release_plan(args)
+        plan = tool.read_json(plan_path)
+        self.assertEqual(len(plan["changes"]), 2)
+        self.assertNotIn("service_requests", plan)
+        preview = plan["preview_requests"][0]
+        self.assertEqual(preview["path"], "/galleries/example/1440p/First.webp")
+        self.assertEqual(preview["expected"]["bytes"],
+                         (self.stage / "public/galleries/example/1440p/First.webp").stat().st_size)
+
         tool.write(self.stage / "public/galleries/example/gallery.json", b"tampered")
         with self.assertRaises(ValueError):
             tool.release_plan(args)

@@ -420,38 +420,58 @@ def release_plan(args):
     slug, revision = source["slug"], args.revision
     require(SHA.fullmatch(revision), "Use a full lowercase 40-character private commit SHA.")
     approved = read_json(stage / "approved.json")
-    website, service = args.website.resolve(), args.service_source.resolve()
+    website = args.website.resolve()
     require(not (website / "galleries" / slug).exists() and not (website / "artur/galleries" / slug).exists(),
             "This helper prepares NEW galleries only; existing gallery updates require review.")
-    targets = [website / "_data/public-gallery-originals.json", website / "_data/gallery_delivery.json",
-               service / "worker/public-media.json"]
+    targets = [website / "_data/public-gallery-originals.json", website / "_data/gallery_delivery.json"]
     old = [path.read_bytes() for path in targets]
-    inventory, delivery, catalog = [json.loads(data.decode("utf-8-sig")) for data in old]
+    inventory, delivery = [json.loads(data.decode("utf-8-sig")) for data in old]
     require(slug not in inventory["galleries"] and slug not in delivery.get("gallery_revisions", {}),
             "Gallery already has approval/delivery metadata.")
-    require(revision not in catalog, "Service revision already exists; do not replace an immutable catalog.")
     inventory["galleries"][slug] = approved
     delivery.setdefault("gallery_revisions", {})[slug] = revision
-    catalog[revision] = {"galleries": {slug: approved}}
-    changes = []
-    for index, (target, previous, updated) in enumerate(zip(targets, old, (inventory, delivery, catalog))):
-        patch = args.plan.parent / (args.plan.stem + f".patch-{index + 1}.json")
-        write(patch, encoded(updated))
-        changes.append({"target": str(target), "expected_sha256": digest(previous),
-                        "replacement": str(patch.resolve()), "replacement_sha256": digest(encoded(updated))})
-    requests = [{"type": "jpg", "url": f"{delivery['service_origin']}/public-media/{revision}/{slug}/{name}",
-                 "expected": {"bytes": item["size"], "git_blob_sha": item["blob"]}}
-                for name, item in approved.items()]
-    plan = {"schema_version": 1, "slug": slug, "media_revision": revision, "changes": changes,
+    updated = [inventory, delivery]
+    plan = {"schema_version": 1, "slug": slug, "media_revision": revision,
             "staged_private": str(stage / "private"), "staged_public": str(stage / "public"),
-            "service_catalog_scope": [slug], "required_active_revision_addition": revision,
-            "service_requests": requests, "routes": [f"/galleries/{slug}/", f"/artur/galleries/{slug}/"],
+            "routes": [f"/galleries/{slug}/", f"/artur/galleries/{slug}/"],
             "boundaries": ["No repository files changed and no publication performed.",
                            "Verify full private commit tree matches staged originals and approval before publishing.",
                            "Recheck target hashes before applying patches; review existing dirty changes.",
-                           "Retain existing MEDIA_PUBLIC_REVISIONS and add the new private revision.",
-                           "Deploy and verify the service before one Pages release; retain rollback revisions.",
                            "Homepage cards, project redirects and sitemap intent require explicit separate review."]}
+    if delivery.get("public_mode") == "site-previews":
+        staged = read_json(stage / "artifacts.json")
+        plan["preview_requests"] = [
+            {"type": "webp", "path": path.removeprefix("public"),
+             "expected": {"bytes": item["bytes"], "git_blob_sha": item["git_blob_sha"]}}
+            for path, item in staged.items()
+            if path.startswith(f"public/galleries/{slug}/1440p/") and path.endswith(".webp")
+        ]
+        plan["boundaries"].append("Publish the staged web assets with the gallery and verify the preview requests.")
+    else:
+        require(args.service_source, "Legacy original delivery requires --service-source.")
+        target = args.service_source.resolve() / "worker/public-media.json"
+        previous = target.read_bytes()
+        catalog = json.loads(previous.decode("utf-8-sig"))
+        require(revision not in catalog, "Service revision already exists; do not replace an immutable catalog.")
+        catalog[revision] = {"galleries": {slug: approved}}
+        targets.append(target)
+        old.append(previous)
+        updated.append(catalog)
+        plan.update(service_catalog_scope=[slug], required_active_revision_addition=revision,
+                    service_requests=[
+                        {"type": "jpg", "url": f"{delivery['service_origin']}/public-media/{revision}/{slug}/{name}",
+                         "expected": {"bytes": item["size"], "git_blob_sha": item["blob"]}}
+                        for name, item in approved.items()])
+        plan["boundaries"].extend(["Retain existing MEDIA_PUBLIC_REVISIONS and add the new private revision.",
+                                   "Deploy and verify the service before one Pages release; retain rollback revisions."])
+    changes = []
+    for index, (target, previous, replacement) in enumerate(zip(targets, old, updated)):
+        patch = args.plan.parent / (args.plan.stem + f".patch-{index + 1}.json")
+        payload = encoded(replacement)
+        write(patch, payload)
+        changes.append({"target": str(target), "expected_sha256": digest(previous),
+                        "replacement": str(patch.resolve()), "replacement_sha256": digest(payload)})
+    plan["changes"] = changes
     write(args.plan, encoded(plan))
     print(f"Wrote reviewable release plan: {args.plan}")
 
@@ -472,7 +492,7 @@ def main():
     planning.add_argument("--stage", type=Path, required=True)
     planning.add_argument("--revision", required=True)
     planning.add_argument("--website", type=Path, required=True)
-    planning.add_argument("--service-source", type=Path, required=True)
+    planning.add_argument("--service-source", type=Path)
     planning.add_argument("--plan", type=Path, required=True)
     checkpoint = commands.add_parser("private-plan", help="Write the private approval merge before its immutable checkpoint; never apply.")
     checkpoint.add_argument("--stage", type=Path, required=True)

@@ -22,6 +22,24 @@ function resolution(baseURI, wide = false, delivery = {}) {
   });
 }
 
+test('public previews stay on the portfolio site for fullscreen and wide screens', () => {
+  const files = {
+    preview: '/galleries/hb-egypt/1440p/Shot.webp?v=preview-hash',
+    original: `${serviceOrigin}/public-media/${commit}/hb-egypt/Shot.jpg`,
+  };
+  for (const prefix of ['', '/artur']) {
+    const mapper = resolution(`https://digitalshamans.co.uk${prefix}/galleries/hb-egypt/`, true, {
+      gallerySitePreviews: 'true', galleryOriginalsOrigin: serviceOrigin, galleryOriginalsRevision: commit,
+    });
+    const expected = 'https://digitalshamans.co.uk' + files.preview;
+    assert.equal(mapper.current(), '1440p');
+    assert.equal(mapper.select(files, '4k').url, expected);
+    assert.equal(mapper.publicImageUrl('/galleries/hb-egypt/Shot.jpg', '4k', files), expected);
+    assert.equal(mapper.publicImageUrl('/galleries/hb-egypt/Shot.jpg', '4k'),
+      'https://digitalshamans.co.uk/galleries/hb-egypt/1440p/Shot.webp?webp=q92-m6');
+  }
+});
+
 test('primary, wireframe and checker names become clean WebP URLs on both portfolio routes', () => {
   for (const prefix of ['', '/artur']) {
     const mapper = resolution('https://digitalshamans.co.uk' + prefix + '/galleries/hb-egypt/');

@@ -46,6 +46,7 @@ def manifest_items(document):
 def gallery_versions(tracked, webps, releases):
     delivery = json.loads((ROOT / '_data/gallery_delivery.json').read_text(encoding='utf-8'))
     local_galleries = delivery.get('local_galleries', {})
+    site_previews = delivery.get('public_mode') == 'site-previews'
     versions = {}
     for path in tracked:
         if len(path.parts) != 3 or path.name != 'gallery.json':
@@ -94,14 +95,16 @@ def gallery_versions(tracked, webps, releases):
                     images[name] = {'preview': asset_url(path.parent / name, digest)}
                     continue
                 preview = path.parent / '1440p' / PurePosixPath(name).with_suffix('.webp').name
-                name_url = quote(name, safe="~!*'()")
-                if not delivery['revision']:
-                    original = asset_url(path.parent / name, tracked[path.parent / name])
-                elif name in replacements:
-                    original = f"{delivery['service_origin']}/public-replacements/{folder}/{replacements[name]}/{name_url}"
-                else:
-                    original = f"{delivery['service_origin']}/public-media/{revision}/{folder}/{name_url}"
-                images[name] = {'preview': asset_url(preview, webps[f'/{preview}']), 'original': original}
+                images[name] = {'preview': asset_url(preview, webps[f'/{preview}'])}
+                if not site_previews:
+                    name_url = quote(name, safe="~!*'()")
+                    if not delivery['revision']:
+                        original = asset_url(path.parent / name, tracked[path.parent / name])
+                    elif name in replacements:
+                        original = f"{delivery['service_origin']}/public-replacements/{folder}/{replacements[name]}/{name_url}"
+                    else:
+                        original = f"{delivery['service_origin']}/public-media/{revision}/{folder}/{name_url}"
+                    images[name]['original'] = original
                 if compare_formats:
                     avif = preview.with_suffix('.avif')
                     images[name]['avif'] = asset_url(avif, tracked[avif])

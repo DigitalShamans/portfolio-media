@@ -10,7 +10,7 @@ python .github/tests/test_metadata_migration.py
 
 The default run lists the proposed file changes. Use `--write` after review. Stage new gallery documents and approved previews in Git before migration so the command can verify their paths, including in sparse checkouts. Gallery images must already have permanent artwork IDs. The command keeps each gallery's item order and reuses a single artwork record across its gallery memberships. It uses the repository's media delivery and approval data. It requires no network requests or image processing.
 
-The command refreshes current media URLs for records with derived media provenance. It preserves manual media values and clears, as well as media of unknown origin. An unchanged rendition retains its exact URL and additional metadata. Prior immutable originals remain governed by the existing media delivery and release records.
+The command refreshes current media URLs for records with derived media provenance. It preserves manual media values and clears, as well as media of unknown origin. An unchanged rendition retains its exact URL and additional metadata. Galleries in `site-previews` mode derive public WebP links from the tracked gallery preview files.
 
 Use `--reviewed path/to/proposals.json` to apply optional, publicly shareable enrichment. The input is transient. The values and their provenance are saved in the gallery documents and `artworks.json`.
 

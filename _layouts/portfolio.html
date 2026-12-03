@@ -8,7 +8,7 @@
   {% assign gallery_prefix = '/galleries/' %}
 {% endif %}
 <!doctype html>
-<html lang="en"{% if page.font_preview %} data-font-preview="{{ page.font_preview.id | escape }}"{% endif %} data-gallery4k-media="{{ site.gallery_4k_media | escape }}" data-gallery-base-url="{{ site.baseurl | escape }}">
+<html lang="en"{% if page.font_preview %} data-font-preview="{{ page.font_preview.id | escape }}"{% endif %} data-gallery4k-media="{{ site.gallery_4k_media | escape }}" data-gallery-base-url="{{ site.baseurl | escape }}"{% if site.data.gallery_delivery.public_mode == 'site-previews' %} data-gallery-site-previews="true"{% endif %}>
 <head>
   <meta charset="utf-8">
   {% include portfolio-diagnostics.html section='portfolio' %}
@@ -20,7 +20,7 @@
   <link rel="stylesheet" href="{{ '/assets/portfolio.css' | relative_url }}?v=12">
   {% if page.font_preview == nil %}
     {% if site.data.portfolio_gallery_preloads %}
-      <script src="{{ '/assets/gallery-resolution.js' | relative_url }}?v=10" defer></script>
+      <script src="{{ '/assets/gallery-resolution.js' | relative_url }}?v=11" defer></script>
     {% endif %}
     <link rel="stylesheet" href="{{ '/assets/portfolio-tile-preview.css' | relative_url }}?v=1">
     <script src="{{ '/assets/portfolio-tile-preview.js' | relative_url }}?v=5" defer></script>
