@@ -16,7 +16,8 @@ from uuid import NAMESPACE_URL, UUID, uuid5
 AUTOMATIC_SOURCES = {'record', 'visual', 'derived'}
 GALLERY_FIELDS = {'developer', 'client', 'productionPeriod', 'services', 'engine', 'software', 'platforms',
                   'workPlatforms', 'genre', 'artStyle', 'themes', 'tags', 'contributors', 'externalLinks'}
-ARTWORK_FIELDS = {'title', 'description', 'themes', 'tags', 'width', 'height'}
+ARTWORK_FIELDS = {'title', 'project', 'engine', 'platforms', 'workPlatforms', 'artStyle',
+                  'description', 'caption', 'notes', 'themes', 'tags', 'width', 'height'}
 LIST_FIELDS = {'services', 'engine', 'software', 'platforms', 'workPlatforms', 'genre', 'themes', 'tags'}
 IMAGE_SUFFIXES = {'.jpg', '.jpeg', '.png', '.webp', '.avif', '.gif'}
 SLUG_PATTERN = r'[a-z0-9]+(?:-[a-z0-9]+)*'
@@ -142,10 +143,10 @@ def nonempty_text(value):
     return isinstance(value, str) and bool(value.strip())
 
 
-def valid_field(field, value):
+def valid_field(field, value, *, artwork=False):
     if field in ('width', 'height'):
         return type(value) is int and value > 0
-    if field in LIST_FIELDS:
+    if field in LIST_FIELDS and not (artwork and field == 'engine'):
         return isinstance(value, list) and all(nonempty_text(item) for item in value)
     if field == 'contributors':
         return isinstance(value, list) and all(
@@ -164,7 +165,7 @@ def apply_review(record, candidate_fields, allowed_fields, timestamp):
             raise ValueError(f'Field is not eligible for public enrichment: {field}')
         if (not isinstance(candidate, dict) or set(candidate) - {'value', 'source', 'reference'} or
                 not isinstance(candidate.get('source'), str) or
-                not valid_field(field, candidate.get('value')) or
+                not valid_field(field, candidate.get('value'), artwork=allowed_fields == ARTWORK_FIELDS) or
                 ('reference' in candidate and not is_https(candidate['reference']))):
             raise ValueError(f'Invalid enrichment proposal for {field}')
         apply_candidate(record, field, candidate, timestamp)

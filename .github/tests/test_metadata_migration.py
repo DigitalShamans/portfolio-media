@@ -67,7 +67,10 @@ class PublicMetadataMigrationTest(unittest.TestCase):
 
         self.write_json('artworks.json', {'schemaVersion': 1, 'artworks': {ARTWORK_ID: {
             'tags': ['Curated label'],
-            'fieldOrigins': {'title': {'source': 'manual', 'modifiedAt': '2026-01-01T12:00:00Z'}},
+            'fieldOrigins': {
+                'title': {'source': 'manual', 'modifiedAt': '2026-01-01T12:00:00Z'},
+                'caption': {'source': 'manual', 'modifiedAt': '2026-01-01T12:00:00Z'},
+            },
             'futureProperty': {'preserve': True},
         }}})
         reviewed = self.write_json('review.json', {
@@ -78,6 +81,12 @@ class PublicMetadataMigrationTest(unittest.TestCase):
             'artworks': {ARTWORK_ID: {
                 'tags': {'value': ['Proposed label'], 'source': 'visual'},
                 'title': {'value': 'Proposed title', 'source': 'record'},
+                'caption': {'value': 'Public caption proposal', 'source': 'record'},
+                'project': {'value': 'Verified project', 'source': 'record'},
+                'engine': {'value': 'Unreal Engine 4', 'source': 'record'},
+                'platforms': {'value': ['Oculus VR'], 'source': 'record'},
+                'workPlatforms': {'value': ['Oculus VR'], 'source': 'record'},
+                'artStyle': {'value': 'Stylised', 'source': 'visual'},
             }},
         })
         args = ('--reviewed', str(reviewed), '--write')
@@ -95,6 +104,14 @@ class PublicMetadataMigrationTest(unittest.TestCase):
         record = catalogue['artworks'][ARTWORK_ID]
         self.assertEqual(record['tags'], ['Curated label'])
         self.assertNotIn('title', record)
+        self.assertNotIn('caption', record)
+        self.assertNotIn('notes', record)
+        self.assertEqual(record['proposals']['caption']['value'], 'Public caption proposal')
+        self.assertEqual(record['project'], 'Verified project')
+        self.assertEqual(record['engine'], 'Unreal Engine 4')
+        self.assertEqual(record['platforms'], ['Oculus VR'])
+        self.assertEqual(record['workPlatforms'], ['Oculus VR'])
+        self.assertEqual(record['artStyle'], 'Stylised')
         self.assertEqual(record['proposals']['title']['value'], 'Proposed title')
         self.assertEqual(record['proposals']['tags']['value'], ['Proposed label'])
         self.assertEqual(record['futureProperty'], {'preserve': True})

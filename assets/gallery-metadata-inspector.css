@@ -1,0 +1,81 @@
+.gallery-metadata-inspector {
+  position: fixed;
+  z-index: 10000;
+  inset: .85rem .85rem auto auto;
+  box-sizing: border-box;
+  width: min(30rem, calc(100vw - 1.7rem));
+  max-height: calc(100dvh - 1.7rem);
+  padding: 1rem;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid #525252;
+  border-radius: .4rem;
+  background: #171717;
+  color: #f2f2f2;
+  box-shadow: 0 .4rem 1.25rem rgb(0 0 0 / 45%);
+  font: .875rem/1.5 system-ui, sans-serif;
+  user-select: text;
+}
+
+.gallery-metadata-inspector__header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .45rem;
+  margin-bottom: .65rem;
+}
+
+.gallery-metadata-inspector h2 { margin: 0 auto 0 0; font-size: 1rem; }
+.gallery-metadata-inspector button {
+  padding: .2rem .55rem;
+  border: 1px solid #6c6c6c;
+  border-radius: .25rem;
+  background: #222;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.gallery-metadata-inspector button[aria-pressed="true"] { background: #e8e8e8; color: #141414; }
+.gallery-metadata-inspector button:focus-visible { outline: 2px solid #f2f2f2; outline-offset: 2px; }
+.gallery-metadata-inspector p { margin: 0 0 .65rem; }
+
+.gallery-metadata-inspector dl:not([hidden]) {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: .28rem .85rem;
+  margin: 0;
+}
+
+.gallery-metadata-inspector dt { color: #bdbdbd; }
+.gallery-metadata-inspector dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.gallery-metadata-inspector .is-empty { color: #a4a4a4; }
+.gallery-metadata-inspector summary { cursor: pointer; }
+
+.gallery-metadata-inspector details dl:not([hidden]) {
+  grid-template-columns: minmax(0, 1fr);
+  margin: .35rem 0 .45rem .3rem;
+  padding-left: .55rem;
+  border-left: 1px solid #474747;
+  font-size: .8rem;
+}
+
+.gallery-metadata-inspector details dd { margin-bottom: .25rem; }
+
+.gallery-metadata-inspector [data-inspector-technical] {
+  margin-top: .75rem;
+  padding-top: .65rem;
+  border-top: 1px solid #3b3b3b;
+}
+
+.gallery-metadata-inspector dl[data-inspector-identity]:not([hidden]) {
+  margin-top: .75rem;
+  padding-top: .65rem;
+  border-top: 1px solid #3b3b3b;
+  color: #ccc;
+  font-size: .76rem;
+}

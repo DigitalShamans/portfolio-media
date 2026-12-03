@@ -352,6 +352,36 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "project": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "engine": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "platforms": {
+          "source": "record",
+          "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "workPlatforms": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "artStyle": {
+          "source": "visual",
+          "reference": "/galleries/carve-snowboarding-vr-concept-art-design/1440p/digital-shamans-digitalshamans-powder-enviro-roughs-06.webp",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "description": {
+          "source": "visual",
+          "reference": "/galleries/carve-snowboarding-vr-concept-art-design/1440p/digital-shamans-digitalshamans-powder-enviro-roughs-06.webp",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -360,7 +390,17 @@
         "Concept Board"
       ],
       "width": 3840,
-      "height": 2160
+      "height": 2160,
+      "project": "Carve Snowboarding",
+      "engine": "Unreal Engine 4",
+      "platforms": [
+        "Oculus VR"
+      ],
+      "workPlatforms": [
+        "Oculus VR"
+      ],
+      "artStyle": "Stylised",
+      "description": "A colour study compares four lighting and route treatments for an ice cave."
     },
     "02025798-eb5e-8117-a57f-cd8cc93c1989": {
       "media": [
@@ -789,6 +829,11 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "caption": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/strange-brigade-ancient-weapons/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -796,7 +841,8 @@
         "Asset Presentation"
       ],
       "width": 2560,
-      "height": 1440
+      "height": 1440,
+      "caption": "From concept, through blockout and proxy to the final quality.\nSubstance Pipeline"
     },
     "054d007b-d4e8-84e4-b721-ed9dc6193dd7": {
       "media": [
@@ -831,6 +877,16 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "caption": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/vegetation/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "engine": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/vegetation/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -842,7 +898,9 @@
         "Nature"
       ],
       "width": 3840,
-      "height": 2160
+      "height": 2160,
+      "caption": "High Fidelity Foliage - Speed Tree 9 - Unreal 5",
+      "engine": "Unreal Engine 5"
     },
     "054ffa06-4ddb-83af-8912-e447bf3f96c7": {
       "media": [
@@ -963,6 +1021,11 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "caption": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/high-poly-models/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -971,7 +1034,8 @@
         "3D Model"
       ],
       "width": 2207,
-      "height": 1328
+      "height": 1328,
+      "caption": "Subdiv polymodeling, nCloth, UV Mapping"
     },
     "05a3c30c-00c5-87cc-b309-697dfa645da0": {
       "media": [
@@ -1093,6 +1157,26 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "project": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "engine": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "platforms": {
+          "source": "record",
+          "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "workPlatforms": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -1100,7 +1184,15 @@
         "Line Drawing"
       ],
       "width": 3840,
-      "height": 2160
+      "height": 2160,
+      "project": "Carve Snowboarding",
+      "engine": "Unreal Engine 4",
+      "platforms": [
+        "Oculus VR"
+      ],
+      "workPlatforms": [
+        "Oculus VR"
+      ]
     },
     "06a9c721-6693-8524-8889-8599ed8a96c7": {
       "media": [
@@ -1655,6 +1747,11 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "caption": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/strange-brigade-environment-art/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -1663,7 +1760,8 @@
         "Atmospheric Lighting"
       ],
       "width": 2560,
-      "height": 1440
+      "height": 1440,
+      "caption": "From a blockout to the production quality."
     },
     "0a9dc1c8-12d1-8599-9ff9-b2f7568d2422": {
       "media": [
@@ -3046,6 +3144,21 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "caption": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/vegetation/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "project": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/vegetation/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "engine": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/vegetation/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -3056,7 +3169,10 @@
         "Nature"
       ],
       "width": 3840,
-      "height": 2160
+      "height": 2160,
+      "caption": "Survisland - Wheat - Speed Tree - Unity",
+      "project": "Survisland",
+      "engine": "Unity"
     },
     "127a7883-be17-894e-8455-860f4f8c5b2b": {
       "media": [
@@ -3091,6 +3207,11 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "caption": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/strange-brigade-environment-art/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -3103,7 +3224,8 @@
         "Nature"
       ],
       "width": 2560,
-      "height": 1440
+      "height": 1440,
+      "caption": "Terrain, Set-dressing, Textures, Assets management and creation, Material Creation, Lighting, VFX placement, Technical Meshes, Profiling and Optimising, BugFixing"
     },
     "12e5742b-1331-8812-a365-148d7b4ff3b6": {
       "media": [
@@ -3446,6 +3568,26 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "project": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "engine": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "platforms": {
+          "source": "record",
+          "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "workPlatforms": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -3454,7 +3596,15 @@
         "Line Drawing"
       ],
       "width": 3840,
-      "height": 2160
+      "height": 2160,
+      "project": "Carve Snowboarding",
+      "engine": "Unreal Engine 4",
+      "platforms": [
+        "Oculus VR"
+      ],
+      "workPlatforms": [
+        "Oculus VR"
+      ]
     },
     "15d64517-4751-8892-9943-c467c87b1a33": {
       "media": [
@@ -3576,6 +3726,11 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "caption": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/strange-brigade-environment-art/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -3584,7 +3739,8 @@
         "Atmospheric Lighting"
       ],
       "width": 2560,
-      "height": 1440
+      "height": 1440,
+      "caption": "From a blockout to the production quality."
     },
     "165e9143-5d96-80ca-a484-24ad1be0d986": {
       "media": [
@@ -3786,6 +3942,11 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "caption": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/strange-brigade-environment-art/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -3798,7 +3959,8 @@
         "Nature"
       ],
       "width": 2560,
-      "height": 1440
+      "height": 1440,
+      "caption": "From a blockout to the production quality."
     },
     "174dd75b-5894-88ed-a869-ed6e5589b7d6": {
       "media": [
@@ -4172,6 +4334,26 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "project": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "engine": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "platforms": {
+          "source": "record",
+          "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "workPlatforms": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -4180,7 +4362,15 @@
         "Concept Board"
       ],
       "width": 3840,
-      "height": 2160
+      "height": 2160,
+      "project": "Carve Snowboarding",
+      "engine": "Unreal Engine 4",
+      "platforms": [
+        "Oculus VR"
+      ],
+      "workPlatforms": [
+        "Oculus VR"
+      ]
     },
     "19841a40-0b7f-86b3-ac60-221e8b500430": {
       "media": [
@@ -4477,6 +4667,11 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "caption": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/strange-brigade-environment-art/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -4485,7 +4680,8 @@
         "Atmospheric Lighting"
       ],
       "width": 2560,
-      "height": 1440
+      "height": 1440,
+      "caption": "Terrain, Set-dressing, Textures, Assets management and creation, Material Creation, Lighting, VFX placement, Technical Meshes, Profiling and Optimising, BugFixing"
     },
     "1a7eaa2d-adaa-864b-91d5-c75a1d99274e": {
       "media": [
@@ -4718,6 +4914,11 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "caption": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/strange-brigade-ancient-weapons/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -4725,7 +4926,8 @@
         "Asset Presentation"
       ],
       "width": 2560,
-      "height": 1440
+      "height": 1440,
+      "caption": "From concept, through blockout and proxy to the final quality.\nSubstance Pipeline"
     },
     "1b08792f-9933-8dcd-9d1a-233a98848303": {
       "media": [
@@ -4854,6 +5056,11 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "caption": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/high-poly-models/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -4862,7 +5069,8 @@
         "3D Model"
       ],
       "width": 2560,
-      "height": 1440
+      "height": 1440,
+      "caption": "Subdiv polymodeling, nCloth, UV Mapping"
     },
     "1bcb72ba-9f37-85db-ba7b-04442cc1950e": {
       "media": [
@@ -5350,6 +5558,21 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "caption": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/vegetation/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "project": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/vegetation/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "engine": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/vegetation/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -5360,7 +5583,10 @@
         "Nature"
       ],
       "width": 3840,
-      "height": 2160
+      "height": 2160,
+      "caption": "Survisland - Pineapple - Speed Tree Unity",
+      "project": "Survisland",
+      "engine": "Unity"
     },
     "1f9367ba-1782-800b-8c8c-cb41ffafec65": {
       "media": [
@@ -5603,6 +5829,11 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "caption": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/strange-brigade-environment-art/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -5611,7 +5842,8 @@
         "Atmospheric Lighting"
       ],
       "width": 2560,
-      "height": 1440
+      "height": 1440,
+      "caption": "Terrain, Set-dressing, Textures, Assets management and creation, Material Creation, Lighting, VFX placement, Technical Meshes, Profiling and Optimising, BugFixing"
     },
     "201efcf1-5de1-8d25-ac8d-a4e9043058fe": {
       "media": [
@@ -5733,6 +5965,11 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "caption": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/strange-brigade-environment-art/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -5741,7 +5978,8 @@
         "Atmospheric Lighting"
       ],
       "width": 2560,
-      "height": 1440
+      "height": 1440,
+      "caption": "From a blockout to the production quality."
     },
     "20a9b157-9fd9-87c9-ae26-53a865d612e2": {
       "media": [
@@ -5956,6 +6194,11 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "caption": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/strange-brigade-environment-art/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -5964,7 +6207,8 @@
         "Atmospheric Lighting"
       ],
       "width": 2560,
-      "height": 1440
+      "height": 1440,
+      "caption": "Terrain, Set-dressing, Textures, Assets management and creation, Material Creation, Lighting, VFX placement, Technical Meshes, Profiling and Optimising, BugFixing"
     },
     "22ca0293-862b-877d-aefa-4c2275e5176b": {
       "media": [
@@ -6090,6 +6334,21 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "project": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/hb-helipad/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "description": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/hb-helipad/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "workPlatforms": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/hb-helipad/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -6101,7 +6360,12 @@
         "Architecture"
       ],
       "width": 3840,
-      "height": 2160
+      "height": 2160,
+      "project": "Hard Bullet",
+      "description": "Light from the doorway and strips along the corridor picks out the dark marble panels.",
+      "workPlatforms": [
+        "Meta Quest 3"
+      ]
     },
     "2351fe70-5494-8f61-8ca7-eff19f5a2f5b": {
       "media": [
@@ -6265,6 +6529,16 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "caption": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/vegetation/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "engine": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/vegetation/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -6276,7 +6550,9 @@
         "Nature"
       ],
       "width": 3840,
-      "height": 2160
+      "height": 2160,
+      "caption": "High Fidelity Foliage - Speed Tree 9 - Unreal 5",
+      "engine": "Unreal Engine 5"
     },
     "23bec463-653a-8b91-8bae-befaffa274f4": {
       "media": [
@@ -7610,6 +7886,11 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "caption": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/strange-brigade-environment-art/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -7618,7 +7899,8 @@
         "Atmospheric Lighting"
       ],
       "width": 2560,
-      "height": 1440
+      "height": 1440,
+      "caption": "Terrain, Set-dressing, Textures, Assets management and creation, Material Creation, Lighting, VFX placement, Technical Meshes, Profiling and Optimising, BugFixing"
     },
     "2aea1a12-a31d-8d57-8e06-4581116c6f2c": {
       "media": [
@@ -7853,6 +8135,11 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "caption": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/strange-brigade-environment-art/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -7861,7 +8148,8 @@
         "Atmospheric Lighting"
       ],
       "width": 2560,
-      "height": 1440
+      "height": 1440,
+      "caption": "Terrain, Set-dressing, Textures, Assets management and creation, Material Creation, Lighting, VFX placement, Technical Meshes, Profiling and Optimising, BugFixing"
     },
     "2c0be951-263a-8a47-bc46-b4b957cdcf25": {
       "media": [
@@ -8208,6 +8496,11 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "caption": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/strange-brigade-environment-art/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -8220,7 +8513,8 @@
         "Nature"
       ],
       "width": 2560,
-      "height": 1440
+      "height": 1440,
+      "caption": "Terrain, Set-dressing, Textures, Assets management and creation, Material Creation, Lighting, VFX placement, Technical Meshes, Profiling and Optimising, BugFixing"
     },
     "2dd805ec-7192-8116-ba5d-02b9318e3340": {
       "media": [
@@ -8471,6 +8765,16 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "project": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/hb-atrium/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "description": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/hb-atrium/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -8482,7 +8786,9 @@
         "Architecture"
       ],
       "width": 3840,
-      "height": 2160
+      "height": 2160,
+      "project": "Hard Bullet",
+      "description": "Cyan light crosses the Atrium floor in front of the curved reception desk."
     },
     "2ec3d805-a7fd-88e2-9cdd-08d9611f64b5": {
       "media": [
@@ -8640,6 +8946,16 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "project": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/hb-egypt/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "description": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/hb-egypt/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -8651,7 +8967,9 @@
         "Architecture"
       ],
       "width": 3840,
-      "height": 2160
+      "height": 2160,
+      "project": "Hard Bullet",
+      "description": "Light through a ceiling opening highlights the temple interior’s stonework."
     },
     "2f9a358f-3b2a-8fb8-a877-8e7e9ff26682": {
       "media": [
@@ -9136,6 +9454,11 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "caption": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/strange-brigade-environment-art/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -9144,7 +9467,8 @@
         "Atmospheric Lighting"
       ],
       "width": 2560,
-      "height": 1440
+      "height": 1440,
+      "caption": "From a blockout to the production quality."
     },
     "336cf57d-4409-819d-9341-f79eca6ac181": {
       "media": [
@@ -9219,6 +9543,11 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "caption": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/strange-brigade-environment-art/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -9227,7 +9556,8 @@
         "Atmospheric Lighting"
       ],
       "width": 2560,
-      "height": 1440
+      "height": 1440,
+      "caption": "Terrain, Set-dressing, Textures, Assets management and creation, Material Creation, Lighting, VFX placement, Technical Meshes, Profiling and Optimising, BugFixing"
     },
     "33c07372-0507-8f26-aba2-4e42e86a01e2": {
       "media": [
@@ -9262,6 +9592,16 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "caption": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/vegetation/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "engine": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/vegetation/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -9273,7 +9613,9 @@
         "Nature"
       ],
       "width": 3840,
-      "height": 2160
+      "height": 2160,
+      "caption": "High Fidelity Foliage - Speed Tree 9 - Unreal 5",
+      "engine": "Unreal Engine 5"
     },
     "33c93608-5784-86c6-b92e-51082daccbc5": {
       "media": [
@@ -9308,6 +9650,21 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "caption": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/vegetation/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "project": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/vegetation/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "engine": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/vegetation/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -9318,7 +9675,10 @@
         "Nature"
       ],
       "width": 3840,
-      "height": 2160
+      "height": 2160,
+      "caption": "Survisland - Wheat - Speed Tree - Unity",
+      "project": "Survisland",
+      "engine": "Unity"
     },
     "33dc1b9b-f503-8911-a741-1d132ae832df": {
       "media": [
@@ -9524,6 +9884,11 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "caption": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/high-poly-models/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -9532,7 +9897,8 @@
         "3D Model"
       ],
       "width": 2560,
-      "height": 1440
+      "height": 1440,
+      "caption": "Subdiv polymodeling, nCloth, UV Mapping"
     },
     "35003984-09dc-8f56-b335-a5dfd6964fcc": {
       "media": [
@@ -10131,6 +10497,11 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "caption": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/strange-brigade-environment-art/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -10139,7 +10510,8 @@
         "Atmospheric Lighting"
       ],
       "width": 2560,
-      "height": 1440
+      "height": 1440,
+      "caption": "Terrain, Set-dressing, Textures, Assets management and creation, Material Creation, Lighting, VFX placement, Technical Meshes, Profiling and Optimising, BugFixing"
     },
     "3816ca7b-66f1-8f2a-9b14-2ef81c8f9130": {
       "media": [
@@ -10464,6 +10836,11 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "caption": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/high-poly-models/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -10472,7 +10849,8 @@
         "3D Model"
       ],
       "width": 2509,
-      "height": 1354
+      "height": 1354,
+      "caption": "Subdiv polymodeling, nCloth, UV Mapping"
     },
     "3a6fc249-2bde-833e-bafd-9bdc851f37ab": {
       "media": [
@@ -10729,6 +11107,11 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "caption": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/high-poly-models/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -10737,7 +11120,8 @@
         "3D Model"
       ],
       "width": 2560,
-      "height": 1440
+      "height": 1440,
+      "caption": "Subdiv polymodeling, nCloth, UV Mapping"
     },
     "3be3aaab-1072-8f5d-9ce2-a4a53ce2c20a": {
       "media": [
@@ -10767,6 +11151,26 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "caption": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/ba253a",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "description": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/ba253a",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "project": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/ba253a",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "engine": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/ba253a",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -10774,7 +11178,11 @@
         "Prop Model"
       ],
       "width": 3840,
-      "height": 2049
+      "height": 2049,
+      "caption": "Phantom Covert Ops - Enviro Prop - Warehouse Boat Hoist - UE4",
+      "description": "A warehouse boat hoist asset made for Phantom: Covert Ops.",
+      "project": "Phantom: Covert Ops",
+      "engine": "Unreal Engine 4"
     },
     "3be51dd3-6e75-877a-b345-e1d1924e0c02": {
       "media": [
@@ -11342,6 +11750,21 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "caption": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/vegetation/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "project": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/vegetation/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "engine": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/vegetation/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -11352,7 +11775,10 @@
         "Nature"
       ],
       "width": 3840,
-      "height": 2160
+      "height": 2160,
+      "caption": "Survisland - SeaWeed - Speed Tree - Unity",
+      "project": "Survisland",
+      "engine": "Unity"
     },
     "3eb75877-d737-8e98-8e8c-0862cfa8512e": {
       "media": [
@@ -11951,6 +12377,11 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "caption": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/strange-brigade-environment-art/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -11959,7 +12390,8 @@
         "Atmospheric Lighting"
       ],
       "width": 2560,
-      "height": 1440
+      "height": 1440,
+      "caption": "From a blockout to the production quality."
     },
     "41e6a5b8-6b8e-8399-8f81-5d02993cade2": {
       "media": [
@@ -12247,6 +12679,16 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "caption": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/vegetation/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "project": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/vegetation/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -12258,7 +12700,9 @@
         "Nature"
       ],
       "width": 3840,
-      "height": 2160
+      "height": 2160,
+      "caption": "Survisland - Papaya Series",
+      "project": "Survisland"
     },
     "4345561e-6589-8a6e-a0ef-1c13e4ecf97a": {
       "media": [
@@ -13061,6 +13505,26 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "project": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "engine": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "platforms": {
+          "source": "record",
+          "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "workPlatforms": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -13072,7 +13536,15 @@
         "Nature"
       ],
       "width": 3840,
-      "height": 2160
+      "height": 2160,
+      "project": "Carve Snowboarding",
+      "engine": "Unreal Engine 4",
+      "platforms": [
+        "Oculus VR"
+      ],
+      "workPlatforms": [
+        "Oculus VR"
+      ]
     },
     "46bd7312-b099-8785-bfa8-cdcc85da17d6": {
       "media": [
@@ -13743,6 +14215,26 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "project": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "engine": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "platforms": {
+          "source": "record",
+          "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "workPlatforms": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -13751,7 +14243,15 @@
         "Line Drawing"
       ],
       "width": 3840,
-      "height": 2160
+      "height": 2160,
+      "project": "Carve Snowboarding",
+      "engine": "Unreal Engine 4",
+      "platforms": [
+        "Oculus VR"
+      ],
+      "workPlatforms": [
+        "Oculus VR"
+      ]
     },
     "4ca6aae2-8bbb-828a-bdb6-e70c5310b425": {
       "media": [
@@ -14490,6 +14990,36 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "project": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "engine": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "platforms": {
+          "source": "record",
+          "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "workPlatforms": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "artStyle": {
+          "source": "visual",
+          "reference": "/galleries/carve-snowboarding-vr-concept-art-design/1440p/digital-shamans-digitalshamans-powder-enviro-concept-01vr.webp",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "description": {
+          "source": "visual",
+          "reference": "/galleries/carve-snowboarding-vr-concept-art-design/1440p/digital-shamans-digitalshamans-powder-enviro-concept-01vr.webp",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -14501,7 +15031,17 @@
         "Nature"
       ],
       "width": 3840,
-      "height": 2160
+      "height": 2160,
+      "project": "Carve Snowboarding",
+      "engine": "Unreal Engine 4",
+      "platforms": [
+        "Oculus VR"
+      ],
+      "workPlatforms": [
+        "Oculus VR"
+      ],
+      "artStyle": "Stylised",
+      "description": "A panoramic snowboarding course winds through a bright mountain valley."
     },
     "5245df15-fd03-8178-8b2e-8cc304a172af": {
       "media": [
@@ -15028,6 +15568,36 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "project": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "engine": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "platforms": {
+          "source": "record",
+          "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "workPlatforms": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "artStyle": {
+          "source": "visual",
+          "reference": "/galleries/carve-snowboarding-vr-concept-art-design/1440p/digital-shamans-digitalshamans-powder-enviro-concept-01.webp",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "description": {
+          "source": "visual",
+          "reference": "/galleries/carve-snowboarding-vr-concept-art-design/1440p/digital-shamans-digitalshamans-powder-enviro-concept-01.webp",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -15039,7 +15609,17 @@
         "Nature"
       ],
       "width": 3840,
-      "height": 2160
+      "height": 2160,
+      "project": "Carve Snowboarding",
+      "engine": "Unreal Engine 4",
+      "platforms": [
+        "Oculus VR"
+      ],
+      "workPlatforms": [
+        "Oculus VR"
+      ],
+      "artStyle": "Stylised",
+      "description": "A wide snowy course leads toward the mountains through yellow gates."
     },
     "550258bb-8d71-80d7-8d9d-bea459cd5e44": {
       "media": [
@@ -15702,6 +16282,11 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "caption": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/strange-brigade-ancient-weapons/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -15709,7 +16294,8 @@
         "Asset Presentation"
       ],
       "width": 2560,
-      "height": 1440
+      "height": 1440,
+      "caption": "From concept, through blockout and proxy to the final quality.\nSubstance Pipeline"
     },
     "585f0db7-5d76-8a77-85d0-de5a2ccc70d3": {
       "media": [
@@ -15907,6 +16493,26 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "project": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "engine": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "platforms": {
+          "source": "record",
+          "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "workPlatforms": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -15915,7 +16521,15 @@
         "Line Drawing"
       ],
       "width": 3840,
-      "height": 2160
+      "height": 2160,
+      "project": "Carve Snowboarding",
+      "engine": "Unreal Engine 4",
+      "platforms": [
+        "Oculus VR"
+      ],
+      "workPlatforms": [
+        "Oculus VR"
+      ]
     },
     "5985672a-ef4b-8538-9c01-88631215aa7c": {
       "media": [
@@ -15950,6 +16564,36 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "project": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "engine": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "platforms": {
+          "source": "record",
+          "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "workPlatforms": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "artStyle": {
+          "source": "visual",
+          "reference": "/galleries/carve-snowboarding-vr-concept-art-design/1440p/digital-shamans-digitalshamans-powder-enviro-concept-04.webp",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "description": {
+          "source": "visual",
+          "reference": "/galleries/carve-snowboarding-vr-concept-art-design/1440p/digital-shamans-digitalshamans-powder-enviro-concept-04.webp",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -15961,7 +16605,17 @@
         "Nature"
       ],
       "width": 3840,
-      "height": 2160
+      "height": 2160,
+      "project": "Carve Snowboarding",
+      "engine": "Unreal Engine 4",
+      "platforms": [
+        "Oculus VR"
+      ],
+      "workPlatforms": [
+        "Oculus VR"
+      ],
+      "artStyle": "Stylised",
+      "description": "A snowboarder in green moves through a blue ice cave toward a bright opening."
     },
     "59b57161-c668-8bcf-a3f8-e95024f2e0d6": {
       "media": [
@@ -16171,6 +16825,11 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "caption": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/strange-brigade-environment-art/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -16183,7 +16842,8 @@
         "Nature"
       ],
       "width": 2560,
-      "height": 1440
+      "height": 1440,
+      "caption": "Terrain, Set-dressing, Textures, Assets management and creation, Material Creation, Lighting, VFX placement, Technical Meshes, Profiling and Optimising, BugFixing"
     },
     "5b8546f1-0684-889a-b57d-da11cbda8f70": {
       "media": [
@@ -16311,6 +16971,26 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "project": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "engine": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "platforms": {
+          "source": "record",
+          "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "workPlatforms": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -16322,7 +17002,15 @@
         "Nature"
       ],
       "width": 3840,
-      "height": 2160
+      "height": 2160,
+      "project": "Carve Snowboarding",
+      "engine": "Unreal Engine 4",
+      "platforms": [
+        "Oculus VR"
+      ],
+      "workPlatforms": [
+        "Oculus VR"
+      ]
     },
     "5bd0ec73-1dbd-81bb-943c-d8c7be8cdf6f": {
       "media": [
@@ -16611,6 +17299,11 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "caption": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/strange-brigade-ancient-weapons/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -16618,7 +17311,8 @@
         "Asset Presentation"
       ],
       "width": 2560,
-      "height": 1440
+      "height": 1440,
+      "caption": "From concept, through blockout and proxy to the final quality.\nSubstance Pipeline"
     },
     "5d72be02-e36c-845a-b5b1-3a8529a701f4": {
       "media": [
@@ -16747,6 +17441,21 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "caption": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/vegetation/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "project": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/vegetation/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "engine": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/vegetation/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -16757,7 +17466,10 @@
         "Nature"
       ],
       "width": 3840,
-      "height": 2160
+      "height": 2160,
+      "caption": "Survisland - Pineapple - Speed Tree Unity",
+      "project": "Survisland",
+      "engine": "Unity"
     },
     "5dd2185a-daa8-80eb-8890-d8a7f5aa2c76": {
       "media": [
@@ -17286,6 +17998,11 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "caption": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/high-poly-models/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -17296,7 +18013,8 @@
         "Nature"
       ],
       "width": 2511,
-      "height": 1338
+      "height": 1338,
+      "caption": "Subdiv polymodeling, nCloth, UV Mapping"
     },
     "5f70ee1e-e6fd-8ffb-86c5-71f6b93b5b98": {
       "media": [
@@ -17742,6 +18460,11 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "caption": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/strange-brigade-environment-art/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -17754,7 +18477,8 @@
         "Nature"
       ],
       "width": 2560,
-      "height": 1440
+      "height": 1440,
+      "caption": "Terrain, Set-dressing, Textures, Assets management and creation, Material Creation, Lighting, VFX placement, Technical Meshes, Profiling and Optimising, BugFixing"
     },
     "61a733d2-0077-82ae-83f9-b11ba40e1715": {
       "media": [
@@ -18978,6 +19702,26 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "project": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "engine": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "platforms": {
+          "source": "record",
+          "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "workPlatforms": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -18989,7 +19733,15 @@
         "Nature"
       ],
       "width": 3840,
-      "height": 2160
+      "height": 2160,
+      "project": "Carve Snowboarding",
+      "engine": "Unreal Engine 4",
+      "platforms": [
+        "Oculus VR"
+      ],
+      "workPlatforms": [
+        "Oculus VR"
+      ]
     },
     "6954da02-0c33-84bb-94cb-bff94d332dff": {
       "media": [
@@ -20467,6 +21219,11 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "caption": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/strange-brigade-environment-art/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -20475,7 +21232,8 @@
         "Atmospheric Lighting"
       ],
       "width": 2560,
-      "height": 1440
+      "height": 1440,
+      "caption": "Terrain, Set-dressing, Textures, Assets management and creation, Material Creation, Lighting, VFX placement, Technical Meshes, Profiling and Optimising, BugFixing"
     },
     "73586cb6-067a-8e3c-bdf1-e25208efb91c": {
       "media": [
@@ -21082,6 +21840,11 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "caption": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/strange-brigade-environment-art/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -21093,7 +21856,8 @@
         "Architecture"
       ],
       "width": 2560,
-      "height": 1440
+      "height": 1440,
+      "caption": "From a blockout to the production quality."
     },
     "760eb454-e30b-8287-9b76-d6e6b00b5aa8": {
       "media": [
@@ -21494,6 +22258,16 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "caption": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/high-poly-models/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "engine": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/high-poly-models/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -21502,7 +22276,9 @@
         "Living Room"
       ],
       "width": 3840,
-      "height": 2160
+      "height": 2160,
+      "caption": "Furniture meshes in Unreal with raytracing on.",
+      "engine": "Unreal Engine"
     },
     "77f16355-a46e-8d72-845f-fb857a075ddb": {
       "media": [
@@ -21707,6 +22483,11 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "caption": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/strange-brigade-ancient-weapons/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -21714,7 +22495,8 @@
         "Asset Presentation"
       ],
       "width": 2560,
-      "height": 1440
+      "height": 1440,
+      "caption": "From concept, through blockout and proxy to the final quality.\nSubstance Pipeline"
     },
     "79f50621-717d-8b04-bfe9-1736e9b824f9": {
       "media": [
@@ -21868,6 +22650,11 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "caption": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/strange-brigade-environment-art/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -21876,7 +22663,8 @@
         "Atmospheric Lighting"
       ],
       "width": 2560,
-      "height": 1440
+      "height": 1440,
+      "caption": "From a blockout to the production quality."
     },
     "7a9b9204-f13a-84d9-a120-46a82e26623b": {
       "media": [
@@ -22417,6 +23205,36 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "project": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "engine": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "platforms": {
+          "source": "record",
+          "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "workPlatforms": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "artStyle": {
+          "source": "visual",
+          "reference": "/galleries/carve-snowboarding-vr-concept-art-design/1440p/digital-shamans-digitalshamans-powder-enviro-concept-07.webp",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "description": {
+          "source": "visual",
+          "reference": "/galleries/carve-snowboarding-vr-concept-art-design/1440p/digital-shamans-digitalshamans-powder-enviro-concept-07.webp",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -22428,7 +23246,17 @@
         "Nature"
       ],
       "width": 3840,
-      "height": 2160
+      "height": 2160,
+      "project": "Carve Snowboarding",
+      "engine": "Unreal Engine 4",
+      "platforms": [
+        "Oculus VR"
+      ],
+      "workPlatforms": [
+        "Oculus VR"
+      ],
+      "artStyle": "Stylised",
+      "description": "A snowboarder leans into a turn between tall, dark walls."
     },
     "7ee46b33-3821-8ac5-98c4-1a206cb92121": {
       "media": [
@@ -22709,6 +23537,11 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "caption": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/strange-brigade-ancient-weapons/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -22716,7 +23549,8 @@
         "Asset Presentation"
       ],
       "width": 2560,
-      "height": 1440
+      "height": 1440,
+      "caption": "From concept, through blockout and proxy to the final quality.\nSubstance Pipeline"
     },
     "80c6ffdf-5075-8f9d-beb7-1905617af1ed": {
       "media": [
@@ -22889,6 +23723,11 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "caption": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/strange-brigade-environment-art/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -22900,7 +23739,8 @@
         "Architecture"
       ],
       "width": 2560,
-      "height": 1440
+      "height": 1440,
+      "caption": "Terrain, Set-dressing, Textures, Assets management and creation, Material Creation, Lighting, VFX placement, Technical Meshes, Profiling and Optimising, BugFixing"
     },
     "812a1526-7ceb-8b30-b41b-3ddc9d35b4b4": {
       "media": [
@@ -22935,6 +23775,16 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "caption": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/vegetation/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "engine": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/vegetation/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -22946,7 +23796,9 @@
         "Nature"
       ],
       "width": 3840,
-      "height": 2160
+      "height": 2160,
+      "caption": "High Fidelity Foliage - Speed Tree 9 - Unreal 5",
+      "engine": "Unreal Engine 5"
     },
     "81cd8710-6da7-859b-ac6a-9c51b7c65bef": {
       "media": [
@@ -23515,6 +24367,11 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "caption": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/high-poly-models/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -23523,7 +24380,8 @@
         "3D Model"
       ],
       "width": 2560,
-      "height": 1440
+      "height": 1440,
+      "caption": "Subdiv polymodeling, nCloth, UV Mapping"
     },
     "84408425-f384-8a82-9609-bd4935ff122f": {
       "media": [
@@ -23590,6 +24448,16 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "caption": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/high-poly-models/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "engine": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/high-poly-models/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -23598,7 +24466,9 @@
         "Living Room"
       ],
       "width": 3840,
-      "height": 2160
+      "height": 2160,
+      "caption": "Furniture meshes in Unreal with raytracing on.",
+      "engine": "Unreal Engine"
     },
     "86084dff-1f2d-8c7a-89ca-c21657db07a3": {
       "media": [
@@ -23769,6 +24639,11 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "caption": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/strange-brigade-environment-art/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -23780,7 +24655,8 @@
         "Architecture"
       ],
       "width": 2560,
-      "height": 1440
+      "height": 1440,
+      "caption": "Terrain, Set-dressing, Textures, Assets management and creation, Material Creation, Lighting, VFX placement, Technical Meshes, Profiling and Optimising, BugFixing"
     },
     "866c23cb-0cf9-87b7-9348-a48b91201088": {
       "media": [
@@ -23954,6 +24830,16 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "caption": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/vegetation/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "engine": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/vegetation/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -23965,7 +24851,9 @@
         "Nature"
       ],
       "width": 3840,
-      "height": 2160
+      "height": 2160,
+      "caption": "High Fidelity Foliage - Speed Tree 9 - Unreal 5",
+      "engine": "Unreal Engine 5"
     },
     "87680991-1975-8cf4-9707-cd5b1ef6df7a": {
       "media": [
@@ -24417,6 +25305,26 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "project": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "engine": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "platforms": {
+          "source": "record",
+          "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "workPlatforms": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -24428,7 +25336,15 @@
         "Nature"
       ],
       "width": 3840,
-      "height": 2160
+      "height": 2160,
+      "project": "Carve Snowboarding",
+      "engine": "Unreal Engine 4",
+      "platforms": [
+        "Oculus VR"
+      ],
+      "workPlatforms": [
+        "Oculus VR"
+      ]
     },
     "8a9a4224-034b-89d4-b9b8-123600525604": {
       "media": [
@@ -24950,6 +25866,16 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "project": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/hb-egypt/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "description": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/hb-egypt/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -24961,7 +25887,9 @@
         "Architecture"
       ],
       "width": 3840,
-      "height": 2160
+      "height": 2160,
+      "project": "Hard Bullet",
+      "description": "Stone columns frame a view of the pyramid from the Egypt arena courtyard."
     },
     "8c0a96d7-f1d0-86d2-ad47-3805f1a74342": {
       "media": [
@@ -24991,6 +25919,11 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "caption": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/high-poly-models/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -24999,7 +25932,8 @@
         "3D Model"
       ],
       "width": 2560,
-      "height": 1440
+      "height": 1440,
+      "caption": "Subdiv polymodeling, nCloth, UV Mapping"
     },
     "8c2067af-586f-8349-967e-40bd9884b389": {
       "media": [
@@ -25462,6 +26396,11 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "caption": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/strange-brigade-ancient-weapons/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -25469,7 +26408,8 @@
         "Asset Presentation"
       ],
       "width": 2560,
-      "height": 1440
+      "height": 1440,
+      "caption": "From concept, through blockout and proxy to the final quality.\nSubstance Pipeline"
     },
     "8e7839a2-23f3-86f5-999e-84e7beaac1e8": {
       "media": [
@@ -25858,6 +26798,36 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "project": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "engine": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "platforms": {
+          "source": "record",
+          "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "workPlatforms": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "artStyle": {
+          "source": "visual",
+          "reference": "/galleries/carve-snowboarding-vr-concept-art-design/1440p/digital-shamans-digitalshamans-powder-cabin-concept-02.webp",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "description": {
+          "source": "visual",
+          "reference": "/galleries/carve-snowboarding-vr-concept-art-design/1440p/digital-shamans-digitalshamans-powder-cabin-concept-02.webp",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -25866,7 +26836,17 @@
         "Lighting"
       ],
       "width": 3840,
-      "height": 2160
+      "height": 2160,
+      "project": "Carve Snowboarding",
+      "engine": "Unreal Engine 4",
+      "platforms": [
+        "Oculus VR"
+      ],
+      "workPlatforms": [
+        "Oculus VR"
+      ],
+      "artStyle": "Stylised",
+      "description": "A wood-panelled cabin interior with cooler windows contrasting the warmly lit rooms."
     },
     "91af6887-20c2-893f-a4ee-0abec21a38f6": {
       "media": [
@@ -26025,6 +27005,11 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "caption": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/strange-brigade-environment-art/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -26033,7 +27018,8 @@
         "Atmospheric Lighting"
       ],
       "width": 2560,
-      "height": 1440
+      "height": 1440,
+      "caption": "Terrain, Set-dressing, Textures, Assets management and creation, Material Creation, Lighting, VFX placement, Technical Meshes, Profiling and Optimising, BugFixing"
     },
     "935ef322-65c2-8737-bfd2-2bcf006796c4": {
       "media": [
@@ -26429,6 +27415,36 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "project": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "engine": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "platforms": {
+          "source": "record",
+          "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "workPlatforms": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "artStyle": {
+          "source": "visual",
+          "reference": "/galleries/carve-snowboarding-vr-concept-art-design/1440p/digital-shamans-digitalshamans-powder-enviro-roughs-07.webp",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "description": {
+          "source": "visual",
+          "reference": "/galleries/carve-snowboarding-vr-concept-art-design/1440p/digital-shamans-digitalshamans-powder-enviro-roughs-07.webp",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -26437,7 +27453,17 @@
         "Concept Board"
       ],
       "width": 3840,
-      "height": 2160
+      "height": 2160,
+      "project": "Carve Snowboarding",
+      "engine": "Unreal Engine 4",
+      "platforms": [
+        "Oculus VR"
+      ],
+      "workPlatforms": [
+        "Oculus VR"
+      ],
+      "artStyle": "Stylised",
+      "description": "Two colour sketches compare an ice cave course and its brighter opening."
     },
     "95104d91-a550-8a1a-b736-73e3d177fbb9": {
       "media": [
@@ -26561,6 +27587,16 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "caption": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/vegetation/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "project": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/vegetation/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -26568,7 +27604,9 @@
         "Landscape"
       ],
       "width": 3840,
-      "height": 2400
+      "height": 2400,
+      "caption": "Sniper Elite 4 - Olive Tree.",
+      "project": "Sniper Elite 4"
     },
     "956d9447-dc15-853a-9f99-9b16b208be2f": {
       "media": [
@@ -26741,6 +27779,16 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "caption": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/vegetation/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "project": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/vegetation/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -26751,7 +27799,9 @@
         "Nature"
       ],
       "width": 3840,
-      "height": 2160
+      "height": 2160,
+      "caption": "Various vegetation assets made for Phantom: Covert Ops in Speed Tree 8.",
+      "project": "Phantom: Covert Ops"
     },
     "961084d6-2ea9-82f7-9880-7aad6a305520": {
       "media": [
@@ -26827,6 +27877,16 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "caption": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/vegetation/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "project": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/vegetation/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -26834,7 +27894,9 @@
         "Landscape"
       ],
       "width": 3840,
-      "height": 2400
+      "height": 2400,
+      "caption": "Sniper Elite 4 - Stone Pine Tree",
+      "project": "Sniper Elite 4"
     },
     "96af2673-d9a8-88f1-94e7-ce37e1ca5e1d": {
       "media": [
@@ -26864,6 +27926,26 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "project": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "engine": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "platforms": {
+          "source": "record",
+          "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "workPlatforms": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -26872,7 +27954,15 @@
         "Line Drawing"
       ],
       "width": 3840,
-      "height": 2160
+      "height": 2160,
+      "project": "Carve Snowboarding",
+      "engine": "Unreal Engine 4",
+      "platforms": [
+        "Oculus VR"
+      ],
+      "workPlatforms": [
+        "Oculus VR"
+      ]
     },
     "96e23888-e812-844d-b64c-e0a58c2ea3be": {
       "media": [
@@ -27109,6 +28199,26 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "project": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "engine": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "platforms": {
+          "source": "record",
+          "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "workPlatforms": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -27116,7 +28226,15 @@
         "Concept Board"
       ],
       "width": 3840,
-      "height": 2160
+      "height": 2160,
+      "project": "Carve Snowboarding",
+      "engine": "Unreal Engine 4",
+      "platforms": [
+        "Oculus VR"
+      ],
+      "workPlatforms": [
+        "Oculus VR"
+      ]
     },
     "97d4f0cf-69fc-8d1d-b1ed-5ad0b13111e3": {
       "media": [
@@ -27358,6 +28476,11 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "caption": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/strange-brigade-environment-art/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -27369,7 +28492,8 @@
         "Architecture"
       ],
       "width": 2560,
-      "height": 1440
+      "height": 1440,
+      "caption": "From a blockout to the production quality."
     },
     "98cb71ed-755c-8f65-9014-008762eee0c9": {
       "media": [
@@ -27442,6 +28566,16 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "caption": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/vegetation/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "engine": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/vegetation/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -27453,7 +28587,9 @@
         "Nature"
       ],
       "width": 3840,
-      "height": 2160
+      "height": 2160,
+      "caption": "High Fidelity Foliage - Unreal 5",
+      "engine": "Unreal Engine 5"
     },
     "99745d30-ea24-82c4-87c5-89c9ad361295": {
       "media": [
@@ -27483,6 +28619,11 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "caption": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/strange-brigade-ancient-weapons/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -27490,7 +28631,8 @@
         "Asset Presentation"
       ],
       "width": 2560,
-      "height": 1440
+      "height": 1440,
+      "caption": "From concept, through blockout and proxy to the final quality.\nSubstance Pipeline"
     },
     "9980a349-9c67-837c-b027-d728a09deeed": {
       "media": [
@@ -27703,6 +28845,26 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "project": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "engine": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "platforms": {
+          "source": "record",
+          "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "workPlatforms": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -27711,7 +28873,15 @@
         "Concept Board"
       ],
       "width": 3840,
-      "height": 2160
+      "height": 2160,
+      "project": "Carve Snowboarding",
+      "engine": "Unreal Engine 4",
+      "platforms": [
+        "Oculus VR"
+      ],
+      "workPlatforms": [
+        "Oculus VR"
+      ]
     },
     "9a1773cf-b5dd-842f-a550-ba32460f7fee": {
       "media": [
@@ -27882,6 +29052,21 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "caption": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/vegetation/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "project": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/vegetation/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "engine": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/vegetation/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -27893,7 +29078,10 @@
         "Nature"
       ],
       "width": 3840,
-      "height": 1950
+      "height": 1950,
+      "caption": "UE4 - Phantom: Covert Ops - Environment and Vegetation",
+      "project": "Phantom: Covert Ops",
+      "engine": "Unreal Engine 4"
     },
     "9a9498c0-50cd-88e0-83d6-279a35743430": {
       "media": [
@@ -29253,6 +30441,16 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "caption": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/high-poly-models/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "engine": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/high-poly-models/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -29261,7 +30459,9 @@
         "Living Room"
       ],
       "width": 3840,
-      "height": 2160
+      "height": 2160,
+      "caption": "Furniture meshes in Unreal with materials and raytracing.",
+      "engine": "Unreal Engine"
     },
     "a1abf4b9-8a81-8700-b5e3-8e485107096f": {
       "media": [
@@ -29782,6 +30982,11 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "caption": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/strange-brigade-environment-art/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -29790,7 +30995,8 @@
         "Atmospheric Lighting"
       ],
       "width": 2560,
-      "height": 1440
+      "height": 1440,
+      "caption": "Terrain, Set-dressing, Textures, Assets management and creation, Material Creation, Lighting, VFX placement, Technical Meshes, Profiling and Optimising, BugFixing"
     },
     "a59c870f-6f09-8a8c-9535-77c001378d1f": {
       "media": [
@@ -29909,6 +31115,36 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "project": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "engine": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "platforms": {
+          "source": "record",
+          "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "workPlatforms": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "artStyle": {
+          "source": "visual",
+          "reference": "/galleries/carve-snowboarding-vr-concept-art-design/1440p/digital-shamans-digitalshamans-powder-enviro-concept-03.webp",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "description": {
+          "source": "visual",
+          "reference": "/galleries/carve-snowboarding-vr-concept-art-design/1440p/digital-shamans-digitalshamans-powder-enviro-concept-03.webp",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -29920,7 +31156,17 @@
         "Nature"
       ],
       "width": 3840,
-      "height": 2160
+      "height": 2160,
+      "project": "Carve Snowboarding",
+      "engine": "Unreal Engine 4",
+      "platforms": [
+        "Oculus VR"
+      ],
+      "workPlatforms": [
+        "Oculus VR"
+      ],
+      "artStyle": "Stylised",
+      "description": "Bright conifers line a snowy route with course markers and sculpted banks."
     },
     "a6856a08-81a9-8972-b8ac-597766a0e7de": {
       "media": [
@@ -30263,6 +31509,11 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "caption": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/strange-brigade-environment-art/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -30275,7 +31526,8 @@
         "Nature"
       ],
       "width": 2560,
-      "height": 1440
+      "height": 1440,
+      "caption": "From a blockout to the production quality."
     },
     "a8f67ff5-4aa8-8a1d-90db-bc8a34314c85": {
       "media": [
@@ -30695,6 +31947,11 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "caption": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/high-poly-models/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -30703,7 +31960,8 @@
         "3D Model"
       ],
       "width": 2560,
-      "height": 1440
+      "height": 1440,
+      "caption": "Subdiv polymodeling, nCloth, UV Mapping"
     },
     "ab8a8353-aa6c-87fd-9d63-0d2a0c708ac2": {
       "media": [
@@ -31146,6 +32404,11 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "caption": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/strange-brigade-ancient-weapons/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -31153,7 +32416,8 @@
         "Asset Presentation"
       ],
       "width": 2560,
-      "height": 1440
+      "height": 1440,
+      "caption": "From concept, through blockout and proxy to the final quality.\nSubstance Pipeline"
     },
     "aed2d729-2e52-8efa-a1f3-d117836ff9ec": {
       "media": [
@@ -31183,6 +32447,11 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "caption": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/strange-brigade-ancient-weapons/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -31190,7 +32459,8 @@
         "Asset Presentation"
       ],
       "width": 2560,
-      "height": 1440
+      "height": 1440,
+      "caption": "From concept of Najmul Osmani."
     },
     "aeda3ae2-32b8-8a3a-b22e-739c7e38d7ad": {
       "media": [
@@ -31313,6 +32583,26 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "project": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "engine": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "platforms": {
+          "source": "record",
+          "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "workPlatforms": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -31321,7 +32611,15 @@
         "Concept Board"
       ],
       "width": 3840,
-      "height": 2160
+      "height": 2160,
+      "project": "Carve Snowboarding",
+      "engine": "Unreal Engine 4",
+      "platforms": [
+        "Oculus VR"
+      ],
+      "workPlatforms": [
+        "Oculus VR"
+      ]
     },
     "af2579e1-952e-8e91-9ddb-da0d09e8640e": {
       "media": [
@@ -31531,6 +32829,16 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "caption": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/vegetation/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "engine": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/vegetation/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -31542,7 +32850,9 @@
         "Nature"
       ],
       "width": 3840,
-      "height": 2160
+      "height": 2160,
+      "caption": "High Fidelity Foliage - Unreal 5",
+      "engine": "Unreal Engine 5"
     },
     "b03c6138-c864-8f73-ae98-ae678eed3d45": {
       "media": [
@@ -31971,6 +33281,21 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "caption": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/vegetation/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "project": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/vegetation/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "engine": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/vegetation/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -31982,7 +33307,10 @@
         "Nature"
       ],
       "width": 3840,
-      "height": 1950
+      "height": 1950,
+      "caption": "UE4 - Phantom: Covert Ops - Environment and Vegetation",
+      "project": "Phantom: Covert Ops",
+      "engine": "Unreal Engine 4"
     },
     "b27fa5fb-06c0-8041-86f1-22b2ca449449": {
       "media": [
@@ -32194,6 +33522,21 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "caption": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/vegetation/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "project": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/vegetation/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "engine": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/vegetation/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -32205,7 +33548,10 @@
         "Nature"
       ],
       "width": 3840,
-      "height": 2160
+      "height": 2160,
+      "caption": "Survisland - Papaya Series - Unreal",
+      "project": "Survisland",
+      "engine": "Unreal Engine"
     },
     "b3869d30-025b-8843-9ea6-ef124fa5fd9d": {
       "media": [
@@ -32240,6 +33586,36 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "project": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "engine": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "platforms": {
+          "source": "record",
+          "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "workPlatforms": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "artStyle": {
+          "source": "visual",
+          "reference": "/galleries/carve-snowboarding-vr-concept-art-design/1440p/digital-shamans-digitalshamans-powder-enviro-concept-05.webp",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "description": {
+          "source": "visual",
+          "reference": "/galleries/carve-snowboarding-vr-concept-art-design/1440p/digital-shamans-digitalshamans-powder-enviro-concept-05.webp",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -32251,7 +33627,17 @@
         "Nature"
       ],
       "width": 3840,
-      "height": 2160
+      "height": 2160,
+      "project": "Carve Snowboarding",
+      "engine": "Unreal Engine 4",
+      "platforms": [
+        "Oculus VR"
+      ],
+      "workPlatforms": [
+        "Oculus VR"
+      ],
+      "artStyle": "Stylised",
+      "description": "A snowboarder in red rides through a blue ice arch above a snowy course."
     },
     "b3aa1702-9951-85fe-81c4-72038381b815": {
       "media": [
@@ -32457,6 +33843,16 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "caption": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/vegetation/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "project": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/vegetation/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -32464,7 +33860,9 @@
         "Landscape"
       ],
       "width": 3840,
-      "height": 2400
+      "height": 2400,
+      "caption": "Sniper Elite 4 - Stone Pine Tree",
+      "project": "Sniper Elite 4"
     },
     "b3f85ec2-49c5-8e1c-a651-9b6e2c162734": {
       "media": [
@@ -32616,6 +34014,26 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "project": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "engine": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "platforms": {
+          "source": "record",
+          "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "workPlatforms": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -32624,7 +34042,15 @@
         "Line Drawing"
       ],
       "width": 3840,
-      "height": 2160
+      "height": 2160,
+      "project": "Carve Snowboarding",
+      "engine": "Unreal Engine 4",
+      "platforms": [
+        "Oculus VR"
+      ],
+      "workPlatforms": [
+        "Oculus VR"
+      ]
     },
     "b4869c3e-41ed-8883-b201-60ef2b6dce10": {
       "media": [
@@ -32824,6 +34250,11 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "caption": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/strange-brigade-environment-art/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -32832,7 +34263,8 @@
         "Atmospheric Lighting"
       ],
       "width": 2560,
-      "height": 1440
+      "height": 1440,
+      "caption": "From a blockout to the production quality."
     },
     "b5e971c1-9262-8c03-90ba-21850e0aa7af": {
       "media": [
@@ -32862,6 +34294,26 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "project": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "engine": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "platforms": {
+          "source": "record",
+          "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "workPlatforms": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -32869,7 +34321,15 @@
         "Concept Board"
       ],
       "width": 3840,
-      "height": 2160
+      "height": 2160,
+      "project": "Carve Snowboarding",
+      "engine": "Unreal Engine 4",
+      "platforms": [
+        "Oculus VR"
+      ],
+      "workPlatforms": [
+        "Oculus VR"
+      ]
     },
     "b67108e5-0233-830c-9362-175183942316": {
       "media": [
@@ -32899,6 +34359,26 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "project": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "engine": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "platforms": {
+          "source": "record",
+          "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "workPlatforms": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -32907,7 +34387,15 @@
         "Concept Board"
       ],
       "width": 3840,
-      "height": 2160
+      "height": 2160,
+      "project": "Carve Snowboarding",
+      "engine": "Unreal Engine 4",
+      "platforms": [
+        "Oculus VR"
+      ],
+      "workPlatforms": [
+        "Oculus VR"
+      ]
     },
     "b7009b01-d146-811e-9bdd-150b7c9468a3": {
       "media": [
@@ -33634,6 +35122,11 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "caption": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/strange-brigade-environment-art/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -33642,7 +35135,8 @@
         "Atmospheric Lighting"
       ],
       "width": 2560,
-      "height": 1440
+      "height": 1440,
+      "caption": "From a blockout to the production quality."
     },
     "bae6c05b-9857-8e12-89dc-f8db312f6fd4": {
       "media": [
@@ -33848,6 +35342,11 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "caption": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/strange-brigade-ancient-weapons/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -33855,7 +35354,8 @@
         "Asset Presentation"
       ],
       "width": 2560,
-      "height": 1440
+      "height": 1440,
+      "caption": "From concept, through blockout and proxy to the final quality.\nSubstance Pipeline"
     },
     "bc95af28-b6ac-8b7a-87e3-3694c7fca8b2": {
       "media": [
@@ -34069,6 +35569,26 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "project": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "engine": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "platforms": {
+          "source": "record",
+          "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "workPlatforms": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -34080,7 +35600,15 @@
         "Nature"
       ],
       "width": 3840,
-      "height": 2160
+      "height": 2160,
+      "project": "Carve Snowboarding",
+      "engine": "Unreal Engine 4",
+      "platforms": [
+        "Oculus VR"
+      ],
+      "workPlatforms": [
+        "Oculus VR"
+      ]
     },
     "bdb459de-8a86-8534-997a-8f00b4bc3ab5": {
       "media": [
@@ -34286,6 +35814,11 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "caption": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/strange-brigade-environment-art/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -34294,7 +35827,8 @@
         "Atmospheric Lighting"
       ],
       "width": 2560,
-      "height": 1440
+      "height": 1440,
+      "caption": "From a blockout to the production quality."
     },
     "bf4f860e-0c28-8394-85c4-227985a1102b": {
       "media": [
@@ -34598,6 +36132,11 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "caption": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/strange-brigade-ancient-weapons/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -34605,7 +36144,8 @@
         "Asset Presentation"
       ],
       "width": 2560,
-      "height": 1440
+      "height": 1440,
+      "caption": "From concept, through blockout and proxy to the final quality.\nSubstance Pipeline"
     },
     "c125b7b7-f12a-8c0d-8a38-070ae47e45c2": {
       "media": [
@@ -34941,6 +36481,26 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "project": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "engine": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "platforms": {
+          "source": "record",
+          "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "workPlatforms": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -34949,7 +36509,15 @@
         "Line Drawing"
       ],
       "width": 3840,
-      "height": 2160
+      "height": 2160,
+      "project": "Carve Snowboarding",
+      "engine": "Unreal Engine 4",
+      "platforms": [
+        "Oculus VR"
+      ],
+      "workPlatforms": [
+        "Oculus VR"
+      ]
     },
     "c3986344-9faa-8fde-bba8-c005d068c50d": {
       "media": [
@@ -35646,6 +37214,11 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "caption": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/strange-brigade-environment-art/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -35654,7 +37227,8 @@
         "Atmospheric Lighting"
       ],
       "width": 2560,
-      "height": 1440
+      "height": 1440,
+      "caption": "Terrain, Set-dressing, Textures, Assets management and creation, Material Creation, Lighting, VFX placement, Technical Meshes, Profiling and Optimising, BugFixing"
     },
     "c7b925ac-e531-847d-b727-8cc73f2beda6": {
       "media": [
@@ -36090,6 +37664,36 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "project": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "engine": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "platforms": {
+          "source": "record",
+          "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "workPlatforms": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "artStyle": {
+          "source": "visual",
+          "reference": "/galleries/carve-snowboarding-vr-concept-art-design/1440p/digital-shamans-digitalshamans-powder-cabin-concept-03.webp",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "description": {
+          "source": "visual",
+          "reference": "/galleries/carve-snowboarding-vr-concept-art-design/1440p/digital-shamans-digitalshamans-powder-cabin-concept-03.webp",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -36098,7 +37702,17 @@
         "Lighting"
       ],
       "width": 3840,
-      "height": 2160
+      "height": 2160,
+      "project": "Carve Snowboarding",
+      "engine": "Unreal Engine 4",
+      "platforms": [
+        "Oculus VR"
+      ],
+      "workPlatforms": [
+        "Oculus VR"
+      ],
+      "artStyle": "Stylised",
+      "description": "A cabin seating area groups sofas and chairs around a brightly lit fireplace."
     },
     "ca4e7252-f682-898b-b303-c0ae7dfc6998": {
       "media": [
@@ -36311,6 +37925,16 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "project": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/hb-egypt/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "description": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/hb-egypt/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -36323,7 +37947,9 @@
         "Architecture"
       ],
       "width": 3840,
-      "height": 2160
+      "height": 2160,
+      "project": "Hard Bullet",
+      "description": "The temple interior wireframe exposes the geometry of its columns and ceiling opening."
     },
     "caf022ad-4420-81bd-8188-d5eeafc9698c": {
       "media": [
@@ -36358,6 +37984,16 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "caption": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/vegetation/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "engine": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/vegetation/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -36369,7 +38005,9 @@
         "Nature"
       ],
       "width": 3840,
-      "height": 2160
+      "height": 2160,
+      "caption": "High Fidelity Foliage - Speed Tree 9 - Unreal 5",
+      "engine": "Unreal Engine 5"
     },
     "cb13c5b9-47ab-89f2-b7ab-f66dd7933fa3": {
       "media": [
@@ -37120,6 +38758,11 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "caption": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/high-poly-models/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -37128,7 +38771,8 @@
         "3D Model"
       ],
       "width": 2560,
-      "height": 1440
+      "height": 1440,
+      "caption": "Subdiv polymodeling, nCloth, UV Mapping"
     },
     "ced4733d-dddf-8552-9f7c-5ee71e81eb3b": {
       "media": [
@@ -37195,6 +38839,21 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "project": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/hb-atrium/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "description": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/hb-atrium/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "workPlatforms": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/hb-atrium/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -37202,7 +38861,12 @@
         "Presentation Board"
       ],
       "width": 3840,
-      "height": 2160
+      "height": 2160,
+      "project": "Hard Bullet",
+      "description": "An overview of the finished Atrium reception and views of the work behind it.",
+      "workPlatforms": [
+        "Meta Quest 3"
+      ]
     },
     "cf7af01e-556b-8594-b03c-a32c773214c8": {
       "media": [
@@ -38082,6 +39746,11 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "caption": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/high-poly-models/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -38090,7 +39759,8 @@
         "3D Model"
       ],
       "width": 2560,
-      "height": 1440
+      "height": 1440,
+      "caption": "Subdiv polymodeling, nCloth, UV Mapping"
     },
     "d4259150-b66b-89d5-99eb-b5b2b381c1f3": {
       "media": [
@@ -38769,6 +40439,21 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "caption": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/vegetation/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "project": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/vegetation/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "engine": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/vegetation/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -38780,7 +40465,10 @@
         "Nature"
       ],
       "width": 3840,
-      "height": 1950
+      "height": 1950,
+      "caption": "UE4 - Phantom: Covert Ops - Environment and Vegetation.",
+      "project": "Phantom: Covert Ops",
+      "engine": "Unreal Engine 4"
     },
     "d71c9c7f-842a-8d2e-85f0-f24b2921dbd1": {
       "media": [
@@ -39251,6 +40939,16 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "project": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/vehicles-aircrafts/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "description": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/vehicles-aircrafts/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -39263,7 +40961,9 @@
         "Aviation"
       ],
       "width": 1920,
-      "height": 905
+      "height": 905,
+      "project": "Phantom: Covert Ops",
+      "description": "An interior view of the Chinook from Phantom: Covert Ops."
     },
     "d895d0fc-ff15-8bb2-a6be-4b4a6886fd8b": {
       "media": [
@@ -39293,6 +40993,11 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "caption": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/high-poly-models/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -39301,7 +41006,8 @@
         "3D Model"
       ],
       "width": 2560,
-      "height": 1440
+      "height": 1440,
+      "caption": "Subdiv polymodeling, nCloth, UV Mapping"
     },
     "d8a0fa75-2f7c-8ae5-a98c-077941051119": {
       "media": [
@@ -39569,6 +41275,11 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "caption": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/high-poly-models/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -39577,7 +41288,8 @@
         "3D Model"
       ],
       "width": 2560,
-      "height": 1440
+      "height": 1440,
+      "caption": "Subdiv polymodeling, nCloth, UV Mapping"
     },
     "d9a7e671-8b5a-8a7d-9153-34d6b76dfdfa": {
       "media": [
@@ -39775,6 +41487,26 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "caption": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/ba253a",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "description": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/ba253a",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "project": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/ba253a",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "engine": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/ba253a",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -39782,7 +41514,11 @@
         "Prop Model"
       ],
       "width": 3840,
-      "height": 2049
+      "height": 2049,
+      "caption": "Phantom Covert Ops - Enviro Prop - Pontoon Jack - UE4",
+      "description": "A pontoon jack asset made for Phantom: Covert Ops.",
+      "project": "Phantom: Covert Ops",
+      "engine": "Unreal Engine 4"
     },
     "db541aa7-cad4-8c0d-aa5f-a14d639d8e40": {
       "media": [
@@ -39941,6 +41677,36 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "project": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "engine": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "platforms": {
+          "source": "record",
+          "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "workPlatforms": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "artStyle": {
+          "source": "visual",
+          "reference": "/galleries/carve-snowboarding-vr-concept-art-design/1440p/digital-shamans-digitalshamans-powder-enviro-roughs-08.webp",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "description": {
+          "source": "visual",
+          "reference": "/galleries/carve-snowboarding-vr-concept-art-design/1440p/digital-shamans-digitalshamans-powder-enviro-roughs-08.webp",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -39949,7 +41715,17 @@
         "Concept Board"
       ],
       "width": 3840,
-      "height": 2160
+      "height": 2160,
+      "project": "Carve Snowboarding",
+      "engine": "Unreal Engine 4",
+      "platforms": [
+        "Oculus VR"
+      ],
+      "workPlatforms": [
+        "Oculus VR"
+      ],
+      "artStyle": "Stylised",
+      "description": "Two ice cave route studies use coloured guide lines to show different paths."
     },
     "dc179d0d-6281-8e66-89ba-a4b1d0b8163d": {
       "media": [
@@ -40493,6 +42269,16 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "caption": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/high-poly-models/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "engine": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/high-poly-models/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -40501,7 +42287,9 @@
         "Living Room"
       ],
       "width": 3840,
-      "height": 2160
+      "height": 2160,
+      "caption": "Furniture meshes in Unreal with materials and raytracing.",
+      "engine": "Unreal Engine"
     },
     "df7b1847-9f63-828e-8c6a-116e2d2871f7": {
       "media": [
@@ -40577,6 +42365,36 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "project": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "engine": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "platforms": {
+          "source": "record",
+          "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "workPlatforms": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "artStyle": {
+          "source": "visual",
+          "reference": "/galleries/carve-snowboarding-vr-concept-art-design/1440p/digital-shamans-digitalshamans-powder-cabin-concept-01.webp",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "description": {
+          "source": "visual",
+          "reference": "/galleries/carve-snowboarding-vr-concept-art-design/1440p/digital-shamans-digitalshamans-powder-cabin-concept-01.webp",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -40585,7 +42403,17 @@
         "Lighting"
       ],
       "width": 3840,
-      "height": 2160
+      "height": 2160,
+      "project": "Carve Snowboarding",
+      "engine": "Unreal Engine 4",
+      "platforms": [
+        "Oculus VR"
+      ],
+      "workPlatforms": [
+        "Oculus VR"
+      ],
+      "artStyle": "Stylised",
+      "description": "A wood-panelled cabin interior with warm lighting and a red floor covering."
     },
     "e0e8ae4d-d061-8daa-b9d0-cc1d8440a927": {
       "media": [
@@ -40914,6 +42742,11 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "caption": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/strange-brigade-ancient-weapons/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -40921,7 +42754,8 @@
         "Asset Presentation"
       ],
       "width": 2560,
-      "height": 1440
+      "height": 1440,
+      "caption": "From concept, through blockout and proxy to the final quality.\nSubstance Pipeline"
     },
     "e3549761-2d5d-8a3c-8ff4-f01360e822c2": {
       "media": [
@@ -41077,6 +42911,21 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "caption": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/vegetation/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "engine": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/vegetation/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "artStyle": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/vegetation/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -41088,7 +42937,10 @@
         "Nature"
       ],
       "width": 3840,
-      "height": 2160
+      "height": 2160,
+      "caption": "High Fidelity Foliage - Speed Tree 9 - Unreal 5 - Stylised",
+      "engine": "Unreal Engine 5",
+      "artStyle": "Stylised"
     },
     "e489f5b3-816f-8710-8f48-d366e200405a": {
       "media": [
@@ -41345,6 +43197,16 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "project": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/hb-atrium/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "description": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/hb-atrium/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -41358,7 +43220,9 @@
         "Architecture"
       ],
       "width": 3840,
-      "height": 2160
+      "height": 2160,
+      "project": "Hard Bullet",
+      "description": "The Atrium wireframe exposes the geometry of the curved walkway and the floor."
     },
     "e637d310-4530-8bbd-b4fd-5d9b3ae0085a": {
       "media": [
@@ -41393,6 +43257,21 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "caption": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/vegetation/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "project": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/vegetation/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "engine": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/vegetation/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -41404,7 +43283,10 @@
         "Nature"
       ],
       "width": 3840,
-      "height": 1950
+      "height": 1950,
+      "caption": "UE4 - Phantom: Covert Ops - Environment and Vegetation",
+      "project": "Phantom: Covert Ops",
+      "engine": "Unreal Engine 4"
     },
     "e70c674e-53e9-8578-bb67-cb63558bd11c": {
       "media": [
@@ -42052,6 +43934,36 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "project": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "engine": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "platforms": {
+          "source": "record",
+          "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "workPlatforms": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "artStyle": {
+          "source": "visual",
+          "reference": "/galleries/carve-snowboarding-vr-concept-art-design/1440p/digital-shamans-digitalshamans-powder-cabin-concept-04.webp",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "description": {
+          "source": "visual",
+          "reference": "/galleries/carve-snowboarding-vr-concept-art-design/1440p/digital-shamans-digitalshamans-powder-cabin-concept-04.webp",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -42060,7 +43972,17 @@
         "Lighting"
       ],
       "width": 3840,
-      "height": 2160
+      "height": 2160,
+      "project": "Carve Snowboarding",
+      "engine": "Unreal Engine 4",
+      "platforms": [
+        "Oculus VR"
+      ],
+      "workPlatforms": [
+        "Oculus VR"
+      ],
+      "artStyle": "Stylised",
+      "description": "A cutaway colour study shows how the cabin seating and fireplace fit together."
     },
     "eb146e16-2bcb-8551-bb56-1ecf264af843": {
       "media": [
@@ -42592,6 +44514,11 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "caption": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/strange-brigade-environment-art/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -42604,7 +44531,8 @@
         "Nature"
       ],
       "width": 2560,
-      "height": 1440
+      "height": 1440,
+      "caption": "From a blockout to the production quality."
     },
     "f001b8ad-aeb0-8c11-930d-583fd2446087": {
       "media": [
@@ -42976,6 +44904,11 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "caption": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/strange-brigade-environment-art/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -42984,7 +44917,8 @@
         "Atmospheric Lighting"
       ],
       "width": 2560,
-      "height": 1440
+      "height": 1440,
+      "caption": "From a blockout to the production quality."
     },
     "f299a351-86e8-8e3c-a0ec-308351d34713": {
       "media": [
@@ -43057,6 +44991,26 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "project": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "engine": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "platforms": {
+          "source": "record",
+          "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "workPlatforms": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -43068,7 +45022,15 @@
         "Nature"
       ],
       "width": 3840,
-      "height": 2160
+      "height": 2160,
+      "project": "Carve Snowboarding",
+      "engine": "Unreal Engine 4",
+      "platforms": [
+        "Oculus VR"
+      ],
+      "workPlatforms": [
+        "Oculus VR"
+      ]
     },
     "f32be67d-8736-8cae-8551-dcabe738186e": {
       "media": [
@@ -43149,6 +45111,26 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "project": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "engine": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "platforms": {
+          "source": "record",
+          "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "workPlatforms": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -43160,7 +45142,15 @@
         "Nature"
       ],
       "width": 3840,
-      "height": 2160
+      "height": 2160,
+      "project": "Carve Snowboarding",
+      "engine": "Unreal Engine 4",
+      "platforms": [
+        "Oculus VR"
+      ],
+      "workPlatforms": [
+        "Oculus VR"
+      ]
     },
     "f4109ab8-5408-81d5-ab22-c3d75a93fb07": {
       "media": [
@@ -43406,6 +45396,26 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "project": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "engine": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "platforms": {
+          "source": "record",
+          "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "workPlatforms": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -43413,7 +45423,15 @@
         "Concept Board"
       ],
       "width": 3840,
-      "height": 2160
+      "height": 2160,
+      "project": "Carve Snowboarding",
+      "engine": "Unreal Engine 4",
+      "platforms": [
+        "Oculus VR"
+      ],
+      "workPlatforms": [
+        "Oculus VR"
+      ]
     },
     "f57c9017-8090-86a0-9a46-306288fac10f": {
       "media": [
@@ -43944,6 +45962,21 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "caption": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/vegetation/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "project": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/vegetation/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "engine": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/vegetation/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -43955,7 +45988,10 @@
         "Nature"
       ],
       "width": 3840,
-      "height": 1950
+      "height": 1950,
+      "caption": "UE4 - Phantom: Covert Ops - Environment and Vegetation",
+      "project": "Phantom: Covert Ops",
+      "engine": "Unreal Engine 4"
     },
     "f8cde0b8-06c0-8a46-81c0-ba193d38f11c": {
       "media": [
@@ -44839,6 +46875,26 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "project": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "engine": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "platforms": {
+          "source": "record",
+          "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "workPlatforms": {
+          "source": "record",
+          "reference": "https://www.artstation.com/artwork/d8Zm23",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -44847,7 +46903,15 @@
         "Concept Board"
       ],
       "width": 3840,
-      "height": 2160
+      "height": 2160,
+      "project": "Carve Snowboarding",
+      "engine": "Unreal Engine 4",
+      "platforms": [
+        "Oculus VR"
+      ],
+      "workPlatforms": [
+        "Oculus VR"
+      ]
     },
     "fd6c7391-effc-899d-a90d-2bb9bce3acdd": {
       "media": [
@@ -45104,6 +47168,11 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "caption": {
+          "source": "record",
+          "reference": "https://digitalshamans.co.uk/galleries/strange-brigade-environment-art/",
+          "modifiedAt": "2026-12-03T01:28:09Z"
         }
       },
       "tags": [
@@ -45116,7 +47185,8 @@
         "Nature"
       ],
       "width": 2560,
-      "height": 1440
+      "height": 1440,
+      "caption": "From a blockout to the production quality."
     },
     "febea799-c5ac-88f5-ae47-67f99ac17102": {
       "media": [

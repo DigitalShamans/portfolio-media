@@ -10,14 +10,17 @@ function shot(href) {
   return { href, children: [], attrs: {},
     getAttribute(name) { return name === 'href' ? this.href : this.attrs[name]; },
     setAttribute(name, value) { this.attrs[name] = value; },
+    removeAttribute(name) { delete this.attrs[name]; },
     querySelector() { return this.children.find(child => child.className === 'shot-caption'); },
-    append(child) { this.children.push(child); } };
+    append(child) { this.children.push(child); child.remove = () => this.children.splice(this.children.indexOf(child), 1); } };
 }
 function run(rows, shots = [], options = {}) {
   let notify;
   let observed;
-  const gallery = { shots, querySelectorAll() { return this.shots; } };
-  const template = rows === null ? null : { content: {
+  let artworkChange;
+  const gallery = { shots, querySelectorAll() { return this.shots; },
+    addEventListener(name, callback) { if (name === 'gallery-artworkchange') artworkChange = callback; } };
+  const template = rows === null ? null : { dataset: { artworks: options.online ? '/artworks.json?v=revision' : undefined }, content: {
     querySelectorAll() { return rows.map(([image, textContent]) => ({ dataset: { image }, textContent })); }
   } };
   const document = { baseURI: 'https://example.test/galleries/test/',
@@ -28,12 +31,19 @@ function run(rows, shots = [], options = {}) {
     }
   };
   const context = { document, URL };
+  if (options.online) {
+    context.window = { GalleryViewer: { ready: Promise.resolve(options.online.rendered) } };
+    context.PortfolioMetadata = { loadArtworkCatalogue(url) {
+      assert.equal(url, '/artworks.json?v=revision');
+      return Promise.resolve(options.online.records);
+    } };
+  }
   if (!options.noObserver) context.MutationObserver = class {
     constructor(callback) { notify = callback; }
     observe(target, config) { observed = { target, config }; }
   };
   vm.runInNewContext(code, context);
-  return { gallery, notify, observed };
+  return { gallery, notify, observed, artworkChange: () => artworkChange() };
 }
 
 test('galleries without caption metadata remain untouched', () => {
@@ -83,13 +93,33 @@ test('initial captions still mount if MutationObserver is unavailable', () => {
   run([['first.jpg', 'Caption']], [image], { noObserver: true });
   assert.equal(image.children[0].textContent, 'Caption');
 });
+test('existing gallery captions use the visible artwork UUID and respect an intentional clear', async () => {
+  const image = shot('old-first.jpg');
+  image.setAttribute('aria-describedby', 'other-description');
+  const item = { link: image, filenames: ['old-first.jpg', 'old-second.jpg'], visibleVariant: 0 };
+  const records = {
+    first: { caption: 'Saved artwork caption' },
+    second: { fieldOrigins: { caption: { source: 'manual' } } },
+  };
+  const state = run([['old-first.jpg', 'Old caption'], ['old-second.jpg', 'Old alternate']], [image], {
+    online: { records, rendered: { items: [item], entries: [{ artworkIds: ['first', 'second'] }] } },
+  });
+  await new Promise(setImmediate);
+  assert.equal(image.children[0].textContent, 'Saved artwork caption');
+  assert.equal(image.attrs['aria-describedby'], `other-description ${image.children[0].id}`);
+  item.visibleVariant = 1;
+  state.artworkChange();
+  assert.equal(image.children.length, 0);
+  assert.equal(image.attrs['aria-describedby'], 'other-description');
+});
 test('both portfolio variants render opt-in inert escaped metadata and dependencies', () => {
   const layout = fs.readFileSync(path.join(root, '_layouts/gallery.html'), 'utf8');
   assert.match(layout, /gallery_page = site\.pages/);
   assert.match(layout, /if gallery_page\.gallery_captions/);
-  assert.match(layout, /<template id="gallery-caption-data">/);
+  assert.match(layout, /<template id="gallery-caption-data"/);
+  assert.match(layout, /data-artworks=".*portfolio_metadata_versions\.artworks/);
   assert.match(layout, /caption\[0\] \| escape/);
   assert.match(layout, /caption\[1\] \| escape/);
   assert.match(layout, /gallery-captions\.css\?v=1/);
-  assert.match(layout, /gallery-captions\.js\?v=1/);
+  assert.match(layout, /gallery-captions\.js\?v=2/);
 });

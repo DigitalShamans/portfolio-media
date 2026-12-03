@@ -90,9 +90,10 @@ test('unopened discoverable galleries are loaded once and an open gallery reuses
   await PortfolioMetadata.enrichTopics([other], data.artworks, current);
   assert.equal(requests.length, 1);
   assert.equal(unopened.artworks[0].title, 'Dockyard warehouse');
-  assert.deepEqual(asObject(unopened.artworks[0].galleryFields), [
+  assert.deepEqual(asObject(unopened.metadataFields), [
     { label: 'Engine', value: 'Unity' }, { label: 'Software', value: 'Blender' }, { label: 'Themes', value: 'Ancient Egypt' },
   ]);
+  assert.equal(unopened.artworks[0].galleryFields, undefined);
   const [filtered] = await PortfolioMetadata.enrichTopics([{ ...other, excluded: ['Image.jpg'],
     artworks: [{ reference: artworkId, context: { note: 'Authored but excluded here' } }] }], data.artworks, current);
   assert.equal(filtered.artworks.length, 0);
@@ -109,8 +110,7 @@ test('Assistant uses real artwork tags and distinguishes gallery-only evidence',
   assert.equal(match('Show me work with an Ancient Egypt theme').entry.reference, undefined);
   assert.equal(match('Which projects are associated with Unity engine').entry.reference, undefined);
   assert.match(match('Blender production tool').context.note, /Software: Blender/);
-  assert.equal(match('Unity architecture').entry.reference, artworkId);
-  assert.match(match('Unity architecture').context.note, /Artwork metadata — .*Architecture\s*Gallery context — Engine: Unity/);
+  assert.equal(match('Unity architecture'), undefined);
   assert.equal(match('Responsibilities'), undefined);
 });
 
@@ -150,11 +150,10 @@ test('ordinary production tool and work platform searches find published work in
     const topics = await PortfolioMetadata.loadTopics(topicsUrl, voice);
     assert.strictEqual(await PortfolioMetadata.loadTopics(topicsUrl, voice), topics);
     assert.ok(topics.every(topic => !topic.url.includes('hb-rzstart')));
-    const candidates = topics.flatMap(entry => {
-      if (!entry.manifest) return [entry];
-      const gallery = PortfolioMetadata.addGalleryMetadata(entry, documents.get(entry.key), catalogue);
-      return [gallery, ...gallery.artworks.map(artwork => ({ ...artwork, url: entry.url, key: entry.key, parent: gallery.context }))];
-    });
+    const galleriesWithArtworks = topics.map(entry => entry.manifest
+      ? PortfolioMetadata.addGalleryMetadata(entry, documents.get(entry.key), catalogue) : entry);
+    const candidates = [...galleriesWithArtworks, ...galleriesWithArtworks.flatMap(gallery =>
+      (gallery.artworks ?? []).map(artwork => ({ ...artwork, url: gallery.url, parent: gallery.context })))];
     const match = input => findTopic(input, candidates, () => false);
     for (const query of ['SpeedTree', 'Show me work using SpeedTree', 'Show me artwork using SpeedTree', 'Show me artworks created with SpeedTree']) {
       const answer = match(query);
@@ -218,6 +217,46 @@ test('a gallery software field cannot establish how an individual artwork was ma
   const direct = PortfolioMetadata.addGalleryMetadata(topic, document,
     { [artworkId]: { ...data.artworks[artworkId], software: ['Blender'] } });
   assert.equal(findTopic(query, direct.artworks, () => false)?.entry.reference, artworkId);
+});
+
+test('one artwork has the same project facts and search evidence in every gallery', () => {
+  const { GalleryData, PortfolioMetadata } = initialize();
+  const findTopic = initializeSearch();
+  const reused = { ...album, slug: 'reused', title: 'Mixed collection', engine: 'Unreal',
+    items: [{ image: 'Moved.jpg', artworkIds: [artworkId] }] };
+  const record = { ...data.artworks[artworkId], project: 'Harbour Project', engine: 'Asura', platforms: ['PC'],
+    workPlatforms: ['Xbox'], artStyle: 'Realistic', caption: 'An authored courtyard caption.', notes: 'Original lighting pass.' };
+  const [first, second] = [album, reused].map(gallery => {
+    const source = { ...topic, key: gallery.slug, title: gallery.title, url: `/galleries/${gallery.slug}/` };
+    const doc = GalleryData.parseDocument(JSON.stringify(gallery));
+    return PortfolioMetadata.addGalleryMetadata(source, doc, { [artworkId]: record }).artworks[0];
+  });
+  assert.deepEqual(asObject(first.metadataFields), asObject(second.metadataFields));
+  for (const artwork of [first, second]) {
+    const match = input => findTopic(input, [artwork], () => false);
+    assert.match(match('Harbour Project Asura architecture').context.note, /Project: Harbour Project · Engine: Asura/);
+    assert.equal(match('Courtyard').context.note, record.caption);
+    assert.match(match('original lighting pass').context.note, /Notes: Original lighting pass/);
+    assert.match(match('Xbox').context.note, /Work platforms: Xbox/);
+    assert.equal(match('industrial architecture using Unity'), undefined);
+    assert.equal(match('Unreal architecture'), undefined);
+  }
+});
+
+test('artwork search keeps authored answers while leaving inherited discussion out of artwork facts', () => {
+  const findTopic = initializeSearch();
+  const context = { note: 'Authored lighting caption.', dialogue: {
+    start: { choices: [{ label: 'How was the lantern lit?', to: 'lantern' },
+      { label: 'What engine was used?', to: 'gallery-engine' }] },
+    lantern: { reply: 'The lantern used baked lighting.' },
+  } };
+  const parent = { note: 'An Unreal gallery.', dialogue: { 'gallery-engine': { reply: 'This gallery uses Unreal.' } } };
+  const artwork = { reference: artworkId, title: 'Study', context, parent, key: 'unreal-gallery', aliases: ['Unreal'] };
+  const match = input => findTopic(input, [artwork], () => false);
+  assert.equal(match('Unreal'), undefined);
+  assert.equal(match('artwork engine'), undefined);
+  assert.equal(match('baked lighting').reply.id, 'lantern');
+  assert.equal(match('baked lighting').turns.get('gallery-engine').reply, 'This gallery uses Unreal.');
 });
 
 test('a generated image number cannot substitute for part of a named platform', () => {

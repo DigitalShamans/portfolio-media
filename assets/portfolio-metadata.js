@@ -11,6 +11,9 @@ const PortfolioMetadata = (() => {
     ['genre', 'Genre'], ['artStyle', 'Art style'],
     ['themes', 'Themes'], ['tags', 'Tags'], ['contributors', 'Contributors'], ['externalLinks', 'Project links'],
   ];
+  const artworkFieldLabels = [
+    ['project', 'Project'], ...fieldLabels, ['caption', 'Caption'], ['notes', 'Notes'],
+  ];
 
   function publicUrl(url) {
     const parsed = new URL(url, location.origin);
@@ -112,8 +115,8 @@ const PortfolioMetadata = (() => {
     return '';
   }
 
-  function metadataFields(record) {
-    return fieldLabels.map(([key, label]) => ({ label, value: fieldText(record?.[key]) }))
+  function metadataFields(record, labels = fieldLabels) {
+    return labels.map(([key, label]) => ({ label, value: fieldText(record?.[key]) }))
       .filter(field => field.value);
   }
 
@@ -124,9 +127,9 @@ const PortfolioMetadata = (() => {
 
   function artworkContext(record, fallback) {
     if (!record) return fallback;
-    const label = publishedText(record, 'title') ?? fallback.label;
-    const note = publishedText(record, 'description') ?? fallback.note;
-    return label === fallback.label && note === fallback.note ? fallback : { ...fallback, label, note };
+    const label = publishedText(record, 'title') ?? fallback?.label;
+    const note = publishedText(record, 'description') ?? fallback?.note ?? publishedText(record, 'caption');
+    return label === fallback?.label && note === fallback?.note ? fallback : { ...fallback, label, note };
   }
 
   function addGalleryMetadata(topic, document, catalogue) {
@@ -147,19 +150,20 @@ const PortfolioMetadata = (() => {
         const authored = artworkById.get(reference) ?? artworkById.get(names[index]);
         artworkById.delete(reference);
         artworkById.delete(names[index]);
-        const title = publishedText(record, 'title') ?? authored?.title;
-        const description = publishedText(record, 'description') ?? authored?.context?.note;
+        const context = artworkContext(record, authored && { ...authored.context, label: authored.title });
+        const title = context?.label;
+        const description = context?.note;
         artworks.push({
           ...authored, reference, title: title ?? `${topic.title}, image ${imageNumber}`, searchTitle: title ?? '',
           description: description ?? '',
-          context: { ...authored?.context, label: title, note: description ?? `An artwork in ${topic.title}.` },
+          context: { ...context, label: title, note: description ?? `An artwork in ${topic.title}.` },
           artworkEvidence: [title, description].filter(Boolean).join(' '),
-          metadataFields: metadataFields(record), galleryFields, catalogueArtwork: true,
+          metadataFields: metadataFields(record, artworkFieldLabels), catalogueArtwork: true,
         });
       }
     }
     const authoredArtworks = [...artworkById.values()].map(artwork => ({
-      ...artwork, galleryFields, artworkEvidence: [artwork.title, artwork.context?.note].filter(Boolean).join(' '),
+      ...artwork, artworkEvidence: [artwork.title, artwork.context?.note].filter(Boolean).join(' '),
     }));
     return { ...topic, metadataFields: galleryFields, artworks: [...authoredArtworks, ...artworks] };
   }

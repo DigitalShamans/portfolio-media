@@ -26,7 +26,9 @@ Cover selections, embeds, maps and personal presentation overrides remain contro
 
 The catalogue is `{ "schemaVersion": 1, "artworks": { "<uuid>": { ... } } }`. The UUID map key is the permanent identity. A gallery row may reference this identity from several galleries. A replacement image, alternate size or renamed file can keep the same UUID. File hashes identify concrete bytes for delivery and validation.
 
-Artwork records support `title`, `description`, `themes`, `tags`, `artStyle`, `contributors`, `externalLinks`, `width`, `height` and `media`. The latter is a list of `{ "role": "original" | "preview", "url": "…" }` references to already approved public assets. Private archive paths and protected-only identities belong behind their existing access controls. Gallery context is joined by artwork ID during retrieval.
+Artwork records support `title`, `description`, `caption`, `notes`, `project`, `engine`, `platforms`, `workPlatforms`, `artStyle`, `themes`, `tags`, `contributors`, `externalLinks`, `width`, `height` and `media`. `media` holds `{ "role": "original" | "preview", "url": "…" }` references to approved public assets. The other artwork facts follow the UUID across galleries. `project`, `engine` and `artStyle` are text. `platforms` lists the project's documented release platforms and `workPlatforms` lists targets verified for the work. Use artwork-specific evidence when adding facts to an existing record. Tags describe subjects and visual details such as Snow or Conifer Trees.
+
+Use the description to explain the work, the caption as a short label for display, and notes for approved public context. Private notes, archive paths and protected-only identities belong behind their existing access controls. Existing artwork-specific text for a particular portfolio voice can remain in its authored commentary. A gallery has separate context that can support a gallery search result.
 
 ## Portfolio tiles and gallery headers
 
@@ -43,5 +45,9 @@ Optional `fieldOrigins` maps field names to an object with `source` (`manual`, `
 The desktop editors operate on the online revision they read, merge unrelated newer field changes and report incompatible edits to the same field. Git commit history records previous values. The editing apps use the maintainer's existing Git sign-in for online saves. A save is confirmed when Git accepts the commit. Protected and unpublished metadata must stay outside the public catalogue.
 
 The websites serve the authoritative artwork JSON from their ordinary static deployment. The Assistant loads it in the background, shares pending requests and caches the result for the current page. Browser caches use the metadata revision on subsequent visits. Image selection, navigation and fullscreen viewing use the gallery manifest and existing media references.
+
+## Browser preview
+
+On a public gallery, hold **Ctrl + Shift** and hover over an image to preview its public catalogue record. Empty artwork fields show **Not set**. Expand **Image files** for artwork URLs and **Technical metadata** for sources and proposed changes. The inspector follows the visible comparison image and works in fullscreen. Choose **Keep open** before releasing the keys to select or copy text. **Close** dismisses the card.
 
 The [public metadata migration command](scripts/metadata/README.md) previews additions and reviewed enrichment before applying them to a checkout.
