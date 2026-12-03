@@ -78,7 +78,7 @@ if (primaryTouch) {
     window.GalleryMobileScroll?.start({
       gallery, viewer,
       gestureRoot: mapScroll ? galleryContent : gallery,
-      swipeControls: mapScroll ? '.gallery-map-overview-button, .gallery-map-region' : ''
+      swipeControls: mapScroll ? '.gallery-map-overview-button, .gallery-map-region' : '.gallery-embed-activate'
     });
   }, { once: true });
   mobileScrollScript.addEventListener('error', () => {

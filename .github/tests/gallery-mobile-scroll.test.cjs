@@ -100,10 +100,12 @@ function browser({ dependencies = true, supportsUnits = true, initializationFail
   overviewButton.append(overviewImage);
   const regionButton = new Element('BUTTON');
   regionButton.className = 'gallery-map-region';
+  const embedPreview = new Element('BUTTON');
+  embedPreview.className = 'gallery-embed-activate';
   const otherButton = new Element('BUTTON');
   const editable = new Element('INPUT');
   const outside = new Element();
-  for (const element of [overviewButton, regionButton, otherButton, editable]) gestureRoot.append(element);
+  for (const element of [overviewButton, regionButton, embedPreview, otherButton, editable]) gestureRoot.append(element);
 
   const gsap = {
     registerPlugin() {},
@@ -152,8 +154,10 @@ function browser({ dependencies = true, supportsUnits = true, initializationFail
     },
   });
 
-  const controller = window.GalleryMobileScroll.start({ gallery, viewer,
-    ...(mapPage ? { gestureRoot, swipeControls: '.gallery-map-overview-button, .gallery-map-region' } : {}) });
+  const controller = window.GalleryMobileScroll.start({
+    gallery, viewer, gestureRoot,
+    swipeControls: mapPage ? '.gallery-map-overview-button, .gallery-map-region' : '.gallery-embed-activate',
+  });
 
   async function advance(milliseconds) {
     const until = time + milliseconds;
@@ -191,7 +195,7 @@ function browser({ dependencies = true, supportsUnits = true, initializationFail
   return {
     window, document, viewport, controller, viewer, created, operations, scripts, gsap, ScrollTrigger,
     registered, unrelatedObserver,
-    targets: { gallery, gestureRoot, overviewButton, overviewImage, regionButton, otherButton, editable, outside },
+    targets: { gallery, gestureRoot, overviewButton, overviewImage, regionButton, embedPreview, otherButton, editable, outside },
     advance, touchStart, touchEnd, setHeight, nativeScroll,
     get active() { return current; },
     openViewer(open) { viewer.open = open; mutations.forEach(observer => observer.callback()); },
@@ -299,6 +303,16 @@ test('comparison button tap focus keeps scrolling enabled and ordinary controls 
   }
   for (const selector of ['input', 'textarea', 'select']) assert.ok(ignored.includes(selector));
   assert.equal(owner.options.dragMinimum, 12, 'taps retain the existing drag threshold');
+});
+
+test('a vertical swipe on an embed preview can arm touch scrolling', async () => {
+  const b = browser();
+  b.nativeScroll({ target: b.targets.embedPreview, dy: 0, distance: 0 });
+  await b.advance(500);
+  assert.equal(b.active, undefined, 'tapping the preview does not arm scrolling');
+  b.nativeScroll({ target: b.targets.embedPreview });
+  await b.advance(500);
+  assert.ok(b.active);
 });
 
 test('map overview and hotspot swipes arm touch scrolling from outside the screenshot list', async () => {
