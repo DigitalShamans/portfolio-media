@@ -66,6 +66,7 @@ export function enableGalleryMetadataInspector({ catalogueUrl, stylesheetUrl }) 
   function fieldLabel(field) {
     if (field === 'url') return 'URL';
     if (field === 'externalLinks') return 'Project links';
+    if (field === 'media') return 'Image files';
     return field.replace(/([a-z])([A-Z])/g, '$1 $2').replace(/^./, letter => letter.toUpperCase());
   }
 
@@ -82,7 +83,9 @@ export function enableGalleryMetadataInspector({ catalogueUrl, stylesheetUrl }) 
     const expandable = document.createElement('details');
     const summary = document.createElement('summary');
     const list = document.createElement('dl');
-    summary.textContent = `${fields.length} ${fields.length === 1 ? singular : plural}`;
+    summary.textContent = singular
+      ? `${fields.length} ${fields.length === 1 ? singular : plural}`
+      : fields.map(([label]) => label).join(', ');
     showFields(list, fields);
     expandable.append(summary, list);
     return expandable;
@@ -112,8 +115,8 @@ export function enableGalleryMetadataInspector({ catalogueUrl, stylesheetUrl }) 
       ['Project links', details(links, 'link', 'links')],
       ['Width', pixels(artwork.width)],
       ['Height', pixels(artwork.height)],
-      ['Media', details(media, 'file', 'files')],
-      ['Field sources', details(sources, 'field', 'fields')],
+      ['Image files', details(media)],
+      ['Metadata sources', details(sources)],
       ['Proposed changes', details(proposals, 'field', 'fields')],
     ]);
   }

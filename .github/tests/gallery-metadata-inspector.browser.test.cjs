@@ -18,7 +18,7 @@ const primaryId = '647b0b10-3f21-4973-93ca-91cb298b9fa5';
 const comparisonId = 'baf32eab-f45f-4052-9192-511c31896099';
 const artworkFieldLabels = [
   'Title', 'Description', 'Art style', 'Themes', 'Tags', 'Contributors', 'Project links',
-  'Width', 'Height', 'Media', 'Field sources', 'Proposed changes',
+  'Width', 'Height', 'Image files', 'Metadata sources', 'Proposed changes',
 ];
 const emptyArtworkFields = Object.fromEntries(artworkFieldLabels.map(label => [label, 'Not set']));
 const catalogue = {
@@ -35,8 +35,14 @@ const catalogue = {
       tags: ['Snow', 'Cabin'],
       contributors: [{ name: 'Mara Voss', role: 'Concept artist' }, { name: 'Quinn Shore' }],
       externalLinks: [{ label: 'Catalogue source', url: 'https://records.example.test/gallery' }],
-      media: [{ role: 'original', url: 'https://assets.example.test/source.tif' }],
-      fieldOrigins: { title: { source: 'record', reference: 'https://archive.example.test/provenance' } },
+      media: [
+        { role: 'preview', url: 'https://assets.example.test/preview.webp' },
+        { role: 'original', url: 'https://assets.example.test/source.tif' },
+      ],
+      fieldOrigins: {
+        media: { source: 'derived' },
+        title: { source: 'record', reference: 'https://archive.example.test/provenance' },
+      },
       proposals: { description: { source: 'visual', value: 'Unconfirmed draft description' } },
     },
   },
@@ -164,9 +170,10 @@ async function assertRecord(panel, id, filename) {
     assert.match(metadata.Contributors, /Mara Voss.+Concept artist.+Quinn Shore/s);
     assert.equal(metadata.Width, '96 px');
     assert.equal(metadata.Height, '64 px');
-    for (const label of ['Project links', 'Media', 'Field sources', 'Proposed changes']) {
-      assert.match(metadata[label], /\b1\b/, `${label} shows the number of records`);
-    }
+    assert.equal(metadata['Project links'], '1 link');
+    assert.equal(metadata['Image files'], 'Preview, Original');
+    assert.equal(metadata['Metadata sources'], 'Image files, Title');
+    assert.equal(metadata['Proposed changes'], '1 field');
   } else {
     assert.deepEqual(metadata, { ...emptyArtworkFields, Title: expected.title, Width: '96 px', Tags: 'Landscape' });
   }
@@ -259,8 +266,8 @@ test('technical groups can be expanded while Ctrl and Shift are held', async t =
 
   for (const [label, content] of [
     ['Project links', ['Catalogue source', 'https://records.example.test/gallery']],
-    ['Media', ['original', 'https://assets.example.test/source.tif']],
-    ['Field sources', ['Title', 'record', 'https://archive.example.test/provenance']],
+    ['Image files', ['preview', 'original', 'https://assets.example.test/preview.webp', 'https://assets.example.test/source.tif']],
+    ['Metadata sources', ['Image files', 'derived', 'Title', 'record', 'https://archive.example.test/provenance']],
     ['Proposed changes', ['Description', 'visual', 'Unconfirmed draft description']],
   ]) {
     const term = record.locator(':scope > dt').filter({ hasText: new RegExp(`^${label}$`) });
