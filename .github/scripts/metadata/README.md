@@ -34,4 +34,6 @@ Review sources are `record`, `visual` and `derived`. Existing values and manual 
 
 Use the gallery's `platforms` for documented project release platforms and `workPlatforms` for platforms specifically targeted by the portfolio work. Record a gallery-specific source before adding a work platform. The Hard Bullet PC VR and standalone releases are documented on [Steam](https://store.steampowered.com/app/1294760/Hard_Bullet/) and the [Meta Store](https://www.meta.com/experiences/hard-bullet/8116626111777808/).
 
+For artwork enrichment, use the permanent artwork UUID and a source that identifies that artwork. `project`, `engine`, `artStyle`, `description`, `caption` and `notes` are text. `platforms` and `workPlatforms` are term lists. Include only public notes in a reviewed input.
+
 Review the resulting Git diff and use the repository's portfolio validation and publishing workflow.

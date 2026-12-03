@@ -10,6 +10,7 @@ const root = resolve(__dirname, '../..');
 const read = path => readFileSync(resolve(root, path), 'utf8');
 const origin = 'https://portfolio.example.test';
 const galleryPath = '/galleries/example/';
+const collectionPath = '/galleries/another-collection/';
 const inspectorPath = '/assets/gallery-metadata-inspector.js';
 const stylesheetPath = '/assets/gallery-metadata-inspector.css';
 const galleryStylesheet = '/galleries/gallery.css';
@@ -17,8 +18,8 @@ const cataloguePath = '/artworks.json';
 const primaryId = '647b0b10-3f21-4973-93ca-91cb298b9fa5';
 const comparisonId = 'baf32eab-f45f-4052-9192-511c31896099';
 const artworkFieldLabels = [
-  'Title', 'Description', 'Art style', 'Themes', 'Tags', 'Contributors', 'Project links',
-  'Width', 'Height', 'Image files', 'Metadata sources', 'Proposed changes',
+  'Title', 'Project', 'Engine', 'Release platforms', 'Work platforms', 'Art style',
+  'Description', 'Caption', 'Notes', 'Themes', 'Tags', 'Contributors', 'Project links', 'Width', 'Height', 'Image files',
 ];
 const emptyArtworkFields = Object.fromEntries(artworkFieldLabels.map(label => [label, 'Not set']));
 const catalogue = {
@@ -27,7 +28,13 @@ const catalogue = {
     [primaryId]: { title: 'Primary artwork', description: '', themes: [], tags: ['Landscape'], width: 96 },
     [comparisonId]: {
       title: 'Comparison artwork',
+      project: 'Snowboarding concept art',
+      engine: 'Unreal Engine 4',
+      platforms: ['Oculus VR'],
+      workPlatforms: ['Oculus VR'],
       description: '<b>Read as text</b>',
+      caption: 'An annotated colour study.',
+      notes: 'Public production context.',
       width: 96,
       height: 64,
       artStyle: 'Painterly',
@@ -59,9 +66,10 @@ function renderBootstrap() {
     .replace('</script>', 'window.fixtureInspectorBootComplete = true;\n</script>');
 }
 
-function galleryPage() {
+function galleryPage(pathname) {
+  const collection = pathname === collectionPath ? 'Another Collection' : 'Original Gallery';
   return `<!doctype html>
-<title>Inspector fixture</title>
+<title>${collection}</title>
 <link rel="stylesheet" href="${galleryStylesheet}">
 <style>.gallery { max-width: 18rem; }</style>
 <section class="gallery">
@@ -90,7 +98,7 @@ function galleryPage() {
     artworkIds: entries[index].artworkIds,
     get visibleVariant() { return Number(link.dataset.fixtureVariant ?? 0); },
   }));
-  window.GalleryViewer = { ready: Promise.resolve({ entries, items }) };
+  window.GalleryViewer = { ready: Promise.resolve({ entries, items, metadata: { title: ${JSON.stringify(collection)}, engine: 'Gallery engine' } }) };
   window.fixtureGalleryClicks = 0;
   for (const link of [comparison, unlisted]) {
     link.addEventListener('click', event => {
@@ -117,7 +125,7 @@ before(async () => {
 });
 after(async () => browser?.close());
 
-async function openGallery(t) {
+async function openGallery(t, path = galleryPath) {
   const page = await browser.newPage();
   t.after(() => page.close());
   page.setDefaultTimeout(5000);
@@ -127,7 +135,7 @@ async function openGallery(t) {
   await page.route(`${origin}/**`, async route => {
     const { pathname } = new URL(route.request().url());
     requests.push(pathname);
-    if (pathname === galleryPath) return route.fulfill({ contentType: 'text/html', body: galleryPage() });
+    if ([galleryPath, collectionPath].includes(pathname)) return route.fulfill({ contentType: 'text/html', body: galleryPage(pathname) });
     if (pathname === inspectorPath) return route.fulfill({ contentType: 'text/javascript', body: read(pathname.slice(1)) });
     if (pathname === stylesheetPath || pathname === galleryStylesheet) {
       return route.fulfill({ contentType: 'text/css', body: read(pathname.slice(1)) });
@@ -138,7 +146,7 @@ async function openGallery(t) {
     });
     return route.fulfill({ status: 404 });
   });
-  await page.goto(`${origin}${galleryPath}`);
+  await page.goto(`${origin}${path}`);
   await page.waitForFunction(() => window.fixtureInspectorBootComplete);
   return { page, requests, errors, panel: page.locator('aside.gallery-metadata-inspector') };
 }
@@ -162,7 +170,13 @@ async function assertRecord(panel, id, filename) {
   const metadata = await artworkFields(record);
   if (id === comparisonId) {
     assert.equal(metadata.Title, expected.title);
+    assert.equal(metadata.Project, expected.project);
+    assert.equal(metadata.Engine, expected.engine);
+    assert.equal(metadata['Release platforms'], expected.platforms.join(', '));
+    assert.equal(metadata['Work platforms'], expected.workPlatforms.join(', '));
     assert.equal(metadata.Description, expected.description);
+    assert.equal(metadata.Caption, expected.caption);
+    assert.equal(metadata.Notes, expected.notes);
     assert.equal(await record.locator('b').count(), 0, 'metadata is displayed as text');
     assert.equal(metadata['Art style'], 'Painterly');
     assert.equal(metadata.Themes, 'Winter, Coastal settlement');
@@ -172,8 +186,6 @@ async function assertRecord(panel, id, filename) {
     assert.equal(metadata.Height, '64 px');
     assert.equal(metadata['Project links'], '1 link');
     assert.equal(metadata['Image files'], 'Preview, Original');
-    assert.equal(metadata['Metadata sources'], 'Image files, Title');
-    assert.equal(metadata['Proposed changes'], '1 field');
   } else {
     assert.deepEqual(metadata, { ...emptyArtworkFields, Title: expected.title, Width: '96 px', Tags: 'Landscape' });
   }
@@ -209,7 +221,8 @@ test('either order of Ctrl and Shift works over an already-hovered image, and re
   await page.keyboard.down('Control');
   await page.keyboard.down('Shift');
   await assertRecord(panel, comparisonId, 'detail.jpg');
-  assert.equal(await panel.locator('button').count(), 0);
+  assert.equal(await panel.getByRole('button', { name: 'Keep open' }).count(), 1);
+  assert.equal(await panel.getByRole('button', { name: 'Close', exact: true }).count(), 1);
 
   await page.locator('#comparison').evaluate(link => {
     link.dataset.fixtureVariant = '0';
@@ -267,8 +280,6 @@ test('technical groups can be expanded while Ctrl and Shift are held', async t =
   for (const [label, content] of [
     ['Project links', ['Catalogue source', 'https://records.example.test/gallery']],
     ['Image files', ['preview', 'original', 'https://assets.example.test/preview.webp', 'https://assets.example.test/source.tif']],
-    ['Metadata sources', ['Image files', 'derived', 'Title', 'record', 'https://archive.example.test/provenance']],
-    ['Proposed changes', ['Description', 'visual', 'Unconfirmed draft description']],
   ]) {
     const term = record.locator(':scope > dt').filter({ hasText: new RegExp(`^${label}$`) });
     const details = term.locator('xpath=following-sibling::dd[1]').locator('details').first();
@@ -280,11 +291,66 @@ test('technical groups can be expanded while Ctrl and Shift are held', async t =
     for (const value of content) assert.ok(rendered.includes(value.toLowerCase()), `${label} displays ${value}`);
     await details.locator('summary').click();
   }
+  const technical = panel.locator('[data-inspector-technical]');
+  assert.equal(await technical.getAttribute('open'), null);
+  await technical.getByText('Technical metadata', { exact: true }).click();
+  const bookkeeping = technical.locator('[data-inspector-bookkeeping]');
+  const groups = await bookkeeping.locator(':scope > dt').allTextContents();
+  assert.deepEqual(groups, ['Metadata sources', 'Proposed changes']);
+  await bookkeeping.getByText('Image files, Title', { exact: true }).click();
+  assert.match(await bookkeeping.innerText(), /https:\/\/archive\.example\.test\/provenance/);
+  await bookkeeping.getByText('1 field', { exact: true }).click();
+  assert.match(await bookkeeping.innerText(), /Unconfirmed draft description/);
 
   await page.locator('#open-viewer').hover();
   await panel.waitFor({ state: 'hidden' });
   await page.keyboard.up('Shift');
   await page.keyboard.up('Control');
+  assert.deepEqual(errors, []);
+});
+
+test('the same artwork UUID presents the same fields in two galleries', async t => {
+  const records = [];
+  for (const path of [galleryPath, collectionPath]) {
+    const { page, panel, errors } = await openGallery(t, path);
+    await page.locator('#comparison img').hover();
+    await page.keyboard.down('Control');
+    await page.keyboard.down('Shift');
+    records.push(await artworkFields(await assertRecord(panel, comparisonId, 'detail.jpg')));
+    await page.keyboard.up('Shift');
+    await page.keyboard.up('Control');
+    assert.deepEqual(errors, []);
+  }
+  assert.deepEqual(records[0], records[1]);
+});
+
+test('keeping a comparison open allows selecting a URL and closes on demand', async t => {
+  const { page, panel, errors } = await openGallery(t);
+  await page.locator('#comparison img').hover();
+  await page.keyboard.down('Control');
+  await page.keyboard.down('Shift');
+  await assertRecord(panel, comparisonId, 'detail.jpg');
+  const pin = panel.getByRole('button', { name: 'Keep open' });
+  await pin.click();
+  assert.equal(await pin.getAttribute('aria-pressed'), 'true');
+  await page.keyboard.up('Shift');
+  await page.keyboard.up('Control');
+  await page.locator('#unlisted img').hover();
+  await assertRecord(panel, comparisonId, 'detail.jpg');
+  await panel.getByText('Preview, Original', { exact: true }).click();
+  const url = panel.getByText('https://assets.example.test/preview.webp', { exact: true });
+  assert.equal(await panel.evaluate(element => getComputedStyle(element).userSelect), 'text');
+  const selected = await url.evaluate(element => {
+    const range = document.createRange();
+    range.selectNodeContents(element);
+    const selection = getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    return selection.toString();
+  });
+  assert.equal(selected, 'https://assets.example.test/preview.webp');
+  await panel.getByRole('button', { name: 'Close', exact: true }).click();
+  await panel.waitFor({ state: 'hidden' });
   assert.deepEqual(errors, []);
 });
 
@@ -301,5 +367,15 @@ test('Ctrl+Shift hover inspects the current fullscreen image and release keeps t
   await page.keyboard.up('Shift');
   assert.equal(await page.locator('#viewer').evaluate(viewer => viewer.open), true);
   assert.equal(await page.evaluate(() => document.fullscreenElement?.id), 'viewer-frame');
+  await page.keyboard.down('Shift');
+  await page.keyboard.down('Control');
+  await assertRecord(panel, primaryId, 'main.jpg');
+  await panel.getByRole('button', { name: 'Keep open' }).click();
+  await page.keyboard.up('Control');
+  await page.keyboard.up('Shift');
+  await assertRecord(panel, primaryId, 'main.jpg');
+  await panel.getByRole('button', { name: 'Close', exact: true }).click();
+  await panel.waitFor({ state: 'hidden' });
+  assert.equal(await page.locator('#viewer').evaluate(viewer => viewer.open), true);
   assert.deepEqual(errors, []);
 });

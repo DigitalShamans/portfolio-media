@@ -1,8 +1,9 @@
-export function enableGalleryMetadataInspector({ catalogueUrl, stylesheetUrl }) {
+export function enableGalleryMetadataInspector({ catalogueUrl, stylesheetUrl, onClose }) {
   const body = document.body;
   const frame = document.querySelector('#viewer-frame');
   let catalogue;
   let selection;
+  let pinned = false;
 
   const stylesReady = stylesheetUrl ? new Promise(resolve => {
     const stylesheet = document.createElement('link');
@@ -18,13 +19,35 @@ export function enableGalleryMetadataInspector({ catalogueUrl, stylesheetUrl }) 
   panel.hidden = true;
   panel.setAttribute('aria-label', 'Artwork metadata');
   panel.innerHTML = `
-    <h2>Artwork metadata</h2>
+    <header class="gallery-metadata-inspector__header">
+      <h2>Artwork metadata</h2>
+      <button type="button" data-inspector-pin aria-pressed="false">Keep open</button>
+      <button type="button" data-inspector-close>Close</button>
+    </header>
     <p role="status" data-inspector-status hidden></p>
     <dl data-inspector-record hidden></dl>
-    <dl data-inspector-identity hidden></dl>`;
+    <dl data-inspector-identity hidden></dl>
+    <details data-inspector-technical hidden>
+      <summary>Technical metadata</summary>
+      <dl data-inspector-bookkeeping></dl>
+    </details>`;
   const identity = panel.querySelector('[data-inspector-identity]');
   const status = panel.querySelector('[data-inspector-status]');
   const record = panel.querySelector('[data-inspector-record]');
+  const technical = panel.querySelector('[data-inspector-technical]');
+  const bookkeeping = panel.querySelector('[data-inspector-bookkeeping]');
+  const pin = panel.querySelector('[data-inspector-pin]');
+  pin.addEventListener('click', event => {
+    pinned = !pinned;
+    pin.setAttribute('aria-pressed', String(pinned));
+    if (!pinned && !(event.ctrlKey && event.shiftKey)) hide();
+  });
+  panel.querySelector('[data-inspector-close]').addEventListener('click', () => {
+    pinned = false;
+    pin.setAttribute('aria-pressed', 'false');
+    hide();
+    onClose?.();
+  });
 
   panel.addEventListener('wheel', event => {
     event.stopPropagation();
@@ -65,6 +88,7 @@ export function enableGalleryMetadataInspector({ catalogueUrl, stylesheetUrl }) 
 
   function fieldLabel(field) {
     if (field === 'url') return 'URL';
+    if (field === 'platforms') return 'Release platforms';
     if (field === 'externalLinks') return 'Project links';
     if (field === 'media') return 'Image files';
     return field.replace(/([a-z])([A-Z])/g, '$1 $2').replace(/^./, letter => letter.toUpperCase());
@@ -107,8 +131,14 @@ export function enableGalleryMetadataInspector({ catalogueUrl, stylesheetUrl }) 
 
     showFields(record, [
       ['Title', text(artwork.title)],
-      ['Description', text(artwork.description)],
+      ['Project', text(artwork.project)],
+      ['Engine', terms(artwork.engine)],
+      ['Release platforms', terms(artwork.platforms)],
+      ['Work platforms', terms(artwork.workPlatforms)],
       ['Art style', terms(artwork.artStyle)],
+      ['Description', text(artwork.description)],
+      ['Caption', text(artwork.caption)],
+      ['Notes', text(artwork.notes)],
       ['Themes', terms(artwork.themes)],
       ['Tags', terms(artwork.tags)],
       ['Contributors', contributors],
@@ -116,9 +146,16 @@ export function enableGalleryMetadataInspector({ catalogueUrl, stylesheetUrl }) 
       ['Width', pixels(artwork.width)],
       ['Height', pixels(artwork.height)],
       ['Image files', details(media)],
+      ...Object.entries(artwork).filter(([field]) => ![
+        'title', 'project', 'engine', 'platforms', 'workPlatforms', 'artStyle', 'description', 'caption', 'notes',
+        'themes', 'tags', 'contributors', 'externalLinks', 'width', 'height', 'media', 'fieldOrigins', 'proposals',
+      ].includes(field)).map(([field, value]) => [fieldLabel(field), valueText(value)]),
+    ]);
+    showFields(bookkeeping, [
       ['Metadata sources', details(sources)],
       ['Proposed changes', details(proposals, 'field', 'fields')],
     ]);
+    technical.hidden = false;
   }
 
   async function fetchCatalogue() {
@@ -144,14 +181,20 @@ export function enableGalleryMetadataInspector({ catalogueUrl, stylesheetUrl }) 
     panel.hidden = true;
   }
 
+  function moveToViewer(open) {
+    const host = open && frame ? frame : body;
+    if (panel.parentElement !== host) host.append(panel);
+  }
+
   async function show(target, displayed, force = false) {
-    if (!force && selection?.target === target && selection?.displayed === displayed) return;
+    if (pinned || (!force && selection?.target === target && selection?.displayed === displayed)) return;
     const current = selection = { target, displayed };
     identity.hidden = true;
     record.hidden = true;
+    technical.hidden = true;
+    technical.open = false;
     showStatus('Loading artwork metadata…');
-    const host = displayed && frame ? frame : body;
-    if (panel.parentElement !== host) host.append(panel);
+    moveToViewer(Boolean(displayed));
     if (!(await stylesReady) || selection !== current) return;
     panel.scrollTop = 0;
     panel.hidden = false;
@@ -185,5 +228,10 @@ export function enableGalleryMetadataInspector({ catalogueUrl, stylesheetUrl }) 
     }
   }
 
-  return { show, hide, isHovered: () => !panel.hidden && panel.matches(':hover') };
+  return {
+    show,
+    hidePreview() { if (!pinned) hide(); },
+    followViewer(open) { if (pinned) moveToViewer(open); },
+    isHovered: () => !panel.hidden && panel.matches(':hover'),
+  };
 }

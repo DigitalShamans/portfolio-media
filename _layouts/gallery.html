@@ -65,7 +65,8 @@
       </header>
       <p id="gallery-status" role="status" hidden></p>
       {% if gallery_page.gallery_captions %}
-      <template id="gallery-caption-data">{% for caption in gallery_page.gallery_captions %}<span data-image="{{ caption[0] | escape }}">{{ caption[1] | escape }}</span>{% endfor %}</template>
+      <template id="gallery-caption-data"{% if site.data.portfolio_metadata_versions.artworks %}
+        data-artworks="{{ '/artworks.json' | relative_url }}?v={{ site.data.portfolio_metadata_versions.artworks | escape }}"{% endif %}>{% for caption in gallery_page.gallery_captions %}<span data-image="{{ caption[0] | escape }}">{{ caption[1] | escape }}</span>{% endfor %}</template>
       {% endif %}
       <section class="gallery" data-grouped-image-scroll
         {% if gallery_page.gallery_comparison_top_crop %}data-comparison-top-crop{% endif %}
@@ -125,10 +126,10 @@
   {% if gallery_page.gallery_embeds %}<script src="../gallery-embeds.js?v=4"></script>{% endif %}
   <script src="../gallery-viewer.js?v={{ gallery_viewer_version | escape }}"></script>
   {% if commentary[commentary_voice] or gallery_metadata %}
-    <script src="{{ '/assets/portfolio-metadata.js' | relative_url }}?v=3" defer></script>
-    <script src="{{ '/assets/gallery-commentary.js' | relative_url }}?v=10" defer></script>
+    <script src="{{ '/assets/portfolio-metadata.js' | relative_url }}?v=4" defer></script>
+    <script src="{{ '/assets/gallery-commentary.js' | relative_url }}?v=11" defer></script>
   {% endif %}
-  {% if gallery_page.gallery_captions %}<script src="../gallery-captions.js?v=1"></script>{% endif %}
+  {% if gallery_page.gallery_captions %}<script src="../gallery-captions.js?v=2" defer></script>{% endif %}
   <script src="{{ '/assets/page-scroll-motion.js' | relative_url }}?v=7" defer></script>
   <script type="module" id="gallery-metadata-inspector-bootstrap">
     const viewer = document.querySelector('#viewer');
@@ -137,6 +138,7 @@
     let inspector;
     let loading;
     let hideTimer;
+    let closedForGesture = false;
 
     function cancelHide() {
       clearTimeout(hideTimer);
@@ -144,6 +146,7 @@
     }
 
     function refresh(force = false) {
+      if (closedForGesture) return;
       if (held && inspector?.isHovered()) {
         cancelHide();
         return;
@@ -155,7 +158,7 @@
       if (!target || (viewer?.open && !shown)) {
         if (held && inspector) {
           // Give the pointer time to cross the small gap to the card.
-          hideTimer ??= setTimeout(() => { hideTimer = undefined; inspector.hide(); }, 250);
+          hideTimer ??= setTimeout(() => { hideTimer = undefined; inspector.hidePreview(); }, 250);
         }
         return;
       }
@@ -165,11 +168,15 @@
       } else if (!loading) {
         const revision = "{{ site.data.portfolio_metadata_versions.artworks }}";
         const catalogueUrl = "{{ '/artworks.json' | relative_url }}" + (revision ? `?v=${revision}` : '');
-        loading = import("{{ '/assets/gallery-metadata-inspector.js?v=3' | relative_url }}")
+        loading = import("{{ '/assets/gallery-metadata-inspector.js?v=4' | relative_url }}")
           .then(({ enableGalleryMetadataInspector }) => {
             inspector = enableGalleryMetadataInspector({
               catalogueUrl,
-              stylesheetUrl: "{{ '/assets/gallery-metadata-inspector.css?v=2' | relative_url }}",
+              stylesheetUrl: "{{ '/assets/gallery-metadata-inspector.css?v=3' | relative_url }}",
+              onClose() {
+                closedForGesture = held;
+                cancelHide();
+              },
             });
             refresh();
           }).catch(error => console.warn('Could not load the artwork metadata preview.', error))
@@ -179,8 +186,9 @@
 
     function release() {
       held = false;
+      closedForGesture = false;
       cancelHide();
-      inspector?.hide();
+      inspector?.hidePreview();
     }
 
     function inspectModifier(event) {
@@ -208,9 +216,15 @@
     document.addEventListener('gallery-artworkchange', () => { if (held) refresh(true); });
     viewer?.addEventListener('gallery-imagechange', event => {
       fullscreenImage = event.detail;
+      if (viewer.open) inspector?.followViewer(true);
       if (held) refresh();
     });
-    viewer?.addEventListener('close', () => { fullscreenImage = undefined; release(); });
+    document.addEventListener('fullscreenchange', () => inspector?.followViewer(Boolean(viewer?.open)));
+    viewer?.addEventListener('close', () => {
+      fullscreenImage = undefined;
+      inspector?.followViewer(false);
+      release();
+    });
   </script>
 </body>
 </html>

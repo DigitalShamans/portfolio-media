@@ -362,8 +362,11 @@
 
   function standalonePlatforms(entry) {
     const workPlatforms = entry.metadataFields?.find(field => field.label === 'Work platforms')?.value;
-    if (!workPlatforms || entry.reference) return [];
-    const evidence = (entry.authoredGalleryEvidence ?? []).filter(text => text.split(/(?<=[.!?])\s+/).some(sentence => {
+    if (!workPlatforms) return [];
+    const textSources = entry.reference
+      ? [entry.artworkEvidence ?? '', ...(entry.metadataFields ?? []).filter(field => /^(?:Caption|Notes)$/.test(field.label)).map(field => field.value)]
+      : entry.authoredGalleryEvidence ?? [];
+    const evidence = textSources.filter(text => text.split(/(?<=[.!?])\s+/).some(sentence => {
       const match = standaloneWording.exec(sentence);
       if (!match) return false;
       const lead = sentence.slice(0, match.index);
@@ -408,7 +411,7 @@
     const words = [...new Set(queryWords(query))];
     if (!words.length) return;
     const phrase = words.join(' ');
-    const minimumMatches = Math.ceil(words.length * 2 / 3);
+    const minimumGalleryMatches = Math.ceil(words.length * 2 / 3);
     let best;
     let bestScore = 0;
 
@@ -419,17 +422,18 @@
 
     for (const entry of entries) {
       if (words.includes(standaloneVR) && !standalonePlatforms(entry).length) continue;
-      const names = [entry.searchTitle ?? entry.title, entry.key, ...(entry.aliases ?? [])].filter(Boolean).map(searchWords);
+      const artwork = Boolean(entry.reference);
+      const names = (artwork ? [entry.searchTitle ?? entry.title] : [entry.title, entry.key, ...(entry.aliases ?? [])])
+        .filter(Boolean).map(searchWords);
       const nameWords = names.flat();
-      const fieldWords = fields => (fields ?? []).map(field => ({ ...field, words: searchWords(`${field.label} ${field.value}`) }));
-      const direct = fieldWords(entry.metadataFields);
-      const inherited = fieldWords(entry.galleryFields);
-      const artworkWords = searchWords(entry.artworkEvidence || '');
-      if (entry.reference && words.some(word =>
-        inherited.some(field => field.label === 'Software' && matchesWord(field.words, word)) &&
-        !direct.some(field => matchesWord(field.words, word)) && !matchesWord(artworkWords, word))) continue;
-      const topic = searchTopic(entry);
-      const contextWords = [topic.context.note, entry.description].filter(Boolean).flatMap(searchWords);
+      const direct = (entry.metadataFields ?? []).map(field => searchWords(`${field.label} ${field.value}`));
+      const contextWords = artwork
+        ? searchWords(entry.artworkEvidence ?? entry.context?.note ?? '')
+        : [entry.context.note, entry.description].filter(Boolean).flatMap(searchWords);
+      const replies = artwork
+        ? searchReplies(dialogueTurns(entry.context, entry.context.questions ?? []))
+        : searchTopic(entry).replies;
+      const minimumMatches = artwork ? words.length : minimumGalleryMatches;
 
       function consider(reply, labels) {
         const labelWords = labels.flat();
@@ -437,20 +441,17 @@
         let score = isCurrent(entry) ? 1 : 0;
         let matched = 0;
         for (const word of words) {
-          const own = direct.some(field => matchesWord(field.words, word));
+          const own = direct.some(terms => matchesWord(terms, word));
           if (word === standaloneVR) score += 8;
           else if (matchesWord(nameWords, word)) score += 9;
           else if (matchesWord(labelWords, word)) score += 6;
           else if (own) score += 8;
           else if (matchesWord(replyWords, word) || matchesWord(contextWords, word)) score += 2;
-          else if (inherited.some(field => matchesWord(field.words, word))) score += 1;
           else if (word.includes(' ')) return;
           else continue;
           matched++;
         }
         if (matched < minimumMatches) return;
-        if (entry.catalogueArtwork && !words.some(word => matchesWord(artworkWords, word) ||
-            direct.some(field => matchesWord(field.words, word)) || matchesWord(labelWords, word))) return;
         // Prefer a named project to passing references, and a matching prompt to general copy.
         if (!reply && names.some(name => name.join(' ') === phrase)) score += 20;
         if (reply && labels.some(label => label.join(' ') === phrase)) score += 12;
@@ -461,21 +462,20 @@
       }
 
       consider(null, []);
-      for (const reply of topic.replies) consider(reply, [reply.id, ...reply.labels].map(searchWords));
+      for (const reply of replies) consider(reply, [reply.id, ...reply.labels].map(searchWords));
     }
     return best;
   }
 
   function metadataEvidence(entry, words, matchesWord = (terms, word) => terms.includes(word)) {
-    const describe = fields => (fields ?? [])
+    const direct = (entry.metadataFields ?? [])
+      .filter(field => field.label !== 'Caption' || field.value !== entry.context?.note)
       .filter(field => words.some(word => matchesWord(searchWords(`${field.label} ${field.value}`), word)))
       .slice(0, 3).map(field => `${field.label}: ${field.value}`).join(' · ');
-    const direct = describe(entry.metadataFields);
-    const inherited = describe(entry.galleryFields);
     const standalone = words.includes(standaloneVR) ? standalonePlatforms(entry) : [];
-    return [standalone.length && `Work platforms: ${standalone.join(', ')}. The project commentary documents work for a standalone VR headset.`,
-      direct && (entry.catalogueArtwork ? `Artwork metadata — ${direct}` : direct),
-      inherited && `Gallery context — ${inherited}`].filter(Boolean).join('\n');
+    const standaloneSource = entry.reference ? 'artwork documentation' : 'project commentary';
+    return [standalone.length && `Work platforms: ${standalone.join(', ')}. The ${standaloneSource} documents work for a standalone VR headset.`,
+      direct && (entry.reference ? `Artwork metadata — ${direct}` : direct)].filter(Boolean).join('\n');
   }
 
   function loadTopics() {
@@ -531,8 +531,11 @@
       const variant = item.visibleVariant;
       const artworkId = rendered.entries[index].artworkIds?.[variant];
       if (catalogue === undefined && metadata && searchForm.dataset.artworks) return activeProject;
-      const fallback = notesById.get(artworkId) ?? notesByFilename.get(item.filenames[variant]) ?? activeProject;
-      return metadata?.artworkContext(catalogue?.[artworkId], fallback) ?? fallback;
+      const fallback = notesById.get(artworkId) ?? notesByFilename.get(item.filenames[variant]);
+      const context = metadata?.artworkContext(catalogue?.[artworkId], fallback) ?? fallback;
+      if (!context) return activeProject;
+      return context.label !== undefined && context.note !== undefined ? context
+        : { ...context, label: context.label ?? '', note: context.note ?? '' };
     }
 
     function updatePreview() {
@@ -688,7 +691,7 @@
       const candidates = [...topics];
       for (const topic of [...candidates]) {
         for (const artwork of topic.artworks ?? []) {
-          candidates.push({ ...artwork, url: topic.url, key: topic.key, parent: topic.context });
+          candidates.push({ ...artwork, url: topic.url, parent: topic.context });
         }
       }
       const match = findTopic(query, candidates, isCurrent);
@@ -701,7 +704,7 @@
       const selection = new URLSearchParams({ 'show-work': '1' });
       if (entry.reference) selection.set('artwork', entry.reference);
       if (reply) selection.set('answer', reply.id);
-      if (entry.catalogueArtwork || entry.metadataFields?.length || entry.galleryFields?.length) selection.set('query', query);
+      if (entry.catalogueArtwork || entry.metadataFields?.length) selection.set('query', query);
       url.hash = selection.toString();
       if (url.pathname !== location.pathname) {
         location.assign(url.href);
