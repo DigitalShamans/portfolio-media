@@ -1,6 +1,9 @@
 .gallery-commentary {
   --commentary-extra-spacing: 2px;
   --commentary-tab-height: 0px;
+  --commentary-surface-hs: 264 9.1%;
+  --commentary-surface: hsl(var(--commentary-surface-hs) 10.8%);
+  --commentary-highlight: hsl(var(--commentary-surface-hs) 15%);
   position: fixed;
   z-index: 21;
   inset-inline-start: max(12px, env(safe-area-inset-left, 0px));
@@ -11,6 +14,7 @@
   line-height: 1.45;
   cursor: grab;
   touch-action: pinch-zoom;
+  -webkit-tap-highlight-color: rgb(255 255 255 / .06);
   -webkit-user-select: none;
   user-select: none;
 }
@@ -50,12 +54,16 @@ body:has(dialog[open]) .gallery-commentary {
   touch-action: manipulation;
 }
 
+.gallery-commentary :is(button, input, summary):focus-visible {
+  outline: 2px solid var(--muted);
+}
+
 .gallery-commentary__trigger,
 .gallery-commentary__launcher,
 .gallery-commentary__panel {
   border: 1px solid #625b64;
   border-radius: .5rem;
-  background: #1b191e;
+  background: var(--commentary-surface);
   box-shadow: 0 6px 24px #0008;
 }
 
@@ -91,11 +99,8 @@ body:has(dialog[open]) .gallery-commentary {
   background: var(--accent);
 }
 
-.gallery-commentary__trigger:hover { border-color: var(--accent); }
-.gallery-commentary__trigger:focus-visible {
-  outline-color: var(--muted);
-  outline-offset: -2px;
-}
+.gallery-commentary__trigger:is(:hover, :active) { background-color: var(--commentary-highlight); }
+.gallery-commentary__trigger:focus-visible { outline-offset: -2px; }
 
 .gallery-commentary__robot {
   position: relative;
@@ -237,7 +242,7 @@ body:has(dialog[open]) .gallery-commentary {
   text-align: start;
 }
 
-.gallery-commentary__toggle:hover { background: #e1884214; }
+.gallery-commentary__toggle:is(:hover, :active) { background-color: var(--commentary-highlight); }
 .gallery-commentary__toggle:focus-visible { outline-offset: -3px; }
 
 .gallery-commentary[data-robot-tab] .gallery-commentary__header {
@@ -248,9 +253,9 @@ body:has(dialog[open]) .gallery-commentary {
   block-size: var(--commentary-tab-height);
   margin-block-end: -1px;
   border: 1px solid #625b64;
-  border-block-end-color: #1b191e;
+  border-block-end-color: var(--commentary-surface);
   border-radius: .5rem .5rem 0 0;
-  background: #1b191e;
+  background: var(--commentary-surface);
 }
 
 .gallery-commentary[data-robot-tab] .gallery-commentary__toggle {
@@ -261,7 +266,6 @@ body:has(dialog[open]) .gallery-commentary {
   border-radius: .5rem .5rem 0 0;
 }
 
-.gallery-commentary[data-robot-tab] .gallery-commentary__toggle:focus-visible { outline-color: var(--muted); }
 .gallery-commentary[data-robot-tab] .gallery-commentary__title { display: none; }
 
 .gallery-commentary__search {
@@ -299,8 +303,9 @@ body:has(dialog[open]) .gallery-commentary {
   margin-inline: 3px;
   padding: 0 .25rem;
 }
-.gallery-commentary__search :is(input, button):focus-visible { outline: 1px solid var(--accent); }
-.gallery-commentary__search button:hover { border-color: var(--accent); }
+.gallery-commentary__search :is(input, button):focus-visible { outline-width: 1px; }
+.gallery-commentary__search button:is(:hover, :active),
+.gallery-commentary__actions button:is(:hover, :active) { filter: brightness(1.25); }
 
 @media (hover: hover) and (pointer: fine) {
   .gallery-commentary[data-voice="personal"] .gallery-commentary__search button > span {
@@ -344,7 +349,7 @@ body:has(dialog[open]) .gallery-commentary {
   line-height: 1;
 }
 
-.gallery-commentary__close:hover { color: var(--text); }
+.gallery-commentary__close:is(:hover, :active) { color: var(--text); }
 .gallery-commentary__close:focus-visible { outline-offset: -4px; }
 
 .gallery-commentary__body {
@@ -404,11 +409,6 @@ body:has(dialog[open]) .gallery-commentary {
 }
 
 .gallery-commentary__questions details[open] summary::after { transform: rotate(225deg); }
-.gallery-commentary__questions summary:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: -2px;
-}
-
 .gallery-commentary__questions p { margin: 0 0 .7rem; color: var(--muted); }
 
 .gallery-commentary__questions > .gallery-commentary__choice {
@@ -434,10 +434,13 @@ body:has(dialog[open]) .gallery-commentary {
   transform: rotate(45deg);
 }
 
-.gallery-commentary__choice:is(:hover, :focus-visible) {
-  background: #e1884214;
-  outline-offset: -2px;
+.gallery-commentary__questions summary:is(:hover, :active),
+.gallery-commentary__choice:is(:hover, :active, :focus-visible) {
+  background-color: var(--commentary-highlight);
 }
+
+.gallery-commentary__questions summary:focus-visible,
+.gallery-commentary__choice:focus-visible { outline-offset: -2px; }
 
 .gallery-commentary__actions {
   display: flex;
