@@ -96,11 +96,11 @@ function mapBody() {
   return content + `<script id="gallery-map-options" type="application/json">${JSON.stringify(options)}</script>` + scripts(mapLayout);
 }
 
-function pageHtml(path, { embeds, assetVersions = {}, map = false, diagnostics = false, urls = routedUrls } = {}) {
+function pageHtml(path, { embeds, assetVersions = {}, map = false, diagnostics = false, urls = routedUrls,
+                          responsive = path.endsWith(sniperGallery) } = {}) {
   const { media, originals, preview } = urls;
   const firstName = Object.keys(assetVersions.images ?? {})[0] ?? 'First.jpg';
   const first = assetVersions.images?.[firstName] ?? { preview: preview('First'), original: originals('First') };
-  const responsive = path.endsWith(sniperGallery);
   const isLocked = path.endsWith(locked);
   const settings = isLocked ? '' : `data-gallery-webp-revision="q92-m6"
     data-gallery-originals-origin="${media}" data-gallery-originals-revision="${revision}"`;
@@ -178,6 +178,7 @@ async function startFixtureServer(t, serve, errors) {
 async function openPage(t, {
   route = gallery, width = 2800, height = 900, deviceScaleFactor = 1, hasTouch = false, intercept, embeds, assetVersions,
   map = false, diagnostics = false, reducedMotion, cacheImages = false, galleryEntries = manifest, pageHeaders, artworkRecords,
+  responsive,
 } = {}) {
   if (map) route = mapRoute;
   // hasTouch alone also represents a desktop with a touchscreen. WebKit needs
@@ -197,7 +198,10 @@ async function openPage(t, {
     requests.push(url.href);
     if (intercept && await intercept(request, url, urls)) return;
     if (url.pathname === route) {
-      return request.fulfill({ headers: pageHeaders, contentType: 'text/html', body: pageHtml(route, { embeds, assetVersions, map, diagnostics, urls }) });
+      return request.fulfill({
+        headers: pageHeaders, contentType: 'text/html',
+        body: pageHtml(route, { embeds, assetVersions, map, diagnostics, urls, responsive }),
+      });
     }
     if (map && url.pathname === `${gallery}gallery-map.json`) return request.fulfill({ json: mapManifest });
     if (url.pathname === `${gallery}gallery.json` || url.pathname === `${assetRoute}gallery.json` || url.pathname === '/media/gallery.json') {
@@ -432,6 +436,25 @@ const sniperFormats = {
   avif: sniperPreview + '.avif',
 };
 const sniperAssets = { images: { [sniperEntry.image]: sniperFormats } };
+
+test('both portfolios select private-source gallery JPGs from the artwork width and DPR', async t => {
+  const assetVersions = { images: { 'First.jpg': { original: originals('First'), preview: preview('First') } } };
+  for (const prefix of ['', '/artur']) {
+    for (const deviceScaleFactor of [1, 1.5]) {
+      await t.test(`${prefix || 'studio'} at ${deviceScaleFactor} DPR`, async t => {
+        const { page, requests, errors } = await openPage(t, {
+          route: prefix + gallery, width: 2560, height: 1340, deviceScaleFactor,
+          galleryEntries: [{ image: 'First.jpg' }], assetVersions, responsive: true,
+        });
+        const highResolution = deviceScaleFactor === 1.5;
+        const expected = highResolution ? originals('First') : preview('First');
+        await displayed(page, '.shot-primary', expected);
+        assert.ok(!requests.includes(highResolution ? preview('First') : originals('First')));
+        assert.deepEqual(errors, []);
+      });
+    }
+  }
+});
 
 for (const { label, width, height = 900, dpr = 1, personal = false, chosen, reject } of [
   { label: '4K studio desktop', width: 3840, height: 2160, chosen: 'original' },

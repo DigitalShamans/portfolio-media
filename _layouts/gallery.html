@@ -25,8 +25,10 @@
 {% assign site_originals = false %}
 {% if site.data.gallery_delivery.site_original_galleries contains gallery_folder %}{% assign site_originals = true %}{% endif %}
 {% assign first_image = site.data.portfolio_gallery_preloads[gallery_folder] | first %}
+{% assign measured_originals = site_originals %}
+{% if site.data.gallery_delivery.public_originals_origin and first_image.original %}{% assign measured_originals = true %}{% endif %}
 <!doctype html>
-<html lang="en" data-gallery4k-media="{{ site.gallery_4k_media | escape }}" data-gallery-base-url="{{ site.baseurl | escape }}" data-gallery-webp-revision="{{ site.gallery_webp_revision | escape }}"{% if local_gallery_source %} data-gallery-local-images="true"{% endif %}{% if public_mode == 'site-previews' and site_originals == false %} data-gallery-site-previews="true"{% elsif public_mode != 'site-previews' and site.data.gallery_delivery.revision and local_gallery_source == nil %} data-gallery-originals-origin="{{ site.data.gallery_delivery.service_origin | escape }}" data-gallery-originals-revision="{{ site.data.gallery_delivery.revision | escape }}" data-gallery-originals-gallery-revisions="{{ site.data.gallery_delivery.gallery_revisions | jsonify | escape }}"{% endif %}>
+<html lang="en" data-gallery4k-media="{{ site.gallery_4k_media | escape }}" data-gallery-base-url="{{ site.baseurl | escape }}" data-gallery-webp-revision="{{ site.gallery_webp_revision | escape }}"{% if local_gallery_source %} data-gallery-local-images="true"{% endif %}{% if public_mode == 'site-previews' and measured_originals == false %} data-gallery-site-previews="true"{% elsif public_mode != 'site-previews' and site.data.gallery_delivery.revision and local_gallery_source == nil %} data-gallery-originals-origin="{{ site.data.gallery_delivery.service_origin | escape }}" data-gallery-originals-revision="{{ site.data.gallery_delivery.revision | escape }}" data-gallery-originals-gallery-revisions="{{ site.data.gallery_delivery.gallery_revisions | jsonify | escape }}"{% endif %}>
 <head>
   <meta charset="utf-8">
   {% include portfolio-diagnostics.html section='gallery' %}
@@ -72,7 +74,7 @@
         data-artworks="{{ '/artworks.json' | relative_url }}?v={{ site.data.portfolio_metadata_versions.artworks | escape }}"{% endif %}>{% for caption in gallery_page.gallery_captions %}<span data-image="{{ caption[0] | escape }}">{{ caption[1] | escape }}</span>{% endfor %}</template>
       {% endif %}
       <section class="gallery" data-grouped-image-scroll
-        {% if site_originals %}data-gallery-responsive{% endif %}
+        {% if measured_originals %}data-gallery-responsive{% endif %}
         {% if gallery_page.gallery_comparison_top_crop %}data-comparison-top-crop{% endif %}
         {% if page.gallery_exclude %}data-gallery-exclude="{{ page.gallery_exclude | jsonify | escape }}"{% endif %}
         {% if page.portfolio == "personal" and page.gallery == "vegetation" and gallery_asset_versions["gallery-personal.json"] %}data-gallery-manifest="gallery-personal.json"{% endif %}
@@ -84,7 +86,7 @@
           <a class="shot" data-gallery-fallback data-gallery-image="{{ first_image.name | escape }}" href="{{ preview }}">
             <img class="shot-primary" src="{{ preview }}" alt="{{ gallery_title | escape }}" decoding="async" fetchpriority="high" draggable="false">
           </a>
-        {% elsif site_originals and first_image %}
+        {% elsif measured_originals and first_image %}
           {% assign preview = first_image.preview | relative_url | escape %}
           {% assign label = gallery_title | append: ' screenshot 1' | escape %}
           <a class="shot" data-gallery-fallback data-gallery-image="{{ first_image.name | escape }}" href="{{ preview }}" aria-label="Open {{ label }}">

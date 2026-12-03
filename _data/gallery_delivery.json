@@ -26,5 +26,7 @@
   },
   "public_mode": "site-previews",
   "revision": "a8cc936397f5faff0fc4a66584821cdd2a146da9",
-  "service_origin": "https://digital-shamans-rz-start-media.bonnydolphin3.chatgpt.site"
+  "service_origin": "https://digital-shamans-rz-start-media.bonnydolphin3.chatgpt.site",
+  "public_originals_origin": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site",
+  "public_originals_revision": "e165ca6f5b664e4469bbf4fec1ae6623d1e34942"
 }
