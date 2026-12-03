@@ -22,9 +22,11 @@
 {% assign recent_gallery = site.data.portfolio.recent | where: 'folder', gallery_folder | first %}
 {% assign local_gallery_source = site.data.gallery_delivery.local_galleries[gallery_folder] %}
 {% assign public_mode = site.data.gallery_delivery.public_mode %}
+{% assign site_originals = false %}
+{% if site.data.gallery_delivery.site_original_galleries contains gallery_folder %}{% assign site_originals = true %}{% endif %}
 {% assign first_image = site.data.portfolio_gallery_preloads[gallery_folder] | first %}
 <!doctype html>
-<html lang="en" data-gallery4k-media="{{ site.gallery_4k_media | escape }}" data-gallery-base-url="{{ site.baseurl | escape }}" data-gallery-webp-revision="{{ site.gallery_webp_revision | escape }}"{% if local_gallery_source %} data-gallery-local-images="true"{% endif %}{% if public_mode == 'site-previews' %} data-gallery-site-previews="true"{% elsif site.data.gallery_delivery.revision and local_gallery_source == nil %} data-gallery-originals-origin="{{ site.data.gallery_delivery.service_origin | escape }}" data-gallery-originals-revision="{{ site.data.gallery_delivery.revision | escape }}" data-gallery-originals-gallery-revisions="{{ site.data.gallery_delivery.gallery_revisions | jsonify | escape }}"{% endif %}>
+<html lang="en" data-gallery4k-media="{{ site.gallery_4k_media | escape }}" data-gallery-base-url="{{ site.baseurl | escape }}" data-gallery-webp-revision="{{ site.gallery_webp_revision | escape }}"{% if local_gallery_source %} data-gallery-local-images="true"{% endif %}{% if public_mode == 'site-previews' and site_originals == false %} data-gallery-site-previews="true"{% elsif public_mode != 'site-previews' and site.data.gallery_delivery.revision and local_gallery_source == nil %} data-gallery-originals-origin="{{ site.data.gallery_delivery.service_origin | escape }}" data-gallery-originals-revision="{{ site.data.gallery_delivery.revision | escape }}" data-gallery-originals-gallery-revisions="{{ site.data.gallery_delivery.gallery_revisions | jsonify | escape }}"{% endif %}>
 <head>
   <meta charset="utf-8">
   {% include portfolio-diagnostics.html section='gallery' %}
@@ -81,21 +83,14 @@
           <a class="shot" data-gallery-fallback data-gallery-image="{{ first_image.name | escape }}" href="{{ preview }}">
             <img class="shot-primary" src="{{ preview }}" alt="{{ gallery_title | escape }}" decoding="async" fetchpriority="high" draggable="false">
           </a>
-        {% elsif first_image and gallery_asset_versions.comparePreviewFormats %}
-          {% assign preview = first_image.preview | relative_url | escape %}
-          <a class="shot" data-gallery-fallback data-gallery-image="{{ first_image.name | escape }}" href="{{ preview }}" aria-label="Open {{ gallery_title | escape }} screenshot 1">
-            <picture>
-              <source type="image/avif" srcset="{{ first_image.avif | relative_url | escape }}">
-              <img class="shot-primary" src="{{ preview }}" width="2560" height="1440" alt="{{ gallery_title | escape }} screenshot 1" decoding="async" fetchpriority="high" draggable="false">
-            </picture>
-          </a>
-        {% elsif first_image.original %}
+        {% elsif first_image.original or first_image.avif %}
           {% assign preview = first_image.preview | relative_url | escape %}
           {% assign original = first_image.original %}
-          {% unless site.data.gallery_delivery.revision %}{% assign original = original | relative_url %}{% endunless %}
+          {% if site_originals or site.data.gallery_delivery.revision == nil %}{% assign original = original | relative_url %}{% endif %}
           <a class="shot" data-gallery-fallback data-gallery-image="{{ first_image.name | escape }}" href="{{ preview }}" aria-label="Open {{ gallery_title | escape }} screenshot 1">
             <picture>
-              <source media="{{ site.gallery_4k_media | escape }}" srcset="{{ original | escape }}" width="3840" height="2160">
+              {% if first_image.original %}<source media="{{ site.gallery_4k_media | escape }}" srcset="{{ original | escape }}" width="3840" height="2160">{% endif %}
+              {% if first_image.avif %}<source type="image/avif" srcset="{{ first_image.avif | relative_url | escape }}">{% endif %}
               <img class="shot-primary" src="{{ preview }}" width="2560" height="1440" alt="{{ gallery_title | escape }} screenshot 1" decoding="async" fetchpriority="high" draggable="false">
             </picture>
           </a>
