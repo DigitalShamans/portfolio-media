@@ -5523,9 +5523,8 @@
           "modifiedAt": "2026-12-03T01:28:09Z"
         },
         "description": {
-          "source": "visual",
-          "reference": "/galleries/carve-snowboarding-vr-concept-art-design/1440p/digital-shamans-digitalshamans-powder-cabin-concept-17.webp",
-          "modifiedAt": "2026-12-03T03:20:59Z"
+          "source": "manual",
+          "modifiedAt": "2026-12-03T16:34:22.1601248+00:00"
         }
       },
       "tags": [
@@ -5543,7 +5542,7 @@
       "workPlatforms": [
         "Oculus VR"
       ],
-      "description": "Four perspective sketches compare armchair and rocking chair designs."
+      "description": "Three rocking chair designs labelled A, B and C."
     },
     "19841a40-0b7f-86b3-ac60-221e8b500430": {
       "media": [
