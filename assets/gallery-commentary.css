@@ -302,6 +302,14 @@ body:has(dialog[open]) .gallery-commentary {
 .gallery-commentary__search :is(input, button):focus-visible { outline: 1px solid var(--accent); }
 .gallery-commentary__search button:hover { border-color: var(--accent); }
 
+@media (hover: hover) and (pointer: fine) {
+  .gallery-commentary[data-voice="personal"] .gallery-commentary__search button > span {
+    position: relative;
+    inset-block-start: 2px;
+    inset-inline-start: 1px;
+  }
+}
+
 @media (pointer: coarse) {
   .gallery-commentary__search button > span {
     position: relative;
