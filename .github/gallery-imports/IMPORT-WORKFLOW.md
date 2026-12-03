@@ -181,7 +181,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .github/scripts/download-gal
 # Resolve the actual full private commit SHA, then:
 & $GalleryPython .github/scripts/gallery-import.py plan `
   --stage $GalleryStage --revision FULL_PRIVATE_COMMIT_SHA `
-  --website . --service-source 'C:\task\service-checkout' `
+  --website . `
   --plan 'C:\task\release-plan.json'
 ```
 
@@ -203,10 +203,9 @@ does not change the machine or user policy or disable HTTPS certificate validati
 
 Both planning commands emit replacement JSONs and expected input/output hashes.
 They do **not** modify repository metadata, apply patches, commit or deploy. Review
-the plan and preserve all prior approvals, including excluded images. Each new
-service revision contains only the incoming gallery; retain every prior catalog
-and active environment revision. Keep the global website fallback revision and add
-only the incoming gallery's override. MP4 stays outside the JPG-only service.
+the plan and preserve prior approvals, including excluded images. The new
+gallery's revision records its private Git checkpoint. Publish the contents of
+`stage/public` with the approval and gallery revision changes.
 
 ## Acceptance retained
 
@@ -215,10 +214,10 @@ only the incoming gallery's override. MP4 stays outside the JPG-only service.
   Source order, case, duplicate checks and embed anchors must all agree.
 - Perform the real native editor round-trip, with unchanged companion bytes and
   restored canonical image order. Parser tests alone do not satisfy this check.
-- Fetch/decode/hash every new service JPG, retain an old-gallery sample and denial
-  probes, then verify every published WebP/MP4. For MP4 check exact byte ranges too.
-- On **both** deployed routes, verify real content, mobile WebP and qualifying wide
-  desktop original requests, image navigation/fullscreen, and every embed. Native
+- Verify every private Git original against its staged hash and every published
+  WebP/MP4 against its staged hash. For MP4 check exact byte ranges too.
+- On **both** deployed routes, verify real content, same-site images on mobile and
+  wide desktop, image navigation/fullscreen, and every embed. Native
   MP4 needs actual play/pause/resume/seek/fullscreen; container parsing is separate.
   Prepare one owned browser window and editor scratch folder to avoid repeated setup.
 - Confirm both public gallery routes allow indexing and appear in the sitemap.
