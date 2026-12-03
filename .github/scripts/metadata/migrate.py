@@ -75,6 +75,9 @@ def media_for(slug, filename, delivery, releases, approved, local_sources, track
     if f'galleries/{slug}/1440p/{preview_filename}' not in tracked:
         raise ValueError(f'Unresolved public preview: {slug}/{preview_filename}')
     preview = quote(preview_filename, safe="~!*'()")
+    published = {'role': 'preview', 'url': base + '1440p/' + preview}
+    if delivery.get('public_mode') == 'site-previews':
+        return [published]
     default_slug = delivery.get('original_gallery_slugs', {}).get(slug, slug)
     release_slug = slug if filename in releases.get(slug, {}) else default_slug
     origin = delivery['service_origin'].rstrip('/')
@@ -88,7 +91,7 @@ def media_for(slug, filename, delivery, releases, approved, local_sources, track
         if not revision or not re.fullmatch(r'[a-f0-9]{40}', revision) or not re.fullmatch(SLUG_PATTERN, default_slug):
             raise ValueError(f'Invalid public media release: {slug}/{filename}')
         original = f'{origin}/public-media/{revision}/{default_slug}/{name}'
-    return [{'role': 'preview', 'url': base + '1440p/' + preview}, {'role': 'original', 'url': original}]
+    return [published, {'role': 'original', 'url': original}]
 
 
 def apply_candidate(record, field, candidate, timestamp):
@@ -173,7 +176,7 @@ def apply_review(record, candidate_fields, allowed_fields, timestamp):
 
 def planned_changes(root, review, timestamp):
     delivery = load(root / '_data/gallery_delivery.json')
-    if not is_https(delivery['service_origin']):
+    if delivery.get('public_mode') != 'site-previews' and not is_https(delivery['service_origin']):
         raise ValueError('Public media service must be an HTTPS URL')
     releases = load(root / '_data/public-webp-releases.json')['releases']
     approvals = load(root / '_data/public-gallery-originals.json')['galleries']
