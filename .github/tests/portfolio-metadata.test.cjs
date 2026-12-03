@@ -233,6 +233,48 @@ test('compound searches require matching technical evidence and subjects on the 
   assert.equal(match('Unreal Engine 5 environments', [studio]), undefined);
 });
 
+test('spelling fallback uses up to two letter edits and prefers the original search and then the fewest edits', () => {
+  const findTopic = initializeSearch();
+  const dungeon = {
+    title: 'Cellar', reference: artworkId, context: { note: 'Authored note.' },
+    metadataFields: [{ label: 'Tags', value: 'Stone, Dungeon' }],
+  };
+  const danger = { title: 'Danger', context: { note: 'Authored note.' } };
+  const match = (query, entries = [danger, dungeon]) => findTopic(query, entries, () => false);
+  for (const typo of ['dangeon', 'dungon', 'dungeoon', 'dugneon', 'dngeox']) {
+    const result = match(typo);
+    assert.equal(result?.entry, dungeon, typo);
+    assert.equal(result.corrections.get(typo), 'dungeon', typo);
+    assert.match(result.context.note, /Tags: Stone, Dungeon/);
+  }
+  const exact = { ...danger, title: 'Dangeon' };
+  assert.equal(match('dangeon', [dungeon, exact])?.entry, exact);
+  assert.equal(match('dungeon')?.corrections, undefined);
+  assert.equal(match('stome dangeon')?.entry, dungeon);
+  assert.equal(match('stome dangoen'), undefined);
+  assert.equal(match('dangeon', [danger])?.entry, danger);
+  assert.equal(match('dangeon', []), undefined);
+});
+
+test('spelling fallback keeps documented words, platform versions and explicit exclusions', () => {
+  const findTopic = initializeSearch();
+  const gallery = (title, tags, engine, platform) => ({
+    title, context: { note: 'Authored note.' }, metadataFields: [
+      { label: 'Tags', value: tags }, { label: 'Engine', value: engine },
+      { label: 'Work platforms', value: platform },
+    ],
+  });
+  const quest = gallery('Cellar', 'Dungeon', 'Unity', 'Meta Quest 3');
+  const asura = gallery('Catacombs', 'Dungeon', 'Asura', 'PC VR');
+  const stones = gallery('Quarry', 'Stone', 'Unity', 'Meta Quest 3');
+  const match = query => findTopic(query, [quest, asura, stones], () => false);
+  assert.equal(match('dangeon made for Quset 3')?.entry, quest);
+  assert.equal(match('dangeon made for Quset 2'), undefined);
+  assert.equal(match('dangeon without Unity')?.entry, asura);
+  assert.equal(match('dangeon without Untiy'), undefined);
+  assert.equal(match('Stone dangeon'), undefined);
+});
+
 test('exclusions require a documented alternative on the same facet and reject ambiguous syntax', () => {
   const findTopic = initializeSearch();
   const field = (label, value) => ({ label, value });
@@ -272,7 +314,8 @@ test('GO reports unsupported conditions and navigates to the matching portfolio 
     const searchStatus = {};
     let submit;
     const candidate = (key, engine) => ({ key, title: key, url: `${prefix}/galleries/${key}/`, context: { note: 'Authored work' },
-      metadataFields: [{ label: 'Engine', value: engine }, { label: 'Platforms', value: 'PC VR' }] });
+      metadataFields: [{ label: 'Engine', value: engine }, { label: 'Platforms', value: 'PC VR' },
+        { label: 'Tags', value: 'Dungeon' }] });
     runInNewContext([
       commentaryScript.slice(commentaryScript.indexOf('  function dialogueTurns('), commentaryScript.indexOf('  function showTurn(')),
       commentaryScript.slice(commentaryScript.indexOf('  const searchStopWords'), commentaryScript.indexOf('  function loadTopics')),
@@ -298,6 +341,15 @@ test('GO reports unsupported conditions and navigates to the matching portfolio 
     assert.equal(selection.get('show-work'), '1');
     assert.equal(selection.get('query'), valid);
     assert.equal(selection.get('evidence'), 'Engine');
+    assert.equal(selection.has('spelling'), false);
+
+    const typo = 'Show me dangoen without Unity';
+    await go(typo);
+    assert.equal(navigation[1].pathname, `${prefix}/galleries/asura-work/`);
+    const corrected = new URLSearchParams(navigation[1].hash.slice(1));
+    assert.equal(corrected.get('query'), typo);
+    assert.equal(corrected.get('spelling'), 'dangoen:dungeon');
+    assert.equal(corrected.get('evidence'), 'Engine');
   }
 });
 

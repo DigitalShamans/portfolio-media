@@ -610,13 +610,89 @@
     return { entry, context, turns, replies: searchReplies(turns) };
   }
 
-  function findTopic(query, entries, isCurrent) {
-    const { words, exclusions, platformScope, explicitWorkTarget, ambiguousExclusion } =
-      typeof query === 'string' ? parseSearchQuery(query) : query;
-    if (!words.length || ambiguousExclusion) return;
+  function searchCandidate(entry) {
+    const artwork = Boolean(entry.reference);
+    const names = (artwork ? [entry.searchTitle ?? entry.title] : [entry.title, entry.key, ...(entry.aliases ?? [])])
+      .filter(Boolean).map(searchWords);
+    const contextWords = artwork
+      ? searchWords(entry.artworkEvidence ?? entry.context?.note ?? '')
+      : [entry.context.note, entry.description].filter(Boolean).flatMap(searchWords);
+    const replies = artwork
+      ? searchReplies(dialogueTurns(entry.context, entry.context.questions ?? []))
+      : searchTopic(entry).replies;
+    return {
+      entry, fields: searchFields(entry), names, nameWords: names.flat(), contextWords,
+      replies: replies.map(reply => ({
+        reply, labels: [reply.id, ...reply.labels].map(searchWords), answerWords: searchWords(reply.answer),
+      })),
+    };
+  }
+
+  function spellingDistance(source, target) {
+    const guard = source.length + target.length;
+    const rows = [[guard, ...Array(target.length + 1).fill(guard)]];
+    for (let i = 0; i <= source.length; i++) rows.push([guard, i]);
+    for (let j = 1; j <= target.length; j++) rows[1][j + 1] = j;
+
+    // Remember earlier matches so swapping adjacent letters counts as one edit.
+    const lastRow = new Map();
+    for (let i = 1; i <= source.length; i++) {
+      let lastColumn = 0;
+      for (let j = 1; j <= target.length; j++) {
+        const matchingRow = lastRow.get(target[j - 1]) ?? 0;
+        const matchingColumn = lastColumn;
+        const sameLetter = source[i - 1] === target[j - 1];
+        if (sameLetter) lastColumn = j;
+        rows[i + 1][j + 1] = Math.min(
+          rows[i][j] + (sameLetter ? 0 : 1),
+          rows[i + 1][j] + 1,
+          rows[i][j + 1] + 1,
+          rows[matchingRow][matchingColumn] + (i - matchingRow - 1) + 1 + (j - matchingColumn - 1),
+        );
+      }
+      lastRow.set(source[i - 1], i);
+    }
+    return rows[source.length + 1][target.length + 1];
+  }
+
+  function spellingOptions(word, vocabulary, limit) {
+    // Short terms include acronyms such as VR and PC, and numbered product names retain their version.
+    const termPattern = /^(\p{L}{4,})(?: ([0-9]+))?$/u;
+    const original = termPattern.exec(word);
+    if (!original) return [];
+    const letters = Array.from(original[1]);
+    const options = [];
+    for (const term of vocabulary) {
+      const candidate = termPattern.exec(term);
+      if (!candidate || candidate[2] !== original[2]) continue;
+      const target = Array.from(candidate[1]);
+      if (Math.abs(letters.length - target.length) > limit) continue;
+      const edits = spellingDistance(letters, target);
+      if (edits <= limit) options.push({ term, edits });
+    }
+    return options;
+  }
+
+  function* spellingAlternatives(words, candidates) {
+    const vocabulary = [...new Set(candidates.flatMap(({ fields, nameWords, contextWords, replies }) => [
+      ...fields.flatMap(field => field.terms), ...nameWords, ...contextWords,
+      ...replies.flatMap(({ labels, answerWords }) => [...labels.flat(), ...answerWords]),
+    ]))];
+    const unknown = words.filter(word => word !== standaloneVR && !matchesWord(vocabulary, word));
+    if (!unknown.length || unknown.length > 2) return;
+
+    const [first, second = [null]] = unknown.map(word => spellingOptions(word, vocabulary, 3 - unknown.length));
+    for (const a of first) {
+      for (const b of second) {
+        const corrections = new Map([[unknown[0], a.term]]);
+        if (b) corrections.set(unknown[1], b.term);
+        yield { corrections, edits: a.edits + (b?.edits ?? 0) };
+      }
+    }
+  }
+
+  function findBestTopic({ words, exclusions, platformScope, explicitWorkTarget }, candidates, availableFields, isCurrent) {
     const phrase = words.join(' ');
-    const candidates = entries.map(entry => ({ entry, fields: searchFields(entry) }));
-    const availableFields = candidates.flatMap(candidate => candidate.fields);
     const standaloneQuery = words.includes(standaloneVR);
     const [galleryRequirements, artworkRequirements] = [false, true].map(artwork => {
       const exclusionsByFacet = exclusions.map(terms => ({
@@ -631,7 +707,7 @@
     let best;
     let bestScore = 0;
 
-    for (const { entry, fields } of candidates) {
+    for (const { entry, fields, names, nameWords, contextWords, replies } of candidates) {
       const artwork = Boolean(entry.reference);
       const requirement = artwork ? artworkRequirements : galleryRequirements;
       if (!requirement) continue;
@@ -653,21 +729,12 @@
         return inScope[0]?.label;
       });
       if (supportingFields.some(label => !label)) continue;
-      const names = (artwork ? [entry.searchTitle ?? entry.title] : [entry.title, entry.key, ...(entry.aliases ?? [])])
-        .filter(Boolean).map(searchWords);
-      const nameWords = names.flat();
       const direct = fields.map(field => field.terms);
-      const contextWords = artwork
-        ? searchWords(entry.artworkEvidence ?? entry.context?.note ?? '')
-        : [entry.context.note, entry.description].filter(Boolean).flatMap(searchWords);
-      const replies = artwork
-        ? searchReplies(dialogueTurns(entry.context, entry.context.questions ?? []))
-        : searchTopic(entry).replies;
+      const currentScore = isCurrent(entry) ? 1 : 0;
 
-      function consider(reply, labels) {
+      function consider(reply, labels, replyWords) {
         const labelWords = labels.flat();
-        const replyWords = reply ? searchWords(reply.answer) : [];
-        let score = isCurrent(entry) ? 1 : 0;
+        let score = currentScore;
         for (const word of words) {
           const own = direct.some(terms => matchesWord(terms, word));
           if (word === standaloneVR) score += 8;
@@ -681,16 +748,43 @@
         if (!reply && names.some(name => name.join(' ') === phrase)) score += 20;
         if (reply && labels.some(label => label.join(' ') === phrase)) score += 12;
         if (score > bestScore) {
-          const evidence = metadataEvidence(entry, words, supportingFields, platformScope, explicitWorkTarget);
-          best = { ...searchTopic(entry, evidence), reply, supportingFields };
+          best = { entry, reply, supportingFields, score };
           bestScore = score;
         }
       }
 
-      consider(null, []);
-      for (const reply of replies) consider(reply, [reply.id, ...reply.labels].map(searchWords));
+      consider(null, [], []);
+      for (const { reply, labels, answerWords } of replies) consider(reply, labels, answerWords);
     }
     return best;
+  }
+
+  function findTopic(query, entries, isCurrent) {
+    const conditions = typeof query === 'string' ? parseSearchQuery(query) : query;
+    if (!conditions.words.length || conditions.ambiguousExclusion) return;
+    const candidates = entries.map(searchCandidate);
+    const fields = candidates.flatMap(candidate => candidate.fields);
+    let best = findBestTopic(conditions, candidates, fields, isCurrent);
+    let words = conditions.words;
+    let corrections;
+    if (!best) {
+      let fewestEdits = 2;
+      const alternatives = [...spellingAlternatives(conditions.words, candidates)].sort((a, b) => a.edits - b.edits);
+      for (const option of alternatives) {
+        if (option.edits > fewestEdits) break;
+        const correctedWords = [...new Set(conditions.words.map(word => option.corrections.get(word) ?? word))];
+        const result = findBestTopic({ ...conditions, words: correctedWords }, candidates, fields, isCurrent);
+        if (!result || (best && result.score <= best.score)) continue;
+        best = result;
+        words = correctedWords;
+        corrections = option.corrections;
+        fewestEdits = option.edits;
+      }
+    }
+    if (!best) return;
+    const { entry, reply, supportingFields } = best;
+    const evidence = metadataEvidence(entry, words, supportingFields, conditions.platformScope, conditions.explicitWorkTarget);
+    return { ...searchTopic(entry, evidence), reply, supportingFields, corrections };
   }
 
   function metadataEvidence(entry, words, supportingFields = [], platformScope, explicitWorkTarget) {
@@ -893,7 +987,8 @@
     function showMatch(match, query, moveFocus, jump = true, scrollTop) {
       const { entry, context, reply } = match;
       searchInput.value = query ?? reply?.question ?? entry.title;
-      searchStatus.textContent = '';
+      searchStatus.textContent = match.corrections?.size
+        ? `Matched “${[...match.corrections.values()].join('” and “')}”.` : '';
       searchBack.hidden = !reply && !entry.reference;
       if (about) activeProject = project;
       showQuestions(context, match, moveFocus);
@@ -925,11 +1020,15 @@
       };
       const query = selection.get('query');
       const { words, exclusions, platformScope, explicitWorkTarget } = query ? parseSearchQuery(query) : { words: [], exclusions: [] };
+      const corrections = new Map(selection.getAll('spelling').map(value => value.split(':', 2))
+        .filter(([from, to]) => words.includes(from) && to));
+      const matchedWords = [...new Set(words.map(word => corrections.get(word) ?? word))];
       const supportingFields = exclusions.length ? selection.getAll('evidence').filter(label =>
         exclusionFacets.some(group => group.includes(label))) : [];
       function showArrival(entry, jumpToImage) {
-        const evidence = words.length && metadataEvidence(entry, words, supportingFields, platformScope, explicitWorkTarget);
+        const evidence = matchedWords.length && metadataEvidence(entry, matchedWords, supportingFields, platformScope, explicitWorkTarget);
         const match = searchTopic(entry, evidence);
+        match.corrections = corrections;
         match.reply = match.replies.find(reply => reply.id === selection.get('answer'));
         showMatch(match, query, false, jumpToImage, scrollTop);
       }
@@ -995,7 +1094,8 @@
       const selection = new URLSearchParams({ 'show-work': '1' });
       if (entry.reference) selection.set('artwork', entry.reference);
       if (reply) selection.set('answer', reply.id);
-      if (entry.catalogueArtwork || entry.metadataFields?.length) selection.set('query', query);
+      if (entry.catalogueArtwork || entry.metadataFields?.length || match.corrections?.size) selection.set('query', query);
+      for (const [from, to] of match.corrections ?? []) selection.append('spelling', `${from}:${to}`);
       for (const field of new Set(match.supportingFields)) selection.append('evidence', field);
       url.hash = selection.toString();
       if (url.origin !== location.origin || url.pathname !== location.pathname || url.search !== location.search) {
