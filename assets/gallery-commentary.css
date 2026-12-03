@@ -269,15 +269,19 @@ body:has(dialog[open]) .gallery-commentary {
   background: transparent;
   inline-size: 44px;
   block-size: 44px;
-  font-size: 1.5rem;
+  font-size: calc(1.5rem * var(--commentary-close-scale, 1));
   flex: 0 0 44px;
 }
 
 .gallery-commentary__launcher .gallery-commentary__close {
   border-inline-start: 1px solid #3c3740;
   color: var(--muted);
-  font-family: system-ui, sans-serif;
-  letter-spacing: normal;
+}
+
+.gallery-commentary[data-voice="personal"] .gallery-commentary__launcher .gallery-commentary__close {
+  /* Match the studio mark's height with Conifers Breeze's smaller glyph. */
+  --commentary-close-scale: 1.7;
+  line-height: 1;
 }
 
 .gallery-commentary__close:hover { color: var(--text); }
@@ -410,7 +414,7 @@ body:has(dialog[open]) .gallery-commentary {
     flex-basis: 32px;
     inline-size: 32px;
     block-size: 36px;
-    font-size: 1.2rem;
+    font-size: calc(1.2rem * var(--commentary-close-scale, 1));
   }
 
   .gallery-commentary__header { gap: .3rem; }
