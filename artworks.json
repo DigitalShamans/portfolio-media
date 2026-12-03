@@ -26505,6 +26505,10 @@
           "source": "record",
           "reference": "https://digitalshamans.co.uk/galleries/vegetation/",
           "modifiedAt": "2026-12-03T01:28:09Z"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-03T14:02:19.4620164+00:00"
         }
       },
       "tags": [
@@ -26519,7 +26523,11 @@
       "height": 1950,
       "caption": "UE4 - Phantom: Covert Ops - Environment and Vegetation",
       "project": "Phantom: Covert Ops",
-      "engine": "Unreal Engine 4"
+      "engine": "Unreal Engine 4",
+      "platforms": [
+        "Oculus Quest",
+        "Oculus Rift"
+      ]
     },
     "9a9498c0-50cd-88e0-83d6-279a35743430": {
       "media": [
