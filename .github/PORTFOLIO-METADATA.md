@@ -44,4 +44,8 @@ The desktop editors operate on the online revision they read, merge unrelated ne
 
 The websites serve the authoritative artwork JSON from their ordinary static deployment. The Assistant loads it in the background, shares pending requests and caches the result for the current page. Browser caches use the metadata revision on subsequent visits. Image selection, navigation and fullscreen viewing use the gallery manifest and existing media references.
 
+## Browser preview
+
+On a public gallery, hold **Shift** and hover over an image to preview its public catalogue record. The preview follows the displayed comparison image and also works in fullscreen. Release Shift or move off the image to close it.
+
 The [public metadata migration command](scripts/metadata/README.md) previews additions and reviewed enrichment before applying them to a checkout.

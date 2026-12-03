@@ -130,6 +130,67 @@
   {% endif %}
   {% if gallery_page.gallery_captions %}<script src="../gallery-captions.js?v=1"></script>{% endif %}
   <script src="{{ '/assets/page-scroll-motion.js' | relative_url }}?v=7" defer></script>
+  <script type="module" id="gallery-metadata-inspector-bootstrap">
+    const viewer = document.querySelector('#viewer');
+    let held = false;
+    let fullscreenImage;
+    let inspector;
+    let loading;
+
+    function refresh(force = false) {
+      const target = held && (viewer?.open
+        ? viewer.querySelector('#original:hover')
+        : document.querySelector('.gallery .shot:hover'));
+      const shown = viewer?.open ? fullscreenImage : undefined;
+      if (!target || (viewer?.open && !shown)) {
+        inspector?.hide();
+        return;
+      }
+      if (inspector) {
+        inspector.show(target, shown, force);
+      } else if (!loading) {
+        const revision = "{{ site.data.portfolio_metadata_versions.artworks }}";
+        const catalogueUrl = "{{ '/artworks.json' | relative_url }}" + (revision ? `?v=${revision}` : '');
+        loading = import("{{ '/assets/gallery-metadata-inspector.js?v=1' | relative_url }}")
+          .then(({ enableGalleryMetadataInspector }) => {
+            inspector = enableGalleryMetadataInspector({
+              catalogueUrl,
+              stylesheetUrl: "{{ '/assets/gallery-metadata-inspector.css?v=1' | relative_url }}",
+            });
+            refresh();
+          }).catch(error => console.warn('Could not load the artwork metadata preview.', error))
+          .finally(() => { loading = undefined; });
+      }
+    }
+
+    function release() {
+      held = false;
+      inspector?.hide();
+    }
+
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Shift' && !event.repeat && !event.altKey && !event.ctrlKey && !event.metaKey) {
+        held = true;
+        refresh();
+      }
+    });
+    document.addEventListener('keyup', event => { if (event.key === 'Shift') release(); });
+    document.addEventListener('pointermove', event => {
+      if (event.pointerType !== 'mouse' && event.pointerType !== 'pen') return;
+      if (event.shiftKey && !event.altKey && !event.ctrlKey && !event.metaKey) {
+        held = true;
+        refresh();
+      } else if (held) release();
+    }, { passive: true });
+    document.addEventListener('pointerout', event => { if (!event.relatedTarget) release(); });
+    window.addEventListener('blur', release);
+    document.addEventListener('gallery-artworkchange', () => { if (held) refresh(true); });
+    viewer?.addEventListener('gallery-imagechange', event => {
+      fullscreenImage = event.detail;
+      if (held) refresh();
+    });
+    viewer?.addEventListener('close', () => { fullscreenImage = undefined; release(); });
+  </script>
 </body>
 </html>
 
