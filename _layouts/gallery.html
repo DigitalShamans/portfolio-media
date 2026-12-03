@@ -136,26 +136,40 @@
     let fullscreenImage;
     let inspector;
     let loading;
+    let hideTimer;
+
+    function cancelHide() {
+      clearTimeout(hideTimer);
+      hideTimer = undefined;
+    }
 
     function refresh(force = false) {
+      if (held && inspector?.isHovered()) {
+        cancelHide();
+        return;
+      }
       const target = held && (viewer?.open
         ? viewer.querySelector('#original:hover')
         : document.querySelector('.gallery .shot:hover'));
       const shown = viewer?.open ? fullscreenImage : undefined;
       if (!target || (viewer?.open && !shown)) {
-        inspector?.hide();
+        if (held && inspector) {
+          // Give the pointer time to cross the small gap to the card.
+          hideTimer ??= setTimeout(() => { hideTimer = undefined; inspector.hide(); }, 250);
+        }
         return;
       }
+      cancelHide();
       if (inspector) {
         inspector.show(target, shown, force);
       } else if (!loading) {
         const revision = "{{ site.data.portfolio_metadata_versions.artworks }}";
         const catalogueUrl = "{{ '/artworks.json' | relative_url }}" + (revision ? `?v=${revision}` : '');
-        loading = import("{{ '/assets/gallery-metadata-inspector.js?v=1' | relative_url }}")
+        loading = import("{{ '/assets/gallery-metadata-inspector.js?v=2' | relative_url }}")
           .then(({ enableGalleryMetadataInspector }) => {
             inspector = enableGalleryMetadataInspector({
               catalogueUrl,
-              stylesheetUrl: "{{ '/assets/gallery-metadata-inspector.css?v=1' | relative_url }}",
+              stylesheetUrl: "{{ '/assets/gallery-metadata-inspector.css?v=2' | relative_url }}",
             });
             refresh();
           }).catch(error => console.warn('Could not load the artwork metadata preview.', error))
@@ -165,19 +179,26 @@
 
     function release() {
       held = false;
+      cancelHide();
       inspector?.hide();
     }
 
+    function inspectModifier(event) {
+      return event.ctrlKey && event.shiftKey && !event.altKey && !event.metaKey;
+    }
+
     document.addEventListener('keydown', event => {
-      if (event.key === 'Shift' && !event.repeat && !event.altKey && !event.ctrlKey && !event.metaKey) {
+      if ((event.key === 'Control' || event.key === 'Shift') && !event.repeat && inspectModifier(event)) {
         held = true;
         refresh();
-      }
+      } else if (held && !inspectModifier(event)) release();
     });
-    document.addEventListener('keyup', event => { if (event.key === 'Shift') release(); });
+    document.addEventListener('keyup', event => {
+      if (held && !inspectModifier(event)) release();
+    });
     document.addEventListener('pointermove', event => {
       if (event.pointerType !== 'mouse' && event.pointerType !== 'pen') return;
-      if (event.shiftKey && !event.altKey && !event.ctrlKey && !event.metaKey) {
+      if (inspectModifier(event)) {
         held = true;
         refresh();
       } else if (held) release();

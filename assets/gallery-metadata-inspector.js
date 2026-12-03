@@ -19,19 +19,19 @@ export function enableGalleryMetadataInspector({ catalogueUrl, stylesheetUrl }) 
   panel.setAttribute('aria-label', 'Artwork metadata');
   panel.innerHTML = `
     <h2>Artwork metadata</h2>
-    <div data-inspector-record hidden>
-      <h3 data-inspector-title hidden></h3>
-      <p data-inspector-description hidden></p>
-      <dl data-inspector-fields hidden></dl>
-    </div>
     <p role="status" data-inspector-status hidden></p>
+    <dl data-inspector-record hidden></dl>
     <dl data-inspector-identity hidden></dl>`;
   const identity = panel.querySelector('[data-inspector-identity]');
   const status = panel.querySelector('[data-inspector-status]');
   const record = panel.querySelector('[data-inspector-record]');
-  const title = panel.querySelector('[data-inspector-title]');
-  const description = panel.querySelector('[data-inspector-description]');
-  const facts = panel.querySelector('[data-inspector-fields]');
+
+  panel.addEventListener('wheel', event => {
+    event.stopPropagation();
+    const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? panel.clientHeight : 1;
+    panel.scrollTop += (event.deltaY || event.deltaX) * unit;
+    event.preventDefault();
+  }, { passive: false });
 
   function showStatus(message) {
     status.textContent = message;
@@ -41,11 +41,15 @@ export function enableGalleryMetadataInspector({ catalogueUrl, stylesheetUrl }) 
   function showFields(list, fields) {
     list.replaceChildren();
     for (const [label, value] of fields) {
-      if (!value) continue;
       const term = document.createElement('dt');
       const description = document.createElement('dd');
       term.textContent = label;
-      description.textContent = value;
+      if (value instanceof Node) {
+        description.append(value);
+      } else {
+        description.textContent = value || 'Not set';
+        description.classList.toggle('is-empty', !value);
+      }
       list.append(term, description);
     }
     list.hidden = !list.hasChildNodes();
@@ -59,34 +63,59 @@ export function enableGalleryMetadataInspector({ catalogueUrl, stylesheetUrl }) 
     return Array.isArray(values) ? values.map(text).filter(Boolean).join(', ') : text(values);
   }
 
-  function showText(element, value) {
-    element.textContent = text(value);
-    element.hidden = !element.textContent;
+  function fieldLabel(field) {
+    if (field === 'url') return 'URL';
+    if (field === 'externalLinks') return 'Project links';
+    return field.replace(/([a-z])([A-Z])/g, '$1 $2').replace(/^./, letter => letter.toUpperCase());
   }
 
-  function showRecord(artwork) {
-    const { width, height } = artwork;
-    const hasWidth = Number.isFinite(width) && width > 0;
-    const hasHeight = Number.isFinite(height) && height > 0;
-    const dimensions = hasWidth && hasHeight ? `${width} × ${height} px` : '';
+  function valueText(value) {
+    if (Array.isArray(value)) return value.map(valueText).filter(Boolean).join(', ');
+    if (value && typeof value === 'object') {
+      return Object.entries(value).map(([key, item]) => `${fieldLabel(key)}  ${valueText(item) || 'Not set'}`).join('\n');
+    }
+    return typeof value === 'number' || typeof value === 'boolean' ? String(value) : text(value);
+  }
+
+  function details(fields, singular, plural) {
+    if (!fields.length) return '';
+    const expandable = document.createElement('details');
+    const summary = document.createElement('summary');
+    const list = document.createElement('dl');
+    summary.textContent = `${fields.length} ${fields.length === 1 ? singular : plural}`;
+    showFields(list, fields);
+    expandable.append(summary, list);
+    return expandable;
+  }
+
+  function showRecord(artwork = {}) {
+    const pixels = number => Number.isFinite(number) && number > 0 ? `${number} px` : '';
     const contributors = Array.isArray(artwork.contributors) ? artwork.contributors.map(contributor => {
       const name = text(contributor?.name);
       const role = text(contributor?.role);
       return name && (role ? `${name} (${role})` : name);
     }).filter(Boolean).join(', ') : '';
+    const links = Array.isArray(artwork.externalLinks) ? artwork.externalLinks.map((link, index) =>
+      [text(link?.label) || `Link ${index + 1}`, text(link?.url)]) : [];
+    const media = Array.isArray(artwork.media) ? artwork.media.map((file, index) =>
+      [fieldLabel(text(file?.role)) || `File ${index + 1}`, text(file?.url)]) : [];
+    const sources = Object.entries(artwork.fieldOrigins ?? {}).map(([field, value]) => [fieldLabel(field), valueText(value)]);
+    const proposals = Object.entries(artwork.proposals ?? {}).map(([field, value]) => [fieldLabel(field), valueText(value)]);
 
-    showText(title, artwork.title);
-    showText(description, artwork.description);
-    showFields(facts, [
-      ['Dimensions', dimensions],
-      ['Width', hasWidth && !hasHeight ? `${width} px` : ''],
-      ['Height', hasHeight && !hasWidth ? `${height} px` : ''],
-      ['Style', terms(artwork.artStyle)],
+    showFields(record, [
+      ['Title', text(artwork.title)],
+      ['Description', text(artwork.description)],
+      ['Art style', terms(artwork.artStyle)],
       ['Themes', terms(artwork.themes)],
       ['Tags', terms(artwork.tags)],
       ['Contributors', contributors],
+      ['Project links', details(links, 'link', 'links')],
+      ['Width', pixels(artwork.width)],
+      ['Height', pixels(artwork.height)],
+      ['Media', details(media, 'file', 'files')],
+      ['Field sources', details(sources, 'field', 'fields')],
+      ['Proposed changes', details(proposals, 'field', 'fields')],
     ]);
-    record.hidden = title.hidden && description.hidden && facts.hidden;
   }
 
   async function fetchCatalogue() {
@@ -121,6 +150,7 @@ export function enableGalleryMetadataInspector({ catalogueUrl, stylesheetUrl }) 
     const host = displayed && frame ? frame : body;
     if (panel.parentElement !== host) host.append(panel);
     if (!(await stylesReady) || selection !== current) return;
+    panel.scrollTop = 0;
     panel.hidden = false;
 
     try {
@@ -134,21 +164,23 @@ export function enableGalleryMetadataInspector({ catalogueUrl, stylesheetUrl }) 
       showFields(identity, [['Image file', filename], ['Artwork ID', id]]);
 
       if (!id) {
+        showRecord();
         showStatus('This image has no artwork ID in the gallery.');
         return;
       }
       const artworks = await loadCatalogue();
       if (selection !== current) return;
       if (!Object.hasOwn(artworks, id)) {
+        showRecord();
         showStatus('This artwork has no public catalogue record.');
         return;
       }
       showRecord(artworks[id]);
-      showStatus(record.hidden ? 'This artwork has no descriptive metadata.' : '');
+      showStatus('');
     } catch {
       if (selection === current) showStatus('Could not load artwork metadata. Try hovering again.');
     }
   }
 
-  return { show, hide };
+  return { show, hide, isHovered: () => !panel.hidden && panel.matches(':hover') };
 }

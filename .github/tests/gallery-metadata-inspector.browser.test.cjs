@@ -16,6 +16,11 @@ const galleryStylesheet = '/galleries/gallery.css';
 const cataloguePath = '/artworks.json';
 const primaryId = '647b0b10-3f21-4973-93ca-91cb298b9fa5';
 const comparisonId = 'baf32eab-f45f-4052-9192-511c31896099';
+const artworkFieldLabels = [
+  'Title', 'Description', 'Art style', 'Themes', 'Tags', 'Contributors', 'Project links',
+  'Width', 'Height', 'Media', 'Field sources', 'Proposed changes',
+];
+const emptyArtworkFields = Object.fromEntries(artworkFieldLabels.map(label => [label, 'Not set']));
 const catalogue = {
   schemaVersion: 1,
   artworks: {
@@ -132,87 +137,96 @@ async function openGallery(t) {
   return { page, requests, errors, panel: page.locator('aside.gallery-metadata-inspector') };
 }
 
+async function artworkFields(record) {
+  const rows = await record.locator(':scope > dt').evaluateAll(terms =>
+    terms.map(term => [term.textContent.trim(), term.nextElementSibling.innerText.trim()]));
+  const metadata = Object.fromEntries(rows);
+  assert.deepEqual(Object.keys(metadata), artworkFieldLabels);
+  return metadata;
+}
+
 async function assertRecord(panel, id, filename) {
   const expected = catalogue.artworks[id];
   await panel.waitFor({ state: 'visible' });
   const record = panel.locator('[data-inspector-record]');
-  const title = record.locator('[data-inspector-title]');
   await record.getByText(expected.title, { exact: true }).waitFor({ state: 'visible' });
-  assert.equal(await title.textContent(), expected.title);
   const identity = panel.locator('[data-inspector-identity]');
   assert.deepEqual(await identity.locator('dd').allTextContents(), [filename, id]);
 
-  const description = record.locator('[data-inspector-description]');
-  if (expected.description) {
-    assert.ok(await description.isVisible());
-    assert.equal(await description.textContent(), expected.description);
-    assert.equal(await description.locator('b').count(), 0, 'metadata is displayed as text');
-  } else {
-    assert.equal(await description.isVisible(), false, 'a missing description takes up no space');
-  }
-
-  const fields = record.locator('[data-inspector-fields]');
-  const labels = await fields.locator('dt').allTextContents();
-  const values = await fields.locator('dd').allTextContents();
-  const metadata = Object.fromEntries(labels.map((label, index) => [label, values[index]]));
+  const metadata = await artworkFields(record);
   if (id === comparisonId) {
-    assert.deepEqual(labels, ['Dimensions', 'Style', 'Themes', 'Tags', 'Contributors']);
-    assert.match(metadata.Dimensions, /^96\s*×\s*64(?:\s*px)?$/);
-    assert.equal(metadata.Style, 'Painterly');
+    assert.equal(metadata.Title, expected.title);
+    assert.equal(metadata.Description, expected.description);
+    assert.equal(await record.locator('b').count(), 0, 'metadata is displayed as text');
+    assert.equal(metadata['Art style'], 'Painterly');
     assert.equal(metadata.Themes, 'Winter, Coastal settlement');
     assert.equal(metadata.Tags, 'Snow, Cabin');
     assert.match(metadata.Contributors, /Mara Voss.+Concept artist.+Quinn Shore/s);
+    assert.equal(metadata.Width, '96 px');
+    assert.equal(metadata.Height, '64 px');
+    for (const label of ['Project links', 'Media', 'Field sources', 'Proposed changes']) {
+      assert.match(metadata[label], /\b1\b/, `${label} shows the number of records`);
+    }
   } else {
-    assert.deepEqual(metadata, { Width: '96 px', Tags: 'Landscape' }, 'only available fields are shown');
+    assert.deepEqual(metadata, { ...emptyArtworkFields, Title: expected.title, Width: '96 px', Tags: 'Landscape' });
   }
 
   assert.equal(await panel.locator('pre').count(), 0, 'there is no raw JSON view');
-  assert.doesNotMatch(await panel.innerText(), /fieldOrigins|proposals|https:\/\/|Unconfirmed draft description/);
+  return record;
 }
 
-test('ordinary gallery hover leaves metadata hidden and normal clicks retain their action', async t => {
+test('ordinary gallery hover and single modifiers leave the inspector unloaded', async t => {
   const { page, requests, errors, panel } = await openGallery(t);
-  await page.locator('#comparison img').hover();
+  const image = page.locator('#comparison img');
+  await image.hover();
   assert.equal(await panel.isVisible(), false);
+  for (const key of ['Control', 'Shift']) {
+    await page.keyboard.down(key);
+    await image.hover();
+    assert.equal(await panel.isVisible(), false);
+    await page.keyboard.up(key);
+  }
   assert.ok(!requests.some(path => [inspectorPath, stylesheetPath, cataloguePath].includes(path)),
-    'ordinary hover leaves the inspector module, stylesheet and catalogue unloaded');
-  await page.locator('#comparison img').click();
-  await page.locator('#comparison img').click({ modifiers: ['Shift'] });
+    'ordinary and single-modifier hover leave the inspector resources unloaded');
+  await image.click();
+  await image.click({ modifiers: ['Control', 'Shift'] });
   assert.equal(await page.evaluate(() => window.fixtureGalleryClicks), 2);
   await panel.waitFor({ state: 'hidden' });
   assert.deepEqual(errors, []);
 });
 
-test('pressing Shift over an already-hovered comparison shows its metadata until release', async t => {
+test('either order of Ctrl and Shift works over an already-hovered image, and releasing either key closes it', async t => {
   const { page, requests, errors, panel } = await openGallery(t);
   const image = page.locator('#comparison img');
   await image.hover();
+  await page.keyboard.down('Control');
   await page.keyboard.down('Shift');
   await assertRecord(panel, comparisonId, 'detail.jpg');
   assert.equal(await panel.locator('button').count(), 0);
-  assert.equal(await panel.evaluate(element => getComputedStyle(element).pointerEvents), 'none');
 
   await page.locator('#comparison').evaluate(link => {
     link.dataset.fixtureVariant = '0';
     link.dispatchEvent(new Event('gallery-artworkchange', { bubbles: true }));
   });
   await assertRecord(panel, primaryId, 'main.jpg');
-  await page.keyboard.up('Shift');
+  await page.keyboard.up('Control');
   await panel.waitFor({ state: 'hidden' });
 
-  await page.keyboard.down('Shift');
+  await page.keyboard.down('Control');
   await assertRecord(panel, primaryId, 'main.jpg');
   assert.equal(requests.filter(path => path === cataloguePath).length, 1);
   await page.keyboard.up('Shift');
   await panel.waitFor({ state: 'hidden' });
+  await page.keyboard.up('Control');
   await image.click();
   assert.equal(await page.evaluate(() => window.fixtureGalleryClicks), 1);
   assert.deepEqual(errors, []);
 });
 
-test('with Shift held, the preview follows the image and hides when the pointer leaves', async t => {
+test('with Ctrl and Shift held, the preview follows the image and hides when the pointer leaves', async t => {
   const { page, errors, panel } = await openGallery(t);
   await page.locator('#open-viewer').hover();
+  await page.keyboard.down('Control');
   await page.keyboard.down('Shift');
   await page.locator('#comparison img').hover();
   await assertRecord(panel, comparisonId, 'detail.jpg');
@@ -222,23 +236,62 @@ test('with Shift held, the preview follows the image and hides when the pointer 
   await panel.locator('[data-inspector-identity]').getByText('unlisted.jpg', { exact: true }).waitFor({ state: 'visible' });
   await panel.locator('[data-inspector-status]').waitFor({ state: 'visible' });
   assert.match(await panel.locator('[data-inspector-status]').textContent(), /\b(no|not)\b.*(artwork|record|metadata|catalogue)/i);
-  assert.equal(await panel.locator('[data-inspector-record]').isVisible(), false);
+  const record = panel.locator('[data-inspector-record]');
+  await record.waitFor({ state: 'visible' });
+  assert.deepEqual(await artworkFields(record), emptyArtworkFields);
 
   await page.locator('#open-viewer').hover();
   await panel.waitFor({ state: 'hidden' });
   await page.keyboard.up('Shift');
+  await page.keyboard.up('Control');
   assert.deepEqual(errors, []);
 });
 
-test('Shift hover inspects the current fullscreen image and release keeps the viewer open', async t => {
+test('technical groups can be expanded while Ctrl and Shift are held', async t => {
+  const { page, errors, panel } = await openGallery(t);
+  await page.locator('#comparison img').hover();
+  await page.keyboard.down('Control');
+  await page.keyboard.down('Shift');
+  const record = await assertRecord(panel, comparisonId, 'detail.jpg');
+  const card = await panel.boundingBox();
+  await page.mouse.move(card.x + 12, card.y + 12, { steps: 8 });
+  assert.equal(await panel.evaluate(element => element.matches(':hover')), true);
+
+  for (const [label, content] of [
+    ['Project links', ['Catalogue source', 'https://records.example.test/gallery']],
+    ['Media', ['original', 'https://assets.example.test/source.tif']],
+    ['Field sources', ['Title', 'record', 'https://archive.example.test/provenance']],
+    ['Proposed changes', ['Description', 'visual', 'Unconfirmed draft description']],
+  ]) {
+    const term = record.locator(':scope > dt').filter({ hasText: new RegExp(`^${label}$`) });
+    const details = term.locator('xpath=following-sibling::dd[1]').locator('details').first();
+    assert.equal(await details.getAttribute('open'), null);
+    await details.locator('summary').click();
+    assert.notEqual(await details.getAttribute('open'), null);
+    const rendered = await details.evaluate(element => [element.innerText, ...[...element.querySelectorAll('a')]
+      .map(link => link.href)].join('\n').toLowerCase());
+    for (const value of content) assert.ok(rendered.includes(value.toLowerCase()), `${label} displays ${value}`);
+    await details.locator('summary').click();
+  }
+
+  await page.locator('#open-viewer').hover();
+  await panel.waitFor({ state: 'hidden' });
+  await page.keyboard.up('Shift');
+  await page.keyboard.up('Control');
+  assert.deepEqual(errors, []);
+});
+
+test('Ctrl+Shift hover inspects the current fullscreen image and release keeps the viewer open', async t => {
   const { page, errors, panel } = await openGallery(t);
   await page.locator('#open-viewer').click();
   await page.waitForFunction(() => document.fullscreenElement?.id === 'viewer-frame');
   await page.locator('#original').hover();
+  await page.keyboard.down('Control');
   await page.keyboard.down('Shift');
   await assertRecord(panel, primaryId, 'main.jpg');
-  await page.keyboard.up('Shift');
+  await page.keyboard.up('Control');
   await panel.waitFor({ state: 'hidden' });
+  await page.keyboard.up('Shift');
   assert.equal(await page.locator('#viewer').evaluate(viewer => viewer.open), true);
   assert.equal(await page.evaluate(() => document.fullscreenElement?.id), 'viewer-frame');
   assert.deepEqual(errors, []);

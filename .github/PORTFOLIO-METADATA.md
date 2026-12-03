@@ -46,6 +46,6 @@ The websites serve the authoritative artwork JSON from their ordinary static dep
 
 ## Browser preview
 
-On a public gallery, hold **Shift** and hover over an image to preview its public catalogue record. The preview follows the displayed comparison image and also works in fullscreen. Release Shift or move off the image to close it.
+On a public gallery, hold **Ctrl + Shift** and hover over an image to preview its public catalogue record. The card lists every artwork field, marking empty values **Not set**. Expand media, links, or source details in the card to read their values. The preview follows the displayed comparison image and also works in fullscreen. Release either key or move away from the image and card to close it.
 
 The [public metadata migration command](scripts/metadata/README.md) previews additions and reviewed enrichment before applying them to a checkout.
