@@ -127,12 +127,14 @@
       if (event.target === searchInput) return;
       const { left, top } = dock.getBoundingClientRect();
       const touch = event.pointerType === 'touch';
+      const control = touch ? event.target.closest('button:not(:disabled), summary') : null;
+      const touchToggle = !!control && (control === trigger || control === panelToggle);
       gesture = {
         id: event.pointerId, x: event.clientX, y: event.clientY, left, top,
         started: event.timeStamp,
         scrollTop: panelBody.scrollTop,
         scrollable: touch && panelBody.contains(event.target) && panelBody.scrollHeight > panelBody.clientHeight + 1,
-        control: touch ? event.target.closest('button:not(:disabled), summary') : null
+        control, touchToggle, dragDistance: touchToggle ? 10 : 6
       };
     });
 
@@ -141,7 +143,7 @@
       const dx = event.clientX - gesture.x;
       const dy = event.clientY - gesture.y;
       if (!gesture.action) {
-        if (Math.hypot(dx, dy) < 6) return;
+        if (Math.hypot(dx, dy) < gesture.dragDistance) return;
         // A quick vertical swipe can scroll a long reply. A short hold or a sideways start moves the card.
         const scroll = gesture.scrollable && Math.abs(dy) > Math.abs(dx) &&
           event.timeStamp - gesture.started < 220 &&
@@ -157,14 +159,17 @@
 
     function finishGesture(event) {
       if (gesture?.id !== event.pointerId) return;
-      const { action, control, x, y } = gesture;
+      const { action, control, touchToggle, dragDistance, x, y } = gesture;
       gesture = undefined;
       delete dock.dataset.dragging;
       if (action === 'drag') save();
       if (action || !control || event.type !== 'pointerup') return;
-      if (Math.hypot(event.clientX - x, event.clientY - y) >= 6 ||
-          !control.contains(document.elementFromPoint(event.clientX, event.clientY))) return;
-      // Some touch browsers omit the click after a drag. A native click cancels the fallback.
+      if (Math.hypot(event.clientX - x, event.clientY - y) >= dragDistance) {
+        if (touchToggle) suppressPointerClick = true;
+        return;
+      }
+      if (!touchToggle && !control.contains(document.elementFromPoint(event.clientX, event.clientY))) return;
+      // Small touch movements can suppress the browser's click. A native click cancels the fallback.
       pendingTap = requestAnimationFrame(() => {
         if (!control.getClientRects().length) return;
         handledTap = control;
