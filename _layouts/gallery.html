@@ -39,7 +39,7 @@
   {% include site-favicon.html %}
   <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}?v=15">
   <link rel="stylesheet" href="../gallery.css?v=57">
-  {% if commentary[commentary_voice] or gallery_metadata %}<link rel="stylesheet" href="{{ '/assets/gallery-commentary.css' | relative_url }}?v=11">{% endif %}
+  {% if commentary[commentary_voice] or gallery_metadata %}<link rel="stylesheet" href="{{ '/assets/gallery-commentary.css' | relative_url }}?v=12">{% endif %}
   {% if gallery_page.gallery_stylesheet %}<link rel="stylesheet" href="{{ gallery_page.gallery_stylesheet | relative_url }}?v=2">{% endif %}
   {% if gallery_page.gallery_captions %}<link rel="stylesheet" href="../gallery-captions.css?v=1">{% endif %}
   <link rel="expect" href="#gallery-edge-ready" blocking="render">
@@ -141,10 +141,10 @@
   <script src="../gallery-viewer.js?v={{ gallery_viewer_version | escape }}"></script>
   {% if commentary[commentary_voice] or gallery_metadata %}
     <script src="{{ '/assets/portfolio-metadata.js' | relative_url }}?v=6" defer></script>
-    <script src="{{ '/assets/gallery-commentary.js' | relative_url }}?v=16" defer></script>
+    <script src="{{ '/assets/gallery-commentary.js' | relative_url }}?v=17" defer></script>
   {% endif %}
   {% if gallery_page.gallery_captions %}<script src="../gallery-captions.js?v=2" defer></script>{% endif %}
-  <script src="{{ '/assets/page-scroll-motion.js' | relative_url }}?v=7" defer></script>
+  <script src="{{ '/assets/page-scroll-motion.js' | relative_url }}?v=8" defer></script>
   <script type="module" id="gallery-metadata-inspector-bootstrap">
     const viewer = document.querySelector('#viewer');
     let held = false;
