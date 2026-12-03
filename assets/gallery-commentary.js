@@ -17,15 +17,15 @@
   const questions = panelBody.querySelector('.gallery-commentary__questions');
   const explore = panel.querySelector('.gallery-commentary__explore');
   const searchForm = panel.querySelector('.gallery-commentary__search');
+  const locationBack = searchForm.querySelector('.gallery-commentary__location-back');
   const searchInput = panel.querySelector('.gallery-commentary__search-input');
   const searchStatus = panel.querySelector('.gallery-commentary__search-status');
   const searchBack = panel.querySelector('.gallery-commentary__search-back');
   const restore = document.querySelector('.gallery-commentary-restore');
   const galleryTitle = document.querySelector('.gallery-content .intro h1')?.textContent.trim();
   const voice = dock.dataset.voice;
-  const back = panel.querySelector('.gallery-commentary__back');
   const restart = panel.querySelector('.gallery-commentary__restart');
-  const dialogueEnabled = back && restart;
+  const dialogueEnabled = Boolean(restart);
   const data = JSON.parse(dock.dataset.commentary) ?? {};
   const project = data[voice]?.note ? data[voice] : {
     label: dock.dataset.galleryTitle,
@@ -50,6 +50,7 @@
 
   const visitKey = 'gallery-commentary:' + voice;
   const dismissalKey = 'gallery-commentary:hidden';
+  const arrivalKey = 'gallery-commentary:pending-arrival';
   let mode = 'collapsed';
   let activeProject = project;
   let exploredPortfolio = false;
@@ -226,6 +227,54 @@
     } catch { /* The current page still keeps the visitor's choice. */ }
   }
 
+  function historyLocation() {
+    const entry = history.state?.portfolioAssistant;
+    return entry?.href === location.href ? entry : undefined;
+  }
+
+  function updateLocationBack() {
+    if (locationBack) locationBack.hidden = !historyLocation()?.destination;
+  }
+
+  function captureHistorySource() {
+    return { top: Math.max(0, window.scrollY), mode, about: activeProject === about };
+  }
+
+  function rememberHistorySource(source) {
+    history.replaceState({
+      ...history.state,
+      portfolioAssistant: { ...historyLocation(), href: location.href, ...source }
+    }, '');
+  }
+
+  function pushHistoryLocation(href, destination, source) {
+    rememberHistorySource(source);
+    history.pushState({ ...history.state, portfolioAssistant: { href, ...destination } }, '', href);
+    updateLocationBack();
+  }
+
+  function claimHistoryArrival() {
+    let href;
+    try {
+      href = sessionStorage.getItem(arrivalKey);
+      if (href) sessionStorage.removeItem(arrivalKey);
+    } catch { /* A search link still opens without session storage. */ }
+    if (href === location.href) {
+      history.replaceState({
+        ...history.state,
+        portfolioAssistant: { href, destination: 'search' }
+      }, '');
+    }
+    updateLocationBack();
+  }
+
+  function rememberCrossPageArrival(url) {
+    rememberHistorySource(captureHistorySource());
+    if (url.origin !== location.origin) return;
+    try { sessionStorage.setItem(arrivalKey, url.href); }
+    catch { /* The browser still navigates to the result. */ }
+  }
+
   function setMode(next) {
     mode = next;
     const opening = mode === 'opening';
@@ -252,6 +301,7 @@
     questions.hidden = mode !== 'questions';
     explore.hidden = mode === 'questions';
     if (restore) restore.hidden = mode !== 'dismissed';
+    updateLocationBack();
     placeDock();
   }
 
@@ -297,11 +347,28 @@
     return turns;
   }
 
+  function makeDialogueBack() {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'gallery-commentary__arrow-back';
+    button.title = 'Back one dialogue turn';
+    button.setAttribute('aria-label', button.title);
+    button.addEventListener('click', () => {
+      conversation.history.pop();
+      showTurn();
+    });
+    return button;
+  }
+
   function showTurn(moveFocus = true) {
     const { turns, history, opening } = conversation;
     const turn = turns.get(history.at(-1));
+    const canGoBack = history.length > 1;
     note.textContent = turn.reply ?? opening;
     const choices = (turn.choices ?? []).filter(choice => turns.has(choice.to)).map(({ label, to }) => {
+      const row = document.createElement('div');
+      row.className = 'gallery-commentary__dialogue-row';
+      if (canGoBack) row.append(makeDialogueBack());
       const button = document.createElement('button');
       button.type = 'button';
       button.className = 'gallery-commentary__choice';
@@ -310,11 +377,12 @@
         history.push(to);
         showTurn();
       });
-      return button;
+      row.append(button);
+      return row;
     });
+    if (!choices.length && canGoBack) note.prepend(makeDialogueBack());
     questions.replaceChildren(...choices);
     questions.hidden = choices.length === 0;
-    back.hidden = history.length < 2;
     restart.hidden = history.length < 3;
     panelBody.scrollTop = 0;
     placeDock();
@@ -764,6 +832,7 @@
 
     invitation?.querySelector('button').addEventListener('click', () => {
       if (mode !== 'opening') return;
+      const source = captureHistorySource();
       searchRequest++;
       searchStatus.textContent = '';
       const header = document.querySelector('.portfolio-page > .site-header');
@@ -778,6 +847,7 @@
       const finish = () => {
         stopLift();
         if (mode !== 'opening') return;
+        pushHistoryLocation(location.href, { destination: 'grid', top: window.scrollY }, source);
         searchInput.value = '';
         showQuestions(project);
       };
@@ -928,11 +998,14 @@
       if (entry.catalogueArtwork || entry.metadataFields?.length) selection.set('query', query);
       for (const field of new Set(match.supportingFields)) selection.append('evidence', field);
       url.hash = selection.toString();
-      if (url.pathname !== location.pathname) {
+      if (url.origin !== location.origin || url.pathname !== location.pathname || url.search !== location.search) {
+        rememberCrossPageArrival(url);
         location.assign(url.href);
         return;
       }
-      if (location.hash !== url.hash) history.pushState(history.state, '', url.hash);
+      if (location.hash !== url.hash || (!entry.reference && window.scrollY > 1)) {
+        pushHistoryLocation(url.href, { destination: 'search' }, captureHistorySource());
+      }
       showMatch(match, query, true);
     });
     searchInput.addEventListener('input', () => {
@@ -944,9 +1017,8 @@
     restore?.addEventListener('click', () => openCurrent());
     explore.addEventListener('click', () => openCurrent(displayed ?? activeProject));
     searchBack.addEventListener('click', () => openCurrent());
-    back?.addEventListener('click', () => {
-      conversation.history.pop();
-      showTurn();
+    locationBack?.addEventListener('click', () => {
+      if (historyLocation()?.destination) history.back();
     });
     restart?.addEventListener('click', () => {
       conversation.history.length = 1;
@@ -971,13 +1043,47 @@
     panel.addEventListener('wheel', event => event.stopPropagation(), { passive: true });
     window.addEventListener('scroll', schedulePreview, { passive: true });
     window.addEventListener('resize', schedulePreview, { passive: true });
+
+    function restoreHistoryLocation() {
+      const entry = historyLocation();
+      updateLocationBack();
+      if (!entry || visitState() === 'dismissed') return false;
+      searchRequest++;
+      const openSearchLocation = openMatchFromUrl(entry.destination === 'search');
+      // Revisit a previous search match with its selected comparison, if any.
+      if (openSearchLocation && entry.destination === 'search') return true;
+      if (!openSearchLocation) {
+        activeProject = entry.about && about ? about : project;
+        const restoredMode = entry.mode ?? (entry.destination === 'grid' ? 'questions' : 'collapsed');
+        if (restoredMode === 'opening' || restoredMode === 'questions') {
+          exploredPortfolio = restoredMode === 'questions';
+          openCurrent(activeProject, false);
+        } else {
+          if (restoredMode === 'preview') showNote(activeProject);
+          setMode(restoredMode);
+        }
+      }
+      if (Number.isFinite(entry.top)) {
+        const scroll = () => window.requestAnimationFrame(() => {
+          if (historyLocation() === entry) window.scrollTo({ top: entry.top, behavior: 'instant' });
+        });
+        if (galleryReady && !rendered) void galleryReady.then(gallery => gallery?.firstReady).then(scroll, scroll);
+        else scroll();
+      }
+      return true;
+    }
+
+    window.addEventListener('popstate', restoreHistoryLocation);
     window.addEventListener('pageshow', event => {
       if (!event.persisted) return;
       if (visitState() === 'dismissed') setMode('dismissed');
+      else if (restoreHistoryLocation()) return;
       else if (!openMatchFromUrl(false)) setMode('collapsed');
     });
     window.addEventListener('pagehide', () => { searchRequest++; });
     window.addEventListener('hashchange', () => {
+      updateLocationBack();
+      if (historyLocation()) return;
       if (visitState() !== 'dismissed' && openMatchFromUrl()) return;
       if (location.hash === '#about-us') selectSection('about');
       else if (['', '#portfolio', '#recent-work'].includes(location.hash)) selectSection('portfolio');
@@ -988,9 +1094,10 @@
     const reload = navigationType === 'reload';
     const sameSite = document.referrer && new URL(document.referrer).origin === location.origin;
     if (reload && visitState() === 'dismissed') remember('seen');
+    claimHistoryArrival();
     const state = visitState();
     if (state === 'dismissed') setMode('dismissed');
-    else if (!openMatchFromUrl()) {
+    else if (!(navigationType === 'back_forward' && restoreHistoryLocation()) && !openMatchFromUrl()) {
       if (reload || (navigationType !== 'back_forward' && (!sameSite || !state))) {
         if (staticPage) openCurrent(activeProject, false);
         else {
