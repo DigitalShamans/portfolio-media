@@ -85,6 +85,10 @@ body:has(dialog[open]) .gallery-commentary {
 }
 
 .gallery-commentary__trigger:hover { border-color: var(--accent); }
+.gallery-commentary__trigger:focus-visible {
+  outline-color: var(--muted);
+  outline-offset: -2px;
+}
 
 .gallery-commentary__robot {
   position: relative;

@@ -124,3 +124,20 @@ test('a mouse gesture or a touch on another control still starts a drag at 6 px'
     assert.deepEqual(assistant.clicks, []);
   }
 });
+
+test('collapsing after a tap preserves keyboard focus return for Escape and keyboard clicks', () => {
+  const transitions = [];
+  const source = script.slice(script.indexOf('    function collapse('), script.indexOf('    function selectSection('));
+  const collapse = runInNewContext(source + '\ncollapse;', {
+    setMode: mode => transitions.push(mode),
+    trigger: { focus: () => transitions.push('focus') },
+  });
+
+  collapse({ detail: 1, isTrusted: true });
+  collapse({ detail: 0, isTrusted: false });
+  assert.deepEqual(transitions, ['collapsed', 'collapsed']);
+
+  collapse({ detail: 0, isTrusted: true });
+  collapse();
+  assert.deepEqual(transitions.slice(2), ['collapsed', 'focus', 'collapsed', 'focus']);
+});
