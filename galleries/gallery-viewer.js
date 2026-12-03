@@ -8,7 +8,6 @@ const galleryRevision = document.body.dataset.galleryRevision;
 const galleryAccess = window.galleryAccess;
 const imageResolution = galleryAccess?.resolution ?? GalleryResolution.current();
 const galleryAssetVersions = JSON.parse(document.body.dataset.galleryAssetVersions || '{}');
-const comparePreviewFormats = !galleryAccess && galleryAssetVersions.comparePreviewFormats === true;
 const localImages = document.documentElement.dataset.galleryLocalImages === 'true';
 const title = document.querySelector('.intro h1, #map-title').textContent;
 
@@ -794,7 +793,7 @@ async function retryPublicOriginal(url, priority) {
   }
 }
 
-async function loadImage(image, source, { link, pictureSource } = {}) {
+async function loadImage(image, source, { link, picture } = {}) {
   let url = source.url;
   if (galleryAccess) {
     try {
@@ -805,18 +804,17 @@ async function loadImage(image, source, { link, pictureSource } = {}) {
   }
   if (link) link.href = url;
 
-  if (source.format && pictureSource && image.currentSrc !== url) {
-    // The parser may have selected WebP even when direct AVIF decoding works.
-    pictureSource.remove();
-    pictureSource = undefined;
-  }
-  const loaded = await loadImageSource(image, url, Boolean(pictureSource));
+  const removeSources = () => picture?.querySelectorAll('source').forEach(node => node.remove());
+  const adopt = Boolean(picture && (image.currentSrc === url || (!image.currentSrc && source.fallbackUrl)));
+  if (!adopt) removeSources();
+  const loaded = await loadImageSource(image, url, adopt);
   if (loaded) {
-    if (pictureSource) {
+    if (adopt) {
       // Keep the chosen resolution stable after adopting the server-rendered picture.
       const chosen = imageUrl(image);
       if (image.src !== chosen) image.src = chosen;
-      pictureSource.remove();
+      removeSources();
+      if (link) link.href = chosen;
     }
     return true;
   }
@@ -825,12 +823,12 @@ async function loadImage(image, source, { link, pictureSource } = {}) {
     return false;
   }
 
-  if (pictureSource) {
+  if (adopt) {
     // Suppress the picture's automatic WebP selection until the original retry settles.
     image.removeAttribute('src');
-    pictureSource.remove();
+    removeSources();
   }
-  if (source.format === 'AVIF') {
+  if (source.avifPreview) {
     if (link) link.href = source.fallbackUrl;
     return loadImageSource(image, source.fallbackUrl);
   }
@@ -846,7 +844,7 @@ async function loadImage(image, source, { link, pictureSource } = {}) {
 let viewerOriginalRequest;
 
 async function loadViewerOriginal(shot, variant) {
-  if (shot.previewComparison || viewerOriginalRequest?.variant === variant) return;
+  if (viewerOriginalRequest?.variant === variant) return;
   const filename = shot.filenames[variant];
   const source = galleryAccess ? filename : galleryImageSource(filename, '4k').url;
   if (galleryAccess ? galleryAccess.resolution === '4k' : source === shot.sources[variant].url) return;
@@ -954,8 +952,7 @@ function imageLoaded() {
   if (viewerZoom.scale > 1) setViewerZoom(viewerZoom.scale, viewerZoom.x, viewerZoom.y);
   viewer.dispatchEvent(new CustomEvent('gallery-imagechange', {
     detail: {
-      filename: shot.filenames[shot.previewComparison ? 0 : displayed],
-      index: current, variant: shot.previewComparison ? 0 : displayed, url: source
+      filename: shot.filenames[displayed], index: current, variant: displayed, url: source
     }
   }));
   if (viewerIndicator) {
@@ -1138,24 +1135,15 @@ original.addEventListener('error', () => {
 function createComparisonIndicator(sources, select, initialVariant = 0) {
   const indicator = document.createElement('span');
   indicator.className = 'comparison-indicator';
-  const labeled = Boolean(sources[0].format);
-  indicator.classList.toggle('comparison-indicator--formats', labeled);
   indicator.setAttribute('role', 'group');
-  indicator.setAttribute('aria-label', labeled ? 'Preview format' : 'Comparison images');
+  indicator.setAttribute('aria-label', 'Comparison images');
   const count = sources.length;
   for (let index = 0; index < count; index++) {
-    const source = sources[index];
     const button = document.createElement('button');
     button.type = 'button';
-    if (labeled) {
-      const { format } = source;
-      button.textContent = format;
-      button.setAttribute('aria-label', 'Show ' + format);
-    } else {
-      button.setAttribute('aria-label', 'Show variant ' + (index + 1) + ' of ' + count);
-    }
+    button.setAttribute('aria-label', 'Show variant ' + (index + 1) + ' of ' + count);
     button.setAttribute('aria-pressed', 'false');
-    button.addEventListener('click', () => select(sources.indexOf(source)));
+    button.addEventListener('click', () => select(index));
     indicator.append(button);
   }
   setActiveSegment(indicator, initialVariant);
@@ -1170,7 +1158,6 @@ function setActiveSegment(indicator, index) {
 function setupGalleryComparison(entry, link, sources, shotIndex, useOriginal) {
   let requested = 0;
   let displayed = 0;
-  let enabled = true;
   const alternates = new Map();
   const loadingAlternates = new Set();
   const indicator = createComparisonIndicator(sources, select);
@@ -1223,7 +1210,7 @@ function setupGalleryComparison(entry, link, sources, shotIndex, useOriginal) {
   }
 
   function select(index) {
-    if (!enabled || !sources[index]) return;
+    if (!sources[index]) return;
     requested = index;
     if (index === 0) {
       const shot = shots[shotIndex];
@@ -1241,33 +1228,17 @@ function setupGalleryComparison(entry, link, sources, shotIndex, useOriginal) {
     if (index !== null && index !== requested) select(index);
   });
   link.classList.add('has-comparison');
-  setupImageTouch(link, () => enabled ? {
+  setupImageTouch(link, () => ({
     count: sources.length,
     index: displayed,
     select
-  } : null);
+  }));
 
   return {
     getImage,
     preload() {
-      if (useOriginal || !enabled) return;
-      for (let index = 1; index < sources.length; index++) {
-        if (sources[index].format !== 'JPG') getImage(index, 'low');
-      }
-    },
-    useWebpFallback() {
-      // The WebP already loaded into the primary image. Keep the optional JPG selectable.
-      const webp = sources[1];
-      alternates.get(webp)?.remove();
-      alternates.delete(webp);
-      sources.shift();
-      requested = Math.max(0, requested - 1);
-      displayed = Math.max(0, displayed - 1);
-      indicator.firstElementChild.remove();
-      enabled = sources.length > 1;
-      indicator.hidden = !enabled;
-      link.classList.toggle('has-comparison', enabled);
-      if (enabled) setActiveSegment(indicator, displayed);
+      if (useOriginal) return;
+      for (let index = 1; index < sources.length; index++) getImage(index, 'low');
     },
     isLoading: index => loadingAlternates.has(sources[index]),
     select,
@@ -1285,23 +1256,14 @@ function galleryAssetUrl(filename) {
   return url.href;
 }
 
-function galleryImageSource(filename, resolution) {
-  return GalleryResolution.publicImageSource(galleryAssetUrl(filename), resolution, galleryAssetVersions.images?.[filename]);
-}
-
-function previewSources(filename, avifSupported) {
-  const webp = { ...galleryImageSource(filename, '1440p'), format: 'WebP' };
+function galleryImageSource(filename, resolution, avifSupported = false) {
   const versions = galleryAssetVersions.images?.[filename];
-  const formats = [webp];
-  if (versions?.jpeg) {
-    const { url } = GalleryResolution.select({ preview: versions.jpeg }, '1440p');
-    formats.push({ url, format: 'JPG' });
-  }
-  if (avifSupported && versions?.avif) {
+  const source = GalleryResolution.publicImageSource(galleryAssetUrl(filename), resolution, versions);
+  if (resolution === '1440p' && avifSupported && versions?.avif) {
     const { url } = GalleryResolution.select({ preview: versions.avif }, '1440p');
-    formats.unshift({ url, fallbackUrl: webp.url, format: 'AVIF' });
+    return { url, fallbackUrl: source.url, avifPreview: true };
   }
-  return formats;
+  return source;
 }
 
 function primaryIsVisible(shot) {
@@ -1332,22 +1294,6 @@ function loadPrimary(shot, priority) {
   shot.primaryLoad = request.then(loaded => {
     shot.primaryFailed = !loaded;
     if (loaded) {
-      if (source.format === 'AVIF' && imageUrl(image) === source.fallbackUrl) {
-        shot.comparison.useWebpFallback();
-        if (viewer.open && shots[current] === shot) {
-          comparisonIndex = Math.max(0, comparisonIndex - 1);
-          displayedComparison = Math.max(0, displayedComparison - 1);
-          if (sources.length > 1 && viewerIndicator) {
-            viewerIndicator.firstElementChild.remove();
-            setActiveSegment(viewerIndicator, displayedComparison);
-            updateComparison();
-          } else {
-            viewerIndicator?.remove();
-            viewerIndicator = null;
-            stage.classList.remove('has-comparison');
-          }
-        }
-      }
       shot.comparison?.primaryLoaded();
       if (viewer.open && shots[current] === shot && comparisonIndex === 0) {
         displayOriginal(preferredViewerImage(image, 0));
@@ -1416,22 +1362,19 @@ function loadVisibleShotsFirst(updatePosition) {
 function createShot(entry, index, firstImage, avifSupported) {
   const label = (localImages && entry.label) || title + ' screenshot ' + (index + 1);
   const filenames = GalleryData.images(entry);
-  const previewComparison = comparePreviewFormats && filenames.length === 1;
-  const useOriginal = !galleryAccess && !previewComparison && entry.displayOriginal === true;
-  const resolution = previewComparison ? '1440p' : useOriginal ? '4k' : imageResolution;
+  const useOriginal = !galleryAccess && entry.displayOriginal === true;
+  const resolution = useOriginal ? '4k' : imageResolution;
   const comparisonTopCrop = filenames.length > 1 && entry.comparisonFraming !== 'full' &&
     gallery.hasAttribute('data-comparison-top-crop');
   const hasDimensions = Number.isInteger(entry.width) && entry.width > 0 &&
     Number.isInteger(entry.height) && entry.height > 0;
   const comparisonFullAspect = filenames.length > 1 && entry.comparisonFraming === 'full' && hasDimensions
     ? entry.width / entry.height : 0;
-  const sources = previewComparison ? previewSources(filenames[0], avifSupported) : filenames.map(filename => galleryAccess
+  const sources = filenames.map(filename => galleryAccess
     ? { url: filename }
-    : galleryImageSource(filename, resolution));
-  const existing = index === 0 && (previewComparison
-    ? firstImage?.filename === filenames[0]
-    : firstImage?.source?.url === sources[0].url && firstImage.source.fallbackUrl === sources[0].fallbackUrl)
-    ? firstImage : undefined;
+    : galleryImageSource(filename, resolution, avifSupported));
+  const existing = index === 0 && firstImage?.source?.url === sources[0].url &&
+    firstImage.source.fallbackUrl === sources[0].fallbackUrl ? firstImage : undefined;
   const link = existing?.link ?? document.createElement('a');
   link.className = 'shot';
   link.classList.toggle('comparison-top-crop', comparisonTopCrop);
@@ -1495,12 +1438,9 @@ function createShot(entry, index, firstImage, avifSupported) {
     asset.append(element, details);
     element = asset;
   }
-  const initialLoad = previewComparison && existing
-    ? loadImage(image, sources[0], { link, pictureSource: existing.pictureSource })
-    : existing?.load;
-  return { element, image, link, filenames, sources, comparison, comparisonTopCrop, comparisonFullAspect, previewComparison,
+  return { element, image, link, filenames, sources, comparison, comparisonTopCrop, comparisonFullAspect,
     displayOriginal: useOriginal, fullscreenOriginal: entry.fullscreenOriginal === true,
-    artworkIds: entry.artworkIds, initialLoad };
+    artworkIds: entry.artworkIds, initialLoad: existing?.load };
 }
 
 async function loadGallery() {
@@ -1508,23 +1448,19 @@ async function loadGallery() {
   galleryStatus.textContent = 'Loading gallery…';
   galleryStatus.hidden = false;
   try {
-    const avifSupport = comparePreviewFormats && canDecodeAvif();
+    const avifSupported = !galleryAccess && imageResolution === '1440p' &&
+      Object.values(galleryAssetVersions.images ?? {}).some(files => files.avif) && await canDecodeAvif();
     let firstImage;
     if (fallback) {
       const image = fallback.querySelector('img');
-      const pictureSource = fallback.querySelector('source');
+      const picture = fallback.querySelector('picture');
       const filename = fallback.dataset.galleryImage;
-      if (comparePreviewFormats) {
-        firstImage = { image, link: fallback, filename, pictureSource };
-      } else {
-        const source = galleryImageSource(filename, imageResolution);
-        firstImage = { image, link: fallback, source, load: loadImage(image, source, { link: fallback, pictureSource }) };
-      }
+      const source = galleryImageSource(filename, imageResolution, avifSupported);
+      firstImage = { image, link: fallback, source, load: loadImage(image, source, { link: fallback, picture }) };
     }
     const response = await (galleryAccess ? galleryAccess.manifest()
       : fetch(galleryAssetUrl(gallery.dataset.galleryManifest || 'gallery.json')));
     if (!response.ok) throw new Error('Gallery order unavailable.');
-    const avifSupported = await avifSupport;
     const excluded = new Set(JSON.parse(gallery.dataset.galleryExclude || '[]'));
     const manifest = GalleryData.parseDocument(await response.text());
     const entries = manifest.entries.filter(entry => !excluded.has(entry.image));
@@ -1550,7 +1486,7 @@ async function loadGallery() {
       metadata: manifest.metadata,
       items: shots.map(shot => ({
         element: shot.element, link: shot.link, image: shot.image, filenames: shot.filenames,
-        get visibleVariant() { return shot.previewComparison ? 0 : shot.comparison?.visibleVariant ?? 0; }
+        get visibleVariant() { return shot.comparison?.visibleVariant ?? 0; }
       })),
       revealImage(reference) {
         const found = findGalleryImage(reference);

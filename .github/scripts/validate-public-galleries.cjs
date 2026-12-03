@@ -113,11 +113,20 @@ if (delivery.gallery_revisions !== undefined) {
 }
 const filesByFolder = new Map(publicFolders.map(folder => [folder, new Set()]));
 const previewsByFolder = new Map(publicFolders.map(folder => [folder, new Set()]));
+const siteOriginalGalleries = delivery.site_original_galleries ?? [];
+if (!Array.isArray(siteOriginalGalleries) || siteOriginalGalleries.some(folder =>
+    !publicFolders.includes(folder) || localImages.has(folder))) {
+  throw new Error('On-site 4K originals must belong to a public gallery with generated previews.');
+}
+const siteOriginalsByFolder = new Map(siteOriginalGalleries.map(folder => [folder, new Set()]));
 for (const path of trackedPaths) {
   const parts = path.split('/');
   if (parts.length === 3 && parts[0] === 'galleries') filesByFolder.get(parts[1])?.add(parts[2]);
   if (parts.length === 4 && parts[0] === 'galleries' && parts[2] === '1440p') {
     previewsByFolder.get(parts[1])?.add(parts[3]);
+  }
+  if (parts.length === 4 && parts[0] === 'galleries' && parts[2] === '4k') {
+    siteOriginalsByFolder.get(parts[1])?.add(parts[3]);
   }
 }
 
@@ -157,13 +166,6 @@ function validateManifest(folder, files, text) {
   const parsed = GalleryData.parseDocument(text);
   const metadata = parsed.metadata;
   if (metadata.schemaVersion && metadata.slug !== folder) throw new Error('The gallery slug must match its public folder.');
-  if (metadata.comparePreviewFormats !== undefined && typeof metadata.comparePreviewFormats !== 'boolean') {
-    throw new Error('comparePreviewFormats must be a boolean.');
-  }
-  if (metadata.comparePreviewFormats && (localImages.has(folder) ||
-      parsed.entries.some(row => GalleryData.images(row).length !== 1))) {
-    throw new Error('Preview format comparisons require one original per gallery row with generated previews.');
-  }
   if (artworkRecords) {
     const missing = parsed.entries.flatMap(row => row.artworkIds ?? []).filter(id => id && !Object.hasOwn(artworkRecords, id));
     if (missing.length) {
@@ -181,12 +183,15 @@ function validateManifest(folder, files, text) {
   const filenames = entries.flatMap(GalleryData.images);
   // Approval describes the available inventory while the manifest selects what to show.
   if (remoteOriginals) {
-    const unavailable = filenames.filter(name => !Object.hasOwn(approved[folder] || {}, name));
+    const siteOriginals = siteOriginalsByFolder.get(folder) ?? [];
+    const unavailable = [...new Set([...filenames, ...siteOriginals])].filter(name =>
+      !Object.hasOwn(approved[folder] || {}, name));
     if (unavailable.length) {
       throw new Error(`The gallery references an image outside the approved originals for this media revision: ${unavailable.join(', ')}.`);
     }
   }
   const previewNames = new Set();
+  const siteOriginals = siteOriginalsByFolder.get(folder);
   for (const filename of filenames) {
     if (remoteOriginals && (!/^[a-z0-9-]+$/.test(folder) || !/^[A-Za-z0-9_.-]+\.jpe?g$/i.test(filename))) {
       throw new Error(`Use a delivery-compatible gallery and JPG filename: ${folder}/${filename}`);
@@ -196,11 +201,8 @@ function validateManifest(folder, files, text) {
     if (!previewsByFolder.get(folder).has(preview)) {
       throw new Error(`Add and commit the matching WebP at galleries/${folder}/1440p/${preview}.`);
     }
-    if (metadata.comparePreviewFormats) {
-      const avif = filename.replace(/\.[^.]+$/, '.avif');
-      if (!previewsByFolder.get(folder).has(avif)) {
-        throw new Error(`Add and commit the matching AVIF at galleries/${folder}/1440p/${avif}.`);
-      }
+    if (siteOriginals && !siteOriginals.has(filename)) {
+      throw new Error(`Add and commit the approved original at galleries/${folder}/4k/${filename}.`);
     }
     previewNames.add(preview);
   }
