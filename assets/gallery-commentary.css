@@ -247,7 +247,6 @@ body:has(dialog[open]) .gallery-commentary {
   padding: .2rem .4rem;
   color: inherit;
   font: inherit;
-  font-size: max(1rem, 16px);
   cursor: text;
   -webkit-user-select: text;
   user-select: text;
@@ -277,6 +276,8 @@ body:has(dialog[open]) .gallery-commentary {
 .gallery-commentary__launcher .gallery-commentary__close {
   border-inline-start: 1px solid #3c3740;
   color: var(--muted);
+  font-family: system-ui, sans-serif;
+  letter-spacing: normal;
 }
 
 .gallery-commentary__close:hover { color: var(--text); }
