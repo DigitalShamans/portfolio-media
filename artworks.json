@@ -311,6 +311,10 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "project": {
+          "source": "manual",
+          "modifiedAt": "2026-12-03T15:28:54.0052688+00:00"
         }
       },
       "title": "Black wordmark with tagline and website",
@@ -319,7 +323,8 @@
         "Typography"
       ],
       "width": 1200,
-      "height": 320
+      "height": 320,
+      "project": "Branding Materials"
     },
     "00cfbae9-0d2d-81c3-84cb-fd24bb49ca46": {
       "media": [
@@ -2565,6 +2570,10 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "project": {
+          "source": "manual",
+          "modifiedAt": "2026-12-03T15:28:54.0052688+00:00"
         }
       },
       "title": "Black wordmark with tagline",
@@ -2573,7 +2582,8 @@
         "Typography"
       ],
       "width": 1200,
-      "height": 320
+      "height": 320,
+      "project": "Branding Materials"
     },
     "0c0da4d7-c125-8bd2-b70d-e7b92ba78424": {
       "media": [
@@ -3254,6 +3264,10 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "project": {
+          "source": "manual",
+          "modifiedAt": "2026-12-03T15:28:54.0052688+00:00"
         }
       },
       "title": "Simplified colour mark",
@@ -3262,7 +3276,8 @@
         "Graphic Design"
       ],
       "width": 500,
-      "height": 500
+      "height": 500,
+      "project": "Branding Materials"
     },
     "0f63bad6-5f67-8563-9dc8-322d1241167c": {
       "media": [
@@ -4794,6 +4809,10 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "project": {
+          "source": "manual",
+          "modifiedAt": "2026-12-03T15:28:54.0052688+00:00"
         }
       },
       "title": "White wordmark without tagline",
@@ -4802,7 +4821,8 @@
         "Typography"
       ],
       "width": 1200,
-      "height": 320
+      "height": 320,
+      "project": "Branding Materials"
     },
     "16a88f79-2a60-8ee6-8463-1893c46d0d34": {
       "media": [
@@ -5272,6 +5292,10 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "project": {
+          "source": "manual",
+          "modifiedAt": "2026-12-03T15:28:54.0052688+00:00"
         }
       },
       "title": "Black monogram on white without tagline",
@@ -5280,7 +5304,8 @@
         "Graphic Design"
       ],
       "width": 800,
-      "height": 800
+      "height": 800,
+      "project": "Branding Materials"
     },
     "187632ed-c258-8e07-a323-aa3ecb1a0772": {
       "media": [
@@ -9758,6 +9783,10 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "project": {
+          "source": "manual",
+          "modifiedAt": "2026-12-03T15:28:54.0052688+00:00"
         }
       },
       "title": "Black monogram with tagline",
@@ -9766,7 +9795,8 @@
         "Graphic Design"
       ],
       "width": 800,
-      "height": 800
+      "height": 800,
+      "project": "Branding Materials"
     },
     "29770c30-0fd3-83fa-8c2d-b60044fd16a6": {
       "media": [
@@ -13351,6 +13381,10 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "project": {
+          "source": "manual",
+          "modifiedAt": "2026-12-03T15:28:54.0052688+00:00"
         }
       },
       "title": "Black wordmark on white with tagline",
@@ -13359,7 +13393,8 @@
         "Typography"
       ],
       "width": 1200,
-      "height": 320
+      "height": 320,
+      "project": "Branding Materials"
     },
     "376515b2-e197-8144-bf32-8511961b8c8a": {
       "media": [
@@ -13607,6 +13642,10 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "project": {
+          "source": "manual",
+          "modifiedAt": "2026-12-03T15:28:54.0052688+00:00"
         }
       },
       "title": "Mascot favicon",
@@ -13615,7 +13654,8 @@
         "Graphic Design"
       ],
       "width": 500,
-      "height": 500
+      "height": 500,
+      "project": "Branding Materials"
     },
     "38f7a8d3-7219-897a-8e43-f081df646c14": {
       "media": [
@@ -17824,6 +17864,10 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "project": {
+          "source": "manual",
+          "modifiedAt": "2026-12-03T15:28:54.0052688+00:00"
         }
       },
       "title": "Black wordmark on white without tagline",
@@ -17832,7 +17876,8 @@
         "Typography"
       ],
       "width": 1200,
-      "height": 320
+      "height": 320,
+      "project": "Branding Materials"
     },
     "47d83f71-95ad-8a50-9071-c5de5b61d90b": {
       "media": [
@@ -20175,6 +20220,10 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "project": {
+          "source": "manual",
+          "modifiedAt": "2026-12-03T15:28:54.0052688+00:00"
         }
       },
       "title": "White wordmark with tagline and website",
@@ -20183,7 +20232,8 @@
         "Typography"
       ],
       "width": 1200,
-      "height": 320
+      "height": 320,
+      "project": "Branding Materials"
     },
     "54f89433-dfd1-83d3-948b-de16219b6750": {
       "media": [
@@ -21260,6 +21310,10 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "project": {
+          "source": "manual",
+          "modifiedAt": "2026-12-03T15:28:54.0052688+00:00"
         }
       },
       "title": "White monogram without tagline",
@@ -21268,7 +21322,8 @@
         "Graphic Design"
       ],
       "width": 800,
-      "height": 800
+      "height": 800,
+      "project": "Branding Materials"
     },
     "58edd959-1e55-8e26-9b82-6f113ccec0b2": {
       "media": [
@@ -21620,6 +21675,10 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "project": {
+          "source": "manual",
+          "modifiedAt": "2026-12-03T15:28:54.0052688+00:00"
         }
       },
       "title": "White wordmark without tagline · with website",
@@ -21628,7 +21687,8 @@
         "Typography"
       ],
       "width": 1200,
-      "height": 320
+      "height": 320,
+      "project": "Branding Materials"
     },
     "59e6878a-0495-8700-9465-c58302b6e789": {
       "media": [
@@ -22861,6 +22921,10 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "project": {
+          "source": "manual",
+          "modifiedAt": "2026-12-03T15:28:54.0052688+00:00"
         }
       },
       "title": "ArtStation favicon",
@@ -22869,7 +22933,8 @@
         "Graphic Design"
       ],
       "width": 180,
-      "height": 180
+      "height": 180,
+      "project": "Branding Materials"
     },
     "5e63f022-5c17-8119-936d-de95e9c3b0b3": {
       "media": [
@@ -27215,6 +27280,10 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "project": {
+          "source": "manual",
+          "modifiedAt": "2026-12-03T15:28:54.0052688+00:00"
         }
       },
       "title": "White monogram with tagline",
@@ -27223,7 +27292,8 @@
         "Graphic Design"
       ],
       "width": 800,
-      "height": 800
+      "height": 800,
+      "project": "Branding Materials"
     },
     "72b748b9-8356-8550-938b-6e55a787c9f0": {
       "media": [
@@ -32445,6 +32515,10 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "project": {
+          "source": "manual",
+          "modifiedAt": "2026-12-03T15:28:54.0052688+00:00"
         }
       },
       "title": "Colour mark on black",
@@ -32453,7 +32527,8 @@
         "Graphic Design"
       ],
       "width": 500,
-      "height": 500
+      "height": 500,
+      "project": "Branding Materials"
     },
     "896d273e-61e8-85f1-b141-1ec8acd1e1cc": {
       "media": [
@@ -36296,6 +36371,10 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "project": {
+          "source": "manual",
+          "modifiedAt": "2026-12-03T15:28:54.0052688+00:00"
         }
       },
       "title": "Black monogram without tagline",
@@ -36304,7 +36383,8 @@
         "Graphic Design"
       ],
       "width": 800,
-      "height": 800
+      "height": 800,
+      "project": "Branding Materials"
     },
     "971fa214-9a42-84b9-ba88-0d56c9dfda79": {
       "media": [
@@ -40341,6 +40421,10 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "project": {
+          "source": "manual",
+          "modifiedAt": "2026-12-03T15:28:54.0052688+00:00"
         }
       },
       "title": "Portrait colour mark",
@@ -40349,7 +40433,8 @@
         "Graphic Design"
       ],
       "width": 250,
-      "height": 500
+      "height": 500,
+      "project": "Branding Materials"
     },
     "a7fc0a6b-ffc1-8ce9-bd19-df191047f76e": {
       "media": [
@@ -40379,6 +40464,10 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "project": {
+          "source": "manual",
+          "modifiedAt": "2026-12-03T15:28:54.0052688+00:00"
         }
       },
       "title": "White wordmark with tagline",
@@ -40387,7 +40476,8 @@
         "Typography"
       ],
       "width": 1200,
-      "height": 320
+      "height": 320,
+      "project": "Branding Materials"
     },
     "a80ae950-71f2-8fc2-b449-8cd3afc5a9f4": {
       "media": [
@@ -40831,6 +40921,10 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "project": {
+          "source": "manual",
+          "modifiedAt": "2026-12-03T15:28:54.0052688+00:00"
         }
       },
       "title": "White monogram on black with tagline",
@@ -40839,7 +40933,8 @@
         "Graphic Design"
       ],
       "width": 800,
-      "height": 800
+      "height": 800,
+      "project": "Branding Materials"
     },
     "a91366d4-3063-8691-99dc-8d9958086bee": {
       "media": [
@@ -41001,6 +41096,10 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "project": {
+          "source": "manual",
+          "modifiedAt": "2026-12-03T15:28:54.0052688+00:00"
         }
       },
       "title": "Colour mark with a transparent background",
@@ -41009,7 +41108,8 @@
         "Graphic Design"
       ],
       "width": 500,
-      "height": 500
+      "height": 500,
+      "project": "Branding Materials"
     },
     "aa28e9ca-5bda-80f8-85a8-fe9e2e247dfb": {
       "media": [
@@ -42469,6 +42569,10 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "project": {
+          "source": "manual",
+          "modifiedAt": "2026-12-03T15:28:54.0052688+00:00"
         }
       },
       "title": "White wordmark on black with tagline",
@@ -42477,7 +42581,8 @@
         "Typography"
       ],
       "width": 1200,
-      "height": 320
+      "height": 320,
+      "project": "Branding Materials"
     },
     "b09bf554-076f-8ac8-b1c4-353e3d9c6943": {
       "media": [
@@ -43867,6 +43972,10 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "project": {
+          "source": "manual",
+          "modifiedAt": "2026-12-03T15:28:54.0052688+00:00"
         }
       },
       "title": "Favicon reference image",
@@ -43875,7 +43984,8 @@
         "Logo"
       ],
       "width": 1280,
-      "height": 1412
+      "height": 1412,
+      "project": "Branding Materials"
     },
     "b4984c33-5702-878a-bf0f-7ef9a7286053": {
       "media": [
@@ -48266,6 +48376,10 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "project": {
+          "source": "manual",
+          "modifiedAt": "2026-12-03T15:28:54.0052688+00:00"
         }
       },
       "title": "ArtStation colour mark",
@@ -48274,7 +48388,8 @@
         "Graphic Design"
       ],
       "width": 500,
-      "height": 500
+      "height": 500,
+      "project": "Branding Materials"
     },
     "c8509ce1-1430-8946-9df4-41398ee2c777": {
       "media": [
@@ -48688,6 +48803,10 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "project": {
+          "source": "manual",
+          "modifiedAt": "2026-12-03T15:28:54.0052688+00:00"
         }
       },
       "title": "White monogram on black without tagline",
@@ -48696,7 +48815,8 @@
         "Graphic Design"
       ],
       "width": 800,
-      "height": 800
+      "height": 800,
+      "project": "Branding Materials"
     },
     "ca58c60a-f81e-8605-85ba-63fd2f7cbb61": {
       "media": [
@@ -54588,6 +54708,10 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "project": {
+          "source": "manual",
+          "modifiedAt": "2026-12-03T15:28:54.0052688+00:00"
         }
       },
       "title": "Black monogram on white with tagline",
@@ -54596,7 +54720,8 @@
         "Graphic Design"
       ],
       "width": 800,
-      "height": 800
+      "height": 800,
+      "project": "Branding Materials"
     },
     "e1477644-b743-8a0a-a616-1d5cf533c842": {
       "media": [
@@ -55258,6 +55383,10 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "project": {
+          "source": "manual",
+          "modifiedAt": "2026-12-03T15:28:54.0052688+00:00"
         }
       },
       "title": "Digital Shamans logo overview",
@@ -55266,7 +55395,8 @@
         "Brand Guidelines"
       ],
       "width": 3840,
-      "height": 2160
+      "height": 2160,
+      "project": "Branding Materials"
     },
     "e55f8f1e-31af-8ca7-be65-1081672d07eb": {
       "media": [
@@ -57286,6 +57416,10 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "project": {
+          "source": "manual",
+          "modifiedAt": "2026-12-03T15:28:54.0052688+00:00"
         }
       },
       "title": "Black wordmark without tagline",
@@ -57294,7 +57428,8 @@
         "Typography"
       ],
       "width": 1200,
-      "height": 320
+      "height": 320,
+      "project": "Branding Materials"
     },
     "f03e1ce0-619f-854f-8ff8-77da778ac635": {
       "media": [
@@ -57772,6 +57907,10 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "project": {
+          "source": "manual",
+          "modifiedAt": "2026-12-03T15:28:54.0052688+00:00"
         }
       },
       "title": "White wordmark on black without tagline",
@@ -57780,7 +57919,8 @@
         "Typography"
       ],
       "width": 1200,
-      "height": 320
+      "height": 320,
+      "project": "Branding Materials"
     },
     "f2b183f9-12e8-8c9a-8a90-5efcc733e545": {
       "media": [
@@ -59754,6 +59894,10 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "project": {
+          "source": "manual",
+          "modifiedAt": "2026-12-03T15:28:54.0052688+00:00"
         }
       },
       "title": "Black wordmark without tagline · with website",
@@ -59762,7 +59906,8 @@
         "Typography"
       ],
       "width": 1200,
-      "height": 320
+      "height": 320,
+      "project": "Branding Materials"
     },
     "fa508a55-14f2-8005-b510-3b217e0030b9": {
       "media": [
