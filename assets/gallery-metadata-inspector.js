@@ -4,6 +4,7 @@ export function enableGalleryMetadataInspector({ catalogueUrl, stylesheetUrl, on
   let catalogue;
   let selection;
   let pinned = false;
+  const noteFields = new Set(['notes', 'publicNotes', 'privateNotes']);
 
   const stylesReady = stylesheetUrl ? new Promise(resolve => {
     const stylesheet = document.createElement('link');
@@ -137,8 +138,10 @@ export function enableGalleryMetadataInspector({ catalogueUrl, stylesheetUrl, on
       [text(link?.label) || `Link ${index + 1}`, text(link?.url)]) : [];
     const media = Array.isArray(artwork.media) ? artwork.media.map((file, index) =>
       [fieldLabel(text(file?.role)) || `File ${index + 1}`, text(file?.url)]) : [];
-    const sources = Object.entries(artwork.fieldOrigins ?? {}).map(([field, value]) => [fieldLabel(field), valueText(value)]);
-    const proposals = Object.entries(artwork.proposals ?? {}).map(([field, value]) => [fieldLabel(field), valueText(value)]);
+    const sources = Object.entries(artwork.fieldOrigins ?? {}).filter(([field]) => !noteFields.has(field))
+      .map(([field, value]) => [fieldLabel(field), valueText(value)]);
+    const proposals = Object.entries(artwork.proposals ?? {}).filter(([field]) => !noteFields.has(field))
+      .map(([field, value]) => [fieldLabel(field), valueText(value)]);
     const platformEvidence = Object.entries(artwork.platformEvidence ?? {}).map(([field, value]) =>
       [fieldLabel(field), valueText(value)]);
 
@@ -150,7 +153,6 @@ export function enableGalleryMetadataInspector({ catalogueUrl, stylesheetUrl, on
       ['Art style', terms(artwork.artStyle)],
       ['Description', text(artwork.description)],
       ['Caption', text(artwork.caption)],
-      ['Notes', text(artwork.notes)],
       ['Themes', terms(artwork.themes)],
       ['Tags', terms(artwork.tags)],
       ['Responsibilities', terms(artwork.responsibilities)],
@@ -159,8 +161,8 @@ export function enableGalleryMetadataInspector({ catalogueUrl, stylesheetUrl, on
       ['Width', pixels(artwork.width)],
       ['Height', pixels(artwork.height)],
       ['Image Versions', details(media)],
-      ...Object.entries(artwork).filter(([field]) => ![
-        'title', 'project', 'engine', 'platforms', 'workPlatforms', 'artStyle', 'description', 'caption', 'notes',
+      ...Object.entries(artwork).filter(([field]) => !noteFields.has(field) && ![
+        'title', 'project', 'engine', 'platforms', 'workPlatforms', 'artStyle', 'description', 'caption',
         'themes', 'tags', 'responsibilities', 'contributors', 'externalLinks', 'width', 'height', 'media',
         'fieldOrigins', 'proposals', 'platformEvidence',
       ].includes(field)).map(([field, value]) => [fieldLabel(field), valueText(value)]),

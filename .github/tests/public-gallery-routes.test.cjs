@@ -51,6 +51,20 @@ test('unlisted galleries are validated once and remain covered by a personal rou
   const validated = [...valid.stdout.matchAll(/^Validated (\S+) /gm)].map(match => match[1]);
   assert.deepEqual(validated, [manifest]);
 
+  const artworkId = '647b0b10-3f21-4973-93ca-91cb298b9fa5';
+  const catalogue = record => ({ schemaVersion: 1, artworks: { [artworkId]: record } });
+  for (const record of [{ notes: 'Retired text' }, { privateNotes: 'Retired text' },
+    { fieldOrigins: { notes: { source: 'manual' } } }, { proposals: { notes: { value: 'Retired text' } } }]) {
+    write('artworks.json', JSON.stringify(catalogue(record)));
+    const retiredNotes = validate();
+    assert.equal(retiredNotes.status, 1);
+    assert.match(retiredNotes.stderr, /retired notes field in the public catalogue/);
+    assert.doesNotMatch(retiredNotes.stderr, /Retired text/);
+  }
+  write('artworks.json', JSON.stringify(catalogue({ description: 'Public context', caption: 'Image label' })));
+  const cleanCatalogue = validate();
+  assert.equal(cleanCatalogue.status, 0, cleanCatalogue.stderr);
+
   configureDelivery('a'.repeat(40));
   write('_data/public-gallery-originals.json',
     JSON.stringify({ galleries: { 'hb-egypt': { 'first.jpg': { blob: 'b'.repeat(40), size: 1 } } } }));

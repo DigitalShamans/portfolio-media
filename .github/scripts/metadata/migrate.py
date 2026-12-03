@@ -17,7 +17,7 @@ AUTOMATIC_SOURCES = {'record', 'visual', 'derived'}
 GALLERY_FIELDS = {'developer', 'client', 'productionPeriod', 'services', 'engine', 'software', 'platforms',
                   'workPlatforms', 'genre', 'artStyle', 'themes', 'tags', 'contributors', 'externalLinks'}
 ARTWORK_FIELDS = {'title', 'project', 'engine', 'platforms', 'artStyle',
-                  'description', 'caption', 'notes', 'themes', 'tags', 'width', 'height'}
+                  'description', 'caption', 'themes', 'tags', 'width', 'height'}
 LIST_FIELDS = {'services', 'engine', 'software', 'platforms', 'workPlatforms', 'genre', 'themes', 'tags'}
 IMAGE_SUFFIXES = {'.jpg', '.jpeg', '.png', '.webp', '.avif', '.gif'}
 SLUG_PATTERN = r'[a-z0-9]+(?:-[a-z0-9]+)*'
