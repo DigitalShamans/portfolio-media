@@ -8,10 +8,13 @@
   const panel = dock.querySelector('.gallery-commentary__panel');
   const panelBody = panel.querySelector('.gallery-commentary__body');
   const panelToggle = panel.querySelector('.gallery-commentary__toggle');
+  const panelTitle = panelToggle?.querySelector('.gallery-commentary__title');
   const heading = panel.querySelector('h2');
+  const invitation = panel.querySelector('.gallery-commentary__invitation');
+  const fullPortfolio = invitation && document.getElementById('full-portfolio');
   const subject = panel.querySelector('.gallery-commentary__subject');
   const note = panel.querySelector('.gallery-commentary__note');
-  const questions = panel.querySelector('.gallery-commentary__questions');
+  const questions = panelBody.querySelector('.gallery-commentary__questions');
   const explore = panel.querySelector('.gallery-commentary__explore');
   const searchForm = panel.querySelector('.gallery-commentary__search');
   const searchInput = panel.querySelector('.gallery-commentary__search-input');
@@ -49,6 +52,7 @@
   const dismissalKey = 'gallery-commentary:hidden';
   let mode = 'collapsed';
   let activeProject = project;
+  let exploredPortfolio = false;
   let timer;
   let displayed;
   let conversation;
@@ -224,7 +228,8 @@
 
   function setMode(next) {
     mode = next;
-    const expanded = mode === 'preview' || mode === 'questions';
+    const opening = mode === 'opening';
+    const expanded = opening || mode === 'preview' || mode === 'questions';
     if (!expanded) {
       searchRequest++;
       searchStatus.textContent = '';
@@ -234,6 +239,16 @@
     launcher.hidden = expanded;
     trigger.setAttribute('aria-expanded', String(expanded));
     panel.hidden = !expanded;
+    if (fullPortfolio) {
+      const openingTitle = opening ? panelTitle.dataset.openingTitle : undefined;
+      const robotTab = expanded && activeProject === project && !openingTitle;
+      dock.toggleAttribute('data-robot-tab', robotTab);
+      panelTitle.textContent = openingTitle ?? 'Behind the Work';
+      if (robotTab) panelToggle.setAttribute('aria-label', 'Collapse Behind the Work');
+      else panelToggle.removeAttribute('aria-label');
+      invitation.hidden = !opening;
+      panelBody.hidden = opening;
+    }
     questions.hidden = mode !== 'questions';
     explore.hidden = mode === 'questions';
     if (restore) restore.hidden = mode !== 'dismissed';
@@ -307,6 +322,7 @@
   }
 
   function showQuestions(context, match, moveFocus = true) {
+    if (fullPortfolio && activeProject === project) exploredPortfolio = true;
     showNote(context);
     const prompts = context.questions ?? activeProject.questions ?? [];
     remember('seen');
@@ -717,7 +733,7 @@
       const context = section === 'about' ? about : project;
       if (!context || activeProject === context) return;
       activeProject = context;
-      if (mode === 'preview' || mode === 'questions') setMode('collapsed');
+      if (!panel.hidden) setMode('collapsed');
     }
 
     if (about) {
@@ -732,13 +748,48 @@
       document.addEventListener('portfolio-sectionchange', event => selectSection(event.detail));
     }
 
-    function openCurrent(context = commentaryFor(currentImage())) {
+    function openCurrent(context = commentaryFor(currentImage()), moveFocus = true) {
       searchRequest++;
       searchInput.value = '';
       searchStatus.textContent = '';
       searchBack.hidden = true;
-      showQuestions(context);
+      if (fullPortfolio && activeProject === project && !exploredPortfolio) {
+        remember('seen');
+        setMode('opening');
+        if (moveFocus) panelToggle.focus({ preventScroll: true });
+      } else {
+        showQuestions(context, undefined, moveFocus);
+      }
     }
+
+    invitation?.querySelector('button').addEventListener('click', () => {
+      if (mode !== 'opening') return;
+      searchRequest++;
+      searchStatus.textContent = '';
+      const header = document.querySelector('.portfolio-page > .site-header');
+      const margin = (header?.getBoundingClientRect().height ?? 0) + 10;
+      const lift = Math.min(42, Math.max(0, dock.getBoundingClientRect().top - 12));
+      const stopLift = () => dock.style.removeProperty('translate');
+      const finish = () => {
+        stopLift();
+        if (mode !== 'opening') return;
+        searchInput.value = '';
+        showQuestions(project);
+      };
+      if (window.PortfolioPageScroll) {
+        window.PortfolioPageScroll(fullPortfolio, {
+          margin,
+          onProgress: progress => {
+            dock.style.translate = '0 ' + (-lift * Math.sin(progress * Math.PI)) + 'px';
+          },
+          onComplete: finish,
+          onCancel: stopLift
+        });
+      } else {
+        window.scrollBy({ top: fullPortfolio.getBoundingClientRect().top - margin, behavior: 'instant' });
+        finish();
+      }
+    });
 
     function isCurrent(entry) {
       const pageKey = about && activeProject === about ? 'about' : dock.dataset.commentaryPage;
@@ -936,7 +987,7 @@
     if (state === 'dismissed') setMode('dismissed');
     else if (!openMatchFromUrl()) {
       if (reload || (navigationType !== 'back_forward' && (!sameSite || !state))) {
-        if (staticPage) showQuestions(activeProject, undefined, false);
+        if (staticPage) openCurrent(activeProject, false);
         else {
           showNote(activeProject);
           remember('seen');

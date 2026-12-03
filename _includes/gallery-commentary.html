@@ -3,6 +3,15 @@
 {% else %}
   {% assign show_dialogue = false %}
   {% if include.voice == 'studio' or include.page_context %}{% assign show_dialogue = true %}{% endif %}
+  {% assign opening = nil %}
+  {% if include.page_context == 'home' %}{% assign opening = include.data[include.voice].opening %}{% endif %}
+  {% if opening %}
+    {% capture invitation %}
+      <div class="gallery-commentary__invitation gallery-commentary__questions" hidden>
+        <button class="gallery-commentary__choice" type="button">{{ opening.prompt | escape }}</button>
+      </div>
+    {% endcapture %}
+  {% endif %}
   <aside class="gallery-commentary" aria-label="Behind the Work" hidden
     data-commentary="{{ include.data | jsonify | escape }}" data-voice="{{ include.voice | escape }}"
     {% if show_dialogue %}data-dialogue{% endif %}
@@ -15,13 +24,16 @@
       <button class="gallery-commentary__close" data-commentary-dismiss type="button"
         aria-label="Dismiss Behind the Work" title="Hide until the next reload">×</button>
     </div>
-    <section class="gallery-commentary__panel" id="gallery-commentary-panel" aria-labelledby="gallery-commentary-title" hidden>
+    <section class="gallery-commentary__panel" id="gallery-commentary-panel" aria-label="Behind the Work" hidden>
       <header class="gallery-commentary__header">
-        <h2 id="gallery-commentary-title">
+        <h2>
           <button class="gallery-commentary__toggle" type="button" aria-controls="gallery-commentary-panel"
-            aria-expanded="true" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown">{% include gallery-commentary-robot.html %} Behind the Work</button>
+            aria-expanded="true" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown">{% include gallery-commentary-robot.html %}
+            <span class="gallery-commentary__title"{% if opening.title %} data-opening-title="{{ opening.title | escape }}"{% endif %}>Behind the Work</span>
+          </button>
         </h2>
       </header>
+      {% if opening.title %}{{ invitation }}{% endif %}
       <form class="gallery-commentary__search" role="search" aria-label="Find a portfolio topic"
         data-topics="{{ '/assets/gallery-commentary-topics.json' | relative_url }}?v={{ site.data.portfolio_metadata_versions.topics | escape }}"
         {% if site.data.portfolio_metadata_versions.artworks %}
@@ -30,9 +42,10 @@
         <label for="gallery-commentary-search">Show me:</label>
         <input id="gallery-commentary-search" class="gallery-commentary__search-input" type="search"
           placeholder="Project or topic" enterkeyhint="search" autocomplete="off" maxlength="120">
-        <button type="submit" aria-label="Go to match">Go</button>
+        <button type="submit" aria-label="Go to match"><span>Go</span></button>
       </form>
       <p class="gallery-commentary__search-status" role="status"></p>
+      {% if opening and opening.title == nil %}{{ invitation }}{% endif %}
       <div class="gallery-commentary__body">
         <p class="gallery-commentary__subject"></p>
         <p class="gallery-commentary__note" tabindex="-1"></p>

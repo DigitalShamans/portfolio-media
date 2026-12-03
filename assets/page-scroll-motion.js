@@ -8,7 +8,7 @@
   const aboutLink = document.querySelector('.portfolio-home [data-home-link="about"]');
   const elasticPeriod = .38;
   const elasticDuration = .98;
-  let spring, aboutScroll;
+  let spring, sectionScroll;
   let previousTop, atBottom;
 
   function scrollLimit() {
@@ -64,21 +64,53 @@
     atBottom = reached;
 
     if (!reached) stopSpring();
-    if (arrived && !aboutScroll && !reducedMotion.matches && !document.fullscreenElement &&
+    if (arrived && !sectionScroll && !reducedMotion.matches && !document.fullscreenElement &&
         !document.querySelector('dialog[open]')) playSpring();
   }
 
-  function stopAboutScroll() {
-    if (!aboutScroll) return;
-    aboutScroll.kill();
-    aboutScroll = undefined;
+  function stopSectionScroll() {
+    if (!sectionScroll) return;
+    sectionScroll.kill();
+    sectionScroll = undefined;
     syncBoundary();
   }
 
   function resetMotion() {
     stopSpring();
-    stopAboutScroll();
+    stopSectionScroll();
     syncBoundary();
+  }
+
+  function scrollToSection(section, { margin, onProgress, onComplete, onCancel } = {}) {
+    resetMotion();
+    const start = scroller.scrollTop;
+    const offset = margin ?? (Number.parseFloat(window.getComputedStyle(section).scrollMarginTop) || 0);
+    const destination = Math.max(0, Math.min(scrollLimit(), start + section.getBoundingClientRect().top - offset));
+    const distance = Math.abs(destination - start);
+    const gsap = window.gsap;
+    if (distance < 1 || !gsap || reducedMotion.matches) {
+      window.scrollTo({ top: destination, behavior: 'instant' });
+      syncBoundary();
+      onComplete?.();
+      return;
+    }
+
+    const position = { top: start };
+    sectionScroll = gsap.to(position, {
+      top: destination,
+      duration: Math.max(.65, Math.min(1.2, Math.sqrt(distance) * .019)),
+      ease: 'power4.out',
+      onUpdate() {
+        window.scrollTo({ top: position.top, behavior: 'instant' });
+        onProgress?.(this.progress());
+      },
+      onComplete() {
+        sectionScroll = undefined;
+        syncBoundary();
+        onComplete?.();
+      },
+      onInterrupt: onCancel
+    });
   }
 
   syncBoundary();
@@ -87,21 +119,22 @@
   for (const event of ['pagehide', 'resize', 'popstate']) window.addEventListener(event, resetMotion);
   window.addEventListener('pageshow', event => {
     // Initial loading can finish during a scroll that the visitor already requested.
-    if (!event.persisted && aboutScroll) return;
+    if (!event.persisted && sectionScroll) return;
     resetMotion();
   });
   reducedMotion.addEventListener('change', resetMotion);
   window.addEventListener('wheel', event => {
-    stopAboutScroll();
+    stopSectionScroll();
     if (event.deltaY < 0) stopSpring();
   }, { capture: true, passive: true });
   for (const event of ['pointerdown', 'keydown']) {
     window.addEventListener(event, () => {
-      stopAboutScroll();
+      stopSectionScroll();
       stopSpring();
     }, { capture: true, passive: true });
   }
 
+  if (document.getElementById('full-portfolio')) window.PortfolioPageScroll = scrollToSection;
   if (!about || !aboutLink) return;
 
   about.tabIndex = -1;
@@ -111,31 +144,11 @@
         event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
 
     event.preventDefault();
-    resetMotion();
     if (window.location.hash !== aboutLink.hash) {
       window.history.pushState(window.history.state, '', aboutLink.hash);
     }
-
-    const start = scroller.scrollTop;
-    const margin = Number.parseFloat(window.getComputedStyle(about).scrollMarginTop) || 0;
-    const destination = Math.max(0, Math.min(scrollLimit(), start + about.getBoundingClientRect().top - margin));
-    if (Math.abs(destination - start) < 1) {
-      about.focus({ preventScroll: true });
-      return;
-    }
-
-    const distance = Math.abs(destination - start);
-    const position = { top: start };
-    aboutScroll = gsap.to(position, {
-      top: destination,
-      duration: Math.max(.65, Math.min(1.2, Math.sqrt(distance) * .019)),
-      ease: 'power4.out',
-      onUpdate() { window.scrollTo({ top: position.top, behavior: 'instant' }); },
-      onComplete() {
-        aboutScroll = undefined;
-        syncBoundary();
-        about.focus({ preventScroll: true });
-      }
+    scrollToSection(about, {
+      onComplete: () => about.focus({ preventScroll: true })
     });
   });
 })();
