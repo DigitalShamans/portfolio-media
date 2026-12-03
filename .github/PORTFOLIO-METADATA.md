@@ -20,7 +20,9 @@ The document is a JSON object with `schemaVersion` (integer `1`), `galleryId` (a
 | `contributors` | List of objects with `name` and an optional `role`. Use verified credits. |
 | `externalLinks` | List of objects with a `label` and an HTTP(S) `url`. |
 
-Cover selections, embeds, maps and personal presentation overrides remain controlled by their existing settings. Gallery membership is resolved from the ordered rows, including additional artwork within comparison groups.
+Cover selections, maps and personal presentation overrides use their existing settings. Gallery membership is resolved from the ordered rows, including additional artwork within comparison groups.
+
+Videos and viewers are configured in `galleries/<slug>/gallery-embeds.json`. Use `afterArtworkId` or `beforeArtworkId` to place an embed relative to an artwork in the gallery. The renderer also accepts filename anchors in older manifests.
 
 ## Artwork catalogue version 1
 
@@ -38,7 +40,7 @@ Each tile in `_data/portfolio.json` or `_data/personal_portfolio.json` has its o
 
 Recent Work banners use `bannerArtworkId` to reference the shared header artwork. The 400px header and any larger crops of the same design share a record, with the displayed preview listed first in `media`. Keep different header designs as distinct artworks.
 
-Published pages resolve images through the artwork UUID. When a file moves, update its `media` URL and keep its UUID. The tile's `cover` path and the banner's `folder` and `banner` fields provide image paths for local builds without generated asset data.
+Portfolio tiles and Recent Work banners resolve their published image URLs through the artwork UUID. When a file moves, update its `media` URL and keep its UUID. The tile's `cover` path and the banner's `folder` and `banner` fields provide image paths for local builds without generated asset data.
 
 ## Ownership and editing
 
@@ -46,9 +48,9 @@ Optional `fieldOrigins` maps field names to an object with `source` (`manual`, `
 
 The desktop editors operate on the online revision they read, merge unrelated newer field changes and report incompatible edits to the same field. Git commit history records previous values. The editing apps use the maintainer's existing Git sign-in for online saves. A save is confirmed when Git accepts the commit. Protected and unpublished metadata must stay outside the public catalogue.
 
-The websites serve the authoritative artwork JSON from their ordinary static deployment. The Assistant loads it in the background, shares pending requests and caches the result for the current page. Browser caches use the metadata revision on subsequent visits. Image selection, navigation and fullscreen viewing use the gallery manifest and existing media references.
+The websites serve the authoritative artwork JSON from their ordinary static deployment. The Assistant loads it in the background, shares pending requests and caches the result for the current page. Browser caches use the metadata revision on subsequent visits. Gallery image selection, navigation and fullscreen viewing use the filenames in `gallery.json`. The artwork IDs in those rows connect the displayed images to their public catalogue metadata.
 
-Assistant search requires the meaningful conditions to be supported by the same artwork or gallery result. Familiar request wording is ignored. A named exclusion such as an engine or theme needs a documented value in the field where that condition is recorded. Queries with ambiguous exclusions stay on the current page and ask for clearer wording.
+Assistant search requires the meaningful conditions to be supported by the same artwork or gallery result. Familiar request wording is ignored. If the first search finds no match, the Assistant can retry with limited spelling corrections. The corrected search still has to satisfy the same conditions. A named exclusion such as an engine or theme needs a documented value in the field where that condition is recorded. Queries with ambiguous exclusions stay on the current page and ask for clearer wording.
 
 ## Browser preview
 
