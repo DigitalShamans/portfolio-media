@@ -98,7 +98,8 @@ function mapBody() {
 
 function pageHtml(path, { embeds, assetVersions = {}, map = false, diagnostics = false, urls = routedUrls } = {}) {
   const { media, originals, preview } = urls;
-  const first = assetVersions.images?.['First.jpg'] ?? { preview: preview('First'), original: originals('First') };
+  const firstName = Object.keys(assetVersions.images ?? {})[0] ?? 'First.jpg';
+  const first = assetVersions.images?.[firstName] ?? { preview: preview('First'), original: originals('First') };
   const isLocked = path.endsWith(locked);
   const settings = isLocked ? '' : `data-gallery-webp-revision="q92-m6"
     data-gallery-originals-origin="${media}" data-gallery-originals-revision="${revision}"`;
@@ -111,13 +112,13 @@ function pageHtml(path, { embeds, assetVersions = {}, map = false, diagnostics =
     : `<div class="gallery-content"><header class="intro"><h1>Hard Bullet - Egypt</h1></header>
         <p id="gallery-status" hidden></p>
         <section class="gallery" data-grouped-image-scroll${embeds ? ' data-gallery-embeds="gallery-embeds.json"' : ''}>${(assetVersions.comparePreviewFormats ? formatFallback : responsiveFallback)
-          .replace('{{ first_image.name | escape }}', 'First.jpg')
+          .replace('{{ first_image.name | escape }}', firstName)
           .replace('{{ first_image.avif | relative_url | escape }}', first.avif ?? '')
           .replaceAll('{{ preview }}', first.preview.replaceAll('&', '&amp;'))
           .replace('{{ site.gallery_4k_media | escape }}', desktopQuery)
           .replace('{{ original | escape }}', first.original)
           .replaceAll('{{ gallery_page.gallery_title | escape }}', 'Hard Bullet - Egypt')}</section></div>
-        ${backToTop}${galleryViewer}${scripts(galleryLayout)}`;
+        ${backToTop}${galleryViewer}${scripts(galleryLayout).replace('{{ site.data.portfolio_metadata_versions.artworks }}', 'test')}`;
   return `<!doctype html><html data-gallery4k-media="${desktopQuery}" ${settings}>
     <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">${base}${diagnostics ? diagnosticsBootstrap() : ''}
     ${map ? '<link rel="stylesheet" href="/assets/site.css">' : ''}
@@ -173,7 +174,7 @@ async function startFixtureServer(t, serve, errors) {
 
 async function openPage(t, {
   route = gallery, width = 2800, height = 900, hasTouch = false, intercept, embeds, assetVersions,
-  map = false, diagnostics = false, reducedMotion, cacheImages = false, galleryEntries = manifest, pageHeaders,
+  map = false, diagnostics = false, reducedMotion, cacheImages = false, galleryEntries = manifest, pageHeaders, artworkRecords,
 } = {}) {
   if (map) route = mapRoute;
   // hasTouch alone also represents a desktop with a touchscreen. WebKit needs
@@ -195,8 +196,11 @@ async function openPage(t, {
       return request.fulfill({ headers: pageHeaders, contentType: 'text/html', body: pageHtml(route, { embeds, assetVersions, map, diagnostics, urls }) });
     }
     if (map && url.pathname === `${gallery}gallery-map.json`) return request.fulfill({ json: mapManifest });
-    if (url.pathname === `${gallery}gallery.json` || url.pathname === '/media/gallery.json') {
+    if (url.pathname === `${gallery}gallery.json` || url.pathname === `${route}gallery.json` || url.pathname === '/media/gallery.json') {
       return request.fulfill({ json: galleryEntries });
+    }
+    if (artworkRecords && url.pathname === '/artworks.json') {
+      return request.fulfill({ json: { schemaVersion: 1, artworks: artworkRecords } });
     }
     if (embeds && url.pathname === `${gallery}gallery-embeds.json`) return request.fulfill({ json: embeds });
     if (url.pathname.endsWith('.webp')) return request.fulfill({ headers: imageHeaders, contentType: 'image/webp', body: webp });
@@ -243,6 +247,22 @@ async function displayed(page, selector, source) {
     const image = document.querySelector(selector);
     return image?.complete && image.naturalWidth > 0 && image.currentSrc === source;
   }, { selector, source });
+}
+
+async function inspectArtwork(page, target, artworkId, filename, title) {
+  const panel = page.getByRole('complementary', { name: 'Artwork metadata' });
+  await target.hover();
+  await page.keyboard.down('Control');
+  await page.keyboard.down('Shift');
+  await panel.getByText(title, { exact: true }).waitFor({ state: 'visible' });
+  assert.deepEqual(await panel.locator('[data-inspector-identity] dd').allTextContents(), [filename, artworkId]);
+  return panel;
+}
+
+async function releaseInspector(page, panel) {
+  await page.keyboard.up('Shift');
+  await page.keyboard.up('Control');
+  await panel.waitFor({ state: 'hidden' });
 }
 
 async function assertViewerControlStyles(page) {
@@ -362,6 +382,82 @@ test('healthy 4K stays in 4K, and 1440p viewports go directly to WebP', async t 
       assert.deepEqual(errors, []);
     });
   }
+});
+
+test('inspector follows each true gallery comparison and closes without exiting fullscreen', async t => {
+  const primaryId = '647b0b10-3f21-4973-93ca-91cb298b9fa5';
+  const comparisonId = 'baf32eab-f45f-4052-9192-511c31896099';
+  const artworkRecords = { [primaryId]: { title: 'Primary artwork' }, [comparisonId]: { title: 'Comparison artwork' } };
+  const { page, errors } = await openPage(t, {
+    width: 1440, artworkRecords,
+    galleryEntries: [{ image: 'First.jpg', compare: 'First_Checker.jpg', artworkIds: [primaryId, comparisonId] }],
+  });
+  const shot = page.locator('.gallery .shot');
+  await displayed(page, '.shot-primary', preview('First'));
+  const primary = await inspectArtwork(page, shot, primaryId, 'First.jpg', 'Primary artwork');
+  await releaseInspector(page, primary);
+  await page.locator('.gallery').getByRole('button', { name: 'Show variant 2 of 2' }).press('Enter');
+  await displayed(page, '.shot-comparison.is-visible', preview('First_Checker'));
+  const comparison = await inspectArtwork(page, shot, comparisonId, 'First_Checker.jpg', 'Comparison artwork');
+  await releaseInspector(page, comparison);
+  await shot.press('Enter');
+  await page.waitForFunction(() => document.fullscreenElement?.id === 'viewer-frame');
+  await displayed(page, '#original', preview('First_Checker'));
+  const original = page.locator('#original');
+  const fullscreenComparison = await inspectArtwork(page, original, comparisonId, 'First_Checker.jpg', 'Comparison artwork');
+  await releaseInspector(page, fullscreenComparison);
+  await segment(page, 0).press('Enter');
+  await displayed(page, '#original', preview('First'));
+  const fullscreenPrimary = await inspectArtwork(page, original, primaryId, 'First.jpg', 'Primary artwork');
+  await fullscreenPrimary.getByRole('button', { name: 'Keep open' }).click();
+  await page.keyboard.up('Shift');
+  await page.keyboard.up('Control');
+  await fullscreenPrimary.getByRole('button', { name: 'Close', exact: true }).click();
+  await fullscreenPrimary.waitFor({ state: 'hidden' });
+  assert.equal(await page.locator('#viewer').evaluate(viewer => viewer.open), true);
+  assert.equal(await page.evaluate(() => document.fullscreenElement?.id), 'viewer-frame');
+  assert.deepEqual(errors, []);
+});
+
+test('Sniper Elite 4 inspector keeps the artwork UUID when its delivery format changes', async t => {
+  const route = '/galleries/sniper-elite-4/';
+  const { items } = JSON.parse(read(`${route.slice(1)}gallery.json`));
+  const entry = items.find(row => row.artworkIds?.length === 1 && !row.compare && !row.additionalImages);
+  assert.ok(entry, 'Sniper Elite 4 has an artwork with interchangeable delivery formats');
+  const [id] = entry.artworkIds;
+  const name = entry.image.slice(0, entry.image.lastIndexOf('.'));
+  const directory = portfolio + route + '1440p/' + name;
+  const formats = { WebP: directory + '.webp', JPG: directory + '.jpg', AVIF: directory + '.avif' };
+  const title = 'The same Sniper Elite 4 artwork';
+  const { page, errors } = await openPage(t, {
+    route, width: 1440, galleryEntries: [entry], artworkRecords: { [id]: { title } },
+    assetVersions: { comparePreviewFormats: true, images: { [entry.image]: {
+      preview: formats.WebP, avif: formats.AVIF, jpeg: formats.JPG, original: originals(name),
+    }}},
+  });
+  const controls = page.locator('.gallery').getByRole('group', { name: 'Preview format' });
+  await controls.waitFor({ state: 'visible' });
+  const available = await controls.getByRole('button').allTextContents();
+  assert.ok(available.includes('WebP') && available.includes('JPG'));
+  if (!available.includes('AVIF')) t.diagnostic('Native AVIF decoding is unavailable in this browser.');
+  const shot = page.locator('.gallery .shot');
+  for (const [index, format] of available.entries()) {
+    await controls.getByRole('button', { name: `Show ${format}` }).press('Enter');
+    await displayed(page, index === 0 ? '.shot-primary' : '.shot-comparison.is-visible', formats[format]);
+    await releaseInspector(page, await inspectArtwork(page, shot, id, entry.image, title));
+  }
+  await shot.press('Enter');
+  await page.waitForFunction(() => document.fullscreenElement?.id === 'viewer-frame');
+  const viewer = page.locator('#viewer');
+  const original = viewer.locator('#original');
+  for (const format of [...available].reverse()) {
+    await viewer.getByRole('button', { name: `Show ${format}` }).press('Enter');
+    await displayed(page, '#original', formats[format]);
+    await releaseInspector(page, await inspectArtwork(page, original, id, entry.image, title));
+  }
+  assert.equal(await shot.count(), 1);
+  assert.equal(await page.evaluate(() => document.fullscreenElement?.id), 'viewer-frame');
+  assert.deepEqual(errors, []);
 });
 
 test('AVIF and WebP share one shot and stay comparable in fullscreen when supported', async t => {
