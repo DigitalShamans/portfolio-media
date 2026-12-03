@@ -768,6 +768,11 @@
       searchStatus.textContent = '';
       const header = document.querySelector('.portfolio-page > .site-header');
       const margin = (header?.getBoundingClientRect().height ?? 0) + 10;
+      if (voice === 'personal') {
+        // Give the grid room to meet the header when its rows end inside the viewport.
+        fullPortfolio.style.minBlockSize = `calc(100vh - ${margin}px)`;
+        fullPortfolio.style.minBlockSize = `calc(100dvh - ${margin}px)`;
+      }
       const lift = Math.min(42, Math.max(0, dock.getBoundingClientRect().top - 12));
       const stopLift = () => dock.style.removeProperty('translate');
       const finish = () => {
