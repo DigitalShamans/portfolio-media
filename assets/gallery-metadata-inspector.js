@@ -4,6 +4,7 @@ export function enableGalleryMetadataInspector({ catalogueUrl, stylesheetUrl, on
   let catalogue;
   let selection;
   let pinned = false;
+  const noteFields = new Set(['notes', 'publicNotes', 'privateNotes']);
 
   const stylesReady = stylesheetUrl ? new Promise(resolve => {
     const stylesheet = document.createElement('link');
@@ -86,11 +87,24 @@ export function enableGalleryMetadataInspector({ catalogueUrl, stylesheetUrl, on
     return Array.isArray(values) ? values.map(text).filter(Boolean).join(', ') : text(values);
   }
 
+  function platforms(artwork) {
+    const evidence = artwork.platformEvidence;
+    const migrated = evidence && typeof evidence === 'object' && !Array.isArray(evidence);
+    const values = [artwork.platforms, migrated ? [] : artwork.workPlatforms].flat().map(text).filter(Boolean);
+    const seen = new Set();
+    return values.filter(value => {
+      const key = value.toLowerCase();
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    }).join(', ');
+  }
+
   function fieldLabel(field) {
     if (field === 'url') return 'URL';
-    if (field === 'platforms') return 'Release platforms';
+    if (field === 'workPlatforms') return 'Platforms (legacy source)';
     if (field === 'externalLinks') return 'Project links';
-    if (field === 'media') return 'Image files';
+    if (field === 'media') return 'Image Versions';
     return field.replace(/([a-z])([A-Z])/g, '$1 $2').replace(/^./, letter => letter.toUpperCase());
   }
 
@@ -126,34 +140,39 @@ export function enableGalleryMetadataInspector({ catalogueUrl, stylesheetUrl, on
       [text(link?.label) || `Link ${index + 1}`, text(link?.url)]) : [];
     const media = Array.isArray(artwork.media) ? artwork.media.map((file, index) =>
       [fieldLabel(text(file?.role)) || `File ${index + 1}`, text(file?.url)]) : [];
-    const sources = Object.entries(artwork.fieldOrigins ?? {}).map(([field, value]) => [fieldLabel(field), valueText(value)]);
-    const proposals = Object.entries(artwork.proposals ?? {}).map(([field, value]) => [fieldLabel(field), valueText(value)]);
+    const sources = Object.entries(artwork.fieldOrigins ?? {}).filter(([field]) => !noteFields.has(field))
+      .map(([field, value]) => [fieldLabel(field), valueText(value)]);
+    const proposals = Object.entries(artwork.proposals ?? {}).filter(([field]) => !noteFields.has(field))
+      .map(([field, value]) => [fieldLabel(field), valueText(value)]);
+    const platformEvidence = Object.entries(artwork.platformEvidence ?? {}).map(([field, value]) =>
+      [fieldLabel(field), valueText(value)]);
 
     showFields(record, [
       ['Title', text(artwork.title)],
       ['Project', text(artwork.project)],
       ['Engine', terms(artwork.engine)],
-      ['Release platforms', terms(artwork.platforms)],
-      ['Work platforms', terms(artwork.workPlatforms)],
+      ['Platforms', platforms(artwork)],
       ['Art style', terms(artwork.artStyle)],
       ['Description', text(artwork.description)],
       ['Caption', text(artwork.caption)],
-      ['Notes', text(artwork.notes)],
       ['Themes', terms(artwork.themes)],
       ['Tags', terms(artwork.tags)],
+      ['Responsibilities', terms(artwork.responsibilities)],
       ['Contributors', contributors],
       ['Project links', details(links, 'link', 'links')],
       ['Width', pixels(artwork.width)],
       ['Height', pixels(artwork.height)],
-      ['Image files', details(media)],
-      ...Object.entries(artwork).filter(([field]) => ![
-        'title', 'project', 'engine', 'platforms', 'workPlatforms', 'artStyle', 'description', 'caption', 'notes',
-        'themes', 'tags', 'contributors', 'externalLinks', 'width', 'height', 'media', 'fieldOrigins', 'proposals',
+      ['Image Versions', details(media)],
+      ...Object.entries(artwork).filter(([field]) => !noteFields.has(field) && ![
+        'title', 'project', 'engine', 'platforms', 'workPlatforms', 'artStyle', 'description', 'caption',
+        'themes', 'tags', 'responsibilities', 'contributors', 'externalLinks', 'width', 'height', 'media',
+        'fieldOrigins', 'proposals', 'platformEvidence',
       ].includes(field)).map(([field, value]) => [fieldLabel(field), valueText(value)]),
     ]);
     showFields(bookkeeping, [
       ['Metadata sources', details(sources)],
       ['Proposed changes', details(proposals, 'field', 'fields')],
+      ...(platformEvidence.length ? [['Platform evidence', details(platformEvidence)]] : []),
     ]);
     technical.hidden = false;
   }

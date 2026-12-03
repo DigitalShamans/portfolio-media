@@ -95,8 +95,7 @@ class PublicMetadataMigrationTest(unittest.TestCase):
                 'caption': {'value': 'Public caption proposal', 'source': 'record'},
                 'project': {'value': 'Verified project', 'source': 'record'},
                 'engine': {'value': 'Unreal Engine 4', 'source': 'record'},
-                'platforms': {'value': ['Oculus VR'], 'source': 'record'},
-                'workPlatforms': {'value': ['Oculus VR'], 'source': 'record'},
+                'platforms': {'value': ['Oculus VR', 'Windows'], 'source': 'record'},
                 'artStyle': {'value': 'Stylised', 'source': 'visual'},
             }},
         })
@@ -120,8 +119,8 @@ class PublicMetadataMigrationTest(unittest.TestCase):
         self.assertEqual(record['proposals']['caption']['value'], 'Public caption proposal')
         self.assertEqual(record['project'], 'Verified project')
         self.assertEqual(record['engine'], 'Unreal Engine 4')
-        self.assertEqual(record['platforms'], ['Oculus VR'])
-        self.assertEqual(record['workPlatforms'], ['Oculus VR'])
+        self.assertEqual(record['platforms'], ['Oculus VR', 'Windows'])
+        self.assertNotIn('workPlatforms', record)
         self.assertEqual(record['artStyle'], 'Stylised')
         self.assertEqual(record['proposals']['title']['value'], 'Proposed title')
         self.assertEqual(record['proposals']['tags']['value'], ['Proposed label'])
@@ -144,6 +143,15 @@ class PublicMetadataMigrationTest(unittest.TestCase):
         self.assertIn('not eligible for public enrichment: responsibilities', result.stderr)
         self.assertFalse((self.root / 'artworks.json').exists())
         self.assertIsInstance(self.read_json('galleries/one/gallery.json'), list)
+
+        reviewed = self.write_json('review.json', {'artworks': {ARTWORK_ID: {
+            'notes': {'value': 'Retired fixture note', 'source': 'record'},
+        }}})
+        result = self.run_migration('--write', '--reviewed', str(reviewed))
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('not eligible for public enrichment: notes', result.stderr)
+        self.assertFalse((self.root / 'artworks.json').exists())
+
         self.write_json('_data/public-gallery-originals.json', {'galleries': {}})
         result = self.run_migration('--write')
         self.assertNotEqual(result.returncode, 0)

@@ -26,9 +26,11 @@ Cover selections, embeds, maps and personal presentation overrides remain contro
 
 The catalogue is `{ "schemaVersion": 1, "artworks": { "<uuid>": { ... } } }`. The UUID map key is the permanent identity. A gallery row may reference this identity from several galleries. A replacement image, alternate size or renamed file can keep the same UUID. File hashes identify concrete bytes for delivery and validation.
 
-Artwork records support `title`, `description`, `caption`, `notes`, `project`, `engine`, `platforms`, `workPlatforms`, `artStyle`, `themes`, `tags`, `contributors`, `externalLinks`, `width`, `height` and `media`. `media` holds `{ "role": "original" | "preview", "url": "…" }` references to approved public assets. The other artwork facts follow the UUID across galleries. `project`, `engine` and `artStyle` are text. `platforms` lists the project's documented release platforms and `workPlatforms` lists targets verified for the work. Use artwork-specific evidence when adding facts to an existing record. Tags describe subjects and visual details such as Snow or Conifer Trees.
+Artwork records support `title`, `description`, `caption`, `project`, `engine`, `platforms`, `artStyle`, `themes`, `tags`, `responsibilities`, `contributors`, `externalLinks`, `width`, `height` and `media`. `media` holds `{ "role": "original" | "preview", "url": "…" }` references to approved public image versions. Artwork facts follow the UUID across galleries. `project`, `engine` and `artStyle` are text. `platforms` is one list of documented platforms associated with the work. Technical `platformEvidence` preserves the known release and work roles and their source records so a specific Assistant query can use supported evidence. Legacy artwork `workPlatforms` data is read for compatibility. Gallery metadata uses its own schema.
 
-Use the description to explain the work, the caption as a short label for display, and notes for approved public context. Private notes, archive paths and protected-only identities belong behind their existing access controls. Existing artwork-specific text for a particular portfolio voice can remain in its authored commentary. A gallery has separate context that can support a gallery search result.
+`responsibilities` is an authored list of contributions to the specific artwork, such as Environment art, Lighting or Set dressing. `contributors` lists people or studios and may include their roles. Tags describe subjects and visual details such as Snow or Conifer Trees.
+
+Use the description to explain the work and the caption as a short label for display. The **Notes** field belongs to the local Artwork Manager catalogue. Archive paths and protected-only identities belong behind their existing access controls. Existing artwork-specific text for a particular portfolio voice can remain in its authored commentary. A gallery has separate context that can support a gallery search result.
 
 ## Portfolio tiles and gallery headers
 
@@ -50,6 +52,6 @@ Assistant search requires the meaningful conditions to be supported by the same 
 
 ## Browser preview
 
-On a public gallery, hold **Ctrl + Shift** and hover over an image to preview its public catalogue record. Empty artwork fields show **Not set**. Expand **Image files** for artwork URLs and **Technical metadata** for sources and proposed changes. The inspector follows the visible comparison image and works in fullscreen. Choose **Keep open** before releasing the keys to select or copy text. **Close** dismisses the card.
+On a public gallery, hold **Ctrl + Shift** and hover over an image to preview its public catalogue record. Empty artwork fields show **Not set**. Expand **Image Versions** for artwork URLs and **Technical metadata** for sources and proposed changes. The inspector follows the visible comparison image and works in fullscreen. Choose **Keep open** before releasing the keys to select or copy text. **Close** dismisses the card.
 
 The [public metadata migration command](scripts/metadata/README.md) previews additions and reviewed enrichment before applying them to a checkout.
