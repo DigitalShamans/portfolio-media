@@ -76,18 +76,23 @@ class PublicationCleanupTests(unittest.TestCase):
         self.assertFalse((self.gallery / 'Omitted.jpg').exists())
         self.assertTrue((self.gallery / '1440p' / 'Final.webp').exists())
 
-    def test_preview_format_comparison_retains_only_selected_avif_and_webp(self):
+    def test_preview_format_comparison_retains_only_selected_formats(self):
         self.media_config.write_text(json.dumps({'revision': 'a' * 40}), encoding='utf-8')
         (self.gallery / 'gallery.json').write_text(json.dumps({
             'schemaVersion': 1, 'comparePreviewFormats': True, 'items': [{'image': 'Final.jpg'}],
         }), encoding='utf-8')
         selected = self.image('1440p/Final.avif')
+        comparison_jpg = self.image('1440p/Final.jpg')
         omitted = self.image('1440p/Omitted.avif')
+        omitted_jpg = self.image('1440p/Omitted.jpg')
         result = self.run_cleanup()
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertTrue(selected.exists())
+        self.assertTrue(comparison_jpg.exists())
         self.assertTrue((self.gallery / '1440p' / 'Final.webp').exists())
         self.assertFalse(omitted.exists())
+        self.assertFalse(omitted_jpg.exists())
+        self.assertFalse((self.gallery / 'Final.jpg').exists())
 
     def test_activated_delivery_excludes_originals_and_preserves_previews_and_public_images(self):
         self.media_config.write_text(json.dumps({'revision': 'a' * 40}), encoding='utf-8')

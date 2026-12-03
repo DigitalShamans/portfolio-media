@@ -432,6 +432,55 @@ for (const missing of ['decoder', 'image']) {
   });
 }
 
+for (const avifState of ['available', 'unsupported', 'damaged']) {
+  test(`JPG stays selectable on the same artwork with AVIF ${avifState}`, async t => {
+    const firstAvif = portfolio + gallery + '1440p/First.avif';
+    const firstJpg = portfolio + gallery + '1440p/First.jpg';
+    const firstWebp = preview('First');
+    const { page, requests, errors } = await openPage(t, {
+      galleryEntries: [{ image: 'First.jpg', artworkIds: ['e9b5334d-766a-4f2e-9166-789d043cccbb'] }],
+      assetVersions: {
+        comparePreviewFormats: true,
+        images: { 'First.jpg': { preview: firstWebp, avif: firstAvif, jpeg: firstJpg, original: originals('First') } },
+      },
+      pageHeaders: avifState === 'unsupported' ? { 'Content-Security-Policy': "img-src 'self'" } : undefined,
+      intercept(request, url) {
+        if (avifState !== 'damaged' || url.href !== firstAvif) return false;
+        request.fulfill({ contentType: 'image/avif', body: 'Damaged AVIF fixture' });
+        return true;
+      }
+    });
+    const avifAvailable = avifState === 'available' && await page.evaluate(async url => {
+      const image = new Image();
+      image.src = url;
+      return image.decode().then(() => true, () => false);
+    }, firstAvif);
+    await displayed(page, '.shot-primary', avifAvailable ? firstAvif : firstWebp);
+    const controls = page.locator('.gallery').getByRole('group', { name: 'Preview format' });
+    assert.deepEqual(await controls.getByRole('button').allTextContents(),
+      avifAvailable ? ['AVIF', 'WebP', 'JPG'] : ['WebP', 'JPG']);
+    assert.equal(requests.includes(firstJpg), false);
+    await controls.getByRole('button', { name: 'Show JPG' }).press('Enter');
+    await displayed(page, '.shot-comparison.is-visible', firstJpg);
+
+    const shot = page.locator('.gallery .shot');
+    assert.equal(await shot.count(), 1);
+    await shot.click({ position: { x: 30, y: 30 } });
+    await displayed(page, '#original', firstJpg);
+    const viewer = page.locator('#viewer');
+    await viewer.getByRole('button', { name: 'Show WebP' }).press('Enter');
+    await displayed(page, '#original', firstWebp);
+    if (avifAvailable) {
+      await viewer.getByRole('button', { name: 'Show AVIF' }).press('Enter');
+      await displayed(page, '#original', firstAvif);
+    }
+    await viewer.getByRole('button', { name: 'Show JPG' }).press('Enter');
+    await displayed(page, '#original', firstJpg);
+    assert.equal(requests.includes(originals('First')), false);
+    assert.deepEqual(errors, []);
+  });
+}
+
 test('gallery comparisons preload for the visible image and its next neighbor', async t => {
   const galleryEntries = [
     manifest[0],

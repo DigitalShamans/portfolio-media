@@ -110,6 +110,9 @@ def main():
                     paths = (original, preview)
                 if compare_formats:
                     paths += (preview.with_suffix('.avif'),)
+                    jpeg = preview.with_suffix('.jpg')
+                    if jpeg.is_file():
+                        paths += (jpeg,)
                 for path in paths:
                     path = path.resolve(strict=True)
                     if not path.is_relative_to(site) or not path.is_file():
