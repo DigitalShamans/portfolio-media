@@ -267,6 +267,7 @@ test('exclusions require a documented alternative on the same facet and reject a
 test('GO reports unsupported conditions and navigates to the matching portfolio with supporting evidence', async () => {
   for (const prefix of ['', '/artur']) {
     const navigation = [];
+    const recordedDestinations = [];
     const searchInput = {};
     const searchStatus = {};
     let submit;
@@ -280,7 +281,8 @@ test('GO reports unsupported conditions and navigates to the matching portfolio 
       searchInput, searchStatus, searchRequest: 0, URL, URLSearchParams, isCurrent: () => false,
       searchForm: { addEventListener(_type, handler) { submit = handler; } },
       loadSearchIndex: async () => [candidate('unity-work', 'Unity'), candidate('asura-work', 'Asura')],
-      location: { pathname: `${prefix}/`, href: `${origin}${prefix}/`, assign: href => navigation.push(new URL(href)) },
+      location: { origin, search: '', pathname: `${prefix}/`, href: `${origin}${prefix}/`, assign: href => navigation.push(new URL(href)) },
+      rememberCrossPageArrival: url => recordedDestinations.push(url.href),
     });
     const go = query => { searchInput.value = query; return submit({ preventDefault() {} }); };
     await go('Show me VR work using Unity with dinosaurs');
@@ -291,6 +293,7 @@ test('GO reports unsupported conditions and navigates to the matching portfolio 
     const valid = 'Show me VR work without Unity';
     await go(valid);
     assert.equal(navigation[0].pathname, `${prefix}/galleries/asura-work/`);
+    assert.deepEqual(recordedDestinations, [navigation[0].href]);
     const selection = new URLSearchParams(navigation[0].hash.slice(1));
     assert.equal(selection.get('show-work'), '1');
     assert.equal(selection.get('query'), valid);

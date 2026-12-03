@@ -39,6 +39,8 @@
         {% if site.data.portfolio_metadata_versions.artworks %}
           data-artworks="{{ '/artworks.json' | relative_url }}?v={{ site.data.portfolio_metadata_versions.artworks | escape }}"
         {% endif %}>
+        <button class="gallery-commentary__arrow-back gallery-commentary__location-back" type="button"
+          aria-label="Back to previous portfolio location" title="Back to previous portfolio location" hidden></button>
         <label for="gallery-commentary-search">Show me:</label>
         <input id="gallery-commentary-search" class="gallery-commentary__search-input" type="search"
           placeholder="Project or topic" enterkeyhint="search" autocomplete="off" maxlength="120">
@@ -47,16 +49,19 @@
       <p class="gallery-commentary__search-status" role="status"></p>
       {% if opening and opening.title == nil %}{{ invitation }}{% endif %}
       <div class="gallery-commentary__body">
-        <p class="gallery-commentary__subject"></p>
+        <div class="gallery-commentary__subject-row">
+          <p class="gallery-commentary__subject"></p>
+          <div class="gallery-commentary__note-actions">
+            {% if show_dialogue %}
+              <button class="gallery-commentary__restart" type="button" hidden>Start over</button>
+            {% endif %}
+            <button class="gallery-commentary__search-back" type="button" aria-label="Back to page notes" hidden>Page notes</button>
+          </div>
+        </div>
         <p class="gallery-commentary__note" tabindex="-1"></p>
         <div class="gallery-commentary__questions" hidden></div>
         <div class="gallery-commentary__actions">
           <button class="gallery-commentary__explore" type="button">{% if show_dialogue %}Ask about the work{% else %}Explore questions{% endif %}</button>
-          {% if show_dialogue %}
-            <button class="gallery-commentary__back" type="button" hidden>Back</button>
-            <button class="gallery-commentary__restart" type="button" hidden>Start over</button>
-          {% endif %}
-          <button class="gallery-commentary__search-back" type="button" hidden>Back to page notes</button>
         </div>
       </div>
     </section>
