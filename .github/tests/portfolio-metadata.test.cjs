@@ -306,7 +306,7 @@ test('exclusions require a documented alternative on the same facet and reject a
   assert.equal(match(sciFiQuery, [mixed, noClassification, onlyStyle, sciFi]).entry, sciFi);
 });
 
-test('GO reports unsupported conditions and navigates to the matching portfolio with supporting evidence', async () => {
+test('GO opens a curated gallery for a miss and preserves searches with supporting evidence', async () => {
   for (const prefix of ['', '/artur']) {
     const navigation = [];
     const recordedDestinations = [];
@@ -314,6 +314,7 @@ test('GO reports unsupported conditions and navigates to the matching portfolio 
     const searchStatus = {};
     let submit;
     const candidate = (key, engine) => ({ key, title: key, url: `${prefix}/galleries/${key}/`, context: { note: 'Authored work' },
+      manifest: `/galleries/${key}/gallery.json`,
       metadataFields: [{ label: 'Engine', value: engine }, { label: 'Platforms', value: 'PC VR' },
         { label: 'Tags', value: 'Dungeon' }] });
     runInNewContext([
@@ -322,6 +323,7 @@ test('GO reports unsupported conditions and navigates to the matching portfolio 
       commentaryScript.slice(commentaryScript.indexOf("    searchForm.addEventListener('submit'"), commentaryScript.indexOf("    searchInput.addEventListener('input'")),
     ].join('\n'), {
       searchInput, searchStatus, searchRequest: 0, URL, URLSearchParams, isCurrent: () => false,
+      fallbackGalleries: { 'unity-work': artworkId },
       searchForm: { addEventListener(_type, handler) { submit = handler; } },
       loadSearchIndex: async () => [candidate('unity-work', 'Unity'), candidate('asura-work', 'Asura')],
       location: { origin, search: '', pathname: `${prefix}/`, href: `${origin}${prefix}/`, assign: href => navigation.push(new URL(href)) },
@@ -329,15 +331,17 @@ test('GO reports unsupported conditions and navigates to the matching portfolio 
     });
     const go = query => { searchInput.value = query; return submit({ preventDefault() {} }); };
     await go('Show me VR work using Unity with dinosaurs');
-    assert.match(searchStatus.textContent, /No documented match/);
+    assert.equal(navigation[0].pathname, `${prefix}/galleries/unity-work/`);
+    assert.equal(navigation[0].hash, '#show-work=1');
+    assert.deepEqual(recordedDestinations, [navigation[0].href]);
     await go('Show me VR work without Unity or Asura');
     assert.match(searchStatus.textContent, /state each exclusion separately/);
-    assert.deepEqual(navigation, []);
+    assert.equal(navigation.length, 1);
     const valid = 'Show me VR work without Unity';
     await go(valid);
-    assert.equal(navigation[0].pathname, `${prefix}/galleries/asura-work/`);
-    assert.deepEqual(recordedDestinations, [navigation[0].href]);
-    const selection = new URLSearchParams(navigation[0].hash.slice(1));
+    assert.equal(navigation[1].pathname, `${prefix}/galleries/asura-work/`);
+    assert.deepEqual(recordedDestinations, navigation.map(url => url.href));
+    const selection = new URLSearchParams(navigation[1].hash.slice(1));
     assert.equal(selection.get('show-work'), '1');
     assert.equal(selection.get('query'), valid);
     assert.equal(selection.get('evidence'), 'Engine');
@@ -345,8 +349,8 @@ test('GO reports unsupported conditions and navigates to the matching portfolio 
 
     const typo = 'Show me dangoen without Unity';
     await go(typo);
-    assert.equal(navigation[1].pathname, `${prefix}/galleries/asura-work/`);
-    const corrected = new URLSearchParams(navigation[1].hash.slice(1));
+    assert.equal(navigation[2].pathname, `${prefix}/galleries/asura-work/`);
+    const corrected = new URLSearchParams(navigation[2].hash.slice(1));
     assert.equal(corrected.get('query'), typo);
     assert.equal(corrected.get('spelling'), 'dangoen:dungeon');
     assert.equal(corrected.get('evidence'), 'Engine');

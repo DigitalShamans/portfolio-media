@@ -17,6 +17,7 @@
   const questions = panelBody.querySelector('.gallery-commentary__questions');
   const explore = panel.querySelector('.gallery-commentary__explore');
   const searchForm = panel.querySelector('.gallery-commentary__search');
+  const fallbackGalleries = JSON.parse(searchForm.dataset.fallbackGalleries ?? '{}');
   const locationBack = searchForm.querySelector('.gallery-commentary__location-back');
   const searchInput = panel.querySelector('.gallery-commentary__search-input');
   const searchStatus = panel.querySelector('.gallery-commentary__search-status');
@@ -813,6 +814,16 @@
       direct && (entry.reference ? `Artwork metadata — ${direct}` : direct)].filter(Boolean).join('\n');
   }
 
+  function chooseFallbackGallery(topics, selection, currentPath) {
+    const galleries = topics.filter(topic => topic.manifest && Object.hasOwn(selection, topic.key));
+    const elsewhere = galleries.filter(topic => topic.url !== currentPath);
+    const available = elsewhere.length ? elsewhere : galleries;
+    const indexed = available.filter(topic =>
+      topic.artworks?.some(artwork => artwork.reference === selection[topic.key]));
+    const choices = indexed.length ? indexed : available;
+    return choices[Math.floor(Math.random() * choices.length)];
+  }
+
   function loadTopics() {
     if (metadata) return metadata.loadTopics(searchForm.dataset.topics, voice);
     topicCatalogue ??= fetch(searchForm.dataset.topics).then(response => {
@@ -1084,17 +1095,19 @@
           candidates.push({ ...artwork, url: topic.url, parent: topic.context });
         }
       }
-      const match = findTopic(conditions, candidates, isCurrent);
-      if (!match) {
-        searchStatus.textContent = 'No documented match satisfies all of those conditions.';
+      const result = findTopic(conditions, candidates, isCurrent);
+      const fallback = result ? undefined : chooseFallbackGallery(topics, fallbackGalleries, location.pathname);
+      if (!result && !fallback) {
+        searchStatus.textContent = 'Could not load gallery suggestions. Try again.';
         return;
       }
+      const match = result ?? searchTopic(fallback);
       const { entry, reply } = match;
       const url = new URL(entry.url, location.href);
       const selection = new URLSearchParams({ 'show-work': '1' });
       if (entry.reference) selection.set('artwork', entry.reference);
       if (reply) selection.set('answer', reply.id);
-      if (entry.catalogueArtwork || entry.metadataFields?.length || match.corrections?.size) selection.set('query', query);
+      if (result && (entry.catalogueArtwork || entry.metadataFields?.length || match.corrections?.size)) selection.set('query', query);
       for (const [from, to] of match.corrections ?? []) selection.append('spelling', `${from}:${to}`);
       for (const field of new Set(match.supportingFields)) selection.append('evidence', field);
       url.hash = selection.toString();
@@ -1106,7 +1119,7 @@
       if (location.hash !== url.hash || (!entry.reference && window.scrollY > 1)) {
         pushHistoryLocation(url.href, { destination: 'search' }, captureHistorySource());
       }
-      showMatch(match, query, true);
+      showMatch(match, result ? query : undefined, true);
     });
     searchInput.addEventListener('input', () => {
       searchRequest++;
