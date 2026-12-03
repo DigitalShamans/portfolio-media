@@ -375,7 +375,7 @@
     });
     const explicitWorkTarget = workTargetPhrase.test(request);
     const platformScope = releasePlatformPhrase.test(request) ? 'Platforms'
-      : explicitWorkTarget || /\b(?:work|artworks?|environments?)\b/i.test(request) ? 'Work platforms' : undefined;
+      : explicitWorkTarget || /\b(?:work|environments?)\b/i.test(request) ? 'Work platforms' : undefined;
     return { words, exclusions, platformScope, explicitWorkTarget, ambiguousExclusion: exclusions.some(clause => !clause.length) ||
       (exclusions.length > 0 && !words.length) };
   }

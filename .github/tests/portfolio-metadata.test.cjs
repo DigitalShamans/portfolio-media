@@ -378,6 +378,9 @@ test('artwork platform projection merges legacy fields and keeps only current ca
   const generic = project({ platforms: ['Cloud Deck 9'] });
   assert.ok(findTopic('Cloud Deck 9', [generic], () => false));
   assert.equal(findTopic('Show me artwork released on Cloud Deck 9', [generic], () => false), undefined);
+  const genericPico = project({ platforms: ['PICO 4'] });
+  assert.equal(findTopic('Show me artwork PICO 4', [genericPico, migrated], () => false).entry, genericPico);
+  assert.equal(findTopic('Show me artwork targeting PICO 4', [genericPico, migrated], () => false).entry, migrated);
 });
 
 test('standalone artwork evidence requires a current work role and displays one Platforms field', () => {
