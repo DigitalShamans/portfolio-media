@@ -19,8 +19,21 @@ const comparisonId = 'baf32eab-f45f-4052-9192-511c31896099';
 const catalogue = {
   schemaVersion: 1,
   artworks: {
-    [primaryId]: { title: 'Primary artwork', tags: ['landscape'] },
-    [comparisonId]: { title: 'Comparison artwork', description: '<b>Read as text</b>', width: 96, height: 64 },
+    [primaryId]: { title: 'Primary artwork', description: '', themes: [], tags: ['Landscape'], width: 96 },
+    [comparisonId]: {
+      title: 'Comparison artwork',
+      description: '<b>Read as text</b>',
+      width: 96,
+      height: 64,
+      artStyle: 'Painterly',
+      themes: ['Winter', 'Coastal settlement'],
+      tags: ['Snow', 'Cabin'],
+      contributors: [{ name: 'Mara Voss', role: 'Concept artist' }, { name: 'Quinn Shore' }],
+      externalLinks: [{ label: 'Catalogue source', url: 'https://records.example.test/gallery' }],
+      media: [{ role: 'original', url: 'https://assets.example.test/source.tif' }],
+      fieldOrigins: { title: { source: 'record', reference: 'https://archive.example.test/provenance' } },
+      proposals: { description: { source: 'visual', value: 'Unconfirmed draft description' } },
+    },
   },
 };
 
@@ -122,16 +135,39 @@ async function openGallery(t) {
 async function assertRecord(panel, id, filename) {
   const expected = catalogue.artworks[id];
   await panel.waitFor({ state: 'visible' });
-  const identity = panel.locator('[data-inspector-identity]');
-  await identity.getByText(expected.title, { exact: true }).waitFor({ state: 'visible' });
-  const details = await identity.textContent();
-  assert.ok(details.includes(id), 'shows the selected artwork UUID');
-  assert.ok(details.includes(filename), 'shows the selected rendition filename');
-  if (expected.description) assert.ok(details.includes(expected.description));
-
   const record = panel.locator('[data-inspector-record]');
-  assert.deepEqual(JSON.parse(await record.textContent()), expected);
-  assert.equal(await record.locator('b').count(), 0, 'metadata is displayed as text');
+  const title = record.locator('[data-inspector-title]');
+  await record.getByText(expected.title, { exact: true }).waitFor({ state: 'visible' });
+  assert.equal(await title.textContent(), expected.title);
+  const identity = panel.locator('[data-inspector-identity]');
+  assert.deepEqual(await identity.locator('dd').allTextContents(), [filename, id]);
+
+  const description = record.locator('[data-inspector-description]');
+  if (expected.description) {
+    assert.ok(await description.isVisible());
+    assert.equal(await description.textContent(), expected.description);
+    assert.equal(await description.locator('b').count(), 0, 'metadata is displayed as text');
+  } else {
+    assert.equal(await description.isVisible(), false, 'a missing description takes up no space');
+  }
+
+  const fields = record.locator('[data-inspector-fields]');
+  const labels = await fields.locator('dt').allTextContents();
+  const values = await fields.locator('dd').allTextContents();
+  const metadata = Object.fromEntries(labels.map((label, index) => [label, values[index]]));
+  if (id === comparisonId) {
+    assert.deepEqual(labels, ['Dimensions', 'Style', 'Themes', 'Tags', 'Contributors']);
+    assert.match(metadata.Dimensions, /^96\s*×\s*64(?:\s*px)?$/);
+    assert.equal(metadata.Style, 'Painterly');
+    assert.equal(metadata.Themes, 'Winter, Coastal settlement');
+    assert.equal(metadata.Tags, 'Snow, Cabin');
+    assert.match(metadata.Contributors, /Mara Voss.+Concept artist.+Quinn Shore/s);
+  } else {
+    assert.deepEqual(metadata, { Width: '96 px', Tags: 'Landscape' }, 'only available fields are shown');
+  }
+
+  assert.equal(await panel.locator('pre').count(), 0, 'there is no raw JSON view');
+  assert.doesNotMatch(await panel.innerText(), /fieldOrigins|proposals|https:\/\/|Unconfirmed draft description/);
 }
 
 test('ordinary gallery hover leaves metadata hidden and normal clicks retain their action', async t => {

@@ -19,29 +19,74 @@ export function enableGalleryMetadataInspector({ catalogueUrl, stylesheetUrl }) 
   panel.setAttribute('aria-label', 'Artwork metadata');
   panel.innerHTML = `
     <h2>Artwork metadata</h2>
-    <dl data-inspector-identity hidden></dl>
+    <div data-inspector-record hidden>
+      <h3 data-inspector-title hidden></h3>
+      <p data-inspector-description hidden></p>
+      <dl data-inspector-fields hidden></dl>
+    </div>
     <p role="status" data-inspector-status hidden></p>
-    <pre aria-label="Public artwork record" data-inspector-record hidden></pre>`;
+    <dl data-inspector-identity hidden></dl>`;
   const identity = panel.querySelector('[data-inspector-identity]');
   const status = panel.querySelector('[data-inspector-status]');
   const record = panel.querySelector('[data-inspector-record]');
+  const title = panel.querySelector('[data-inspector-title]');
+  const description = panel.querySelector('[data-inspector-description]');
+  const facts = panel.querySelector('[data-inspector-fields]');
 
   function showStatus(message) {
     status.textContent = message;
     status.hidden = !message;
   }
 
-  function showIdentity(fields) {
-    identity.replaceChildren();
+  function showFields(list, fields) {
+    list.replaceChildren();
     for (const [label, value] of fields) {
       if (!value) continue;
       const term = document.createElement('dt');
       const description = document.createElement('dd');
       term.textContent = label;
       description.textContent = value;
-      identity.append(term, description);
+      list.append(term, description);
     }
-    identity.hidden = !identity.hasChildNodes();
+    list.hidden = !list.hasChildNodes();
+  }
+
+  function text(value) {
+    return typeof value === 'string' ? value.trim() : '';
+  }
+
+  function terms(values) {
+    return Array.isArray(values) ? values.map(text).filter(Boolean).join(', ') : text(values);
+  }
+
+  function showText(element, value) {
+    element.textContent = text(value);
+    element.hidden = !element.textContent;
+  }
+
+  function showRecord(artwork) {
+    const { width, height } = artwork;
+    const hasWidth = Number.isFinite(width) && width > 0;
+    const hasHeight = Number.isFinite(height) && height > 0;
+    const dimensions = hasWidth && hasHeight ? `${width} × ${height} px` : '';
+    const contributors = Array.isArray(artwork.contributors) ? artwork.contributors.map(contributor => {
+      const name = text(contributor?.name);
+      const role = text(contributor?.role);
+      return name && (role ? `${name} (${role})` : name);
+    }).filter(Boolean).join(', ') : '';
+
+    showText(title, artwork.title);
+    showText(description, artwork.description);
+    showFields(facts, [
+      ['Dimensions', dimensions],
+      ['Width', hasWidth && !hasHeight ? `${width} px` : ''],
+      ['Height', hasHeight && !hasWidth ? `${height} px` : ''],
+      ['Style', terms(artwork.artStyle)],
+      ['Themes', terms(artwork.themes)],
+      ['Tags', terms(artwork.tags)],
+      ['Contributors', contributors],
+    ]);
+    record.hidden = title.hidden && description.hidden && facts.hidden;
   }
 
   async function fetchCatalogue() {
@@ -86,8 +131,7 @@ export function enableGalleryMetadataInspector({ catalogueUrl, stylesheetUrl }) 
       const variant = displayed?.variant ?? item?.visibleVariant ?? 0;
       const filename = displayed?.filename ?? item?.filenames[variant] ?? target.dataset.galleryImage;
       const id = gallery?.entries[index]?.artworkIds?.[variant];
-      const imageIdentity = [['Image file', filename], ['Artwork ID', id]];
-      showIdentity(imageIdentity);
+      showFields(identity, [['Image file', filename], ['Artwork ID', id]]);
 
       if (!id) {
         showStatus('This image has no artwork ID in the gallery.');
@@ -99,12 +143,8 @@ export function enableGalleryMetadataInspector({ catalogueUrl, stylesheetUrl }) 
         showStatus('This artwork has no public catalogue record.');
         return;
       }
-      const artwork = artworks[id];
-      showIdentity([...imageIdentity, ['Title', artwork.title], ['Description', artwork.description],
-        ['Tags', artwork.tags?.join(', ')]]);
-      record.textContent = JSON.stringify(artwork, null, 2);
-      record.hidden = false;
-      showStatus('');
+      showRecord(artworks[id]);
+      showStatus(record.hidden ? 'This artwork has no descriptive metadata.' : '');
     } catch {
       if (selection === current) showStatus('Could not load artwork metadata. Try hovering again.');
     }
