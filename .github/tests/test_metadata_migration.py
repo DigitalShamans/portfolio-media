@@ -56,6 +56,17 @@ class PublicMetadataMigrationTest(unittest.TestCase):
             capture_output=True, text=True,
         )
 
+    def test_site_previews_only_add_published_media(self):
+        delivery_path = '_data/gallery_delivery.json'
+        self.write_json(delivery_path, {**self.read_json(delivery_path), 'public_mode': 'site-previews'})
+        result = self.run_migration('--write')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        record = self.read_json('artworks.json')['artworks'][ARTWORK_ID]
+        self.assertEqual(record['media'], [
+            {'role': 'preview', 'url': '/galleries/one/1440p/art.webp'},
+            {'role': 'preview', 'url': '/galleries/two/1440p/copy.webp'},
+        ])
+
     def test_dry_run_apply_and_rerun_preserve_values(self):
         first_path = 'galleries/one/gallery.json'
         original_rows = self.read_json(first_path)

@@ -6,6 +6,7 @@ const GalleryResolution = (() => {
   const originalsOrigin = settings.galleryOriginalsOrigin;
   const originalsRevision = settings.galleryOriginalsRevision;
   const localImages = settings.galleryLocalImages === 'true';
+  const sitePreviews = settings.gallerySitePreviews === 'true';
   const revisionPattern = /^[a-f0-9]{40}$/;
   let galleryRevisions = {};
   try {
@@ -14,7 +15,7 @@ const GalleryResolution = (() => {
   } catch { /* Older pages can continue using their existing media revision. */ }
 
   function current() {
-    return wide.matches ? '4k' : '1440p';
+    return !sitePreviews && wide.matches ? '4k' : '1440p';
   }
 
   function webpUrl(url) {
@@ -30,7 +31,7 @@ const GalleryResolution = (() => {
     const base = settings.galleryBaseUrl || '';
     const resolve = path => new URL(path.startsWith('/') ? base + path : path, document.baseURI).href;
     const preview = resolve(files.preview);
-    return resolution === '4k' && files.original
+    return !sitePreviews && resolution === '4k' && files.original
       ? { url: resolve(files.original), fallbackUrl: preview } : { url: preview };
   }
 
@@ -38,6 +39,7 @@ const GalleryResolution = (() => {
     if (published) return select(published, resolution);
     const url = new URL(original, document.baseURI);
     if (localImages) return { url: url.href };
+    if (sitePreviews) return { url: webpUrl(url) };
     if (resolution === '4k' && originalsOrigin && originalsRevision && url.origin === new URL(document.baseURI).origin) {
       const match = url.pathname.match(/\/galleries\/([a-z0-9-]+)\/([A-Za-z0-9_.-]+\.jpe?g)$/i);
       if (match) {
