@@ -45,6 +45,7 @@
   const fullImage = imageDialog.querySelector('[data-career-image-full]');
   const ns = 'http://www.w3.org/2000/svg';
   const desktopCurveAspect = 1.25;
+  const desktopScrollReferenceHeight = 1440;
   const minimumDesktopCardScale = .64;
   const curveExtent = 1.22;
   const mobileCardInset = 16;
@@ -819,11 +820,25 @@
     }
     const normalEnd = Math.min(maximumEnd, Math.max(documentTop + height - revealLine, documentTop + contentHeight - viewport));
     const normalDistance = Math.max(1, normalEnd - normalStart);
+    let scrollDistanceBasis = normalDistance;
+    if (!narrow && !touchDevice.matches && viewport > desktopScrollReferenceHeight) {
+      // Preserve the 2560 x 1440 desktop reading pace when a taller display
+      // shows more of the same capped-size timeline. Keep the actual viewport
+      // distance for camera positioning; only extend the required scroll input.
+      const referenceRevealLine = desktopScrollReferenceHeight * .5;
+      const referenceStart = Math.max(0, documentTop - referenceRevealLine);
+      const referenceMaximumEnd = documentTop + contentHeight + tailHeight - desktopScrollReferenceHeight - 1;
+      const referenceEnd = Math.min(referenceMaximumEnd, Math.max(
+        documentTop + height - referenceRevealLine,
+        documentTop + contentHeight - desktopScrollReferenceHeight
+      ));
+      scrollDistanceBasis = Math.max(normalDistance, referenceEnd - referenceStart);
+    }
     const lastStopAt = points[points.length - 1].progress;
     const endAt = slowMobile ? lastStopAt : 1;
     const openingWeight = portraitOpening ? journeyDistance(points[1].progress) : 0;
     const endWeight = journeyDistance(endAt, openingWeight);
-    const scrollDistance = normalDistance * scrollMultiplier * endWeight;
+    const scrollDistance = scrollDistanceBasis * scrollMultiplier * endWeight;
     const end = normalStart + scrollDistance;
     let stageHeight = viewport;
     let mobileStops;
