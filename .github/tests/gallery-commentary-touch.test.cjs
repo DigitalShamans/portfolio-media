@@ -7,7 +7,9 @@ const test = require('node:test');
 const { runInNewContext } = require('node:vm');
 
 const script = readFileSync(join(__dirname, '../../assets/gallery-commentary.js'), 'utf8');
-const movement = script.slice(script.indexOf('  function enableDockMovement('), script.indexOf('  function visitState('));
+const greetingStart = script.indexOf('  function enableIconGreetings(');
+const movement = script.slice(script.indexOf('  function enableDockMovement('), greetingStart);
+const greetings = script.slice(greetingStart, script.indexOf('  function visitState('));
 
 function initialize({ scale = 1, reducedMotion = false, scrollable = false } = {}) {
   const dockEvents = {};
@@ -269,4 +271,88 @@ test('collapsing after a tap preserves keyboard focus return for Escape and keyb
   collapse({ detail: 0, isTrusted: true });
   collapse();
   assert.deepEqual(transitions.slice(2), ['collapsed', 'focus', 'collapsed', 'focus']);
+});
+
+function initializeGreetings({ random, storage, tooltipTop = 100 }) {
+  const element = properties => {
+    const listeners = new Map();
+    const attributes = new Map();
+    return { ...properties, attributes,
+      addEventListener: (type, listener) => listeners.set(type, listener),
+      emit: (type, event = {}) => listeners.get(type)?.(event),
+      setAttribute: (name, value) => attributes.set(name, value),
+      removeAttribute: name => attributes.delete(name),
+    };
+  };
+  const tooltip = element({ id: 'gallery-commentary-greeting', hidden: true, style: {},
+    contains: target => target === tooltip, getClientRects: () => tooltip.hidden ? [] : [{}],
+    getBoundingClientRect: () => ({ top: tooltipTop }),
+  });
+  const icon = () => element({ parentElement: element(), getClientRects: () => [{}],
+    getBoundingClientRect: () => ({ bottom: 36 }),
+  });
+  const icons = [icon(), icon()];
+  const dock = element({ offsetWidth: 350, querySelector: () => tooltip, querySelectorAll: () => icons,
+    getBoundingClientRect: () => ({ top: 12, width: 350 }),
+  });
+  const document = element();
+  let pending;
+  runInNewContext(greetings + '\nenableIconGreetings();', {
+    dock, document, window: element(), Math: { random: () => random },
+    sessionStorage: { getItem: key => storage.get(key), setItem: (key, value) => storage.set(key, value) },
+    setTimeout: callback => { pending = callback; return 1; },
+    clearTimeout: () => { pending = undefined; },
+  });
+  return { icons, tooltip, document, flush() {
+    const callback = pending;
+    pending = undefined;
+    callback?.();
+  } };
+}
+
+test('both first-hover greetings are possible and later hovers alternate across pages', () => {
+  for (const [random, first, next] of [
+    [.25, 'Let me show you around.', 'Let me help you out.'],
+    [.75, 'Let me help you out.', 'Let me show you around.'],
+  ]) {
+    const storage = new Map();
+    const page = initializeGreetings({ random, storage });
+    page.icons[0].emit('pointerenter', { pointerType: 'touch' });
+    page.flush();
+    assert.equal(page.tooltip.hidden, true);
+    assert.equal(storage.size, 0);
+
+    page.icons[1].emit('pointerenter', { pointerType: 'mouse' });
+    page.flush();
+    assert.equal(page.tooltip.textContent, `Hi! ${first}`);
+    page.icons[1].emit('pointerleave');
+    page.flush();
+    assert.equal(page.tooltip.hidden, true);
+    page.icons[1].emit('pointerenter', { pointerType: 'mouse' });
+    page.flush();
+    assert.equal(page.tooltip.textContent, next);
+
+    const nextPage = initializeGreetings({ random, storage });
+    nextPage.icons[0].emit('pointerenter', { pointerType: 'mouse' });
+    nextPage.flush();
+    assert.equal(nextPage.tooltip.textContent, first);
+  }
+});
+
+test('a greeting fits below the icon at the top edge and dismisses on Escape', () => {
+  const { icons: [icon], tooltip, document, flush } = initializeGreetings({ random: .25, storage: new Map(), tooltipTop: -12 });
+  icon.emit('pointerenter', { pointerType: 'mouse' });
+  flush();
+  assert.equal(tooltip.style.insetBlockStart, '28px');
+  assert.equal(icon.parentElement.attributes.get('aria-describedby'), tooltip.id);
+  icon.emit('pointerleave');
+  tooltip.emit('pointerenter');
+  flush();
+  assert.equal(tooltip.hidden, false);
+
+  let consumed = false;
+  document.emit('keydown', { key: 'Escape', preventDefault() { consumed = true; } });
+  assert.equal(consumed, true);
+  assert.equal(tooltip.hidden, true);
+  assert.equal(icon.parentElement.attributes.has('aria-describedby'), false);
 });

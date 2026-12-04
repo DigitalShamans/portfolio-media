@@ -110,7 +110,24 @@ body:has(dialog[open]) .gallery-commentary {
   inline-size: 20px;
   block-size: 22px;
   flex: none;
-  pointer-events: none;
+}
+
+.gallery-commentary__robot > span { pointer-events: none; }
+
+.gallery-commentary__greeting {
+  position: absolute;
+  z-index: 1;
+  inset-inline-start: 0;
+  inset-block-end: calc(100% + 4px);
+  box-sizing: border-box;
+  inline-size: max-content;
+  max-inline-size: 100%;
+  padding: .25rem .5rem;
+  border: 1px solid #625b64;
+  border-radius: .35rem;
+  background: var(--commentary-surface);
+  box-shadow: 0 4px 14px #0008;
+  font-size: .82rem;
 }
 
 .gallery-commentary__robot-head {
@@ -630,7 +647,7 @@ body:has(dialog[open]) .gallery-commentary {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .gallery-commentary__robot { animation: gallery-commentary-bob 1.55s ease-in-out infinite; }
+  .gallery-commentary__robot > span { animation: gallery-commentary-bob 1.55s ease-in-out infinite; }
   .gallery-commentary__robot-screen::after { animation: gallery-commentary-cursor 1.55s steps(1, end) infinite; }
   .gallery-commentary__panel:not([hidden]) { animation: gallery-commentary-in 160ms ease-out; }
   @keyframes gallery-commentary-bob {
