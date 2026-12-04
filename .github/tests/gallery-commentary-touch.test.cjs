@@ -327,9 +327,9 @@ function initializeGreetings({ random, storage, tooltipTop = 100, reload = false
 }
 
 test('both first-hover greetings are possible and the greetings continue across pages', () => {
-  for (const [initial, first, next] of [
-    [.25, 'Let me show you around.', 'Let me help you out.'],
-    [.75, 'Let me help you out.', 'Let me show you around.'],
+  for (const [initial, first] of [
+    [.25, 'Let me show you around.'],
+    [.75, 'Let me help you out.'],
   ]) {
     const storage = new Map();
     let random = initial;
@@ -340,18 +340,18 @@ test('both first-hover greetings are possible and the greetings continue across 
     assert.equal(storage.size, 0);
 
     assert.equal(page.hover(1), `Hi! ${first}`);
-    random = 0;
-    assert.equal(page.hover(1), next);
+    random = .4;
+    assert.equal(page.hover(1), 'Got a project in mind?');
 
-    const nextPage = initializeGreetings({ random: 0, storage });
-    assert.equal(nextPage.hover(), first);
+    const nextPage = initializeGreetings({ random: .4, storage });
+    assert.equal(nextPage.hover(), 'What caught your eye?');
   }
 });
 
 test('tabs with a greeting from the earlier rotation can continue without another introduction', () => {
   const storage = new Map([['gallery-commentary:icon-greeting', '0']]);
-  const page = initializeGreetings({ random: 0, storage });
-  assert.equal(page.hover(), 'Let me help you out.');
+  const page = initializeGreetings({ random: .4, storage });
+  assert.equal(page.hover(), 'Got a project in mind?');
 });
 
 test('the opening heading gives way to the robot tab after the first tooltip', () => {
@@ -380,44 +380,71 @@ test('the opening heading gives way to the robot tab after the first tooltip', (
   assert.equal(initializeGreetings({ random: 0, storage, reload: true }).hasGreeted(), false);
 });
 
-test('three more greetings join the random pool after five repeat hovers', () => {
+test('five hovers draw from each of the first two sets before the final set takes over', () => {
   const storage = new Map();
   const page = initializeGreetings({ random: .99, storage });
   assert.equal(page.hover(), 'Hi! Let me help you out.');
   for (let index = 0; index < 5; index++) {
-    assert.equal(page.hover(), index % 2 ? 'I can point out the details.' : 'I’ve got a few places in mind.');
+    assert.equal(page.hover(), index % 2 ? 'What caught your eye?' : 'Want the story behind it?');
   }
 
-  let random = .99;
-  const nextPage = initializeGreetings({ random: () => random, storage });
-  assert.equal(nextPage.hover(), 'Pick a project. I’ll lead.');
-  assert.equal(nextPage.hover(), 'Shall we go behind the scenes?');
-  random = .875;
-  assert.equal(nextPage.hover(), 'Curious?');
+  const nextPage = initializeGreetings({ random: .99, storage });
+  for (let index = 0; index < 5; index++) {
+    assert.equal(nextPage.hover(), index % 2 ? 'The props have stories too.' : 'Did you spot the trick?');
+  }
+  assert.equal(nextPage.hover(), 'I’m quite good at hovering.');
+  assert.equal(nextPage.hover(), 'Want the short version?');
+  assert.equal(nextPage.hover(), 'I can do short.');
+  assert.equal(nextPage.hover(), 'I’m quite good at hovering.');
 });
 
-test('the contribution line schedules Ask me across navigation even as the pool expands', () => {
+test('Ask me follows the contribution line and uses a hover in the same set', () => {
   const storage = new Map();
   let random = .99;
   const page = initializeGreetings({ random: () => random, storage });
   page.hover();
-  for (let index = 0; index < 4; index++) page.hover();
-  random = .66;
+  for (let index = 0; index < 3; index++) page.hover();
+  random = 0;
   assert.equal(page.hover(), 'Ask me who did what.');
 
   const nextPage = initializeGreetings({ random: () => assert.fail('The follow-up must be selected without a random draw'), storage });
   assert.equal(nextPage.hover(), 'Ask me.');
-  const laterPage = initializeGreetings({ random: 0, storage });
-  assert.equal(laterPage.hover(), 'Let me show you around.');
+  const laterPage = initializeGreetings({ random: .4, storage });
+  assert.equal(laterPage.hover(), 'Ask me who did what.');
+  assert.equal(laterPage.hover(), 'Ask me.');
 });
 
-test('Ask me is reserved for its follow-up in either random pool', () => {
-  for (const repeats of [0, 5]) {
+test('the last hover of a five-line set can only start a standalone line', () => {
+  for (const [repeats, phrase, random, expected] of [
+    [4, 'Want the story behind it?', 0, 'Got a project in mind?'],
+    [9, 'The props have stories too.', .5, 'What caught your eye?'],
+  ]) {
+    const storage = new Map([['gallery-commentary:icon-greeting', JSON.stringify({ phrase, repeats })]]);
+    assert.equal(initializeGreetings({ random, storage }).hover(), expected);
+  }
+});
+
+test('the final-set replies follow their setup even across navigation', () => {
+  for (const [random, setup, reply] of [
+    [.4, 'Want to find that scene?', 'I’ve got a few places in mind.'],
+    [.8, 'Want the short version?', 'I can do short.'],
+  ]) {
+    const state = JSON.stringify({ phrase: 'Did you spot the trick?', repeats: 10 });
+    const storage = new Map([['gallery-commentary:icon-greeting', state]]);
+    assert.equal(initializeGreetings({ random, storage }).hover(), setup);
+    const nextPage = initializeGreetings({ random: () => assert.fail('The follow-up must be selected without a random draw'), storage });
+    assert.equal(nextPage.hover(), reply);
+  }
+});
+
+test('reply lines are reserved for their follow-ups in all three sets', () => {
+  const replies = ['Ask me.', 'I’ve got a few places in mind.', 'I can do short.'];
+  for (const repeats of [0, 5, 10]) {
     for (let index = 0; index < 20; index++) {
       const state = JSON.stringify({ phrase: 'Let me show you around.', repeats });
       const storage = new Map([['gallery-commentary:icon-greeting', state]]);
       const page = initializeGreetings({ random: index / 20, storage });
-      assert.notEqual(page.hover(), 'Ask me.');
+      assert.ok(!replies.includes(page.hover()));
     }
   }
 });
@@ -427,15 +454,15 @@ test('refresh brings back the first greeting without clearing other session stat
   let random = .25;
   const page = initializeGreetings({ random: () => random, storage });
   assert.equal(page.hover(), 'Hi! Let me show you around.');
-  random = .5;
+  random = 0;
   assert.equal(page.hover(), 'Ask me who did what.');
 
   const refreshed = initializeGreetings({ random: .75, storage, reload: true });
   assert.deepEqual([...storage], [['gallery-commentary:studio', 'seen']]);
   assert.equal(refreshed.hover(), 'Hi! Let me help you out.');
 
-  random = 0;
-  assert.equal(page.hover(), 'Let me show you around.');
+  random = .4;
+  assert.equal(page.hover(), 'Got a project in mind?');
 });
 
 test('a greeting fits below the icon at the top edge and dismisses on Escape', () => {
