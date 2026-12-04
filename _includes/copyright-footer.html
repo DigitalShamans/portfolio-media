@@ -1,6 +1,25 @@
+{% assign footer_owner = include.owner | default: 'Digital Shamans Ltd.' %}
+{% capture registered_office %}International House, 10 Beaufort Court, Admirals Way, Canary Wharf, London E14 9XL, United Kingdom{% endcapture %}
 <footer class="portfolio-footer">
-  <div class="site-shell">
-    © <span data-copyright-year>{{ site.time | date: "%Y" }}</span> {{ include.owner | default: 'Digital Shamans Ltd.' | escape }}
+  <div class="site-shell portfolio-footer__inner">
+    <div class="portfolio-footer__copy">
+      <div>
+        © <span data-copyright-year>{{ site.time | date: "%Y" }}</span> {{ footer_owner | escape }}
+        {% if footer_owner == 'Digital Shamans Ltd.' %}
+          · No. 13053318<span class="portfolio-footer__wide"> · Registered in England and Wales</span>
+        {% endif %}
+      </div>
+      {% if footer_owner == 'Digital Shamans Ltd.' %}
+        <div class="portfolio-footer__wide">Registered office at {{ registered_office }}.</div>
+        <div class="portfolio-footer__compact">
+          <span>England and Wales</span>
+          <details>
+            <summary>Registered office</summary>
+            <div class="portfolio-footer__address">{{ registered_office }}</div>
+          </details>
+        </div>
+      {% endif %}
+    </div>
     {% if page.commentary %}{% include page-commentary.html part='restore' %}{% endif %}
   </div>
 </footer>
