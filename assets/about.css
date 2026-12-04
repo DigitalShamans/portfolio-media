@@ -109,13 +109,12 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-inline-size: 6rem;
-  min-block-size: 1.75rem;
-  padding: .25rem;
-  border: 1px solid var(--accent);
+  min-inline-size: 12rem;
+  padding: .85rem 1.75rem;
+  border: 2px solid var(--accent);
   border-radius: .25rem;
   color: var(--accent);
-  font-size: .75rem;
+  font-size: 1.125rem;
   font-weight: 650;
   line-height: 1.35;
   text-align: center;
@@ -145,6 +144,10 @@
   }
 }
 
+@media (max-width: 460px) {
+  .about-action { flex: 1 1 12rem; }
+}
+
 @media (hover: none) and (pointer: coarse) {
   .about-content { font-size: .875rem; }
 
@@ -152,4 +155,13 @@
 
   .about-details h2,
   .about-details h3 { font-size: 1rem; }
+
+  .about-action {
+    flex: initial;
+    min-inline-size: 6rem;
+    min-block-size: 1.75rem;
+    padding: .25rem;
+    border-width: 1px;
+    font-size: .75rem;
+  }
 }
