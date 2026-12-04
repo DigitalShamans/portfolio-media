@@ -57,6 +57,7 @@ sitemap: false
         "description": {{ description | jsonify }},
         "aliases": {% if aliases %}{{ aliases | jsonify }}{% else %}[]{% endif %},
         "url": {{ entry.url | relative_url | jsonify }},
+        "authoredCommentary": {% if context.note %}true{% else %}false{% endif %},
         "context": {% if context.note %}{{ context | jsonify }}{% else %}{"note": {{ description | default: title | jsonify }}}{% endif %}
         {%- if entry.layout == 'gallery' -%}
           , "manifest": {{ manifest_url | jsonify }}

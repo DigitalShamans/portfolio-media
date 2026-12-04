@@ -34,6 +34,7 @@
   let panel, results, summary, status, actions, manualCopy, stylesheet;
   let renderTimer, frameRequest;
   let activeTest, lastTest;
+  let eveRunning = false;
   let movement = 0;
   let priorPages = readPriorPages();
 
@@ -237,7 +238,109 @@
     stylesheet.remove();
     // Feature scripts may have obtained this handle during page initialization.
     for (const method of ['state', 'event', 'count', 'sample']) diagnostics[method] = () => {};
+    delete diagnostics.runEveValidation;
     delete window.PortfolioDiagnostics;
+  }
+
+  async function runEveValidation() {
+    if (eveRunning || !diagnostics.runEveValidation) return;
+    eveRunning = true;
+    state('eve-validation', 'Running', 'Checking published topics, catalogue, sitemap and every gallery.');
+    render();
+    try {
+      const result = await diagnostics.runEveValidation();
+      if (!signal.aborted) state('eve-validation', 'Finished', undefined, result);
+    } catch {
+      if (!signal.aborted) state('eve-validation', 'Failed', 'Validation could not finish. Retry.');
+    } finally {
+      eveRunning = false;
+      if (!signal.aborted) render();
+    }
+  }
+
+  function renderEve() {
+    const area = panel.querySelector('[data-eve-diagnostics]');
+    if (!area) return;
+    const button = area.querySelector('[data-eve-run]');
+    button.disabled = eveRunning || !diagnostics.runEveValidation;
+    button.textContent = eveRunning ? 'Validating…' : 'Run full validation';
+    const stateText = area.querySelector('[data-eve-status]');
+    const validation = features['eve-validation'];
+    const lastSearch = features['eve-search'];
+    stateText.textContent = validation?.reason || (validation?.details
+      ? 'Full validation finished. See results below.' : 'EVE is unavailable or has not initialized on this page.');
+    const body = area.querySelector('[data-eve-results]');
+    body.replaceChildren();
+    function row(list, label, value) {
+      const dt = document.createElement('dt'), dd = document.createElement('dd');
+      dt.textContent = label;
+      dd.textContent = String(value);
+      list.append(dt, dd);
+    }
+    const ratio = (value, total) => value == null ? 'Unknown' : total == null
+      ? value + ' (total unknown)' : value + ' / ' + total + (total > 0 ? ' (' + (100 * value / total).toFixed(1) + '%)' : '');
+    const request = result => [result?.state, result?.failure, result?.revision && 'revision ' + result.revision.slice(0, 12)]
+      .filter(Boolean).join(' · ');
+    function renderReport(title, report) {
+      const heading = document.createElement('h4');
+      heading.textContent = title;
+      body.append(heading);
+      if (!report) {
+        const message = document.createElement('p');
+        message.textContent = 'Not measured in this page session.';
+        body.append(message);
+        return;
+      }
+      const list = document.createElement('dl');
+      const { gallery, artwork, commentary, fields } = report;
+      row(list, 'Portfolio / status', report.voice + ' · ' + report.status);
+      row(list, 'Topic catalogue', request(report.topics));
+      row(list, 'Artwork catalogue', request(report.artworkCatalogue));
+      if (report.sitemap) {
+        row(list, 'Public gallery routes (sitemap)', report.sitemap.galleryPaths ?? 'Unknown');
+        row(list, 'Sitemap routes missing from EVE', report.sitemap.missingTopicPaths?.join(', ') || (report.sitemap.state === 'retrieved' ? 'None' : 'Unknown'));
+        row(list, 'EVE galleries absent from sitemap', report.sitemap.extraTopicPaths?.join(', ') || (report.sitemap.state === 'retrieved' ? 'None' : 'Unknown'));
+      }
+      row(list, 'Gallery manifests retrieved', ratio(gallery.retrieved, gallery.expected));
+      row(list, 'Structured gallery metadata', ratio(gallery.structured, gallery.expected));
+      row(list, 'Gallery metadata indexed', ratio(gallery.indexed, gallery.expected));
+      row(list, 'Failed / unfinished gallery requests', gallery.failed + ' / ' + gallery.pendingOrNotRequested);
+      row(list, 'Catalogue records loaded (both portfolios)', artwork.catalogueRecords ?? 'Unknown');
+      row(list, 'Artwork placements inspected', ratio(artwork.inspectedPlacements, artwork.expectedPlacements));
+      row(list, 'Artwork metadata resolved', ratio(artwork.resolvedPlacements, artwork.expectedPlacements));
+      row(list, 'Artwork placements indexed', ratio(artwork.indexedPlacements, artwork.expectedPlacements));
+      row(list, 'Unique artwork UUIDs indexed / known', ratio(artwork.indexedUniqueIds, artwork.knownUniqueIds) + (artwork.expectedPlacements == null ? ' (partial inventory)' : ''));
+      row(list, 'Unresolved UUID placements', artwork.unresolvedIds ?? 'Unknown');
+      row(list, 'Images without UUID / resolved but not indexed', artwork.unassignedImages + ' / ' + artwork.notIndexed);
+      row(list, 'Commentary topics (pages / authored galleries)', (commentary.pageTopics ?? 'Unknown') + ' / ' + (commentary.galleriesWithAuthoredNotes ?? 'Unknown'));
+      row(list, 'Duration / normal enrichment timeout', (report.durationMs / 1000).toFixed(2) + ' s / ' + (report.timedOut ? 'Yes' : 'No'));
+      body.append(list);
+      const details = document.createElement('details');
+      const summary = document.createElement('summary');
+      summary.textContent = 'Field coverage and gallery details';
+      details.append(summary);
+      const fieldList = document.createElement('dl');
+      for (const [kind, counts] of Object.entries(fields)) {
+        row(fieldList, kind === 'gallery' ? 'Gallery field projections' : 'Artwork field projections',
+          Object.entries(counts).map(([field, count]) => field + ': ' + count).join(' · ') || 'None');
+      }
+      details.append(fieldList);
+      for (const gallery of report.galleries) {
+        const item = document.createElement('details');
+        const name = document.createElement('summary');
+        name.textContent = gallery.title + ' — ' + (gallery.retrieved
+          ? ratio(gallery.indexedArtworks, gallery.expected) + ' artwork placements indexed'
+          : gallery.request.state);
+        item.append(name);
+        const info = document.createElement('pre');
+        info.textContent = JSON.stringify(gallery, null, 2);
+        item.append(info);
+        details.append(item);
+      }
+      body.append(details);
+    }
+    renderReport('Last normal EVE search', lastSearch?.details);
+    renderReport('Full validation (fresh requests)', validation?.details);
   }
 
   function render() {
@@ -298,6 +401,7 @@
     if (previousTransition) row('Last gallery transition', previousTransition.details?.engine || 'Mode unavailable');
     const errors = events.filter(entry => entry.feature === 'scripts');
     if (errors.length) row('Script errors', errors.slice(-5).map(entry => entry.details.file + ' ' + entry.activity).join(' · '));
+    renderEve();
   }
 
   function mount() {
@@ -319,16 +423,22 @@
     panel.className = 'portfolio-diagnostics';
     panel.innerHTML = '<summary>Diagnostics</summary>' +
       '<div class="portfolio-diagnostics__body"><p data-environment></p><p data-libraries></p><dl></dl>' +
+      '<details class="portfolio-diagnostics__eve" data-eve-diagnostics><summary>EVE — Metadata diagnostics</summary>' +
+      '<p data-eve-status role="status">Not measured.</p><div class="portfolio-diagnostics__actions">' +
+      '<button type="button" data-eve-run disabled>Run full validation</button></div>' +
+      '<p>Normal search and full validation are measured separately. Totals remain unknown if manifests are missing. Offline fallback may be outdated.</p>' +
+      '<div data-eve-results></div></details>' +
       '<div class="portfolio-diagnostics__actions"><button type="button" data-record>Record 10 seconds</button>' +
       '<button type="button" data-copy>Copy report</button><button type="button" data-exit>Exit diagnostics</button></div>' +
       '<div class="portfolio-diagnostics__status" role="status"></div>' +
       '<textarea aria-label="Diagnostic report" rows="7" readonly hidden></textarea></div>';
     summary = panel.querySelector('summary');
     results = panel.querySelector('dl');
-    status = panel.querySelector('[role="status"]');
-    actions = panel.querySelector('.portfolio-diagnostics__actions');
+    status = panel.querySelector('.portfolio-diagnostics__status');
+    actions = panel.querySelector('[data-record]').parentElement;
     manualCopy = panel.querySelector('textarea');
     panel.addEventListener('toggle', render);
+    panel.querySelector('[data-eve-run]').addEventListener('click', runEveValidation);
     panel.addEventListener('wheel', event => event.stopPropagation(), { passive: true });
     actions.querySelector('[data-record]').addEventListener('click', recordTest);
     actions.querySelector('[data-copy]').addEventListener('click', copyReport);

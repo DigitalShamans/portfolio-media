@@ -1102,16 +1102,24 @@
     }
 
     async function loadSearchIndex() {
+      const diagnostics = window.PortfolioDiagnostics;
+      const audit = diagnostics && metadata?.createAudit?.();
       const [topics, artworks] = await Promise.all([loadTopics().catch(() => noTopics), loadArtworks()]);
-      if (searchIndex?.topics === topics && searchIndex.artworks === artworks) return searchIndex.entries;
+      if (searchIndex?.topics === topics && searchIndex.artworks === artworks) {
+        if (searchIndex.coverage) diagnostics?.state('eve-search', 'Last search', undefined, searchIndex.coverage);
+        return searchIndex.entries;
+      }
       const entries = metadata
-        ? await metadata.enrichTopics(topics, artworks, { url: location.pathname, ready: galleryReady })
+        ? await metadata.enrichTopics(topics, artworks, { url: location.pathname, ready: galleryReady }, { audit })
         : [...topics];
       if (!entries.some(isCurrent)) {
         const topic = currentTopic();
         if (topic.title) entries.push(metadata?.addGalleryMetadata(topic, await galleryReady, artworks) ?? topic);
       }
-      if (entries.every(topic => !topic.manifest || topic.metadataFields)) searchIndex = { topics, artworks, entries };
+      const coverage = audit && metadata.coverageReport({ voice, topics, catalogue: artworks, entries, audit,
+        topicsUrl: searchForm.dataset.topics, artworksUrl: searchForm.dataset.artworks });
+      if (coverage) diagnostics.state('eve-search', 'Last search', undefined, coverage);
+      if (entries.every(topic => !topic.manifest || topic.metadataFields)) searchIndex = { topics, artworks, entries, coverage };
       return entries;
     }
 
@@ -1345,6 +1353,15 @@
           setMode('preview');
         }
       } else setMode('collapsed');
+    }
+
+    // Register the on-demand diagnostic on pages with EVE. It uses a separate fresh
+    // request store and never changes the visitor's search index or offline cache.
+    if (window.PortfolioDiagnostics && metadata?.validateCoverage) {
+      const diagnostic = window.PortfolioDiagnostics;
+      diagnostic.runEveValidation = () => metadata.validateCoverage({ voice,
+        topicsUrl: searchForm.dataset.topics, artworksUrl: searchForm.dataset.artworks });
+      diagnostic.state('eve-validation', 'Ready', 'Run full validation to measure coverage for this portfolio.');
     }
 
     // Let the gallery and its visible artwork take priority over background data.
