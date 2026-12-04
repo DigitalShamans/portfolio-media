@@ -927,6 +927,7 @@
 
   async function start() {
     const galleryReady = staticPage ? undefined : window.GalleryViewer?.ready;
+    const protectedAccess = staticPage ? undefined : window.galleryAccess;
     let searchIndex;
     let catalogue;
     let rendered;
@@ -939,10 +940,21 @@
     async function loadArtworks() {
       if (!metadata || !searchForm.dataset.artworks) return noArtworks;
       const loaded = await metadata.loadArtworkCatalogue(searchForm.dataset.artworks).catch(() => noArtworks);
+      if (!protectedAccess) useCurrentCatalogue(loaded);
+      return loaded;
+    }
+
+    function useCurrentCatalogue(loaded) {
       if (loaded !== catalogue) {
         catalogue = loaded;
         schedulePreview();
       }
+    }
+
+    async function loadCurrentArtworks() {
+      if (!protectedAccess || !metadata) return loadArtworks();
+      const loaded = await metadata.loadProtectedArtworkCatalogue(protectedAccess, galleryReady).catch(() => noArtworks);
+      useCurrentCatalogue(loaded);
       return loaded;
     }
 
@@ -971,7 +983,7 @@
     }
 
     function commentaryFor(artwork) {
-      if (!artwork || (artwork.catalogue === undefined && metadata && searchForm.dataset.artworks)) return activeProject;
+      if (!artwork || (artwork.catalogue === undefined && metadata && (protectedAccess || searchForm.dataset.artworks))) return activeProject;
       const { artworkId, filename, label, variant } = artwork;
       const fallback = notesById.get(artworkId) ?? notesByFilename.get(filename);
       const context = metadata?.artworkContext(artwork.catalogue?.[artworkId], fallback) ?? fallback;
@@ -1112,7 +1124,7 @@
       const entries = metadata
         ? await metadata.enrichTopics(topics, artworks, { url: location.pathname, ready: galleryReady }, { audit })
         : [...topics];
-      if (!entries.some(isCurrent)) {
+      if (!protectedAccess && !entries.some(isCurrent)) {
         const topic = currentTopic();
         if (topic.title) entries.push(metadata?.addGalleryMetadata(topic, await galleryReady, artworks) ?? topic);
       }
@@ -1201,7 +1213,7 @@
         ? loadTopics().then(topics => topics.find(topic => topic.url === location.pathname)?.authoredGalleryEvidence)
           .catch(() => undefined)
         : undefined;
-      void Promise.all([galleryReady, loadArtworks(), galleryEvidence]).then(([manifest, artworks, authoredGalleryEvidence]) => {
+      void Promise.all([galleryReady, loadCurrentArtworks(), galleryEvidence]).then(([manifest, artworks, authoredGalleryEvidence]) => {
         if (hash !== location.hash || request !== searchRequest) return;
         const selected = metadata.addGalleryMetadata({ ...currentTopic(), authoredGalleryEvidence }, manifest, artworks);
         const candidate = reference
@@ -1231,6 +1243,12 @@
       }
       if (request !== searchRequest) return;
       const candidates = [...topics];
+      if (protectedAccess?.isActive() && metadata) {
+        const [manifest, records] = await Promise.all([galleryReady, loadCurrentArtworks()]);
+        if (request !== searchRequest || !protectedAccess.isActive()) return;
+        const current = metadata.addGalleryMetadata(currentTopic(), manifest, records);
+        candidates.push(current);
+      }
       for (const topic of [...candidates]) {
         for (const artwork of topic.artworks ?? []) {
           candidates.push({ ...artwork, url: topic.url, parent: topic.context });
@@ -1244,6 +1262,10 @@
       }
       const match = result ?? searchTopic(fallback);
       const { entry, reply } = match;
+      if (protectedAccess?.isActive() && entry.url === location.pathname) {
+        showMatch(match, result ? query : undefined, true);
+        return;
+      }
       const url = new URL(entry.url, location.href);
       const selection = new URLSearchParams({ 'show-work': '1' });
       if (entry.reference) selection.set('artwork', entry.reference);
@@ -1372,8 +1394,8 @@
     }
 
     // Let the gallery and its visible artwork take priority over background data.
-    if (metadata && searchForm.dataset.artworks) {
-      const prefetch = () => setTimeout(() => { void loadArtworks(); }, 0);
+    if (metadata && (protectedAccess || searchForm.dataset.artworks)) {
+      const prefetch = () => setTimeout(() => { void loadCurrentArtworks(); }, 0);
       if (document.readyState === 'complete') prefetch();
       else window.addEventListener('load', prefetch, { once: true });
     }

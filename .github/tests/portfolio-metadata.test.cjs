@@ -59,6 +59,39 @@ test('gallery renderer reads legacy and extended manifests, and ordering saves p
   assert.throws(() => GalleryData.parse(JSON.stringify({ ...album, schemaVersion: 10 })), /supported schema/);
 });
 
+test('protected artwork metadata stays in the unlocked gallery session and follows the comparison ID', async () => {
+  const comparisonId = '647b0b10-3f21-4973-93ca-91cb298b9fa5';
+  const unrelated = 'baf32eab-f45f-4052-9192-511c31896099';
+  const { PortfolioMetadata, GalleryData } = initialize(() => assert.fail('Unexpected public metadata request'), {
+    caches: { open: () => assert.fail('Unexpected persistent cache') },
+  });
+  const gallery = GalleryData.parseDocument(JSON.stringify({ ...album, items: [
+    { image: 'Image.jpg', compare: 'Compare.jpg', artworkIds: [artworkId, comparisonId] },
+  ] }));
+  const fixture = { schemaVersion: 1, artworks: {
+    [artworkId]: { title: 'Private original', description: 'First artwork' },
+    [comparisonId]: { title: 'Private comparison', fieldOrigins: { description: { source: 'manual' } } },
+    [unrelated]: { title: 'Outside this gallery' },
+  } };
+  let requests = 0;
+  let active = true;
+  const access = { isActive: () => active, artworkCatalogue: async () => { requests++; return response(fixture); } };
+  const first = PortfolioMetadata.loadProtectedArtworkCatalogue(access, Promise.resolve(gallery));
+  const second = PortfolioMetadata.loadProtectedArtworkCatalogue(access, Promise.resolve(gallery));
+  const records = await first;
+  assert.strictEqual(await second, records);
+  assert.equal(requests, 1);
+  assert.deepEqual(Object.keys(records), [artworkId, comparisonId]);
+  const items = PortfolioMetadata.addGalleryMetadata(topic, gallery, records).artworks;
+  assert.deepEqual(asObject(items.map(item => [item.reference, item.title, item.description])), [
+    [artworkId, 'Private original', 'First artwork'],
+    [comparisonId, 'Private comparison', ''],
+  ]);
+  active = false;
+  await assert.rejects(PortfolioMetadata.loadProtectedArtworkCatalogue(access, Promise.resolve(gallery)), /unlock required/);
+  assert.equal(requests, 1);
+});
+
 test('metadata requests are deduplicated and refresh by content revision', async () => {
   const requests = [];
   const { PortfolioMetadata } = initialize(async url => {

@@ -1,4 +1,4 @@
-export function enableGalleryMetadataInspector({ catalogueUrl, stylesheetUrl, onClose }) {
+export function enableGalleryMetadataInspector({ catalogueUrl, access, stylesheetUrl, onClose }) {
   const body = document.body;
   const frame = document.querySelector('#viewer-frame');
   let catalogue;
@@ -179,6 +179,7 @@ export function enableGalleryMetadataInspector({ catalogueUrl, stylesheetUrl, on
   }
 
   async function fetchCatalogue() {
+    if (access) return PortfolioMetadata.loadProtectedArtworkCatalogue(access, window.GalleryViewer?.ready);
     if (typeof PortfolioMetadata !== 'undefined') return PortfolioMetadata.loadArtworkCatalogue(catalogueUrl);
     const response = await fetch(catalogueUrl, { signal: AbortSignal.timeout(6000) });
     if (!response.ok) throw new Error('Artwork catalogue unavailable.');
@@ -238,7 +239,7 @@ export function enableGalleryMetadataInspector({ catalogueUrl, stylesheetUrl, on
       if (selection !== current) return;
       if (!Object.hasOwn(artworks, id)) {
         showRecord();
-        showStatus('This artwork has no public catalogue record.');
+        showStatus(access ? 'This artwork has no protected catalogue record.' : 'This artwork has no public catalogue record.');
         return;
       }
       showRecord(artworks[id]);
