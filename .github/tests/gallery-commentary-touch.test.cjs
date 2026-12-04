@@ -274,7 +274,7 @@ test('a flight starts at the displayed position and keeps its corner on resize',
   const flight = assistant.placement.flyTo({ x: 0, y: 0 });
   const animation = assistant.animations[0];
   assert.equal(animation.keyframes[0].translate, '8px 88px');
-  assert.equal(animation.keyframes[1].translate, '0px 0px');
+  assert.equal(animation.keyframes.at(-1).translate, '0px 0px');
   assert.equal(assistant.styles.get('--commentary-left'), '12px');
   assert.equal(assistant.styles.get('--commentary-top'), '12px');
   animation.finish();
@@ -283,6 +283,56 @@ test('a flight starts at the displayed position and keeps its corner on resize',
   assistant.viewport.clientWidth = 800;
   assistant.placement.place();
   assert.equal(assistant.styles.get('--commentary-left'), '12px');
+});
+
+async function flightPath(x, y, width = 2000, height = 1000) {
+  const assistant = initialize();
+  Object.assign(assistant.viewport, { clientWidth: width, clientHeight: height });
+  assistant.placement.placeAt({ x, y });
+  const flight = assistant.placement.flyTo({ x: 0, y: 0 });
+  const animation = assistant.animations[0];
+  animation.finish();
+  assert.equal(await flight, true);
+  return Array.from(animation.keyframes, frame => frame.translate.split(' ').map(value => parseFloat(value) + 12));
+}
+
+test('the seven reference starts bank toward the same corner with distinct takeoffs', async () => {
+  const cases = [
+    { start: [.06, .5], xDirection: 1, yDirection: -1 },
+    { start: [.06, .87], xDirection: 1, yDirection: -1 },
+    { start: [.42, .18], xDirection: -1, yDirection: -1 },
+    { start: [.42, .87], xDirection: -1, yDirection: -1 },
+    { start: [.76, .18], xDirection: -1, yDirection: 1 },
+    { start: [.76, .5], xDirection: -1, yDirection: -1 },
+    { start: [.76, .87], xDirection: -1, yDirection: -1 },
+  ];
+  const paths = await Promise.all(cases.map(({ start }) => flightPath(...start)));
+  for (const [index, path] of paths.entries()) {
+    const { start, xDirection, yDirection } = cases[index];
+    const [[x, y], [nextX, nextY]] = path;
+    assert.deepEqual([x, y], [start[0] * 2000, start[1] * 1000]);
+    assert.deepEqual(path.at(-1), [12, 12]);
+    assert.equal(Math.sign(nextX - x), xDirection, start.join(', '));
+    assert.equal(Math.sign(nextY - y), yDirection, start.join(', '));
+  }
+  const widest = path => Math.max(...path.map(([x]) => x)) - path[0][0];
+  assert.ok(widest(paths[1]) > 2 * widest(paths[0]));
+  assert.ok(Math.max(...paths[4].map(([, y]) => y)) > paths[4][0][1] + 100);
+  const approach = path => path.at(-2).map((value, axis) => value - path.at(-1)[axis]);
+  for (const index of [2, 5, 6]) {
+    const [x, y] = approach(paths[index]);
+    assert.ok(x > 5 * y);
+  }
+  const [approachX, approachY] = approach(paths[3]);
+  assert.ok(approachY > 5 * approachX);
+});
+
+test('nearby starts blend across both middle anchors and paths stay within a narrow viewport', async () => {
+  const [before, after] = await Promise.all([flightPath(.419, .499), flightPath(.421, .501)]);
+  assert.ok(before.every(([x, y], index) => Math.hypot(x - after[index][0], y - after[index][1]) < 5));
+
+  const narrow = await flightPath(.8, .15, 320, 600);
+  assert.ok(narrow.every(([x, y]) => x >= 12 && x <= 108 && y >= 12 && y <= 488));
 });
 
 test('reduced motion lands immediately and manual movement cancels a flight', async () => {
