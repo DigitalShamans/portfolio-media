@@ -80,7 +80,7 @@
             {% endunless %}
             {% assign gallery_preloads = site.data.portfolio_gallery_preloads[gallery.folder] %}
             <li>
-              <a class="recent-gallery" href="{{ gallery_url | relative_url }}"{% include gallery-description-tooltip.html url=gallery_url %}
+              <a class="recent-gallery" href="{{ gallery_url | relative_url }}"
                 {% unless gallery.locked %}
                   {% if gallery_preloads %}
                     data-gallery-preloads="{{ gallery_preloads | jsonify | escape }}"
@@ -119,7 +119,7 @@
               {% endif %}
             {% endif %}
             {% assign cover_url = site.data.portfolio_card_image_urls[project.coverArtworkId] | default: project.cover %}
-            <a class="portfolio-card" data-tile-id="{{ project.tileId | escape }}" href="{{ project.url | default: studio_project_url | escape }}"{% if project.url %}{% include gallery-description-tooltip.html url=project.url %}{% endif %}{% if preview_url %} data-gallery-preview="{{ preview_url | escape }}"{% endif %}>
+            <a class="portfolio-card" data-tile-id="{{ project.tileId | escape }}" href="{{ project.url | default: studio_project_url | escape }}"{% if preview_url %} data-gallery-preview="{{ preview_url | escape }}"{% endif %}>
               <img src="{{ cover_url | escape }}" data-artwork-id="{{ project.coverArtworkId | escape }}" width="400" height="400" loading="lazy" decoding="async" alt="{{ project.title | escape }}">
             </a>
           </li>
