@@ -20,10 +20,14 @@
   scroll-margin-block-start: calc(var(--home-header-height, 9rem) + 1rem);
 }
 
+.portfolio-home .portfolio-main { padding-block-end: 1.125rem; }
+
 .homepage-about {
   margin-block-start: clamp(2.5rem, 6vw, 5rem);
   border-block-start: 1px solid var(--border);
 }
+
+.homepage-about .about-content { padding-block-end: clamp(1rem, 2.5vw, 2rem); }
 
 @media (prefers-reduced-motion: no-preference) {
   html:has(.portfolio-home) { scroll-behavior: smooth; }
