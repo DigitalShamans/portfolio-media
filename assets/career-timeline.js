@@ -45,6 +45,7 @@
   const fullImage = imageDialog.querySelector('[data-career-image-full]');
   const ns = 'http://www.w3.org/2000/svg';
   const desktopCurveAspect = 1.25;
+  const desktopScrollReferenceHeight = 1440;
   const minimumDesktopCardScale = .64;
   const curveExtent = 1.22;
   const mobileCardInset = 16;
@@ -804,12 +805,19 @@
       diagnostics?.state('resume-reveals', 'Cards shown together', reason);
       return;
     }
-    const revealLine = Math.round(viewport * (narrow ? .65 : .5));
-    const normalStart = Math.max(0, documentTop - revealLine);
     const tailHeight = (narrow ? (contact?.offsetHeight || 0) + 16 : 0) +
       (document.querySelector('.career-outro')?.offsetHeight || 0) +
       (document.querySelector('.portfolio-footer')?.offsetHeight || 0);
-    const maximumEnd = documentTop + contentHeight + tailHeight - viewport - 1;
+
+    function scrollRange(viewportHeight) {
+      const revealLine = Math.round(viewportHeight * (narrow ? .65 : .5));
+      const start = Math.max(0, documentTop - revealLine);
+      const maximumEnd = documentTop + contentHeight + tailHeight - viewportHeight - 1;
+      const curveEnd = Math.max(documentTop + height - revealLine, documentTop + contentHeight - viewportHeight);
+      return { start, end: Math.min(maximumEnd, curveEnd), maximumEnd };
+    }
+
+    const { start: normalStart, end: normalEnd, maximumEnd } = scrollRange(viewport);
     if (maximumEnd <= normalStart) {
       diagnostics?.state('resume-timeline', 'Static layout', 'The timeline had no scroll range.');
       diagnostics?.state('resume-reveals', 'Cards shown together', 'The timeline had no scroll range.');
@@ -817,13 +825,18 @@
       gsap.set(texts, { autoAlpha: 1 });
       return;
     }
-    const normalEnd = Math.min(maximumEnd, Math.max(documentTop + height - revealLine, documentTop + contentHeight - viewport));
     const normalDistance = Math.max(1, normalEnd - normalStart);
+    let pacingDistance = normalDistance;
+    if (desktop && !narrow && viewport > desktopScrollReferenceHeight) {
+      // Match the 1440px viewport's scroll pace while the camera uses the actual height.
+      const { start, end } = scrollRange(desktopScrollReferenceHeight);
+      pacingDistance = Math.max(normalDistance, end - start);
+    }
     const lastStopAt = points[points.length - 1].progress;
     const endAt = slowMobile ? lastStopAt : 1;
     const openingWeight = portraitOpening ? journeyDistance(points[1].progress) : 0;
     const endWeight = journeyDistance(endAt, openingWeight);
-    const scrollDistance = normalDistance * scrollMultiplier * endWeight;
+    const scrollDistance = pacingDistance * scrollMultiplier * endWeight;
     const end = normalStart + scrollDistance;
     let stageHeight = viewport;
     let mobileStops;
