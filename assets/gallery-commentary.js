@@ -35,7 +35,8 @@
   if (!project?.note) return;
   const staticPage = dock.hasAttribute('data-commentary-page');
   const about = dock.dataset.commentaryAbout ? JSON.parse(dock.dataset.commentaryAbout) : null;
-  const placeDock = enableDockMovement();
+  const topLeft = { x: 0, y: 0 };
+  const { place: placeDock, placeAt: placeDockAt, flyTo: flyDockTo, getPosition: dockPosition } = enableDockMovement();
 
   const notesById = new Map();
   const notesByFilename = new Map();
@@ -70,6 +71,7 @@
     const viewport = window.visualViewport;
     const nudge = { ArrowLeft: [-24, 0], ArrowRight: [24, 0], ArrowUp: [0, -24], ArrowDown: [0, 24] };
     let position;
+    let flight;
     let gesture;
     let pendingTap;
     let handledTap;
@@ -106,8 +108,38 @@
     function moveTo(x, y) {
       const { left, top, width, height } = viewportBounds();
       if (!width || !height) return;
-      position = { x: (x - left) / width, y: (y - top) / height };
-      position = place() ?? position;
+      position = placeAt({ x: (x - left) / width, y: (y - top) / height }) ?? position;
+    }
+
+    function placeAt(next) {
+      flight?.cancel();
+      position = next;
+      if (!position) delete dock.dataset.positioned;
+      return place();
+    }
+
+    async function flyTo(destination) {
+      const from = dock.getBoundingClientRect();
+      placeAt(destination);
+      const to = dock.getBoundingClientRect();
+      const dx = from.left - to.left;
+      const dy = from.top - to.top;
+      const distance = Math.hypot(dx, dy);
+      if (distance < 1 || !dock.animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return true;
+
+      // Move the layout to the destination first, then animate the visual offset in viewport pixels.
+      const animation = dock.animate([{ translate: `${dx}px ${dy}px` }, { translate: '0px 0px' }], {
+        duration: Math.min(540, 300 + distance * .18), easing: 'cubic-bezier(.36, .12, .2, 1)',
+      });
+      flight = animation;
+      try {
+        await animation.finished;
+        return true;
+      } catch {
+        return false;
+      } finally {
+        if (flight === animation) flight = undefined;
+      }
     }
 
     function save() {
@@ -131,7 +163,7 @@
       handledTap = undefined;
       suppressPointerClick = false;
       if (event.target === searchInput) return;
-      const { left, top } = dock.getBoundingClientRect();
+      const { left, top, height } = dock.getBoundingClientRect();
       const touch = event.pointerType === 'touch';
       const control = touch ? event.target.closest('button:not(:disabled), summary') : null;
       const touchToggle = !!control && (control === trigger || control === panelToggle);
@@ -139,6 +171,7 @@
         id: event.pointerId, x: event.clientX, y: event.clientY, left, top,
         started: event.timeStamp,
         scrollTop: panelBody.scrollTop,
+        scrollScale: dock.offsetHeight && height ? dock.offsetHeight / height : 1,
         scrollable: touch && panelBody.contains(event.target) && panelBody.scrollHeight > panelBody.clientHeight + 1,
         control, touchToggle, dragDistance: touchToggle ? 10 : 6
       };
@@ -159,7 +192,7 @@
         dock.setPointerCapture(event.pointerId);
         if (!scroll) dock.dataset.dragging = '';
       }
-      if (gesture.action === 'scroll') panelBody.scrollTop = gesture.scrollTop - dy;
+      if (gesture.action === 'scroll') panelBody.scrollTop = gesture.scrollTop - dy * gesture.scrollScale;
       else moveTo(gesture.left + dx, gesture.top + dy);
     }, { passive: true });
 
@@ -207,11 +240,11 @@
 
     new ResizeObserver(place).observe(dock);
     window.addEventListener('resize', place);
-    window.addEventListener('pageshow', restorePosition);
+    window.addEventListener('pageshow', event => { if (event.persisted) restorePosition(); });
     viewport?.addEventListener('resize', place);
     viewport?.addEventListener('scroll', place);
     restorePosition();
-    return place;
+    return { place, placeAt, flyTo, getPosition: () => position ?? null };
   }
 
   function visitState() {
@@ -238,7 +271,7 @@
   }
 
   function captureHistorySource() {
-    return { top: Math.max(0, window.scrollY), mode, about: activeProject === about };
+    return { top: Math.max(0, window.scrollY), mode, about: activeProject === about, dockPosition: dockPosition() };
   }
 
   function rememberHistorySource(source) {
@@ -254,7 +287,7 @@
     updateLocationBack();
   }
 
-  function claimHistoryArrival() {
+  function claimHistoryArrival(position) {
     let href;
     try {
       href = sessionStorage.getItem(arrivalKey);
@@ -263,14 +296,15 @@
     if (href === location.href) {
       history.replaceState({
         ...history.state,
-        portfolioAssistant: { href, destination: 'search' }
+        portfolioAssistant: { href, destination: 'search', dockPosition: position }
       }, '');
     }
     updateLocationBack();
+    return href === location.href;
   }
 
-  function rememberCrossPageArrival(url) {
-    rememberHistorySource(captureHistorySource());
+  function rememberCrossPageArrival(url, source) {
+    rememberHistorySource(source);
     if (url.origin !== location.origin) return;
     try { sessionStorage.setItem(arrivalKey, url.href); }
     catch { /* The browser still navigates to the result. */ }
@@ -1255,13 +1289,21 @@
       for (const [from, to] of match.corrections ?? []) selection.append('spelling', `${from}:${to}`);
       for (const field of new Set(match.supportingFields)) selection.append('evidence', field);
       url.hash = selection.toString();
-      if (url.origin !== location.origin || url.pathname !== location.pathname || url.search !== location.search) {
-        rememberCrossPageArrival(url);
+      const crossPage = url.origin !== location.origin || url.pathname !== location.pathname || url.search !== location.search;
+      const galleryJump = entry.reference || entry.manifest || (!staticPage && !crossPage);
+      const source = captureHistorySource();
+      if (galleryJump) {
+        const href = location.href;
+        const landed = await flyDockTo(topLeft);
+        if (!landed || request !== searchRequest || href !== location.href) return;
+      }
+      if (crossPage) {
+        rememberCrossPageArrival(url, source);
         location.assign(url.href);
         return;
       }
       if (location.hash !== url.hash || (!entry.reference && window.scrollY > 1)) {
-        pushHistoryLocation(url.href, { destination: 'search' }, captureHistorySource());
+        pushHistoryLocation(url.href, { destination: 'search', dockPosition: dockPosition() }, source);
       }
       showMatch(match, result ? query : undefined, true);
     });
@@ -1306,6 +1348,7 @@
       updateLocationBack();
       if (!entry || visitState() === 'dismissed') return false;
       searchRequest++;
+      if (entry.dockPosition !== undefined) placeDockAt(entry.dockPosition);
       // Revisit a previous search match with its selected comparison, if any.
       if (openMatchFromUrl(true, entry.top)) return true;
       activeProject = entry.about && about ? about : project;
@@ -1348,7 +1391,8 @@
     const reload = navigationType === 'reload';
     const sameSite = document.referrer && new URL(document.referrer).origin === location.origin;
     if (reload && visitState() === 'dismissed') remember('seen');
-    claimHistoryArrival();
+    const arrivalPosition = staticPage ? undefined : topLeft;
+    if (claimHistoryArrival(arrivalPosition) && arrivalPosition) placeDockAt(arrivalPosition);
     const state = visitState();
     if (state === 'dismissed') setMode('dismissed');
     else if (!(navigationType === 'back_forward' && restoreHistoryLocation()) && !openMatchFromUrl()) {

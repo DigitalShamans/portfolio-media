@@ -10,7 +10,7 @@ const script = fs.readFileSync(path.join(__dirname, '../../assets/gallery-commen
 const helpers = script.slice(script.indexOf('  function historyLocation()'), script.indexOf('  function setMode('));
 const home = 'https://digitalshamans.co.uk/artur/';
 
-function navigation(href, storage = new Map()) {
+function navigation(href, storage = new Map(), position = null) {
   const location = new URL(href);
   const locationBack = {};
   const history = {
@@ -25,6 +25,7 @@ function navigation(href, storage = new Map()) {
     ({ captureHistorySource, pushHistoryLocation, claimHistoryArrival, rememberCrossPageArrival, updateLocationBack });
   `, {
     history, location, locationBack, window: { scrollY: 210 }, mode: 'opening', activeProject: {}, about: undefined,
+    dockPosition: () => position,
     sessionStorage: { setItem: (key, value) => storage.set(key, value), getItem: key => storage.get(key),
       removeItem: key => storage.delete(key) },
     arrivalKey: 'assistant-arrival'
@@ -52,16 +53,20 @@ test('a same-page assistant jump exposes Back only on its recorded destination',
 
 test('only an assistant-initiated cross-page search enables navigation Back on arrival', () => {
   const gallery = new URL('galleries/battlezone-vr/#show-work=1', home);
+  const corner = { x: 0, y: 0 };
   const sharedLink = navigation(gallery.href);
-  sharedLink.claimHistoryArrival();
+  assert.equal(sharedLink.claimHistoryArrival(corner), false);
   assert.equal(sharedLink.locationBack.hidden, true);
 
-  const source = navigation(home);
-  source.rememberCrossPageArrival(gallery);
+  const start = { x: .6, y: .5 };
+  const source = navigation(home, new Map(), start);
+  source.rememberCrossPageArrival(gallery, source.captureHistorySource());
   assert.equal(source.history.state.portfolioAssistant.top, 210);
+  assert.deepEqual(source.history.state.portfolioAssistant.dockPosition, start);
   const arrival = navigation(gallery.href, source.storage);
-  arrival.claimHistoryArrival();
+  assert.equal(arrival.claimHistoryArrival(corner), true);
   assert.equal(arrival.locationBack.hidden, false);
   assert.equal(arrival.history.state.portfolioAssistant.destination, 'search');
+  assert.deepEqual(arrival.history.state.portfolioAssistant.dockPosition, corner);
   assert.equal(arrival.storage.size, 0);
 });

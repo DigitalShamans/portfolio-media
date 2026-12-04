@@ -9,13 +9,16 @@ const { runInNewContext } = require('node:vm');
 const script = readFileSync(join(__dirname, '../../assets/gallery-commentary.js'), 'utf8');
 const movement = script.slice(script.indexOf('  function enableDockMovement('), script.indexOf('  function visitState('));
 
-function initialize() {
+function initialize({ scale = 1, reducedMotion = false, scrollable = false } = {}) {
   const dockEvents = {};
   const windowEvents = {};
-  const rect = { left: 20, top: 100, width: 200, height: 100 };
+  const rect = { left: 20, top: 100, width: 200 * scale, height: 100 * scale };
+  const viewport = { clientWidth: 412, clientHeight: 800 };
   const captures = [];
   const clicks = [];
   const styles = new Map();
+  const animations = [];
+  const panelBody = { contains: () => scrollable, scrollTop: 100, scrollHeight: 400, clientHeight: 100 };
   let frame;
 
   function click(target, detail = 1) {
@@ -37,18 +40,26 @@ function initialize() {
   const panelToggle = button();
   const dismiss = button();
   const dock = {
-    offsetWidth: rect.width,
+    offsetWidth: 200,
+    offsetHeight: 100,
     dataset: {},
     style: { setProperty: (key, value) => styles.set(key, value) },
-    getBoundingClientRect: () => rect,
+    getBoundingClientRect: () => dock.dataset.positioned === '' && styles.has('--commentary-left')
+      ? { ...rect, left: parseFloat(styles.get('--commentary-left')), top: parseFloat(styles.get('--commentary-top')) }
+      : rect,
+    animate(keyframes, options) {
+      const { promise, resolve, reject } = Promise.withResolvers();
+      animations.push({ keyframes, options, finish: resolve });
+      return { finished: promise, cancel: reject };
+    },
     setPointerCapture: id => captures.push(id),
     addEventListener: (type, handler) => { dockEvents[type] = handler; },
   };
 
-  runInNewContext(movement + '\nenableDockMovement();', {
-    dock, trigger, panelToggle, searchInput: {}, panelBody: { contains: () => false },
-    window: { addEventListener: (type, handler) => { windowEvents[type] = handler; } },
-    document: { documentElement: { clientWidth: 412, clientHeight: 800 }, elementFromPoint: () => null },
+  const placement = runInNewContext(movement + '\nenableDockMovement();', {
+    dock, trigger, panelToggle, searchInput: {}, panelBody,
+    window: { matchMedia: () => ({ matches: reducedMotion }), addEventListener: (type, handler) => { windowEvents[type] = handler; } },
+    document: { documentElement: viewport, elementFromPoint: () => null },
     localStorage: { getItem: () => null, setItem() {} },
     ResizeObserver: class { observe() {} },
     requestAnimationFrame: callback => { frame = callback; return 1; },
@@ -69,7 +80,7 @@ function initialize() {
     callback?.();
   }
 
-  return { trigger, panelToggle, dismiss, captures, clicks, styles, begin, click, draw };
+  return { trigger, panelToggle, dismiss, captures, clicks, styles, begin, click, draw, placement, animations, viewport, panelBody };
 }
 
 test('touching either assistant toggle can drift just under 10 px and activate once', () => {
@@ -123,6 +134,45 @@ test('a mouse gesture or a touch on another control still starts a drag at 6 px'
     assert.deepEqual(assistant.captures, [1]);
     assert.deepEqual(assistant.clicks, []);
   }
+});
+
+test('drag and inner scroll use the scaled touch window dimensions', () => {
+  const assistant = initialize({ scale: .8 });
+  assistant.begin(assistant.panelToggle)('pointermove', 300, 0);
+  assert.equal(assistant.styles.get('--commentary-left'), '240px');
+
+  const scrollable = initialize({ scale: .8, scrollable: true });
+  scrollable.begin(scrollable.dismiss)('pointermove', 0, -20);
+  assert.equal(scrollable.panelBody.scrollTop, 125);
+  assert.equal(scrollable.styles.has('--commentary-top'), false);
+});
+
+test('a flight starts at the displayed position and keeps its corner on resize', async () => {
+  const assistant = initialize({ scale: .8 });
+  const flight = assistant.placement.flyTo({ x: 0, y: 0 });
+  const animation = assistant.animations[0];
+  assert.equal(animation.keyframes[0].translate, '8px 88px');
+  assert.equal(animation.keyframes[1].translate, '0px 0px');
+  assert.equal(assistant.styles.get('--commentary-left'), '12px');
+  assert.equal(assistant.styles.get('--commentary-top'), '12px');
+  animation.finish();
+  assert.equal(await flight, true);
+
+  assistant.viewport.clientWidth = 800;
+  assistant.placement.place();
+  assert.equal(assistant.styles.get('--commentary-left'), '12px');
+});
+
+test('reduced motion lands immediately and manual movement cancels a flight', async () => {
+  const reduced = initialize({ reducedMotion: true });
+  assert.equal(await reduced.placement.flyTo({ x: 0, y: 0 }), true);
+  assert.equal(reduced.styles.get('--commentary-top'), '12px');
+  assert.equal(reduced.animations.length, 0);
+
+  const assistant = initialize();
+  const flight = assistant.placement.flyTo({ x: 0, y: 0 });
+  assistant.begin(assistant.panelToggle)('pointermove', 20, 0);
+  assert.equal(await flight, false);
 });
 
 test('collapsing after a tap preserves keyboard focus return for Escape and keyboard clicks', () => {

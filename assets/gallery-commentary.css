@@ -9,6 +9,7 @@
   inset-inline-start: max(12px, env(safe-area-inset-left, 0px));
   inset-block-end: max(16px, env(safe-area-inset-bottom, 0px));
   max-inline-size: var(--commentary-max-width, calc(100vw - 24px));
+  transform-origin: left bottom;
   color: var(--text);
   font-size: .9rem;
   line-height: 1.45;
@@ -20,8 +21,10 @@
 }
 
 .gallery-commentary[data-positioned] {
-  inset: var(--commentary-top) auto auto var(--commentary-left);
+  inset: max(var(--commentary-top), env(safe-area-inset-top, 0px)) auto auto
+    max(var(--commentary-left), env(safe-area-inset-left, 0px));
   inline-size: max-content;
+  transform-origin: left top;
 }
 
 .gallery-commentary[data-robot-tab] {
@@ -327,6 +330,7 @@ body:has(dialog[open]) .gallery-commentary {
 }
 
 @media (pointer: coarse) {
+  .gallery-commentary { scale: .8; }
   .gallery-commentary__search button > span {
     position: relative;
     inset-block-start: 1px;

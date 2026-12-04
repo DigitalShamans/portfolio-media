@@ -361,27 +361,46 @@ test('GO opens a curated gallery for a miss and preserves searches with supporti
   for (const prefix of ['', '/artur']) {
     const navigation = [];
     const recordedDestinations = [];
+    const samePageJumps = [];
+    const shown = [];
     const searchInput = {};
     const searchStatus = {};
+    const topLeft = { x: 0, y: 0 };
+    const source = { top: 120, dockPosition: { x: .6, y: .5 } };
+    const location = new URL(`${origin}${prefix}/`);
+    location.assign = href => navigation.push(new URL(href));
+    const takeoff = Promise.withResolvers();
+    let flight = takeoff.promise;
+    let flights = 0;
     let submit;
     const candidate = (key, engine) => ({ key, title: key, url: `${prefix}/galleries/${key}/`, context: { note: 'Authored work' },
       manifest: `/galleries/${key}/gallery.json`,
       metadataFields: [{ label: 'Engine', value: engine }, { label: 'Platforms', value: 'PC VR' },
         { label: 'Tags', value: 'Dungeon, Corridor' }] });
+    const gallery = candidate('asura-work', 'Asura');
+    gallery.artworks = [{ title: 'Vault Study', reference: artworkId, context: { note: 'The vault from above.' } }];
     runInNewContext([
       commentaryScript.slice(commentaryScript.indexOf('  function dialogueTurns('), commentaryScript.indexOf('  function showTurn(')),
       commentaryScript.slice(commentaryScript.indexOf('  const searchStopWords'), commentaryScript.indexOf('  function loadTopics')),
       commentaryScript.slice(commentaryScript.indexOf("    searchForm.addEventListener('submit'"), commentaryScript.indexOf("    searchInput.addEventListener('input'")),
     ].join('\n'), {
       searchInput, searchStatus, searchRequest: 0, URL, URLSearchParams, isCurrent: () => false,
+      location, staticPage: true, topLeft, captureHistorySource: () => source, dockPosition: () => topLeft,
+      flyDockTo: destination => { assert.equal(destination, topLeft); flights++; return flight; },
+      pushHistoryLocation: (href, destination, originState) => samePageJumps.push({ href, destination, originState }),
+      showMatch: match => shown.push(match.entry.reference),
       fallbackGalleries: { 'unity-work': artworkId },
       searchForm: { addEventListener(_type, handler) { submit = handler; } },
-      loadSearchIndex: async () => [candidate('unity-work', 'Unity'), candidate('asura-work', 'Asura')],
-      location: { origin, search: '', pathname: `${prefix}/`, href: `${origin}${prefix}/`, assign: href => navigation.push(new URL(href)) },
-      rememberCrossPageArrival: url => recordedDestinations.push(url.href),
+      loadSearchIndex: async () => [candidate('unity-work', 'Unity'), gallery],
+      rememberCrossPageArrival: (url, originState) => { assert.equal(originState, source); recordedDestinations.push(url.href); },
     });
     const go = query => { searchInput.value = query; return submit({ preventDefault() {} }); };
-    await go('Show me VR work using Unity with dinosaurs');
+    const fallback = go('Show me VR work using Unity with dinosaurs');
+    await new Promise(setImmediate);
+    assert.equal(flights, 1);
+    assert.equal(navigation.length, 0);
+    takeoff.resolve(true);
+    await fallback;
     assert.equal(navigation[0].pathname, `${prefix}/galleries/unity-work/`);
     assert.equal(navigation[0].hash, '#show-work=1');
     assert.deepEqual(recordedDestinations, [navigation[0].href]);
@@ -412,6 +431,17 @@ test('GO opens a curated gallery for a miss and preserves searches with supporti
     assert.equal(subject.get('query'), 'A hallway without Unity');
     assert.equal(subject.get('subject'), '1');
     assert.equal(subject.get('evidence'), 'Engine');
+
+    location.href = `${origin}${gallery.url}`;
+    await go('Vault Study');
+    assert.equal(flights, 5);
+    assert.deepEqual(shown, [artworkId]);
+    assert.equal(samePageJumps[0].destination.dockPosition, topLeft);
+    assert.equal(samePageJumps[0].originState, source);
+    flight = Promise.resolve(false);
+    await go('Unity');
+    assert.equal(navigation.length, 4);
+    assert.equal(samePageJumps.length, 1);
   }
 });
 
