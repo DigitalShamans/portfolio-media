@@ -427,18 +427,20 @@
     panel = document.createElement('details');
     panel.className = 'portfolio-diagnostics';
     panel.innerHTML = '<summary>Diagnostics</summary>' +
-      '<div class="portfolio-diagnostics__body"><p data-environment></p><p data-libraries></p><dl></dl>' +
+      '<div class="portfolio-diagnostics__body">' +
+      '<details class="portfolio-diagnostics__website" data-website-diagnostics><summary>Website diagnostics</summary>' +
+      '<p data-environment></p><p data-libraries></p><dl></dl>' +
+      '<div class="portfolio-diagnostics__actions"><button type="button" data-record>Record 10 seconds</button></div></details>' +
       '<details class="portfolio-diagnostics__eve" data-eve-diagnostics><summary>EVE — Metadata diagnostics</summary>' +
       '<p data-eve-status role="status">Not measured.</p><div class="portfolio-diagnostics__actions">' +
       '<button type="button" data-eve-run disabled>Run full validation</button></div>' +
       '<p>Normal search and full validation are measured separately. Totals remain unknown if manifests are missing. Offline fallback may be outdated.</p>' +
       '<div data-eve-results></div></details>' +
-      '<div class="portfolio-diagnostics__actions"><button type="button" data-record>Record 10 seconds</button>' +
-      '<button type="button" data-copy>Copy report</button><button type="button" data-exit>Exit diagnostics</button></div>' +
+      '<div class="portfolio-diagnostics__actions"><button type="button" data-copy>Copy report</button><button type="button" data-exit>Exit diagnostics</button></div>' +
       '<div class="portfolio-diagnostics__status" role="status"></div>' +
       '<textarea aria-label="Diagnostic report" rows="7" readonly hidden></textarea></div>';
     summary = panel.querySelector('summary');
-    results = panel.querySelector('dl');
+    results = panel.querySelector('[data-website-diagnostics] dl');
     status = panel.querySelector('.portfolio-diagnostics__status');
     actions = panel.querySelector('[data-record]').parentElement;
     manualCopy = panel.querySelector('textarea');
@@ -446,8 +448,8 @@
     panel.querySelector('[data-eve-run]').addEventListener('click', runEveValidation);
     panel.addEventListener('wheel', event => event.stopPropagation(), { passive: true });
     actions.querySelector('[data-record]').addEventListener('click', recordTest);
-    actions.querySelector('[data-copy]').addEventListener('click', copyReport);
-    actions.querySelector('[data-exit]').addEventListener('click', exit);
+    panel.querySelector('[data-copy]').addEventListener('click', copyReport);
+    panel.querySelector('[data-exit]').addEventListener('click', exit);
     document.body.append(panel);
   }
 

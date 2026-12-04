@@ -147,3 +147,18 @@ test('EVE coverage snapshots appear in the existing diagnostic report without ex
   assert.equal(report.pages[0].features['eve-search'].details.artwork.indexedPlacements, 100);
   assert.equal(current.loaded.length, 1, 'only existing diagnostics script requested');
 });
+
+test('website and EVE diagnostics have independent, initially collapsed sections and shared report controls', () => {
+  const markup = core.slice(core.indexOf("panel.innerHTML ="), core.indexOf("summary = panel.querySelector('summary')"));
+  const website = markup.match(/<details class="portfolio-diagnostics__website" data-website-diagnostics><summary>Website diagnostics<\/summary>([\s\S]*?)<\/details>/);
+  const eve = markup.match(/<details class="portfolio-diagnostics__eve" data-eve-diagnostics><summary>EVE — Metadata diagnostics<\/summary>([\s\S]*?)<\/details>/);
+  assert.ok(website, 'website diagnostics are independently collapsible and initially closed');
+  assert.ok(eve, 'EVE diagnostics remain independently collapsible and initially closed');
+  for (const selector of ['data-environment', 'data-libraries', '<dl>', 'data-record']) {
+    assert.ok(website[1].includes(selector), selector + ' belongs inside website diagnostics');
+  }
+  assert.ok(eve[1].includes('data-eve-run'));
+  assert.doesNotMatch(website[1] + eve[1], /data-copy|data-exit/);
+  assert.match(markup.slice(markup.indexOf(eve[0]) + eve[0].length), /data-copy[\s\S]*data-exit/);
+  assert.match(core, /results = panel\.querySelector\('\[data-website-diagnostics\] dl'\)/);
+});
