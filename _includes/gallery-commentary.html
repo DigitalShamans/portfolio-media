@@ -12,6 +12,7 @@
       </div>
     {% endcapture %}
   {% endif %}
+  <div class="gallery-commentary-layer">
   <aside class="gallery-commentary" aria-label="Behind the Work" hidden
     data-commentary="{{ include.data | jsonify | escape }}" data-voice="{{ include.voice | escape }}"
     {% if show_dialogue %}data-dialogue{% endif %}
@@ -69,4 +70,5 @@
     </section>
     <span class="gallery-commentary__greeting" id="gallery-commentary-greeting" role="tooltip" hidden></span>
   </aside>
+  </div>
 {% endif %}

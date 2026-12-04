@@ -90,3 +90,16 @@ test('a document swap hands off the current flight frame to its matching gallery
   assert.equal(arrival.claimHistoryArrival({ x: 0, y: 0 }), undefined);
   assert.equal(arrival.storage.size, 0);
 });
+
+test('an EVE page transition resumes from the frame captured before the outgoing snapshot', () => {
+  const gallery = new URL('galleries/battlezone-vr/#show-work=1', home);
+  const snapshot = { keyframes: [{ translate: '500px 300px' }, { translate: '0px 0px' }], elapsed: 180, duration: 800 };
+  const source = navigation(home, new Map(), { x: .6, y: .5 }, snapshot);
+  source.rememberCrossPageArrival(gallery, source.captureHistorySource(), true);
+  source.events.pageswap({ viewTransition: { types: new Set(['eve-gallery']) } });
+  snapshot.elapsed = 240;
+  source.events.pagehide();
+
+  const arrival = navigation(gallery.href, source.storage);
+  assert.equal(arrival.claimHistoryArrival({ x: 0, y: 0 }).flight.elapsed, 180);
+});

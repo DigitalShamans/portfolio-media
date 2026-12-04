@@ -54,8 +54,7 @@
     .gallery-access__escape a { color: var(--muted); text-underline-offset: .25em; }
     .gallery-access__escape a:hover, .gallery-access__escape a:focus-visible { color: var(--text); }
   </style>
-  <link rel="stylesheet" href="{{ '/assets/portfolio-gallery-transition.css' | relative_url }}?v=6">
-  <script src="{{ '/assets/portfolio-gallery-transition.js' | relative_url }}?v=6"></script>
+  {% include portfolio-gallery-transition.html %}
   <link rel="expect" href="{{ page.url | relative_url }}#access-message" blocking="render" media="(prefers-reduced-motion: no-preference)">
   {% include personal-typography.html %}
   {% unless page.portfolio == 'personal' %}{% include about-entry.html %}{% endunless %}
@@ -274,7 +273,7 @@
         await loadScript('../gallery-data.js?v=5');
         await loadScript('../gallery-viewer.js?v={{ gallery_viewer_version }}');
         void loadScript("{{ '/assets/portfolio-metadata.js' | relative_url }}?v=6")
-          .then(() => loadScript("{{ '/assets/gallery-commentary.js' | relative_url }}?v=38")).catch(() => {});
+          .then(() => loadScript("{{ '/assets/gallery-commentary.js' | relative_url }}?v=39")).catch(() => {});
       } catch {
         document.querySelector('#gallery-status').textContent =
           'The gallery could not be loaded. Please reload to try again.';
