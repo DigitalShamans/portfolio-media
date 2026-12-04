@@ -442,6 +442,7 @@ test('GO opens a curated gallery for a miss and preserves searches with supporti
     await go('Unity');
     assert.equal(navigation.length, 4);
     assert.equal(samePageJumps.length, 1);
+    assert.equal(searchStatus.textContent, '');
   }
 });
 
