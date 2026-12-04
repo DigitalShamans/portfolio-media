@@ -143,6 +143,8 @@
   container: footer-copy / inline-size;
 }
 
+.portfolio-footer__diagnostics { text-decoration: none; }
+
 .portfolio-footer__compact { display: none; }
 
 .portfolio-footer__compact summary {

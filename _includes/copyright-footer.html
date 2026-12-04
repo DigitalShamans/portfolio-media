@@ -4,9 +4,12 @@
   <div class="site-shell portfolio-footer__inner">
     <div class="portfolio-footer__copy">
       <div>
-        © <span data-copyright-year>{{ site.time | date: "%Y" }}</span> {{ footer_owner | escape }}
+        © <span data-copyright-year>{{ site.time | date: "%Y" }}</span>
         {% if footer_owner == 'Digital Shamans Ltd.' %}
+          {{ footer_owner | remove: '.' | escape }}<a class="portfolio-footer__diagnostics" href="?diagnostics=open" aria-label="Open website diagnostics">.</a>
           · No. 13053318<span class="portfolio-footer__wide"> · Registered in England and Wales</span>
+        {% else %}
+          {{ footer_owner | escape }}
         {% endif %}
       </div>
       {% if footer_owner == 'Digital Shamans Ltd.' %}
