@@ -769,9 +769,9 @@
     });
     const slowMobile = narrow && canAnimate && !reducedMotion.matches;
     track.style.setProperty('--career-first-stop-y', points[0].y * sceneScale + 'px');
-    // Double desktop travel and keep the existing gesture distance on mobile.
     const touchScrollFactor = touchDevice.matches ? .5 : 1;
-    const scrollMultiplier = (slowMobile ? 6 : 2) * touchScrollFactor * (narrow ? 1 : 2);
+    const desktopScrollFactor = desktop ? 1.25 : 1;
+    const scrollMultiplier = (slowMobile ? 6 : 2) * touchScrollFactor * (narrow ? 1 : 2) * desktopScrollFactor;
     const trackLeft = track.getBoundingClientRect().left;
     const cameraAnchor = slowMobile ? trackLeft + mobileLayout.anchor : 0;
     const labels = mobilePlacement ? mobilePlacement.labels : placeLabels(points, metrics, width, scale, desktopLayout, trackLeft);
