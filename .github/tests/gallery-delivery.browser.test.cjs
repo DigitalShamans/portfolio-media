@@ -67,6 +67,7 @@ after(() => browser?.close());
 
 function scripts(layout) {
   return layout.slice(layout.indexOf('  <script src=', layout.indexOf('</head>')), layout.indexOf('</body>'))
+    .replace('{% include gallery-metadata-inspector-bootstrap.html %}', read('_includes/gallery-metadata-inspector-bootstrap.html'))
     .replace(/{{ '(\/[^']+)' \| relative_url }}/g, '$1');
 }
 

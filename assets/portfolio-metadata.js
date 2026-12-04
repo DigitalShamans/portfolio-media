@@ -2,6 +2,7 @@
 
 const PortfolioMetadata = (() => {
   const requests = new Map();
+  const protectedRequests = new WeakMap();
   const topicInventories = new WeakMap();
   const maximumAttempts = 2;
   const cacheName = 'portfolio-public-metadata-v1';
@@ -82,6 +83,27 @@ const PortfolioMetadata = (() => {
 
   function loadArtworkCatalogue(url, options) {
     return url ? read(url, parseCatalogue, true, options) : Promise.resolve({});
+  }
+
+  async function loadProtectedArtworkCatalogue(access, galleryReady) {
+    if (!access?.isActive()) throw new Error('Gallery unlock required.');
+    if (!protectedRequests.has(access)) {
+      const request = (async () => {
+        const gallery = await galleryReady;
+        if (!gallery?.entries || !access.isActive()) throw new Error('Protected gallery is unavailable.');
+        const records = parseCatalogue(await (await access.artworkCatalogue()).text());
+        const ids = new Set(gallery.entries.flatMap(row => row.artworkIds ?? []));
+        return Object.fromEntries([...ids].filter(id => id && Object.hasOwn(records, id) &&
+          records[id] && typeof records[id] === 'object' && !Array.isArray(records[id])).map(id => [id, records[id]]));
+      })().catch(error => {
+        protectedRequests.delete(access);
+        throw error;
+      });
+      protectedRequests.set(access, request);
+    }
+    const records = await protectedRequests.get(access);
+    if (!access.isActive()) throw new Error('Gallery unlock required.');
+    return records;
   }
 
   function loadTopics(url, voice, options) {
@@ -410,6 +432,6 @@ const PortfolioMetadata = (() => {
       store, sitemap, mode: 'full validation' });
   }
 
-  return { loadArtworkCatalogue, loadTopics, enrichTopics, addGalleryMetadata, artworkContext,
+  return { loadArtworkCatalogue, loadProtectedArtworkCatalogue, loadTopics, enrichTopics, addGalleryMetadata, artworkContext,
     createAudit, coverageReport, validateCoverage };
 })();
