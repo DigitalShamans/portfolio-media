@@ -79,6 +79,14 @@
     const flickSampleWindow = 90;
     const viewport = window.visualViewport;
     const nudge = { ArrowLeft: [-24, 0], ArrowRight: [24, 0], ArrowUp: [0, -24], ArrowDown: [0, 24] };
+    const flightColumns = [.06, .42, .76];
+    const flightRows = [.18, .50, .87];
+    // Takeoff and approach offsets in viewport units, ordered left to right and top to bottom.
+    const flightProfiles = [
+      [[.085, -.015, .07, .06], [-.035, -.16, .23, 0], [-.135, .17, .50, .455]],
+      [[.18, -.055, .15, .144], [-.194, -.134, .112, .125], [-.136, -.428, .47, 0]],
+      [[.265, -.05, .40, .26], [-.378, -.103, -.025, .32], [-.061, -.392, .40, 0]]
+    ];
     let position;
     let flight;
     let glideFrame;
@@ -131,17 +139,55 @@
       return place();
     }
 
+    function flightKeyframes(from, to, { left, top, width, height }, distance) {
+      const clamp = (value, min, max) => Math.max(min, Math.min(value, max));
+      const mix = (start, end, amount) => start.map((value, i) => value + (end[i] - value) * amount);
+      function blendAt(anchors, position) {
+        const index = Number(position >= anchors[1]);
+        const progress = clamp((position - anchors[index]) / (anchors[index + 1] - anchors[index]), 0, 1);
+        return [index, progress * progress * (3 - 2 * progress)];
+      }
+
+      const [column, across] = blendAt(flightColumns, (from.left - left) / width);
+      const [row, down] = blendAt(flightRows, (from.top - top) / height);
+      const upper = mix(flightProfiles[row][column], flightProfiles[row][column + 1], across);
+      const lower = mix(flightProfiles[row + 1][column], flightProfiles[row + 1][column + 1], across);
+      const [launchX, launchY, approachX, approachY] = mix(upper, lower, down);
+      const bend = Math.min(1, distance / (Math.min(width, height) * .32));
+      const keepXVisible = x => clamp(x, left + margin, left + width - from.width - margin);
+      const keepYVisible = y => clamp(y, top + margin, top + height - from.height - margin);
+      const takeoffX = keepXVisible(from.left + launchX * width * bend) - to.left;
+      const takeoffY = keepYVisible(from.top + launchY * height * bend) - to.top;
+      const landingX = keepXVisible(to.left + approachX * width * bend) - to.left;
+      const landingY = keepYVisible(to.top + approachY * height * bend) - to.top;
+      const dx = from.left - to.left;
+      const dy = from.top - to.top;
+
+      // Sample the cubic in CSS pixels and let the existing browser animation ease the whole flight.
+      const segments = 24;
+      return Array.from({ length: segments + 1 }, (_, index) => {
+        const t = index / segments;
+        const u = 1 - t;
+        const start = u ** 3;
+        const takeoff = 3 * u ** 2 * t;
+        const landing = 3 * u * t ** 2;
+        const x = start * dx + takeoff * takeoffX + landing * landingX;
+        const y = start * dy + takeoff * takeoffY + landing * landingY;
+        return { translate: `${x}px ${y}px` };
+      });
+    }
+
     async function flyTo(destination) {
       const from = dock.getBoundingClientRect();
       placeAt(destination);
       const to = dock.getBoundingClientRect();
-      const dx = from.left - to.left;
-      const dy = from.top - to.top;
-      const distance = Math.hypot(dx, dy);
-      if (distance < 1 || !dock.animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return true;
+      const bounds = viewportBounds();
+      const distance = Math.hypot(from.left - to.left, from.top - to.top);
+      if (distance < 1 || !bounds.width || !bounds.height || !dock.animate ||
+          window.matchMedia('(prefers-reduced-motion: reduce)').matches) return true;
 
       // Move the layout to the destination first, then animate the visual offset in viewport pixels.
-      const animation = dock.animate([{ translate: `${dx}px ${dy}px` }, { translate: '0px 0px' }], {
+      const animation = dock.animate(flightKeyframes(from, to, bounds, distance), {
         duration: Math.min(540, 300 + distance * .18), easing: 'cubic-bezier(.36, .12, .2, 1)',
       });
       flight = animation;
