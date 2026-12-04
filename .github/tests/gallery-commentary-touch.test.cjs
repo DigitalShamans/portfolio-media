@@ -296,67 +296,106 @@ function initializeGreetings({ random, storage, tooltipTop = 100, reload = false
     getBoundingClientRect: () => ({ top: 12, width: 350 }),
   });
   const document = element();
+  const math = Object.create(Math);
+  math.random = typeof random === 'function' ? random : () => random;
   let pending;
   runInNewContext(greetings + '\nenableIconGreetings(reload);', {
-    dock, document, window: element(), Math: { random: () => random }, reload,
+    dock, document, window: element(), Math: math, reload,
     sessionStorage: { getItem: key => storage.get(key) ?? null, setItem: (key, value) => storage.set(key, value),
       removeItem: key => storage.delete(key),
     },
     setTimeout: callback => { pending = callback; return 1; },
     clearTimeout: () => { pending = undefined; },
   });
-  return { icons, tooltip, document, flush() {
+  function flush() {
     const callback = pending;
     pending = undefined;
     callback?.();
-  } };
+  }
+  function hover(index = 0) {
+    icons[index].emit('pointerenter', { pointerType: 'mouse' });
+    flush();
+    assert.equal(tooltip.hidden, false);
+    const text = tooltip.textContent;
+    icons[index].emit('pointerleave');
+    flush();
+    assert.equal(tooltip.hidden, true);
+    return text;
+  }
+  return { icons, tooltip, document, flush, hover };
 }
 
-test('both first-hover greetings are possible and later hovers alternate across pages', () => {
-  for (const [random, first, next] of [
+test('both first-hover greetings are possible and the greetings continue across pages', () => {
+  for (const [initial, first, next] of [
     [.25, 'Let me show you around.', 'Let me help you out.'],
     [.75, 'Let me help you out.', 'Let me show you around.'],
   ]) {
     const storage = new Map();
-    const page = initializeGreetings({ random, storage });
+    let random = initial;
+    const page = initializeGreetings({ random: () => random, storage });
     page.icons[0].emit('pointerenter', { pointerType: 'touch' });
     page.flush();
     assert.equal(page.tooltip.hidden, true);
     assert.equal(storage.size, 0);
 
-    page.icons[1].emit('pointerenter', { pointerType: 'mouse' });
-    page.flush();
-    assert.equal(page.tooltip.textContent, `Hi! ${first}`);
-    page.icons[1].emit('pointerleave');
-    page.flush();
-    assert.equal(page.tooltip.hidden, true);
-    page.icons[1].emit('pointerenter', { pointerType: 'mouse' });
-    page.flush();
-    assert.equal(page.tooltip.textContent, next);
+    assert.equal(page.hover(1), `Hi! ${first}`);
+    random = 0;
+    assert.equal(page.hover(1), next);
 
-    const nextPage = initializeGreetings({ random, storage });
-    nextPage.icons[0].emit('pointerenter', { pointerType: 'mouse' });
-    nextPage.flush();
-    assert.equal(nextPage.tooltip.textContent, first);
+    const nextPage = initializeGreetings({ random: 0, storage });
+    assert.equal(nextPage.hover(), first);
   }
+});
+
+test('tabs with a greeting from the earlier rotation can continue without another introduction', () => {
+  const storage = new Map([['gallery-commentary:icon-greeting', '0']]);
+  const page = initializeGreetings({ random: 0, storage });
+  assert.equal(page.hover(), 'Let me help you out.');
+});
+
+test('three more greetings join the random pool after five repeat hovers', () => {
+  const storage = new Map();
+  const page = initializeGreetings({ random: .99, storage });
+  assert.equal(page.hover(), 'Hi! Let me help you out.');
+  for (let index = 0; index < 5; index++) {
+    assert.equal(page.hover(), index % 2 ? 'I can point out the details.' : 'I’ve got a few places in mind.');
+  }
+
+  let random = .99;
+  const nextPage = initializeGreetings({ random: () => random, storage });
+  assert.equal(nextPage.hover(), 'Pick a project. I’ll lead.');
+  assert.equal(nextPage.hover(), 'Shall we go behind the scenes?');
+  random = .875;
+  assert.equal(nextPage.hover(), 'Curious?');
+});
+
+test('the contribution line schedules Ask me across navigation even as the pool expands', () => {
+  const storage = new Map();
+  let random = .99;
+  const page = initializeGreetings({ random: () => random, storage });
+  page.hover();
+  for (let index = 0; index < 4; index++) page.hover();
+  random = .6;
+  assert.equal(page.hover(), 'Ask me who did what.');
+
+  const nextPage = initializeGreetings({ random: () => assert.fail('The follow-up must be selected without a random draw'), storage });
+  assert.equal(nextPage.hover(), 'Ask me.');
 });
 
 test('refresh brings back the first greeting without clearing other session state', () => {
   const storage = new Map([['gallery-commentary:studio', 'seen']]);
-  const page = initializeGreetings({ random: .25, storage });
-  page.icons[0].emit('pointerenter', { pointerType: 'mouse' });
-  page.flush();
-  assert.equal(page.tooltip.textContent, 'Hi! Let me show you around.');
+  let random = .25;
+  const page = initializeGreetings({ random: () => random, storage });
+  assert.equal(page.hover(), 'Hi! Let me show you around.');
+  random = .5;
+  assert.equal(page.hover(), 'Ask me who did what.');
 
   const refreshed = initializeGreetings({ random: .75, storage, reload: true });
   assert.deepEqual([...storage], [['gallery-commentary:studio', 'seen']]);
-  refreshed.icons[0].emit('pointerenter', { pointerType: 'mouse' });
-  refreshed.flush();
-  assert.equal(refreshed.tooltip.textContent, 'Hi! Let me help you out.');
+  assert.equal(refreshed.hover(), 'Hi! Let me help you out.');
 
-  page.icons[0].emit('pointerenter', { pointerType: 'mouse' });
-  page.flush();
-  assert.equal(page.tooltip.textContent, 'Let me show you around.');
+  random = 0;
+  assert.equal(page.hover(), 'Let me show you around.');
 });
 
 test('a greeting fits below the icon at the top edge and dismisses on Escape', () => {

@@ -313,7 +313,23 @@
     const tooltip = dock.querySelector('.gallery-commentary__greeting');
     if (!tooltip) return () => {};
     const storageKey = 'gallery-commentary:icon-greeting';
-    const phrases = ['Let me show you around.', 'Let me help you out.'];
+    const openingLines = ['Let me show you around.', 'Let me help you out.'];
+    const contributionLine = 'Ask me who did what.';
+    const askLine = 'Ask me.';
+    const followUps = new Map([[contributionLine, askLine]]);
+    const repeatLines = [
+      ...openingLines,
+      'Got a project in mind?',
+      'What caught your eye?',
+      'Want the story behind it?',
+      contributionLine,
+      askLine,
+      'Curious how it was made?',
+      'I can point out the details.',
+      'I’ve got a few places in mind.',
+    ];
+    const allLines = [...repeatLines, 'Curious?', 'Shall we go behind the scenes?', 'Pick a project. I’ll lead.'];
+    const unlockAfter = 5;
     let greetingStorage;
     try {
       greetingStorage = sessionStorage;
@@ -330,17 +346,34 @@
       activeIcon = undefined;
     }
 
-    function show(icon) {
-      if (!icon.getClientRects().length) return;
+    function nextGreeting() {
       try {
         const saved = greetingStorage?.getItem(storageKey);
-        if (saved !== undefined) lastGreeting = saved === '0' || saved === '1' ? Number(saved) : undefined;
+        if (saved !== undefined) {
+          const previous = JSON.parse(saved);
+          lastGreeting = undefined;
+          if (previous === 0 || previous === 1) {
+            lastGreeting = { phrase: openingLines[previous], repeats: 0 };
+          } else if (allLines.includes(previous?.phrase) && Number.isSafeInteger(previous.repeats) && previous.repeats >= 0) {
+            lastGreeting = previous;
+          }
+        }
       } catch { greetingStorage = undefined; }
-      const first = lastGreeting === undefined;
-      lastGreeting = first ? Number(Math.random() >= .5) : 1 - lastGreeting;
-      try { greetingStorage?.setItem(storageKey, String(lastGreeting)); }
+
+      const first = !lastGreeting;
+      let pool = openingLines;
+      if (lastGreeting) pool = lastGreeting.repeats < unlockAfter ? repeatLines : allLines;
+      const choices = pool.filter(phrase => phrase !== lastGreeting?.phrase);
+      const phrase = followUps.get(lastGreeting?.phrase) ?? choices[Math.floor(Math.random() * choices.length)];
+      lastGreeting = { phrase, repeats: first ? 0 : Math.min(unlockAfter, lastGreeting.repeats + 1) };
+      try { greetingStorage?.setItem(storageKey, JSON.stringify(lastGreeting)); }
       catch { greetingStorage = undefined; }
-      tooltip.textContent = (first ? 'Hi! ' : '') + phrases[lastGreeting];
+      return (first ? 'Hi! ' : '') + phrase;
+    }
+
+    function show(icon) {
+      if (!icon.getClientRects().length) return;
+      tooltip.textContent = nextGreeting();
       tooltip.style.insetBlockStart = '';
       tooltip.style.insetBlockEnd = '';
       tooltip.hidden = false;
