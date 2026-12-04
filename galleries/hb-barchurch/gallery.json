@@ -292,11 +292,6 @@
       "source": "record",
       "modifiedAt": "2026-12-02T15:10:32Z",
       "reference": "/galleries/hb-barchurch/"
-    },
-    "workPlatforms": {
-      "source": "record",
-      "reference": "https://digitalshamans.co.uk/galleries/hb-barchurch/",
-      "modifiedAt": "2026-12-02T23:19:53Z"
     }
   },
   "description": "Environment art by Digital Shamans for Hard Bullet's Bar & Church arena, featured in Artur Perzyna's portfolio. The 4K views show vaulted stone interiors and a chandelier-lit bar beneath stone arches.",
@@ -312,7 +307,8 @@
   ],
   "developer": "GexagonVR",
   "platforms": [
-    "PC VR"
+    "PC VR",
+    "Meta Quest 3"
   ],
   "genre": [
     "Action",
@@ -330,7 +326,24 @@
   "engine": [
     "Unity"
   ],
-  "workPlatforms": [
-    "Meta Quest 3"
-  ]
+  "platformEvidence": {
+    "roles": {
+      "PC VR": [
+        "release"
+      ],
+      "Meta Quest 3": [
+        "work"
+      ]
+    },
+    "releaseOrigin": {
+      "source": "record",
+      "modifiedAt": "2026-12-02T15:10:32Z",
+      "reference": "https://store.steampowered.com/app/1294760/Hard_Bullet/"
+    },
+    "workOrigin": {
+      "source": "record",
+      "reference": "https://digitalshamans.co.uk/galleries/hb-barchurch/",
+      "modifiedAt": "2026-12-02T23:19:53Z"
+    }
+  }
 }

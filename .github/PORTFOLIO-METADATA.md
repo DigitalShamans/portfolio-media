@@ -6,19 +6,23 @@
 
 The document is a JSON object with `schemaVersion` (integer `1`), `galleryId` (a permanent UUID), `slug` (the current route identifier), `title` (display name) and `items` (the existing ordered list of artwork rows). The rows keep their existing `image`, `compare`, `additionalImages`, `artworkIds` and extension properties. Comparison artwork IDs follow member order. Move or rename a gallery by updating its slug while retaining its `galleryId`. Readers also accept the previous top-level array during the transition.
 
-| Optional field | Type and meaning |
+| Field | Type and meaning |
 | --- | --- |
+| `title` | Required display name. |
 | `description` | Shared descriptive text used for gallery descriptions, introductions and search. Deliberate page-level overrides retain precedence in the places they control. |
+| `tags` | Specific and relevant subjects, objects or visual details. |
 | `developer`, `client` | Text. The studio that developed the project and the organisation that commissioned the work, respectively. |
 | `productionPeriod` | A date or range of dates for the work, expressed at the precision the evidence supports. A year is enough when finer detail is unknown. |
 | `responsibilities`, `services` | Human-readable term lists. Responsibilities hold deliberately entered individual contributions. Services describe the type of work shown when supported by records. |
-| `engine`, `software`, `genre` | Human-readable terms or term lists. Engine and genre can describe the project. Software describes tools actually used for the work. |
-| `platforms`, `workPlatforms` | Human-readable terms or term lists. `platforms` lists documented release platforms for the project. `workPlatforms` lists platforms the portfolio work specifically targeted. Record gallery-specific evidence for each work platform. |
-| `artStyle` | Human-readable style, such as realistic or stylised. |
-| `themes` | Broad subject or setting terms. |
-| `tags` | Specific and relevant subjects, objects or visual details. |
 | `contributors` | List of objects with `name` and an optional `role`. Use verified credits. |
+| `themes` | Broad subject or setting terms. |
+| `artStyle` | Human-readable style, such as realistic or stylised. |
+| `platforms` | One list of documented platforms associated with the work shown or the project's release. |
+| `engine` | Human-readable engine names. Include the version when verified. |
+| `genre` | Human-readable project genre terms. |
 | `externalLinks` | List of objects with a `label` and an HTTP(S) `url`. |
+
+Gallery readers combine older `platforms` and `workPlatforms` values. Gallery Editor saves the combined list under `platforms`. Technical `platformEvidence` preserves documented release and work roles and their source records for specific Assistant queries. Older `software` values continue to provide tool information for search.
 
 Cover selections, maps and personal presentation overrides use their existing settings. Gallery membership is resolved from the ordered rows, including additional artwork within comparison groups.
 

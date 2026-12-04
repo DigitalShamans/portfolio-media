@@ -466,5 +466,17 @@
   ],
   "services": [
     "Environment Art"
-  ]
+  ],
+  "platformEvidence": {
+    "roles": {
+      "PC VR": [
+        "release"
+      ]
+    },
+    "releaseOrigin": {
+      "source": "record",
+      "modifiedAt": "2026-12-02T15:10:32Z",
+      "reference": "https://store.steampowered.com/app/1294760/Hard_Bullet/"
+    }
+  }
 }

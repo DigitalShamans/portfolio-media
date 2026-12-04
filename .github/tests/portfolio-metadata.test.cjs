@@ -114,6 +114,29 @@ test('Assistant uses real artwork tags and distinguishes gallery-only evidence',
   assert.equal(match('Responsibilities'), undefined);
 });
 
+test('gallery Platforms combines legacy lists and keeps scoped search tied to documented roles', () => {
+  const findTopic = initializeSearch();
+  const { GalleryData, PortfolioMetadata } = initialize();
+  const read = fields => PortfolioMetadata.addGalleryMetadata(topic,
+    GalleryData.parseDocument(JSON.stringify({ ...album, ...fields })), {});
+  const legacy = read({ platforms: ['PC VR'], workPlatforms: ['pc vr', 'Meta Quest 3'] });
+  assert.deepEqual(asObject(legacy.metadataFields.filter(field => /platforms/i.test(field.label))),
+    [{ label: 'Platforms', value: 'PC VR, Meta Quest 3' }]);
+  assert.deepEqual(asObject(legacy.galleryPlatforms), {
+    values: ['PC VR', 'Meta Quest 3'], release: ['PC VR'], work: ['PC VR', 'Meta Quest 3'],
+  });
+  const merged = read({
+    platforms: ['PC VR', 'Meta Quest 3', 'PlayStation 5'],
+    platformEvidence: { roles: { 'PC VR': ['release'], 'Meta Quest 3': ['work'] } },
+  });
+  const match = input => findTopic(input, [merged], () => false);
+  assert.ok(match('Show me PlayStation 5'));
+  assert.ok(match('Projects released on PC VR'));
+  assert.equal(match('Projects released on Meta Quest 3'), undefined);
+  assert.match(match('Work created for Meta Quest 3').context.note, /Platforms: Meta Quest 3/);
+  assert.equal(match('Work created for PlayStation 5'), undefined);
+});
+
 test('ordinary production tool and work platform searches find published work in both portfolios', async () => {
   const rawTopics = {};
   const { GalleryData, PortfolioMetadata } = initialize(async () => response(rawTopics));
@@ -175,7 +198,7 @@ test('ordinary production tool and work platform searches find published work in
     }
     const standalone = match('Show me standalone VR work');
     assert.equal(standalone?.entry.url, `${prefix}/galleries/hb-egypt/`, voice);
-    assert.match(standalone.context.note, /Work platforms: Meta Quest 3.*standalone VR headset/s);
+    assert.match(standalone.context.note, /Platforms: Meta Quest 3.*standalone VR headset/s);
     assert.doesNotMatch(standalone.context.note, /Platforms: PC VR/);
     assert.ok(standalone.context.note.startsWith(commentary['hb-egypt'][voice].note));
     const unityQueries = ['Unity', 'Show me projects using Unity', 'Show me projects made in Unity',
@@ -407,7 +430,7 @@ test('standalone VR requires affirmative gallery evidence for a recorded work pl
     return findTopic('Show me work for stand-alone virtual reality headsets',
       [PortfolioMetadata.addGalleryMetadata(entry, document, data.artworks)], () => false);
   };
-  assert.match(match({ workPlatforms: ['PICO 4', 'PICO 5'] }).context.note, /Work platforms: PICO 4\./);
+  assert.match(match({ workPlatforms: ['PICO 4', 'PICO 5'] }).context.note, /Platforms: PICO 4\./);
   assert.equal(match({}), undefined);
   assert.equal(match({ workPlatforms: ['PC VR'] }), undefined);
   assert.equal(match({ workPlatforms: ['PICO 5'] }), undefined);
@@ -792,7 +815,7 @@ test('arrival restores work-platform and recognized subject evidence in the sele
   assert.equal(openMatchFromUrl(), true);
   assert.deepEqual(matches, ['']);
   await new Promise(setImmediate);
-  assert.match(matches[1], /^Personal notes for this arena\.\n\nWork platforms: PICO 4.*standalone VR headset/s);
+  assert.match(matches[1], /^Personal notes for this arena\.\n\nPlatforms: PICO 4.*standalone VR headset/s);
   assert.doesNotMatch(matches[1], /PC VR|We built this arena/);
 
   location.hash = `#show-work=1&artwork=${artworkId}&query=docks&subject=1`;

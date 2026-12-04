@@ -156,5 +156,23 @@
     "PC",
     "PlayStation 4",
     "Xbox"
-  ]
+  ],
+  "platformEvidence": {
+    "roles": {
+      "PC": [
+        "release"
+      ],
+      "PlayStation 4": [
+        "release"
+      ],
+      "Xbox": [
+        "release"
+      ]
+    },
+    "releaseOrigin": {
+      "source": "record",
+      "modifiedAt": "2026-12-02T15:10:32Z",
+      "reference": "/artur/#career"
+    }
+  }
 }

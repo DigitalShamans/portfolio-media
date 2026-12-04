@@ -104,5 +104,23 @@
       "label": "Need for Speed Unbound at Electronic Arts",
       "url": "https://news.ea.com/press-releases/press-releases-details/2022/The-Next-Generation-Street-Racing-Fantasy-Starts-Today-in-Need-for-Speed-Unbound/default.aspx"
     }
-  ]
+  ],
+  "platformEvidence": {
+    "roles": {
+      "PC": [
+        "release"
+      ],
+      "PlayStation 5": [
+        "release"
+      ],
+      "Xbox Series X/S": [
+        "release"
+      ]
+    },
+    "releaseOrigin": {
+      "source": "record",
+      "modifiedAt": "2026-12-02T15:10:32Z",
+      "reference": "https://news.ea.com/press-releases/press-releases-details/2022/The-Next-Generation-Street-Racing-Fantasy-Starts-Today-in-Need-for-Speed-Unbound/default.aspx"
+    }
+  }
 }

@@ -32,7 +32,7 @@ Use `--reviewed path/to/proposals.json` to apply optional, publicly shareable en
 
 Review sources are `record`, `visual` and `derived`. Existing values and manual clears take precedence. A differing candidate for a manual value is available under `proposals`. Add responsibilities in the editor when confirmed. A repeat with identical input leaves the files byte-identical.
 
-Use the gallery's `platforms` for documented project release platforms and `workPlatforms` for platforms specifically targeted by the portfolio work. Record a gallery-specific source before adding a work platform. The Hard Bullet PC VR and standalone releases are documented on [Steam](https://store.steampowered.com/app/1294760/Hard_Bullet/) and the [Meta Store](https://www.meta.com/experiences/hard-bullet/8116626111777808/).
+Use the gallery's `platforms` for documented platforms associated with the project's release or with the work shown. The migration combines legacy lists and records their known roles and sources in `platformEvidence`. The Hard Bullet PC VR and standalone releases are documented on [Steam](https://store.steampowered.com/app/1294760/Hard_Bullet/) and the [Meta Store](https://www.meta.com/experiences/hard-bullet/8116626111777808/).
 
 For artwork enrichment, use the permanent artwork UUID and a source that identifies that artwork. `project`, `engine`, `artStyle`, `description` and `caption` are text. `platforms` is a single term list. The artwork owner can enter contributions in the editors' **Responsibilities** field. The artwork **Notes** field belongs to the local Artwork Manager catalogue.
 

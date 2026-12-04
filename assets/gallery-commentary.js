@@ -419,7 +419,7 @@
     'use used uses using work works').split(' '));
   const standaloneVR = 'standalone vr';
   const standaloneWording = /\bstand[\s-]*alone[\s-]+(?:(?:vr|virtual[\s-]+reality)(?:[\s-]+headsets?)?|headsets?)\b/i;
-  const platformFacets = ['Work platforms', 'Platforms', 'Artwork platforms'];
+  const platformFacets = ['Work platforms', 'Platforms', 'Artwork platforms', 'Gallery platforms'];
   const technicalFacets = [['Engine'], ['Software'], platformFacets];
   const exclusionFacets = [...technicalFacets, ['Art style', 'Genre', 'Themes']];
   const creationPhrase = /\b(?:created|made|built|developed|produced)\s+(?:in|with|using)\b/gi;
@@ -538,9 +538,10 @@
 
   function searchFields(entry) {
     const metadata = entry.metadataFields ?? [];
-    const platforms = entry.artworkPlatforms;
+    const platforms = entry.artworkPlatforms ?? entry.galleryPlatforms;
     const roleFields = platforms ? [
-      ['Artwork platforms', platforms.values], ['Platforms', platforms.release], ['Work platforms', platforms.work],
+      [entry.artworkPlatforms ? 'Artwork platforms' : 'Gallery platforms', platforms.values],
+      ['Platforms', platforms.release], ['Work platforms', platforms.work],
     ].filter(([, values]) => values.length).map(([label, values]) => ({
       label, value: values.join(', '), values: values.map(searchWords).filter(words => words.length),
     })) : [];
@@ -602,7 +603,7 @@
   }
 
   function standalonePlatforms(entry) {
-    const workPlatforms = entry.artworkPlatforms?.work ??
+    const workPlatforms = entry.artworkPlatforms?.work ?? entry.galleryPlatforms?.work ??
       entry.metadataFields?.find(field => field.label === 'Work platforms')?.value.split(',').map(value => value.trim()) ?? [];
     const platforms = entry.artworkPlatforms?.values ?? workPlatforms;
     if (!platforms.length) return [];
@@ -876,13 +877,13 @@
   function metadataEvidence(entry, words, supportingFields = [], platformScope, explicitWorkTarget) {
     const standalone = words.includes(standaloneVR) ? standalonePlatforms(entry) : [];
     let fields = entry.metadataFields ?? [];
-    const artworkPlatforms = entry.artworkPlatforms;
-    if (artworkPlatforms && standalone.length) {
+    const platforms = entry.artworkPlatforms ?? entry.galleryPlatforms;
+    if (platforms && standalone.length) {
       fields = fields.filter(field => field.label !== 'Platforms');
-    } else if (artworkPlatforms && platformScope) {
-      const scopes = technicalRequirements(words, searchFields(entry), platformScope, explicitWorkTarget, true);
+    } else if (platforms && platformScope) {
+      const scopes = technicalRequirements(words, searchFields(entry), platformScope, explicitWorkTarget, Boolean(entry.artworkPlatforms));
       if (scopes.some(requirement => requirement.labels.length === 1 && requirement.labels[0] === platformScope)) {
-        const values = platformScope === 'Platforms' ? artworkPlatforms.release : artworkPlatforms.work;
+        const values = platformScope === 'Platforms' ? platforms.release : platforms.work;
         fields = fields.map(field => field.label === 'Platforms' ? { ...field, value: values.join(', ') } : field);
       }
     }
@@ -895,11 +896,10 @@
       })
       .slice(0, 3);
     const supporting = fields.filter(field => supportingFields.includes(field.label) ||
-      (entry.artworkPlatforms && field.label === 'Platforms' && supportingFields.some(label => platformFacets.includes(label))));
+      (platforms && field.label === 'Platforms' && supportingFields.some(label => platformFacets.includes(label))));
     const direct = [...new Set([...relevant, ...supporting])].map(field => `${field.label}: ${field.value}`).join(' · ');
     const standaloneSource = entry.reference ? 'artwork documentation' : 'project commentary';
-    const platformLabel = entry.reference ? 'Platforms' : 'Work platforms';
-    return [standalone.length && `${platformLabel}: ${standalone.join(', ')}. The ${standaloneSource} documents work for a standalone VR headset.`,
+    return [standalone.length && `Platforms: ${standalone.join(', ')}. The ${standaloneSource} documents work for a standalone VR headset.`,
       direct && (entry.reference ? `Artwork metadata — ${direct}` : direct)].filter(Boolean).join('\n');
   }
 

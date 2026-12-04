@@ -7,12 +7,12 @@ const PortfolioMetadata = (() => {
   const fieldLabels = [
     ['developer', 'Developer'], ['client', 'Client'], ['productionPeriod', 'Production period'],
     ['responsibilities', 'Responsibilities'], ['services', 'Services'], ['engine', 'Engine'],
-    ['software', 'Software'], ['platforms', 'Platforms'], ['workPlatforms', 'Work platforms'],
+    ['software', 'Software'], ['platforms', 'Platforms'],
     ['genre', 'Genre'], ['artStyle', 'Art style'],
     ['themes', 'Themes'], ['tags', 'Tags'], ['contributors', 'Contributors'], ['externalLinks', 'Project links'],
   ];
   const artworkFieldLabels = [
-    ['project', 'Project'], ...fieldLabels.filter(([key]) => key !== 'workPlatforms'),
+    ['project', 'Project'], ...fieldLabels,
     ['caption', 'Caption'],
   ];
 
@@ -126,13 +126,13 @@ const PortfolioMetadata = (() => {
     return Array.isArray(terms) ? terms.filter(term => typeof term === 'string').map(term => term.trim()).filter(Boolean) : [];
   }
 
-  function artworkPlatformValues(record) {
+  function platformValues(record, gallery = false) {
     const canonical = platformTerms(record.platforms);
     const evidence = record.platformEvidence;
     const migrated = evidence && typeof evidence === 'object' && !Array.isArray(evidence);
-    const legacy = !migrated && (Object.hasOwn(record, 'workPlatforms') ||
+    const legacy = !migrated && (gallery || Object.hasOwn(record, 'workPlatforms') ||
       Object.hasOwn(record.fieldOrigins ?? {}, 'workPlatforms'));
-    const legacyWork = migrated ? [] : platformTerms(record.workPlatforms);
+    const legacyWork = migrated && !gallery ? [] : platformTerms(record.workPlatforms);
     const names = new Map();
     const rolesByName = new Map();
     for (const value of [...canonical, ...legacyWork]) {
@@ -171,7 +171,8 @@ const PortfolioMetadata = (() => {
 
   function addGalleryMetadata(topic, document, catalogue) {
     if (!document) return topic.excluded?.length ? { ...topic, artworks: [] } : topic;
-    const galleryFields = metadataFields(document.metadata);
+    const galleryPlatforms = platformValues(document.metadata ?? {}, true);
+    const galleryFields = metadataFields(document.metadata, fieldLabels, { platforms: galleryPlatforms.values });
     const selectable = new Set(document.entries.flatMap(row => [...GalleryData.images(row), ...(row.artworkIds ?? [])]));
     const artworkById = new Map((topic.artworks ?? []).filter(artwork => selectable.has(artwork.reference))
       .map(artwork => [artwork.reference, artwork]));
@@ -190,7 +191,7 @@ const PortfolioMetadata = (() => {
         const context = artworkContext(record, authored && { ...authored.context, label: authored.title });
         const title = context?.label;
         const description = context?.note;
-        const artworkPlatforms = artworkPlatformValues(record);
+        const artworkPlatforms = platformValues(record);
         artworks.push({
           ...authored, reference, title: title ?? `${topic.title}, image ${imageNumber}`, searchTitle: title ?? '',
           description: description ?? '',
@@ -204,7 +205,7 @@ const PortfolioMetadata = (() => {
     const authoredArtworks = [...artworkById.values()].map(artwork => ({
       ...artwork, artworkEvidence: [artwork.title, artwork.context?.note].filter(Boolean).join(' '),
     }));
-    return { ...topic, metadataFields: galleryFields, artworks: [...authoredArtworks, ...artworks] };
+    return { ...topic, metadataFields: galleryFields, galleryPlatforms, artworks: [...authoredArtworks, ...artworks] };
   }
 
   async function enrichTopics(topics, catalogue, current) {

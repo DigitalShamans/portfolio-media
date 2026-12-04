@@ -178,5 +178,20 @@
   ],
   "services": [
     "Environment Art"
-  ]
+  ],
+  "platformEvidence": {
+    "roles": {
+      "PlayStation VR": [
+        "release"
+      ],
+      "PC VR": [
+        "release"
+      ]
+    },
+    "releaseOrigin": {
+      "source": "record",
+      "modifiedAt": "2026-12-02T15:10:32Z",
+      "reference": "/artur/#career"
+    }
+  }
 }

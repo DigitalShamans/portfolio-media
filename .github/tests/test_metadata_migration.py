@@ -106,7 +106,9 @@ class PublicMetadataMigrationTest(unittest.TestCase):
         self.assertEqual(first['items'], original_rows)
         self.assertEqual(first['title'], 'First')
         self.assertEqual(first['themes'], ['Industrial'])
-        self.assertEqual(first['workPlatforms'], ['Meta Quest 3'])
+        self.assertEqual(first['platforms'], ['Meta Quest 3'])
+        self.assertNotIn('workPlatforms', first)
+        self.assertEqual(first['platformEvidence']['roles'], {'Meta Quest 3': ['work']})
         self.assertNotEqual(first['galleryId'], self.read_json('galleries/two/gallery.json')['galleryId'])
         self.assertIsInstance(self.read_json('galleries/hidden/gallery.json'), list)
         catalogue = self.read_json('artworks.json')
@@ -226,7 +228,8 @@ class PublicMetadataMigrationTest(unittest.TestCase):
         catalogue = {'schemaVersion': 1, 'artworks': {ARTWORK_ID: {'title': 'Initial title'}}}
         self.write_json('artworks.json', catalogue)
         original_gallery = self.read_json('galleries/one/gallery.json')
-        functions = runpy.run_path(str(SCRIPT))
+        with patch.object(sys, 'path', [str(SCRIPT.parent), *sys.path]):
+            functions = runpy.run_path(str(SCRIPT))
         plan = functions['planned_changes']
 
         def edit_during_planning(*args):

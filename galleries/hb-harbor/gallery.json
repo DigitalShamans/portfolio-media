@@ -262,11 +262,6 @@
       "source": "record",
       "modifiedAt": "2026-12-02T15:10:32Z",
       "reference": "/galleries/hb-harbor/"
-    },
-    "workPlatforms": {
-      "source": "record",
-      "reference": "https://digital_shamans.artstation.com/projects/gRYoJP",
-      "modifiedAt": "2026-12-02T23:19:53Z"
     }
   },
   "description": "Environment art by Digital Shamans for Hard Bullet's Harbor arena, featured in Artur Perzyna's portfolio. The 4K views show cargo cranes and shipping containers in the container yard at sunset.",
@@ -282,7 +277,8 @@
   ],
   "developer": "GexagonVR",
   "platforms": [
-    "PC VR"
+    "PC VR",
+    "Meta Quest 3"
   ],
   "genre": [
     "Action",
@@ -300,7 +296,24 @@
   "engine": [
     "Unity"
   ],
-  "workPlatforms": [
-    "Meta Quest 3"
-  ]
+  "platformEvidence": {
+    "roles": {
+      "PC VR": [
+        "release"
+      ],
+      "Meta Quest 3": [
+        "work"
+      ]
+    },
+    "releaseOrigin": {
+      "source": "record",
+      "modifiedAt": "2026-12-02T15:10:32Z",
+      "reference": "https://store.steampowered.com/app/1294760/Hard_Bullet/"
+    },
+    "workOrigin": {
+      "source": "record",
+      "reference": "https://digital_shamans.artstation.com/projects/gRYoJP",
+      "modifiedAt": "2026-12-02T23:19:53Z"
+    }
+  }
 }

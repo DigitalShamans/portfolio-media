@@ -326,11 +326,6 @@
       "source": "record",
       "modifiedAt": "2026-12-02T15:10:32Z",
       "reference": "/galleries/hb-helipad/"
-    },
-    "workPlatforms": {
-      "source": "record",
-      "reference": "https://digitalshamans.co.uk/galleries/hb-helipad/",
-      "modifiedAt": "2026-12-02T23:19:53Z"
     }
   },
   "description": "Digital Shamans created the environment art for this Hard Bullet arena, working from GexagonVR’s level design and greybox. Our work covered set dressing, asset creation and integration, baked lighting, and optimisation. The 4K gallery in Artur Perzyna's portfolio includes views of a marble-lined corridor and its lighting.",
@@ -347,7 +342,8 @@
   ],
   "developer": "GexagonVR",
   "platforms": [
-    "PC VR"
+    "PC VR",
+    "Meta Quest 3"
   ],
   "genre": [
     "Action",
@@ -365,7 +361,24 @@
   "engine": [
     "Unity"
   ],
-  "workPlatforms": [
-    "Meta Quest 3"
-  ]
+  "platformEvidence": {
+    "roles": {
+      "PC VR": [
+        "release"
+      ],
+      "Meta Quest 3": [
+        "work"
+      ]
+    },
+    "releaseOrigin": {
+      "source": "record",
+      "modifiedAt": "2026-12-02T15:10:32Z",
+      "reference": "https://store.steampowered.com/app/1294760/Hard_Bullet/"
+    },
+    "workOrigin": {
+      "source": "record",
+      "reference": "https://digitalshamans.co.uk/galleries/hb-helipad/",
+      "modifiedAt": "2026-12-02T23:19:53Z"
+    }
+  }
 }

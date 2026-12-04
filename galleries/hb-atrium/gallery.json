@@ -260,11 +260,6 @@
       "source": "record",
       "modifiedAt": "2026-12-02T15:10:32Z",
       "reference": "/galleries/hb-atrium/"
-    },
-    "workPlatforms": {
-      "source": "record",
-      "modifiedAt": "2026-12-02T17:43:21Z",
-      "reference": "https://digitalshamans.co.uk/galleries/hb-atrium/"
     }
   },
   "description": "Environment art by Digital Shamans for Hard Bullet's Atrium, featured in Artur Perzyna's portfolio. The 4K screenshots show the architecture and lighting of the cyan-lit reception area and its curved desk.",
@@ -280,7 +275,8 @@
   ],
   "developer": "GexagonVR",
   "platforms": [
-    "PC VR"
+    "PC VR",
+    "Meta Quest 3"
   ],
   "genre": [
     "Action",
@@ -298,7 +294,24 @@
   "engine": [
     "Unity"
   ],
-  "workPlatforms": [
-    "Meta Quest 3"
-  ]
+  "platformEvidence": {
+    "roles": {
+      "PC VR": [
+        "release"
+      ],
+      "Meta Quest 3": [
+        "work"
+      ]
+    },
+    "releaseOrigin": {
+      "source": "record",
+      "modifiedAt": "2026-12-02T15:10:32Z",
+      "reference": "https://store.steampowered.com/app/1294760/Hard_Bullet/"
+    },
+    "workOrigin": {
+      "source": "record",
+      "modifiedAt": "2026-12-02T17:43:21Z",
+      "reference": "https://digitalshamans.co.uk/galleries/hb-atrium/"
+    }
+  }
 }

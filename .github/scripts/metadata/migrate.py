@@ -12,6 +12,8 @@ import tempfile
 from urllib.parse import quote, urlsplit
 from uuid import NAMESPACE_URL, UUID, uuid5
 
+from migrate_artwork_platforms import consolidate_record
+
 
 AUTOMATIC_SOURCES = {'record', 'visual', 'derived'}
 GALLERY_FIELDS = {'developer', 'client', 'productionPeriod', 'services', 'engine', 'software', 'platforms',
@@ -174,6 +176,30 @@ def apply_review(record, candidate_fields, allowed_fields, timestamp):
         apply_candidate(record, field, candidate, timestamp)
 
 
+def apply_gallery_review(document, reviewed, timestamp):
+    consolidate_record(document, migrated_catalogue=False, allow_scalar=True)
+    candidates = dict(reviewed)
+    evidence = {'roles': {}}
+    if 'workPlatforms' in candidates:
+        # Older reviewed input can still supply explicit platform roles.
+        split = {field: candidates.pop(field) for field in ('platforms', 'workPlatforms') if field in candidates}
+        proposed = {}
+        apply_review(proposed, split, GALLERY_FIELDS, timestamp)
+        consolidate_record(proposed, migrated_catalogue=False)
+        evidence = proposed['platformEvidence']
+        names = {}
+        existing = document.get('platforms', []) if 'platforms' not in split else []
+        for value in [*(existing or []), *proposed.get('platforms', [])]:
+            names.setdefault(value.casefold(), value)
+        origin = proposed['fieldOrigins']['platforms']
+        candidates['platforms'] = {key: origin[key] for key in ('source', 'reference') if key in origin}
+        candidates['platforms']['value'] = list(names.values())
+
+    apply_review(document, candidates, GALLERY_FIELDS, timestamp)
+    if 'platforms' in document:
+        document.setdefault('platformEvidence', evidence)
+
+
 def planned_changes(root, review, timestamp):
     delivery = load(root / '_data/gallery_delivery.json')
     if delivery.get('public_mode') != 'site-previews' and not is_https(delivery['service_origin']):
@@ -236,7 +262,7 @@ def planned_changes(root, review, timestamp):
             for rendition in media_for(slug, name, delivery, releases, approvals, local_sources, tracked):
                 if rendition not in media_by_id[identity]:
                     media_by_id[identity].append(rendition)
-        apply_review(document, gallery_review.get(slug, {}), GALLERY_FIELDS, timestamp)
+        apply_gallery_review(document, gallery_review.get(slug, {}), timestamp)
         if document != json.loads(before.decode('utf-8-sig')):
             plans.append((path, before, document))
     if set(gallery_review) - slugs or set(artwork_review) - set(media_by_id):

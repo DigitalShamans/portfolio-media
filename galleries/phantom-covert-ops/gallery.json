@@ -181,5 +181,20 @@
     "Environment Art",
     "Prop Art",
     "Visual Effects"
-  ]
+  ],
+  "platformEvidence": {
+    "roles": {
+      "Oculus Quest": [
+        "release"
+      ],
+      "Oculus Rift": [
+        "release"
+      ]
+    },
+    "releaseOrigin": {
+      "source": "record",
+      "modifiedAt": "2026-12-02T15:10:32Z",
+      "reference": "https://ndreams.com/games/phantom-covert-ops/"
+    }
+  }
 }

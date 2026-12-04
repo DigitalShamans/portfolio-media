@@ -295,5 +295,17 @@
       "name": "Artur Perzyna",
       "role": "Art Director"
     }
-  ]
+  ],
+  "platformEvidence": {
+    "roles": {
+      "Oculus VR": [
+        "release"
+      ]
+    },
+    "releaseOrigin": {
+      "source": "record",
+      "modifiedAt": "2026-12-02T15:10:32Z",
+      "reference": "/galleries/carve-snowboarding-vr-concept-art-design/"
+    }
+  }
 }

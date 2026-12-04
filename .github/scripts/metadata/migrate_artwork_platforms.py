@@ -5,9 +5,6 @@ from copy import deepcopy
 import json
 from pathlib import Path
 
-from migrate import commit
-
-
 FIELDS = {'release': 'platforms', 'work': 'workPlatforms'}
 AUTOMATIC_SOURCES = {'record', 'visual', 'derived'}
 MISSING = object()
@@ -18,7 +15,7 @@ def source(origin):
     return value if isinstance(value, str) else None
 
 
-def consolidate_record(record, *, migrated_catalogue):
+def consolidate_record(record, *, migrated_catalogue, allow_scalar=False):
     origins = record.get('fieldOrigins', {})
     proposals = record.get('proposals', {})
     if not isinstance(origins, dict) or not isinstance(proposals, dict):
@@ -42,6 +39,8 @@ def consolidate_record(record, *, migrated_catalogue):
             evidence[f'{role}Origin'] = deepcopy(origins[field])
         if value is MISSING or value is None:
             continue
+        if allow_scalar and isinstance(value, str):
+            value = [term.strip() for term in value.split(',') if term.strip()]
         if not isinstance(value, list) or not all(isinstance(item, str) and item.strip() for item in value):
             raise ValueError(f'{field} must be a list of non-empty strings')
         for item in value:
@@ -104,6 +103,8 @@ def consolidate(document):
 
 
 if __name__ == '__main__':
+    from migrate import commit
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('catalogue', type=Path)
     parser.add_argument('--write', action='store_true', help='Apply the proposed changes')
