@@ -214,6 +214,18 @@ test('a short burst at desktop release can flick, while touch and paused release
   }
 });
 
+test('a slight pointer move on release retains the preceding desktop burst', () => {
+  const assistant = initialize();
+  const pointer = assistant.begin(assistant.panelToggle, 'mouse');
+  for (const [x, y, elapsed] of [[8, 8, 100], [14, 23, 117], [16, 35, 133], [14, 46, 150], [9, 55, 167], [4, 61, 183]]) {
+    pointer('pointermove', x, y, elapsed);
+  }
+  pointer('pointerup', 3, 62, 200);
+  assert.equal(assistant.frames.size, 1);
+  assistant.draw(700);
+  assert.ok(parseFloat(assistant.styles.get('--commentary-top')) > 161);
+});
+
 test('slow and paused drags, cancellation and reduced motion settle on release', () => {
   for (const reason of ['slow', 'paused', 'cancelled', 'reduced motion']) {
     const assistant = initialize({ reducedMotion: reason === 'reduced motion' });

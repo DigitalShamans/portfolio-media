@@ -187,7 +187,7 @@
       if (!motion && desktop && releaseDelay <= 32) {
         // A brief burst can happen after the pointer has been moving slowly, including on the release itself.
         const end = clientX === last.x && clientY === last.y ? last : { x: clientX, y: clientY, time: releasedAt };
-        const first = samples.find(sample => sample.time >= end.time - 60 && sample.time < end.time) ?? end;
+        const first = samples.find(sample => sample.time >= last.time - 60 && sample.time < end.time) ?? end;
         motion = measureFlick(first, end, releasedAt, 6, .4);
       }
       if (!motion) return false;
