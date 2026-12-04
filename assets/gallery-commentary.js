@@ -1295,7 +1295,11 @@
       if (galleryJump) {
         const href = location.href;
         const landed = await flyDockTo(topLeft);
-        if (!landed || request !== searchRequest || href !== location.href) return;
+        if (request !== searchRequest || href !== location.href) return;
+        if (!landed) {
+          searchStatus.textContent = '';
+          return;
+        }
       }
       if (crossPage) {
         rememberCrossPageArrival(url, source);
