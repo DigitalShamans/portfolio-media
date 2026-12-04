@@ -44,7 +44,8 @@
       placeDock();
     }
   });
-  const { place: placeDock, placeAt: placeDockAt, flyTo: flyDockTo, getPosition: dockPosition } = enableDockMovement();
+  const { place: placeDock, placeAt: placeDockAt, flyTo: flyDockTo, getPosition: dockPosition,
+    snapshotFlight: snapshotDockFlight, resumeFlight: resumeDockFlight } = enableDockMovement();
 
   const notesById = new Map();
   const notesByFilename = new Map();
@@ -61,6 +62,7 @@
   const visitKey = 'gallery-commentary:' + voice;
   const dismissalKey = 'gallery-commentary:hidden';
   const arrivalKey = 'gallery-commentary:pending-arrival';
+  const arrivalFlightKey = arrivalKey + ':flight';
   let mode = 'collapsed';
   let activeProject = project;
   let exploredPortfolio = false;
@@ -126,14 +128,14 @@
     function moveTo(x, y) {
       const { left, top, width, height } = viewportBounds();
       if (!width || !height) return;
-      flight?.cancel();
+      flight?.animation.cancel();
       position = { x: (x - left) / width, y: (y - top) / height };
       position = place() ?? position;
     }
 
     function placeAt(next) {
       stopGlide();
-      flight?.cancel();
+      flight?.animation.cancel();
       position = next;
       if (!position) delete dock.dataset.positioned;
       return place();
@@ -187,26 +189,48 @@
       };
     }
 
-    async function flyTo(destination) {
+    function canFly() {
+      return dock.animate && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    }
+
+    function flyTo(destination) {
       const from = dock.getBoundingClientRect();
       placeAt(destination);
       const to = dock.getBoundingClientRect();
       const bounds = viewportBounds();
       const distance = Math.hypot(from.left - to.left, from.top - to.top);
-      if (distance < 1 || !bounds.width || !bounds.height || !dock.animate ||
-          window.matchMedia('(prefers-reduced-motion: reduce)').matches) return true;
+      if (distance < 1 || !bounds.width || !bounds.height || !canFly()) return true;
 
       // Move the layout to the destination first, then animate the visual offset in viewport pixels.
-      const { keyframes, duration } = flightPath(from, to, bounds, distance);
+      return playFlight(flightPath(from, to, bounds, distance));
+    }
+
+    async function playFlight({ keyframes, duration, elapsed = 0 }) {
       const animation = dock.animate(keyframes, { duration, easing: 'ease-in-out' });
-      flight = animation;
+      if (elapsed) animation.currentTime = elapsed;
+      flight = { animation, keyframes, duration };
       try {
         await animation.finished;
         return true;
       } catch {
         return false;
       } finally {
-        if (flight === animation) flight = undefined;
+        if (flight?.animation === animation) flight = undefined;
+      }
+    }
+
+    function snapshotFlight() {
+      if (flight?.animation.playState !== 'running') return;
+      const { animation, keyframes, duration } = flight;
+      const elapsed = animation.currentTime ?? 0;
+      if (elapsed < duration) return { keyframes, duration, elapsed };
+    }
+
+    function resumeFlight(snapshot) {
+      if (!snapshot) return;
+      const { keyframes, duration, elapsed } = snapshot;
+      if (Array.isArray(keyframes) && Number.isFinite(duration) && elapsed >= 0 && elapsed < duration && canFly()) {
+        return playFlight(snapshot);
       }
     }
 
@@ -380,7 +404,7 @@
     viewport?.addEventListener('resize', place);
     viewport?.addEventListener('scroll', place);
     restorePosition();
-    return { place, placeAt, flyTo, getPosition: () => position ?? null };
+    return { place, placeAt, flyTo, snapshotFlight, resumeFlight, getPosition: () => position ?? null };
   }
 
   function enableIconGreetings(reload, onFirstGreeting) {
@@ -542,9 +566,13 @@
 
   function claimHistoryArrival(position) {
     let href;
+    let flight;
     try {
       href = sessionStorage.getItem(arrivalKey);
-      if (href) sessionStorage.removeItem(arrivalKey);
+      const snapshot = sessionStorage.getItem(arrivalFlightKey);
+      sessionStorage.removeItem(arrivalKey);
+      sessionStorage.removeItem(arrivalFlightKey);
+      if (href === location.href && snapshot) flight = JSON.parse(snapshot);
     } catch { /* A search link still opens without session storage. */ }
     if (href === location.href) {
       history.replaceState({
@@ -553,14 +581,28 @@
       }, '');
     }
     updateLocationBack();
-    return href === location.href;
+    return href === location.href ? { flight } : undefined;
   }
 
-  function rememberCrossPageArrival(url, source) {
+  function rememberCrossPageArrival(url, source, flying) {
     rememberHistorySource(source);
     if (url.origin !== location.origin) return;
-    try { sessionStorage.setItem(arrivalKey, url.href); }
+    try {
+      sessionStorage.setItem(arrivalKey, url.href);
+      sessionStorage.removeItem(arrivalFlightKey);
+    }
     catch { /* The browser still navigates to the result. */ }
+    if (!flying) return;
+    // Keep the last flight frame when the browser swaps documents before EVE lands.
+    window.addEventListener('pagehide', () => {
+      const snapshot = snapshotDockFlight();
+      if (!snapshot) return;
+      try {
+        if (sessionStorage.getItem(arrivalKey) === url.href) {
+          sessionStorage.setItem(arrivalFlightKey, JSON.stringify(snapshot));
+        }
+      } catch { /* The gallery still opens with EVE in the corner. */ }
+    }, { once: true });
   }
 
   function updatePanelHeader() {
@@ -1503,28 +1545,6 @@
       return true;
     }
 
-    function prefetchGalleryDocument(url) {
-      const connection = window.navigator?.connection;
-      if (url.origin !== location.origin || document.hidden || connection?.saveData ||
-          ['slow-2g', '2g'].includes(connection?.effectiveType)) return;
-
-      let hint;
-      if (window.HTMLScriptElement?.supports?.('speculationrules')) {
-        hint = document.createElement('script');
-        hint.type = 'speculationrules';
-        hint.textContent = JSON.stringify({
-          prefetch: [{ source: 'list', urls: [url.href], eagerness: 'immediate' }]
-        });
-      } else {
-        hint = document.createElement('link');
-        if (!hint.relList.supports('prefetch')) return;
-        hint.rel = 'prefetch';
-        hint.href = url.href;
-      }
-      document.head.append(hint);
-      return hint;
-    }
-
     searchForm.addEventListener('submit', async event => {
       event.preventDefault();
       const query = searchInput.value.trim();
@@ -1570,23 +1590,22 @@
       for (const field of new Set(match.supportingFields)) selection.append('evidence', field);
       url.hash = selection.toString();
       const crossPage = url.origin !== location.origin || url.pathname !== location.pathname || url.search !== location.search;
-      const galleryJump = entry.reference || entry.manifest || (!staticPage && !crossPage);
+      const galleryJump = Boolean(entry.reference || entry.manifest || (!staticPage && !crossPage));
       const source = captureHistorySource();
-      if (galleryJump) {
-        const href = location.href;
-        const prefetch = crossPage ? prefetchGalleryDocument(url) : undefined;
-        const landed = await flyDockTo(topLeft);
-        const current = request === searchRequest && href === location.href;
-        if (!landed || !current) {
-          prefetch?.remove();
-          if (current) searchStatus.textContent = '';
-          return;
-        }
-      }
       if (crossPage) {
-        rememberCrossPageArrival(url, source);
+        if (galleryJump) void flyDockTo(topLeft);
+        rememberCrossPageArrival(url, source, galleryJump);
         location.assign(url.href);
         return;
+      }
+      if (galleryJump) {
+        const href = location.href;
+        const landed = await flyDockTo(topLeft);
+        if (request !== searchRequest || href !== location.href) return;
+        if (!landed) {
+          searchStatus.textContent = '';
+          return;
+        }
       }
       if (location.hash !== url.hash || (!entry.reference && window.scrollY > 1)) {
         pushHistoryLocation(url.href, { destination: 'search', dockPosition: dockPosition() }, source);
@@ -1676,7 +1695,8 @@
     const sameSite = document.referrer && new URL(document.referrer).origin === location.origin;
     if (reload && visitState() === 'dismissed') remember('seen');
     const arrivalPosition = staticPage ? undefined : topLeft;
-    if (claimHistoryArrival(arrivalPosition) && arrivalPosition) placeDockAt(arrivalPosition);
+    const arrival = claimHistoryArrival(arrivalPosition);
+    if (arrival && arrivalPosition) placeDockAt(arrivalPosition);
     const state = visitState();
     if (state === 'dismissed') setMode('dismissed');
     else if (!(navigationType === 'back_forward' && restoreHistoryLocation()) && !openMatchFromUrl()) {
@@ -1689,6 +1709,7 @@
         }
       } else setMode('collapsed');
     }
+    if (arrivalPosition && mode !== 'dismissed') void resumeDockFlight(arrival?.flight);
 
     // Register the on-demand diagnostic on pages with EVE. It uses a separate fresh
     // request store and never changes the visitor's search index or offline cache.
