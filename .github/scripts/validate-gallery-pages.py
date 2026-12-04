@@ -1,4 +1,4 @@
-"""Check metadata, description tooltips and indexing in the built portfolios."""
+"""Check metadata, tooltip-free homepage cards and indexing in the built portfolios."""
 
 from html.parser import HTMLParser
 import json
@@ -24,7 +24,7 @@ class GalleryPage(HTMLParser):
         super().__init__()
         self.values = {"title": [], "h1": [], "description": []}
         self.descriptions = {}
-        self.card_tooltips = []
+        self.homepage_cards = []
         self.brand_links = []
         self.home_links = []
         self.active = None
@@ -52,7 +52,7 @@ class GalleryPage(HTMLParser):
         elif tag == "br" and self.active == "description":
             self.values[self.active][-1] += "\n"
         elif tag == "a" and {"portfolio-card", "recent-gallery"}.intersection((attrs.get("class") or "").split()):
-            self.card_tooltips.append((attrs.get("href") or "", attrs.get("title") or ""))
+            self.homepage_cards.append((attrs.get("href") or "", classes, "title" in attrs))
         elif tag == "section" and "data-grouped-image-scroll" in attrs:
             self.gallery_labels.append(attrs.get("aria-label"))
         elif tag == "meta":
@@ -157,17 +157,18 @@ def main(site):
                 print(f"{path}: {error}", file=sys.stderr)
                 failures += 1
 
-    tooltips = 0
+    cards = 0
     for homepage in ("index.html", "artur/index.html"):
         try:
             page = GalleryPage((site / homepage).read_text(encoding="utf-8"))
-            for href, tooltip in page.card_tooltips:
-                route = urlsplit(href)
-                if route.netloc or route.path not in gallery_descriptions:
-                    continue
-                tooltips += 1
-                if tooltip != gallery_descriptions[route.path]:
-                    raise ValueError(f"gallery tooltip differs from the description at {href!r}")
+            card_types = set()
+            for href, classes, has_tooltip in page.homepage_cards:
+                cards += 1
+                card_types.update({"portfolio-card", "recent-gallery"}.intersection(classes))
+                if has_tooltip:
+                    raise ValueError(f"homepage gallery banner or tile must not have a tooltip at {href!r}")
+            if card_types != {"portfolio-card", "recent-gallery"}:
+                raise ValueError("expected both gallery banners and portfolio tiles")
         except (OSError, ValueError) as error:
             print(f"{homepage}: {error}", file=sys.stderr)
             failures += 1
@@ -191,11 +192,11 @@ def main(site):
 
     if not checked:
         print("No regular gallery pages found to validate.", file=sys.stderr)
-    if not tooltips:
-        print("No public gallery card tooltips found to validate.", file=sys.stderr)
-    if not checked or not tooltips or failures:
+    if not cards:
+        print("No homepage gallery banners or tiles found to validate.", file=sys.stderr)
+    if not checked or not cards or failures:
         return 1
-    print(f"Validated gallery metadata for {checked} public pages and {tooltips} card tooltips across both portfolios.")
+    print(f"Validated gallery metadata for {checked} public pages and {cards} tooltip-free homepage banners and tiles across both portfolios.")
     print(f"Validated password gates and search exclusions for {len(PROTECTED_GALLERIES)} protected gallery pages.")
     return 0
 
