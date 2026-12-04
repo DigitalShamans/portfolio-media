@@ -273,7 +273,7 @@ test('collapsing after a tap preserves keyboard focus return for Escape and keyb
   assert.deepEqual(transitions.slice(2), ['collapsed', 'focus', 'collapsed', 'focus']);
 });
 
-function initializeGreetings({ random, storage, tooltipTop = 100 }) {
+function initializeGreetings({ random, storage, tooltipTop = 100, reload = false }) {
   const element = properties => {
     const listeners = new Map();
     const attributes = new Map();
@@ -297,9 +297,11 @@ function initializeGreetings({ random, storage, tooltipTop = 100 }) {
   });
   const document = element();
   let pending;
-  runInNewContext(greetings + '\nenableIconGreetings();', {
-    dock, document, window: element(), Math: { random: () => random },
-    sessionStorage: { getItem: key => storage.get(key), setItem: (key, value) => storage.set(key, value) },
+  runInNewContext(greetings + '\nenableIconGreetings(reload);', {
+    dock, document, window: element(), Math: { random: () => random }, reload,
+    sessionStorage: { getItem: key => storage.get(key) ?? null, setItem: (key, value) => storage.set(key, value),
+      removeItem: key => storage.delete(key),
+    },
     setTimeout: callback => { pending = callback; return 1; },
     clearTimeout: () => { pending = undefined; },
   });
@@ -337,6 +339,24 @@ test('both first-hover greetings are possible and later hovers alternate across 
     nextPage.flush();
     assert.equal(nextPage.tooltip.textContent, first);
   }
+});
+
+test('refresh brings back the first greeting without clearing other session state', () => {
+  const storage = new Map([['gallery-commentary:studio', 'seen']]);
+  const page = initializeGreetings({ random: .25, storage });
+  page.icons[0].emit('pointerenter', { pointerType: 'mouse' });
+  page.flush();
+  assert.equal(page.tooltip.textContent, 'Hi! Let me show you around.');
+
+  const refreshed = initializeGreetings({ random: .75, storage, reload: true });
+  assert.deepEqual([...storage], [['gallery-commentary:studio', 'seen']]);
+  refreshed.icons[0].emit('pointerenter', { pointerType: 'mouse' });
+  refreshed.flush();
+  assert.equal(refreshed.tooltip.textContent, 'Hi! Let me help you out.');
+
+  page.icons[0].emit('pointerenter', { pointerType: 'mouse' });
+  page.flush();
+  assert.equal(page.tooltip.textContent, 'Let me show you around.');
 });
 
 test('a greeting fits below the icon at the top edge and dismisses on Escape', () => {
