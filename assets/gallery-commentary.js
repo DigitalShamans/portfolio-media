@@ -167,21 +167,35 @@
       save();
     }
 
-    function glideFromRelease(samples, { timeStamp: releasedAt, pointerType }) {
-      const first = samples[0];
-      const last = samples.at(-1);
+    function measureFlick(first, last, releasedAt, minDistance, minSpeed) {
       const dx = last.x - first.x;
       const dy = last.y - first.y;
       const distance = Math.hypot(dx, dy);
       // Include time spent slowing down before release in the speed estimate.
       const speed = distance / Math.max(12, releasedAt - first.time);
-      if (!position || releasedAt - last.time > 65 || distance < 16 || speed < .7 ||
+      if (distance >= minDistance && speed >= minSpeed) return { dx, dy, distance, speed };
+    }
+
+    function glideFromRelease(samples, { clientX, clientY, timeStamp: releasedAt, pointerType }) {
+      const last = samples.at(-1);
+      const releaseDelay = releasedAt - last.time;
+      if (!position || releaseDelay > 65 ||
           window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
 
+      const desktop = pointerType !== 'touch' && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      let motion = measureFlick(samples[0], last, releasedAt, 16, .7);
+      if (!motion && desktop && releaseDelay <= 32) {
+        // A brief burst can happen after the pointer has been moving slowly, including on the release itself.
+        const end = clientX === last.x && clientY === last.y ? last : { x: clientX, y: clientY, time: releasedAt };
+        const first = samples.find(sample => sample.time >= last.time - 60 && sample.time < end.time) ?? end;
+        motion = measureFlick(first, end, releasedAt, 6, .4);
+      }
+      if (!motion) return false;
+
+      const { dx, dy, distance, speed } = motion;
       const launchSpeed = Math.min(2.4, speed);
       const duration = 300 + 110 * launchSpeed;
-      const desktop = pointerType !== 'touch' && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-      const travel = launchSpeed * duration / 3 * (desktop ? .25 : 1);
+      const travel = launchSpeed * duration / 3 * (desktop ? .125 : 1);
       const { left, top } = dock.getBoundingClientRect();
       const started = performance.now();
       function glide(now) {

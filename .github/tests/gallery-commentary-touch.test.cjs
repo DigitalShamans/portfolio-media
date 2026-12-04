@@ -163,10 +163,10 @@ test('drag and inner scroll use the scaled touch window dimensions', () => {
   assert.equal(scrollable.styles.has('--commentary-top'), false);
 });
 
-test('desktop pointers coast one quarter as far and touch keeps its full flick distance', () => {
+test('desktop pointers coast one eighth as far and touch keeps its full flick distance', () => {
   const touchTravelY = 48 / 56 * (300 + 110 * Math.hypot(24, 48) / 56) / 3;
   for (const [pointerType, desktop, travelScale] of [
-    ['mouse', true, .25], ['touch', true, 1], ['touch', false, 1], ['mouse', false, 1],
+    ['mouse', true, .125], ['touch', true, 1], ['touch', false, 1], ['mouse', false, 1],
   ]) {
     const assistant = initialize({ scale: desktop ? 1 : .8, desktop });
     const pointer = assistant.begin(assistant.panelToggle, pointerType);
@@ -191,6 +191,39 @@ test('desktop pointers coast one quarter as far and touch keeps its full flick d
     const saved = JSON.parse(assistant.storage.get('gallery-commentary:position'));
     assert.ok(Math.abs(restingTop - saved.y * assistant.viewport.clientHeight) < 1e-9);
   }
+});
+
+test('a short burst at desktop release can flick, while touch and paused releases settle', () => {
+  for (const [pointerType, releasedAt, shouldGlide] of [
+    ['mouse', 131, true], ['mouse', 167, false], ['touch', 131, false],
+  ]) {
+    const assistant = initialize();
+    const pointer = assistant.begin(assistant.panelToggle, pointerType);
+    pointer('pointermove', 0, 8, 100);
+    pointer('pointermove', 0, 12, 118);
+    pointer('pointermove', 0, 18, 128);
+    pointer('pointerup', 0, 22, releasedAt);
+    assert.equal(assistant.styles.get('--commentary-top'), '118px');
+    assert.equal(assistant.frames.size, Number(shouldGlide));
+
+    assistant.draw(700);
+    const travel = parseFloat(assistant.styles.get('--commentary-top')) - 118;
+    const speed = 14 / 31;
+    const expected = shouldGlide ? speed * (300 + 110 * speed) / 3 * .125 : 0;
+    assert.ok(Math.abs(travel - expected) < 1e-9);
+  }
+});
+
+test('a slight pointer move on release retains the preceding desktop burst', () => {
+  const assistant = initialize();
+  const pointer = assistant.begin(assistant.panelToggle, 'mouse');
+  for (const [x, y, elapsed] of [[8, 8, 100], [14, 23, 117], [16, 35, 133], [14, 46, 150], [9, 55, 167], [4, 61, 183]]) {
+    pointer('pointermove', x, y, elapsed);
+  }
+  pointer('pointerup', 3, 62, 200);
+  assert.equal(assistant.frames.size, 1);
+  assistant.draw(700);
+  assert.ok(parseFloat(assistant.styles.get('--commentary-top')) > 161);
 });
 
 test('slow and paused drags, cancellation and reduced motion settle on release', () => {
