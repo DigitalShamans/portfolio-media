@@ -129,7 +129,7 @@ body:has(dialog[open]) .gallery-commentary {
   border-radius: .35rem;
   background: var(--commentary-surface);
   box-shadow: 0 4px 14px #0008;
-  font-size: .9rem;
+  font-size: 1rem;
 }
 
 .gallery-commentary__robot-head {
