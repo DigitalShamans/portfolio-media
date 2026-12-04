@@ -108,6 +108,8 @@ body:has(dialog[open]) .gallery-commentary {
 .gallery-commentary__trigger:focus-visible { outline-offset: -2px; }
 
 .gallery-commentary__robot {
+  /* Keep EVE's painted colours when the browser auto-darkens the page. */
+  color-scheme: only light;
   position: relative;
   inline-size: var(--commentary-robot-width);
   block-size: 22px;
