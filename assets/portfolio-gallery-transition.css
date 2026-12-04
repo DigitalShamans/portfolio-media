@@ -1,5 +1,63 @@
+.gallery-commentary-layer { display: contents; }
+
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
+
+  :root:active-view-transition-type(eve-gallery)::view-transition {
+    pointer-events: none;
+  }
+
+  :root:active-view-transition-type(eve-gallery)::view-transition-old(root) {
+    animation: none !important;
+    mix-blend-mode: normal;
+  }
+
+  :root:active-view-transition-type(eve-gallery)::view-transition-new(root) {
+    animation: eve-gallery-fade-in 240ms ease-out both !important;
+    mix-blend-mode: normal;
+  }
+
+  /* The fixed layer keeps EVE's moving panel live above the document fade. */
+  :root:active-view-transition-type(eve-gallery) .gallery-commentary-layer {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 21;
+    pointer-events: none;
+    view-transition-name: eve-gallery-assistant;
+  }
+
+  :root:active-view-transition-type(eve-gallery) .gallery-commentary {
+    pointer-events: auto;
+  }
+
+  ::view-transition-group(eve-gallery-assistant) {
+    animation: none;
+    z-index: 2;
+  }
+
+  ::view-transition-old(eve-gallery-assistant) {
+    animation: none;
+    opacity: 0;
+  }
+
+  ::view-transition-new(eve-gallery-assistant) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+
+  .gallery-commentary[data-search-arrival] .gallery-commentary__panel:not([hidden]) {
+    animation: none;
+  }
+
+  :root[data-eve-gallery-artwork="loading"] .gallery-content > .gallery {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  :root[data-eve-gallery-artwork="ready"] .gallery-content > .gallery {
+    animation: eve-gallery-fade-in 180ms ease-out both;
+  }
 
   :root:active-view-transition-type(portfolio-gallery) .site-header {
     view-transition-name: portfolio-gallery-header;
@@ -30,6 +88,11 @@
     animation: none;
     mix-blend-mode: normal;
   }
+}
+
+@keyframes eve-gallery-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 @keyframes portfolio-gallery-reveal {

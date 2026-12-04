@@ -594,15 +594,22 @@
     catch { /* The browser still navigates to the result. */ }
     if (!flying) return;
     // Keep the last flight frame when the browser swaps documents before EVE lands.
-    window.addEventListener('pagehide', () => {
+    let captured = false;
+    function captureFlight() {
+      if (captured) return;
       const snapshot = snapshotDockFlight();
       if (!snapshot) return;
       try {
         if (sessionStorage.getItem(arrivalKey) === url.href) {
           sessionStorage.setItem(arrivalFlightKey, JSON.stringify(snapshot));
+          captured = true;
         }
       } catch { /* The gallery still opens with EVE in the corner. */ }
+    }
+    window.addEventListener('pageswap', event => {
+      if (event.viewTransition?.types?.has('eve-gallery')) captureFlight();
     }, { once: true });
+    window.addEventListener('pagehide', captureFlight, { once: true });
   }
 
   function updatePanelHeader() {
@@ -620,6 +627,7 @@
     const opening = mode === 'opening';
     const expanded = opening || mode === 'preview' || mode === 'questions';
     if (!expanded) {
+      delete dock.dataset.searchArrival;
       searchRequest++;
       searchStatus.textContent = '';
     }
@@ -1696,7 +1704,10 @@
     if (reload && visitState() === 'dismissed') remember('seen');
     const arrivalPosition = staticPage ? undefined : topLeft;
     const arrival = claimHistoryArrival(arrivalPosition);
-    if (arrival && arrivalPosition) placeDockAt(arrivalPosition);
+    if (arrival && arrivalPosition) {
+      dock.dataset.searchArrival = '';
+      placeDockAt(arrivalPosition);
+    }
     const state = visitState();
     if (state === 'dismissed') setMode('dismissed');
     else if (!(navigationType === 'back_forward' && restoreHistoryLocation()) && !openMatchFromUrl()) {

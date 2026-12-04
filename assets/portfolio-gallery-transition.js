@@ -2,9 +2,12 @@
 
 (() => {
   const currentPath = window.location.pathname;
+  const portfolioHome = currentPath === '/' || currentPath === '/artur/';
   const galleryPath = /^(\/(?:artur\/)?)galleries\/hb-[a-z0-9-]+\/$/;
+  const eveGalleryPath = /^\/(?:artur\/)?galleries\/[a-z0-9-]+\/$/;
   const bannerList = '#recent-work .recent-galleries';
   const transitionType = 'portfolio-gallery';
+  const eveTransitionType = 'eve-gallery';
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   function localURL(href) {
@@ -18,18 +21,72 @@
     return galleryPath.exec(url.pathname)?.[1] ?? null;
   }
 
-  if (currentPath === '/' || currentPath === '/artur/') {
-    window.addEventListener('pageswap', ({ activation, viewTransition }) => {
-      if (!viewTransition) return;
-      if (activation?.navigationType === 'push' &&
-          recentGalleryHome(localURL(activation.entry?.url)) === currentPath && !reducedMotion.matches) {
+  function isEveArrival(url) {
+    if (!url || !eveGalleryPath.test(url.pathname) ||
+        new URLSearchParams(url.hash.slice(1)).get('show-work') !== '1') return false;
+    try { return window.sessionStorage.getItem('gallery-commentary:pending-arrival') === url.href; }
+    catch { return false; }
+  }
+
+  function isNewVisit() {
+    const activation = window.navigation?.activation;
+    return activation ? activation.navigationType === 'push'
+      : window.performance.getEntriesByType('navigation')[0]?.type === 'navigate';
+  }
+
+  const eveArrival = isNewVisit() && isEveArrival(localURL(window.location.href));
+  const homePath = recentGalleryHome(localURL(window.location.href));
+
+  function fromPortfolio() {
+    const from = localURL(window.navigation?.activation?.from?.url ?? document.referrer);
+    return Boolean(homePath && isNewVisit() && from?.pathname === homePath);
+  }
+
+  window.addEventListener('pageswap', ({ activation, viewTransition }) => {
+    if (!viewTransition) return;
+    const destination = localURL(activation?.entry?.url);
+    const movingForward = activation?.navigationType === 'push' && !reducedMotion.matches;
+    if (movingForward && isEveArrival(destination)) {
+      viewTransition.types?.add(eveTransitionType);
+    } else if (portfolioHome) {
+      if (movingForward && recentGalleryHome(destination) === currentPath) {
         viewTransition.types?.add(transitionType);
       } else {
         viewTransition.skipTransition();
       }
-    });
-    window.addEventListener('pagereveal', ({ viewTransition }) => viewTransition?.skipTransition());
+    }
+  });
 
+  window.addEventListener('pagereveal', ({ viewTransition }) => {
+    if (!viewTransition) return;
+    if (eveArrival && isNewVisit()) {
+      if (reducedMotion.matches) viewTransition.skipTransition();
+      else viewTransition.types?.add(eveTransitionType);
+    } else if (portfolioHome) {
+      viewTransition.skipTransition();
+    } else if (fromPortfolio()) {
+      if (reducedMotion.matches) viewTransition.skipTransition();
+      else viewTransition.types?.add(transitionType);
+    }
+  });
+
+  // Keep the first screenshot prioritised and disarm any stationary edge pointer.
+  if (fromPortfolio() || eveArrival) window.__galleryDesktopEdgeArrived = true;
+
+  if (eveArrival && !reducedMotion.matches) {
+    const root = document.documentElement;
+    root.dataset.eveGalleryArtwork = 'loading';
+    document.addEventListener('DOMContentLoaded', async () => {
+      try {
+        const gallery = await window.GalleryViewer?.ready;
+        await gallery?.firstReady;
+        if (gallery?.arrivalImage?.naturalWidth) await gallery.arrivalImage.decode?.();
+      } catch { /* The gallery can still display its fallback or error status. */ }
+      root.dataset.eveGalleryArtwork = 'ready';
+    }, { once: true });
+  }
+
+  if (portfolioHome) {
     // Let the link navigate on its own. Only remember the nested scroller.
     document.addEventListener('click', event => {
       if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey ||
@@ -54,27 +111,5 @@
         window.requestAnimationFrame(() => { region.scrollTop = scrollTop; });
       }
     });
-    return;
   }
-
-  const homePath = recentGalleryHome(localURL(window.location.href));
-  if (!homePath) return;
-
-  function fromPortfolio() {
-    const activation = window.navigation?.activation;
-    const from = localURL(activation?.from?.url ?? document.referrer);
-    const newVisit = activation
-      ? activation.navigationType === 'push'
-      : window.performance.getEntriesByType('navigation')[0]?.type === 'navigate';
-    return newVisit && from?.pathname === homePath;
-  }
-
-  // Keep the first screenshot prioritised and disarm any stationary edge pointer.
-  if (fromPortfolio()) window.__galleryDesktopEdgeArrived = true;
-
-  window.addEventListener('pagereveal', ({ viewTransition }) => {
-    if (!viewTransition || !fromPortfolio()) return;
-    if (reducedMotion.matches) viewTransition.skipTransition();
-    else viewTransition.types?.add(transitionType);
-  });
 })();

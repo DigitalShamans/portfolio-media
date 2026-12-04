@@ -311,6 +311,7 @@ test('Chrome swaps identical covered snapshots with no browser crossfade or move
 
 const portfolioTransition = fs.readFileSync(path.join(root, 'assets/portfolio-gallery-transition.js'), 'utf8');
 const portfolioLayout = fs.readFileSync(path.join(root, '_layouts/portfolio.html'), 'utf8');
+const portfolioTransitionInclude = fs.readFileSync(path.join(root, '_includes/portfolio-gallery-transition.html'), 'utf8');
 const portfolioStyles = fs.readFileSync(path.join(root, 'assets/portfolio-gallery-transition.css'), 'utf8');
 const portfolioOrigin = 'https://digitalshamans.co.uk';
 const studioHome = portfolioOrigin + '/';
@@ -328,7 +329,7 @@ function nativeTransition() {
 
 function portfolioBrowser({ href = portfolioHome, from = '', navType = 'push',
     navigationAPI = true, reduced = false, scrollTop = 0, historyState = null,
-    timingType = 'navigate' } = {}) {
+    timingType = 'navigate', pendingArrival, viewer } = {}) {
   const windowEvents = {}, documentEvents = {};
   const region = { scrollTop };
   const link = {
@@ -336,11 +337,14 @@ function portfolioBrowser({ href = portfolioHome, from = '', navType = 'push',
   };
   const document = {
     referrer: from,
+    documentElement: { dataset: {} },
     querySelector: () => region,
     addEventListener(type, callback) { documentEvents[type] = callback; }
   };
   const window = {
     location: new URL(href),
+    sessionStorage: { getItem: () => pendingArrival },
+    GalleryViewer: viewer,
     navigation: navigationAPI ? { activation: { from: from ? { url: from } : null, navigationType: navType } } : undefined,
     history: {
       get state() { return historyState; },
@@ -351,9 +355,9 @@ function portfolioBrowser({ href = portfolioHome, from = '', navType = 'push',
     requestAnimationFrame: callback => callback(),
     addEventListener(type, callback) { windowEvents[type] = callback; }
   };
-  vm.runInNewContext(portfolioTransition, { window, document, URL });
+  vm.runInNewContext(portfolioTransition, { window, document, URL, URLSearchParams });
   return {
-    window, link, region,
+    window, document, link, region,
     click(overrides = {}) {
       documentEvents.click({
         button: 0, target: { closest: () => link },
@@ -369,7 +373,8 @@ function portfolioBrowser({ href = portfolioHome, from = '', navType = 'push',
       windowEvents.pagereveal?.({ viewTransition });
       return viewTransition;
     },
-    shown: persisted => windowEvents.pageshow?.({ persisted })
+    shown: persisted => windowEvents.pageshow?.({ persisted }),
+    ready: () => documentEvents.DOMContentLoaded?.(),
   };
 }
 
@@ -424,6 +429,33 @@ test('reduced motion and browsers without navigation activation can still open a
   assert.doesNotThrow(() => fallback.reveal(null));
 });
 
+test('only an EVE-initiated forward navigation fades into regular and recent galleries', async () => {
+  for (const [home, folder] of [[studioHome, 'battlezone-vr'], [portfolioHome, 'hb-helipad']]) {
+    const target = home + 'galleries/' + folder + '/#show-work=1&query=Example';
+    const outbound = portfolioBrowser({ href: home, pendingArrival: target });
+    assert.deepEqual([...outbound.swap(target).types], ['eve-gallery']);
+    assert.equal(outbound.swap(target, 'traverse').skipped, true);
+    assert.equal(portfolioBrowser({ href: home, pendingArrival: target, reduced: true }).swap(target).skipped, true);
+    assert.equal(portfolioBrowser({ href: home }).swap(target).skipped, true);
+
+    const firstReady = Promise.withResolvers();
+    const viewer = { ready: Promise.resolve({ firstReady: firstReady.promise }) };
+    const inbound = portfolioBrowser({ href: target, from: home, pendingArrival: target, viewer });
+    assert.deepEqual([...inbound.reveal().types], ['eve-gallery']);
+    assert.equal(inbound.window.__galleryDesktopEdgeArrived, true);
+    const revealing = inbound.ready();
+    assert.equal(inbound.document.documentElement.dataset.eveGalleryArtwork, 'loading');
+    firstReady.resolve();
+    await revealing;
+    assert.equal(inbound.document.documentElement.dataset.eveGalleryArtwork, 'ready');
+
+    const reduced = portfolioBrowser({ href: target, from: home, pendingArrival: target, reduced: true });
+    assert.equal(reduced.reveal().skipped, true);
+    assert.equal(reduced.document.documentElement.dataset.eveGalleryArtwork, undefined);
+    assert.deepEqual([...portfolioBrowser({ href: target, from: home, pendingArrival: target, navType: 'reload' }).reveal().types], []);
+  }
+});
+
 test('a plain or keyboard banner click preserves Back’s nested scroll position without intercepting navigation', () => {
   for (const href of [studioHome, portfolioHome]) {
     const home = portfolioBrowser({ href, scrollTop: 320, historyState: { existing: true } });
@@ -466,12 +498,13 @@ test('the browser reveals the gallery snapshot without replaying or blending the
   assert.doesNotMatch(portfolioTransition, /createElement|\.preventDefault\(|location\.assign|setTimeout/);
 });
 
-test('the real home and recent gallery pages register the reveal before first paint', () => {
-  assert.match(portfolioLayout, /page\.font_preview == nil %\}[\s\S]*?page\.url == '\/' or page\.url == site\.data\.personal_portfolio\.home[\s\S]*?portfolio-gallery-transition\.js' \| relative_url }}\?v=6"><\/script>/);
+test('the real home and gallery pages register the reveal before first paint', () => {
+  assert.match(portfolioLayout, /page\.font_preview == nil %\}[\s\S]*?page\.url == '\/' or page\.url == site\.data\.personal_portfolio\.home[\s\S]*?include portfolio-gallery-transition\.html/);
+  assert.match(portfolioTransitionInclude, /portfolio-gallery-transition\.js' \| relative_url }}\?v=7"><\/script>/);
   assert.match(portfolioLayout, /recent-galleries-scroll\.js' \| relative_url }}\?v=5/);
   for (const [layout, readyId] of [[layouts[0], 'portfolio-gallery-ready'], [layouts[1], 'access-message']]) {
     const head = layout.split('</head>')[0];
-    assert.match(head, /portfolio-gallery-transition\.js' \| relative_url }}\?v=6"><\/script>/);
+    assert.match(head, /include portfolio-gallery-transition\.html/);
     assert.ok(head.includes('href="{{ page.url | relative_url }}#' + readyId + '" blocking="render"'));
     assert.ok(layout.includes('id="' + readyId + '"'));
   }
