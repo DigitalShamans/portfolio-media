@@ -10,9 +10,10 @@ const script = fs.readFileSync(path.join(__dirname, '../../assets/gallery-commen
 const helpers = script.slice(script.indexOf('  function historyLocation()'), script.indexOf('  function setMode('));
 const home = 'https://digitalshamans.co.uk/artur/';
 
-function navigation(href, storage = new Map(), position = null) {
+function navigation(href, storage = new Map(), position = null, snapshot) {
   const location = new URL(href);
   const locationBack = {};
+  const events = {};
   const history = {
     state: { other: 'preserved' },
     replaceState(state) { this.state = state; },
@@ -24,13 +25,17 @@ function navigation(href, storage = new Map(), position = null) {
   const controls = vm.runInNewContext(helpers + `
     ({ captureHistorySource, pushHistoryLocation, claimHistoryArrival, rememberCrossPageArrival, updateLocationBack });
   `, {
-    history, location, locationBack, window: { scrollY: 210 }, mode: 'opening', activeProject: {}, about: undefined,
+    history, location, locationBack,
+    window: { scrollY: 210, addEventListener: (type, handler) => { events[type] = handler; } },
+    mode: 'opening', activeProject: {}, about: undefined,
     dockPosition: () => position,
+    snapshotDockFlight: () => snapshot,
     sessionStorage: { setItem: (key, value) => storage.set(key, value), getItem: key => storage.get(key),
       removeItem: key => storage.delete(key) },
-    arrivalKey: 'assistant-arrival'
+    arrivalKey: 'assistant-arrival',
+    arrivalFlightKey: 'assistant-arrival:flight'
   });
-  return { ...controls, history, location, locationBack, storage };
+  return { ...controls, history, location, locationBack, storage, events };
 }
 
 test('a same-page assistant jump exposes Back only on its recorded destination', () => {
@@ -55,7 +60,7 @@ test('only an assistant-initiated cross-page search enables navigation Back on a
   const gallery = new URL('galleries/battlezone-vr/#show-work=1', home);
   const corner = { x: 0, y: 0 };
   const sharedLink = navigation(gallery.href);
-  assert.equal(sharedLink.claimHistoryArrival(corner), false);
+  assert.equal(sharedLink.claimHistoryArrival(corner), undefined);
   assert.equal(sharedLink.locationBack.hidden, true);
 
   const start = { x: .6, y: .5 };
@@ -64,9 +69,24 @@ test('only an assistant-initiated cross-page search enables navigation Back on a
   assert.equal(source.history.state.portfolioAssistant.top, 210);
   assert.deepEqual(source.history.state.portfolioAssistant.dockPosition, start);
   const arrival = navigation(gallery.href, source.storage);
-  assert.equal(arrival.claimHistoryArrival(corner), true);
+  assert.equal(arrival.claimHistoryArrival(corner).flight, undefined);
   assert.equal(arrival.locationBack.hidden, false);
   assert.equal(arrival.history.state.portfolioAssistant.destination, 'search');
   assert.deepEqual(arrival.history.state.portfolioAssistant.dockPosition, corner);
+  assert.equal(arrival.storage.size, 0);
+});
+
+test('a document swap hands off the current flight frame to its matching gallery only once', () => {
+  const gallery = new URL('galleries/battlezone-vr/#show-work=1', home);
+  const snapshot = { keyframes: [{ translate: '500px 300px' }, { translate: '0px 0px' }], elapsed: 220, duration: 800 };
+  const source = navigation(home, new Map(), { x: .6, y: .5 }, snapshot);
+  source.rememberCrossPageArrival(gallery, source.captureHistorySource(), true);
+  assert.equal(source.storage.has('assistant-arrival:flight'), false);
+  source.events.pagehide();
+
+  const arrival = navigation(gallery.href, source.storage);
+  const claimed = arrival.claimHistoryArrival({ x: 0, y: 0 });
+  assert.equal(JSON.stringify(claimed.flight), JSON.stringify(snapshot));
+  assert.equal(arrival.claimHistoryArrival({ x: 0, y: 0 }), undefined);
   assert.equal(arrival.storage.size, 0);
 });
