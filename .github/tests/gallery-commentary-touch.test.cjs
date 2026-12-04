@@ -12,7 +12,7 @@ const movement = script.slice(script.indexOf('  function enableDockMovement('), 
 const greetings = script.slice(greetingStart, script.indexOf('  function visitState('));
 const panelHeader = script.slice(script.indexOf('  function updatePanelHeader('), script.indexOf('  function setMode('));
 
-function initialize({ scale = 1, reducedMotion = false, scrollable = false } = {}) {
+function initialize({ scale = 1, reducedMotion = false, scrollable = false, desktop = true } = {}) {
   const dockEvents = {};
   const windowEvents = {};
   const rect = { left: 20, top: 100, width: 200 * scale, height: 100 * scale };
@@ -62,9 +62,10 @@ function initialize({ scale = 1, reducedMotion = false, scrollable = false } = {
     addEventListener: (type, handler) => { dockEvents[type] = handler; },
   };
 
+  const media = { '(prefers-reduced-motion: reduce)': reducedMotion, '(hover: hover) and (pointer: fine)': desktop };
   const placement = runInNewContext(movement + '\nenableDockMovement();', {
     dock, trigger, panelToggle, searchInput: {}, panelBody,
-    window: { matchMedia: () => ({ matches: reducedMotion }), addEventListener: (type, handler) => { windowEvents[type] = handler; } },
+    window: { matchMedia: query => ({ matches: media[query] ?? false }), addEventListener: (type, handler) => { windowEvents[type] = handler; } },
     document: { documentElement: viewport, elementFromPoint: () => null },
     localStorage: { getItem: key => storage.get(key) ?? null, setItem: (key, value) => storage.set(key, value) },
     ResizeObserver: class { observe() {} },
@@ -162,9 +163,12 @@ test('drag and inner scroll use the scaled touch window dimensions', () => {
   assert.equal(scrollable.styles.has('--commentary-top'), false);
 });
 
-test('a touch or mouse flick coasts in the release direction, slows down and saves its resting position', () => {
-  for (const pointerType of ['touch', 'mouse']) {
-    const assistant = initialize({ scale: pointerType === 'touch' ? .8 : 1 });
+test('desktop pointers coast one quarter as far and touch keeps its full flick distance', () => {
+  const touchTravelY = 48 / 56 * (300 + 110 * Math.hypot(24, 48) / 56) / 3;
+  for (const [pointerType, desktop, travelScale] of [
+    ['mouse', true, .25], ['touch', true, 1], ['touch', false, 1], ['mouse', false, 1],
+  ]) {
+    const assistant = initialize({ scale: desktop ? 1 : .8, desktop });
     const pointer = assistant.begin(assistant.panelToggle, pointerType);
     pointer('pointermove', 12, 18, 20);
     pointer('pointermove', 24, 48, 50);
@@ -182,8 +186,10 @@ test('a touch or mouse flick coasts in the release direction, slows down and sav
 
     assistant.draw(700);
     assert.equal(assistant.frames.size, 0);
+    const restingTop = parseFloat(assistant.styles.get('--commentary-top'));
+    assert.ok(Math.abs(restingTop - (148 + touchTravelY * travelScale)) < 1e-9, `${pointerType}, desktop=${desktop}`);
     const saved = JSON.parse(assistant.storage.get('gallery-commentary:position'));
-    assert.equal(saved.y * assistant.viewport.clientHeight, parseFloat(assistant.styles.get('--commentary-top')));
+    assert.ok(Math.abs(restingTop - saved.y * assistant.viewport.clientHeight) < 1e-9);
   }
 });
 

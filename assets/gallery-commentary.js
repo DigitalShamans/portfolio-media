@@ -167,7 +167,7 @@
       save();
     }
 
-    function glideFromRelease(samples, releasedAt) {
+    function glideFromRelease(samples, { timeStamp: releasedAt, pointerType }) {
       const first = samples[0];
       const last = samples.at(-1);
       const dx = last.x - first.x;
@@ -180,8 +180,8 @@
 
       const launchSpeed = Math.min(2.4, speed);
       const duration = 300 + 110 * launchSpeed;
-      // The cubic ease-out starts at launchSpeed and comes to rest at the end.
-      const travel = launchSpeed * duration / 3;
+      const desktop = pointerType !== 'touch' && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      const travel = launchSpeed * duration / 3 * (desktop ? .25 : 1);
       const { left, top } = dock.getBoundingClientRect();
       const started = performance.now();
       function glide(now) {
@@ -266,7 +266,7 @@
       const { action, control, touchToggle, dragDistance, x, y, samples } = gesture;
       gesture = undefined;
       delete dock.dataset.dragging;
-      if (action === 'drag' && (event.type !== 'pointerup' || !glideFromRelease(samples, event.timeStamp))) save();
+      if (action === 'drag' && (event.type !== 'pointerup' || !glideFromRelease(samples, event))) save();
       if (action || !control || event.type !== 'pointerup') return;
       if (Math.hypot(event.clientX - x, event.clientY - y) >= dragDistance) {
         if (touchToggle) suppressPointerClick = true;
