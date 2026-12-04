@@ -3,7 +3,8 @@
   z-index: 90;
   inset-block-end: max(.75rem, env(safe-area-inset-bottom));
   inset-inline: 0;
-  width: min(35rem, calc(100% - 1.5rem));
+  width: min(35rem, calc(var(--diagnostics-viewport-width, 100%) - 1.5rem));
+  max-width: calc(var(--diagnostics-viewport-width, 100%) - 1.5rem);
   margin-inline: auto;
   color-scheme: dark;
   color: #f4f4f4;
@@ -14,9 +15,12 @@
   box-shadow: 0 4px 20px #0008;
 }
 .portfolio-diagnostics:not([open]) { width: fit-content; }
-.portfolio-diagnostics > summary { padding: .55rem .8rem; cursor: pointer; }
+.portfolio-diagnostics[data-positioned] { inset: auto; margin: 0; left: var(--diagnostics-x); top: var(--diagnostics-y); }
+.portfolio-diagnostics > summary { padding: .55rem 2rem .55rem .8rem; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; position: relative; }
+.portfolio-diagnostics > summary::after { content: ''; position: absolute; right: .7rem; top: 50%; width: .65rem; height: .6rem; transform: translateY(-50%); background: repeating-linear-gradient(to bottom, currentColor 0 1px, transparent 1px 4px); opacity: .6; }
+.portfolio-diagnostics[data-dragging] > summary { cursor: grabbing; }
 .portfolio-diagnostics__body {
-  max-height: min(62dvh, 30rem);
+  max-height: min(62dvh, 30rem, max(0px, calc(var(--diagnostics-viewport-height, 100dvh) - 4.5rem)));
   overflow: auto;
   overscroll-behavior: contain;
   border-top: 1px solid #414141;

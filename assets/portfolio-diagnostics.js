@@ -3,7 +3,7 @@
 
   const diagnostics = window.PortfolioDiagnostics;
   if (!diagnostics?.pending) return;
-  const { pending, observer, enabledKey, reportKey, section, style } = diagnostics;
+  const { pending, observer, enabledKey, reportKey, positionKey, section, style } = diagnostics;
   const signal = observer.signal;
   const labels = {
     'resume-timeline': 'Résumé timeline',
@@ -231,6 +231,7 @@
     try {
       sessionStorage.removeItem(enabledKey);
       sessionStorage.removeItem(reportKey);
+      sessionStorage.removeItem(positionKey);
     } catch {}
     const url = new URL(location.href);
     url.searchParams.delete('diagnostics');
@@ -409,6 +410,107 @@
     renderEve();
   }
 
+  function installWindowMovement() {
+    const viewport = window.visualViewport;
+    const margin = 12;
+    let position, gesture, suppressClick = false;
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(positionKey) || 'null');
+      if (Number.isFinite(saved?.x) && Number.isFinite(saved?.y)) position = saved;
+    } catch {}
+
+    function bounds() {
+      return {
+        left: viewport?.offsetLeft ?? 0, top: viewport?.offsetTop ?? 0,
+        width: viewport?.width ?? window.innerWidth, height: viewport?.height ?? window.innerHeight
+      };
+    }
+
+    function place() {
+      const { left, top, width, height } = bounds();
+      panel.style.setProperty('--diagnostics-viewport-width', width + 'px');
+      panel.style.setProperty('--diagnostics-viewport-height', height + 'px');
+      if (!position || width <= 0 || height <= 0) return;
+      const rect = panel.getBoundingClientRect();
+      const clamp = (value, start, extent, size) =>
+        Math.max(start + margin, Math.min(value, start + extent - size - margin));
+      const x = clamp(position.x, left, width, rect.width);
+      const y = clamp(position.y, top, height, rect.height);
+      panel.dataset.positioned = '';
+      panel.style.setProperty('--diagnostics-x', x + 'px');
+      panel.style.setProperty('--diagnostics-y', y + 'px');
+    }
+
+    function rememberPosition() {
+      if (!position) return;
+      const rect = panel.getBoundingClientRect();
+      position = { x: rect.left, y: rect.top };
+      try { sessionStorage.setItem(positionKey, JSON.stringify(position)); } catch {}
+    }
+
+    summary.title = 'Click to expand or collapse. Drag to move, or use the arrow keys.';
+    summary.setAttribute('aria-keyshortcuts', 'ArrowLeft ArrowRight ArrowUp ArrowDown');
+    summary.addEventListener('pointerdown', event => {
+      if (event.button !== 0 || event.isPrimary === false || gesture) return;
+      suppressClick = false;
+      const rect = panel.getBoundingClientRect();
+      gesture = { id: event.pointerId, x: event.clientX, y: event.clientY,
+        left: rect.left, top: rect.top, moved: false };
+      summary.setPointerCapture?.(event.pointerId);
+      event.stopPropagation();
+    }, { signal });
+    summary.addEventListener('pointermove', event => {
+      if (gesture?.id !== event.pointerId) return;
+      const dx = event.clientX - gesture.x, dy = event.clientY - gesture.y;
+      if (!gesture.moved && Math.hypot(dx, dy) < 5) return;
+      gesture.moved = true;
+      suppressClick = true;
+      panel.dataset.dragging = '';
+      position = { x: gesture.left + dx, y: gesture.top + dy };
+      place();
+      event.preventDefault();
+      event.stopPropagation();
+    }, { signal });
+    function finish(event) {
+      if (gesture?.id !== event.pointerId) return;
+      const moved = gesture.moved;
+      gesture = undefined;
+      delete panel.dataset.dragging;
+      if (moved) rememberPosition();
+      if (event.type !== 'lostpointercapture') event.stopPropagation();
+    }
+    for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+      summary.addEventListener(type, finish, { signal });
+    }
+    summary.addEventListener('click', event => {
+      if (suppressClick && (event.detail !== 0 || event.pointerType)) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+      }
+      suppressClick = false;
+    }, { capture: true, signal });
+    summary.addEventListener('keydown', event => {
+      const delta = { ArrowLeft: [-24, 0], ArrowRight: [24, 0], ArrowUp: [0, -24], ArrowDown: [0, 24] }[event.key];
+      if (!delta || event.altKey || event.ctrlKey || event.metaKey) return;
+      event.preventDefault();
+      event.stopPropagation();
+      const rect = panel.getBoundingClientRect();
+      position = { x: rect.left + delta[0], y: rect.top + delta[1] };
+      place();
+      rememberPosition();
+    }, { signal });
+    panel.addEventListener('toggle', place, { signal });
+    window.addEventListener('resize', place, { passive: true, signal });
+    viewport?.addEventListener('resize', place, { passive: true, signal });
+    viewport?.addEventListener('scroll', place, { passive: true, signal });
+    if (typeof ResizeObserver !== 'undefined') {
+      const resize = new ResizeObserver(place);
+      resize.observe(panel);
+      signal.addEventListener('abort', () => resize.disconnect(), { once: true });
+    }
+    place();
+  }
+
   function mount() {
     if (section === 'gallery') {
       if (!document.querySelector('.gallery-navigation')) {
@@ -451,6 +553,7 @@
     panel.querySelector('[data-copy]').addEventListener('click', copyReport);
     panel.querySelector('[data-exit]').addEventListener('click', exit);
     document.body.append(panel);
+    installWindowMovement();
   }
 
   Object.assign(diagnostics, { state, count, event, sample, report });

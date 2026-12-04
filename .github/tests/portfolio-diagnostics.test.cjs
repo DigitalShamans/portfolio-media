@@ -162,3 +162,81 @@ test('website and EVE diagnostics have independent, initially collapsed sections
   assert.match(markup.slice(markup.indexOf(eve[0]) + eve[0].length), /data-copy[\s\S]*data-exit/);
   assert.match(core, /results = panel\.querySelector\('\[data-website-diagnostics\] dl'\)/);
 });
+
+function floatingWindow(stored = new Map(), width = 900, height = 700) {
+  const handlers = {}, windowHandlers = {}, panelHandlers = {}, properties = new Map();
+  const controller = new AbortController();
+  const positionKey = 'portfolio-diagnostics-position-v1';
+  const window = { innerWidth: width, innerHeight: height,
+    addEventListener: (type, callback) => { windowHandlers[type] = callback; } };
+  const summary = { setAttribute() {}, setPointerCapture() {},
+    addEventListener: (type, callback) => { handlers[type] = callback; } };
+  const panel = {
+    dataset: {}, width: 200, height: 100,
+    style: { setProperty: (key, value) => properties.set(key, value) },
+    addEventListener: (type, callback) => { panelHandlers[type] = callback; },
+    getBoundingClientRect() { return {
+      left: this.dataset.positioned !== undefined ? parseFloat(properties.get('--diagnostics-x')) : 350,
+      top: this.dataset.positioned !== undefined ? parseFloat(properties.get('--diagnostics-y')) : 500,
+      width: this.width, height: this.height,
+    }; },
+  };
+  const sessionStorage = { getItem: key => stored.get(key), setItem: (key, value) => stored.set(key, value) };
+  const source = core.slice(core.indexOf('  function installWindowMovement()'), core.indexOf('  function mount()'));
+  vm.runInNewContext(source + '\ninstallWindowMovement();', { window, panel, summary,
+    sessionStorage, positionKey, signal: controller.signal });
+  function fire(type, overrides = {}) {
+    const event = { type, button: 0, pointerId: 1, clientX: 400, clientY: 520, detail: 1,
+      preventDefault() { this.prevented = true; }, stopPropagation() {}, stopImmediatePropagation() {}, ...overrides };
+    handlers[type](event);
+    return event;
+  }
+  return { fire, window, panel, stored, positionKey, resize: windowHandlers.resize,
+    toggle: panelHandlers.toggle };
+}
+
+test('diagnostics title bar retains clicks but dragging moves the window without toggling it', () => {
+  const floating = floatingWindow();
+  floating.fire('pointerdown');
+  floating.fire('pointermove', { clientX: 402 });
+  floating.fire('pointerup');
+  assert.equal(floating.fire('click').prevented, undefined, 'small movement remains a normal click');
+  assert.equal(floating.stored.size, 0);
+  floating.fire('pointerdown');
+  floating.fire('pointermove', { clientX: 500, clientY: 220 });
+  assert.equal(floating.panel.dataset.dragging, '');
+  floating.fire('pointerup');
+  assert.equal(floating.panel.dataset.dragging, undefined);
+  assert.equal(floating.fire('click').prevented, true, 'drag does not collapse the panel');
+  assert.equal(floating.panel.getBoundingClientRect().left, 450);
+  assert.equal(floating.panel.getBoundingClientRect().top, 200);
+  assert.deepEqual(JSON.parse(floating.stored.get(floating.positionKey)), { x: 450, y: 200 });
+  assert.equal(floating.fire('click', { detail: 0 }).prevented, undefined, 'keyboard click can toggle');
+});
+
+test('floating diagnostics stay within the viewport, restore on navigation and support keyboard movement', () => {
+  const floating = floatingWindow();
+  floating.fire('pointerdown');
+  floating.fire('pointermove', { clientX: 3000, clientY: 2000, pointerType: 'touch' });
+  floating.fire('pointerup', { pointerType: 'touch' });
+  assert.equal(floating.panel.getBoundingClientRect().left, 688);
+  assert.equal(floating.panel.getBoundingClientRect().top, 588);
+  const next = floatingWindow(floating.stored);
+  assert.equal(next.panel.getBoundingClientRect().left, 688);
+  next.fire('keydown', { key: 'ArrowLeft' });
+  assert.equal(next.panel.getBoundingClientRect().left, 664);
+  next.window.innerWidth = 500;
+  next.resize();
+  assert.equal(next.panel.getBoundingClientRect().left, 288);
+  next.panel.height = 400;
+  next.toggle();
+  assert.equal(next.panel.getBoundingClientRect().top, 288);
+  next.fire('pointerdown', { pointerId: 2 });
+  next.fire('pointermove', { pointerId: 2, clientX: -500, clientY: -500 });
+  next.fire('pointercancel', { pointerId: 2 });
+  assert.equal(next.panel.getBoundingClientRect().left, 12);
+  assert.equal(next.panel.getBoundingClientRect().top, 12);
+  assert.equal(next.panel.dataset.dragging, undefined);
+  visit('https://example.test/?diagnostics=0', 2, next.stored);
+  assert.equal(next.stored.has(next.positionKey), false);
+});
