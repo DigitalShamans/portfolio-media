@@ -38,7 +38,12 @@
   const topLeft = { x: 0, y: 0 };
   const navigationType = performance.getEntriesByType('navigation')[0]?.type;
   const reload = navigationType === 'reload';
-  const hideGreeting = enableIconGreetings(reload);
+  const { hide: hideGreeting, hasGreeted } = enableIconGreetings(reload, () => {
+    if (mode === 'opening' && panelTitle.dataset.openingTitle) {
+      updatePanelHeader();
+      placeDock();
+    }
+  });
   const { place: placeDock, placeAt: placeDockAt, flyTo: flyDockTo, getPosition: dockPosition } = enableDockMovement();
 
   const notesById = new Map();
@@ -309,26 +314,25 @@
     return { place, placeAt, flyTo, getPosition: () => position ?? null };
   }
 
-  function enableIconGreetings(reload) {
+  function enableIconGreetings(reload, onFirstGreeting) {
     const tooltip = dock.querySelector('.gallery-commentary__greeting');
-    if (!tooltip) return () => {};
+    if (!tooltip) return { hide: () => {}, hasGreeted: () => false };
     const storageKey = 'gallery-commentary:icon-greeting';
     const openingLines = ['Let me show you around.', 'Let me help you out.'];
     const contributionLine = 'Ask me who did what.';
-    const askLine = 'Ask me.';
-    const followUps = new Map([[contributionLine, askLine]]);
+    const followUps = new Map([[contributionLine, 'Ask me.']]);
     const repeatLines = [
       ...openingLines,
       'Got a project in mind?',
       'What caught your eye?',
       'Want the story behind it?',
       contributionLine,
-      askLine,
       'Curious how it was made?',
       'I can point out the details.',
       'I’ve got a few places in mind.',
     ];
     const allLines = [...repeatLines, 'Curious?', 'Shall we go behind the scenes?', 'Pick a project. I’ll lead.'];
+    const knownLines = new Set([...allLines, ...followUps.values()]);
     const unlockAfter = 5;
     let greetingStorage;
     try {
@@ -346,7 +350,7 @@
       activeIcon = undefined;
     }
 
-    function nextGreeting() {
+    function readGreeting() {
       try {
         const saved = greetingStorage?.getItem(storageKey);
         if (saved !== undefined) {
@@ -354,26 +358,32 @@
           lastGreeting = undefined;
           if (previous === 0 || previous === 1) {
             lastGreeting = { phrase: openingLines[previous], repeats: 0 };
-          } else if (allLines.includes(previous?.phrase) && Number.isSafeInteger(previous.repeats) && previous.repeats >= 0) {
+          } else if (knownLines.has(previous?.phrase) && Number.isSafeInteger(previous.repeats) && previous.repeats >= 0) {
             lastGreeting = previous;
           }
         }
       } catch { greetingStorage = undefined; }
+      return lastGreeting;
+    }
 
-      const first = !lastGreeting;
+    function nextGreeting() {
+      const previous = readGreeting();
+      const first = !previous;
       let pool = openingLines;
-      if (lastGreeting) pool = lastGreeting.repeats < unlockAfter ? repeatLines : allLines;
-      const choices = pool.filter(phrase => phrase !== lastGreeting?.phrase);
-      const phrase = followUps.get(lastGreeting?.phrase) ?? choices[Math.floor(Math.random() * choices.length)];
-      lastGreeting = { phrase, repeats: first ? 0 : Math.min(unlockAfter, lastGreeting.repeats + 1) };
+      if (previous) pool = previous.repeats < unlockAfter ? repeatLines : allLines;
+      const choices = pool.filter(phrase => phrase !== previous?.phrase);
+      const phrase = followUps.get(previous?.phrase) ?? choices[Math.floor(Math.random() * choices.length)];
+      lastGreeting = { phrase, repeats: first ? 0 : Math.min(unlockAfter, previous.repeats + 1) };
       try { greetingStorage?.setItem(storageKey, JSON.stringify(lastGreeting)); }
       catch { greetingStorage = undefined; }
-      return (first ? 'Hi! ' : '') + phrase;
+      return { first, text: first ? `Hi! ${phrase}` : phrase };
     }
 
     function show(icon) {
       if (!icon.getClientRects().length) return;
-      tooltip.textContent = nextGreeting();
+      const { first, text } = nextGreeting();
+      if (first) onFirstGreeting();
+      tooltip.textContent = text;
       tooltip.style.insetBlockStart = '';
       tooltip.style.insetBlockEnd = '';
       tooltip.hidden = false;
@@ -412,7 +422,7 @@
       if (tooltip.getClientRects().length) event.preventDefault();
       hide();
     });
-    return hide;
+    return { hide, hasGreeted: () => Boolean(readGreeting()) };
   }
 
   function visitState() {
@@ -478,6 +488,15 @@
     catch { /* The browser still navigates to the result. */ }
   }
 
+  function updatePanelHeader() {
+    const openingTitle = mode === 'opening' && !hasGreeted() ? panelTitle.dataset.openingTitle : undefined;
+    const robotTab = !panel.hidden && activeProject === project && !openingTitle;
+    dock.toggleAttribute('data-robot-tab', robotTab);
+    panelTitle.textContent = openingTitle ?? 'Behind the Work';
+    if (robotTab) panelToggle.setAttribute('aria-label', 'Collapse Behind the Work');
+    else panelToggle.removeAttribute('aria-label');
+  }
+
   function setMode(next) {
     if (mode !== next) hideGreeting();
     mode = next;
@@ -493,12 +512,7 @@
     trigger.setAttribute('aria-expanded', String(expanded));
     panel.hidden = !expanded;
     if (fullPortfolio) {
-      const openingTitle = opening ? panelTitle.dataset.openingTitle : undefined;
-      const robotTab = expanded && activeProject === project && !openingTitle;
-      dock.toggleAttribute('data-robot-tab', robotTab);
-      panelTitle.textContent = openingTitle ?? 'Behind the Work';
-      if (robotTab) panelToggle.setAttribute('aria-label', 'Collapse Behind the Work');
-      else panelToggle.removeAttribute('aria-label');
+      updatePanelHeader();
       invitation.hidden = !opening;
       panelBody.hidden = opening;
     }
