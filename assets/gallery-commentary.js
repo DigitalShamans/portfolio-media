@@ -1503,6 +1503,28 @@
       return true;
     }
 
+    function prefetchGalleryDocument(url) {
+      const connection = window.navigator?.connection;
+      if (url.origin !== location.origin || document.hidden || connection?.saveData ||
+          ['slow-2g', '2g'].includes(connection?.effectiveType)) return;
+
+      let hint;
+      if (window.HTMLScriptElement?.supports?.('speculationrules')) {
+        hint = document.createElement('script');
+        hint.type = 'speculationrules';
+        hint.textContent = JSON.stringify({
+          prefetch: [{ source: 'list', urls: [url.href], eagerness: 'immediate' }]
+        });
+      } else {
+        hint = document.createElement('link');
+        if (!hint.relList.supports('prefetch')) return;
+        hint.rel = 'prefetch';
+        hint.href = url.href;
+      }
+      document.head.append(hint);
+      return hint;
+    }
+
     searchForm.addEventListener('submit', async event => {
       event.preventDefault();
       const query = searchInput.value.trim();
@@ -1552,10 +1574,12 @@
       const source = captureHistorySource();
       if (galleryJump) {
         const href = location.href;
+        const prefetch = crossPage ? prefetchGalleryDocument(url) : undefined;
         const landed = await flyDockTo(topLeft);
-        if (request !== searchRequest || href !== location.href) return;
-        if (!landed) {
-          searchStatus.textContent = '';
+        const current = request === searchRequest && href === location.href;
+        if (!landed || !current) {
+          prefetch?.remove();
+          if (current) searchStatus.textContent = '';
           return;
         }
       }

@@ -360,6 +360,7 @@ test('exclusions require a documented alternative on the same facet and reject a
 test('GO opens a curated gallery for a miss and preserves searches with supporting evidence', async () => {
   for (const prefix of ['', '/artur']) {
     const navigation = [];
+    const prefetched = [];
     const recordedDestinations = [];
     const samePageJumps = [];
     const shown = [];
@@ -379,13 +380,21 @@ test('GO opens a curated gallery for a miss and preserves searches with supporti
         { label: 'Tags', value: 'Dungeon, Corridor' }] });
     const gallery = candidate('asura-work', 'Asura');
     gallery.artworks = [{ title: 'Vault Study', reference: artworkId, context: { note: 'The vault from above.' } }];
+    const supportsSpeculation = prefix === '';
     runInNewContext([
       commentaryScript.slice(commentaryScript.indexOf('  function dialogueTurns('), commentaryScript.indexOf('  function showTurn(')),
       commentaryScript.slice(commentaryScript.indexOf('  const searchStopWords'), commentaryScript.indexOf('  function loadTopics')),
-      commentaryScript.slice(commentaryScript.indexOf("    searchForm.addEventListener('submit'"), commentaryScript.indexOf("    searchInput.addEventListener('input'")),
+      commentaryScript.slice(commentaryScript.indexOf('    function prefetchGalleryDocument('), commentaryScript.indexOf("    searchInput.addEventListener('input'")),
     ].join('\n'), {
       searchInput, searchStatus, searchRequest: 0, URL, URLSearchParams, isCurrent: () => false,
       location, staticPage: true, topLeft, captureHistorySource: () => source, dockPosition: () => topLeft,
+      window: { HTMLScriptElement: { supports: name => supportsSpeculation && name === 'speculationrules' } },
+      document: {
+        createElement(tag) {
+          return { tag, relList: { supports: name => name === 'prefetch' }, remove() { this.removed = true; } };
+        },
+        head: { append: hint => prefetched.push(hint) }
+      },
       flyDockTo: destination => { assert.equal(destination, topLeft); flights++; return flight; },
       pushHistoryLocation: (href, destination, originState) => samePageJumps.push({ href, destination, originState }),
       showMatch: match => shown.push(match.entry.reference),
@@ -398,12 +407,27 @@ test('GO opens a curated gallery for a miss and preserves searches with supporti
     const fallback = go('Show me VR work using Unity with dinosaurs');
     await new Promise(setImmediate);
     assert.equal(flights, 1);
+    assert.equal(prefetched.length, 1);
+    const hint = prefetched[0];
+    const target = `${origin}${prefix}/galleries/unity-work/#show-work=1`;
+    if (supportsSpeculation) {
+      assert.equal(hint.tag, 'script');
+      assert.equal(hint.type, 'speculationrules');
+      assert.deepEqual(JSON.parse(hint.textContent), {
+        prefetch: [{ source: 'list', urls: [target], eagerness: 'immediate' }]
+      });
+    } else {
+      assert.equal(hint.tag, 'link');
+      assert.equal(hint.rel, 'prefetch');
+      assert.equal(hint.href, target);
+    }
     assert.equal(navigation.length, 0);
     takeoff.resolve(true);
     await fallback;
     assert.equal(navigation[0].pathname, `${prefix}/galleries/unity-work/`);
     assert.equal(navigation[0].hash, '#show-work=1');
     assert.deepEqual(recordedDestinations, [navigation[0].href]);
+    assert.equal(hint.removed, undefined);
     await go('Show me VR work without Unity or Asura');
     assert.match(searchStatus.textContent, /state each exclusion separately/);
     assert.equal(navigation.length, 1);
@@ -435,12 +459,15 @@ test('GO opens a curated gallery for a miss and preserves searches with supporti
     location.href = `${origin}${gallery.url}`;
     await go('Vault Study');
     assert.equal(flights, 5);
+    assert.equal(prefetched.length, 4);
     assert.deepEqual(shown, [artworkId]);
     assert.equal(samePageJumps[0].destination.dockPosition, topLeft);
     assert.equal(samePageJumps[0].originState, source);
     flight = Promise.resolve(false);
     await go('Unity');
     assert.equal(navigation.length, 4);
+    assert.equal(prefetched.length, 5);
+    assert.equal(prefetched.at(-1).removed, true);
     assert.equal(samePageJumps.length, 1);
     assert.equal(searchStatus.textContent, '');
   }
