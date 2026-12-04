@@ -1,6 +1,8 @@
 .gallery-commentary {
   --commentary-extra-spacing: 2px;
+  --commentary-tab-width: 34px;
   --commentary-tab-height: 0px;
+  --commentary-robot-width: 20px;
   --commentary-surface-hs: 264 9.1%;
   --commentary-surface: hsl(var(--commentary-surface-hs) 10.8%);
   --commentary-highlight: hsl(var(--commentary-surface-hs) 15%);
@@ -107,7 +109,7 @@ body:has(dialog[open]) .gallery-commentary {
 
 .gallery-commentary__robot {
   position: relative;
-  inline-size: 20px;
+  inline-size: var(--commentary-robot-width);
   block-size: 22px;
   flex: none;
 }
@@ -269,7 +271,7 @@ body:has(dialog[open]) .gallery-commentary {
   position: absolute;
   inset-inline-start: -1px;
   inset-block-end: 100%;
-  inline-size: 34px;
+  inline-size: var(--commentary-tab-width);
   block-size: var(--commentary-tab-height);
   margin-block-end: -1px;
   border: 1px solid #625b64;
@@ -339,6 +341,12 @@ body:has(dialog[open]) .gallery-commentary {
 }
 
 @media (hover: hover) and (pointer: fine) {
+  .gallery-commentary { --commentary-tab-width: 38px; }
+
+  .gallery-commentary[data-voice="studio"][data-mode="opening"]:not([data-robot-tab]) .gallery-commentary__toggle {
+    padding-inline-start: calc((var(--commentary-tab-width) - var(--commentary-robot-width)) / 2 - 1px);
+  }
+
   .gallery-commentary[data-voice="personal"] .gallery-commentary__search button > span {
     position: relative;
     inset-block-start: 2px;
