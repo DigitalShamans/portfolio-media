@@ -36,6 +36,7 @@
   const staticPage = dock.hasAttribute('data-commentary-page');
   const about = dock.dataset.commentaryAbout ? JSON.parse(dock.dataset.commentaryAbout) : null;
   const topLeft = { x: 0, y: 0 };
+  const hideGreeting = enableIconGreetings();
   const { place: placeDock, placeAt: placeDockAt, flyTo: flyDockTo, getPosition: dockPosition } = enableDockMovement();
 
   const notesById = new Map();
@@ -306,6 +307,74 @@
     return { place, placeAt, flyTo, getPosition: () => position ?? null };
   }
 
+  function enableIconGreetings() {
+    const tooltip = dock.querySelector('.gallery-commentary__greeting');
+    if (!tooltip) return () => {};
+    const storageKey = 'gallery-commentary:icon-greeting';
+    const phrases = ['Let me show you around.', 'Let me help you out.'];
+    let lastGreeting;
+    let activeIcon;
+    let timer;
+
+    function hide() {
+      clearTimeout(timer);
+      tooltip.hidden = true;
+      activeIcon?.parentElement.removeAttribute('aria-describedby');
+      activeIcon = undefined;
+    }
+
+    function show(icon) {
+      if (!icon.getClientRects().length) return;
+      try {
+        const saved = sessionStorage.getItem(storageKey);
+        if (saved === '0' || saved === '1') lastGreeting = Number(saved);
+      } catch { /* The rotation still works on this page. */ }
+      const first = lastGreeting === undefined;
+      lastGreeting = first ? Number(Math.random() >= .5) : 1 - lastGreeting;
+      try { sessionStorage.setItem(storageKey, String(lastGreeting)); }
+      catch { /* The rotation still works on this page. */ }
+      tooltip.textContent = (first ? 'Hi! ' : '') + phrases[lastGreeting];
+      tooltip.style.insetBlockStart = '';
+      tooltip.style.insetBlockEnd = '';
+      tooltip.hidden = false;
+      if (tooltip.getBoundingClientRect().top < (window.visualViewport?.offsetTop ?? 0) + 4) {
+        const rect = dock.getBoundingClientRect();
+        const bottom = (icon.getBoundingClientRect().bottom - rect.top) * dock.offsetWidth / rect.width;
+        tooltip.style.insetBlockStart = bottom + 4 + 'px';
+        tooltip.style.insetBlockEnd = 'auto';
+      }
+      activeIcon = icon;
+      icon.parentElement.setAttribute('aria-describedby', tooltip.id);
+    }
+
+    function hideAfterLeaving() {
+      clearTimeout(timer);
+      timer = setTimeout(hide, 180);
+    }
+
+    for (const icon of dock.querySelectorAll('.gallery-commentary__robot')) {
+      icon.addEventListener('pointerenter', event => {
+        if (event.pointerType === 'touch' || event.buttons) return;
+        clearTimeout(timer);
+        if (activeIcon === icon && tooltip.contains(event.relatedTarget)) return;
+        hide();
+        timer = setTimeout(() => show(icon), 180);
+      });
+      icon.addEventListener('pointerleave', hideAfterLeaving);
+    }
+    tooltip.addEventListener('pointerenter', () => clearTimeout(timer));
+    tooltip.addEventListener('pointerleave', hideAfterLeaving);
+    dock.addEventListener('pointerdown', hide);
+    window.addEventListener('blur', hide);
+    window.addEventListener('resize', hide);
+    document.addEventListener('keydown', event => {
+      if (event.key !== 'Escape' || tooltip.hidden) return;
+      if (tooltip.getClientRects().length) event.preventDefault();
+      hide();
+    });
+    return hide;
+  }
+
   function visitState() {
     try {
       return sessionStorage.getItem(dismissalKey) ? 'dismissed' : sessionStorage.getItem(visitKey);
@@ -370,6 +439,7 @@
   }
 
   function setMode(next) {
+    if (mode !== next) hideGreeting();
     mode = next;
     const opening = mode === 'opening';
     const expanded = opening || mode === 'preview' || mode === 'questions';
