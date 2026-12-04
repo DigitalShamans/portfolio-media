@@ -285,14 +285,19 @@ test('a flight starts at the displayed position and keeps its corner on resize',
   assert.equal(assistant.styles.get('--commentary-left'), '12px');
 });
 
+async function completeFlight(assistant, start) {
+  assistant.placement.placeAt(start);
+  const flight = assistant.placement.flyTo({ x: 0, y: 0 });
+  const animation = assistant.animations.at(-1);
+  animation.finish();
+  assert.equal(await flight, true);
+  return animation;
+}
+
 async function flightPath(x, y, width = 2000, height = 1000) {
   const assistant = initialize();
   Object.assign(assistant.viewport, { clientWidth: width, clientHeight: height });
-  assistant.placement.placeAt({ x, y });
-  const flight = assistant.placement.flyTo({ x: 0, y: 0 });
-  const animation = assistant.animations[0];
-  animation.finish();
-  assert.equal(await flight, true);
+  const animation = await completeFlight(assistant, { x, y });
   return Array.from(animation.keyframes, frame => frame.translate.split(' ').map(value => parseFloat(value) + 12));
 }
 
@@ -333,6 +338,31 @@ test('nearby starts blend across both middle anchors and paths stay within a nar
 
   const narrow = await flightPath(.8, .15, 320, 600);
   assert.ok(narrow.every(([x, y]) => x >= 12 && x <= 108 && y >= 12 && y <= 488));
+});
+
+test('flight timing follows the curve length and stays consistent after the first flight', async () => {
+  const assistant = initialize();
+  Object.assign(assistant.viewport, { clientWidth: 2000, clientHeight: 1000 });
+  const far = { x: .76, y: .87 };
+  const first = await completeFlight(assistant, far);
+  const short = await completeFlight(assistant, { x: .06, y: .5 });
+  const repeat = await completeFlight(assistant, far);
+  assert.deepEqual(repeat.options, first.options);
+  assert.deepEqual(repeat.keyframes, first.keyframes);
+  assert.equal(first.options.easing, 'ease-in-out');
+  assert.ok(first.options.duration > 900 && first.options.duration > short.options.duration);
+
+  const { keyframes } = first;
+  const points = keyframes.map(frame => frame.translate.split(' ').map(parseFloat));
+  const distances = [0];
+  for (let index = 1; index < points.length; index++) {
+    const [x, y] = points[index];
+    const [previousX, previousY] = points[index - 1];
+    distances.push(distances.at(-1) + Math.hypot(x - previousX, y - previousY));
+  }
+  const length = distances.at(-1);
+  assert.ok(keyframes.every((frame, index) => Math.abs(frame.offset - distances[index] / length) < 1e-10));
+  assert.ok(first.options.duration > 300 + 820 * Math.hypot(...points[0]) / Math.hypot(2000, 1000));
 });
 
 test('reduced motion lands immediately and manual movement cancels a flight', async () => {

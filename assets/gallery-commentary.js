@@ -139,7 +139,7 @@
       return place();
     }
 
-    function flightKeyframes(from, to, { left, top, width, height }, distance) {
+    function flightPath(from, to, { left, top, width, height }, distance) {
       const clamp = (value, min, max) => Math.max(min, Math.min(value, max));
       const mix = (start, end, amount) => start.map((value, i) => value + (end[i] - value) * amount);
       function blendAt(anchors, position) {
@@ -163,9 +163,12 @@
       const dx = from.left - to.left;
       const dy = from.top - to.top;
 
-      // Sample the cubic in CSS pixels and let the existing browser animation ease the whole flight.
+      // Space the samples by distance so the easing controls speed along the curve.
       const segments = 24;
-      return Array.from({ length: segments + 1 }, (_, index) => {
+      let previousX = dx;
+      let previousY = dy;
+      let pathLength = 0;
+      const samples = Array.from({ length: segments + 1 }, (_, index) => {
         const t = index / segments;
         const u = 1 - t;
         const start = u ** 3;
@@ -173,8 +176,15 @@
         const landing = 3 * u * t ** 2;
         const x = start * dx + takeoff * takeoffX + landing * landingX;
         const y = start * dy + takeoff * takeoffY + landing * landingY;
-        return { translate: `${x}px ${y}px` };
+        pathLength += Math.hypot(x - previousX, y - previousY);
+        previousX = x;
+        previousY = y;
+        return { translate: `${x}px ${y}px`, distance: pathLength };
       });
+      return {
+        keyframes: samples.map(sample => ({ translate: sample.translate, offset: sample.distance / pathLength })),
+        duration: Math.round(300 + 820 * pathLength / Math.hypot(width, height)),
+      };
     }
 
     async function flyTo(destination) {
@@ -187,9 +197,8 @@
           window.matchMedia('(prefers-reduced-motion: reduce)').matches) return true;
 
       // Move the layout to the destination first, then animate the visual offset in viewport pixels.
-      const animation = dock.animate(flightKeyframes(from, to, bounds, distance), {
-        duration: Math.min(540, 300 + distance * .18), easing: 'cubic-bezier(.36, .12, .2, 1)',
-      });
+      const { keyframes, duration } = flightPath(from, to, bounds, distance);
+      const animation = dock.animate(keyframes, { duration, easing: 'ease-in-out' });
       flight = animation;
       try {
         await animation.finished;
