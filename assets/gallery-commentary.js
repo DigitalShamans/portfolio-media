@@ -931,6 +931,8 @@
     let catalogue;
     let rendered;
     let items = [];
+    let shownArtwork;
+    let galleryMatch;
     const itemIndex = new Map();
     const visible = new Set();
 
@@ -960,29 +962,56 @@
       return closest;
     }
 
-    function commentaryFor(index) {
-      if (index === undefined) return activeProject;
-      const item = items[index];
-      const variant = item.visibleVariant;
+    function artworkInView() {
+      const index = currentImage();
+      if (index === undefined) return;
+      const { visibleVariant: variant, filenames, image } = items[index];
       const artworkId = rendered.entries[index].artworkIds?.[variant];
-      if (catalogue === undefined && metadata && searchForm.dataset.artworks) return activeProject;
-      const fallback = notesById.get(artworkId) ?? notesByFilename.get(item.filenames[variant]);
-      const context = metadata?.artworkContext(catalogue?.[artworkId], fallback) ?? fallback;
-      if (!context) return activeProject;
-      return context.label !== undefined && context.note !== undefined ? context
-        : { ...context, label: context.label ?? '', note: context.note ?? '' };
+      return { index, variant, artworkId, filename: filenames[variant], label: image.alt, catalogue };
+    }
+
+    function commentaryFor(artwork) {
+      if (!artwork || (artwork.catalogue === undefined && metadata && searchForm.dataset.artworks)) return activeProject;
+      const { artworkId, filename, label, variant } = artwork;
+      const fallback = notesById.get(artworkId) ?? notesByFilename.get(filename);
+      const context = metadata?.artworkContext(artwork.catalogue?.[artworkId], fallback) ?? fallback;
+      if (context?.label !== undefined && context.note !== undefined) return context;
+      return {
+        ...context,
+        label: context?.label ?? (variant ? `${label}, view ${variant + 1}` : label),
+        note: context ? context.note ?? '' : activeProject.note,
+      };
+    }
+
+    function followsGallery() {
+      return !staticPage && (mode === 'preview' || mode === 'questions');
     }
 
     function updatePreview() {
-      if (mode === 'preview' && !document.hidden && !document.querySelector('dialog[open]')) {
-        showNote(commentaryFor(currentImage()));
+      if (!followsGallery() || document.hidden || document.querySelector('dialog[open]')) return;
+      const artwork = artworkInView();
+      if (mode === 'questions' && !artwork) return;
+      const sameView = artwork?.index === shownArtwork?.index && artwork?.variant === shownArtwork?.variant;
+      // Keep a search result and its dialogue until the visitor settles on another artwork.
+      if (galleryMatch && (!shownArtwork || sameView || (galleryMatch.reference &&
+          (artwork?.artworkId === galleryMatch.reference || artwork?.filename === galleryMatch.reference)))) {
+        shownArtwork = artwork;
+        return;
+      }
+      if (mode === 'questions' && sameView && artwork.catalogue === shownArtwork.catalogue) return;
+      shownArtwork = artwork;
+      galleryMatch = undefined;
+      const context = commentaryFor(artwork);
+      if (mode === 'preview') showNote(context);
+      else {
+        searchBack.hidden = true;
+        showQuestions(context, undefined, false);
       }
     }
 
     function schedulePreview() {
-      if (staticPage) return;
       clearTimeout(timer);
-      if (mode === 'preview') timer = setTimeout(updatePreview, 420);
+      if (followsGallery()) timer = setTimeout(updatePreview, 420);
     }
 
     function collapse(event) {
@@ -1010,17 +1039,19 @@
       document.addEventListener('portfolio-sectionchange', event => selectSection(event.detail));
     }
 
-    function openCurrent(context = commentaryFor(currentImage()), moveFocus = true) {
+    function openCurrent(context, moveFocus = true) {
       searchRequest++;
       searchInput.value = '';
       searchStatus.textContent = '';
       searchBack.hidden = true;
+      galleryMatch = undefined;
+      shownArtwork = artworkInView();
       if (fullPortfolio && activeProject === project && !exploredPortfolio) {
         remember('seen');
         setMode('opening');
         if (moveFocus) panelToggle.focus({ preventScroll: true });
       } else {
-        showQuestions(context, undefined, moveFocus);
+        showQuestions(context ?? commentaryFor(shownArtwork), undefined, moveFocus);
       }
     }
 
@@ -1086,13 +1117,18 @@
 
     function showMatch(match, query, moveFocus, jump = true, scrollTop) {
       const { entry, context, reply } = match;
+      galleryMatch = { reference: entry.reference };
+      shownArtwork = jump && !entry.reference ? undefined : artworkInView();
       searchInput.value = query ?? reply?.question ?? entry.title;
       searchStatus.textContent = match.corrections?.size
         ? `Matched “${[...match.corrections.values()].join('” and “')}”.` : '';
       searchBack.hidden = !reply && !entry.reference;
       if (about) activeProject = project;
       showQuestions(context, match, moveFocus);
-      if (jump) revealMatch(entry, scrollTop);
+      if (jump) {
+        revealMatch(entry, scrollTop);
+        schedulePreview();
+      }
     }
 
     function revealMatch(entry, scrollTop) {
@@ -1221,7 +1257,7 @@
 
     trigger.addEventListener('click', () => openCurrent());
     restore?.addEventListener('click', () => openCurrent());
-    explore.addEventListener('click', () => openCurrent(displayed ?? activeProject));
+    explore.addEventListener('click', () => openCurrent());
     searchBack.addEventListener('click', () => openCurrent());
     locationBack?.addEventListener('click', () => {
       if (historyLocation()?.destination) history.back();
