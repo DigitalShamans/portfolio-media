@@ -10,6 +10,7 @@ const script = readFileSync(join(__dirname, '../../assets/gallery-commentary.js'
 const greetingStart = script.indexOf('  function enableIconGreetings(');
 const movement = script.slice(script.indexOf('  function enableDockMovement('), greetingStart);
 const greetings = script.slice(greetingStart, script.indexOf('  function visitState('));
+const panelHeader = script.slice(script.indexOf('  function updatePanelHeader('), script.indexOf('  function setMode('));
 
 function initialize({ scale = 1, reducedMotion = false, scrollable = false } = {}) {
   const dockEvents = {};
@@ -273,7 +274,7 @@ test('collapsing after a tap preserves keyboard focus return for Escape and keyb
   assert.deepEqual(transitions.slice(2), ['collapsed', 'focus', 'collapsed', 'focus']);
 });
 
-function initializeGreetings({ random, storage, tooltipTop = 100, reload = false }) {
+function initializeGreetings({ random, storage, tooltipTop = 100, reload = false, onFirstGreeting = () => {} }) {
   const element = properties => {
     const listeners = new Map();
     const attributes = new Map();
@@ -299,8 +300,8 @@ function initializeGreetings({ random, storage, tooltipTop = 100, reload = false
   const math = Object.create(Math);
   math.random = typeof random === 'function' ? random : () => random;
   let pending;
-  runInNewContext(greetings + '\nenableIconGreetings(reload);', {
-    dock, document, window: element(), Math: math, reload,
+  const { hasGreeted } = runInNewContext(greetings + '\nenableIconGreetings(reload, onFirstGreeting);', {
+    dock, document, window: element(), Math: math, reload, onFirstGreeting,
     sessionStorage: { getItem: key => storage.get(key) ?? null, setItem: (key, value) => storage.set(key, value),
       removeItem: key => storage.delete(key),
     },
@@ -322,7 +323,7 @@ function initializeGreetings({ random, storage, tooltipTop = 100, reload = false
     assert.equal(tooltip.hidden, true);
     return text;
   }
-  return { icons, tooltip, document, flush, hover };
+  return { icons, tooltip, document, flush, hover, hasGreeted };
 }
 
 test('both first-hover greetings are possible and the greetings continue across pages', () => {
@@ -353,6 +354,32 @@ test('tabs with a greeting from the earlier rotation can continue without anothe
   assert.equal(page.hover(), 'Let me help you out.');
 });
 
+test('the opening heading gives way to the robot tab after the first tooltip', () => {
+  const storage = new Map();
+  const project = {};
+  const title = { dataset: { openingTitle: 'Hi! Let me help you out.' } };
+  let updateHeader;
+  let robotTab, label;
+  const page = initializeGreetings({ random: .25, storage, onFirstGreeting: () => updateHeader() });
+  updateHeader = runInNewContext(panelHeader + '\nupdatePanelHeader;', {
+    dock: { toggleAttribute(name, visible) { assert.equal(name, 'data-robot-tab'); robotTab = visible; } },
+    panel: { hidden: false }, panelTitle: title, panelToggle: {
+      setAttribute: (_name, value) => { label = value; }, removeAttribute: () => { label = undefined; },
+    },
+    mode: 'opening', activeProject: project, project, hasGreeted: page.hasGreeted,
+  });
+  updateHeader();
+  assert.equal(title.textContent, 'Hi! Let me help you out.');
+  assert.equal(robotTab, false);
+
+  assert.equal(page.hover(), 'Hi! Let me show you around.');
+  assert.equal(title.textContent, 'Behind the Work');
+  assert.equal(robotTab, true);
+  assert.equal(label, 'Collapse Behind the Work');
+  assert.equal(initializeGreetings({ random: 0, storage }).hasGreeted(), true);
+  assert.equal(initializeGreetings({ random: 0, storage, reload: true }).hasGreeted(), false);
+});
+
 test('three more greetings join the random pool after five repeat hovers', () => {
   const storage = new Map();
   const page = initializeGreetings({ random: .99, storage });
@@ -375,11 +402,24 @@ test('the contribution line schedules Ask me across navigation even as the pool 
   const page = initializeGreetings({ random: () => random, storage });
   page.hover();
   for (let index = 0; index < 4; index++) page.hover();
-  random = .6;
+  random = .66;
   assert.equal(page.hover(), 'Ask me who did what.');
 
   const nextPage = initializeGreetings({ random: () => assert.fail('The follow-up must be selected without a random draw'), storage });
   assert.equal(nextPage.hover(), 'Ask me.');
+  const laterPage = initializeGreetings({ random: 0, storage });
+  assert.equal(laterPage.hover(), 'Let me show you around.');
+});
+
+test('Ask me is reserved for its follow-up in either random pool', () => {
+  for (const repeats of [0, 5]) {
+    for (let index = 0; index < 20; index++) {
+      const state = JSON.stringify({ phrase: 'Let me show you around.', repeats });
+      const storage = new Map([['gallery-commentary:icon-greeting', state]]);
+      const page = initializeGreetings({ random: index / 20, storage });
+      assert.notEqual(page.hover(), 'Ask me.');
+    }
+  }
 });
 
 test('refresh brings back the first greeting without clearing other session state', () => {
