@@ -87,10 +87,9 @@
 .about-details ul {
   grid-template-columns: minmax(0, 1fr);
   gap: .15rem;
-  font-size: 1rem;
 }
 
-.about-services-intro { margin: 0 0 .75rem; font-size: 1rem; }
+.about-services-intro { margin: 0 0 .75rem; }
 
 .about-footer {
   grid-column: 1 / -1;
@@ -110,12 +109,13 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-inline-size: 12rem;
-  padding: .85rem 1.75rem;
-  border: 2px solid var(--accent);
+  min-inline-size: 6rem;
+  min-block-size: 1.75rem;
+  padding: .25rem;
+  border: 1px solid var(--accent);
   border-radius: .25rem;
   color: var(--accent);
-  font-size: 1.125rem;
+  font-size: .75rem;
   font-weight: 650;
   line-height: 1.35;
   text-align: center;
@@ -145,6 +145,11 @@
   }
 }
 
-@media (max-width: 460px) {
-  .about-action { flex: 1 1 12rem; }
+@media (hover: none) and (pointer: coarse) {
+  .about-content { font-size: .875rem; }
+
+  .about-intro .about-title { font-size: clamp(1.625rem, 3.2vw, 2.5rem); }
+
+  .about-details h2,
+  .about-details h3 { font-size: 1rem; }
 }
