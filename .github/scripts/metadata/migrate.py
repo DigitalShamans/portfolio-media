@@ -18,7 +18,7 @@ from migrate_artwork_platforms import consolidate_record
 AUTOMATIC_SOURCES = {'record', 'visual', 'derived'}
 GALLERY_FIELDS = {'developer', 'client', 'productionPeriod', 'services', 'engine', 'software', 'platforms',
                   'workPlatforms', 'genre', 'artStyle', 'themes', 'tags', 'contributors', 'externalLinks'}
-ARTWORK_FIELDS = {'title', 'project', 'engine', 'platforms', 'artStyle',
+ARTWORK_FIELDS = {'title', 'project', 'engine', 'platforms', 'artStyle', 'genre',
                   'description', 'caption', 'themes', 'tags', 'width', 'height'}
 LIST_FIELDS = {'services', 'engine', 'software', 'platforms', 'workPlatforms', 'genre', 'themes', 'tags'}
 IMAGE_SUFFIXES = {'.jpg', '.jpeg', '.png', '.webp', '.avif', '.gif'}

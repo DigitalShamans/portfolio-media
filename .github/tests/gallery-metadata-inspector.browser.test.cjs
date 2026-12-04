@@ -19,7 +19,7 @@ const primaryId = '647b0b10-3f21-4973-93ca-91cb298b9fa5';
 const comparisonId = 'baf32eab-f45f-4052-9192-511c31896099';
 const previewUrl = 'https://assets.example.test/gallery/originals/preview-with-a-long-filename-used-by-the-artwork-metadata-card.webp?variant=01&revision=abc123#image';
 const artworkFieldLabels = [
-  'Title', 'Project', 'Engine', 'Platforms', 'Art style',
+  'Title', 'Project', 'Engine', 'Genre', 'Platforms', 'Art style',
   'Description', 'Caption', 'Themes', 'Tags', 'Responsibilities', 'Contributors', 'Project links', 'Width', 'Height', 'Image Versions',
 ];
 const emptyArtworkFields = Object.fromEntries(artworkFieldLabels.map(label => [label, 'Not set']));
@@ -33,6 +33,7 @@ const catalogue = {
       title: 'Comparison artwork',
       project: 'Snowboarding concept art',
       engine: 'Unreal Engine 4',
+      genre: ['Sports', 'Simulation'],
       platforms: ['Oculus VR', 'Meta Quest 3'],
       workPlatforms: ['oculus vr', 'PC VR'],
       platformEvidence: { roles: { 'Oculus VR': ['release'], 'Meta Quest 3': ['work'] } },
@@ -181,6 +182,7 @@ async function assertRecord(panel, id, filename) {
     assert.equal(metadata.Title, expected.title);
     assert.equal(metadata.Project, expected.project);
     assert.equal(metadata.Engine, expected.engine);
+    assert.equal(metadata.Genre, 'Sports, Simulation');
     assert.equal(metadata.Platforms, 'Oculus VR, Meta Quest 3');
     assert.equal(metadata.Description, expected.description);
     assert.equal(metadata.Caption, expected.caption);

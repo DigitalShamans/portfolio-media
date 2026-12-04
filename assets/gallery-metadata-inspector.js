@@ -151,6 +151,7 @@ export function enableGalleryMetadataInspector({ catalogueUrl, stylesheetUrl, on
       ['Title', text(artwork.title)],
       ['Project', text(artwork.project)],
       ['Engine', terms(artwork.engine)],
+      ['Genre', terms(artwork.genre)],
       ['Platforms', platforms(artwork)],
       ['Art style', terms(artwork.artStyle)],
       ['Description', text(artwork.description)],
@@ -164,7 +165,7 @@ export function enableGalleryMetadataInspector({ catalogueUrl, stylesheetUrl, on
       ['Height', pixels(artwork.height)],
       ['Image Versions', details(media)],
       ...Object.entries(artwork).filter(([field]) => !noteFields.has(field) && ![
-        'title', 'project', 'engine', 'platforms', 'workPlatforms', 'artStyle', 'description', 'caption',
+        'title', 'project', 'engine', 'genre', 'platforms', 'workPlatforms', 'artStyle', 'description', 'caption',
         'themes', 'tags', 'responsibilities', 'contributors', 'externalLinks', 'width', 'height', 'media',
         'fieldOrigins', 'proposals', 'platformEvidence',
       ].includes(field)).map(([field, value]) => [fieldLabel(field), valueText(value)]),

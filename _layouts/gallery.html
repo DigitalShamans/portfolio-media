@@ -184,7 +184,7 @@
       } else if (!loading) {
         const revision = "{{ site.data.portfolio_metadata_versions.artworks }}";
         const catalogueUrl = "{{ '/artworks.json' | relative_url }}" + (revision ? `?v=${revision}` : '');
-        loading = import("{{ '/assets/gallery-metadata-inspector.js?v=6' | relative_url }}")
+        loading = import("{{ '/assets/gallery-metadata-inspector.js?v=7' | relative_url }}")
           .then(({ enableGalleryMetadataInspector }) => {
             inspector = enableGalleryMetadataInspector({
               catalogueUrl,

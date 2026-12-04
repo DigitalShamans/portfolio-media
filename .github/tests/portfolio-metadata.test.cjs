@@ -457,9 +457,9 @@ test('a gallery software field cannot establish how an individual artwork was ma
 test('one artwork has the same project facts and search evidence in every gallery', () => {
   const { GalleryData, PortfolioMetadata } = initialize();
   const findTopic = initializeSearch();
-  const reused = { ...album, slug: 'reused', title: 'Mixed collection', engine: 'Unreal',
+  const reused = { ...album, slug: 'reused', title: 'Mixed collection', engine: 'Unreal', genre: ['Puzzle'],
     items: [{ image: 'Moved.jpg', artworkIds: [artworkId] }] };
-  const record = { ...data.artworks[artworkId], project: 'Harbour Project', engine: 'Asura', platforms: ['PC'],
+  const record = { ...data.artworks[artworkId], project: 'Harbour Project', engine: 'Asura', platforms: ['PC'], genre: ['Tactical Shooter'],
     workPlatforms: ['Xbox'], artStyle: 'Realistic', caption: 'An authored courtyard caption.', notes: 'Original lighting pass.' };
   const [first, second] = [album, reused].map(gallery => {
     const source = { ...topic, key: gallery.slug, title: gallery.title, url: `/galleries/${gallery.slug}/` };
@@ -479,6 +479,8 @@ test('one artwork has the same project facts and search evidence in every galler
     assert.match(match('Show me artwork targeting Xbox').context.note, /Platforms: Xbox/);
     assert.equal(match('industrial architecture using Unity'), undefined);
     assert.equal(match('Unreal architecture'), undefined);
+    assert.match(match('Tactical Shooter').context.note, /Genre: Tactical Shooter/);
+    assert.equal(match('Puzzle'), undefined);
   }
 });
 

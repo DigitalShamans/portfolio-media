@@ -32,11 +32,31 @@ Videos and viewers are configured in `galleries/<slug>/gallery-embeds.json`. Use
 
 The catalogue is `{ "schemaVersion": 1, "artworks": { "<uuid>": { ... } } }`. The UUID map key is the permanent identity. A gallery row may reference this identity from several galleries. A replacement image, alternate size or renamed file can keep the same UUID. File hashes identify concrete bytes for delivery and validation.
 
-Artwork records support `title`, `description`, `caption`, `project`, `engine`, `platforms`, `artStyle`, `themes`, `tags`, `responsibilities`, `contributors`, `externalLinks`, `width`, `height` and `media`. `media` holds `{ "role": "original" | "preview", "url": "…" }` references to approved public image versions. Artwork facts follow the UUID across galleries. `project`, `engine` and `artStyle` are text. `platforms` is one list of documented platforms associated with the work. Technical `platformEvidence` preserves the known release and work roles and their source records so a specific Assistant query can use supported evidence. Legacy artwork `workPlatforms` data is read for compatibility. Gallery metadata uses its own schema.
+Artwork facts follow the UUID across galleries. Artwork Manager shows the artwork ID, filename, format, resolution, size and gallery membership above the artwork fields.
 
-`responsibilities` is an authored list of contributions to the specific artwork, such as Environment art, Lighting or Set dressing. `contributors` lists people or studios and may include their roles. Tags describe subjects and visual details such as Snow or Conifer Trees.
+| Artwork Manager field | Catalogue key | Use |
+| --- | --- | --- |
+| Project | `project` | Name of the project the artwork was made for. |
+| Title | `title` | Short name used in portfolio commentary and EVE results. |
+| Captions | `caption` | Short text displayed with the image in galleries that use captions. |
+| Description | `description` | Context about what the artwork shows, how it was made or why it matters. |
+| Tags | `tags` | Specific subjects or visual details, such as Snow or Conifer Trees. |
+| Themes | `themes` | Broad settings, subjects or atmospheres. |
+| Art Style | `artStyle` | Visual treatment, such as Realistic or Stylised. |
+| Platforms | `platforms` | List of documented platforms associated with the work. |
+| Engine | `engine` | Engine name and verified version. |
+| Genre | `genre` | Optional list of documented genres for the artwork's project or experience. Enter one per line in Artwork Manager. |
+| Responsibilities | `responsibilities` | Authored list of work carried out, such as Environment Art, Lighting or Set Dressing. |
+| Contributions | `contributors` | People or studios credited, with optional roles. |
+| External Links | `externalLinks` | Labelled project references. |
 
-Use the description to explain the work and the caption as a short label for display. The **Notes** field belongs to the local Artwork Manager catalogue. Archive paths and protected-only identities belong behind their existing access controls. Existing artwork-specific text for a particular portfolio voice can remain in its authored commentary. A gallery has separate context that can support a gallery search result.
+The full eye marks Title and Captions as website presentation fields. The half eye marks published metadata available in the artwork inspector with Ctrl+Shift and hover. EVE can use those fields to answer visitors' prompts. The crossed eye marks values kept in the Artwork Manager workspace. Hover over a field in Artwork Manager for its purpose and visibility.
+
+Metadata Sources, Publication History and Online Change History follow the artwork fields. Local Change History, Publication Permission, Notes, Spaces, Sets and Relationships, and Files and URLs are workspace details. A local-only artwork's editable values stay in the local catalogue. Genre is editable on a linked public artwork and follows that artwork across galleries.
+
+`width` and `height` hold image dimensions. `media` holds `{ "role": "original" | "preview", "url": "…" }` references to approved public image versions. Technical `platformEvidence` retains documented release and work roles for specific EVE queries. Readers also accept older artwork `workPlatforms`.
+
+Archive paths and protected-only identities belong behind their existing access controls. Existing artwork-specific text for a particular portfolio voice can remain in its authored commentary. A gallery has separate metadata and context that can support a gallery search result.
 
 ## Portfolio tiles and gallery headers
 

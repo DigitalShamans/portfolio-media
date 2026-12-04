@@ -54,6 +54,9 @@ function readArtworkCatalogue() {
         throw new Error(`Artwork ${id} has a non-text ${field}.`);
       }
     }
+    if (record.genre != null && (!Array.isArray(record.genre) || record.genre.some(value => typeof value !== 'string'))) {
+      throw new Error(`Artwork ${id} genre must be a list of text values.`);
+    }
     if (record.media !== undefined && !Array.isArray(record.media)) {
       throw new Error(`Artwork ${id} media must be an array.`);
     }
