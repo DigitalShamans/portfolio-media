@@ -18,8 +18,11 @@ function initialize({ scale = 1, reducedMotion = false, scrollable = false } = {
   const clicks = [];
   const styles = new Map();
   const animations = [];
+  const frames = new Map();
+  const storage = new Map();
   const panelBody = { contains: () => scrollable, scrollTop: 100, scrollHeight: 400, clientHeight: 100 };
-  let frame;
+  let frameId = 0;
+  let clock = 0;
 
   function click(target, detail = 1) {
     let suppressed = false;
@@ -60,27 +63,33 @@ function initialize({ scale = 1, reducedMotion = false, scrollable = false } = {
     dock, trigger, panelToggle, searchInput: {}, panelBody,
     window: { matchMedia: () => ({ matches: reducedMotion }), addEventListener: (type, handler) => { windowEvents[type] = handler; } },
     document: { documentElement: viewport, elementFromPoint: () => null },
-    localStorage: { getItem: () => null, setItem() {} },
+    localStorage: { getItem: key => storage.get(key) ?? null, setItem: (key, value) => storage.set(key, value) },
     ResizeObserver: class { observe() {} },
-    requestAnimationFrame: callback => { frame = callback; return 1; },
-    cancelAnimationFrame: () => { frame = undefined; },
+    performance: { now: () => clock },
+    requestAnimationFrame: callback => { frames.set(++frameId, callback); return frameId; },
+    cancelAnimationFrame: id => frames.delete(id),
   });
 
   function begin(control, pointerType = 'touch') {
     const start = { isPrimary: true, button: 0, pointerId: 1, pointerType, clientX: 100, clientY: 100,
-      timeStamp: 0, target: { closest: () => control } };
+      timeStamp: clock, target: { closest: () => control } };
     dockEvents.pointerdown(start);
-    return (type, dx, dy) => windowEvents[type]({ ...start, type, clientX: start.clientX + dx,
-      clientY: start.clientY + dy, timeStamp: 100 });
+    return (type, dx, dy, elapsed = 100) => {
+      clock = start.timeStamp + elapsed;
+      windowEvents[type]({ ...start, type, clientX: start.clientX + dx, clientY: start.clientY + dy, timeStamp: clock });
+    };
   }
 
-  function draw() {
-    const callback = frame;
-    frame = undefined;
-    callback?.();
+  function draw(time = clock + 16) {
+    clock = time;
+    for (const id of [...frames.keys()]) {
+      const callback = frames.get(id);
+      frames.delete(id);
+      callback?.(time);
+    }
   }
 
-  return { trigger, panelToggle, dismiss, captures, clicks, styles, begin, click, draw, placement, animations, viewport, panelBody };
+  return { trigger, panelToggle, dismiss, captures, clicks, styles, begin, click, draw, placement, animations, viewport, panelBody, storage, frames };
 }
 
 test('touching either assistant toggle can drift just under 10 px and activate once', () => {
@@ -142,9 +151,79 @@ test('drag and inner scroll use the scaled touch window dimensions', () => {
   assert.equal(assistant.styles.get('--commentary-left'), '240px');
 
   const scrollable = initialize({ scale: .8, scrollable: true });
-  scrollable.begin(scrollable.dismiss)('pointermove', 0, -20);
+  const scroll = scrollable.begin(scrollable.dismiss);
+  scroll('pointermove', 0, -20, 16);
+  scroll('pointerup', 0, -20, 20);
+  scrollable.draw();
   assert.equal(scrollable.panelBody.scrollTop, 125);
   assert.equal(scrollable.styles.has('--commentary-top'), false);
+});
+
+test('a touch or mouse flick coasts in the release direction, slows down and saves its resting position', () => {
+  for (const pointerType of ['touch', 'mouse']) {
+    const assistant = initialize({ scale: pointerType === 'touch' ? .8 : 1 });
+    const pointer = assistant.begin(assistant.panelToggle, pointerType);
+    pointer('pointermove', 12, 18, 20);
+    pointer('pointermove', 24, 48, 50);
+    pointer('pointerup', 24, 48, 56);
+    assistant.click(assistant.panelToggle);
+    assert.deepEqual(assistant.clicks, []);
+    assert.equal(assistant.styles.get('--commentary-top'), '148px');
+
+    assistant.draw(72);
+    const first = parseFloat(assistant.styles.get('--commentary-top'));
+    assistant.draw(88);
+    const second = parseFloat(assistant.styles.get('--commentary-top'));
+    assert.ok(first > 148 && second > first && second - first < first - 148);
+    assert.ok(parseFloat(assistant.styles.get('--commentary-left')) > 44);
+
+    assistant.draw(700);
+    assert.equal(assistant.frames.size, 0);
+    const saved = JSON.parse(assistant.storage.get('gallery-commentary:position'));
+    assert.equal(saved.y * assistant.viewport.clientHeight, parseFloat(assistant.styles.get('--commentary-top')));
+  }
+});
+
+test('slow and paused drags, cancellation and reduced motion settle on release', () => {
+  for (const reason of ['slow', 'paused', 'cancelled', 'reduced motion']) {
+    const assistant = initialize({ reducedMotion: reason === 'reduced motion' });
+    const pointer = assistant.begin(assistant.panelToggle);
+    pointer('pointermove', 0, 20, reason === 'slow' ? 50 : 16);
+    pointer('pointermove', 0, reason === 'slow' ? 40 : 96, reason === 'slow' ? 100 : 32);
+    const releasedAt = { slow: 112, paused: 108 }[reason] ?? 40;
+    pointer(reason === 'cancelled' ? 'pointercancel' : 'pointerup', 0, reason === 'slow' ? 40 : 96, releasedAt);
+    const dropped = assistant.styles.get('--commentary-top');
+    assert.equal(assistant.frames.size, 0, reason);
+    assistant.draw(700);
+    assert.equal(assistant.styles.get('--commentary-top'), dropped, reason);
+    assert.ok(assistant.storage.has('gallery-commentary:position'), reason);
+  }
+});
+
+test('a flick stays inside the scaled viewport and can be grabbed mid-glide', () => {
+  const assistant = initialize({ scale: .8 });
+  const pointer = assistant.begin(assistant.panelToggle);
+  pointer('pointermove', 120, 0, 24);
+  pointer('pointerup', 120, 0, 30);
+  assistant.draw(80);
+  assert.equal(assistant.styles.get('--commentary-left'), '240px');
+  assert.equal(assistant.styles.get('--commentary-top'), '100px');
+  assistant.draw(96);
+  assert.equal(assistant.frames.size, 0);
+
+  const second = assistant.begin(assistant.panelToggle);
+  second('pointermove', 0, 50, 25);
+  second('pointerup', 0, 50, 30);
+  assistant.draw(142);
+  assert.ok(parseFloat(assistant.styles.get('--commentary-top')) > 150);
+  const grabbed = assistant.styles.get('--commentary-top');
+  const grab = assistant.begin(assistant.panelToggle);
+  assert.equal(assistant.frames.size, 0);
+  grab('pointermove', -20, 0, 120);
+  grab('pointerup', -20, 0, 150);
+  assistant.draw(700);
+  assert.equal(assistant.styles.get('--commentary-top'), grabbed);
+  assert.equal(assistant.styles.get('--commentary-left'), '220px');
 });
 
 test('a flight starts at the displayed position and keeps its corner on resize', async () => {
