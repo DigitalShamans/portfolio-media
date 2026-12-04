@@ -11,6 +11,7 @@ const greetingStart = script.indexOf('  function enableIconGreetings(');
 const movement = script.slice(script.indexOf('  function enableDockMovement('), greetingStart);
 const greetings = script.slice(greetingStart, script.indexOf('  function visitState('));
 const panelHeader = script.slice(script.indexOf('  function updatePanelHeader('), script.indexOf('  function setMode('));
+const panelMode = script.slice(script.indexOf('  function setMode('), script.indexOf('  function showNote('));
 
 function initialize({ scale = 1, reducedMotion = false, scrollable = false, desktop = true } = {}) {
   const dockEvents = {};
@@ -417,6 +418,29 @@ test('the opening heading gives way to the robot tab after the first tooltip', (
   assert.equal(label, 'Collapse Behind the Work');
   assert.equal(initializeGreetings({ random: 0, storage }).hasGreeted(), true);
   assert.equal(initializeGreetings({ random: 0, storage, reload: true }).hasGreeted(), false);
+});
+
+test('expanded gallery arrivals and previews use the compact robot tab', () => {
+  const project = {};
+  const dock = { dataset: {}, toggleAttribute(name, visible) { this.dataset[name] = visible; } };
+  const panel = { hidden: true };
+  const launcher = { hidden: false };
+  const setMode = runInNewContext(panelHeader + panelMode + '\nsetMode;', {
+    dock, panel, launcher, staticPage: false, fullPortfolio: null, activeProject: project, project,
+    mode: 'collapsed', searchRequest: 0, searchStatus: {}, questions: {}, explore: {}, restore: null,
+    trigger: { setAttribute() {} }, panelTitle: { dataset: {} }, panelToggle: { setAttribute() {}, removeAttribute() {} },
+    hideGreeting() {}, updateLocationBack() {}, placeDock() {},
+  });
+
+  setMode('questions');
+  assert.equal(dock.dataset['data-robot-tab'], true);
+  assert.equal(launcher.hidden, true);
+  setMode('collapsed');
+  assert.equal(dock.dataset['data-robot-tab'], false);
+  assert.equal(launcher.hidden, false);
+  setMode('preview');
+  assert.equal(dock.dataset['data-robot-tab'], true);
+  assert.equal(panel.hidden, false);
 });
 
 test('five hovers draw from each of the first two sets before the final set takes over', () => {
