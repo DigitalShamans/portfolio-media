@@ -449,8 +449,67 @@
     return terms;
   }
 
+  const subjectPhrases = Object.entries({
+    'aerial view': ['birds eye view', 'bird’s eye view', 'overhead view'],
+    aircraft: ['airplane', 'airplanes', 'aeroplane', 'aeroplanes'],
+    'aircraft cabin': ['airplane cabin', 'aeroplane cabin', 'plane cabin', 'passenger cabin'],
+    arches: ['archway', 'archways'],
+    cars: ['automobile', 'automobiles', 'motorcars'],
+    columns: ['pillar', 'pillars'],
+    'colour variants': ['color variants', 'color variations', 'colour variations', 'colorways', 'colourways'],
+    'concept sheet': ['concept sketches', 'concept drawings'],
+    corridor: ['hallway', 'hallways', 'passageway', 'passageways'],
+    'crafting interface': ['crafting menu', 'crafting screen', 'crafting ui'],
+    creature: ['monster', 'monsters', 'fantasy beast'],
+    dockyard: ['dockyards', 'docks', 'quayside', 'seaport', 'shipping port', 'harbour docks', 'harbor docks'],
+    foliage: ['greenery', 'plant life'],
+    helipad: ['helicopter landing pad'],
+    'low lighting': ['dimly lit', 'dim lighting', 'low light'],
+    night: ['after dark', 'nighttime', 'night time'],
+    parking: ['car park', 'parking lot'],
+    'passenger jet': ['jetliner', 'jetliners'],
+    'prop model': ['prop modelling', 'prop modeling', 'prop models'],
+    'science fiction': ['sci-fi', 'scifi'],
+    'shafts of light': ['god rays', 'light beams'],
+    'shipping containers': ['cargo container', 'cargo containers', 'freight container', 'freight containers'],
+    staircase: ['stairway', 'stairways', 'stairwell', 'stairwells', 'stairs'],
+    stylised: ['stylized'],
+    sunset: ['sundown'],
+    'user interface': ['ui', 'game interface'],
+    'vaulted interior': ['vaulted ceiling', 'vaulted ceilings'],
+    wetlands: ['marshland', 'marshes', 'swampland'],
+    woodland: ['woods', 'wooded area', 'wooded landscape'],
+  }).flatMap(([subject, phrases]) => [subject, ...phrases]
+    .map(phrase => ({ phrase: searchWords(phrase), terms: searchWords(subject) })))
+    .sort((a, b) => b.phrase.length - a.phrase.length);
+  const subjectsByFirstWord = new Map();
+  for (const subject of subjectPhrases) {
+    const word = subject.phrase[0];
+    if (!subjectsByFirstWord.has(word)) subjectsByFirstWord.set(word, []);
+    subjectsByFirstWord.get(word).push(subject);
+  }
+  const subjectFields = new Set(['Tags', 'Themes', 'Art style', 'Genre', 'Caption']);
+
+  function recognizeSubjects(words) {
+    const recognized = [];
+    let matched = false;
+    for (let index = 0; index < words.length;) {
+      const subject = subjectsByFirstWord.get(words[index])?.find(({ phrase }) =>
+        phrase.every((word, offset) => word === words[index + offset]));
+      if (subject) {
+        recognized.push(...subject.terms);
+        index += subject.phrase.length;
+        matched = true;
+      } else {
+        recognized.push(words[index++]);
+      }
+    }
+    return matched ? [...new Set(recognized)] : words;
+  }
+
   function queryWords(query) {
-    const content = query.replace(creationPhrase, ' ').replace(releasePlatformPhrase, ' ').replace(workTargetPhrase, ' ');
+    const content = query.replace(creationPhrase, ' ').replace(releasePlatformPhrase, ' ').replace(workTargetPhrase, ' ')
+      .replace(/\b(?:pictures?|images?|screenshots?|examples?)\s+(?:of|showing)\b/gi, ' ');
     const words = searchWords(content.replace(standaloneWording, ''));
     if (standaloneWording.test(content)) words.push(standaloneVR);
     return words;
@@ -629,6 +688,17 @@
     };
   }
 
+  function withSubjectEvidence(candidate) {
+    return {
+      ...candidate,
+      nameWords: [...candidate.nameWords, ...candidate.names.flatMap(recognizeSubjects)],
+      contextWords: [...candidate.contextWords, ...recognizeSubjects(candidate.contextWords)],
+      fields: candidate.fields.map(field => subjectFields.has(field.label)
+        ? { ...field, terms: [...field.terms, ...field.values.flatMap(recognizeSubjects)] }
+        : field),
+    };
+  }
+
   function spellingDistance(source, target) {
     const guard = source.length + target.length;
     const rows = [[guard, ...Array(target.length + 1).fill(guard)]];
@@ -679,6 +749,11 @@
       ...fields.flatMap(field => field.terms), ...nameWords, ...contextWords,
       ...replies.flatMap(({ labels, answerWords }) => [...labels.flat(), ...answerWords]),
     ]))];
+    for (const { phrase, terms } of subjectPhrases) {
+      if (phrase.length === 1 && terms.every(term => matchesWord(vocabulary, term)) && !vocabulary.includes(phrase[0])) {
+        vocabulary.push(phrase[0]);
+      }
+    }
     const unknown = words.filter(word => word !== standaloneVR && !matchesWord(vocabulary, word));
     if (!unknown.length || unknown.length > 2) return;
 
@@ -765,8 +840,19 @@
     if (!conditions.words.length || conditions.ambiguousExclusion) return;
     const candidates = entries.map(searchCandidate);
     const fields = candidates.flatMap(candidate => candidate.fields);
-    let best = findBestTopic(conditions, candidates, fields, isCurrent);
-    let words = conditions.words;
+    let subjectCandidates;
+
+    function findForWords(words) {
+      const direct = findBestTopic({ ...conditions, words }, candidates, fields, isCurrent);
+      if (direct) return { ...direct, words };
+      const subjectWords = recognizeSubjects(words);
+      if (subjectWords === words) return;
+      subjectCandidates ??= candidates.map(withSubjectEvidence);
+      const related = findBestTopic({ ...conditions, words: subjectWords }, subjectCandidates, fields, isCurrent);
+      if (related) return { ...related, words: subjectWords, recognizedSubject: true };
+    }
+
+    let best = findForWords(conditions.words);
     let corrections;
     if (!best) {
       let fewestEdits = 2;
@@ -774,18 +860,17 @@
       for (const option of alternatives) {
         if (option.edits > fewestEdits) break;
         const correctedWords = [...new Set(conditions.words.map(word => option.corrections.get(word) ?? word))];
-        const result = findBestTopic({ ...conditions, words: correctedWords }, candidates, fields, isCurrent);
+        const result = findForWords(correctedWords);
         if (!result || (best && result.score <= best.score)) continue;
         best = result;
-        words = correctedWords;
         corrections = option.corrections;
         fewestEdits = option.edits;
       }
     }
     if (!best) return;
-    const { entry, reply, supportingFields } = best;
+    const { entry, reply, supportingFields, words, recognizedSubject } = best;
     const evidence = metadataEvidence(entry, words, supportingFields, conditions.platformScope, conditions.explicitWorkTarget);
-    return { ...searchTopic(entry, evidence), reply, supportingFields, corrections };
+    return { ...searchTopic(entry, evidence), reply, supportingFields, corrections, recognizedSubject };
   }
 
   function metadataEvidence(entry, words, supportingFields = [], platformScope, explicitWorkTarget) {
@@ -803,7 +888,11 @@
     }
     const relevant = fields
       .filter(field => field.label !== 'Caption' || field.value !== entry.context?.note)
-      .filter(field => words.some(word => matchesWord(searchWords(`${field.label} ${field.value}`), word)))
+      .filter(field => {
+        const terms = searchWords(`${field.label} ${field.value}`);
+        if (subjectFields.has(field.label)) terms.push(...field.value.split(',').flatMap(value => recognizeSubjects(searchWords(value))));
+        return words.some(word => matchesWord(terms, word));
+      })
       .slice(0, 3);
     const supporting = fields.filter(field => supportingFields.includes(field.label) ||
       (entry.artworkPlatforms && field.label === 'Platforms' && supportingFields.some(label => platformFacets.includes(label))));
@@ -1034,10 +1123,11 @@
       const corrections = new Map(selection.getAll('spelling').map(value => value.split(':', 2))
         .filter(([from, to]) => words.includes(from) && to));
       const matchedWords = [...new Set(words.map(word => corrections.get(word) ?? word))];
+      const evidenceWords = selection.get('subject') === '1' ? recognizeSubjects(matchedWords) : matchedWords;
       const supportingFields = exclusions.length ? selection.getAll('evidence').filter(label =>
         exclusionFacets.some(group => group.includes(label))) : [];
       function showArrival(entry, jumpToImage) {
-        const evidence = matchedWords.length && metadataEvidence(entry, matchedWords, supportingFields, platformScope, explicitWorkTarget);
+        const evidence = evidenceWords.length && metadataEvidence(entry, evidenceWords, supportingFields, platformScope, explicitWorkTarget);
         const match = searchTopic(entry, evidence);
         match.corrections = corrections;
         match.reply = match.replies.find(reply => reply.id === selection.get('answer'));
@@ -1107,7 +1197,10 @@
       const selection = new URLSearchParams({ 'show-work': '1' });
       if (entry.reference) selection.set('artwork', entry.reference);
       if (reply) selection.set('answer', reply.id);
-      if (result && (entry.catalogueArtwork || entry.metadataFields?.length || match.corrections?.size)) selection.set('query', query);
+      if (result && (entry.catalogueArtwork || entry.metadataFields?.length || match.corrections?.size || match.recognizedSubject)) {
+        selection.set('query', query);
+      }
+      if (match.recognizedSubject) selection.set('subject', '1');
       for (const [from, to] of match.corrections ?? []) selection.append('spelling', `${from}:${to}`);
       for (const field of new Set(match.supportingFields)) selection.append('evidence', field);
       url.hash = selection.toString();
