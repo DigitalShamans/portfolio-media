@@ -531,8 +531,8 @@
     launcher.hidden = expanded;
     trigger.setAttribute('aria-expanded', String(expanded));
     panel.hidden = !expanded;
+    if (fullPortfolio || !staticPage) updatePanelHeader();
     if (fullPortfolio) {
-      updatePanelHeader();
       invitation.hidden = !opening;
       panelBody.hidden = opening;
     }
