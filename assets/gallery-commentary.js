@@ -36,7 +36,9 @@
   const staticPage = dock.hasAttribute('data-commentary-page');
   const about = dock.dataset.commentaryAbout ? JSON.parse(dock.dataset.commentaryAbout) : null;
   const topLeft = { x: 0, y: 0 };
-  const hideGreeting = enableIconGreetings();
+  const navigationType = performance.getEntriesByType('navigation')[0]?.type;
+  const reload = navigationType === 'reload';
+  const hideGreeting = enableIconGreetings(reload);
   const { place: placeDock, placeAt: placeDockAt, flyTo: flyDockTo, getPosition: dockPosition } = enableDockMovement();
 
   const notesById = new Map();
@@ -307,11 +309,16 @@
     return { place, placeAt, flyTo, getPosition: () => position ?? null };
   }
 
-  function enableIconGreetings() {
+  function enableIconGreetings(reload) {
     const tooltip = dock.querySelector('.gallery-commentary__greeting');
     if (!tooltip) return () => {};
     const storageKey = 'gallery-commentary:icon-greeting';
     const phrases = ['Let me show you around.', 'Let me help you out.'];
+    let greetingStorage;
+    try {
+      greetingStorage = sessionStorage;
+      if (reload) greetingStorage.removeItem(storageKey);
+    } catch { greetingStorage = undefined; }
     let lastGreeting;
     let activeIcon;
     let timer;
@@ -326,13 +333,13 @@
     function show(icon) {
       if (!icon.getClientRects().length) return;
       try {
-        const saved = sessionStorage.getItem(storageKey);
-        if (saved === '0' || saved === '1') lastGreeting = Number(saved);
-      } catch { /* The rotation still works on this page. */ }
+        const saved = greetingStorage?.getItem(storageKey);
+        if (saved !== undefined) lastGreeting = saved === '0' || saved === '1' ? Number(saved) : undefined;
+      } catch { greetingStorage = undefined; }
       const first = lastGreeting === undefined;
       lastGreeting = first ? Number(Math.random() >= .5) : 1 - lastGreeting;
-      try { sessionStorage.setItem(storageKey, String(lastGreeting)); }
-      catch { /* The rotation still works on this page. */ }
+      try { greetingStorage?.setItem(storageKey, String(lastGreeting)); }
+      catch { greetingStorage = undefined; }
       tooltip.textContent = (first ? 'Hi! ' : '') + phrases[lastGreeting];
       tooltip.style.insetBlockStart = '';
       tooltip.style.insetBlockEnd = '';
@@ -1520,8 +1527,6 @@
     });
     document.addEventListener('visibilitychange', schedulePreview);
     document.addEventListener('close', schedulePreview, true);
-    const navigationType = performance.getEntriesByType('navigation')[0]?.type;
-    const reload = navigationType === 'reload';
     const sameSite = document.referrer && new URL(document.referrer).origin === location.origin;
     if (reload && visitState() === 'dismissed') remember('seen');
     const arrivalPosition = staticPage ? undefined : topLeft;
