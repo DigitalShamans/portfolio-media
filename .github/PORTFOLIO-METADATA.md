@@ -52,7 +52,7 @@ Artwork facts follow the UUID across galleries. Artwork Manager shows the artwor
 
 The full eye marks Title and Captions as website presentation fields. The half eye marks published metadata available in the artwork inspector with Ctrl+Shift and hover. EVE can use those fields to answer visitors' prompts. The crossed eye marks values kept in the Artwork Manager workspace. Hover over a field in Artwork Manager for its purpose and visibility.
 
-Metadata Sources, Publication History and Online Change History follow the artwork fields. Local Change History, Publication Permission, Notes, Spaces, Sets and Relationships, and Files and URLs are workspace details. A local-only artwork's editable values stay in the local catalogue. Genre is editable on a linked public artwork and follows that artwork across galleries.
+Metadata Sources, Publication History and Online Change History follow the artwork fields. Local Change History, Publication Permission, Notes, Spaces, Sets and Relationships, and Files and URLs are workspace details. The workstation catalogue also stores editable values for artwork indexed outside the portfolio repositories. Genre is editable on a linked public artwork and follows that artwork across galleries.
 
 `width` and `height` hold image dimensions. `media` holds `{ "role": "original" | "preview", "url": "…" }` references to approved public image versions. Technical `platformEvidence` retains documented release and work roles for specific EVE queries. Readers also accept older artwork `workPlatforms`.
 
@@ -70,7 +70,11 @@ Portfolio tiles and Recent Work banners resolve their published image URLs throu
 
 Optional `fieldOrigins` maps field names to an object with `source` (`manual`, `record`, `visual` or `derived`), `modifiedAt` (UTC timestamp) and optional `reference` (source URL or public path). An existing value of uncertain origin is protected. A cleared field with manual ownership is an intentional blank. `proposals` may hold a replacement `value` and its `source` and optional `reference` without changing the saved value. Reset to automatic applies an available proposal or returns the field to automatic ownership.
 
-The desktop editors operate on the online revision they read, merge unrelated newer field changes and report incompatible edits to the same field. Git commit history records previous values. The editing apps use the maintainer's existing Git sign-in for online saves. A save is confirmed when Git accepts the commit. Protected and unpublished metadata must stay outside the public catalogue.
+The desktop editors merge unrelated field changes and report competing edits to the same field for review. GitHub commits use the maintainer's existing Git sign-in. Git history records the values from accepted commits.
+
+In **Artwork Manager v0.26 and later**, **Commit portfolio metadata to GitHub automatically** is on by default in **Settings**. A confirmed commit appears in Fork's History after Fetch. If the GitHub save fails, Save can write to the matching repository checkout. Turn the checkbox off to save portfolio edits directly to the checkout. Those edits appear under Changes in Fork until you commit them. The save status reports its destination. Set the checkout paths in Settings if the app cannot detect them.
+
+Portfolio fields for private originals without a public record use `portfolio-media-private/unpublished/artworks.json`. The RZ Start gallery uses its separate `portfolio-media-private/protected/artworks.json` catalogue. The AppData `catalogue.json` keeps the workstation's file index, Notes and other workspace records.
 
 The websites serve the authoritative artwork JSON from their ordinary static deployment. The Assistant loads it in the background, shares pending requests and caches the result for the current page. Browser caches use the metadata revision on subsequent visits. Gallery image selection, navigation and fullscreen viewing use the filenames in `gallery.json`. The artwork IDs in those rows connect the displayed images to their public catalogue metadata.
 
