@@ -537,7 +537,35 @@ body:has(dialog[open]) .gallery-commentary {
 .gallery-commentary__actions button { min-block-size: 38px; }
 .gallery-commentary-restore {
   min-block-size: 44px;
-  margin-inline-start: 1rem;
+  text-align: end;
+}
+
+.portfolio-footer__inner:has(> .gallery-commentary-restore),
+.site-footer:has(> .gallery-commentary-restore) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min(60%, 13rem);
+  grid-template-rows: minmax(44px, auto);
+  align-items: center;
+  column-gap: .75rem;
+}
+
+.portfolio-footer__inner > .gallery-commentary-restore,
+.site-footer > .gallery-commentary-restore {
+  grid-area: 1 / 2;
+  justify-self: end;
+}
+
+.site-footer:has(> .gallery-commentary-restore) > .back { justify-self: start; }
+.site-footer > .gallery-access__escape { grid-column: 1 / -1; }
+
+@media (max-width: 34rem) {
+  .portfolio-footer__inner:has(> .gallery-commentary-restore) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 44px auto;
+  }
+
+  .portfolio-footer__inner > .portfolio-footer__copy { grid-row: 2; }
+  .portfolio-footer__inner > .gallery-commentary-restore { grid-area: 1 / 1; }
 }
 
 @media (hover: none), (pointer: coarse), (max-width: 600px) {

@@ -138,6 +138,40 @@
   font-size: .8125rem;
 }
 
+.portfolio-footer__copy {
+  position: relative;
+  container: footer-copy / inline-size;
+}
+
+.portfolio-footer__compact { display: none; }
+
+.portfolio-footer__compact summary {
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.portfolio-footer__address {
+  position: absolute;
+  z-index: 1;
+  inset-inline: 0;
+  inset-block-end: 100%;
+  max-inline-size: 30rem;
+  padding: .75rem;
+  border: 1px solid var(--border);
+  border-radius: .25rem;
+  background: var(--background);
+}
+
+@container footer-copy (max-width: 48rem) {
+  .portfolio-footer__wide { display: none; }
+  .portfolio-footer__compact {
+    display: flex;
+    align-items: baseline;
+    gap: .75rem;
+  }
+}
+
 @media (max-width: 900px) {
   .portfolio-grid { --portfolio-columns: 4; }
 }
