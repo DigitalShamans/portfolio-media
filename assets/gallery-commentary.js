@@ -320,20 +320,23 @@
     const storageKey = 'gallery-commentary:icon-greeting';
     const openingLines = ['Let me show you around.', 'Let me help you out.'];
     const contributionLine = 'Ask me who did what.';
-    const followUps = new Map([[contributionLine, 'Ask me.']]);
-    const repeatLines = [
-      ...openingLines,
-      'Got a project in mind?',
-      'What caught your eye?',
-      'Want the story behind it?',
-      contributionLine,
-      'Curious how it was made?',
-      'I can point out the details.',
-      'I’ve got a few places in mind.',
+    const sceneLine = 'Want to find that scene?';
+    const shortVersionLine = 'Want the short version?';
+    const followUps = new Map([
+      [contributionLine, 'Ask me.'],
+      [sceneLine, 'I’ve got a few places in mind.'],
+      [shortVersionLine, 'I can do short.'],
+    ]);
+    const repeatSets = [
+      [contributionLine, 'Got a project in mind?', 'What caught your eye?', 'Want the story behind it?'],
+      ['Curious how it was made?', 'I can point out the details.', contributionLine, 'What caught your eye?',
+        'The props have stories too.', 'Did you spot the trick?'],
+      ['Curious?', 'Shall we go behind the scenes?', 'Pick a project. I’ll lead.', sceneLine,
+        'Let’s take a closer look.', 'Still curious?', shortVersionLine, 'I’m quite good at hovering.'],
     ];
-    const allLines = [...repeatLines, 'Curious?', 'Shall we go behind the scenes?', 'Pick a project. I’ll lead.'];
-    const knownLines = new Set([...allLines, ...followUps.values()]);
-    const unlockAfter = 5;
+    const knownLines = new Set([...openingLines, ...repeatSets.flat(), ...followUps.values()]);
+    const hoversPerSet = 5;
+    const finalSet = repeatSets.length - 1;
     let greetingStorage;
     try {
       greetingStorage = sessionStorage;
@@ -369,11 +372,14 @@
     function nextGreeting() {
       const previous = readGreeting();
       const first = !previous;
-      let pool = openingLines;
-      if (previous) pool = previous.repeats < unlockAfter ? repeatLines : allLines;
-      const choices = pool.filter(phrase => phrase !== previous?.phrase);
+      const repeats = previous?.repeats ?? 0;
+      const setIndex = Math.min(Math.floor(repeats / hoversPerSet), finalSet);
+      // Start a two-line exchange only if its reply fits in the same set.
+      const lastInSet = setIndex < finalSet && repeats % hoversPerSet === hoversPerSet - 1;
+      const pool = first ? openingLines : repeatSets[setIndex];
+      const choices = pool.filter(phrase => phrase !== previous?.phrase && (!lastInSet || !followUps.has(phrase)));
       const phrase = followUps.get(previous?.phrase) ?? choices[Math.floor(Math.random() * choices.length)];
-      lastGreeting = { phrase, repeats: first ? 0 : Math.min(unlockAfter, previous.repeats + 1) };
+      lastGreeting = { phrase, repeats: first ? 0 : Math.min(finalSet * hoversPerSet, repeats + 1) };
       try { greetingStorage?.setItem(storageKey, JSON.stringify(lastGreeting)); }
       catch { greetingStorage = undefined; }
       return { first, text: first ? `Hi! ${phrase}` : phrase };
