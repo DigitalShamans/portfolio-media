@@ -34,12 +34,12 @@ function initializeSearch() {
   );
 }
 
-function initialize(fetch) {
+function initialize(fetch, overrides = {}) {
   const saved = new Map();
   const context = { fetch, location: { origin }, URL, AbortSignal, setTimeout, clearTimeout,
     caches: { open: async () => ({
       match: async path => saved.get(path)?.clone(), put: async (path, response) => saved.set(path, response),
-    }) },
+    }) }, ...overrides,
   };
   const files = `${source('galleries/gallery-data.js')}\n${source('assets/portfolio-metadata.js')}`;
   return runInNewContext(`${files}\n({ GalleryData, PortfolioMetadata })`, context);
@@ -832,4 +832,153 @@ test('missing extended data leaves lightweight order and cached authored topics 
   assert.deepEqual(asObject(GalleryData.parse(JSON.stringify(album))), album.items);
   const [result] = await PortfolioMetadata.enrichTopics([topic], {}, undefined);
   assert.equal(result.context.note, topic.context.note);
+});
+
+test('EVE coverage separates resolved records, indexed placements, missing UUIDs and unassigned images', async () => {
+  const unknown = '3ab08c45-ef35-4057-a801-629fc5c677f0';
+  const manifest = { ...album, items: [
+    { image: 'Image.jpg', artworkIds: [artworkId] },
+    { image: 'Unknown.jpg', artworkIds: [unknown] },
+    { image: 'Unassigned.jpg' },
+  ] };
+  const topicsUrl = '/assets/gallery-commentary-topics.json?v=topics';
+  const artworksUrl = '/artworks.json?v=artworks';
+  const { PortfolioMetadata } = initialize(async url => response(url.includes('topics.json')
+    ? { studio: [{ ...topic, authoredCommentary: true }], personal: [] }
+    : url.includes('artworks.json') ? data : manifest));
+  const audit = PortfolioMetadata.createAudit();
+  const topics = await PortfolioMetadata.loadTopics(topicsUrl, 'studio');
+  const catalogue = await PortfolioMetadata.loadArtworkCatalogue(artworksUrl);
+  const entries = await PortfolioMetadata.enrichTopics(topics, catalogue, undefined, { audit, full: true });
+  const result = PortfolioMetadata.coverageReport({ voice: 'studio', topics, catalogue, entries,
+    audit, topicsUrl, artworksUrl });
+  assert.equal(result.gallery.expected, 1);
+  assert.equal(result.gallery.indexed, 1);
+  assert.equal(result.artwork.expectedPlacements, 3);
+  assert.equal(result.artwork.resolvedPlacements, 1);
+  assert.equal(result.artwork.indexedPlacements, 1);
+  assert.equal(result.artwork.unresolvedIds, 1);
+  assert.equal(result.artwork.unassignedImages, 1);
+  assert.equal(result.galleries[0].missingIds[0].id, unknown);
+  assert.equal(result.commentary.galleriesWithAuthoredNotes, 1);
+  assert.equal(result.fields.artwork.Tags, 1);
+  assert.equal(result.status, 'Incomplete or unverified');
+  entries[0] = { ...entries[0], artworks: [] };
+  const omitted = PortfolioMetadata.coverageReport({ voice: 'studio', topics, catalogue, entries,
+    audit, topicsUrl, artworksUrl });
+  assert.equal(omitted.artwork.notIndexed, 1);
+  assert.equal(omitted.artwork.indexedPlacements, 0);
+});
+
+test('EVE full validation bypasses ordinary cached catalogue and reports incomplete gallery inventory', async () => {
+  const topicsUrl = '/assets/gallery-commentary-topics.json?v=topics';
+  const artworksUrl = '/artworks.json?v=artworks';
+  const requestOptions = [];
+  const { PortfolioMetadata } = initialize(async (url, options) => {
+    requestOptions.push({ url, cache: options.cache });
+    if (url.includes('topics.json')) return response({ studio: [topic, { ...topic, url: '/galleries/missing/',
+      manifest: '/galleries/missing/gallery.json?v=missing' }], personal: [] });
+    if (url.includes('artworks.json')) return response(data);
+    return response(album, !url.includes('/missing/') && !url.includes('sitemap.xml'));
+  });
+  await PortfolioMetadata.loadArtworkCatalogue(artworksUrl);
+  const result = await PortfolioMetadata.validateCoverage({ voice: 'studio', topicsUrl, artworksUrl });
+  assert.equal(result.gallery.expected, 2);
+  assert.equal(result.gallery.retrieved, 1);
+  assert.equal(result.gallery.failed, 1);
+  assert.equal(result.artwork.expectedPlacements, null);
+  assert.equal(result.artwork.inspectedPlacements, 1);
+  assert.equal(result.artwork.indexedPlacements, 1);
+  assert.equal(result.sitemap.state, 'unavailable');
+  assert.equal(result.status, 'Incomplete or unverified');
+  assert.equal(requestOptions.filter(item => item.url.includes('artworks.json')).length, 2);
+  assert.ok(requestOptions.slice(1).every(item => item.cache === 'no-store'));
+});
+
+test('EVE diagnostic does not treat an unavailable catalogue as missing UUID records', async () => {
+  const topicsUrl = '/assets/gallery-commentary-topics.json?v=topics';
+  const artworksUrl = '/artworks.json?v=artworks';
+  const { PortfolioMetadata } = initialize(async url => {
+    if (url.includes('topics.json')) return response({ studio: [topic], personal: [] });
+    if (url.includes('artworks.json')) return response(data, false);
+    return response(album);
+  });
+  const audit = PortfolioMetadata.createAudit();
+  const topics = await PortfolioMetadata.loadTopics(topicsUrl, 'studio');
+  const catalogue = await PortfolioMetadata.loadArtworkCatalogue(artworksUrl).catch(() => ({}));
+  const entries = await PortfolioMetadata.enrichTopics(topics, catalogue, undefined, { audit, full: true });
+  const result = PortfolioMetadata.coverageReport({ voice: 'studio', topics, catalogue, entries,
+    audit, topicsUrl, artworksUrl });
+  assert.equal(result.artwork.expectedPlacements, 1);
+  assert.equal(result.artwork.resolvedPlacements, null);
+  assert.equal(result.artwork.unresolvedIds, null);
+  assert.equal(result.artwork.indexedPlacements, 0);
+  assert.equal(result.artworkCatalogue.state, 'failed');
+});
+
+test('EVE full validation detects public gallery routes missing from its topic list', async () => {
+  const topicsUrl = '/assets/gallery-commentary-topics.json?v=topics';
+  const artworksUrl = '/artworks.json?v=artworks';
+  class SitemapParser {
+    parseFromString() {
+      return {
+        querySelector: () => null,
+        documentElement: { localName: 'urlset' },
+        getElementsByTagNameNS: () => [
+          { textContent: origin + topic.url },
+          { textContent: origin + '/galleries/not-indexed/' },
+          { textContent: origin + '/artur/galleries/personal-only/' },
+        ],
+      };
+    }
+  }
+  const { PortfolioMetadata } = initialize(async url => response(url.includes('topics.json')
+    ? { studio: [topic], personal: [] } : url.includes('artworks.json') ? data : album),
+    { DOMParser: SitemapParser });
+  const result = await PortfolioMetadata.validateCoverage({ voice: 'studio', topicsUrl, artworksUrl });
+  assert.equal(result.gallery.expected, 1);
+  assert.equal(result.gallery.retrieved, 1);
+  assert.equal(result.artwork.indexedPlacements, 1);
+  assert.deepEqual(asObject(result.sitemap.missingTopicPaths), ['/galleries/not-indexed/']);
+  assert.equal(result.sitemap.galleryPaths, 2);
+  assert.equal(result.status, 'Incomplete or unverified');
+});
+
+test('EVE full validation confirms complete coverage for the matching public route inventory', async () => {
+  const topicsUrl = '/assets/gallery-commentary-topics.json?v=topics';
+  const artworksUrl = '/artworks.json?v=artworks';
+  class SitemapParser {
+    parseFromString() {
+      return { querySelector: () => null, documentElement: { localName: 'urlset' },
+        getElementsByTagNameNS: () => [{ textContent: origin + topic.url }] };
+    }
+  }
+  const { PortfolioMetadata } = initialize(async url => response(url.includes('topics.json')
+    ? { studio: [topic], personal: [] } : url.includes('artworks.json') ? data : album),
+    { DOMParser: SitemapParser });
+  const result = await PortfolioMetadata.validateCoverage({ voice: 'studio', topicsUrl, artworksUrl });
+  assert.equal(result.status, 'Complete against published sitemap and topics');
+  assert.equal(result.artwork.expectedPlacements, 1);
+  assert.equal(result.artwork.indexedPlacements, 1);
+});
+
+test('EVE coverage identifies offline fallback rather than asserting current metadata', async () => {
+  const topicsUrl = '/assets/gallery-commentary-topics.json?v=topics';
+  const artworksUrl = '/artworks.json?v=artworks';
+  let offline = false;
+  const { PortfolioMetadata } = initialize(async url => response(url.includes('topics.json')
+    ? { studio: [topic], personal: [] } : url.includes('artworks.json') ? data : album,
+    !offline || !url.includes('artworks.json')));
+  await PortfolioMetadata.loadArtworkCatalogue(artworksUrl);
+  offline = true;
+  const audit = PortfolioMetadata.createAudit();
+  const topics = await PortfolioMetadata.loadTopics(topicsUrl, 'studio');
+  const nextUrl = '/artworks.json?v=new-revision';
+  const catalogue = await PortfolioMetadata.loadArtworkCatalogue(nextUrl);
+  const entries = await PortfolioMetadata.enrichTopics(topics, catalogue, undefined, { audit, full: true });
+  const result = PortfolioMetadata.coverageReport({ voice: 'studio', topics, catalogue, entries,
+    audit, topicsUrl, artworksUrl: nextUrl });
+  assert.equal(result.artworkCatalogue.state, 'offline fallback');
+  assert.equal(result.artwork.indexedPlacements, 1);
+  assert.equal(result.status, 'Incomplete or unverified');
 });

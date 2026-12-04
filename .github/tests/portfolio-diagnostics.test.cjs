@@ -134,3 +134,16 @@ test('callbacks at the same position are separate from motion and trace storage 
   assert.equal(page.events.length, 64);
 });
 
+
+test('EVE coverage snapshots appear in the existing diagnostic report without extra requests', () => {
+  const current = visit('https://example.test/?diagnostics=1', 1);
+  const diagnostic = current.window.PortfolioDiagnostics;
+  const coverage = { voice: 'studio', gallery: { expected: 27, retrieved: 26 },
+    artwork: { indexedPlacements: 100 }, status: 'Incomplete or unverified' };
+  diagnostic.state('eve-search', 'Last search', undefined, coverage);
+  current.load();
+  const report = diagnostic.report();
+  assert.equal(report.pages[0].features['eve-search'].details.gallery.retrieved, 26);
+  assert.equal(report.pages[0].features['eve-search'].details.artwork.indexedPlacements, 100);
+  assert.equal(current.loaded.length, 1, 'only existing diagnostics script requested');
+});

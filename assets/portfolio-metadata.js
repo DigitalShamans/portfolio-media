@@ -2,6 +2,7 @@
 
 const PortfolioMetadata = (() => {
   const requests = new Map();
+  const topicInventories = new WeakMap();
   const maximumAttempts = 2;
   const cacheName = 'portfolio-public-metadata-v1';
   const fieldLabels = [
@@ -22,37 +23,53 @@ const PortfolioMetadata = (() => {
     return parsed;
   }
 
-  function read(url, parse, persist = false) {
+  function read(url, parse, persist = false, options = {}) {
     const parsed = publicUrl(url);
-    const previous = requests.get(parsed.href);
+    const store = options.store ?? requests;
+    const previous = store.get(parsed.href);
     if (previous && (!previous.failed || previous.attempts >= maximumAttempts)) return previous.promise;
-    const request = { attempts: (previous?.attempts ?? 0) + 1, failed: false };
+    const request = { attempts: (previous?.attempts ?? 0) + 1, failed: false, state: 'pending' };
+    const started = Date.now();
     request.promise = (async () => {
       const key = parsed.origin + parsed.pathname;
       // Keep one last valid copy at the unversioned cache key for an offline refresh.
-      const cache = persist && globalThis.caches
+      const cache = persist && !options.fresh && globalThis.caches
         ? await globalThis.caches.open(cacheName).catch(() => undefined) : undefined;
       try {
         const response = await fetch(parsed.href, {
-          cache: previous ? 'reload' : parsed.searchParams.get('v') ? 'force-cache' : 'no-cache',
+          cache: options.fresh ? 'no-store' : previous ? 'reload' : parsed.searchParams.get('v') ? 'force-cache' : 'no-cache',
           signal: AbortSignal.timeout(6000),
         });
-        if (!response.ok) throw new Error('Portfolio metadata is unavailable.');
+        if (!response.ok) {
+          request.httpStatus = response.status;
+          throw new Error('Portfolio metadata is unavailable.');
+        }
         const copy = cache && response.clone();
         const value = parse(await response.text());
         if (copy) void cache.put(key, copy).catch(() => {});
+        request.state = 'retrieved';
         return value;
       } catch (error) {
+        request.state = 'failed';
+        request.failure = request.httpStatus ? `HTTP ${request.httpStatus}` :
+          /^(?:TimeoutError|AbortError)$/.test(error?.name) ? 'Request timeout' :
+          error?.name === 'SyntaxError' ? 'Invalid JSON' : 'Network or metadata validation error';
         try {
           const saved = cache && await cache.match(key).catch(() => undefined);
-          if (saved) return parse(await saved.text());
+          if (saved) {
+            const value = parse(await saved.text());
+            request.state = 'offline fallback';
+            return value;
+          }
           throw error;
         } finally {
           request.failed = true;
         }
+      } finally {
+        request.elapsedMs = Date.now() - started;
       }
     })();
-    requests.set(parsed.href, request);
+    store.set(parsed.href, request);
     return request.promise;
   }
 
@@ -63,11 +80,11 @@ const PortfolioMetadata = (() => {
     return data.artworks;
   }
 
-  function loadArtworkCatalogue(url) {
-    return url ? read(url, parseCatalogue, true) : Promise.resolve({});
+  function loadArtworkCatalogue(url, options) {
+    return url ? read(url, parseCatalogue, true, options) : Promise.resolve({});
   }
 
-  function loadTopics(url, voice) {
+  function loadTopics(url, voice, options) {
     return read(url, text => {
       const topics = JSON.parse(text);
       if (!Array.isArray(topics?.studio) || !Array.isArray(topics.personal)) throw new Error('Invalid portfolio topics.');
@@ -86,17 +103,25 @@ const PortfolioMetadata = (() => {
         }
       }
       return topics;
-    }, true).then(topics => topics[voice] ?? []);
+    }, true, options).then(topics => {
+      const entries = topics[voice] ?? [];
+      // Preserve the published topic list independently of later index enrichment.
+      topicInventories.set(entries, true);
+      return entries;
+    });
   }
 
-  async function loadGallery(entry, current) {
+  async function loadGallery(entry, current, options = {}) {
     if (!entry.manifest) return undefined;
-    if (current?.url === entry.url) {
+    if (!options.fresh && current?.url === entry.url) {
       const loaded = await current.ready;
-      if (loaded) return loaded;
+      if (loaded) {
+        options.audit?.reused.add(entry.url);
+        return loaded;
+      }
     }
     try {
-      const document = await read(entry.manifest, text => GalleryData.parseDocument(text));
+      const document = await read(entry.manifest, text => GalleryData.parseDocument(text), false, options);
       return entry.excluded?.length
         ? { ...document, entries: document.entries.filter(item => !entry.excluded.includes(item.image)) }
         : document;
@@ -208,22 +233,183 @@ const PortfolioMetadata = (() => {
     return { ...topic, metadataFields: galleryFields, galleryPlatforms, artworks: [...authoredArtworks, ...artworks] };
   }
 
-  async function enrichTopics(topics, catalogue, current) {
+  async function enrichTopics(topics, catalogue, current, options = {}) {
     const results = [...topics];
     let next = 0;
     const finished = Promise.all(Array.from({ length: Math.min(topics.length, 6) }, async () => {
       while (next < topics.length) {
         const index = next++;
         const topic = topics[index];
-        const document = await loadGallery(topic, current);
+        const document = await loadGallery(topic, current, options);
+        if (document) options.audit?.documents.set(topic.url, document);
         results[index] = addGalleryMetadata(topic, document, catalogue);
       }
     }));
-    let timer;
-    await Promise.race([finished, new Promise(resolve => { timer = setTimeout(resolve, 6000); })]);
-    clearTimeout(timer);
+    if (options.full) await finished;
+    else {
+      let timer;
+      await Promise.race([finished, new Promise(resolve => {
+        timer = setTimeout(() => {
+          if (options.audit) options.audit.timedOut = true;
+          resolve();
+        }, 6000);
+      })]);
+      clearTimeout(timer);
+    }
     return results;
   }
 
-  return { loadArtworkCatalogue, loadTopics, enrichTopics, addGalleryMetadata, artworkContext };
+  function createAudit() {
+    return { documents: new Map(), reused: new Set(), timedOut: false, started: Date.now() };
+  }
+
+  function requestInfo(url, store = requests) {
+    if (!url) return { state: 'not configured' };
+    let parsed;
+    try { parsed = publicUrl(url); } catch { return { state: 'invalid URL' }; }
+    const request = store.get(parsed.href);
+    const { state = 'not requested', attempts = 0, failure, elapsedMs } = request ?? {};
+    return { path: parsed.pathname, revision: parsed.searchParams.get('v') || undefined,
+      state, attempts, failure, elapsedMs };
+  }
+
+  function countFields(target, fields) {
+    for (const { label } of fields ?? []) target[label] = (target[label] ?? 0) + 1;
+  }
+
+  // Counts the exact projection EVE receives, not merely the contents of the catalogue.
+  // Artwork placements include comparison variants and repeated UUIDs across galleries.
+  function coverageReport({ voice, topics, catalogue, entries, audit, topicsUrl, artworksUrl,
+    store = requests, sitemap, mode = 'search' }) {
+    const topicRequest = requestInfo(topicsUrl, store);
+    const artworkRequest = requestInfo(artworksUrl, store);
+    const topicsAvailable = topicInventories.has(topics);
+    const catalogueAvailable = ['retrieved', 'offline fallback'].includes(artworkRequest.state);
+    const galleryTopics = topics.filter(topic => topic.manifest);
+    const indexedByUrl = new Map(entries.map(entry => [entry.url, entry]));
+    const allIds = new Set(), resolvedIds = new Set(), indexedIds = new Set();
+    const galleryFields = {}, artworkFields = {};
+    let loaded = 0, structured = 0, galleryIndexed = 0, images = 0, resolved = 0, indexed = 0;
+    let missingIds = 0, unassignedCount = 0, notIndexed = 0;
+    const galleries = galleryTopics.map(topic => {
+      const document = audit.documents.get(topic.url);
+      const entry = indexedByUrl.get(topic.url);
+      const request = audit.reused.has(topic.url)
+        ? { ...requestInfo(topic.manifest, store), state: 'reused gallery renderer' }
+        : requestInfo(topic.manifest, store);
+      const detail = { path: topic.url, title: topic.title, request,
+        retrieved: Boolean(document), structured: document?.metadata?.schemaVersion === 1,
+        indexed: Boolean(document && entry?.metadataFields),
+        authoredCommentary: topic.authoredCommentary === true };
+      if (!document) return detail;
+      loaded++;
+      if (detail.structured) structured++;
+      if (detail.indexed) {
+        galleryIndexed++;
+        if (entry.title) countFields(galleryFields, [{ label: 'Title' }]);
+        if (entry.description) countFields(galleryFields, [{ label: 'Description' }]);
+        countFields(galleryFields, entry.metadataFields);
+      }
+      const projected = new Map((entry?.artworks ?? []).filter(art => art.catalogueArtwork)
+        .map(art => [art.reference, art]));
+      const missing = [], unassigned = [], omitted = [];
+      let expected = 0, retrieved = 0, searchable = 0;
+      for (const row of document.entries) {
+        GalleryData.images(row).forEach((filename, index) => {
+          expected++;
+          const id = row.artworkIds?.[index];
+          if (!id) { unassigned.push(filename); return; }
+          allIds.add(id);
+          const record = Object.hasOwn(catalogue, id) && catalogue[id];
+          if (!record || typeof record !== 'object' || Array.isArray(record)) {
+            missing.push({ id, filename });
+            return;
+          }
+          retrieved++;
+          resolvedIds.add(id);
+          const art = projected.get(id);
+          if (!art) { omitted.push({ id, filename }); return; }
+          searchable++;
+          indexedIds.add(id);
+          if (art.searchTitle) countFields(artworkFields, [{ label: 'Title' }]);
+          if (art.description) countFields(artworkFields, [{ label: 'Description' }]);
+          countFields(artworkFields, art.metadataFields);
+        });
+      }
+      images += expected;
+      resolved += retrieved;
+      indexed += searchable;
+      missingIds += missing.length;
+      unassignedCount += unassigned.length;
+      notIndexed += omitted.length;
+      return { ...detail, expected, resolved: catalogueAvailable ? retrieved : null, indexedArtworks: searchable,
+        missingIds: catalogueAvailable ? missing : [], unassigned, notIndexed: omitted };
+    });
+    const allManifestsLoaded = topicsAvailable && galleryTopics.length > 0 && loaded === galleryTopics.length;
+    const sitemapPaths = sitemap?.paths;
+    const topicPaths = new Set(galleryTopics.map(topic => topic.url));
+    const missingTopicPaths = sitemapPaths?.filter(path => !topicPaths.has(path));
+    const extraTopicPaths = sitemapPaths && [...topicPaths].filter(path => !sitemapPaths.includes(path));
+    const allProjected = allManifestsLoaded && structured === loaded && galleryIndexed === loaded &&
+      catalogueAvailable && indexed === images;
+    const noFallback = topicRequest.state === 'retrieved' && artworkRequest.state === 'retrieved';
+    const complete = allProjected && noFallback && !audit.timedOut &&
+      (!sitemap || (sitemapPaths && !missingTopicPaths.length && !extraTopicPaths.length));
+    return {
+      mode, voice, durationMs: Date.now() - audit.started, timedOut: audit.timedOut,
+      status: complete ? (sitemapPaths ? 'Complete against published sitemap and topics' : 'Complete for retrieved topic list') :
+        'Incomplete or unverified',
+      topics: topicRequest, artworkCatalogue: artworkRequest,
+      sitemap: sitemap && { state: sitemap.state, galleryPaths: sitemapPaths?.length,
+        missingTopicPaths, extraTopicPaths },
+      gallery: { expected: topicsAvailable ? galleryTopics.length : null, retrieved: loaded,
+        structured, indexed: galleryIndexed,
+        failed: galleries.filter(gallery => gallery.request.state === 'failed').length,
+        pendingOrNotRequested: galleries.filter(gallery => !gallery.retrieved && gallery.request.state !== 'failed').length },
+      artwork: { catalogueRecords: catalogueAvailable ? Object.keys(catalogue).length : null,
+        expectedPlacements: allManifestsLoaded ? images : null, inspectedPlacements: images,
+        resolvedPlacements: catalogueAvailable ? resolved : null, indexedPlacements: indexed,
+        knownUniqueIds: allIds.size, resolvedUniqueIds: catalogueAvailable ? resolvedIds.size : null,
+        indexedUniqueIds: indexedIds.size, unresolvedIds: catalogueAvailable ? missingIds : null,
+        unassignedImages: unassignedCount, notIndexed },
+      commentary: { pageTopics: topicsAvailable ? topics.filter(topic => !topic.manifest).length : null,
+        galleriesWithAuthoredNotes: topicsAvailable ? galleryTopics.filter(topic => topic.authoredCommentary === true).length : null },
+      fields: { gallery: galleryFields, artwork: artworkFields },
+      galleries,
+    };
+  }
+
+  // An independent check of the public gallery routes, not another artwork download.
+  async function readSitemap(voice) {
+    try {
+      const response = await fetch('/sitemap.xml', { cache: 'no-store', signal: AbortSignal.timeout(6000) });
+      if (!response.ok) throw new Error('Sitemap request failed');
+      const document = new DOMParser().parseFromString(await response.text(), 'application/xml');
+      if (document.querySelector('parsererror') || document.documentElement.localName !== 'urlset') {
+        throw new Error('Invalid sitemap');
+      }
+      const paths = [...document.getElementsByTagNameNS('*', 'loc')].map(node => new URL(node.textContent.trim()))
+        .filter(url => url.origin === location.origin && (voice === 'personal'
+          ? /^\/artur\/galleries\/[^/]+\/$/.test(url.pathname)
+          : /^\/galleries\/[^/]+\/$/.test(url.pathname))).map(url => url.pathname);
+      return { state: 'retrieved', paths: [...new Set(paths)] };
+    } catch { return { state: 'unavailable' }; }
+  }
+
+  async function validateCoverage({ voice, topicsUrl, artworksUrl }) {
+    const audit = createAudit();
+    const store = new Map();
+    const options = { store, fresh: true, full: true, audit };
+    const [topics, catalogue, sitemap] = await Promise.all([
+      loadTopics(topicsUrl, voice, options).catch(() => []),
+      loadArtworkCatalogue(artworksUrl, options).catch(() => ({})),
+      readSitemap(voice),
+    ]);
+    const entries = await enrichTopics(topics, catalogue, undefined, options);
+    return coverageReport({ voice, topics, catalogue, entries, audit, topicsUrl, artworksUrl,
+      store, sitemap, mode: 'full validation' });
+  }
+
+  return { loadArtworkCatalogue, loadTopics, enrichTopics, addGalleryMetadata, artworkContext,
+    createAudit, coverageReport, validateCoverage };
 })();

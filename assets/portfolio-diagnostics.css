@@ -44,3 +44,10 @@
 }
 .portfolio-diagnostics__status { margin-block-start: .45rem; color: #f4ceac; }
 .portfolio-diagnostics textarea { width: 100%; margin-block-start: .5rem; font: 12px/1.35 monospace; }
+
+.portfolio-diagnostics__eve { border-top: 1px solid #414141; border-bottom: 1px solid #414141; padding: .55rem 0; margin-bottom: .7rem; }
+.portfolio-diagnostics__eve > summary { cursor: pointer; font-weight: 700; }
+.portfolio-diagnostics__eve h4 { margin: .65rem 0 .35rem; font-size: 1em; }
+.portfolio-diagnostics__eve details { padding: .35rem 0; }
+.portfolio-diagnostics__eve pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .85em; }
+.portfolio-diagnostics__eve dd { overflow-wrap: anywhere; }
