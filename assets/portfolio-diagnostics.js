@@ -35,6 +35,7 @@
   let renderTimer, frameRequest;
   let activeTest, lastTest;
   let eveRunning = false;
+  let eveRendered = false, renderedSearch, renderedValidation;
   let movement = 0;
   let priorPages = readPriorPages();
 
@@ -269,6 +270,10 @@
     const lastSearch = features['eve-search'];
     stateText.textContent = validation?.reason || (validation?.details
       ? 'Full validation finished. See results below.' : 'EVE is unavailable or has not initialized on this page.');
+    if (eveRendered && renderedSearch === lastSearch && renderedValidation === validation) return;
+    eveRendered = true;
+    renderedSearch = lastSearch;
+    renderedValidation = validation;
     const body = area.querySelector('[data-eve-results]');
     body.replaceChildren();
     function row(list, label, value) {
@@ -281,13 +286,13 @@
       ? value + ' (total unknown)' : value + ' / ' + total + (total > 0 ? ' (' + (100 * value / total).toFixed(1) + '%)' : '');
     const request = result => [result?.state, result?.failure, result?.revision && 'revision ' + result.revision.slice(0, 12)]
       .filter(Boolean).join(' · ');
-    function renderReport(title, report) {
+    function renderReport(title, report, reason) {
       const heading = document.createElement('h4');
       heading.textContent = title;
       body.append(heading);
       if (!report) {
         const message = document.createElement('p');
-        message.textContent = 'Not measured in this page session.';
+        message.textContent = reason || 'Not measured in this page session.';
         body.append(message);
         return;
       }
@@ -339,8 +344,8 @@
       }
       body.append(details);
     }
-    renderReport('Last normal EVE search', lastSearch?.details);
-    renderReport('Full validation (fresh requests)', validation?.details);
+    renderReport('Last normal EVE search', lastSearch?.details, lastSearch?.reason);
+    renderReport('Full validation (fresh requests)', validation?.details, validation?.reason);
   }
 
   function render() {

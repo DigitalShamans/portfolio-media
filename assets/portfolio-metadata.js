@@ -265,7 +265,8 @@ const PortfolioMetadata = (() => {
 
   function requestInfo(url, store = requests) {
     if (!url) return { state: 'not configured' };
-    const parsed = publicUrl(url);
+    let parsed;
+    try { parsed = publicUrl(url); } catch { return { state: 'invalid URL' }; }
     const request = store.get(parsed.href);
     const { state = 'not requested', attempts = 0, failure, elapsedMs } = request ?? {};
     return { path: parsed.pathname, revision: parsed.searchParams.get('v') || undefined,

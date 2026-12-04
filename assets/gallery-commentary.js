@@ -1102,7 +1102,7 @@
     }
 
     async function loadSearchIndex() {
-      const diagnostics = window.PortfolioDiagnostics;
+      const diagnostics = globalThis.window?.PortfolioDiagnostics;
       const audit = diagnostics && metadata?.createAudit?.();
       const [topics, artworks] = await Promise.all([loadTopics().catch(() => noTopics), loadArtworks()]);
       if (searchIndex?.topics === topics && searchIndex.artworks === artworks) {
@@ -1116,9 +1116,16 @@
         const topic = currentTopic();
         if (topic.title) entries.push(metadata?.addGalleryMetadata(topic, await galleryReady, artworks) ?? topic);
       }
-      const coverage = audit && metadata.coverageReport({ voice, topics, catalogue: artworks, entries, audit,
-        topicsUrl: searchForm.dataset.topics, artworksUrl: searchForm.dataset.artworks });
-      if (coverage) diagnostics.state('eve-search', 'Last search', undefined, coverage);
+      let coverage;
+      if (audit) {
+        try {
+          coverage = metadata.coverageReport({ voice, topics, catalogue: artworks, entries, audit,
+            topicsUrl: searchForm.dataset.topics, artworksUrl: searchForm.dataset.artworks });
+          diagnostics.state('eve-search', 'Last search', undefined, coverage);
+        } catch {
+          diagnostics.state('eve-search', 'Unavailable', 'Search completed, but its diagnostic snapshot failed.');
+        }
+      }
       if (entries.every(topic => !topic.manifest || topic.metadataFields)) searchIndex = { topics, artworks, entries, coverage };
       return entries;
     }

@@ -34,12 +34,12 @@ function initializeSearch() {
   );
 }
 
-function initialize(fetch) {
+function initialize(fetch, overrides = {}) {
   const saved = new Map();
   const context = { fetch, location: { origin }, URL, AbortSignal, setTimeout, clearTimeout,
     caches: { open: async () => ({
       match: async path => saved.get(path)?.clone(), put: async (path, response) => saved.set(path, response),
-    }) },
+    }) }, ...overrides,
   };
   const files = `${source('galleries/gallery-data.js')}\n${source('assets/portfolio-metadata.js')}`;
   return runInNewContext(`${files}\n({ GalleryData, PortfolioMetadata })`, context);
@@ -914,4 +914,71 @@ test('EVE diagnostic does not treat an unavailable catalogue as missing UUID rec
   assert.equal(result.artwork.unresolvedIds, null);
   assert.equal(result.artwork.indexedPlacements, 0);
   assert.equal(result.artworkCatalogue.state, 'failed');
+});
+
+test('EVE full validation detects public gallery routes missing from its topic list', async () => {
+  const topicsUrl = '/assets/gallery-commentary-topics.json?v=topics';
+  const artworksUrl = '/artworks.json?v=artworks';
+  class SitemapParser {
+    parseFromString() {
+      return {
+        querySelector: () => null,
+        documentElement: { localName: 'urlset' },
+        getElementsByTagNameNS: () => [
+          { textContent: origin + topic.url },
+          { textContent: origin + '/galleries/not-indexed/' },
+          { textContent: origin + '/artur/galleries/personal-only/' },
+        ],
+      };
+    }
+  }
+  const { PortfolioMetadata } = initialize(async url => response(url.includes('topics.json')
+    ? { studio: [topic], personal: [] } : url.includes('artworks.json') ? data : album),
+    { DOMParser: SitemapParser });
+  const result = await PortfolioMetadata.validateCoverage({ voice: 'studio', topicsUrl, artworksUrl });
+  assert.equal(result.gallery.expected, 1);
+  assert.equal(result.gallery.retrieved, 1);
+  assert.equal(result.artwork.indexedPlacements, 1);
+  assert.deepEqual(asObject(result.sitemap.missingTopicPaths), ['/galleries/not-indexed/']);
+  assert.equal(result.sitemap.galleryPaths, 2);
+  assert.equal(result.status, 'Incomplete or unverified');
+});
+
+test('EVE full validation confirms complete coverage for the matching public route inventory', async () => {
+  const topicsUrl = '/assets/gallery-commentary-topics.json?v=topics';
+  const artworksUrl = '/artworks.json?v=artworks';
+  class SitemapParser {
+    parseFromString() {
+      return { querySelector: () => null, documentElement: { localName: 'urlset' },
+        getElementsByTagNameNS: () => [{ textContent: origin + topic.url }] };
+    }
+  }
+  const { PortfolioMetadata } = initialize(async url => response(url.includes('topics.json')
+    ? { studio: [topic], personal: [] } : url.includes('artworks.json') ? data : album),
+    { DOMParser: SitemapParser });
+  const result = await PortfolioMetadata.validateCoverage({ voice: 'studio', topicsUrl, artworksUrl });
+  assert.equal(result.status, 'Complete against published sitemap and topics');
+  assert.equal(result.artwork.expectedPlacements, 1);
+  assert.equal(result.artwork.indexedPlacements, 1);
+});
+
+test('EVE coverage identifies offline fallback rather than asserting current metadata', async () => {
+  const topicsUrl = '/assets/gallery-commentary-topics.json?v=topics';
+  const artworksUrl = '/artworks.json?v=artworks';
+  let offline = false;
+  const { PortfolioMetadata } = initialize(async url => response(url.includes('topics.json')
+    ? { studio: [topic], personal: [] } : url.includes('artworks.json') ? data : album,
+    !offline || !url.includes('artworks.json')));
+  await PortfolioMetadata.loadArtworkCatalogue(artworksUrl);
+  offline = true;
+  const audit = PortfolioMetadata.createAudit();
+  const topics = await PortfolioMetadata.loadTopics(topicsUrl, 'studio');
+  const nextUrl = '/artworks.json?v=new-revision';
+  const catalogue = await PortfolioMetadata.loadArtworkCatalogue(nextUrl);
+  const entries = await PortfolioMetadata.enrichTopics(topics, catalogue, undefined, { audit, full: true });
+  const result = PortfolioMetadata.coverageReport({ voice: 'studio', topics, catalogue, entries,
+    audit, topicsUrl, artworksUrl: nextUrl });
+  assert.equal(result.artworkCatalogue.state, 'offline fallback');
+  assert.equal(result.artwork.indexedPlacements, 1);
+  assert.equal(result.status, 'Incomplete or unverified');
 });
