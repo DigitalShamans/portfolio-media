@@ -275,6 +275,34 @@ test('spelling fallback keeps documented words, platform versions and explicit e
   assert.equal(match('Stone dangeon'), undefined);
 });
 
+test('Assistant recognizes subject phrases in both directions and keeps every other requirement', () => {
+  const findTopic = initializeSearch();
+  const scene = (title, tags, engine = 'Unity') => ({ title, reference: artworkId, context: { note: 'Authored work' },
+    metadataFields: [{ label: 'Tags', value: tags }, { label: 'Engine', value: engine },
+      { label: 'Work platforms', value: 'Meta Quest 3' }] });
+  const docks = scene('Scene 1', 'Dockyard, Night');
+  const day = scene('Scene 2', 'Dockyard, Daylight');
+  const search = (query, entries = [day, docks]) => findTopic(query, entries, () => false);
+
+  const match = search('Show me pictures of docks after dark');
+  assert.equal(match?.entry, docks);
+  assert.equal(match.recognizedSubject, true);
+  assert.equal(match.corrections, undefined);
+  assert.match(match.context.note, /Tags: Dockyard, Night/);
+  assert.equal(search('docks after dark made for Quest 2'), undefined);
+  assert.equal(search('docks after dark without Unity'), undefined);
+  assert.equal(search('docks after dark', [day]), undefined);
+
+  const named = scene('Docks After Dark', 'Environment');
+  assert.equal(search('docks after dark', [docks, named])?.entry, named);
+  const hallway = scene('Scene 3', 'Stone Hallway', 'Asura');
+  assert.equal(search('stone corridor without Unity', [docks, hallway])?.entry, hallway);
+  const corridor = scene('Scene 4', 'Stone Corridor');
+  const typo = search('stone hallawy', [corridor]);
+  assert.equal(typo?.entry, corridor);
+  assert.equal(typo.corrections.get('hallawy'), 'hallway');
+});
+
 test('exclusions require a documented alternative on the same facet and reject ambiguous syntax', () => {
   const findTopic = initializeSearch();
   const field = (label, value) => ({ label, value });
@@ -316,7 +344,7 @@ test('GO opens a curated gallery for a miss and preserves searches with supporti
     const candidate = (key, engine) => ({ key, title: key, url: `${prefix}/galleries/${key}/`, context: { note: 'Authored work' },
       manifest: `/galleries/${key}/gallery.json`,
       metadataFields: [{ label: 'Engine', value: engine }, { label: 'Platforms', value: 'PC VR' },
-        { label: 'Tags', value: 'Dungeon' }] });
+        { label: 'Tags', value: 'Dungeon, Corridor' }] });
     runInNewContext([
       commentaryScript.slice(commentaryScript.indexOf('  function dialogueTurns('), commentaryScript.indexOf('  function showTurn(')),
       commentaryScript.slice(commentaryScript.indexOf('  const searchStopWords'), commentaryScript.indexOf('  function loadTopics')),
@@ -354,6 +382,13 @@ test('GO opens a curated gallery for a miss and preserves searches with supporti
     assert.equal(corrected.get('query'), typo);
     assert.equal(corrected.get('spelling'), 'dangoen:dungeon');
     assert.equal(corrected.get('evidence'), 'Engine');
+
+    await go('A hallway without Unity');
+    assert.equal(navigation[3].pathname, `${prefix}/galleries/asura-work/`);
+    const subject = new URLSearchParams(navigation[3].hash.slice(1));
+    assert.equal(subject.get('query'), 'A hallway without Unity');
+    assert.equal(subject.get('subject'), '1');
+    assert.equal(subject.get('evidence'), 'Engine');
   }
 });
 
@@ -679,13 +714,14 @@ test('opening a search result expands the panel and reveals the image before onl
     { shown: '', note: '', jump: false }]);
 });
 
-test('arrival restores standalone work-platform evidence in the selected portfolio voice', async () => {
+test('arrival restores work-platform and recognized subject evidence in the selected portfolio voice', async () => {
   const { GalleryData, PortfolioMetadata } = initialize();
   const document = GalleryData.parseDocument(JSON.stringify({ ...album, platforms: ['PC VR'], workPlatforms: ['PICO 4'] }));
   const gallery = { ...topic, context: { label: album.title, note: 'Personal notes for this arena.' } };
   const query = 'Show me standalone VR work';
   const evidence = ['We built this arena for standalone VR on PICO 4.'];
   const matches = [];
+  const location = { pathname: gallery.url, hash: `#show-work=1&query=${encodeURIComponent(query)}` };
   const openMatchFromUrl = runInNewContext([
     commentaryScript.slice(commentaryScript.indexOf('  function dialogueTurns('), commentaryScript.indexOf('  function showTurn(')),
     commentaryScript.slice(commentaryScript.indexOf('  const searchStopWords'), commentaryScript.indexOf('  function loadTopics')),
@@ -693,10 +729,11 @@ test('arrival restores standalone work-platform evidence in the selected portfol
     'openMatchFromUrl',
   ].join('\n'), {
     localArtworks: [], project: gallery.context, metadata: PortfolioMetadata,
-    galleryReady: Promise.resolve(document), loadArtworks: async () => data.artworks,
+    galleryReady: Promise.resolve(document),
+    loadArtworks: async () => ({ [artworkId]: { ...data.artworks[artworkId], tags: ['Dockyard'] } }),
     loadTopics: async () => [{ ...gallery, authoredGalleryEvidence: evidence }], searchRequest: 0,
     currentTopic: () => gallery, searchStatus: {}, URLSearchParams,
-    location: { pathname: gallery.url, hash: `#show-work=1&query=${encodeURIComponent(query)}` },
+    location,
     revealMatch() {}, showMatch: match => matches.push(match.context.note),
   });
   assert.equal(openMatchFromUrl(), true);
@@ -704,6 +741,11 @@ test('arrival restores standalone work-platform evidence in the selected portfol
   await new Promise(setImmediate);
   assert.match(matches[1], /^Personal notes for this arena\.\n\nWork platforms: PICO 4.*standalone VR headset/s);
   assert.doesNotMatch(matches[1], /PC VR|We built this arena/);
+
+  location.hash = `#show-work=1&artwork=${artworkId}&query=docks&subject=1`;
+  assert.equal(openMatchFromUrl(), true);
+  await new Promise(setImmediate);
+  assert.match(matches.at(-1), /Artwork metadata — Tags: Dockyard/);
 });
 
 test('missing extended data leaves lightweight order and cached authored topics usable', async () => {
