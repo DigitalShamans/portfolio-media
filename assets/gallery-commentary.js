@@ -68,10 +68,12 @@
   function enableDockMovement() {
     const storageKey = 'gallery-commentary:position';
     const margin = 12;
+    const flickSampleWindow = 90;
     const viewport = window.visualViewport;
     const nudge = { ArrowLeft: [-24, 0], ArrowRight: [24, 0], ArrowUp: [0, -24], ArrowDown: [0, 24] };
     let position;
     let flight;
+    let glideFrame;
     let gesture;
     let pendingTap;
     let handledTap;
@@ -108,10 +110,13 @@
     function moveTo(x, y) {
       const { left, top, width, height } = viewportBounds();
       if (!width || !height) return;
-      position = placeAt({ x: (x - left) / width, y: (y - top) / height }) ?? position;
+      flight?.cancel();
+      position = { x: (x - left) / width, y: (y - top) / height };
+      position = place() ?? position;
     }
 
     function placeAt(next) {
+      stopGlide();
       flight?.cancel();
       position = next;
       if (!position) delete dock.dataset.positioned;
@@ -147,6 +152,46 @@
       catch { /* The position is still available on this page. */ }
     }
 
+    function stopGlide() {
+      if (glideFrame === undefined) return;
+      cancelAnimationFrame(glideFrame);
+      glideFrame = undefined;
+      save();
+    }
+
+    function glideFromRelease(samples, releasedAt) {
+      const first = samples[0];
+      const last = samples.at(-1);
+      const dx = last.x - first.x;
+      const dy = last.y - first.y;
+      const distance = Math.hypot(dx, dy);
+      // Include time spent slowing down before release in the speed estimate.
+      const speed = distance / Math.max(12, releasedAt - first.time);
+      if (!position || releasedAt - last.time > 65 || distance < 16 || speed < .7 ||
+          window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
+
+      const launchSpeed = Math.min(2.4, speed);
+      const duration = 300 + 110 * launchSpeed;
+      // The cubic ease-out starts at launchSpeed and comes to rest at the end.
+      const travel = launchSpeed * duration / 3;
+      const { left, top } = dock.getBoundingClientRect();
+      const started = performance.now();
+      function glide(now) {
+        if (!dock.offsetWidth) {
+          stopGlide();
+          return;
+        }
+        const progress = Math.max(0, Math.min(1, (now - started) / duration));
+        const offset = travel * (1 - (1 - progress) ** 3);
+        const previous = position;
+        moveTo(left + offset * dx / distance, top + offset * dy / distance);
+        if (progress === 1 || (progress > 0 && position.x === previous.x && position.y === previous.y)) stopGlide();
+        else glideFrame = requestAnimationFrame(glide);
+      }
+      glideFrame = requestAnimationFrame(glide);
+      return true;
+    }
+
     function restorePosition() {
       try {
         const saved = JSON.parse(localStorage.getItem(storageKey));
@@ -159,6 +204,7 @@
 
     dock.addEventListener('pointerdown', event => {
       if (!event.isPrimary || event.button !== 0 || gesture) return;
+      stopGlide();
       cancelAnimationFrame(pendingTap);
       handledTap = undefined;
       suppressPointerClick = false;
@@ -192,16 +238,27 @@
         dock.setPointerCapture(event.pointerId);
         if (!scroll) dock.dataset.dragging = '';
       }
-      if (gesture.action === 'scroll') panelBody.scrollTop = gesture.scrollTop - dy * gesture.scrollScale;
-      else moveTo(gesture.left + dx, gesture.top + dy);
+      if (gesture.action === 'scroll') {
+        panelBody.scrollTop = gesture.scrollTop - dy * gesture.scrollScale;
+        return;
+      }
+
+      const { clientX: x, clientY: y, timeStamp: time } = event;
+      const samples = gesture.samples ??= [{ x: gesture.x, y: gesture.y, time: gesture.started }];
+      const last = samples.at(-1);
+      if (x !== last.x || y !== last.y) {
+        while (samples.length && time - samples[0].time > flickSampleWindow) samples.shift();
+        samples.push({ x, y, time });
+      }
+      moveTo(gesture.left + dx, gesture.top + dy);
     }, { passive: true });
 
     function finishGesture(event) {
       if (gesture?.id !== event.pointerId) return;
-      const { action, control, touchToggle, dragDistance, x, y } = gesture;
+      const { action, control, touchToggle, dragDistance, x, y, samples } = gesture;
       gesture = undefined;
       delete dock.dataset.dragging;
-      if (action === 'drag') save();
+      if (action === 'drag' && (event.type !== 'pointerup' || !glideFromRelease(samples, event.timeStamp))) save();
       if (action || !control || event.type !== 'pointerup') return;
       if (Math.hypot(event.clientX - x, event.clientY - y) >= dragDistance) {
         if (touchToggle) suppressPointerClick = true;
@@ -233,6 +290,7 @@
       const step = nudge[event.key];
       if (!step || (event.target !== trigger && event.target !== panelToggle)) return;
       event.preventDefault();
+      stopGlide();
       const rect = dock.getBoundingClientRect();
       moveTo(rect.left + step[0], rect.top + step[1]);
       save();
@@ -240,6 +298,7 @@
 
     new ResizeObserver(place).observe(dock);
     window.addEventListener('resize', place);
+    window.addEventListener('pagehide', stopGlide);
     window.addEventListener('pageshow', event => { if (event.persisted) restorePosition(); });
     viewport?.addEventListener('resize', place);
     viewport?.addEventListener('scroll', place);
