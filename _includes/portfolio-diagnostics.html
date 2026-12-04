@@ -4,7 +4,9 @@
     const enabledKey = 'portfolio-diagnostics-enabled-v1';
     const reportKey = 'portfolio-diagnostics-pages-v1';
     const positionKey = 'portfolio-diagnostics-position-v1';
-    let enabled = flag === '1';
+    const expandOnLoad = flag === 'open';
+    const requested = flag === '1' || expandOnLoad;
+    let enabled = requested;
     try {
       if (flag === '0') {
         sessionStorage.removeItem(enabledKey);
@@ -13,7 +15,7 @@
         return;
       }
       enabled ||= sessionStorage.getItem(enabledKey) === '1';
-      if (flag === '1') sessionStorage.setItem(enabledKey, '1');
+      if (requested) sessionStorage.setItem(enabledKey, '1');
     } catch {}
     if (!enabled) return;
     const pending = [];
@@ -38,7 +40,7 @@
     }
 
     const diagnostics = window.PortfolioDiagnostics = {
-      pending, observer, enabledKey, reportKey, positionKey, loadingLibraries, section: {{ include.section | jsonify }},
+      pending, observer, enabledKey, reportKey, positionKey, loadingLibraries, expandOnLoad, section: {{ include.section | jsonify }},
       style: {{ '/assets/portfolio-diagnostics.css?v=4' | relative_url | jsonify }}
     };
     for (const method of ['state', 'event', 'count', 'sample']) {
@@ -66,7 +68,7 @@
       });
     }, { capture: true, signal: observer.signal });
     const script = document.createElement('script');
-    script.src = {{ '/assets/portfolio-diagnostics.js?v=10' | relative_url | jsonify }};
+    script.src = {{ '/assets/portfolio-diagnostics.js?v=11' | relative_url | jsonify }};
     script.addEventListener('error', () => {
       const message = document.createElement('p');
       message.textContent = 'Website diagnostics could not load. Reload to retry.';

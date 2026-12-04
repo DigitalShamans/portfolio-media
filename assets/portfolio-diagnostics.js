@@ -3,7 +3,7 @@
 
   const diagnostics = window.PortfolioDiagnostics;
   if (!diagnostics?.pending) return;
-  const { pending, observer, enabledKey, reportKey, positionKey, section, style } = diagnostics;
+  const { pending, observer, enabledKey, reportKey, positionKey, section, style, expandOnLoad } = diagnostics;
   const signal = observer.signal;
   const labels = {
     'resume-timeline': 'Résumé timeline',
@@ -528,6 +528,7 @@
     document.head.append(stylesheet);
     panel = document.createElement('details');
     panel.className = 'portfolio-diagnostics';
+    panel.open = expandOnLoad;
     panel.innerHTML = '<summary>Diagnostics</summary>' +
       '<div class="portfolio-diagnostics__body">' +
       '<details class="portfolio-diagnostics__website" data-website-diagnostics><summary>Website diagnostics</summary>' +
