@@ -647,6 +647,59 @@ test('the Assistant honours authored online text and intentional clears while re
   assert.equal(unknown.context.note, local.note);
 });
 
+test('the expanded Assistant follows the next gallery artwork and its displayed comparison', () => {
+  const { PortfolioMetadata } = initialize();
+  let scrollTop = 0;
+  let previewTimer;
+  const displayed = [];
+  const items = [0, 1].map(index => ({
+    element: { getBoundingClientRect() { const top = 620 * index - scrollTop; return { top, bottom: top + 600, height: 600 }; } },
+    image: { alt: `Gallery screenshot ${index + 1}` },
+    filenames: index === 0 ? ['First.jpg'] : ['Second.jpg', 'Comparison.jpg'],
+    visibleVariant: 0,
+  }));
+  const elements = items.map(item => item.element);
+  const searchBack = {};
+  const context = runInNewContext([
+    commentaryScript.slice(commentaryScript.indexOf('    function currentImage()'), commentaryScript.indexOf('    function collapse(')),
+    commentaryScript.slice(commentaryScript.indexOf('    function showMatch('), commentaryScript.indexOf('    function revealMatch(')),
+    '({ showMatch, schedulePreview })',
+  ].join('\n'), {
+    mode: 'questions', staticPage: false, shownArtwork: undefined, galleryMatch: undefined, metadata: PortfolioMetadata,
+    document: { documentElement: { clientHeight: 600 }, querySelector: () => null },
+    items, visible: new Set(elements), itemIndex: new Map(elements.map((element, index) => [element, index])),
+    rendered: { entries: [{ artworkIds: ['first'] }, { artworkIds: ['second', 'comparison'] }] },
+    catalogue: { first: { title: 'Vault', description: 'First description' },
+      second: { title: 'Atrium', description: 'Second description' }, comparison: { caption: 'Comparison caption' } },
+    activeProject: { label: 'Gallery', note: 'Gallery notes' }, notesById: new Map(), notesByFilename: new Map(),
+    searchForm: { dataset: { artworks: '/artworks.json' } }, searchInput: {}, searchStatus: {}, searchBack, about: undefined,
+    timer: undefined, setTimeout: callback => { previewTimer = callback; }, clearTimeout: () => { previewTimer = undefined; },
+    showQuestions: (note, _match, moveFocus) => displayed.push({ label: note.label, note: note.note, moveFocus }),
+  });
+  function settlePreview() {
+    context.schedulePreview();
+    assert.equal(typeof previewTimer, 'function');
+    previewTimer();
+  }
+
+  context.showMatch({ entry: { reference: 'first', title: 'Vault' }, context: { label: 'Vault', note: 'Search result notes' } },
+    'vault', true, false);
+  settlePreview();
+  assert.deepEqual(displayed, [{ label: 'Vault', note: 'Search result notes', moveFocus: true }]);
+  assert.equal(searchBack.hidden, false);
+
+  scrollTop = 620;
+  settlePreview();
+  assert.deepEqual(displayed.at(-1), { label: 'Atrium', note: 'Second description', moveFocus: false });
+  assert.equal(searchBack.hidden, true);
+  settlePreview();
+  assert.equal(displayed.length, 2);
+
+  items[1].visibleVariant = 1;
+  settlePreview();
+  assert.deepEqual(displayed.at(-1), { label: 'Gallery screenshot 2, view 2', note: 'Comparison caption', moveFocus: false });
+});
+
 test('a transient catalogue failure rebuilds the Assistant index and retries only once per revision', async () => {
   const artworkUrl = '/artworks.json?v=recovery';
   const topicUrl = '/assets/gallery-commentary-topics.json?v=topics';
