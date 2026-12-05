@@ -348,7 +348,7 @@ test('a gallery crossing lands on the moving artwork and follows it until a drag
   const artwork = {
     getBoundingClientRect: () => ({ left: 30, right: 382, top: artworkTop, bottom: artworkTop + 300, height: 300 }),
   };
-  const crossing = assistant.placement.crossGallery(true, [artwork]);
+  const crossing = assistant.placement.crossGallery(true, () => [artwork]);
   assistant.draw(120);
   artworkTop -= 70;
   assistant.draw(900);
@@ -361,7 +361,7 @@ test('a gallery crossing lands on the moving artwork and follows it until a drag
   assert.equal(assistant.styles.get('--commentary-top'), '240px');
   artworkTop -= 500;
   assistant.placement.followArtwork();
-  assert.equal(assistant.styles.get('--commentary-top'), '12px');
+  assert.equal(assistant.styles.get('--commentary-top'), '108px');
 
   const pointer = assistant.begin(assistant.panelToggle);
   pointer('pointermove', -35, 40, 100);
@@ -369,7 +369,45 @@ test('a gallery crossing lands on the moving artwork and follows it until a drag
   artworkTop += 500;
   assistant.placement.followArtwork();
   assert.equal(assistant.styles.get('--commentary-left'), '139px');
-  assert.equal(assistant.styles.get('--commentary-top'), '52px');
+  assert.equal(assistant.styles.get('--commentary-top'), '148px');
+});
+
+test('a gallery crossing can target artwork entering from either scroll direction', async () => {
+  for (const travel of [600, -600]) {
+    const assistant = initialize();
+    let remaining = travel;
+    let scrolled = 0;
+    const art = (top, right) => ({
+      getBoundingClientRect: () => ({ left: 30, right, top: top - scrolled, bottom: top + 300 - scrolled, height: 300 }),
+    });
+    const passing = art(160, 370);
+    const incoming = art(235 + travel, 399);
+    const crossing = assistant.placement.crossGallery(true, () => [passing, incoming], () => remaining);
+
+    assistant.draw(120);
+    scrolled = travel;
+    remaining = 0;
+    assistant.draw(900);
+    assert.equal(await crossing, true);
+    assert.equal(assistant.styles.get('--commentary-left'), '191px');
+    assert.equal(assistant.styles.get('--commentary-top'), '350px');
+  }
+});
+
+test('a level gallery target still produces a vertical arc', async () => {
+  for (const jump of [true, false]) {
+    const assistant = initialize();
+    assistant.placement.placeAt({ x: 0, y: 350 / 800 });
+    const artwork = {
+      getBoundingClientRect: () => ({ left: 30, right: 382, top: 303, bottom: 358, height: 55 }),
+    };
+    const crossing = assistant.placement.crossGallery(jump, () => [artwork]);
+    assistant.draw(jump ? 230 : 560);
+    assert.ok(Math.abs(parseFloat(assistant.styles.get('--commentary-top')) - 350) > 40);
+    assistant.draw(1800);
+    assert.equal(await crossing, true);
+    assert.equal(assistant.styles.get('--commentary-top'), '350px');
+  }
 });
 
 async function completeFlight(assistant, start) {

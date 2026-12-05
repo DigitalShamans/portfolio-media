@@ -128,6 +128,13 @@
       };
     }
 
+    function galleryLandingBand(panel, bounds) {
+      const room = Math.max(0, bounds.height - panel.height - margin * 2);
+      const inset = Math.min(96, room * .15);
+      const upper = bounds.top + margin + inset;
+      return { upper, lower: upper + room - inset * 2 };
+    }
+
     function place() {
       const bounds = viewportBounds();
       const { left, top, width, height } = bounds;
@@ -144,6 +151,10 @@
         x: left + position.x * width,
         y: top + position.y * (position.alignY ? height - rect.height : height),
       });
+      if (galleryAnchor && !galleryFlight) {
+        const { upper, lower } = galleryLandingBand(rect, bounds);
+        point.y = Math.max(upper, Math.min(point.y, lower));
+      }
       const { x, y } = fitDockPoint(point, rect, bounds);
       dock.style.setProperty('--commentary-left', x + 'px');
       dock.style.setProperty('--commentary-top', y + 'px');
@@ -247,45 +258,55 @@
       const bend = Math.sign(vertical) * Math.min(height * .18, Math.abs(vertical) * .48);
       const floor = top + height - Math.max(from.height, to.height) - margin;
       const visibleY = y => Math.max(top + margin, Math.min(y, floor)) - to.top;
+      let launchY = jump ? from.top + vertical * .77 : from.top - bend;
+      let approachY = jump ? to.top + bend : to.top - vertical * .30;
+      if (Math.abs(vertical) < Math.min(100, height * .16)) {
+        // A level target still gets a deliberate arc, toward the side with room.
+        const above = Math.min(from.top, to.top) - top - margin;
+        const below = floor - Math.max(from.top, to.top);
+        const bow = Math.min(132, height * .21, Math.max(above, below)) * (above >= below ? -1 : 1);
+        launchY = from.top + bow;
+        approachY = to.top + bow;
+      }
       // The hop springs vertically. The glide banks away from the destination before turning in.
       const launch = {
         x: (jump ? -.92 : -.42) * horizontal,
-        y: visibleY(jump ? from.top + vertical * .77 : from.top - bend),
+        y: visibleY(launchY),
       };
       const approach = {
         x: (jump ? -.32 : -.06) * horizontal,
-        y: visibleY(jump ? to.top + bend : to.top - vertical * .30),
+        y: visibleY(approachY),
       };
       const { samples } = sampleFlightPath({ x: -horizontal, y: -vertical }, launch, approach);
       const duration = jump ? 340 + 340 * distance / width : 860 + 740 * distance / width;
       return { samples, duration: Math.round(duration) };
     }
 
-    function landingOnArtwork(artworks, right, row, panel, bounds) {
-      const wantedY = fitDockPoint({
-        x: bounds.left,
-        y: bounds.top + (bounds.height - panel.height) * row / 2,
-      }, panel, bounds).y;
+    function landingOnArtwork(artworks, right, row, panel, bounds, lead, preferredY) {
+      const { upper, lower } = galleryLandingBand(panel, bounds);
+      const wantedY = preferredY ?? upper + (lower - upper) * (.14 + row * .36);
       let anchor;
       let distance = Infinity;
       for (const element of artworks) {
         const { top, bottom, height } = element.getBoundingClientRect();
         const inset = Math.min(artworkInset, height / 4);
-        const first = Math.max(bounds.top + margin, top + inset);
-        const last = Math.min(bounds.top + bounds.height - margin, bottom - inset);
-        if (!height || last - first < Math.min(24, height / 4)) continue;
+        const first = Math.max(upper, top + inset - lead);
+        const last = Math.min(lower, bottom - inset - lead);
+        if (!height || first > last) continue;
         const y = Math.max(first, Math.min(wantedY, last));
         if (Math.abs(wantedY - y) >= distance) continue;
         distance = Math.abs(wantedY - y);
-        anchor = { element, right, row, fraction: (y - top) / height };
+        anchor = { element, right, row, fraction: (y + lead - top) / height };
       }
       return anchor;
     }
 
     function watchArtwork(anchor) {
-      if (galleryAnchor) dockResize.unobserve(galleryAnchor.element);
+      if (anchor?.element !== galleryAnchor?.element) {
+        if (galleryAnchor) dockResize.unobserve(galleryAnchor.element);
+        if (anchor) dockResize.observe(anchor.element);
+      }
       galleryAnchor = anchor;
-      if (anchor) dockResize.observe(anchor.element);
     }
 
     function followArtwork() {
@@ -299,21 +320,30 @@
       galleryFlight = undefined;
     }
 
-    function crossGallery(jump, artworks) {
+    function crossGallery(jump, artworks, scrollLead = () => 0) {
       if (flight || galleryFlight || gesture || glideFrame !== undefined || !dock.offsetWidth ||
           document.activeElement === searchInput || !canFly()) return false;
       const bounds = viewportBounds();
       const { left, top, width, height } = bounds;
       const from = dock.getBoundingClientRect();
-      if (width - from.width <= margin * 2 + 1 || height <= 0) return false;
+      if (width - from.width <= margin * 2 + 1 || height - from.height <= margin * 2 + 1) return false;
       const right = galleryAnchor ? !galleryAnchor.right : from.left + from.width / 2 <= left + width / 2;
       const travelY = Math.max(1, height - from.height - margin * 2);
       const row = galleryAnchor?.row ?? Math.max(0, Math.min(2, Math.round(2 * (from.top - top - margin) / travelY)));
       // Reverse vertical travel at the top and bottom, passing through the middle.
       if (row !== 1) galleryVerticalStep = 1 - row;
-      const anchor = landingOnArtwork(artworks, right, row + galleryVerticalStep, from, bounds);
+      const landingRow = row + galleryVerticalStep;
+      let lead = scrollLead(jump ? 500 : 1200);
+      const candidates = artworks();
+      let anchor = landingOnArtwork(candidates, right, landingRow, from, bounds, lead);
+      if (!anchor && lead) {
+        lead = 0;
+        anchor = landingOnArtwork(candidates, right, landingRow, from, bounds, lead);
+      }
       if (!anchor) return false;
-      const landing = fitDockPoint(artworkPoint(anchor, from.width), from, bounds);
+      const landing = artworkPoint(anchor, from.width);
+      landing.y -= lead;
+      landing.x = fitDockPoint(landing, from, bounds).x;
       const distance = Math.hypot(landing.x - from.left, landing.y - from.top);
       if (distance < 1) return false;
       const to = { left: landing.x, top: landing.y, height: from.height };
@@ -321,6 +351,10 @@
       position = { x: Number(right), y: anchor.row / 2, alignY: true };
       watchArtwork(anchor);
       const started = performance.now();
+      let lastTime = started;
+      let lastScroll = window.scrollY ?? 0;
+      let nextTargetCheck = started;
+      const aim = { ...landing };
       return new Promise(resolve => {
         const movement = { point: { x: from.left, y: from.top }, resolve };
         galleryFlight = movement;
@@ -329,8 +363,41 @@
             stopGalleryFlight();
             return;
           }
-          const time = Math.min(1, Math.max(0, (now - started) / duration));
-          if (time === 1) {
+          const elapsed = Math.max(0, now - started);
+          const time = Math.min(1, elapsed / duration);
+          const panel = dock.getBoundingClientRect();
+          const view = viewportBounds();
+          const { upper, lower } = galleryLandingBand(panel, view);
+          const lead = scrollLead(Math.max(0, duration - elapsed));
+          let target = artworkPoint(anchor, panel.width);
+          target.y -= lead;
+          if ((target.y < upper - 2 || target.y > lower + 2) && now >= nextTargetCheck) {
+            nextTargetCheck = now + 90;
+            const replacement = landingOnArtwork(artworks(), right, landingRow, panel, view, lead);
+            if (replacement) {
+              anchor = replacement;
+              watchArtwork(anchor);
+              target = artworkPoint(anchor, panel.width);
+              target.y -= lead;
+            }
+          }
+          target = fitDockPoint(target, panel, view);
+          target.y = Math.max(upper, Math.min(target.y, lower));
+          // Carry the aim with scroll immediately and ease changes of destination.
+          const scroll = window.scrollY ?? 0;
+          const blend = 1 - Math.exp(-(now - lastTime) / 72);
+          aim.y -= scroll - lastScroll;
+          aim.x += (target.x - aim.x) * blend;
+          aim.y += (target.y - aim.y) * blend;
+          aim.y = Math.max(upper, Math.min(aim.y, lower));
+          lastTime = now;
+          lastScroll = scroll;
+          const close = Math.hypot(target.x - aim.x, target.y - aim.y) <= 3;
+          if (time === 1 && (close || elapsed >= duration + 260)) {
+            if (!close) {
+              const nearby = landingOnArtwork(artworks(), right, landingRow, panel, view, 0, aim.y);
+              if (nearby) watchArtwork(nearby);
+            }
             galleryFlight = undefined;
             place();
             resolve(true);
@@ -340,12 +407,10 @@
           const next = samples.findIndex((sample, index) => index > 0 && sample.offset >= progress);
           const [a, b] = [samples[next - 1], samples[next]];
           const t = (progress - a.offset) / (b.offset - a.offset);
-          const panel = dock.getBoundingClientRect();
-          const target = fitDockPoint(artworkPoint(anchor, panel.width), panel, viewportBounds());
-          // Pull the path toward the scrolling artwork as EVE approaches it.
+          // Keep the takeoff arc while blending toward the incoming artwork.
           movement.point = {
-            x: landing.x + a.x + (b.x - a.x) * t + (target.x - landing.x) * progress,
-            y: landing.y + a.y + (b.y - a.y) * t + (target.y - landing.y) * progress,
+            x: landing.x + a.x + (b.x - a.x) * t + (aim.x - landing.x) * progress ** 2,
+            y: landing.y + a.y + (b.y - a.y) * t + (aim.y - landing.y) * progress ** 2,
           };
           place();
           movement.frame = requestAnimationFrame(advance);
@@ -1518,6 +1583,8 @@
     let galleryMatch;
     let lastCrossingArtwork;
     let crossingFrame;
+    let galleryScrollSample;
+    let galleryScrollSpeed = 0;
     let crossingsReady = false;
     let crossingInProgress = false;
     let jumpNext = true;
@@ -1551,6 +1618,35 @@
       return closest;
     }
 
+    function nearbyGalleryArtworks() {
+      const index = currentImage() ?? Math.max(0, (lastCrossingArtwork ?? 1) - 1);
+      const range = crossingInterval * 2;
+      return items.slice(Math.max(0, index - range), index + range + 1).map(item => item.link);
+    }
+
+    function galleryScrollLead(remaining) {
+      if (!galleryScrollSample) return 0;
+      const recency = Math.max(0, 1 - (performance.now() - galleryScrollSample.time) / 140);
+      const limit = document.documentElement.clientHeight * 1.6;
+      const distance = galleryScrollSpeed * Math.min(520, remaining * .72) * recency;
+      return Math.max(-limit, Math.min(distance, limit));
+    }
+
+    function trackGalleryScroll() {
+      const time = performance.now();
+      const top = window.scrollY;
+      if (galleryScrollSample) {
+        const elapsed = time - galleryScrollSample.time;
+        const distance = top - galleryScrollSample.top;
+        const continuous = elapsed > 0 && elapsed < 140 && Math.abs(distance) < document.documentElement.clientHeight;
+        const speed = continuous ? distance / elapsed : 0;
+        galleryScrollSpeed = Math.sign(speed) === Math.sign(galleryScrollSpeed)
+          ? galleryScrollSpeed * .4 + speed * .6 : speed;
+      }
+      galleryScrollSample = { top, time };
+      scheduleGalleryCrossing();
+    }
+
     function scheduleGalleryCrossing() {
       if (!crossingsReady || crossingInProgress || crossingFrame !== undefined) return;
       crossingFrame = requestAnimationFrame(() => {
@@ -1568,8 +1664,7 @@
         const steps = Math.trunc((artwork - lastCrossingArtwork) / crossingInterval);
         if (!steps) return;
         lastCrossingArtwork += steps * crossingInterval;
-        const artworks = Array.from(visible, element => items[itemIndex.get(element)].link);
-        const crossing = crossGallery(jumpNext, artworks);
+        const crossing = crossGallery(jumpNext, nearbyGalleryArtworks, galleryScrollLead);
         if (!crossing) return;
         jumpNext = !jumpNext;
         crossingInProgress = true;
@@ -2047,7 +2142,7 @@
     const initialArtwork = (currentImage(itemIndex.keys()) ?? -1) + 1;
     lastCrossingArtwork = Math.floor(initialArtwork / crossingInterval) * crossingInterval;
     crossingsReady = true;
-    window.addEventListener('scroll', scheduleGalleryCrossing, { passive: true });
+    window.addEventListener('scroll', trackGalleryScroll, { passive: true });
   }
 
   void start();
