@@ -10,6 +10,17 @@
   const eveTransitionType = 'eve-gallery';
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let releaseEveFade;
+  const artworkDeadlineMs = 8000;
+
+  function supportsTypedTransition(viewTransition) {
+    return typeof viewTransition.types?.add === 'function' &&
+      window.CSS?.supports?.('selector(:active-view-transition-type(eve-gallery))') === true;
+  }
+
+  function hasEveTarget(url) {
+    return Boolean(url && eveGalleryPath.test(url.pathname) &&
+      new URLSearchParams(url.hash.slice(1)).get('show-work') === '1');
+  }
 
   function localURL(href) {
     if (!href) return null;
@@ -23,8 +34,7 @@
   }
 
   function isEveArrival(url) {
-    if (!url || !eveGalleryPath.test(url.pathname) ||
-        new URLSearchParams(url.hash.slice(1)).get('show-work') !== '1') return false;
+    if (!hasEveTarget(url)) return false;
     try { return window.sessionStorage.getItem('gallery-commentary:pending-arrival') === url.href; }
     catch { return false; }
   }
@@ -44,7 +54,10 @@
   }
 
   function startEveFade(viewTransition) {
-    if (!viewTransition.types) return;
+    if (!supportsTypedTransition(viewTransition) || !window.navigation?.activation) {
+      viewTransition.skipTransition();
+      return;
+    }
     viewTransition.types.add(eveTransitionType);
     const root = document.documentElement;
     if (root.dataset.eveGalleryArtwork === 'ready') {
@@ -69,10 +82,14 @@
     if (!viewTransition) return;
     const destination = localURL(activation?.entry?.url);
     const movingForward = activation?.navigationType === 'push' && !reducedMotion.matches;
-    if (movingForward && isEveArrival(destination)) {
-      viewTransition.types?.add(eveTransitionType);
+    if (isEveArrival(destination) || hasEveTarget(destination)) {
+      if (movingForward && isEveArrival(destination) && supportsTypedTransition(viewTransition)) {
+        viewTransition.types.add(eveTransitionType);
+      } else viewTransition.skipTransition();
+    } else if (!activation && (portfolioHome || hasEveTarget(localURL(window.location.href)))) {
+      viewTransition.skipTransition();
     } else if (portfolioHome) {
-      if (movingForward && recentGalleryHome(destination) === currentPath) {
+      if (movingForward && supportsTypedTransition(viewTransition) && recentGalleryHome(destination) === currentPath) {
         viewTransition.types?.add(transitionType);
       } else {
         viewTransition.skipTransition();
@@ -85,11 +102,11 @@
     if (eveArrival && isNewVisit()) {
       if (reducedMotion.matches) viewTransition.skipTransition();
       else startEveFade(viewTransition);
-    } else if (portfolioHome) {
+    } else if (portfolioHome || hasEveTarget(localURL(window.location.href))) {
       viewTransition.skipTransition();
     } else if (fromPortfolio()) {
-      if (reducedMotion.matches) viewTransition.skipTransition();
-      else viewTransition.types?.add(transitionType);
+      if (reducedMotion.matches || !supportsTypedTransition(viewTransition) || !window.navigation?.activation) viewTransition.skipTransition();
+      else viewTransition.types.add(transitionType);
     }
   });
 
@@ -101,14 +118,25 @@
     // Let Chrome capture a complete gallery shell even when HTML arrives in chunks.
     document.querySelector('link[data-eve-gallery-shell]')?.setAttribute('blocking', 'render');
     root.dataset.eveGalleryArtwork = 'loading';
+    let artworkReleased = false;
+    const revealArtwork = () => {
+      if (artworkReleased) return;
+      artworkReleased = true;
+      window.clearTimeout(artworkDeadline);
+      root.dataset.eveGalleryArtwork = releaseEveFade ? 'visible' : 'ready';
+      releaseEveFade?.();
+    };
+    const artworkDeadline = window.setTimeout(revealArtwork, artworkDeadlineMs);
+    window.addEventListener('pageshow', event => {
+      if (event.persisted) revealArtwork();
+    });
     document.addEventListener('DOMContentLoaded', async () => {
       try {
         const gallery = await window.GalleryViewer?.ready;
         await gallery?.firstReady;
         if (gallery?.arrivalImage?.naturalWidth) await gallery.arrivalImage.decode?.();
       } catch { /* The gallery can still display its fallback or error status. */ }
-      root.dataset.eveGalleryArtwork = releaseEveFade ? 'visible' : 'ready';
-      releaseEveFade?.();
+      revealArtwork();
     }, { once: true });
   }
 
