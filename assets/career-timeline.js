@@ -18,6 +18,8 @@
   const pointer = track.querySelector('[data-career-pointer]');
   const stops = track.querySelector('[data-career-stops]');
   const entries = [...track.querySelectorAll('.career-milestone')];
+  const eve = document.querySelector('.gallery-commentary[data-commentary-page="resume"]');
+  const eveViewport = window.matchMedia('(min-width: 1280px) and (min-height: 640px) and (hover: hover) and (pointer: fine)');
   const revealedOnTouch = new Set();
   const texts = entries.flatMap(entry => [...entry.querySelectorAll('.career-year, .career-copy')]);
   const previews = entries.map(entry => [...entry.querySelectorAll('.career-preview img')]);
@@ -695,6 +697,73 @@
     return { index, fraction, atTop, atBottom };
   }
 
+  function placeEve(detail) {
+    eve?.dispatchEvent(new CustomEvent('career-eve-position', { detail }));
+  }
+
+  function eveTakeoff(width, height) {
+    return { x: width * .04, y: height * .10 };
+  }
+
+  function createEveFlight(points, labels, trackLeft, width, height) {
+    const rebellionIndex = entries.findIndex(entry => entry.id === 'career-2015-rebellion');
+    const trampersIndex = entries.findIndex(entry => entry.id === 'career-2020-super-trumpers');
+    const rebellion = points[rebellionIndex]?.progress;
+    const trampers = points[trampersIndex]?.progress;
+    const last = points.at(-1)?.progress;
+    if (!(rebellion > 0 && trampers > rebellion && last > trampers)) return;
+    const span = trampers - rebellion;
+    const sweep = last - trampers;
+    const margin = 14;
+    let panelWidth, panelHeight, route;
+
+    return progress => {
+      const rect = eve.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      if (panelWidth !== rect.width || panelHeight !== rect.height) {
+        ({ width: panelWidth, height: panelHeight } = rect);
+        const right = width - panelWidth - margin;
+        const floor = Math.min(height * .80, height - panelHeight - margin);
+        const clearLeft = index => Math.max(margin, trackLeft + labels[index].left - panelWidth - 24);
+        const bank = Math.min(width * .275, clearLeft(rebellionIndex));
+        const bounce = Math.min(width * .135, clearLeft(trampersIndex));
+        const left = Math.max(margin, Math.min(width * .075, bounce * .57));
+        const takeoff = eveTakeoff(width, height);
+        const pastLastCard = trackLeft + labels.at(-1).right + margin;
+        const roomAtRight = pastLastCard < right - margin;
+        // [Timeline progress, x, y, x velocity, y velocity]. The shared velocities
+        // keep the Bézier segments tangent through the bank and the rebound.
+        route = [
+          [0, takeoff.x, takeoff.y, 0, 0],
+          [rebellion * .40, takeoff.x + (bank - takeoff.x) * .23,
+            height * .23, (bank - takeoff.x) * 3.3, height * .88],
+          [rebellion, bank, height * .33, width * .14, height * .81],
+          [rebellion + span * .48, bank * .86, height * .49, -width * .34, height * .18],
+          [trampers, bounce, height * .45, -(bounce - left) * 16, height * .54],
+          [trampers + sweep * .20, left, height * .61, 0, height * 2.4],
+          [trampers + sweep * (roomAtRight ? .60 : .71), right * .56, floor - 2, right * 3.65, 0],
+          [1, right, floor - Math.min(16, height * .016), 0, 0]
+        ];
+        if (roomAtRight) {
+          route.splice(-1, 0, [trampers + sweep * .96, Math.max(pastLastCard, right * .94),
+            floor - 5, right * .30, -height * .08]);
+        } else {
+          route.splice(-1, 0, [last + (1 - last) * .45, right * .97, floor - 2, right * .65, 0]);
+        }
+      }
+      const end = route.findIndex(([at], index) => index > 0 && progress <= at);
+      const [start, x, y, vx, vy] = route[end - 1];
+      const [finish, nextX, nextY, nextVx, nextVy] = route[end];
+      const duration = finish - start;
+      const t = (progress - start) / duration;
+      const s = 1 - t;
+      const fly = (from, to, outgoing, incoming) => s ** 3 * from +
+        3 * s ** 2 * t * (from + duration * outgoing / 3) +
+        3 * s * t ** 2 * (to - duration * incoming / 3) + t ** 3 * to;
+      placeEve({ x: fly(x, nextX, vx, nextVx), y: fly(y, nextY, vy, nextVy) });
+    };
+  }
+
   function rebuild() {
     const width = track.clientWidth;
     const narrow = width < 720;
@@ -707,13 +776,16 @@
     if (!width || !viewport) return;
     const scale = parseFloat(getComputedStyle(track).getPropertyValue('--career-layout-scale')) || 1;
     const viewportWidth = document.documentElement.clientWidth;
+    const guideEve = Boolean(eve && eveViewport.matches && !narrow && canAnimate && !reducedMotion.matches);
     // A native scroll area keeps touch gestures off the document viewport,
     // where Chrome moves its address bar and the entire pinned timeline.
     const useLocalScroll = Boolean(mobileScroller && narrow && canAnimate && touchDevice.matches && !reducedMotion.matches);
     const portraitOpening = useLocalScroll && touchLayout.matches && portrait.matches;
-    const nextSignature = [width, viewport, largeViewport, scale, reducedMotion.matches, touchDevice.matches, desktop ? viewportWidth : 0, canAnimate, portraitOpening].join(':');
+    const nextSignature = [width, viewport, largeViewport, scale, reducedMotion.matches, touchDevice.matches, desktop ? viewportWidth : 0, canAnimate, portraitOpening, guideEve].join(':');
     if (nextSignature === signature) return;
     signature = nextSignature;
+    eve?.toggleAttribute('data-resume-flight', guideEve);
+    if (!guideEve) placeEve(null);
     reset();
     setMobileEnding(false);
     // Fit more of the timeline in the touch viewport at the same scroll speed.
@@ -889,12 +961,14 @@
       anchor: cameraAnchor, length: metrics.length, lastStopAt, mobileStops, followY, minimumY, sceneScale,
       keepRevealed: useLocalScroll, portraitRelease
     };
+    const flyEve = guideEve ? createEveFlight(points, labels, trackLeft, viewportWidth, viewport) : null;
     animation = gsap.timeline({
       paused: true,
       defaults: { ease: 'none' },
       onUpdate: () => {
         updateScrollCamera();
         updateMilestoneReveals();
+        flyEve?.(animation.progress());
         diagnostics?.sample('resume-timeline', animation?.progress());
       }
     });
@@ -1006,6 +1080,7 @@
     scrollTween.progress(scrollTween.scrollTrigger.progress);
     updateScrollCamera();
     updateMilestoneReveals();
+    flyEve?.(animation.progress());
     diagnostics?.state('resume-timeline', 'GSAP ScrollTrigger',
       (narrow ? 'Narrow' : 'Wide') + ' timeline · ' + (useLocalScroll ? 'local' : 'window') + ' scroller',
       { scrollDistance, touchScrollFactor, triggerCreated: Boolean(scrollTween.scrollTrigger) });
@@ -1037,6 +1112,11 @@
   // This script runs first. Draw the curve before the deferred GSAP files
   // finish, then add the motion once those files have executed.
   function initializeTimeline() {
+    // Establish the takeoff position while the timeline waits for its fonts.
+    if (eve && eveViewport.matches && !reducedMotion.matches && scrollTop() <= 1) {
+      eve.setAttribute('data-resume-flight', '');
+      placeEve(eveTakeoff(document.documentElement.clientWidth, window.innerHeight));
+    }
     function start() {
       if (initialized) return;
       initialized = true;
@@ -1070,6 +1150,7 @@
   window.addEventListener('scroll', updateScrollCamera, { passive: true });
   mobileScroller?.addEventListener('scroll', updateScrollCamera, { passive: true });
   reducedMotion.addEventListener('change', scheduleRebuild);
+  eveViewport.addEventListener('change', scheduleRebuild);
   touchDevice.addEventListener('change', scheduleRebuild);
   touchLayout.addEventListener('change', scheduleRebuild);
   portrait.addEventListener('change', scheduleRebuild);

@@ -98,6 +98,9 @@
     let pendingTap;
     let handledTap;
     let suppressPointerClick = false;
+    let resumeFlightActive = false;
+    let resumeFlightReleased = false;
+    let resumeFlightRevision = 0;
 
     function viewportBounds() {
       const { clientWidth, clientHeight } = document.documentElement;
@@ -135,7 +138,8 @@
       position = place() ?? position;
     }
 
-    function placeAt(next) {
+    function placeAt(next, restoreHistory = false) {
+      if (restoreHistory) resumeFlightReleased = true;
       stopGlide();
       flight?.animation.cancel();
       position = next;
@@ -312,6 +316,26 @@
       place();
     }
 
+    if (dock.dataset.commentaryPage === 'resume') {
+      dock.addEventListener('career-eve-position', ({ detail }) => {
+        if (resumeFlightReleased) return;
+        if (!detail) {
+          if (resumeFlightActive) {
+            resumeFlightActive = false;
+            placeAt(null);
+            restorePosition();
+          }
+        } else if (!gesture && dock.offsetWidth) {
+          if (!resumeFlightActive) resumeFlightRevision = manualPlacement()?.revision ?? 0;
+          resumeFlightActive = true;
+          moveTo(detail.x, detail.y);
+        }
+      });
+      dock.addEventListener('focusin', event => {
+        if (panelBody.contains(event.target) || searchForm.contains(event.target)) resumeFlightReleased = true;
+      });
+    }
+
     dock.addEventListener('pointerdown', event => {
       if (!event.isPrimary || event.button !== 0 || gesture) return;
       stopGlide();
@@ -346,7 +370,10 @@
         gesture.action = scroll ? 'scroll' : 'drag';
         suppressPointerClick = true;
         dock.setPointerCapture(event.pointerId);
-        if (!scroll) dock.dataset.dragging = '';
+        if (!scroll) {
+          dock.dataset.dragging = '';
+          resumeFlightReleased = true;
+        }
       }
       if (gesture.action === 'scroll') {
         panelBody.scrollTop = gesture.scrollTop - dy * gesture.scrollScale;
@@ -400,6 +427,7 @@
       const step = nudge[event.key];
       if (!step || (event.target !== trigger && event.target !== panelToggle)) return;
       event.preventDefault();
+      resumeFlightReleased = true;
       stopGlide();
       const rect = dock.getBoundingClientRect();
       moveTo(rect.left + step[0], rect.top + step[1]);
@@ -409,7 +437,14 @@
     new ResizeObserver(place).observe(dock);
     window.addEventListener('resize', place);
     window.addEventListener('pagehide', stopGlide);
-    window.addEventListener('pageshow', event => { if (event.persisted) restorePosition(); });
+    window.addEventListener('pageshow', event => {
+      if (!event.persisted) return;
+      if (resumeFlightActive) {
+        if (!(manualPlacement()?.revision > resumeFlightRevision)) return;
+        resumeFlightReleased = true;
+      }
+      restorePosition();
+    });
     viewport?.addEventListener('resize', place);
     viewport?.addEventListener('scroll', place);
     restorePosition();
@@ -1681,7 +1716,7 @@
       if (!entry || visitState() === 'dismissed') return false;
       searchRequest++;
       const position = historyDockPosition(entry);
-      if (position !== undefined) placeDockAt(position);
+      if (position !== undefined) placeDockAt(position, true);
       // Revisit a previous search match with its selected comparison, if any.
       if (openMatchFromUrl(true, entry.top)) return true;
       activeProject = entry.about && about ? about : project;
