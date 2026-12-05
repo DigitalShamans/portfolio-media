@@ -727,7 +727,7 @@ test('the expanded Assistant follows the next gallery artwork and its displayed 
   const elements = items.map(item => item.element);
   const searchBack = {};
   const context = runInNewContext([
-    commentaryScript.slice(commentaryScript.indexOf('    function currentImage()'), commentaryScript.indexOf('    function collapse(')),
+    commentaryScript.slice(commentaryScript.indexOf('    function currentImage('), commentaryScript.indexOf('    function collapse(')),
     commentaryScript.slice(commentaryScript.indexOf('    function showMatch('), commentaryScript.indexOf('    function revealMatch(')),
     '({ showMatch, schedulePreview })',
   ].join('\n'), {
@@ -780,7 +780,7 @@ test('a transient catalogue failure rebuilds the Assistant index and retries onl
     return response(pathname === '/galleries/example/gallery.json' ? album : { studio: [topic], personal: [] });
   });
   const loadSearchIndex = runInNewContext([
-    commentaryScript.slice(commentaryScript.indexOf('    async function loadArtworks()'), commentaryScript.indexOf('    function currentImage()')),
+    commentaryScript.slice(commentaryScript.indexOf('    async function loadArtworks()'), commentaryScript.indexOf('    function currentImage(')),
     commentaryScript.slice(commentaryScript.indexOf('    async function loadSearchIndex()'), commentaryScript.indexOf('    function showMatch(')),
     'loadSearchIndex',
   ].join('\n'), {
