@@ -8,8 +8,9 @@
 }
 
 .portfolio-heading {
+  --portfolio-heading-size: clamp(1.45rem, 2.7vw, 2.15rem);
   margin: 0;
-  font-size: clamp(1.45rem, 2.7vw, 2.15rem);
+  font-size: var(--portfolio-heading-size);
   line-height: 1.1;
   letter-spacing: -.035em;
 }
@@ -175,6 +176,8 @@
 }
 
 @media (hover: none) and (pointer: coarse) {
+  .portfolio-home .portfolio-heading { font-size: calc(var(--portfolio-heading-size) - 4px); }
+
   .portfolio-home .recent-gallery__locked { font-size: .75rem; }
 
   .portfolio-home .portfolio-footer,
