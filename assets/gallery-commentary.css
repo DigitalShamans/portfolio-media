@@ -357,7 +357,10 @@ body:has(dialog[open]) .gallery-commentary {
 }
 
 @media (pointer: coarse) {
-  .gallery-commentary { scale: .8; }
+  .gallery-commentary {
+    --commentary-touch-scale: .8;
+    scale: var(--commentary-touch-scale);
+  }
   .gallery-commentary__search button > span {
     position: relative;
     inset-block-start: 1px;
@@ -653,6 +656,29 @@ body:has(dialog[open]) .gallery-commentary {
   .gallery-commentary__actions button {
     min-block-size: 34px;
     padding-block: .2rem;
+  }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  /* Compensate for the touch scale so studio EVE text renders at 12px or 14px. */
+  .gallery-commentary[data-voice="studio"] {
+    font-size: calc(.75rem / var(--commentary-touch-scale));
+  }
+
+  .gallery-commentary[data-voice="studio"] :is(
+    .gallery-commentary__launcher .gallery-commentary__trigger,
+    .gallery-commentary__subject,
+    .gallery-commentary__dismiss,
+    .gallery-commentary__restart,
+    .gallery-commentary__search-back
+  ) { font-size: inherit; }
+
+  .gallery-commentary[data-voice="studio"] .gallery-commentary__greeting {
+    font-size: calc(.875rem / var(--commentary-touch-scale));
+  }
+
+  body:has(> .site-header .site-brand--studio) .gallery-commentary-restore {
+    font-size: .875rem;
   }
 }
 
