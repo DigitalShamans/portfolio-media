@@ -55,6 +55,12 @@
         </form>
       </div>
       <p class="gallery-commentary__search-status" role="status"></p>
+      <div class="gallery-commentary__filters" role="group" aria-label="Filter portfolio"
+        data-dialogue="{{ site.data.eve_filter_dialogue | jsonify | escape }}" hidden>
+        <button type="button" data-eve-filter="style">{{ site.data.eve_filter_dialogue.style.label | escape }}</button>
+        <button type="button" data-eve-filter="platform">{{ site.data.eve_filter_dialogue.platform.label | escape }}</button>
+        <button type="button" data-eve-remove-filters hidden>Show all work</button>
+      </div>
       {% if opening and opening.title == nil %}{{ invitation }}{% endif %}
       <div class="gallery-commentary__body">
         <div class="gallery-commentary__subject-row">

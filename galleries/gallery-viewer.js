@@ -1584,13 +1584,16 @@ function createShot(entry, index, firstImage, avifSupported) {
 
 async function loadGallery() {
   const fallback = gallery.querySelector('[data-gallery-fallback]');
+  const filters = window.PortfolioFilters;
+  if (fallback && filters?.active) fallback.hidden = true;
   galleryStatus.textContent = 'Loading gallery…';
   galleryStatus.hidden = false;
   try {
     const avifSupported = !galleryAccess && (responsiveImages || imageResolution === '1440p') &&
       Object.values(galleryAssetVersions.images ?? {}).some(files => files.avif) && await canDecodeAvif();
     let firstImage;
-    if (fallback) {
+    if (fallback && !filters?.active) {
+      fallback.hidden = false;
       const placeholder = fallback.querySelector('template');
       const image = placeholder?.content.firstElementChild.cloneNode() ?? fallback.querySelector('img');
       const picture = fallback.querySelector('picture');
@@ -1613,20 +1616,25 @@ async function loadGallery() {
     if (!response.ok) throw new Error('Gallery order unavailable.');
     const excluded = new Set(JSON.parse(gallery.dataset.galleryExclude || '[]'));
     const manifest = GalleryData.parseDocument(await response.text());
-    const entries = manifest.entries.filter(entry => !excluded.has(entry.image));
+    const allEntries = manifest.entries.filter(entry => !excluded.has(entry.image));
+    if (filters?.pending) await filters.ready;
+    const entries = filters?.filterEntries(allEntries) ?? allEntries;
     const restoreFocus = fallback && document.activeElement === fallback;
     shots.push(...entries.map((entry, index) => createShot(entry, index, firstImage, avifSupported)));
     gallery.replaceChildren(...shots.map(shot => shot.element));
-    const position = readGalleryPosition();
+    const savedPosition = readGalleryPosition();
+    const position = !filters?.active || (savedPosition?.filename &&
+      entries.some(entry => GalleryData.images(entry).includes(savedPosition.filename))) ? savedPosition : undefined;
     const restoredShot = restoreGalleryPosition(position);
     const updatePosition = trackGalleryPosition();
     loadVisibleShotsFirst(updatePosition);
-    const embedsReady = gallery.dataset.galleryEmbeds && typeof GalleryEmbeds !== 'undefined'
+    const embedsReady = (!filters || filters.matchesGalleryMedia()) && gallery.dataset.galleryEmbeds && typeof GalleryEmbeds !== 'undefined'
       ? GalleryEmbeds.mount(gallery, entries, shots.map(shot => shot.element),
         galleryAssetUrl(gallery.dataset.galleryEmbeds), galleryAssetUrl)
       : undefined;
-    if (restoreFocus) shots[0].link.focus({ preventScroll: true });
-    galleryStatus.hidden = true;
+    if (restoreFocus) shots[0]?.link.focus({ preventScroll: true });
+    galleryStatus.hidden = entries.length > 0;
+    if (!entries.length) galleryStatus.textContent = 'This gallery has no artworks with the selected filters.';
 
     const arrivalShot = restoredShot ?? shots[0];
     const arrivalReady = (restoredShot || window.__galleryDesktopEdgeArrived) && arrivalShot
@@ -1634,6 +1642,7 @@ async function loadGallery() {
     return {
       entries,
       metadata: manifest.metadata,
+      fullDocument: entries === allEntries ? undefined : { entries: allEntries, metadata: manifest.metadata },
       items: shots.map(shot => ({
         element: shot.element, link: shot.link, image: shot.image, filenames: shot.filenames,
         get visibleVariant() { return shot.comparison?.visibleVariant ?? 0; }

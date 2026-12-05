@@ -384,7 +384,7 @@ test('GO opens a curated gallery for a miss and preserves searches with supporti
       commentaryScript.slice(commentaryScript.indexOf('  const searchStopWords'), commentaryScript.indexOf('  function loadTopics')),
       commentaryScript.slice(commentaryScript.indexOf("    searchForm.addEventListener('submit'"), commentaryScript.indexOf("    searchInput.addEventListener('input'")),
     ].join('\n'), {
-      searchInput, searchStatus, searchRequest: 0, URL, URLSearchParams, isCurrent: () => false,
+      searchInput, searchStatus, searchRequest: 0, filters: undefined, URL, URLSearchParams, isCurrent: () => false,
       location, staticPage: true, topLeft, captureHistorySource: () => source, dockPosition: () => topLeft,
       flyDockTo: destination => { assert.equal(destination, topLeft); flights++; return flight; },
       pushHistoryLocation: (href, destination, originState) => samePageJumps.push({ href, destination, originState }),
@@ -731,7 +731,8 @@ test('the expanded Assistant follows the next gallery artwork and its displayed 
     commentaryScript.slice(commentaryScript.indexOf('    function showMatch('), commentaryScript.indexOf('    function revealMatch(')),
     '({ showMatch, schedulePreview })',
   ].join('\n'), {
-    mode: 'questions', staticPage: false, shownArtwork: undefined, galleryMatch: undefined, metadata: PortfolioMetadata,
+    mode: 'questions', staticPage: false, shownArtwork: undefined, galleryMatch: undefined, conversation: undefined,
+    metadata: PortfolioMetadata,
     document: { documentElement: { clientHeight: 600 }, querySelector: () => null },
     items, visible: new Set(elements), itemIndex: new Map(elements.map((element, index) => [element, index])),
     rendered: { entries: [{ artworkIds: ['first'] }, { artworkIds: ['second', 'comparison'] }] },

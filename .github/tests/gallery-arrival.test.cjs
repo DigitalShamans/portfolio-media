@@ -577,7 +577,8 @@ test('personal Vegetation excludes the configured images regardless of studio or
   assert.ok(start >= 0 && end > start);
   const run = dataset => vm.runInNewContext(
     '(async () => {' + viewer.slice(start, end) + 'return JSON.stringify(entries);})()',
-    { gallery: { dataset }, GalleryData: { parseDocument: () => ({ entries: original }) }, response: { text: async () => manifest } }
+    { filters: undefined, gallery: { dataset }, GalleryData: { parseDocument: () => ({ entries: original }) },
+      response: { text: async () => manifest } }
   );
   assert.deepEqual(JSON.parse(await run({ galleryExclude: JSON.stringify(excluded) })),
     original.filter(entry => !excluded.includes(entry.image)));

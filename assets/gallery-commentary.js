@@ -1026,7 +1026,7 @@
     const turn = turns.get(history.at(-1));
     const canGoBack = history.length > 1;
     note.textContent = turn.reply ?? opening;
-    const choices = (turn.choices ?? []).filter(choice => turns.has(choice.to)).map(({ label, to }) => {
+    const choices = (turn.choices ?? []).filter(choice => choice.action || turns.has(choice.to)).map(({ label, to, action, selected }) => {
       const row = document.createElement('div');
       row.className = 'gallery-commentary__dialogue-row';
       if (canGoBack) row.append(makeDialogueBack());
@@ -1034,7 +1034,9 @@
       button.type = 'button';
       button.className = 'gallery-commentary__choice';
       button.textContent = label;
+      if (typeof selected === 'boolean') button.setAttribute('aria-pressed', String(selected));
       button.addEventListener('click', () => {
+        if (action) { action(button); return; }
         history.push(to);
         showTurn();
       });
@@ -1044,7 +1046,7 @@
     if (!choices.length && canGoBack) note.prepend(makeDialogueBack());
     questions.replaceChildren(...choices);
     questions.hidden = choices.length === 0;
-    restart.hidden = history.length < 3;
+    if (restart) restart.hidden = history.length < 3;
     panelBody.scrollTop = 0;
     placeDock();
     if (moveFocus) note.focus({ preventScroll: true });
@@ -1065,6 +1067,7 @@
       questions.setAttribute('aria-label', 'Dialogue choices');
       showTurn(false);
     } else {
+      conversation = undefined;
       panelBody.scrollTop = 0;
       const answer = showQuestionList(match?.replies ?? prompts, match?.reply);
       if (answer) focusTarget = answer;
@@ -1609,6 +1612,7 @@
 
   async function start() {
     const galleryReady = staticPage ? undefined : window.GalleryViewer?.ready;
+    const filters = globalThis.window?.PortfolioFilters;
     let searchIndex;
     let catalogue;
     let rendered;
@@ -1745,7 +1749,7 @@
     }
 
     function followsGallery() {
-      return !staticPage && (mode === 'preview' || mode === 'questions');
+      return !staticPage && (mode === 'preview' || (mode === 'questions' && !conversation?.filter));
     }
 
     function updatePreview() {
@@ -1801,6 +1805,7 @@
     }
 
     function openCurrent(context, moveFocus = true) {
+      if (conversation?.filter) conversation = undefined;
       searchRequest++;
       searchInput.value = '';
       searchStatus.textContent = '';
@@ -1814,6 +1819,55 @@
       } else {
         showQuestions(context ?? commentaryFor(shownArtwork), undefined, moveFocus);
       }
+    }
+
+    const filterControls = panel.querySelector('.gallery-commentary__filters');
+    if (filters && filterControls) {
+      const branches = JSON.parse(filterControls.dataset.dialogue);
+      const clear = filterControls.querySelector('[data-eve-remove-filters]');
+      function update() {
+        clear.hidden = !filters.active;
+        const facet = conversation?.filter;
+        if (facet && mode === 'questions') {
+          questions.querySelectorAll('button[aria-pressed]').forEach((button, index) => {
+            button.setAttribute('aria-pressed', String(filters.state[facet] === branches[facet].choices[index].value));
+          });
+        }
+        placeDock();
+      }
+
+      function openFilter(facet) {
+        const branch = branches[facet];
+        if (!branch) return;
+        searchRequest++;
+        searchStatus.textContent = '';
+        searchBack.hidden = true;
+        showNote({ label: branch.label, note: branch.prompt });
+        setMode('questions');
+        const choices = branch.choices.map(({ label, value }) => ({
+          label, selected: filters.state[facet] === value,
+          action: async button => {
+            button.disabled = true;
+            if (!await filters.select(facet, value)) searchStatus.textContent = 'Could not apply the filters. Try again.';
+            button.disabled = false;
+          },
+        }));
+        choices.push({ label: 'Back to dialogue', action: () => openCurrent() });
+        conversation = { filter: facet, opening: branch.prompt, history: ['start'], turns: new Map([['start', { choices }]]) };
+        questions.setAttribute('role', 'group');
+        questions.setAttribute('aria-label', 'Dialogue choices');
+        showTurn();
+      }
+
+      for (const button of filterControls.querySelectorAll('[data-eve-filter]')) {
+        button.addEventListener('click', () => openFilter(button.dataset.eveFilter));
+      }
+      clear.addEventListener('click', async () => {
+        if (!await filters.select()) searchStatus.textContent = 'Could not clear the filters. Try again.';
+      });
+      document.addEventListener('portfolio-filterschange', update);
+      filterControls.hidden = false;
+      update();
     }
 
     invitation?.querySelector('button').addEventListener('click', () => {
@@ -1990,20 +2044,25 @@
       let topics;
       try {
         topics = await loadSearchIndex();
+        if (filters?.pending) await filters.ready;
       } catch {
         if (request === searchRequest) searchStatus.textContent = 'Could not load topics. Try again.';
         return;
       }
       if (request !== searchRequest) return;
+      if (filters?.active) topics = topics.filter(filters.matchesTopic);
       const candidates = [...topics];
       for (const topic of [...candidates]) {
         for (const artwork of topic.artworks ?? []) {
-          candidates.push({ ...artwork, url: topic.url, parent: topic.context });
+          const entry = { ...artwork, url: topic.url, parent: topic.context };
+          if (!filters?.active || filters.matchesTopic(entry)) candidates.push(entry);
         }
       }
       const diagnostics = globalThis.window?.PortfolioDiagnostics;
       const result = findTopic(conditions, candidates, isCurrent, Boolean(diagnostics));
-      const fallback = result ? undefined : chooseFallbackGallery(topics, fallbackGalleries, location.pathname);
+      const fallback = result ? undefined : chooseFallbackGallery(topics, fallbackGalleries, location.pathname) ??
+        (filters?.active ? topics.find(topic => topic.manifest && topic.url !== location.pathname) ??
+          topics.find(topic => topic.manifest) : undefined);
       diagnostics?.state('eve-result', 'Last search result', undefined, {
         voice, title: (result?.entry ?? fallback)?.title,
         method: !result ? fallback ? 'Gallery fallback' : 'No result' :
@@ -2011,7 +2070,8 @@
         corrections: result?.corrections && [...result.corrections.values()], sources: result?.sources,
       });
       if (!result && !fallback) {
-        searchStatus.textContent = 'Could not load gallery suggestions. Try again.';
+        searchStatus.textContent = filters?.active ? 'Try another search or show all work.' :
+          'Could not load gallery suggestions. Try again.';
         return;
       }
       const match = result ?? searchTopic(fallback);
