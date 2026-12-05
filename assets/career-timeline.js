@@ -713,7 +713,7 @@
     return { x: width * .04, y: height * .10 };
   }
 
-  function createEveFlight(points, labels, trackLeft, width, height) {
+  function createEveFlight(points, labels, trackLeft, width, height, touch) {
     const rebellionIndex = entries.findIndex(entry => entry.id === 'career-2015-rebellion');
     const trampersIndex = entries.findIndex(entry => entry.id === 'career-2020-super-trumpers');
     const rebellion = points[rebellionIndex]?.progress;
@@ -728,7 +728,7 @@
     const flankAt = rebellion + approachSpan * .62;
     const sweepStart = reboundAt + sweep * .28;
     const escapeAt = reboundAt + (sweepStart - reboundAt) * .53;
-    const cues = new Map([
+    const cues = new Map(touch ? [] : [
       [entries[rebellionIndex], { start: rebellion - Math.min(.042, rebellion * .14), end: rebellion - .009 }],
       [entries[trampersIndex], { start: trampers - span * .55, end: trampers - span * .34 }]
     ]);
@@ -738,7 +738,7 @@
     const margin = 14;
     const takeoff = eveTakeoff(width, height);
     const canvasTop = canvas.getBoundingClientRect().top;
-    const artwork = entries.flatMap((entry, i) => [...entry.querySelectorAll('.career-preview')].map(preview => {
+    const artwork = touch ? [] : entries.flatMap((entry, i) => [...entry.querySelectorAll('.career-preview')].map(preview => {
       const { left, right, bottom } = preview.getBoundingClientRect();
       return { left, right, bottom: bottom - canvasTop, at: points[i].progress };
     }));
@@ -750,8 +750,8 @@
       ...artwork.filter(box => box.at < upperCrossingAt).map(box => artworkBottom(box, box.at) + margin));
     let panelWidth, panelHeight, route;
     const leadDuration = .8;
-    const reboundDuration = .68;
-    const sweepDuration = 2;
+    const reboundDuration = touch ? .45 : .68;
+    const sweepDuration = touch ? 1.15 : 2;
     const sweepTime = leadDuration + reboundDuration;
     const flightDuration = sweepTime + sweepDuration;
     let flightTime = 0;
@@ -764,11 +764,39 @@
     let rejoin;
     let ticking = false;
 
+    function touchLane(rect) {
+      const x = 12;
+      const y = Math.max(12, height - rect.height - 16);
+      return { x, y, travel: Math.max(0, width - rect.width - x * 2),
+        rise: Math.max(0, Math.min(104, height * .12, y - height * .53)) };
+    }
+
+    function touchRoute(rect) {
+      // The pinned timeline keeps the current artwork above this part of the screen.
+      const { x, y, travel, rise } = touchLane(rect);
+      const middleSweep = sweepAt(trampers + sweep * .71);
+      return [
+        [0, x, y, 0, 0],
+        [rebellion * .42, x + travel * .24, y - rise * .44, travel * 1.7, -rise * 3.2],
+        [rebellion, x + travel * .86, y - rise, travel * .18, 0],
+        [bankEnd, x + travel * .74, y - rise * .94, -travel, 0],
+        [reboundAt, x + travel * .47, y - rise * .86, -travel * .85, rise * .40],
+        [escapeAt, x + travel * .12, y - rise * .53, -travel * .12 / (sweepStart - escapeAt), rise * 2],
+        [sweepStart, x, y - rise * .23, 0, rise * .8],
+        [middleSweep, x + travel * .62, y - rise * .05, travel * 3.2, rise * .25],
+        [1, x + travel, y, 0, 0]
+      ];
+    }
+
     function forwardPosition(progress) {
       const rect = eve.getBoundingClientRect();
       if (!rect.width || !rect.height) return null;
       if (panelWidth !== rect.width || panelHeight !== rect.height) {
         ({ width: panelWidth, height: panelHeight } = rect);
+        if (touch) {
+          route = touchRoute(rect);
+          return sample(route, progress);
+        }
         const right = width - panelWidth - margin;
         const floor = Math.min(height * .80, height - panelHeight - margin);
         const lowY = Math.min(height * .625, floor - height * .035);
@@ -841,6 +869,16 @@
     }
 
     function pathHome(from, progress) {
+      if (touch) {
+        const { x, y, rise } = touchLane(from);
+        const upper = Math.min(from.y, y - rise);
+        return [
+          [0, from.x, from.y, 0, 0],
+          [.48, from.x, upper + (from.y - upper) * .10, 0, -(from.y - upper) * .75],
+          [.79, x + (from.x - x) * .24, upper, -(from.x - x) * 1.8, 0],
+          [1, x, y, 0, 0]
+        ];
+      }
       const laneY = Math.min(Math.max(margin, from.y - height * .075), returnHeight);
       const clearance = Math.max(laneY, ...artwork.filter(box => box.at <= progress && box.at >= progress * .74 &&
         box.left < from.right && box.right > from.left)
@@ -889,8 +927,8 @@
       const step = delta / 1000;
       if (returnRoute) {
         const bend = returnRoute[2][0];
-        const riseDuration = .9;
-        const turnDuration = 1.1;
+        const riseDuration = touch ? .55 : .9;
+        const turnDuration = touch ? .65 : 1.1;
         const target = returnTarget <= bend ? riseDuration * returnTarget / bend
           : riseDuration + turnDuration * (returnTarget - bend) / (1 - bend);
         returnTime = Math.min(target, returnTime + step);
@@ -937,7 +975,8 @@
         stop();
         rejoin = null;
         finishing = false;
-        returnFrom = progress;
+        // Native touch scrolling can deliver the whole reversal in one update.
+        returnFrom = touch ? scrollExtreme : progress;
         returnTime = 0;
         returnTarget = 0;
         scrollExtreme = progress;
@@ -991,7 +1030,8 @@
     if (!width || !viewport) return;
     const scale = parseFloat(getComputedStyle(track).getPropertyValue('--career-layout-scale')) || 1;
     const viewportWidth = document.documentElement.clientWidth;
-    const guideEve = Boolean(eve && eveViewport.matches && !narrow && canAnimate && !reducedMotion.matches);
+    const touchFlight = touchLayout.matches;
+    const guideEve = Boolean(eve && canAnimate && !reducedMotion.matches && (touchFlight || (eveViewport.matches && !narrow)));
     // A native scroll area keeps touch gestures off the document viewport,
     // where Chrome moves its address bar and the entire pinned timeline.
     const useLocalScroll = Boolean(mobileScroller && narrow && canAnimate && touchDevice.matches && !reducedMotion.matches);
@@ -1175,7 +1215,7 @@
       anchor: cameraAnchor, length: metrics.length, lastStopAt, mobileStops, followY, minimumY, sceneScale,
       keepRevealed: useLocalScroll, portraitRelease
     };
-    eveFlight = guideEve ? createEveFlight(points, labels, trackLeft, viewportWidth, viewport) : null;
+    eveFlight = guideEve ? createEveFlight(points, labels, trackLeft, viewportWidth, viewport, touchFlight) : null;
     animation = gsap.timeline({
       paused: true,
       defaults: { ease: 'none' },

@@ -61,7 +61,6 @@
   }
 
   const visitKey = 'gallery-commentary:' + voice;
-  const dismissalKey = 'gallery-commentary:hidden';
   const arrivalKey = 'gallery-commentary:pending-arrival';
   const arrivalFlightKey = arrivalKey + ':flight';
   let mode = 'collapsed';
@@ -546,14 +545,13 @@
 
   function visitState() {
     try {
-      return sessionStorage.getItem(dismissalKey) ? 'dismissed' : sessionStorage.getItem(visitKey);
+      sessionStorage.removeItem('gallery-commentary:hidden');
+      return sessionStorage.getItem(visitKey);
     } catch { return undefined; }
   }
 
-  function remember(state) {
+  function rememberVisit() {
     try {
-      if (state === 'dismissed') sessionStorage.setItem(dismissalKey, 'true');
-      else sessionStorage.removeItem(dismissalKey);
       sessionStorage.setItem(visitKey, 'seen');
     } catch { /* The current page still keeps the visitor's choice. */ }
   }
@@ -766,7 +764,7 @@
     if (fullPortfolio && activeProject === project) exploredPortfolio = true;
     showNote(context);
     const prompts = context.questions ?? activeProject.questions ?? [];
-    remember('seen');
+    rememberVisit();
     setMode('questions');
     let focusTarget = match ? note : panelToggle ?? heading;
     if (dialogueEnabled) {
@@ -1441,7 +1439,7 @@
       galleryMatch = undefined;
       shownArtwork = artworkInView();
       if (fullPortfolio && activeProject === project && !exploredPortfolio) {
-        remember('seen');
+        rememberVisit();
         setMode('opening');
         if (moveFocus) panelToggle.focus({ preventScroll: true });
       } else {
@@ -1698,7 +1696,7 @@
     (panelToggle ?? panel.querySelector('.gallery-commentary__close'))?.addEventListener('click', collapse);
     function dismiss() {
       const focusTarget = items[currentImage()]?.link ?? restore;
-      remember('dismissed');
+      rememberVisit();
       setMode('dismissed');
       focusTarget?.focus({ preventScroll: true });
     }
@@ -1718,7 +1716,7 @@
     function restoreHistoryLocation() {
       const entry = historyLocation();
       updateLocationBack();
-      if (!entry || visitState() === 'dismissed') return false;
+      if (!entry || mode === 'dismissed') return false;
       searchRequest++;
       const position = historyDockPosition(entry);
       if (position !== undefined) placeDockAt(position);
@@ -1746,22 +1744,20 @@
     window.addEventListener('popstate', restoreHistoryLocation);
     window.addEventListener('pageshow', event => {
       if (!event.persisted) return;
-      if (visitState() === 'dismissed') setMode('dismissed');
-      else if (restoreHistoryLocation()) return;
-      else if (!openMatchFromUrl(false)) setMode('collapsed');
+      if (mode === 'dismissed') setMode('collapsed');
+      if (!restoreHistoryLocation() && !openMatchFromUrl(false)) setMode('collapsed');
     });
     window.addEventListener('pagehide', () => { searchRequest++; });
     window.addEventListener('hashchange', () => {
       updateLocationBack();
       if (historyLocation()) return;
-      if (visitState() !== 'dismissed' && openMatchFromUrl()) return;
+      if (mode !== 'dismissed' && openMatchFromUrl()) return;
       if (location.hash === '#about-us') selectSection('about');
       else if (['', '#portfolio', '#recent-work'].includes(location.hash)) selectSection('portfolio');
     });
     document.addEventListener('visibilitychange', schedulePreview);
     document.addEventListener('close', schedulePreview, true);
     const sameSite = document.referrer && new URL(document.referrer).origin === location.origin;
-    if (reload && visitState() === 'dismissed') remember('seen');
     const arrivalPosition = staticPage ? undefined : topLeft;
     const arrival = claimHistoryArrival(arrivalPosition);
     if (arrival && arrivalPosition) {
@@ -1769,13 +1765,12 @@
       placeDockAt(arrivalPosition);
     }
     const state = visitState();
-    if (state === 'dismissed') setMode('dismissed');
-    else if (!(navigationType === 'back_forward' && restoreHistoryLocation()) && !openMatchFromUrl()) {
+    if (!(navigationType === 'back_forward' && restoreHistoryLocation()) && !openMatchFromUrl()) {
       if (reload || (navigationType !== 'back_forward' && (!sameSite || !state))) {
         if (staticPage) openCurrent(activeProject, false);
         else {
           showNote(activeProject);
-          remember('seen');
+          rememberVisit();
           setMode('preview');
         }
       } else setMode('collapsed');
