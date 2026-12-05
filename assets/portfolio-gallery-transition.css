@@ -13,8 +13,12 @@
   }
 
   :root:active-view-transition-type(eve-gallery)::view-transition-new(root) {
-    animation: eve-gallery-fade-in 240ms ease-out both !important;
+    animation: eve-gallery-fade-in 360ms ease-in-out both !important;
     mix-blend-mode: normal;
+  }
+
+  :root[data-eve-gallery-fade-waiting]:active-view-transition-type(eve-gallery)::view-transition-new(root) {
+    animation-play-state: paused !important;
   }
 
   /* The fixed layer keeps EVE's moving panel live above the document fade. */
@@ -56,7 +60,7 @@
   }
 
   :root[data-eve-gallery-artwork="ready"] .gallery-content > .gallery {
-    animation: eve-gallery-fade-in 180ms ease-out both;
+    animation: eve-gallery-fade-in 240ms ease-in-out both;
   }
 
   :root:active-view-transition-type(portfolio-gallery) .site-header {

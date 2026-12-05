@@ -9,6 +9,7 @@
   const transitionType = 'portfolio-gallery';
   const eveTransitionType = 'eve-gallery';
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let releaseEveFade;
 
   function localURL(href) {
     if (!href) return null;
@@ -42,6 +43,28 @@
     return Boolean(homePath && isNewVisit() && from?.pathname === homePath);
   }
 
+  function startEveFade(viewTransition) {
+    if (!viewTransition.types) return;
+    viewTransition.types.add(eveTransitionType);
+    const root = document.documentElement;
+    if (root.dataset.eveGalleryArtwork === 'ready') {
+      // The page fade can reveal artwork that is already decoded.
+      root.dataset.eveGalleryArtwork = 'visible';
+    } else if (root.dataset.eveGalleryArtwork === 'loading') {
+      // Give a quick image load one shared reveal, with a bounded wait for slow arrivals.
+      root.dataset.eveGalleryFadeWaiting = '';
+      const release = () => {
+        if (releaseEveFade !== release) return;
+        window.clearTimeout(deadline);
+        delete root.dataset.eveGalleryFadeWaiting;
+        releaseEveFade = undefined;
+      };
+      const deadline = window.setTimeout(release, 160);
+      releaseEveFade = release;
+      viewTransition.finished?.then(release, release);
+    }
+  }
+
   window.addEventListener('pageswap', ({ activation, viewTransition }) => {
     if (!viewTransition) return;
     const destination = localURL(activation?.entry?.url);
@@ -61,7 +84,7 @@
     if (!viewTransition) return;
     if (eveArrival && isNewVisit()) {
       if (reducedMotion.matches) viewTransition.skipTransition();
-      else viewTransition.types?.add(eveTransitionType);
+      else startEveFade(viewTransition);
     } else if (portfolioHome) {
       viewTransition.skipTransition();
     } else if (fromPortfolio()) {
@@ -82,7 +105,8 @@
         await gallery?.firstReady;
         if (gallery?.arrivalImage?.naturalWidth) await gallery.arrivalImage.decode?.();
       } catch { /* The gallery can still display its fallback or error status. */ }
-      root.dataset.eveGalleryArtwork = 'ready';
+      root.dataset.eveGalleryArtwork = releaseEveFade ? 'visible' : 'ready';
+      releaseEveFade?.();
     }, { once: true });
   }
 
