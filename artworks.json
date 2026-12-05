@@ -487,9 +487,8 @@
           "modifiedAt": "2026-12-03T01:28:09Z"
         },
         "platforms": {
-          "source": "record",
-          "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
-          "modifiedAt": "2026-12-03T01:28:09Z"
+          "source": "manual",
+          "modifiedAt": "2026-12-05T11:31:16.1146838+00:00"
         },
         "artStyle": {
           "source": "visual",
@@ -512,17 +511,12 @@
       "project": "Carve Snowboarding",
       "engine": "Unreal Engine 4",
       "platforms": [
-        "Oculus VR"
+        "Meta Quest 2"
       ],
       "artStyle": "Stylised",
       "description": "A colour study compares four lighting and route treatments for an ice cave.",
       "platformEvidence": {
-        "roles": {
-          "Oculus VR": [
-            "release",
-            "work"
-          ]
-        },
+        "roles": {},
         "releaseOrigin": {
           "source": "record",
           "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
@@ -1620,9 +1614,8 @@
           "modifiedAt": "2026-12-03T01:28:09Z"
         },
         "platforms": {
-          "source": "record",
-          "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
-          "modifiedAt": "2026-12-03T01:28:09Z"
+          "source": "manual",
+          "modifiedAt": "2026-12-05T11:31:16.1146838+00:00"
         },
         "artStyle": {
           "source": "visual",
@@ -1644,17 +1637,12 @@
       "project": "Carve Snowboarding",
       "engine": "Unreal Engine 4",
       "platforms": [
-        "Oculus VR"
+        "Meta Quest 2"
       ],
       "artStyle": "Stylised",
       "description": "Concept sheet with three wall-mounted racks for gloves and outerwear and ten door designs labelled A–J.",
       "platformEvidence": {
-        "roles": {
-          "Oculus VR": [
-            "release",
-            "work"
-          ]
-        },
+        "roles": {},
         "releaseOrigin": {
           "source": "record",
           "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
@@ -5191,14 +5179,17 @@
           "modifiedAt": "2026-12-03T01:28:09Z"
         },
         "platforms": {
-          "source": "record",
-          "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
-          "modifiedAt": "2026-12-03T01:28:09Z"
+          "source": "manual",
+          "modifiedAt": "2026-12-05T11:31:16.1146838+00:00"
         },
         "description": {
           "source": "visual",
           "reference": "/galleries/carve-snowboarding-vr-concept-art-design/1440p/digital-shamans-digitalshamans-powder-cabin-concept-05.webp",
           "modifiedAt": "2026-12-03T03:20:59Z"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-05T11:31:16.1146838+00:00"
         }
       },
       "tags": [
@@ -5211,16 +5202,11 @@
       "project": "Carve Snowboarding",
       "engine": "Unreal Engine 4",
       "platforms": [
-        "Oculus VR"
+        "Meta Quest 2"
       ],
       "description": "A line drawing shows a timber cabin room with exposed beams and seating.",
       "platformEvidence": {
-        "roles": {
-          "Oculus VR": [
-            "release",
-            "work"
-          ]
-        },
+        "roles": {},
         "releaseOrigin": {
           "source": "record",
           "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
@@ -5231,7 +5217,8 @@
           "reference": "https://www.artstation.com/artwork/d8Zm23",
           "modifiedAt": "2026-12-03T01:28:09Z"
         }
-      }
+      },
+      "artStyle": "Stylised"
     },
     "15d64517-4751-8892-9943-c467c87b1a33": {
       "media": [
@@ -6308,13 +6295,16 @@
           "modifiedAt": "2026-12-03T01:28:09Z"
         },
         "platforms": {
-          "source": "record",
-          "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
-          "modifiedAt": "2026-12-03T01:28:09Z"
+          "source": "manual",
+          "modifiedAt": "2026-12-05T11:31:16.1146838+00:00"
         },
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-03T16:34:22.1601248+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-05T11:31:16.1146838+00:00"
         }
       },
       "tags": [
@@ -6327,16 +6317,11 @@
       "project": "Carve Snowboarding",
       "engine": "Unreal Engine 4",
       "platforms": [
-        "Oculus VR"
+        "Meta Quest 2"
       ],
       "description": "Three rocking chair designs labelled A, B and C.",
       "platformEvidence": {
-        "roles": {
-          "Oculus VR": [
-            "release",
-            "work"
-          ]
-        },
+        "roles": {},
         "releaseOrigin": {
           "source": "record",
           "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
@@ -6347,7 +6332,8 @@
           "reference": "https://www.artstation.com/artwork/d8Zm23",
           "modifiedAt": "2026-12-03T01:28:09Z"
         }
-      }
+      },
+      "artStyle": "Stylised"
     },
     "19841a40-0b7f-86b3-ac60-221e8b500430": {
       "media": [
@@ -8124,6 +8110,14 @@
         "project": {
           "source": "manual",
           "modifiedAt": "2026-12-05T11:29:48.7759514+00:00"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-05T11:31:16.1146838+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-05T11:31:16.1146838+00:00"
         }
       },
       "tags": [
@@ -8132,7 +8126,14 @@
       ],
       "width": 3840,
       "height": 2160,
-      "project": "Carve Snowboarding"
+      "project": "Carve Snowboarding",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "Meta Quest 2"
+      ],
+      "artStyle": "Stylised"
     },
     "1f5d3a73-fa9e-8896-8171-14f618e5032f": {
       "media": [
@@ -20326,9 +20327,8 @@
           "modifiedAt": "2026-12-03T01:28:09Z"
         },
         "platforms": {
-          "source": "record",
-          "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
-          "modifiedAt": "2026-12-03T01:28:09Z"
+          "source": "manual",
+          "modifiedAt": "2026-12-05T11:31:16.1146838+00:00"
         },
         "artStyle": {
           "source": "visual",
@@ -20354,17 +20354,12 @@
       "project": "Carve Snowboarding",
       "engine": "Unreal Engine 4",
       "platforms": [
-        "Oculus VR"
+        "Meta Quest 2"
       ],
       "artStyle": "Stylised",
       "description": "Six grayscale sketches compare the silhouettes and openings of ice caverns.",
       "platformEvidence": {
-        "roles": {
-          "Oculus VR": [
-            "release",
-            "work"
-          ]
-        },
+        "roles": {},
         "releaseOrigin": {
           "source": "record",
           "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
@@ -21382,14 +21377,17 @@
           "modifiedAt": "2026-12-03T01:28:09Z"
         },
         "platforms": {
-          "source": "record",
-          "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
-          "modifiedAt": "2026-12-03T01:28:09Z"
+          "source": "manual",
+          "modifiedAt": "2026-12-05T11:31:16.1146838+00:00"
         },
         "description": {
           "source": "visual",
           "reference": "/galleries/carve-snowboarding-vr-concept-art-design/1440p/digital-shamans-digitalshamans-powder-cabin-concept-11.webp",
           "modifiedAt": "2026-12-03T03:20:59Z"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-05T11:31:16.1146838+00:00"
         }
       },
       "tags": [
@@ -21402,16 +21400,11 @@
       "project": "Carve Snowboarding",
       "engine": "Unreal Engine 4",
       "platforms": [
-        "Oculus VR"
+        "Meta Quest 2"
       ],
       "description": "A cutaway cabin sketch shows furniture placement and separate furniture elevations.",
       "platformEvidence": {
-        "roles": {
-          "Oculus VR": [
-            "release",
-            "work"
-          ]
-        },
+        "roles": {},
         "releaseOrigin": {
           "source": "record",
           "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
@@ -21422,7 +21415,8 @@
           "reference": "https://www.artstation.com/artwork/d8Zm23",
           "modifiedAt": "2026-12-03T01:28:09Z"
         }
-      }
+      },
+      "artStyle": "Stylised"
     },
     "4ca6aae2-8bbb-828a-bdb6-e70c5310b425": {
       "media": [
@@ -22655,9 +22649,8 @@
           "modifiedAt": "2026-12-03T01:28:09Z"
         },
         "platforms": {
-          "source": "record",
-          "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
-          "modifiedAt": "2026-12-03T01:28:09Z"
+          "source": "manual",
+          "modifiedAt": "2026-12-05T11:31:16.1146838+00:00"
         },
         "artStyle": {
           "source": "visual",
@@ -22683,17 +22676,12 @@
       "project": "Carve Snowboarding",
       "engine": "Unreal Engine 4",
       "platforms": [
-        "Oculus VR"
+        "Meta Quest 2"
       ],
       "artStyle": "Stylised",
       "description": "A panoramic snowboarding course winds through a bright mountain valley.",
       "platformEvidence": {
-        "roles": {
-          "Oculus VR": [
-            "release",
-            "work"
-          ]
-        },
+        "roles": {},
         "releaseOrigin": {
           "source": "record",
           "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
@@ -23438,9 +23426,8 @@
           "modifiedAt": "2026-12-03T01:28:09Z"
         },
         "platforms": {
-          "source": "record",
-          "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
-          "modifiedAt": "2026-12-03T01:28:09Z"
+          "source": "manual",
+          "modifiedAt": "2026-12-05T11:31:16.1146838+00:00"
         },
         "artStyle": {
           "source": "visual",
@@ -23466,17 +23453,12 @@
       "project": "Carve Snowboarding",
       "engine": "Unreal Engine 4",
       "platforms": [
-        "Oculus VR"
+        "Meta Quest 2"
       ],
       "artStyle": "Stylised",
       "description": "A wide snowy course leads toward the mountains through yellow gates.",
       "platformEvidence": {
-        "roles": {
-          "Oculus VR": [
-            "release",
-            "work"
-          ]
-        },
+        "roles": {},
         "releaseOrigin": {
           "source": "record",
           "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
@@ -24841,14 +24823,17 @@
           "modifiedAt": "2026-12-03T01:28:09Z"
         },
         "platforms": {
-          "source": "record",
-          "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
-          "modifiedAt": "2026-12-03T01:28:09Z"
+          "source": "manual",
+          "modifiedAt": "2026-12-05T11:31:16.1146838+00:00"
         },
         "description": {
           "source": "visual",
           "reference": "/galleries/carve-snowboarding-vr-concept-art-design/1440p/digital-shamans-digitalshamans-powder-cabin-concept-12.webp",
           "modifiedAt": "2026-12-03T03:20:59Z"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-05T11:31:16.1146838+00:00"
         }
       },
       "tags": [
@@ -24861,16 +24846,11 @@
       "project": "Carve Snowboarding",
       "engine": "Unreal Engine 4",
       "platforms": [
-        "Oculus VR"
+        "Meta Quest 2"
       ],
       "description": "Several cutaway and elevation drawings compare cabin rooms and their furnishings.",
       "platformEvidence": {
-        "roles": {
-          "Oculus VR": [
-            "release",
-            "work"
-          ]
-        },
+        "roles": {},
         "releaseOrigin": {
           "source": "record",
           "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
@@ -24881,7 +24861,8 @@
           "reference": "https://www.artstation.com/artwork/d8Zm23",
           "modifiedAt": "2026-12-03T01:28:09Z"
         }
-      }
+      },
+      "artStyle": "Stylised"
     },
     "5985672a-ef4b-8538-9c01-88631215aa7c": {
       "media": [
@@ -24924,9 +24905,8 @@
           "modifiedAt": "2026-12-03T01:28:09Z"
         },
         "platforms": {
-          "source": "record",
-          "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
-          "modifiedAt": "2026-12-03T01:28:09Z"
+          "source": "manual",
+          "modifiedAt": "2026-12-05T11:31:16.1146838+00:00"
         },
         "artStyle": {
           "source": "visual",
@@ -24952,17 +24932,12 @@
       "project": "Carve Snowboarding",
       "engine": "Unreal Engine 4",
       "platforms": [
-        "Oculus VR"
+        "Meta Quest 2"
       ],
       "artStyle": "Stylised",
       "description": "A snowboarder in green moves through a blue ice cave toward a bright opening.",
       "platformEvidence": {
-        "roles": {
-          "Oculus VR": [
-            "release",
-            "work"
-          ]
-        },
+        "roles": {},
         "releaseOrigin": {
           "source": "record",
           "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
@@ -25494,9 +25469,8 @@
           "modifiedAt": "2026-12-03T01:28:09Z"
         },
         "platforms": {
-          "source": "record",
-          "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
-          "modifiedAt": "2026-12-03T01:28:09Z"
+          "source": "manual",
+          "modifiedAt": "2026-12-05T11:31:16.1146838+00:00"
         },
         "artStyle": {
           "source": "visual",
@@ -25522,17 +25496,12 @@
       "project": "Carve Snowboarding",
       "engine": "Unreal Engine 4",
       "platforms": [
-        "Oculus VR"
+        "Meta Quest 2"
       ],
       "artStyle": "Stylised",
       "description": "Four value studies compare the dark sides and brighter paths of snowy ravines.",
       "platformEvidence": {
-        "roles": {
-          "Oculus VR": [
-            "release",
-            "work"
-          ]
-        },
+        "roles": {},
         "releaseOrigin": {
           "source": "record",
           "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
@@ -29575,9 +29544,8 @@
           "modifiedAt": "2026-12-03T01:28:09Z"
         },
         "platforms": {
-          "source": "record",
-          "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
-          "modifiedAt": "2026-12-03T01:28:09Z"
+          "source": "manual",
+          "modifiedAt": "2026-12-05T11:31:16.1146838+00:00"
         },
         "artStyle": {
           "source": "visual",
@@ -29603,17 +29571,12 @@
       "project": "Carve Snowboarding",
       "engine": "Unreal Engine 4",
       "platforms": [
-        "Oculus VR"
+        "Meta Quest 2"
       ],
       "artStyle": "Stylised",
       "description": "Silhouette studies show snow-covered conifers and a sheet of smaller tree variants.",
       "platformEvidence": {
-        "roles": {
-          "Oculus VR": [
-            "release",
-            "work"
-          ]
-        },
+        "roles": {},
         "releaseOrigin": {
           "source": "record",
           "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
@@ -34915,9 +34878,8 @@
           "modifiedAt": "2026-12-03T01:28:09Z"
         },
         "platforms": {
-          "source": "record",
-          "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
-          "modifiedAt": "2026-12-03T01:28:09Z"
+          "source": "manual",
+          "modifiedAt": "2026-12-05T11:31:16.1146838+00:00"
         },
         "artStyle": {
           "source": "visual",
@@ -34943,17 +34905,12 @@
       "project": "Carve Snowboarding",
       "engine": "Unreal Engine 4",
       "platforms": [
-        "Oculus VR"
+        "Meta Quest 2"
       ],
       "artStyle": "Stylised",
       "description": "A snowboarder leans into a turn between tall, dark walls.",
       "platformEvidence": {
-        "roles": {
-          "Oculus VR": [
-            "release",
-            "work"
-          ]
-        },
+        "roles": {},
         "releaseOrigin": {
           "source": "record",
           "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
@@ -37953,9 +37910,8 @@
           "modifiedAt": "2026-12-03T01:28:09Z"
         },
         "platforms": {
-          "source": "record",
-          "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
-          "modifiedAt": "2026-12-03T01:28:09Z"
+          "source": "manual",
+          "modifiedAt": "2026-12-05T11:31:16.1146838+00:00"
         },
         "artStyle": {
           "source": "visual",
@@ -37981,17 +37937,12 @@
       "project": "Carve Snowboarding",
       "engine": "Unreal Engine 4",
       "platforms": [
-        "Oculus VR"
+        "Meta Quest 2"
       ],
       "artStyle": "Stylised",
       "description": "Four grayscale mountain scenes compare open slopes and narrow snow corridors.",
       "platformEvidence": {
-        "roles": {
-          "Oculus VR": [
-            "release",
-            "work"
-          ]
-        },
+        "roles": {},
         "releaseOrigin": {
           "source": "record",
           "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
@@ -40167,9 +40118,8 @@
           "modifiedAt": "2026-12-03T01:28:09Z"
         },
         "platforms": {
-          "source": "record",
-          "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
-          "modifiedAt": "2026-12-03T01:28:09Z"
+          "source": "manual",
+          "modifiedAt": "2026-12-05T11:31:16.1146838+00:00"
         },
         "artStyle": {
           "source": "visual",
@@ -40192,17 +40142,12 @@
       "project": "Carve Snowboarding",
       "engine": "Unreal Engine 4",
       "platforms": [
-        "Oculus VR"
+        "Meta Quest 2"
       ],
       "artStyle": "Stylised",
       "description": "A wood-panelled cabin interior with cooler windows contrasting the warmly lit rooms.",
       "platformEvidence": {
-        "roles": {
-          "Oculus VR": [
-            "release",
-            "work"
-          ]
-        },
+        "roles": {},
         "releaseOrigin": {
           "source": "record",
           "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
@@ -41065,9 +41010,8 @@
           "modifiedAt": "2026-12-03T01:28:09Z"
         },
         "platforms": {
-          "source": "record",
-          "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
-          "modifiedAt": "2026-12-03T01:28:09Z"
+          "source": "manual",
+          "modifiedAt": "2026-12-05T11:31:16.1146838+00:00"
         },
         "artStyle": {
           "source": "visual",
@@ -41090,17 +41034,12 @@
       "project": "Carve Snowboarding",
       "engine": "Unreal Engine 4",
       "platforms": [
-        "Oculus VR"
+        "Meta Quest 2"
       ],
       "artStyle": "Stylised",
       "description": "Two colour sketches compare an ice cave course and its brighter opening.",
       "platformEvidence": {
-        "roles": {
-          "Oculus VR": [
-            "release",
-            "work"
-          ]
-        },
+        "roles": {},
         "releaseOrigin": {
           "source": "record",
           "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
@@ -41878,14 +41817,17 @@
           "modifiedAt": "2026-12-03T01:28:09Z"
         },
         "platforms": {
-          "source": "record",
-          "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
-          "modifiedAt": "2026-12-03T01:28:09Z"
+          "source": "manual",
+          "modifiedAt": "2026-12-05T11:31:16.1146838+00:00"
         },
         "description": {
           "source": "visual",
           "reference": "/galleries/carve-snowboarding-vr-concept-art-design/1440p/digital-shamans-digitalshamans-powder-cabin-concept-09.webp",
           "modifiedAt": "2026-12-03T03:20:59Z"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-05T11:31:16.1146838+00:00"
         }
       },
       "tags": [
@@ -41898,16 +41840,11 @@
       "project": "Carve Snowboarding",
       "engine": "Unreal Engine 4",
       "platforms": [
-        "Oculus VR"
+        "Meta Quest 2"
       ],
       "description": "Two perspective sketches compare the layout of a small cabin room.",
       "platformEvidence": {
-        "roles": {
-          "Oculus VR": [
-            "release",
-            "work"
-          ]
-        },
+        "roles": {},
         "releaseOrigin": {
           "source": "record",
           "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
@@ -41918,7 +41855,8 @@
           "reference": "https://www.artstation.com/artwork/d8Zm23",
           "modifiedAt": "2026-12-03T01:28:09Z"
         }
-      }
+      },
+      "artStyle": "Stylised"
     },
     "96e23888-e812-844d-b64c-e0a58c2ea3be": {
       "media": [
@@ -42205,9 +42143,8 @@
           "modifiedAt": "2026-12-03T01:28:09Z"
         },
         "platforms": {
-          "source": "record",
-          "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
-          "modifiedAt": "2026-12-03T01:28:09Z"
+          "source": "manual",
+          "modifiedAt": "2026-12-05T11:31:16.1146838+00:00"
         },
         "artStyle": {
           "source": "visual",
@@ -42229,17 +42166,12 @@
       "project": "Carve Snowboarding",
       "engine": "Unreal Engine 4",
       "platforms": [
-        "Oculus VR"
+        "Meta Quest 2"
       ],
       "artStyle": "Stylised",
       "description": "Thumbnail sketches explore steep rock and ice formations as course landmarks.",
       "platformEvidence": {
-        "roles": {
-          "Oculus VR": [
-            "release",
-            "work"
-          ]
-        },
+        "roles": {},
         "releaseOrigin": {
           "source": "record",
           "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
@@ -43165,14 +43097,17 @@
           "modifiedAt": "2026-12-03T01:28:09Z"
         },
         "platforms": {
-          "source": "record",
-          "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
-          "modifiedAt": "2026-12-03T01:28:09Z"
+          "source": "manual",
+          "modifiedAt": "2026-12-05T11:31:16.1146838+00:00"
         },
         "description": {
           "source": "visual",
           "reference": "/galleries/carve-snowboarding-vr-concept-art-design/1440p/digital-shamans-digitalshamans-powder-cabin-concept-15.webp",
           "modifiedAt": "2026-12-03T03:20:59Z"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-05T11:31:16.1146838+00:00"
         }
       },
       "tags": [
@@ -43185,16 +43120,11 @@
       "project": "Carve Snowboarding",
       "engine": "Unreal Engine 4",
       "platforms": [
-        "Oculus VR"
+        "Meta Quest 2"
       ],
       "description": "Sketches compare cabin storage, shelving and how furnishings fit along the walls.",
       "platformEvidence": {
-        "roles": {
-          "Oculus VR": [
-            "release",
-            "work"
-          ]
-        },
+        "roles": {},
         "releaseOrigin": {
           "source": "record",
           "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
@@ -43205,7 +43135,8 @@
           "reference": "https://www.artstation.com/artwork/d8Zm23",
           "modifiedAt": "2026-12-03T01:28:09Z"
         }
-      }
+      },
+      "artStyle": "Stylised"
     },
     "9a1773cf-b5dd-842f-a550-ba32460f7fee": {
       "media": [
@@ -46550,9 +46481,8 @@
           "modifiedAt": "2026-12-03T01:28:09Z"
         },
         "platforms": {
-          "source": "record",
-          "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
-          "modifiedAt": "2026-12-03T01:28:09Z"
+          "source": "manual",
+          "modifiedAt": "2026-12-05T11:31:16.1146838+00:00"
         },
         "artStyle": {
           "source": "visual",
@@ -46578,17 +46508,12 @@
       "project": "Carve Snowboarding",
       "engine": "Unreal Engine 4",
       "platforms": [
-        "Oculus VR"
+        "Meta Quest 2"
       ],
       "artStyle": "Stylised",
       "description": "Bright conifers line a snowy route with course markers and sculpted banks.",
       "platformEvidence": {
-        "roles": {
-          "Oculus VR": [
-            "release",
-            "work"
-          ]
-        },
+        "roles": {},
         "releaseOrigin": {
           "source": "record",
           "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
@@ -48763,9 +48688,8 @@
           "modifiedAt": "2026-12-03T01:28:09Z"
         },
         "platforms": {
-          "source": "record",
-          "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
-          "modifiedAt": "2026-12-03T01:28:09Z"
+          "source": "manual",
+          "modifiedAt": "2026-12-05T11:31:16.1146838+00:00"
         },
         "artStyle": {
           "source": "visual",
@@ -48788,17 +48712,12 @@
       "project": "Carve Snowboarding",
       "engine": "Unreal Engine 4",
       "platforms": [
-        "Oculus VR"
+        "Meta Quest 2"
       ],
       "artStyle": "Stylised",
       "description": "Line sketches explore several silhouettes for antler wall mounts.",
       "platformEvidence": {
-        "roles": {
-          "Oculus VR": [
-            "release",
-            "work"
-          ]
-        },
+        "roles": {},
         "releaseOrigin": {
           "source": "record",
           "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
@@ -50193,9 +50112,8 @@
           "modifiedAt": "2026-12-03T01:28:09Z"
         },
         "platforms": {
-          "source": "record",
-          "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
-          "modifiedAt": "2026-12-03T01:28:09Z"
+          "source": "manual",
+          "modifiedAt": "2026-12-05T11:31:16.1146838+00:00"
         },
         "artStyle": {
           "source": "visual",
@@ -50221,17 +50139,12 @@
       "project": "Carve Snowboarding",
       "engine": "Unreal Engine 4",
       "platforms": [
-        "Oculus VR"
+        "Meta Quest 2"
       ],
       "artStyle": "Stylised",
       "description": "A snowboarder in red rides through a blue ice arch above a snowy course.",
       "platformEvidence": {
-        "roles": {
-          "Oculus VR": [
-            "release",
-            "work"
-          ]
-        },
+        "roles": {},
         "releaseOrigin": {
           "source": "record",
           "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
@@ -50711,14 +50624,17 @@
           "modifiedAt": "2026-12-03T01:28:09Z"
         },
         "platforms": {
-          "source": "record",
-          "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
-          "modifiedAt": "2026-12-03T01:28:09Z"
+          "source": "manual",
+          "modifiedAt": "2026-12-05T11:31:16.1146838+00:00"
         },
         "description": {
           "source": "visual",
           "reference": "/galleries/carve-snowboarding-vr-concept-art-design/1440p/digital-shamans-digitalshamans-powder-cabin-concept-07.webp",
           "modifiedAt": "2026-12-03T03:20:59Z"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-05T11:31:16.1146838+00:00"
         }
       },
       "tags": [
@@ -50731,16 +50647,11 @@
       "project": "Carve Snowboarding",
       "engine": "Unreal Engine 4",
       "platforms": [
-        "Oculus VR"
+        "Meta Quest 2"
       ],
       "description": "A cabin interior design sheet pairs a perspective sketch with individual furniture studies.",
       "platformEvidence": {
-        "roles": {
-          "Oculus VR": [
-            "release",
-            "work"
-          ]
-        },
+        "roles": {},
         "releaseOrigin": {
           "source": "record",
           "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
@@ -50751,7 +50662,8 @@
           "reference": "https://www.artstation.com/artwork/d8Zm23",
           "modifiedAt": "2026-12-03T01:28:09Z"
         }
-      }
+      },
+      "artStyle": "Stylised"
     },
     "b4869c3e-41ed-8883-b201-60ef2b6dce10": {
       "media": [
@@ -51126,9 +51038,8 @@
           "modifiedAt": "2026-12-03T01:28:09Z"
         },
         "platforms": {
-          "source": "record",
-          "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
-          "modifiedAt": "2026-12-03T01:28:09Z"
+          "source": "manual",
+          "modifiedAt": "2026-12-05T11:31:16.1146838+00:00"
         },
         "artStyle": {
           "source": "visual",
@@ -51150,17 +51061,12 @@
       "project": "Carve Snowboarding",
       "engine": "Unreal Engine 4",
       "platforms": [
-        "Oculus VR"
+        "Meta Quest 2"
       ],
       "artStyle": "Stylised",
       "description": "Five landscape and landmark studies labelled A–E.",
       "platformEvidence": {
-        "roles": {
-          "Oculus VR": [
-            "release",
-            "work"
-          ]
-        },
+        "roles": {},
         "releaseOrigin": {
           "source": "record",
           "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
@@ -51209,14 +51115,17 @@
           "modifiedAt": "2026-12-03T01:28:09Z"
         },
         "platforms": {
-          "source": "record",
-          "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
-          "modifiedAt": "2026-12-03T01:28:09Z"
+          "source": "manual",
+          "modifiedAt": "2026-12-05T11:31:16.1146838+00:00"
         },
         "description": {
           "source": "visual",
           "reference": "/galleries/carve-snowboarding-vr-concept-art-design/1440p/digital-shamans-digitalshamans-powder-cabin-concept-14.webp",
           "modifiedAt": "2026-12-03T03:20:59Z"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-05T11:31:16.1146838+00:00"
         }
       },
       "tags": [
@@ -51229,16 +51138,11 @@
       "project": "Carve Snowboarding",
       "engine": "Unreal Engine 4",
       "platforms": [
-        "Oculus VR"
+        "Meta Quest 2"
       ],
       "description": "Four furniture designs explore sofas and seating arrangements for the cabin.",
       "platformEvidence": {
-        "roles": {
-          "Oculus VR": [
-            "release",
-            "work"
-          ]
-        },
+        "roles": {},
         "releaseOrigin": {
           "source": "record",
           "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
@@ -51249,7 +51153,8 @@
           "reference": "https://www.artstation.com/artwork/d8Zm23",
           "modifiedAt": "2026-12-03T01:28:09Z"
         }
-      }
+      },
+      "artStyle": "Stylised"
     },
     "b7009b01-d146-811e-9bdd-150b7c9468a3": {
       "media": [
@@ -53015,9 +52920,8 @@
           "modifiedAt": "2026-12-03T01:28:09Z"
         },
         "platforms": {
-          "source": "record",
-          "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
-          "modifiedAt": "2026-12-03T01:28:09Z"
+          "source": "manual",
+          "modifiedAt": "2026-12-05T11:31:16.1146838+00:00"
         },
         "artStyle": {
           "source": "visual",
@@ -53043,17 +52947,12 @@
       "project": "Carve Snowboarding",
       "engine": "Unreal Engine 4",
       "platforms": [
-        "Oculus VR"
+        "Meta Quest 2"
       ],
       "artStyle": "Stylised",
       "description": "Two rows compare differently shaped evergreen tree silhouettes at several heights.",
       "platformEvidence": {
-        "roles": {
-          "Oculus VR": [
-            "release",
-            "work"
-          ]
-        },
+        "roles": {},
         "releaseOrigin": {
           "source": "record",
           "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
@@ -54510,14 +54409,17 @@
           "modifiedAt": "2026-12-03T01:28:09Z"
         },
         "platforms": {
-          "source": "record",
-          "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
-          "modifiedAt": "2026-12-03T01:28:09Z"
+          "source": "manual",
+          "modifiedAt": "2026-12-05T11:31:16.1146838+00:00"
         },
         "description": {
           "source": "visual",
           "reference": "/galleries/carve-snowboarding-vr-concept-art-design/1440p/digital-shamans-digitalshamans-powder-cabin-concept-08.webp",
           "modifiedAt": "2026-12-03T03:20:59Z"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-05T11:31:16.1146838+00:00"
         }
       },
       "tags": [
@@ -54530,16 +54432,11 @@
       "project": "Carve Snowboarding",
       "engine": "Unreal Engine 4",
       "platforms": [
-        "Oculus VR"
+        "Meta Quest 2"
       ],
       "description": "A cabin cutaway shows heavy roof beams alongside separate stove and furniture designs.",
       "platformEvidence": {
-        "roles": {
-          "Oculus VR": [
-            "release",
-            "work"
-          ]
-        },
+        "roles": {},
         "releaseOrigin": {
           "source": "record",
           "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
@@ -54550,7 +54447,8 @@
           "reference": "https://www.artstation.com/artwork/d8Zm23",
           "modifiedAt": "2026-12-03T01:28:09Z"
         }
-      }
+      },
+      "artStyle": "Stylised"
     },
     "c3986344-9faa-8fde-bba8-c005d068c50d": {
       "media": [
@@ -56304,9 +56202,8 @@
           "modifiedAt": "2026-12-03T01:28:09Z"
         },
         "platforms": {
-          "source": "record",
-          "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
-          "modifiedAt": "2026-12-03T01:28:09Z"
+          "source": "manual",
+          "modifiedAt": "2026-12-05T11:31:16.1146838+00:00"
         },
         "artStyle": {
           "source": "visual",
@@ -56329,17 +56226,12 @@
       "project": "Carve Snowboarding",
       "engine": "Unreal Engine 4",
       "platforms": [
-        "Oculus VR"
+        "Meta Quest 2"
       ],
       "artStyle": "Stylised",
       "description": "A cabin seating area groups sofas and chairs around a brightly lit fireplace.",
       "platformEvidence": {
-        "roles": {
-          "Oculus VR": [
-            "release",
-            "work"
-          ]
-        },
+        "roles": {},
         "releaseOrigin": {
           "source": "record",
           "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
@@ -62045,9 +61937,8 @@
           "modifiedAt": "2026-12-03T01:28:09Z"
         },
         "platforms": {
-          "source": "record",
-          "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
-          "modifiedAt": "2026-12-03T01:28:09Z"
+          "source": "manual",
+          "modifiedAt": "2026-12-05T11:31:16.1146838+00:00"
         },
         "artStyle": {
           "source": "visual",
@@ -62070,17 +61961,12 @@
       "project": "Carve Snowboarding",
       "engine": "Unreal Engine 4",
       "platforms": [
-        "Oculus VR"
+        "Meta Quest 2"
       ],
       "artStyle": "Stylised",
       "description": "Two ice cave route studies use coloured guide lines to show different paths.",
       "platformEvidence": {
-        "roles": {
-          "Oculus VR": [
-            "release",
-            "work"
-          ]
-        },
+        "roles": {},
         "releaseOrigin": {
           "source": "record",
           "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
@@ -62981,9 +62867,8 @@
           "modifiedAt": "2026-12-03T01:28:09Z"
         },
         "platforms": {
-          "source": "record",
-          "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
-          "modifiedAt": "2026-12-03T01:28:09Z"
+          "source": "manual",
+          "modifiedAt": "2026-12-05T11:31:16.1146838+00:00"
         },
         "artStyle": {
           "source": "visual",
@@ -63006,17 +62891,12 @@
       "project": "Carve Snowboarding",
       "engine": "Unreal Engine 4",
       "platforms": [
-        "Oculus VR"
+        "Meta Quest 2"
       ],
       "artStyle": "Stylised",
       "description": "A wood-panelled cabin interior with warm lighting and a red floor covering.",
       "platformEvidence": {
-        "roles": {
-          "Oculus VR": [
-            "release",
-            "work"
-          ]
-        },
+        "roles": {},
         "releaseOrigin": {
           "source": "record",
           "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
@@ -65278,9 +65158,8 @@
           "modifiedAt": "2026-12-03T01:28:09Z"
         },
         "platforms": {
-          "source": "record",
-          "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
-          "modifiedAt": "2026-12-03T01:28:09Z"
+          "source": "manual",
+          "modifiedAt": "2026-12-05T11:31:16.1146838+00:00"
         },
         "artStyle": {
           "source": "visual",
@@ -65303,17 +65182,12 @@
       "project": "Carve Snowboarding",
       "engine": "Unreal Engine 4",
       "platforms": [
-        "Oculus VR"
+        "Meta Quest 2"
       ],
       "artStyle": "Stylised",
       "description": "A cutaway colour study shows how the cabin seating and fireplace fit together.",
       "platformEvidence": {
-        "roles": {
-          "Oculus VR": [
-            "release",
-            "work"
-          ]
-        },
+        "roles": {},
         "releaseOrigin": {
           "source": "record",
           "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
@@ -66855,9 +66729,8 @@
           "modifiedAt": "2026-12-03T01:28:09Z"
         },
         "platforms": {
-          "source": "record",
-          "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
-          "modifiedAt": "2026-12-03T01:28:09Z"
+          "source": "manual",
+          "modifiedAt": "2026-12-05T11:31:16.1146838+00:00"
         },
         "artStyle": {
           "source": "visual",
@@ -66883,17 +66756,12 @@
       "project": "Carve Snowboarding",
       "engine": "Unreal Engine 4",
       "platforms": [
-        "Oculus VR"
+        "Meta Quest 2"
       ],
       "artStyle": "Stylised",
       "description": "Four grayscale landscape studies vary snow, trees and mountain walls along a route.",
       "platformEvidence": {
-        "roles": {
-          "Oculus VR": [
-            "release",
-            "work"
-          ]
-        },
+        "roles": {},
         "releaseOrigin": {
           "source": "record",
           "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
@@ -67045,9 +66913,8 @@
           "modifiedAt": "2026-12-03T01:28:09Z"
         },
         "platforms": {
-          "source": "record",
-          "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
-          "modifiedAt": "2026-12-03T01:28:09Z"
+          "source": "manual",
+          "modifiedAt": "2026-12-05T11:31:16.1146838+00:00"
         },
         "artStyle": {
           "source": "visual",
@@ -67073,17 +66940,12 @@
       "project": "Carve Snowboarding",
       "engine": "Unreal Engine 4",
       "platforms": [
-        "Oculus VR"
+        "Meta Quest 2"
       ],
       "artStyle": "Stylised",
       "description": "Four grayscale thumbnails explore snowboard routes through cliffs and snowy slopes.",
       "platformEvidence": {
-        "roles": {
-          "Oculus VR": [
-            "release",
-            "work"
-          ]
-        },
+        "roles": {},
         "releaseOrigin": {
           "source": "record",
           "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
@@ -67524,14 +67386,17 @@
           "modifiedAt": "2026-12-03T01:28:09Z"
         },
         "platforms": {
-          "source": "record",
-          "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
-          "modifiedAt": "2026-12-03T01:28:09Z"
+          "source": "manual",
+          "modifiedAt": "2026-12-05T11:31:16.1146838+00:00"
         },
         "description": {
           "source": "visual",
           "reference": "/galleries/carve-snowboarding-vr-concept-art-design/1440p/digital-shamans-digitalshamans-powder-enviroassets-concept-03.webp",
           "modifiedAt": "2026-12-03T03:20:59Z"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-05T11:31:16.1146838+00:00"
         }
       },
       "tags": [
@@ -67543,16 +67408,11 @@
       "project": "Carve Snowboarding",
       "engine": "Unreal Engine 4",
       "platforms": [
-        "Oculus VR"
+        "Meta Quest 2"
       ],
       "description": "A ski-lift design sheet explores towers, cables and suspended seats.",
       "platformEvidence": {
-        "roles": {
-          "Oculus VR": [
-            "release",
-            "work"
-          ]
-        },
+        "roles": {},
         "releaseOrigin": {
           "source": "record",
           "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
@@ -67563,7 +67423,8 @@
           "reference": "https://www.artstation.com/artwork/d8Zm23",
           "modifiedAt": "2026-12-03T01:28:09Z"
         }
-      }
+      },
+      "artStyle": "Stylised"
     },
     "f57c9017-8090-86a0-9a46-306288fac10f": {
       "media": [
@@ -69828,14 +69689,17 @@
           "modifiedAt": "2026-12-03T01:28:09Z"
         },
         "platforms": {
-          "source": "record",
-          "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
-          "modifiedAt": "2026-12-03T01:28:09Z"
+          "source": "manual",
+          "modifiedAt": "2026-12-05T11:31:16.1146838+00:00"
         },
         "description": {
           "source": "visual",
           "reference": "/galleries/carve-snowboarding-vr-concept-art-design/1440p/digital-shamans-digitalshamans-powder-cabin-concept-13.webp",
           "modifiedAt": "2026-12-03T03:20:59Z"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-05T11:31:16.1146838+00:00"
         }
       },
       "tags": [
@@ -69848,16 +69712,11 @@
       "project": "Carve Snowboarding",
       "engine": "Unreal Engine 4",
       "platforms": [
-        "Oculus VR"
+        "Meta Quest 2"
       ],
       "description": "Three sketches compare arrangements of low seating and tables.",
       "platformEvidence": {
-        "roles": {
-          "Oculus VR": [
-            "release",
-            "work"
-          ]
-        },
+        "roles": {},
         "releaseOrigin": {
           "source": "record",
           "reference": "https://www.meta.com/experiences/carve-snowboarding/3317083428365473/",
@@ -69868,7 +69727,8 @@
           "reference": "https://www.artstation.com/artwork/d8Zm23",
           "modifiedAt": "2026-12-03T01:28:09Z"
         }
-      }
+      },
+      "artStyle": "Stylised"
     },
     "fd6c7391-effc-899d-a90d-2bb9bce3acdd": {
       "media": [
