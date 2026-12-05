@@ -1140,7 +1140,7 @@
     }
   }
 
-  function findBestTopic({ words, exclusions, platformScope, explicitWorkTarget }, candidates, availableFields, isCurrent) {
+  function findBestTopic({ words, exclusions, platformScope, explicitWorkTarget }, candidates, availableFields, isCurrent, trace) {
     const phrase = words.join(' ');
     const standaloneQuery = words.includes(standaloneVR);
     const [galleryRequirements, artworkRequirements] = [false, true].map(artwork => {
@@ -1178,26 +1178,48 @@
         return inScope[0]?.label;
       });
       if (supportingFields.some(label => !label)) continue;
-      const direct = fields.map(field => field.terms);
       const currentScore = isCurrent(entry) ? 1 : 0;
+      const fieldOrigin = label => entry.evidenceOrigins?.[platformFacets.includes(label) ? 'Platforms' : label];
 
       function consider(reply, labels, replyWords) {
         const labelWords = labels.flat();
+        const sources = trace ? new Map() : undefined;
         let score = currentScore;
         for (const word of words) {
-          const own = direct.some(terms => matchesWord(terms, word));
-          if (word === standaloneVR) score += 8;
-          else if (matchesWord(nameWords, word)) score += 9;
-          else if (matchesWord(labelWords, word)) score += 6;
-          else if (own) score += 8;
-          else if (matchesWord(replyWords, word) || matchesWord(contextWords, word)) score += 2;
-          else return;
+          const field = fields.find(({ terms }) => matchesWord(terms, word));
+          if (word === standaloneVR) {
+            score += 8;
+            sources?.set('Standalone VR platform evidence', fieldOrigin('Platforms'));
+          } else if (matchesWord(nameWords, word)) {
+            score += 9;
+            sources?.set(artwork ? 'Artwork title' : 'Page or gallery title / alias', entry.evidenceOrigins?.Title);
+          } else if (matchesWord(labelWords, word)) {
+            score += 6;
+            sources?.set('Dialogue question', 'commentary');
+          } else if (field) {
+            score += 8;
+            sources?.set(`${artwork ? 'Artwork' : 'Gallery'} metadata · ${field.label}`, fieldOrigin(field.label));
+          } else if (matchesWord(replyWords, word)) {
+            score += 2;
+            sources?.set('Dialogue answer', 'commentary');
+          } else if (matchesWord(contextWords, word)) {
+            score += 2;
+            sources?.set(artwork ? 'Artwork description / caption' : 'Page or gallery description / commentary',
+              entry.evidenceOrigins?.Description);
+          } else return;
         }
         // Prefer a named project to passing references, and a matching prompt to general copy.
         if (!reply && names.some(name => name.join(' ') === phrase)) score += 20;
         if (reply && labels.some(label => label.join(' ') === phrase)) score += 12;
         if (score > bestScore) {
-          best = { entry, reply, supportingFields, score };
+          if (sources) {
+            for (const requirement of technical) {
+              const field = fields.find(item => requirement.labels.includes(item.label) && matchesValue(item, requirement.words));
+              sources.set(`Required metadata · ${field.label}`, fieldOrigin(field.label));
+            }
+            for (const label of supportingFields) sources.set(`Exclusion checked · ${label}`, fieldOrigin(label));
+          }
+          best = { entry, reply, supportingFields, score, sources: sources && [...sources] };
           bestScore = score;
         }
       }
@@ -1208,7 +1230,7 @@
     return best;
   }
 
-  function findTopic(query, entries, isCurrent) {
+  function findTopic(query, entries, isCurrent, trace = false) {
     const conditions = typeof query === 'string' ? parseSearchQuery(query) : query;
     if (!conditions.words.length || conditions.ambiguousExclusion) return;
     const candidates = entries.map(searchCandidate);
@@ -1216,12 +1238,12 @@
     let subjectCandidates;
 
     function findForWords(words) {
-      const direct = findBestTopic({ ...conditions, words }, candidates, fields, isCurrent);
+      const direct = findBestTopic({ ...conditions, words }, candidates, fields, isCurrent, trace);
       if (direct) return { ...direct, words };
       const subjectWords = recognizeSubjects(words);
       if (subjectWords === words) return;
       subjectCandidates ??= candidates.map(withSubjectEvidence);
-      const related = findBestTopic({ ...conditions, words: subjectWords }, subjectCandidates, fields, isCurrent);
+      const related = findBestTopic({ ...conditions, words: subjectWords }, subjectCandidates, fields, isCurrent, trace);
       if (related) return { ...related, words: subjectWords, recognizedSubject: true };
     }
 
@@ -1241,9 +1263,9 @@
       }
     }
     if (!best) return;
-    const { entry, reply, supportingFields, words, recognizedSubject } = best;
+    const { entry, reply, supportingFields, words, recognizedSubject, sources } = best;
     const evidence = metadataEvidence(entry, words, supportingFields, conditions.platformScope, conditions.explicitWorkTarget);
-    return { ...searchTopic(entry, evidence), reply, supportingFields, corrections, recognizedSubject };
+    return { ...searchTopic(entry, evidence), reply, supportingFields, corrections, recognizedSubject, sources };
   }
 
   function metadataEvidence(entry, words, supportingFields = [], platformScope, explicitWorkTarget) {
@@ -1608,8 +1630,15 @@
           candidates.push({ ...artwork, url: topic.url, parent: topic.context });
         }
       }
-      const result = findTopic(conditions, candidates, isCurrent);
+      const diagnostics = globalThis.window?.PortfolioDiagnostics;
+      const result = findTopic(conditions, candidates, isCurrent, Boolean(diagnostics));
       const fallback = result ? undefined : chooseFallbackGallery(topics, fallbackGalleries, location.pathname);
+      diagnostics?.state('eve-result', 'Last search result', undefined, {
+        voice, title: (result?.entry ?? fallback)?.title,
+        method: !result ? fallback ? 'Gallery fallback' : 'No result' :
+          result.corrections?.size ? 'Spelling correction' : result.recognizedSubject ? 'Subject recognition' : 'Direct match',
+        corrections: result?.corrections && [...result.corrections.values()], sources: result?.sources,
+      });
       if (!result && !fallback) {
         searchStatus.textContent = 'Could not load gallery suggestions. Try again.';
         return;

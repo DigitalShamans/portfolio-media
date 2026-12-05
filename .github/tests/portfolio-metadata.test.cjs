@@ -884,9 +884,12 @@ test('EVE coverage separates resolved records, indexed placements, missing UUIDs
   ] };
   const topicsUrl = '/assets/gallery-commentary-topics.json?v=topics';
   const artworksUrl = '/artworks.json?v=artworks';
+  const record = { ...data.artworks[artworkId], project: 'Dockyards',
+    fieldOrigins: { title: { source: 'manual' }, tags: { source: 'visual' }, project: { source: 'record' } } };
+  const authored = { title: 'Port warehouse', reference: artworkId, context: { note: 'Baked lighting in the warehouse.' } };
   const { PortfolioMetadata } = initialize(async url => response(url.includes('topics.json')
-    ? { studio: [{ ...topic, authoredCommentary: true }], personal: [] }
-    : url.includes('artworks.json') ? data : manifest));
+    ? { studio: [{ ...topic, authoredCommentary: true, artworks: [authored] }], personal: [] }
+    : url.includes('artworks.json') ? { ...data, artworks: { [artworkId]: record } } : manifest));
   const audit = PortfolioMetadata.createAudit();
   const topics = await PortfolioMetadata.loadTopics(topicsUrl, 'studio');
   const catalogue = await PortfolioMetadata.loadArtworkCatalogue(artworksUrl);
@@ -903,12 +906,20 @@ test('EVE coverage separates resolved records, indexed placements, missing UUIDs
   assert.equal(result.galleries[0].missingIds[0].id, unknown);
   assert.equal(result.commentary.galleriesWithAuthoredNotes, 1);
   assert.equal(result.fields.artwork.Tags, 1);
+  assert.deepEqual(asObject(result.knowledge), { titles: 1, descriptions: 1, subjects: 1, projects: 1,
+    production: 0, credits: 0, sources: { record: 1, visual: 1, manual: 1, commentary: 1 } });
+  const findTopic = initializeSearch();
+  const search = query => findTopic(query, entries[0].artworks, () => false, true);
+  assert.deepEqual(asObject(search('Dockyard warehouse').sources), [['Artwork title', 'manual']]);
+  assert.deepEqual(asObject(search('Industrial').sources), [['Artwork metadata · Tags', 'visual']]);
+  assert.deepEqual(asObject(search('Baked lighting').sources), [['Artwork description / caption', 'commentary']]);
   assert.equal(result.status, 'Incomplete or unverified');
   entries[0] = { ...entries[0], artworks: [] };
   const omitted = PortfolioMetadata.coverageReport({ voice: 'studio', topics, catalogue, entries,
     audit, topicsUrl, artworksUrl });
   assert.equal(omitted.artwork.notIndexed, 1);
   assert.equal(omitted.artwork.indexedPlacements, 0);
+  assert.equal(omitted.knowledge.subjects, 0);
 });
 
 test('EVE full validation bypasses ordinary cached catalogue and reports incomplete gallery inventory', async () => {

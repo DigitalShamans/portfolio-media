@@ -194,6 +194,21 @@ const PortfolioMetadata = (() => {
     return label === fallback?.label && note === fallback?.note ? fallback : { ...fallback, label, note };
   }
 
+  function artworkEvidenceOrigins(record, authored, title, description, fields) {
+    const origin = field => record.fieldOrigins?.[field]?.source ?? 'catalogue';
+    const origins = {};
+    if (title) origins.Title = publishedText(record, 'title') === undefined ? 'commentary' : origin('title');
+    if (description) {
+      origins.Description = publishedText(record, 'description') !== undefined ? origin('description') :
+        authored?.context?.note ? 'commentary' : origin('caption');
+    }
+    const labels = new Set(fields.map(field => field.label));
+    for (const [key, label] of artworkFieldLabels) {
+      if (labels.has(label)) origins[label] = origin(key);
+    }
+    return origins;
+  }
+
   function addGalleryMetadata(topic, document, catalogue) {
     if (!document) return topic.excluded?.length ? { ...topic, artworks: [] } : topic;
     const galleryPlatforms = platformValues(document.metadata ?? {}, true);
@@ -217,18 +232,21 @@ const PortfolioMetadata = (() => {
         const title = context?.label;
         const description = context?.note;
         const artworkPlatforms = platformValues(record);
+        const fields = metadataFields(record, artworkFieldLabels, { platforms: artworkPlatforms.values });
         artworks.push({
           ...authored, reference, title: title ?? `${topic.title}, image ${imageNumber}`, searchTitle: title ?? '',
           description: description ?? '',
           context: { ...context, label: title, note: description ?? `An artwork in ${topic.title}.` },
           artworkEvidence: [title, description].filter(Boolean).join(' '),
-          metadataFields: metadataFields(record, artworkFieldLabels, { platforms: artworkPlatforms.values }),
+          metadataFields: fields,
+          evidenceOrigins: artworkEvidenceOrigins(record, authored, title, description, fields),
           artworkPlatforms, catalogueArtwork: true,
         });
       }
     }
     const authoredArtworks = [...artworkById.values()].map(artwork => ({
       ...artwork, artworkEvidence: [artwork.title, artwork.context?.note].filter(Boolean).join(' '),
+      evidenceOrigins: { Title: 'commentary', Description: 'commentary' },
     }));
     return { ...topic, metadataFields: galleryFields, galleryPlatforms, artworks: [...authoredArtworks, ...artworks] };
   }
@@ -277,6 +295,22 @@ const PortfolioMetadata = (() => {
     for (const { label } of fields ?? []) target[label] = (target[label] ?? 0) + 1;
   }
 
+  function countArtworkKnowledge(knowledge, artwork) {
+    const labels = new Set(artwork.metadataFields?.map(field => field.label));
+    const has = (...fields) => fields.some(field => labels.has(field));
+    if (artwork.searchTitle ?? artwork.title) knowledge.titles++;
+    if ((artwork.description ?? artwork.context?.note) || has('Caption')) knowledge.descriptions++;
+    if (has('Tags', 'Themes', 'Art style')) knowledge.subjects++;
+    if (has('Project')) knowledge.projects++;
+    if (has('Engine', 'Software', 'Platforms')) knowledge.production++;
+    if (has('Contributors', 'Responsibilities')) knowledge.credits++;
+    const origins = new Set(Object.values(artwork.evidenceOrigins ?? {}));
+    if (artwork.context?.questions?.length || Object.keys(artwork.context?.dialogue ?? {}).length) origins.add('commentary');
+    for (const key of Object.keys(knowledge.sources)) {
+      if (origins.has(key)) knowledge.sources[key]++;
+    }
+  }
+
   // Counts the exact projection EVE receives, not merely the contents of the catalogue.
   // Artwork placements include comparison variants and repeated UUIDs across galleries.
   function coverageReport({ voice, topics, catalogue, entries, audit, topicsUrl, artworksUrl,
@@ -289,6 +323,8 @@ const PortfolioMetadata = (() => {
     const indexedByUrl = new Map(entries.map(entry => [entry.url, entry]));
     const allIds = new Set(), resolvedIds = new Set(), indexedIds = new Set();
     const galleryFields = {}, artworkFields = {};
+    const knowledge = { titles: 0, descriptions: 0, subjects: 0, projects: 0, production: 0, credits: 0,
+      sources: { record: 0, visual: 0, manual: 0, commentary: 0 } };
     let loaded = 0, structured = 0, galleryIndexed = 0, images = 0, resolved = 0, indexed = 0;
     let missingIds = 0, unassignedCount = 0, notIndexed = 0;
     const galleries = galleryTopics.map(topic => {
@@ -310,14 +346,15 @@ const PortfolioMetadata = (() => {
         if (entry.description) countFields(galleryFields, [{ label: 'Description' }]);
         countFields(galleryFields, entry.metadataFields);
       }
-      const projected = new Map((entry?.artworks ?? []).filter(art => art.catalogueArtwork)
-        .map(art => [art.reference, art]));
+      const projected = new Map((entry?.artworks ?? []).map(art => [art.reference, art]));
       const missing = [], unassigned = [], omitted = [];
       let expected = 0, retrieved = 0, searchable = 0;
       for (const row of document.entries) {
         GalleryData.images(row).forEach((filename, index) => {
           expected++;
           const id = row.artworkIds?.[index];
+          const art = projected.get(id) ?? projected.get(filename);
+          if (art) countArtworkKnowledge(knowledge, art);
           if (!id) { unassigned.push(filename); return; }
           allIds.add(id);
           const record = Object.hasOwn(catalogue, id) && catalogue[id];
@@ -327,8 +364,7 @@ const PortfolioMetadata = (() => {
           }
           retrieved++;
           resolvedIds.add(id);
-          const art = projected.get(id);
-          if (!art) { omitted.push({ id, filename }); return; }
+          if (!art?.catalogueArtwork) { omitted.push({ id, filename }); return; }
           searchable++;
           indexedIds.add(id);
           if (art.searchTitle) countFields(artworkFields, [{ label: 'Title' }]);
@@ -374,6 +410,7 @@ const PortfolioMetadata = (() => {
         unassignedImages: unassignedCount, notIndexed },
       commentary: { pageTopics: topicsAvailable ? topics.filter(topic => !topic.manifest).length : null,
         galleriesWithAuthoredNotes: topicsAvailable ? galleryTopics.filter(topic => topic.authoredCommentary === true).length : null },
+      knowledge,
       fields: { gallery: galleryFields, artwork: artworkFields },
       galleries,
     };
