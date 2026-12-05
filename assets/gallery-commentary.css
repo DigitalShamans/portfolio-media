@@ -254,6 +254,34 @@ body:has(dialog[open]) .gallery-commentary {
   border-start-start-radius: 0;
 }
 
+.gallery-commentary__controls { display: contents; }
+
+.gallery-commentary[data-flying]:has(.gallery-commentary__panel:not([hidden])) {
+  pointer-events: none;
+}
+
+.gallery-commentary[data-flying] .gallery-commentary__panel {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+}
+
+.gallery-commentary[data-flying] .gallery-commentary__controls {
+  display: block;
+  flex: none;
+  border-radius: inherit;
+  background: var(--commentary-surface);
+  outline: 1px solid #625b64;
+  box-shadow: 0 6px 24px #0008;
+  pointer-events: auto;
+}
+
+/* Preserve the expanded dimensions for flight and artwork anchoring. */
+.gallery-commentary[data-flying] .gallery-commentary__controls ~ * {
+  visibility: hidden;
+}
+
 .gallery-commentary__header {
   display: flex;
   align-items: center;
