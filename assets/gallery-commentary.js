@@ -1443,6 +1443,7 @@
     });
     let best;
     let bestScore = 0;
+    const ranked = trace ? new Map() : undefined;
 
     for (const { entry, fields, names, nameWords, contextWords, replies } of candidates) {
       const artwork = Boolean(entry.reference);
@@ -1472,33 +1473,40 @@
       function consider(reply, labels, replyWords) {
         const labelWords = labels.flat();
         const sources = trace ? new Map() : undefined;
+        const points = trace ? new Map() : undefined;
         let score = currentScore;
+        const add = (label, value, origin) => {
+          score += value;
+          if (points) points.set(label, { label, origin, points: (points.get(label)?.points ?? 0) + value });
+        };
+        if (currentScore && points) points.set('Current page bonus', { label: 'Current page bonus', points: currentScore });
         for (const word of words) {
           const field = fields.find(({ terms }) => matchesWord(terms, word));
           if (word === standaloneVR) {
-            score += 8;
             sources?.set('Standalone VR platform evidence', fieldOrigin('Platforms'));
+            add('Standalone VR platform evidence', 8, fieldOrigin('Platforms'));
           } else if (matchesWord(nameWords, word)) {
-            score += 9;
             sources?.set(artwork ? 'Artwork title' : 'Page or gallery title / alias', entry.evidenceOrigins?.Title);
+            add(artwork ? 'Artwork title' : 'Page or gallery title / alias', 9, entry.evidenceOrigins?.Title);
           } else if (matchesWord(labelWords, word)) {
-            score += 6;
             sources?.set('Dialogue question', 'commentary');
+            add('Dialogue question', 6, 'commentary');
           } else if (field) {
-            score += 8;
             sources?.set(`${artwork ? 'Artwork' : 'Gallery'} metadata · ${field.label}`, fieldOrigin(field.label));
+            add(`${artwork ? 'Artwork' : 'Gallery'} metadata · ${field.label}`, 8, fieldOrigin(field.label));
           } else if (matchesWord(replyWords, word)) {
-            score += 2;
             sources?.set('Dialogue answer', 'commentary');
+            add('Dialogue answer', 2, 'commentary');
           } else if (matchesWord(contextWords, word)) {
-            score += 2;
             sources?.set(artwork ? 'Artwork description / caption' : 'Page or gallery description / commentary',
               entry.evidenceOrigins?.Description);
+            add(artwork ? 'Artwork description / caption' : 'Page or gallery description / commentary', 2, entry.evidenceOrigins?.Description);
           } else return;
         }
         // Prefer a named project to passing references, and a matching prompt to general copy.
-        if (!reply && names.some(name => name.join(' ') === phrase)) score += 20;
-        if (reply && labels.some(label => label.join(' ') === phrase)) score += 12;
+        if (!reply && names.some(name => name.join(' ') === phrase)) { add('Exact title bonus', 20); }
+        if (reply && labels.some(label => label.join(' ') === phrase)) { add('Exact dialogue question bonus', 12); }
+        if (ranked && score > (ranked.get(entry)?.score ?? 0)) ranked.set(entry, { title: entry.title, reference: entry.reference, score });
         if (score > bestScore) {
           if (sources) {
             for (const requirement of technical) {
@@ -1507,7 +1515,7 @@
             }
             for (const label of supportingFields) sources.set(`Exclusion checked · ${label}`, fieldOrigin(label));
           }
-          best = { entry, reply, supportingFields, score, sources: sources && [...sources] };
+          best = { entry, reply, supportingFields, score, sources: sources && [...sources], contributions: points && [...points.values()] };
           bestScore = score;
         }
       }
@@ -1515,6 +1523,8 @@
       consider(null, [], []);
       for (const { reply, labels, answerWords } of replies) consider(reply, labels, answerWords);
     }
+    if (best && ranked) best.competitors = [...ranked.entries()].filter(([entry]) => entry !== best.entry)
+      .map(([, candidate]) => candidate).sort((a, b) => b.score - a.score).slice(0, 3);
     return best;
   }
 
@@ -1551,9 +1561,9 @@
       }
     }
     if (!best) return;
-    const { entry, reply, supportingFields, words, recognizedSubject, sources } = best;
+    const { entry, reply, supportingFields, words, recognizedSubject, sources, score, contributions, competitors } = best;
     const evidence = metadataEvidence(entry, words, supportingFields, conditions.platformScope, conditions.explicitWorkTarget);
-    return { ...searchTopic(entry, evidence), reply, supportingFields, corrections, recognizedSubject, sources };
+    return { ...searchTopic(entry, evidence), reply, supportingFields, corrections, recognizedSubject, sources, ...(trace ? { score, contributions, competitors } : {}) };
   }
 
   function metadataEvidence(entry, words, supportingFields = [], platformScope, explicitWorkTarget) {
@@ -2009,6 +2019,7 @@
         method: !result ? fallback ? 'Gallery fallback' : 'No result' :
           result.corrections?.size ? 'Spelling correction' : result.recognizedSubject ? 'Subject recognition' : 'Direct match',
         corrections: result?.corrections && [...result.corrections.values()], sources: result?.sources,
+        score: result?.score, contributions: result?.contributions, competitors: result?.competitors,
       });
       if (!result && !fallback) {
         searchStatus.textContent = 'Could not load gallery suggestions. Try again.';
