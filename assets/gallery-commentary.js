@@ -165,7 +165,7 @@
       const { left, top, width, height } = viewportBounds();
       if (!width || !height) return;
       flight?.animation.cancel();
-      stopGalleryFlight();
+      finishGalleryFlight(false);
       watchArtwork(undefined);
       position = { x: (x - left) / width, y: (y - top) / height };
       position = place() ?? position;
@@ -174,7 +174,7 @@
     function placeAt(next) {
       stopGlide();
       flight?.animation.cancel();
-      stopGalleryFlight();
+      finishGalleryFlight(false);
       watchArtwork(undefined);
       position = next;
       if (!position) delete dock.dataset.positioned;
@@ -313,11 +313,19 @@
       if (galleryAnchor && !galleryFlight) place();
     }
 
-    function stopGalleryFlight() {
+    function updateFlightAppearance() {
+      if (flight || galleryFlight) dock.dataset.flying = '';
+      else delete dock.dataset.flying;
+    }
+
+    function finishGalleryFlight(landed) {
       if (!galleryFlight) return;
       cancelAnimationFrame(galleryFlight.frame);
-      galleryFlight.resolve(false);
+      const { resolve } = galleryFlight;
       galleryFlight = undefined;
+      updateFlightAppearance();
+      if (landed) place();
+      resolve(landed);
     }
 
     function crossGallery(jump, artworks, scrollLead = () => 0) {
@@ -358,9 +366,10 @@
       return new Promise(resolve => {
         const movement = { point: { x: from.left, y: from.top }, resolve };
         galleryFlight = movement;
+        updateFlightAppearance();
         function advance(now) {
           if (!dock.offsetWidth) {
-            stopGalleryFlight();
+            finishGalleryFlight(false);
             return;
           }
           const elapsed = Math.max(0, now - started);
@@ -398,9 +407,7 @@
               const nearby = landingOnArtwork(artworks(), right, landingRow, panel, view, 0, aim.y);
               if (nearby) watchArtwork(nearby);
             }
-            galleryFlight = undefined;
-            place();
-            resolve(true);
+            finishGalleryFlight(true);
             return;
           }
           const progress = time * time * (3 - 2 * time);
@@ -423,13 +430,17 @@
       const animation = dock.animate(keyframes, { duration, easing: 'ease-in-out' });
       if (elapsed) animation.currentTime = elapsed;
       flight = { animation, keyframes, duration };
+      updateFlightAppearance();
       try {
         await animation.finished;
         return true;
       } catch {
         return false;
       } finally {
-        if (flight?.animation === animation) flight = undefined;
+        if (flight?.animation === animation) {
+          flight = undefined;
+          updateFlightAppearance();
+        }
       }
     }
 
@@ -651,7 +662,7 @@
     window.addEventListener('pagehide', () => {
       clearTimeout(gesture?.greetingTimer);
       stopGlide();
-      stopGalleryFlight();
+      finishGalleryFlight(false);
     });
     window.addEventListener('pageshow', event => { if (event.persisted) restorePosition(); });
     viewport?.addEventListener('resize', place);
@@ -2050,7 +2061,8 @@
     searchBack.addEventListener('click', () => openCurrent());
     if (dialogueEnabled) {
       document.addEventListener('click', event => {
-        if (panel.hidden || !event.detail || event.defaultPrevented || event.button !== 0 ||
+        if (panel.hidden || dock.hasAttribute('data-flying') || !event.detail ||
+            event.defaultPrevented || event.button !== 0 ||
             event.ctrlKey || event.metaKey || event.shiftKey || event.altKey ||
             event.target.closest?.('button, input, select, textarea, summary, a:not(.shot)')) return;
         const { clientX: x, clientY: y } = event;

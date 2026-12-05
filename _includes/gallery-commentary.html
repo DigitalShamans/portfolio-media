@@ -29,29 +29,31 @@
         aria-label="Dismiss Behind the Work" title="Hide on this page">×</button>
     </div>
     <section class="gallery-commentary__panel" id="gallery-commentary-panel" aria-label="Behind the Work" hidden>
-      <header class="gallery-commentary__header">
-        <h2>
-          <button class="gallery-commentary__toggle" type="button" aria-controls="gallery-commentary-panel"
-            aria-expanded="true" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown">{% include gallery-commentary-robot.html %}
-            <span class="gallery-commentary__title"{% if opening.title %} data-opening-title="{{ opening.title | escape }}"{% endif %}>Behind the Work</span>
-          </button>
-        </h2>
-      </header>
-      {% if opening.title %}{{ invitation }}{% endif %}
-      <form class="gallery-commentary__search" role="search" aria-label="Find a portfolio topic"
-        data-topics="{{ '/assets/gallery-commentary-topics.json' | relative_url }}?v={{ site.data.portfolio_metadata_versions.topics | escape }}"
-        data-fallback-galleries="{{ site.data.assistant_fallback_galleries | jsonify | escape }}"
-        {% if site.data.portfolio_metadata_versions.artworks %}
-          data-artworks="{{ '/artworks.json' | relative_url }}?v={{ site.data.portfolio_metadata_versions.artworks | escape }}"
-        {% endif %}>
-        <button class="gallery-commentary__arrow-back gallery-commentary__location-back" type="button"
-          aria-label="Back to previous portfolio location" title="Back to previous portfolio location" hidden></button>
-        <label for="gallery-commentary-search">Show me:</label>
-        <input id="gallery-commentary-search" class="gallery-commentary__search-input" type="search"
-          placeholder="Project or topic" enterkeyhint="search" autocomplete="off"
-          autocorrect="off" spellcheck="false" maxlength="120">
-        <button type="submit" aria-label="Go to match"><span>Go</span></button>
-      </form>
+      <div class="gallery-commentary__controls">
+        <header class="gallery-commentary__header">
+          <h2>
+            <button class="gallery-commentary__toggle" type="button" aria-controls="gallery-commentary-panel"
+              aria-expanded="true" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown">{% include gallery-commentary-robot.html %}
+              <span class="gallery-commentary__title"{% if opening.title %} data-opening-title="{{ opening.title | escape }}"{% endif %}>Behind the Work</span>
+            </button>
+          </h2>
+        </header>
+        {% if opening.title %}{{ invitation }}{% endif %}
+        <form class="gallery-commentary__search" role="search" aria-label="Find a portfolio topic"
+          data-topics="{{ '/assets/gallery-commentary-topics.json' | relative_url }}?v={{ site.data.portfolio_metadata_versions.topics | escape }}"
+          data-fallback-galleries="{{ site.data.assistant_fallback_galleries | jsonify | escape }}"
+          {% if site.data.portfolio_metadata_versions.artworks %}
+            data-artworks="{{ '/artworks.json' | relative_url }}?v={{ site.data.portfolio_metadata_versions.artworks | escape }}"
+          {% endif %}>
+          <button class="gallery-commentary__arrow-back gallery-commentary__location-back" type="button"
+            aria-label="Back to previous portfolio location" title="Back to previous portfolio location" hidden></button>
+          <label for="gallery-commentary-search">Show me:</label>
+          <input id="gallery-commentary-search" class="gallery-commentary__search-input" type="search"
+            placeholder="Project or topic" enterkeyhint="search" autocomplete="off"
+            autocorrect="off" spellcheck="false" maxlength="120">
+          <button type="submit" aria-label="Go to match"><span>Go</span></button>
+        </form>
+      </div>
       <p class="gallery-commentary__search-status" role="status"></p>
       {% if opening and opening.title == nil %}{{ invitation }}{% endif %}
       <div class="gallery-commentary__body">
