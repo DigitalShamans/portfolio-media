@@ -93,6 +93,7 @@
     let lastManualPlacement;
     let flight;
     let glideFrame;
+    let galleryVerticalStep = 1;
     let gesture;
     let pendingTap;
     let handledTap;
@@ -120,7 +121,9 @@
       dock.dataset.positioned = '';
       const rect = dock.getBoundingClientRect();
       const x = left + Math.max(margin, Math.min(position.x * width, width - rect.width - margin));
-      const y = top + Math.max(margin, Math.min(position.y * height, height - rect.height - margin));
+      // Keep gallery landings vertically aligned when the panel changes height.
+      const verticalSpan = position.alignY ? height - rect.height : height;
+      const y = top + Math.max(margin, Math.min(position.y * verticalSpan, height - rect.height - margin));
       dock.style.setProperty('--commentary-left', x + 'px');
       dock.style.setProperty('--commentary-top', y + 'px');
       return { x: (x - left) / width, y: (y - top) / height };
@@ -216,8 +219,9 @@
         // A hop has one ballistic arc. The flight levels out before descending.
         const climb = Math.min(1, progress / .34, (1 - progress) / .32);
         const arc = jump ? 4 * progress * (1 - progress) : climb * climb * (3 - 2 * climb);
+        const verticalProgress = jump ? progress : progress * progress * (3 - 2 * progress);
         const x = (from.left - to.left) * (1 - progress);
-        const y = (from.top - to.top) * (1 - progress) - rise * arc;
+        const y = (from.top - to.top) * (1 - verticalProgress) - rise * arc;
         return { translate: `${x}px ${y}px` };
       });
       const duration = jump ? 340 + 340 * distance / width : 860 + 740 * distance / width;
@@ -231,7 +235,11 @@
       const rect = dock.getBoundingClientRect();
       if (width - rect.width <= margin * 2 + 1 || height <= 0) return false;
       const right = rect.left + rect.width / 2 <= left + width / 2;
-      return flyTo({ x: Number(right), y: (rect.top - top) / height },
+      const travelY = Math.max(1, height - rect.height - margin * 2);
+      const row = Math.max(0, Math.min(2, Math.round(2 * (rect.top - top - margin) / travelY)));
+      // Reverse vertical travel at the top and bottom, passing through the middle.
+      if (row !== 1) galleryVerticalStep = 1 - row;
+      return flyTo({ x: Number(right), y: (row + galleryVerticalStep) / 2, alignY: true },
         (from, to, bounds, distance) => galleryCrossingPath(from, to, bounds, distance, jump));
     }
 
