@@ -336,7 +336,19 @@
           "answer": "The wireframe views show the environment mesh. The collider views show the simplified shapes the game uses for physical interaction."
         }
       ]
-    }
+    },
+    "artworks": [
+      {
+        "artworkId": "4465cd03-f10e-8b0c-a2cd-ca014bef1b1d",
+        "label": "Casino",
+        "studio": {
+          "note": "This is the casino interior from Hard Bullet’s Bar & Church arena. We contributed the environment art for the arena."
+        },
+        "personal": {
+          "note": "This is the casino interior from Hard Bullet’s Bar & Church arena, where I led our environment art team."
+        }
+      }
+    ]
   },
   "hb-harbor": {
     "studio": {
