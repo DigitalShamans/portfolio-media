@@ -178,7 +178,27 @@
   .portfolio-home .recent-gallery__locked { font-size: .75rem; }
 
   .portfolio-home .portfolio-footer,
-  .about-page .portfolio-footer { font-size: .875rem; }
+  .about-page .portfolio-footer {
+    padding-block-start: 0;
+    font-size: .75rem;
+  }
+
+  :is(.portfolio-home, .about-page) .portfolio-footer__inner:has(> .gallery-commentary-restore) {
+    grid-template-rows: auto;
+    align-items: start;
+  }
+
+  :is(.portfolio-home, .about-page) .portfolio-footer .portfolio-footer__inner > .gallery-commentary-restore {
+    font-size: inherit;
+  }
+}
+
+@media (max-width: 34rem) and (hover: none) and (pointer: coarse) {
+  :is(.portfolio-home, .about-page) .portfolio-footer__inner > .portfolio-footer__copy { grid-row: 1; }
+
+  :is(.portfolio-home, .about-page) .portfolio-footer__inner > .gallery-commentary-restore {
+    grid-area: 2 / 1;
+  }
 }
 
 @media (max-width: 900px) {
