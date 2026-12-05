@@ -44,7 +44,7 @@
       placeDock();
     }
   });
-  const { place: placeDock, placeAt: placeDockAt, flyTo: flyDockTo, getPosition: dockPosition,
+  const { place: placeDock, placeAt: placeDockAt, flyTo: flyDockTo, crossGallery, getPosition: dockPosition,
     snapshotFlight: snapshotDockFlight, resumeFlight: resumeDockFlight,
     manualPlacement: manualDockPlacement } = enableDockMovement();
 
@@ -194,7 +194,7 @@
       return dock.animate && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     }
 
-    function flyTo(destination) {
+    function flyTo(destination, path = flightPath) {
       const from = dock.getBoundingClientRect();
       placeAt(destination);
       const to = dock.getBoundingClientRect();
@@ -203,7 +203,36 @@
       if (distance < 1 || !bounds.width || !bounds.height || !canFly()) return true;
 
       // Move the layout to the destination first, then animate the visual offset in viewport pixels.
-      return playFlight(flightPath(from, to, bounds, distance));
+      return playFlight(path(from, to, bounds, distance));
+    }
+
+    function galleryCrossingPath(from, to, { top, width, height }, distance, jump) {
+      const arcHeight = jump ? Math.min(height * .18, 38 + distance * .12) : Math.min(height * .08, 24 + distance * .042);
+      const above = Math.max(0, Math.min(from.top, to.top) - top - margin);
+      const below = Math.max(0, top + height - margin - Math.max(from.bottom, to.bottom));
+      const rise = above < arcHeight * .4 && below > above ? -Math.min(arcHeight, below) : Math.min(arcHeight, above);
+      const keyframes = Array.from({ length: 25 }, (_, index) => {
+        const progress = index / 24;
+        // A hop has one ballistic arc. The flight levels out before descending.
+        const climb = Math.min(1, progress / .34, (1 - progress) / .32);
+        const arc = jump ? 4 * progress * (1 - progress) : climb * climb * (3 - 2 * climb);
+        const x = (from.left - to.left) * (1 - progress);
+        const y = (from.top - to.top) * (1 - progress) - rise * arc;
+        return { translate: `${x}px ${y}px` };
+      });
+      const duration = jump ? 340 + 340 * distance / width : 860 + 740 * distance / width;
+      return { keyframes, duration: Math.round(duration) };
+    }
+
+    function crossGallery(jump) {
+      if (flight || gesture || glideFrame !== undefined || !dock.offsetWidth ||
+          document.activeElement === searchInput || !canFly()) return false;
+      const { left, top, width, height } = viewportBounds();
+      const rect = dock.getBoundingClientRect();
+      if (width - rect.width <= margin * 2 + 1 || height <= 0) return false;
+      const right = rect.left + rect.width / 2 <= left + width / 2;
+      return flyTo({ x: Number(right), y: (rect.top - top) / height },
+        (from, to, bounds, distance) => galleryCrossingPath(from, to, bounds, distance, jump));
     }
 
     async function playFlight({ keyframes, duration, elapsed = 0 }) {
@@ -423,7 +452,7 @@
         flightPosition = position;
       });
     }
-    return { place, placeAt, flyTo, snapshotFlight, resumeFlight, manualPlacement, getPosition: () => position ?? null };
+    return { place, placeAt, flyTo, crossGallery, snapshotFlight, resumeFlight, manualPlacement, getPosition: () => position ?? null };
   }
 
   function enableIconGreetings(reload, onFirstGreeting) {
@@ -1325,6 +1354,12 @@
     let items = [];
     let shownArtwork;
     let galleryMatch;
+    let lastCrossingArtwork;
+    let crossingFrame;
+    let crossingsReady = false;
+    let crossingInProgress = false;
+    let jumpNext = true;
+    const crossingInterval = 10;
     const itemIndex = new Map();
     const visible = new Set();
 
@@ -1338,11 +1373,11 @@
       return loaded;
     }
 
-    function currentImage() {
+    function currentImage(candidates = visible) {
       const height = document.documentElement.clientHeight;
       let closest;
       let distance = Infinity;
-      for (const element of visible) {
+      for (const element of candidates) {
         const rect = element.getBoundingClientRect();
         const visibleHeight = Math.min(height, rect.bottom) - Math.max(0, rect.top);
         if (!rect.height || visibleHeight < Math.min(80, rect.height * .45)) continue;
@@ -1352,6 +1387,33 @@
         distance = offset;
       }
       return closest;
+    }
+
+    function scheduleGalleryCrossing() {
+      if (!crossingsReady || crossingInProgress || crossingFrame !== undefined) return;
+      crossingFrame = requestAnimationFrame(() => {
+        crossingFrame = undefined;
+        if (document.hidden || document.querySelector('dialog[open]')) return;
+        const index = currentImage();
+        if (index === undefined) return;
+        const artwork = index + 1;
+        if (lastCrossingArtwork === undefined) {
+          lastCrossingArtwork = Math.floor(artwork / crossingInterval) * crossingInterval;
+          return;
+        }
+        // A fresh crossing needs a full interval in either scroll direction.
+        const steps = Math.trunc((artwork - lastCrossingArtwork) / crossingInterval);
+        if (!steps) return;
+        lastCrossingArtwork += steps * crossingInterval;
+        const crossing = crossGallery(jumpNext);
+        if (!crossing) return;
+        jumpNext = !jumpNext;
+        crossingInProgress = true;
+        void crossing.then(landed => {
+          crossingInProgress = false;
+          if (landed) scheduleGalleryCrossing();
+        });
+      });
     }
 
     function artworkInView() {
@@ -1540,12 +1602,16 @@
 
     function revealMatch(entry, scrollTop) {
       if (!entry.reference) {
+        lastCrossingArtwork = undefined;
         window.scrollTo({ top: scrollTop ?? 0, behavior: 'instant' });
         return;
       }
       const hash = location.hash;
       void Promise.resolve(galleryReady).then(gallery => {
-        if (location.hash === hash && !gallery?.revealImage?.(entry.reference, scrollTop)) {
+        if (location.hash !== hash) return;
+        if (gallery?.revealImage?.(entry.reference, scrollTop)) {
+          lastCrossingArtwork = undefined;
+        } else {
           searchStatus.textContent = 'This artwork is unavailable in the gallery.';
         }
       });
@@ -1733,7 +1799,9 @@
       }
       if (Number.isFinite(entry.top)) {
         const scroll = () => window.requestAnimationFrame(() => {
-          if (historyLocation() === entry) window.scrollTo({ top: entry.top, behavior: 'instant' });
+          if (historyLocation() !== entry) return;
+          lastCrossingArtwork = undefined;
+          window.scrollTo({ top: entry.top, behavior: 'instant' });
         });
         if (galleryReady && !rendered) void galleryReady.then(gallery => gallery?.firstReady).then(scroll, scroll);
         else scroll();
@@ -1744,6 +1812,7 @@
     window.addEventListener('popstate', restoreHistoryLocation);
     window.addEventListener('pageshow', event => {
       if (!event.persisted) return;
+      lastCrossingArtwork = undefined;
       if (mode === 'dismissed') setMode('collapsed');
       if (!restoreHistoryLocation() && !openMatchFromUrl(false)) setMode('collapsed');
     });
@@ -1802,12 +1871,19 @@
         else visible.delete(target);
       }
       schedulePreview();
+      scheduleGalleryCrossing();
     });
     for (const [index, item] of items.entries()) {
       itemIndex.set(item.element, index);
       observer.observe(item.element);
     }
     document.querySelector('.gallery')?.addEventListener('gallery-artworkchange', schedulePreview);
+    if (items.length < crossingInterval) return;
+    await rendered.firstReady;
+    const initialArtwork = (currentImage(itemIndex.keys()) ?? -1) + 1;
+    lastCrossingArtwork = Math.floor(initialArtwork / crossingInterval) * crossingInterval;
+    crossingsReady = true;
+    window.addEventListener('scroll', scheduleGalleryCrossing, { passive: true });
   }
 
   void start();
