@@ -3455,6 +3455,10 @@
           "source": "record",
           "reference": "https://digitalshamans.co.uk/galleries/slag/",
           "modifiedAt": "2026-12-03T03:20:59Z"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-05T23:36:18.5463844+00:00"
         }
       },
       "tags": [
@@ -3468,7 +3472,13 @@
       "width": 1920,
       "height": 1080,
       "artStyle": "Stylised",
-      "project": "Slag"
+      "project": "Slag",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ]
     },
     "0e642b78-3c2e-898c-8e0c-e2f6b212d97e": {
       "media": [
@@ -26065,6 +26075,10 @@
           "source": "record",
           "reference": "https://digitalshamans.co.uk/galleries/slag/",
           "modifiedAt": "2026-12-03T03:20:59Z"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-05T23:36:18.5463844+00:00"
         }
       },
       "tags": [
@@ -26078,7 +26092,13 @@
       "width": 1920,
       "height": 1080,
       "artStyle": "Stylised",
-      "project": "Slag"
+      "project": "Slag",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ]
     },
     "5d7dee4d-cbc0-8828-8ce4-ae36864f5fd8": {
       "media": [
@@ -29007,6 +29027,10 @@
           "source": "record",
           "reference": "https://digitalshamans.co.uk/galleries/slag/",
           "modifiedAt": "2026-12-03T03:20:59Z"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-05T23:36:18.5463844+00:00"
         }
       },
       "tags": [
@@ -29022,7 +29046,13 @@
       "width": 1920,
       "height": 1080,
       "artStyle": "Stylised",
-      "project": "Slag"
+      "project": "Slag",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ]
     },
     "672e07c1-c80c-8c01-9edf-78ae3a41a5f3": {
       "media": [
@@ -32270,6 +32300,10 @@
           "source": "record",
           "reference": "https://digitalshamans.co.uk/galleries/slag/",
           "modifiedAt": "2026-12-03T03:20:59Z"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-05T23:36:18.5463844+00:00"
         }
       },
       "tags": [
@@ -32279,7 +32313,13 @@
       "width": 1920,
       "height": 1080,
       "artStyle": "Stylised",
-      "project": "Slag"
+      "project": "Slag",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ]
     },
     "743d7c15-cf66-86a0-b7e3-38a39588feb6": {
       "media": [
@@ -44129,6 +44169,10 @@
           "source": "record",
           "reference": "https://digitalshamans.co.uk/galleries/slag/",
           "modifiedAt": "2026-12-03T03:20:59Z"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-05T23:36:18.5463844+00:00"
         }
       },
       "tags": [
@@ -44144,7 +44188,13 @@
       "width": 1920,
       "height": 1080,
       "artStyle": "Stylised",
-      "project": "Slag"
+      "project": "Slag",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ]
     },
     "9c36430e-6ae8-8e7b-8da4-0d09b73fe099": {
       "media": [
@@ -45866,6 +45916,10 @@
           "source": "record",
           "reference": "https://digitalshamans.co.uk/galleries/slag/",
           "modifiedAt": "2026-12-03T03:20:59Z"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-05T23:36:18.5463844+00:00"
         }
       },
       "tags": [
@@ -45881,7 +45935,13 @@
       "width": 1920,
       "height": 1080,
       "artStyle": "Stylised",
-      "project": "Slag"
+      "project": "Slag",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ]
     },
     "a4062cb0-885a-8032-901e-b6c5726fed19": {
       "media": [
@@ -55259,6 +55319,10 @@
           "source": "record",
           "reference": "https://digitalshamans.co.uk/galleries/slag/",
           "modifiedAt": "2026-12-03T03:20:59Z"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-05T23:36:18.5463844+00:00"
         }
       },
       "tags": [
@@ -55272,7 +55336,13 @@
       "width": 1920,
       "height": 1080,
       "artStyle": "Stylised",
-      "project": "Slag"
+      "project": "Slag",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ]
     },
     "c6dd8718-f583-8ec3-aacc-c1236ee2601f": {
       "media": [
@@ -59262,6 +59332,10 @@
           "source": "record",
           "reference": "https://digitalshamans.co.uk/galleries/slag/",
           "modifiedAt": "2026-12-03T03:20:59Z"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-05T23:36:18.5463844+00:00"
         }
       },
       "tags": [
@@ -59275,7 +59349,13 @@
       "width": 1920,
       "height": 1080,
       "artStyle": "Stylised",
-      "project": "Slag"
+      "project": "Slag",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ]
     },
     "d3b2f43d-919b-8036-93fd-cf738c030ae0": {
       "media": [
@@ -62362,6 +62442,10 @@
           "source": "record",
           "reference": "https://digitalshamans.co.uk/galleries/slag/",
           "modifiedAt": "2026-12-03T03:20:59Z"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-05T23:36:18.5463844+00:00"
         }
       },
       "tags": [
@@ -62375,7 +62459,13 @@
       "width": 1920,
       "height": 1080,
       "artStyle": "Stylised",
-      "project": "Slag"
+      "project": "Slag",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ]
     },
     "ddd147df-7d39-823c-96c3-44fe365092f2": {
       "media": [
@@ -64439,6 +64529,10 @@
           "source": "record",
           "reference": "https://digitalshamans.co.uk/galleries/slag/",
           "modifiedAt": "2026-12-03T03:20:59Z"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-05T23:36:18.5463844+00:00"
         }
       },
       "tags": [
@@ -64452,7 +64546,13 @@
       "width": 1920,
       "height": 1080,
       "artStyle": "Stylised",
-      "project": "Slag"
+      "project": "Slag",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ]
     },
     "e83cabee-f1cd-8156-ae84-876466a762de": {
       "media": [
@@ -69774,6 +69874,10 @@
           "source": "record",
           "reference": "https://digitalshamans.co.uk/galleries/slag/",
           "modifiedAt": "2026-12-03T03:20:59Z"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-05T23:36:18.5463844+00:00"
         }
       },
       "tags": [
@@ -69787,7 +69891,13 @@
       "width": 1920,
       "height": 1080,
       "artStyle": "Stylised",
-      "project": "Slag"
+      "project": "Slag",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ]
     },
     "fdae4149-86d2-8f02-8b58-89fbf32adddb": {
       "media": [
