@@ -1,0 +1,40 @@
+.portfolio-filter-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .25rem .75rem;
+  margin-block: .35rem .7rem;
+  padding: .3rem .6rem;
+  border: 1px solid var(--border);
+  border-radius: .4rem;
+  font-size: .9rem;
+}
+.portfolio-filter-status[hidden],
+[data-portfolio-filtered] .portfolio-tile-preview { display: none; }
+.portfolio-filter-status p { margin: 0; }
+.portfolio-filter-status button,
+.gallery-commentary__filters button {
+  min-block-size: 32px;
+  padding-inline: .5rem;
+  border: 1px solid var(--border);
+  border-radius: .35rem;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+.portfolio-filter-status button:hover,
+.gallery-commentary__filters button:hover { background: rgb(255 255 255 / .06); }
+.gallery-commentary__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem;
+  padding: .26rem .65rem;
+  border-block-end: 1px solid var(--border);
+}
+.gallery-commentary__choice[aria-pressed="true"] { background: rgb(255 255 255 / .08); }
+@media (any-pointer: coarse) {
+  .portfolio-filter-status button { min-block-size: 44px; }
+  .gallery-commentary__filters button { min-block-size: 44px; }
+}

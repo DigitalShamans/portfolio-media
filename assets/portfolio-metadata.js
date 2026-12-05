@@ -117,7 +117,7 @@ const PortfolioMetadata = (() => {
       const loaded = await current.ready;
       if (loaded) {
         options.audit?.reused.add(entry.url);
-        return loaded;
+        return loaded.fullDocument ?? loaded;
       }
     }
     try {

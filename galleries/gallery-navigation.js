@@ -1,8 +1,13 @@
-(function () {
+(function enableGalleryNavigation() {
   'use strict';
 
   const diagnostics = window.PortfolioDiagnostics;
   const navigation = document.querySelector('.gallery-navigation');
+  if (window.PortfolioFilters?.pending) {
+    void window.PortfolioFilters.ready.then(enableGalleryNavigation);
+    return;
+  }
+  if (navigation?.dataset?.filtersNoDestinations !== undefined) return;
   if (!navigation || navigator.maxTouchPoints < 1) {
     diagnostics?.state('gallery-swipe', 'Unavailable', navigation
       ? 'Chrome reports no touchscreen.' : 'This gallery has no adjacent gallery navigation.');

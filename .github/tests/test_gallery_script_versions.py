@@ -14,6 +14,32 @@ spec.loader.exec_module(versions)
 
 
 class GalleryScriptVersionsTests(unittest.TestCase):
+    def test_portfolio_filters_keep_artwork_overrides_combinations_and_personal_exclusions(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            document = {'artStyle': 'Stylised', 'platforms': ['PC VR'], 'items': [
+                {'image': 'Base.jpg'},
+                {'image': 'Alternate.jpg', 'artworkIds': ['alternate']},
+            ]}
+            for path, data in {
+                '_data/portfolio.json': {'recent': [{'folder': 'locked', 'locked': True}]},
+                'artworks.json': {'artworks': {'alternate': {'artStyle': 'Realistic', 'platforms': ['PC', 'Xbox']}}},
+                'galleries/example/index.html': '---\nlayout: gallery\n---\n',
+                'artur/galleries/example/index.html': '---\nlayout: gallery\ngallery_exclude: ["Base.jpg"]\n---\n',
+                'galleries/example/gallery.json': document,
+                'galleries/locked/gallery.json': document,
+            }.items():
+                file = root / path
+                file.parent.mkdir(parents=True, exist_ok=True)
+                file.write_text(data if isinstance(data, str) else json.dumps(data), encoding='utf-8')
+            with patch.object(versions, 'ROOT', root):
+                index = versions.portfolio_filter_data(['example', 'locked'])
+            self.assertEqual(list(index['artworks']), ['example'])
+            self.assertEqual(index['artworks']['example']['Base.jpg'], ['stylised', 'vr'])
+            self.assertEqual(index['artworks']['example']['alternate'], ['realistic', 'pc'])
+            self.assertEqual(index['routes']['/galleries/example/']['matches'], [['realistic', 'pc'], ['stylised', 'vr']])
+            self.assertEqual(index['routes']['/artur/galleries/example/']['matches'], [['realistic', 'pc']])
+
     def test_tile_ids_keep_the_shared_cover_when_the_image_and_gallery_move(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

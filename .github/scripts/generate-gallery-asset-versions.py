@@ -252,6 +252,80 @@ def portfolio_metadata_versions(galleries):
     return result
 
 
+def portfolio_filter_data(galleries):
+    catalogue = json.loads((ROOT / 'artworks.json').read_text(encoding='utf-8'))['artworks']
+    portfolio = json.loads((ROOT / '_data/portfolio.json').read_text(encoding='utf-8'))
+    locked = {item['folder'] for item in portfolio['recent'] if item.get('locked')}
+    routes, artworks = {}, {}
+
+    def as_list(value):
+        return value.split(',') if isinstance(value, str) else value if isinstance(value, list) else []
+
+    def platform_labels(record):
+        return [label.strip().lower() for field in ('platforms', 'workPlatforms')
+                for label in as_list(record.get(field)) if isinstance(label, str) and label.strip()]
+
+    def labels(record, gallery):
+        style = record.get('artStyle') or gallery.get('artStyle')
+        style = style.strip().lower() if isinstance(style, str) else ''
+        result = []
+        if style in ('stylised', 'stylized'):
+            result.append('stylised')
+        elif style in ('realistic', 'photorealistic', 'photorealism'):
+            result.append('realistic')
+        platforms = platform_labels(record) or platform_labels(gallery)
+        if any(re.search(r'\b(?:vr|virtual reality|oculus|meta quest|psvr)\b', label) for label in platforms):
+            result.append('vr')
+        if any(label in ('pc', 'windows', 'microsoft windows', 'linux', 'macos', 'mac os') for label in platforms):
+            result.append('pc')
+        return result
+
+    def gallery_page(folder, voice):
+        prefix = 'artur/' if voice == 'personal' else ''
+        path = ROOT / f'{prefix}galleries/{folder}/index.html'
+        if not path.is_file():
+            return None
+        opening, _, rest = path.read_text(encoding='utf-8-sig').partition('\n')
+        front, closing, _ = rest.partition('\n---')
+        if (opening != '---' or not closing or
+                not re.search(r'''^layout:\s+["']?gallery["']?\s*$''', front, re.MULTILINE) or
+                re.search(r'^\s*(seo_noindex:\s*true|sitemap:\s*false|redirect_to:|redirect:)', front, re.MULTILINE)):
+            return None
+        exclusions = re.search(r'^gallery_exclude:[ \t]*(\[[^\n]*\])', front, re.MULTILINE)
+        return f'/{prefix}galleries/{folder}/', set(json.loads(exclusions[1])) if exclusions else set()
+
+    for folder in galleries:
+        if folder in locked:
+            continue
+        pages = [page for voice in ('studio', 'personal') if (page := gallery_page(folder, voice))]
+        if not pages:
+            continue
+        document = json.loads((ROOT / 'galleries' / folder / 'gallery.json').read_text(encoding='utf-8-sig'))
+        gallery = document if isinstance(document, dict) else {}
+        artwork_labels = artworks[folder] = {}
+        groups = []
+        for item in manifest_items(document):
+            names = [name for name in (item['image'], item.get('compare'), *(item.get('additionalImages') or [])) if name]
+            ids = item.get('artworkIds') or [None] * len(names)
+            group = []
+            for name, artwork_id in zip(names, ids):
+                flags = labels(catalogue.get(artwork_id, {}), gallery)
+                artwork_labels[name] = flags
+                if artwork_id:
+                    artwork_labels[artwork_id] = flags
+                group.append(flags)
+            groups.append((item['image'], group))
+        for route, excluded in pages:
+            # Keep style/platform combinations that occur on the same artwork placement.
+            matches = sorted({'+'.join(flags) for primary, group in groups if primary not in excluded
+                              for flags in group})
+            routes[route] = {'folder': folder, 'matches': [value.split('+') for value in matches if value],
+                             'galleryLabels': labels({}, gallery)}
+    result = {'routes': routes, 'artworks': artworks}
+    revision = hashlib.sha256(json.dumps(result, sort_keys=True).encode()).hexdigest()
+    return {'revision': revision, **result}
+
+
 if __name__ == '__main__':
     state = ROOT / 'gallery-webp-state.json'
     release = json.loads(state.read_text(encoding='utf-8')) if state.is_file() else {}
@@ -269,6 +343,7 @@ if __name__ == '__main__':
         ('portfolio_card_image_urls', card_images),
         ('portfolio_gallery_preloads', portfolio_gallery_preloads(galleries)),
         ('portfolio_metadata_versions', portfolio_metadata_versions(galleries)),
+        ('portfolio_filters', portfolio_filter_data(galleries)),
     ):
         destination = ROOT / '_data' / f'{name}.json'
         destination.write_text(json.dumps(versions, sort_keys=True) + '\n', encoding='utf-8')
