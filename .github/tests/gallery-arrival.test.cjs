@@ -331,6 +331,7 @@ function portfolioBrowser({ href = portfolioHome, from = '', navType = 'push',
     navigationAPI = true, reduced = false, scrollTop = 0, historyState = null,
     timingType = 'navigate', pendingArrival, viewer } = {}) {
   const windowEvents = {}, documentEvents = {};
+  const fadeTimers = new Set();
   const region = { scrollTop };
   const link = {
     href: new URL('galleries/hb-helipad/', href).href, target: '', closest: () => region, hasAttribute: () => false
@@ -353,11 +354,17 @@ function portfolioBrowser({ href = portfolioHome, from = '', navType = 'push',
     performance: { getEntriesByType: () => [{ type: timingType }] },
     matchMedia: () => ({ matches: reduced }),
     requestAnimationFrame: callback => callback(),
+    setTimeout(callback, delay) {
+      const timer = { callback, delay };
+      fadeTimers.add(timer);
+      return timer;
+    },
+    clearTimeout: timer => fadeTimers.delete(timer),
     addEventListener(type, callback) { windowEvents[type] = callback; }
   };
   vm.runInNewContext(portfolioTransition, { window, document, URL, URLSearchParams });
   return {
-    window, document, link, region,
+    window, document, link, region, fadeTimers,
     click(overrides = {}) {
       documentEvents.click({
         button: 0, target: { closest: () => link },
@@ -444,16 +451,47 @@ test('only an EVE-initiated forward navigation fades into regular and recent gal
     assert.deepEqual([...inbound.reveal().types], ['eve-gallery']);
     assert.equal(inbound.window.__galleryDesktopEdgeArrived, true);
     const revealing = inbound.ready();
-    assert.equal(inbound.document.documentElement.dataset.eveGalleryArtwork, 'loading');
+    const state = inbound.document.documentElement.dataset;
+    assert.equal(state.eveGalleryArtwork, 'loading');
+    assert.equal(state.eveGalleryFadeWaiting, '');
+    assert.equal([...inbound.fadeTimers][0].delay, 160);
     firstReady.resolve();
     await revealing;
-    assert.equal(inbound.document.documentElement.dataset.eveGalleryArtwork, 'ready');
+    assert.equal(state.eveGalleryArtwork, 'visible');
+    assert.equal(state.eveGalleryFadeWaiting, undefined);
+    assert.equal(inbound.fadeTimers.size, 0);
 
     const reduced = portfolioBrowser({ href: target, from: home, pendingArrival: target, reduced: true });
     assert.equal(reduced.reveal().skipped, true);
     assert.equal(reduced.document.documentElement.dataset.eveGalleryArtwork, undefined);
     assert.deepEqual([...portfolioBrowser({ href: target, from: home, pendingArrival: target, navType: 'reload' }).reveal().types], []);
   }
+});
+
+test('a slow first artwork releases the page fade and fades in when ready', async () => {
+  const target = portfolioGallery + '#show-work=1';
+  const firstReady = Promise.withResolvers();
+  const viewer = { ready: Promise.resolve({ firstReady: firstReady.promise }) };
+  const inbound = portfolioBrowser({ href: target, from: portfolioHome, pendingArrival: target, viewer });
+  inbound.reveal();
+  const revealing = inbound.ready();
+  const [deadline] = inbound.fadeTimers;
+  deadline.callback();
+  const state = inbound.document.documentElement.dataset;
+  assert.equal(state.eveGalleryFadeWaiting, undefined);
+  assert.equal(state.eveGalleryArtwork, 'loading');
+  firstReady.resolve();
+  await revealing;
+  assert.equal(state.eveGalleryArtwork, 'ready');
+});
+
+test('artwork ready before page reveal is shown by the page fade alone', async () => {
+  const target = portfolioGallery + '#show-work=1';
+  const inbound = portfolioBrowser({ href: target, from: portfolioHome, pendingArrival: target });
+  await inbound.ready();
+  inbound.reveal();
+  assert.equal(inbound.document.documentElement.dataset.eveGalleryArtwork, 'visible');
+  assert.equal(inbound.fadeTimers.size, 0);
 });
 
 test('a plain or keyboard banner click preserves Back’s nested scroll position without intercepting navigation', () => {
@@ -495,12 +533,12 @@ test('the browser reveals the gallery snapshot without replaying or blending the
   assert.match(portfolioStyles, /@view-transition\s*\{\s*navigation:\s*auto/);
   assert.match(portfolioStyles, /:active-view-transition-type\(portfolio-gallery\)::view-transition-new\(root\)\s*\{[^}]*portfolio-gallery-reveal\s+360ms[^}]*mix-blend-mode: normal/);
   assert.match(portfolioStyles, /@keyframes portfolio-gallery-reveal\s*\{\s*from \{ clip-path: inset\(0 0 100% 0\); \}\s*to \{ clip-path: inset\(0\); \}/);
-  assert.doesNotMatch(portfolioTransition, /createElement|\.preventDefault\(|location\.assign|setTimeout/);
+  assert.doesNotMatch(portfolioTransition, /createElement|\.preventDefault\(|location\.assign/);
 });
 
 test('the real home and gallery pages register the reveal before first paint', () => {
   assert.match(portfolioLayout, /page\.font_preview == nil %\}[\s\S]*?page\.url == '\/' or page\.url == site\.data\.personal_portfolio\.home[\s\S]*?include portfolio-gallery-transition\.html/);
-  assert.match(portfolioTransitionInclude, /portfolio-gallery-transition\.js' \| relative_url }}\?v=7"><\/script>/);
+  assert.match(portfolioTransitionInclude, /portfolio-gallery-transition\.js' \| relative_url }}\?v=8"><\/script>/);
   assert.match(portfolioLayout, /recent-galleries-scroll\.js' \| relative_url }}\?v=5/);
   for (const [layout, readyId] of [[layouts[0], 'portfolio-gallery-ready'], [layouts[1], 'access-message']]) {
     const head = layout.split('</head>')[0];
