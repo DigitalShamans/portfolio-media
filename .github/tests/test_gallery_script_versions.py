@@ -79,7 +79,14 @@ class GalleryScriptVersionsTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, 'needs a tracked project image'):
                     versions.portfolio_card_image_urls({old_path: 'first'})
 
+                gallery_preview = '/galleries/new/1440p/Cover.webp'
+                write_cover(gallery_preview)
+                self.assertEqual(versions.portfolio_card_image_urls({}, {gallery_preview: 'gallery'}), {
+                    cover_id: f'{gallery_preview}?v=gallery',
+                })
+
                 write_tiles('/galleries/new/', personal_tile_id=studio_id)
+                write_cover(new_path)
                 with self.assertRaisesRegex(ValueError, 'repeats UUID'):
                     versions.portfolio_card_image_urls({new_path: 'second'})
 

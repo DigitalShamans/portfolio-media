@@ -8,16 +8,16 @@ order, never crossing into the other site or the Hard Bullet gallery set.
 {% assign navigation_loop = 'hard-bullet' %}
 {% if page.portfolio == 'personal' %}
   {% for personal_project in site.data.personal_portfolio.full %}
-    {% if personal_project.url == current_gallery_route %}
-      {% assign navigation_items = site.data.personal_portfolio.full %}
+    {% if personal_project.url == current_gallery_route and personal_project.filterOnly != true %}
+      {% assign navigation_items = site.data.personal_portfolio.full | where_exp: "project", "project.filterOnly != true" %}
       {% assign navigation_loop = 'full' %}
       {% break %}
     {% endif %}
   {% endfor %}
 {% else %}
   {% for studio_project in site.data.portfolio.full %}
-    {% if studio_project.url == current_gallery_route %}
-      {% assign navigation_items = site.data.portfolio.full %}
+    {% if studio_project.url == current_gallery_route and studio_project.filterOnly != true %}
+      {% assign navigation_items = site.data.portfolio.full | where_exp: "project", "project.filterOnly != true" %}
       {% assign navigation_loop = 'full' %}
       {% break %}
     {% endif %}

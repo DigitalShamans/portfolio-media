@@ -62,14 +62,15 @@ def has_registered_image(site, card, catalogue):
         return False
     try:
         url = urlsplit(src)
-        if url.scheme or url.netloc or not url.path.startswith('/projects/'):
+        directories = ('projects', 'galleries') if 'tile_id' in card else ('projects',)
+        if url.scheme or url.netloc or not url.path.startswith(tuple(f'/{directory}/' for directory in directories)):
             return False
         preview = next((media for media in artwork.get('media', []) if media.get('role') == 'preview'), None)
         path = unquote(url.path)
         if not preview or path != unquote(urlsplit(preview['url']).path):
             return False
         file = (site / path.lstrip('/')).resolve()
-        return file.is_relative_to(site / 'projects') and file.is_file()
+        return any(file.is_relative_to(site / directory) for directory in directories) and file.is_file()
     except (OSError, ValueError):
         return False
 

@@ -99,7 +99,7 @@
       <h1 id="portfolio-title" class="portfolio-heading">Full Portfolio</h1>
       <ul class="portfolio-grid">
         {% for project in portfolio.full %}
-          <li>
+          <li{% if project.filterOnly %} data-filter-only hidden{% endif %}>
             {% assign studio_project_url = 'https://www.artstation.com/artwork/' | append: project.id %}
             {% assign preview_url = nil %}
             {% if page.font_preview == nil and project.url %}

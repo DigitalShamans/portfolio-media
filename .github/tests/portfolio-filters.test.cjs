@@ -14,6 +14,7 @@ const data = {
     [`${prefix}/galleries/mixed/`, { folder: 'mixed', matches: [['realistic', 'pc'], ['stylised', 'vr']], galleryLabels: [] }],
     [`${prefix}/galleries/flat/`, { folder: 'flat', matches: [['realistic', 'pc']], galleryLabels: ['realistic', 'pc'] }],
     [`${prefix}/galleries/vr/`, { folder: 'vr', matches: [['stylised', 'vr']], galleryLabels: ['vr'] }],
+    [`${prefix}/galleries/couch-heroes/`, { folder: 'couch-heroes', matches: [['stylised', 'pc']], galleryLabels: ['stylised'] }],
   ])),
   artworks: { mixed: { 'realistic-id': ['realistic', 'pc'], 'stylised-id': ['stylised', 'vr'],
     'compare.jpg': ['stylised', 'vr'] }, flat: {}, vr: {} },
@@ -28,7 +29,7 @@ function node() {
   };
 }
 
-function page(path, { stored, isHome = false, prefix = '', failed = false } = {}) {
+function page(path, { stored, isHome = false, prefix = '', failed = false, filteredFolders = [] } = {}) {
   const requests = [], loads = [], events = {}, window = {};
   const location = new URL(origin + path);
   location.assign = url => loads.push(url);
@@ -38,7 +39,9 @@ function page(path, { stored, isHome = false, prefix = '', failed = false } = {}
   const order = ['mixed', 'flat', 'vr'].map(folder => ({ url: `${prefix}/galleries/${folder}/`, title: folder }));
   const nav = !isHome ? { dataset: { galleryOrder: JSON.stringify(order) },
     querySelector: selector => links[Number(selector.endsWith('--next'))] } : null;
-  const cards = main ? order.map(({ url }) => ({ hidden: false, querySelector: () => ({ href: url }) })) : [];
+  const tiles = [...order, ...filteredFolders.map(folder => ({ url: `${prefix}/galleries/${folder}/`, filterOnly: true }))];
+  const cards = main ? tiles.map(({ url, filterOnly = false }) => ({ hidden: filterOnly,
+    hasAttribute: name => name === 'data-filter-only' && filterOnly, querySelector: () => ({ href: url }) })) : [];
   const sessionStorage = { getItem: () => stored, setItem: (_, value) => { stored = value; }, removeItem: () => { stored = undefined; } };
   window.addEventListener = (name, handler) => { events[name] = handler; };
   const document = { currentScript: { dataset: { index: '/index.json?v=revision', base: '/', home: prefix + '/' } },
@@ -71,6 +74,32 @@ test('homepage filters intersect at artwork level, persist in the tab and clear 
     assert.deepEqual(cards.map(card => card.hidden), [false, false, false]);
     assert.equal(home.stored(), undefined);
     assert.deepEqual(home.requests, ['/index.json?v=revision']);
+  }
+});
+
+test('filter-only Couch Heroes tiles appear for matching filters and hide when all work is shown', async () => {
+  for (const prefix of ['', '/artur']) {
+    const options = { isHome: true, prefix, filteredFolders: ['couch-heroes'] };
+    const home = page(prefix + '/', options);
+    const tile = home.cards.at(-1);
+    assert.equal(tile.hidden, true);
+    await home.filters.select('style', 'stylised');
+    assert.equal(tile.hidden, false);
+    await home.filters.select('platform', 'pc');
+    assert.equal(tile.hidden, false);
+    await home.filters.select('style', 'realistic');
+    assert.equal(tile.hidden, true);
+    await home.filters.select('style');
+    assert.equal(tile.hidden, false);
+    const reopened = page(prefix + '/', { ...options, stored: home.stored() });
+    await reopened.filters.ready;
+    assert.equal(reopened.cards.at(-1).hidden, false);
+    await home.filters.select('platform', 'vr');
+    assert.equal(tile.hidden, true);
+    await home.filters.select('platform', 'pc');
+    await home.filters.select();
+    assert.equal(tile.hidden, true);
+    assert.equal(home.stored(), undefined);
   }
 });
 
