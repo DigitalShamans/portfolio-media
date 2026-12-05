@@ -702,6 +702,7 @@
     } catch { greetingStorage = undefined; }
     let lastGreeting;
     let activeIcon;
+    let timedGreeting = false;
     let timer;
 
     function hide() {
@@ -709,6 +710,7 @@
       tooltip.hidden = true;
       activeIcon?.parentElement.removeAttribute('aria-describedby');
       activeIcon = undefined;
+      timedGreeting = false;
     }
 
     function readGreeting() {
@@ -743,22 +745,39 @@
       return { first, text: first ? `Hi! ${phrase}` : phrase };
     }
 
-    function show(icon) {
-      if (!icon.getClientRects().length) return false;
-      const { first, text } = nextGreeting();
-      if (first) onFirstGreeting();
-      tooltip.textContent = text;
+    function positionGreeting(icon) {
       tooltip.style.insetBlockStart = '';
       tooltip.style.insetBlockEnd = '';
-      tooltip.hidden = false;
-      if (tooltip.getBoundingClientRect().top < (window.visualViewport?.offsetTop ?? 0) + 4) {
+      tooltip.style.insetInlineStart = '';
+      const box = tooltip.getBoundingClientRect();
+      if (dock.dataset?.iconOnly !== undefined) {
+        const view = window.visualViewport;
+        const left = view?.offsetLeft ?? 0;
+        const right = left + (view?.width ?? document.documentElement.clientWidth);
+        const shift = Math.max(left + 4 - box.left, Math.min(0, right - 4 - box.right));
+        if (shift) tooltip.style.insetInlineStart = shift * dock.offsetWidth / dock.getBoundingClientRect().width + 'px';
+      }
+      if (box.top < (window.visualViewport?.offsetTop ?? 0) + 4) {
         const rect = dock.getBoundingClientRect();
         const bottom = (icon.getBoundingClientRect().bottom - rect.top) * dock.offsetWidth / rect.width;
         tooltip.style.insetBlockStart = bottom + 4 + 'px';
         tooltip.style.insetBlockEnd = 'auto';
       }
+    }
+
+    function show(icon, duration) {
+      if (!icon?.getClientRects().length || (duration !== undefined && activeIcon && !timedGreeting)) return false;
+      clearTimeout(timer);
+      timedGreeting = duration !== undefined;
+      const { first, text } = nextGreeting();
+      if (first) onFirstGreeting();
+      tooltip.textContent = text;
+      tooltip.style.pointerEvents = timedGreeting ? 'none' : '';
+      tooltip.hidden = false;
+      positionGreeting(icon);
       activeIcon = icon;
       icon.parentElement.setAttribute('aria-describedby', tooltip.id);
+      if (timedGreeting) hideAfter(duration);
       return true;
     }
 
@@ -768,12 +787,12 @@
     }
 
     function hideAfterLeaving(event) {
-      if (event.pointerType !== 'touch') hideAfter(180);
+      if (!timedGreeting && event.pointerType !== 'touch') hideAfter(180);
     }
 
     for (const icon of dock.querySelectorAll('.gallery-commentary__robot')) {
       icon.addEventListener('pointerenter', event => {
-        if (event.pointerType === 'touch' || event.buttons) return;
+        if (timedGreeting || event.pointerType === 'touch' || event.buttons) return;
         clearTimeout(timer);
         if (activeIcon === icon && tooltip.contains(event.relatedTarget)) return;
         hide();
@@ -782,15 +801,18 @@
       icon.addEventListener('pointerleave', hideAfterLeaving);
     }
     tooltip.addEventListener('pointerenter', event => {
-      if (event.pointerType !== 'touch') clearTimeout(timer);
+      if (!timedGreeting && event.pointerType !== 'touch') clearTimeout(timer);
     });
     tooltip.addEventListener('pointerleave', hideAfterLeaving);
     dock.addEventListener('pointerdown', hide);
     document.addEventListener('pointerdown', event => {
-      if (event.pointerType === 'touch' && !dock.contains(event.target)) hide();
+      if (!timedGreeting && event.pointerType === 'touch' && !dock.contains(event.target)) hide();
     });
     window.addEventListener('blur', hide);
-    window.addEventListener('resize', hide);
+    window.addEventListener('resize', () => {
+      if (timedGreeting && activeIcon) positionGreeting(activeIcon);
+      else hide();
+    });
     document.addEventListener('keydown', event => {
       if (event.key !== 'Escape' || tooltip.hidden) return;
       if (tooltip.getClientRects().length) event.preventDefault();
@@ -908,6 +930,7 @@
   function setMode(next) {
     if (mode !== next) hideGreeting();
     mode = next;
+    if (mode !== 'collapsed') delete dock.dataset.iconOnly;
     const opening = mode === 'opening';
     const expanded = opening || mode === 'preview' || mode === 'questions';
     if (!expanded) {
@@ -1588,6 +1611,7 @@
     let crossingsReady = false;
     let crossingInProgress = false;
     let jumpNext = true;
+    let galleryIconSession;
     const crossingInterval = 7;
     const itemIndex = new Map();
     const visible = new Set();
@@ -1633,6 +1657,13 @@
     }
 
     function trackGalleryScroll() {
+      if (mode === 'collapsed' && !dock.hasAttribute('data-icon-only') && !document.hidden &&
+          !document.querySelector('dialog[open]')) {
+        hideGreeting();
+        dock.dataset.iconOnly = '';
+        galleryIconSession = { landings: 0 };
+        placeDock();
+      }
       const time = performance.now();
       const top = window.scrollY;
       if (galleryScrollSample) {
@@ -1666,11 +1697,17 @@
         lastCrossingArtwork += steps * crossingInterval;
         const crossing = crossGallery(jumpNext, nearbyGalleryArtworks, galleryScrollLead);
         if (!crossing) return;
+        const iconSession = dock.hasAttribute('data-icon-only') ? galleryIconSession : undefined;
         jumpNext = !jumpNext;
         crossingInProgress = true;
         void crossing.then(landed => {
           crossingInProgress = false;
-          if (landed) scheduleGalleryCrossing();
+          if (!landed) return;
+          if (iconSession && iconSession === galleryIconSession && dock.hasAttribute('data-icon-only') &&
+              ++iconSession.landings % 2 === 0) {
+            showGreeting(trigger.querySelector('.gallery-commentary__robot'), 1000);
+          }
+          scheduleGalleryCrossing();
         });
       });
     }
@@ -2137,11 +2174,12 @@
       observer.observe(item.element);
     }
     document.querySelector('.gallery')?.addEventListener('gallery-artworkchange', schedulePreview);
-    if (items.length < crossingInterval) return;
     await rendered.firstReady;
-    const initialArtwork = (currentImage(itemIndex.keys()) ?? -1) + 1;
-    lastCrossingArtwork = Math.floor(initialArtwork / crossingInterval) * crossingInterval;
-    crossingsReady = true;
+    if (items.length >= crossingInterval) {
+      const initialArtwork = (currentImage(itemIndex.keys()) ?? -1) + 1;
+      lastCrossingArtwork = Math.floor(initialArtwork / crossingInterval) * crossingInterval;
+      crossingsReady = true;
+    }
     window.addEventListener('scroll', trackGalleryScroll, { passive: true });
   }
 

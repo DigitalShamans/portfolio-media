@@ -96,6 +96,26 @@ body:has(dialog[open]) .gallery-commentary {
   box-shadow: none;
 }
 
+.gallery-commentary[data-icon-only] .gallery-commentary__trigger {
+  justify-content: center;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  padding: 0;
+}
+
+.gallery-commentary[data-icon-only] .gallery-commentary__launcher-text {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.gallery-commentary[data-icon-only] .gallery-commentary__launcher .gallery-commentary__close {
+  display: none;
+}
+
 .gallery-commentary__trigger:not(:has(.gallery-commentary__robot))::before {
   content: '';
   inline-size: .44rem;
@@ -132,6 +152,10 @@ body:has(dialog[open]) .gallery-commentary {
   background: var(--commentary-surface);
   box-shadow: 0 4px 14px #0008;
   font-size: 1rem;
+}
+
+.gallery-commentary[data-icon-only] .gallery-commentary__greeting {
+  max-inline-size: min(16rem, var(--commentary-max-width, calc(100vw - 24px)));
 }
 
 .gallery-commentary__robot-head {
