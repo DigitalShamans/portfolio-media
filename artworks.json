@@ -64754,6 +64754,18 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-05T23:54:27.5420024+00:00"
+        },
+        "project": {
+          "source": "manual",
+          "modifiedAt": "2026-12-05T23:54:27.5420024+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-05T23:54:27.5420024+00:00"
         }
       },
       "tags": [
@@ -64765,7 +64777,15 @@
         "Fantasy"
       ],
       "width": 1920,
-      "height": 1080
+      "height": 1080,
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ],
+      "project": "Slag",
+      "artStyle": "Stylised"
     },
     "e92cc6bb-7492-8b8b-a6b4-57369093796a": {
       "media": [
