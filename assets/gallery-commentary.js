@@ -2048,6 +2048,25 @@
     restore?.addEventListener('click', () => openCurrent());
     explore.addEventListener('click', () => openCurrent());
     searchBack.addEventListener('click', () => openCurrent());
+    if (dialogueEnabled) {
+      document.addEventListener('click', event => {
+        if (panel.hidden || !event.detail || event.defaultPrevented || event.button !== 0 ||
+            event.ctrlKey || event.metaKey || event.shiftKey || event.altKey ||
+            event.target.closest?.('button, input, select, textarea, summary, a:not(.shot)')) return;
+        const { clientX: x, clientY: y } = event;
+        const body = panelBody.getBoundingClientRect();
+        if (y < body.top || y >= body.bottom) return;
+        // The scrollable body clips CSS hit areas. Add one button width on the outside.
+        const back = Array.from(panelBody.querySelectorAll('.gallery-commentary__arrow-back')).find(button => {
+          const { left, width, top, bottom } = button.getBoundingClientRect();
+          return x >= left - width && x < left && y >= top && y < bottom;
+        });
+        if (!back) return;
+        event.preventDefault();
+        event.stopPropagation();
+        back.click();
+      }, { capture: true });
+    }
     locationBack?.addEventListener('click', () => {
       if (historyLocation()?.destination) history.back();
     });
