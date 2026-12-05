@@ -88,11 +88,3 @@
 .portfolio-diagnostics__coverage-row progress::-webkit-progress-bar { background: #333; border-radius: 1rem; }
 .portfolio-diagnostics__coverage-row progress::-webkit-progress-value { background: var(--coverage-fill); border-radius: 1rem; }
 .portfolio-diagnostics__coverage-row progress::-moz-progress-bar { background: var(--coverage-fill); border-radius: 1rem; }
-.portfolio-diagnostics .portfolio-diagnostics__coverage-figures {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: .4rem .7rem;
-  margin-block: 1rem .5rem;
-}
-.portfolio-diagnostics__coverage-figures dt { font-weight: 400; }
-.portfolio-diagnostics__coverage-figures dd { margin: 0; text-align: end; }

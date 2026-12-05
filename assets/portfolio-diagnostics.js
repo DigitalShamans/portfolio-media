@@ -32,13 +32,16 @@
   const input = { wheel: 0, smallPixelWheel: 0, touchStarts: 0, mousePresses: 0, penPresses: 0, scrollEvents: 0 };
   const pageId = performance.timeOrigin;
   const portfolios = { studio: 'Studio portfolio', personal: 'Personal portfolio' };
+  const evidenceSources = {
+    record: 'Production records', visual: 'Visual analysis', manual: 'Manual catalogue edits', commentary: 'Authored EVE commentary',
+  };
   let panel, results, summary, status, actions, manualCopy, stylesheet;
   let website, eve;
   let eveVoice = /^\/artur(?:\/|$)/.test(location.pathname) ? 'personal' : 'studio';
   let renderTimer, frameRequest;
   let activeTest, lastTest;
   let eveRunning = false;
-  let renderedVoice, renderedSearch, renderedValidation;
+  let renderedVoice, renderedSearch, renderedValidation, renderedResult;
   let movement = 0;
   let priorPages = readPriorPages();
 
@@ -290,26 +293,13 @@
     list.append(dt, dd);
   }
 
-  function renderCoverage(body, report) {
-    if (report) {
-      const source = document.createElement('p');
-      source.className = 'portfolio-diagnostics__coverage-source';
-      source.textContent = report.mode === 'full validation' ? 'Full validation' : 'Last normal EVE search';
-      body.append(source);
-    }
-    const { gallery = {}, artwork = {}, commentary = {} } = report ?? {};
-    for (const [label, value, total] of [
-      ['Gallery metadata', gallery.structured, gallery.expected],
-      ['Artwork metadata', artwork.resolvedPlacements, artwork.expectedPlacements],
-      ['Artwork indexing', artwork.indexedPlacements, artwork.expectedPlacements],
-      ['Gallery commentary', commentary.galleriesWithAuthoredNotes, gallery.expected],
-      ['Page commentary', commentary.pageTopics, commentary.pageTopics],
-    ]) {
+  function renderBars(body, rows, total) {
+    for (const [label, value] of rows) {
       const item = document.createElement('div');
       item.className = 'portfolio-diagnostics__coverage-row';
       const name = document.createElement('span'), count = document.createElement('strong');
       name.textContent = label;
-      count.textContent = report ? ratio(value, total) : '—';
+      count.textContent = ratio(value, total);
       item.append(name, count);
       const bar = document.createElement('progress');
       bar.setAttribute('aria-hidden', 'true');
@@ -319,17 +309,75 @@
       item.append(bar);
       body.append(item);
     }
-    const figures = document.createElement('dl');
-    figures.className = 'portfolio-diagnostics__coverage-figures';
+  }
+
+  function indexCounts(report) {
+    const count = (value, total) => `${value ?? 'Unknown'}/${total ?? '?'}`;
+    const { gallery, artwork } = report;
+    return `${count(gallery.retrieved, gallery.expected)} galleries loaded · ` +
+      `${count(artwork.indexedPlacements, artwork.expectedPlacements)} artwork placements indexed`;
+  }
+
+  function renderLastResult(body, result, search) {
+    const heading = document.createElement('h4');
+    heading.textContent = 'Used in last search';
+    body.append(heading);
+    const summary = document.createElement('p');
+    summary.textContent = result ? [result.title, result.method, ...(result.corrections ?? [])].filter(Boolean).join(' · ') :
+      'Search with EVE to see what she used for the match.';
+    body.append(summary);
+    if (result?.sources?.length) {
+      const list = document.createElement('ul');
+      for (const [label, origin] of result.sources) {
+        const item = document.createElement('li');
+        item.textContent = [label, evidenceSources[origin]].filter(Boolean).join(' — ');
+        list.append(item);
+      }
+      body.append(list);
+    } else if (result?.method === 'Gallery fallback') {
+      const note = document.createElement('p');
+      note.textContent = 'EVE selected a preset gallery because the search found no match.';
+      body.append(note);
+    }
+    if (result && search) {
+      const index = document.createElement('p');
+      index.className = 'portfolio-diagnostics__coverage-source';
+      index.textContent = 'Last search index · ' + indexCounts(search);
+      body.append(index);
+    }
+  }
+
+  function renderCoverage(body, report) {
+    const heading = document.createElement('h4');
+    heading.textContent = 'Available to EVE';
+    body.append(heading);
     if (!report) return;
-    const cache = [report.topics?.state, report.artworkCatalogue?.state];
-    const cached = cache.filter(value => value === 'offline fallback').length;
-    coverageRow(figures, 'Failed gallery requests', gallery.failed ?? 'Unknown');
-    coverageRow(figures, 'Unresolved artwork UUIDs', artwork.unresolvedIds ?? 'Unknown');
-    coverageRow(figures, 'Offline cache fallback', cached ? `${cached} of 2 catalogues` :
-      cache.every(value => value === 'retrieved') ? 'None used' : 'Unknown');
-    coverageRow(figures, 'Metadata loading time', (report.durationMs / 1000).toFixed(2) + ' s');
-    body.append(figures);
+    const { gallery, artwork, knowledge } = report;
+    const source = document.createElement('p');
+    source.className = 'portfolio-diagnostics__coverage-source';
+    source.textContent = report.mode === 'full validation' ? 'Full validation · ' + indexCounts(report) : 'Last search snapshot';
+    body.append(source);
+    if (!knowledge) return;
+    const total = artwork.expectedPlacements;
+    renderBars(body, [
+      ['Titles', knowledge.titles],
+      ['Descriptions and captions', knowledge.descriptions],
+      ['Subjects and style', knowledge.subjects],
+      ['Project names', knowledge.projects],
+      ['Engines, tools and platforms', knowledge.production],
+      ['Contributors and responsibilities', knowledge.credits],
+    ], total);
+    const sources = document.createElement('details');
+    const label = document.createElement('summary');
+    label.textContent = 'Information sources';
+    const note = document.createElement('p');
+    note.textContent = 'An artwork can draw on more than one source.';
+    sources.append(label, note);
+    renderBars(sources, Object.entries(evidenceSources).map(([key, title]) => [title, knowledge.sources[key]]), total);
+    const commentary = document.createElement('p');
+    commentary.textContent = 'Galleries with authored commentary · ' + ratio(report.commentary.galleriesWithAuthoredNotes, gallery.expected);
+    sources.append(commentary);
+    body.append(sources);
   }
 
   function latestMeasurement(feature) {
@@ -348,6 +396,7 @@
     const feature = 'eve-validation-' + eveVoice;
     const validation = latestMeasurement(feature) ?? latestMeasurement('eve-validation');
     const lastSearch = latestMeasurement('eve-search');
+    const lastResult = latestMeasurement('eve-result');
     const stateText = eve.querySelector('[data-eve-status]');
     stateText.textContent = (eveRunning && `Checking ${portfolios[eveRunning]}…`) || features[feature]?.reason ||
       (validation ? validation.details.status : diagnostics.runEveValidation
@@ -355,13 +404,15 @@
     for (const choice of eve.querySelectorAll('[data-eve-voice]')) {
       choice.setAttribute('aria-pressed', String(choice.dataset.eveVoice === eveVoice));
     }
-    if (renderedVoice === eveVoice && renderedSearch === lastSearch && renderedValidation === validation) return;
+    if (renderedVoice === eveVoice && renderedSearch === lastSearch && renderedValidation === validation && renderedResult === lastResult) return;
     renderedVoice = eveVoice;
     renderedSearch = lastSearch;
     renderedValidation = validation;
+    renderedResult = lastResult;
     const body = eve.querySelector('[data-eve-results]');
     body.replaceChildren();
     const report = validation?.details ?? lastSearch?.details;
+    renderLastResult(body, lastResult?.details, lastSearch?.details);
     renderCoverage(body, report);
     if (!report) return;
     const detailPanel = document.createElement('details');
