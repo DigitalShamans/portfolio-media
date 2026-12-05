@@ -8120,6 +8120,10 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "project": {
+          "source": "manual",
+          "modifiedAt": "2026-12-05T11:29:48.7759514+00:00"
         }
       },
       "tags": [
@@ -8127,7 +8131,8 @@
         "Prop Model"
       ],
       "width": 3840,
-      "height": 2160
+      "height": 2160,
+      "project": "Carve Snowboarding"
     },
     "1f5d3a73-fa9e-8896-8171-14f618e5032f": {
       "media": [
