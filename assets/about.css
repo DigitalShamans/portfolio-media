@@ -149,7 +149,7 @@
 }
 
 @media (hover: none) and (pointer: coarse) {
-  .about-content { font-size: .8125rem; }
+  .about-content { font-size: .875rem; }
 
   .about-intro .about-title { font-size: calc(clamp(1.625rem, 3.2vw, 2.5rem) - .0625rem); }
 

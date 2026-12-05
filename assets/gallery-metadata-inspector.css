@@ -79,3 +79,10 @@
   color: #ccc;
   font-size: .76rem;
 }
+
+@media (hover: none) and (pointer: coarse) {
+  body:has(> .site-header .site-brand--studio) .gallery-metadata-inspector
+    :is(details dl, dl[data-inspector-identity]) {
+    font-size: .875rem;
+  }
+}
