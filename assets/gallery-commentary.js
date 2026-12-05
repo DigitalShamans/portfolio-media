@@ -168,20 +168,26 @@
       const landingY = keepYVisible(to.top + approachY * height * bend) - to.top;
       const dx = from.left - to.left;
       const dy = from.top - to.top;
+      const { keyframes, pathLength } = sampleFlightPath(
+        { x: dx, y: dy }, { x: takeoffX, y: takeoffY }, { x: landingX, y: landingY }
+      );
+      return { keyframes, duration: Math.round(300 + 820 * pathLength / Math.hypot(width, height)) };
+    }
 
+    function sampleFlightPath(start, launch, approach) {
       // Space the samples by distance so the easing controls speed along the curve.
       const segments = 24;
-      let previousX = dx;
-      let previousY = dy;
+      let previousX = start.x;
+      let previousY = start.y;
       let pathLength = 0;
       const samples = Array.from({ length: segments + 1 }, (_, index) => {
         const t = index / segments;
         const u = 1 - t;
-        const start = u ** 3;
+        const origin = u ** 3;
         const takeoff = 3 * u ** 2 * t;
         const landing = 3 * u * t ** 2;
-        const x = start * dx + takeoff * takeoffX + landing * landingX;
-        const y = start * dy + takeoff * takeoffY + landing * landingY;
+        const x = origin * start.x + takeoff * launch.x + landing * approach.x;
+        const y = origin * start.y + takeoff * launch.y + landing * approach.y;
         pathLength += Math.hypot(x - previousX, y - previousY);
         previousX = x;
         previousY = y;
@@ -189,7 +195,7 @@
       });
       return {
         keyframes: samples.map(sample => ({ translate: sample.translate, offset: sample.distance / pathLength })),
-        duration: Math.round(300 + 820 * pathLength / Math.hypot(width, height)),
+        pathLength,
       };
     }
 
@@ -210,20 +216,21 @@
     }
 
     function galleryCrossingPath(from, to, { top, width, height }, distance, jump) {
-      const arcHeight = jump ? Math.min(height * .18, 38 + distance * .12) : Math.min(height * .08, 24 + distance * .042);
-      const above = Math.max(0, Math.min(from.top, to.top) - top - margin);
-      const below = Math.max(0, top + height - margin - Math.max(from.bottom, to.bottom));
-      const rise = above < arcHeight * .4 && below > above ? -Math.min(arcHeight, below) : Math.min(arcHeight, above);
-      const keyframes = Array.from({ length: 25 }, (_, index) => {
-        const progress = index / 24;
-        // A hop has one ballistic arc. The flight levels out before descending.
-        const climb = Math.min(1, progress / .34, (1 - progress) / .32);
-        const arc = jump ? 4 * progress * (1 - progress) : climb * climb * (3 - 2 * climb);
-        const verticalProgress = jump ? progress : progress * progress * (3 - 2 * progress);
-        const x = (from.left - to.left) * (1 - progress);
-        const y = (from.top - to.top) * (1 - verticalProgress) - rise * arc;
-        return { translate: `${x}px ${y}px` };
-      });
+      const horizontal = to.left - from.left;
+      const vertical = to.top - from.top;
+      const bend = Math.sign(vertical) * Math.min(height * .18, Math.abs(vertical) * .48);
+      const floor = top + height - Math.max(from.height, to.height) - margin;
+      const visibleY = y => Math.max(top + margin, Math.min(y, floor)) - to.top;
+      // The hop springs vertically. The glide banks away from the destination before turning in.
+      const launch = {
+        x: (jump ? -.92 : -.42) * horizontal,
+        y: visibleY(jump ? from.top + vertical * .77 : from.top - bend),
+      };
+      const approach = {
+        x: (jump ? -.32 : -.06) * horizontal,
+        y: visibleY(jump ? to.top + bend : to.top - vertical * .30),
+      };
+      const { keyframes } = sampleFlightPath({ x: -horizontal, y: -vertical }, launch, approach);
       const duration = jump ? 340 + 340 * distance / width : 860 + 740 * distance / width;
       return { keyframes, duration: Math.round(duration) };
     }
@@ -1367,7 +1374,7 @@
     let crossingsReady = false;
     let crossingInProgress = false;
     let jumpNext = true;
-    const crossingInterval = 10;
+    const crossingInterval = 7;
     const itemIndex = new Map();
     const visible = new Set();
 
