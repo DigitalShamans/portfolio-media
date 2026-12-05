@@ -276,3 +276,20 @@ test('floating diagnostics stay within the viewport, restore on navigation and s
   visit('https://example.test/?diagnostics=0', 2, next.stored);
   assert.equal(next.stored.has(next.positionKey), false);
 });
+
+test('EVE scoring evidence persists across navigation for both portfolio voices', () => {
+  for (const voice of ['studio', 'personal']) {
+    const prefix = voice === 'personal' ? '/artur' : '';
+    const first = visit('https://example.test' + prefix + '/?diagnostics=1', 1);
+    first.load();
+    const details = { voice, title: 'Dungeon', method: 'Direct match', score: 29,
+      contributions: [{ label: 'Artwork title', points: 9 }, { label: 'Exact title bonus', points: 20 }],
+      competitors: [{ title: 'Cellar', score: 8 }] };
+    first.window.PortfolioDiagnostics.state('eve-result', 'Last search result', undefined, details);
+    first.listeners.pagehide();
+    const next = visit('https://example.test' + prefix + '/galleries/dungeon/', 2, first.stored);
+    next.load();
+    const saved = next.window.PortfolioDiagnostics.report().pages[0].features['eve-result'].details;
+    assert.deepEqual(JSON.parse(JSON.stringify(saved)), details);
+  }
+});
