@@ -149,12 +149,12 @@
 }
 
 @media (hover: none) and (pointer: coarse) {
-  .about-content { font-size: .875rem; }
+  .about-content { font-size: .8125rem; }
 
-  .about-intro .about-title { font-size: clamp(1.625rem, 3.2vw, 2.5rem); }
+  .about-intro .about-title { font-size: calc(clamp(1.625rem, 3.2vw, 2.5rem) - .0625rem); }
 
   .about-details h2,
-  .about-details h3 { font-size: 1rem; }
+  .about-details h3 { font-size: .9375rem; }
 
   .about-action {
     flex: initial;
