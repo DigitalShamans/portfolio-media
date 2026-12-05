@@ -8,11 +8,12 @@ const test = require('node:test');
 const root = path.resolve(__dirname, '../..');
 const studio = JSON.parse(fs.readFileSync(path.join(root, '_data/portfolio.json'), 'utf8'));
 const personal = JSON.parse(fs.readFileSync(path.join(root, '_data/personal_portfolio.json'), 'utf8'));
+const defaultStudioTiles = studio.full.filter(project => !project.filterOnly);
 const navigation = fs.readFileSync(path.join(root, '_includes/gallery-navigation.html'), 'utf8');
 const homepage = fs.readFileSync(path.join(root, '_layouts/portfolio.html'), 'utf8');
 
-test('all thirteen studio Full Portfolio cards link to existing local gallery pages', () => {
-  assert.equal(studio.full.length, 13);
+test('the studio Full Portfolio has thirteen default cards and all cards link to local galleries', () => {
+  assert.equal(defaultStudioTiles.length, 13);
   assert.match(homepage, /for project in portfolio\.full/);
   assert.match(homepage, /project\.url \| default: studio_project_url/);
   const seen = new Set();
@@ -29,7 +30,7 @@ test('all thirteen studio Full Portfolio cards link to existing local gallery pa
 });
 
 test('studio Full Portfolio follows the configured card order and wraps last to first', () => {
-  const list = studio.full;
+  const list = defaultStudioTiles;
   assert(list.length > 1);
   assert.match(navigation, /navigation_previous_index = forloop\.index0 \| minus: 1/);
   assert.match(navigation, /navigation_next_index = forloop\.index0 \| plus: 1/);

@@ -7,12 +7,13 @@ const test = require('node:test');
 
 const root = path.resolve(__dirname, '../..');
 const personal = JSON.parse(fs.readFileSync(path.join(root, '_data/personal_portfolio.json'), 'utf8'));
+const defaultPersonalTiles = personal.full.filter(project => !project.filterOnly);
 const recent = JSON.parse(fs.readFileSync(path.join(root, '_data/portfolio.json'), 'utf8')).recent;
 const navigation = fs.readFileSync(path.join(root, '_includes/gallery-navigation.html'), 'utf8');
 const homepage = fs.readFileSync(path.join(root, '_layouts/portfolio.html'), 'utf8');
 
-test('all 13 Full Portfolio cards resolve to existing personal gallery pages', () => {
-  assert.equal(personal.full.length, 13);
+test('the personal Full Portfolio has thirteen default cards and all cards link to local galleries', () => {
+  assert.equal(defaultPersonalTiles.length, 13);
   assert.match(homepage, /for project in portfolio\.full/);
   assert.match(homepage, /project\.url \| default: studio_project_url/);
   const paths = new Set();
@@ -29,7 +30,7 @@ test('all 13 Full Portfolio cards resolve to existing personal gallery pages', (
 });
 
 test('each Full Portfolio page has precisely one previous and next in tile order', () => {
-  const list = personal.full;
+  const list = defaultPersonalTiles;
   for (let i = 0; i < list.length; i++) {
     const previous = list[(i + list.length - 1) % list.length];
     const next = list[(i + 1) % list.length];

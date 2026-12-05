@@ -123,22 +123,23 @@
   }
 
   function apply() {
-    document.documentElement.toggleAttribute('data-portfolio-filtered', active());
+    const filtered = active();
+    document.documentElement.toggleAttribute('data-portfolio-filtered', filtered);
     const heading = [labels[state.style], labels[state.platform]].filter(Boolean).join(' · ');
     const visible = new Set();
     for (const card of cards) {
       const path = route(card.querySelector('a').href);
-      card.hidden = !matchesGallery(path);
+      card.hidden = (!filtered && card.hasAttribute('data-filter-only')) || !matchesGallery(path);
       if (!card.hidden) visible.add(path);
     }
     const recent = homepage?.querySelector('#recent-work');
-    if (recent) recent.hidden = active() && !recent.querySelector('li:not([hidden])');
+    if (recent) recent.hidden = filtered && !recent.querySelector('li:not([hidden])');
     if (cards.length) window.ScrollTrigger?.refresh();
     updateNavigation();
     const video = document.querySelector('.gallery-video');
     if (video) video.hidden = !matchesGalleryMedia();
     const count = visible.size;
-    notify(error || (active() ? 'Showing ' + heading + (homepage ? ` · ${count} ${count === 1 ? 'gallery' : 'galleries'}` : '') : ''));
+    notify(error || (filtered ? 'Showing ' + heading + (homepage ? ` · ${count} ${count === 1 ? 'gallery' : 'galleries'}` : '') : ''));
     document.dispatchEvent(new CustomEvent('portfolio-filterschange'));
   }
 
