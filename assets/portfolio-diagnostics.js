@@ -3,7 +3,7 @@
 
   const diagnostics = window.PortfolioDiagnostics;
   if (!diagnostics?.pending) return;
-  const { pending, observer, enabledKey, reportKey, positionKey, section, style, expandOnLoad } = diagnostics;
+  const { pending, observer, enabledKey, reportKey, positionKey, viewKey, section, style, expandOnLoad } = diagnostics;
   const signal = observer.signal;
   const labels = {
     'resume-timeline': 'Résumé timeline',
@@ -31,11 +31,14 @@
   const events = [];
   const input = { wheel: 0, smallPixelWheel: 0, touchStarts: 0, mousePresses: 0, penPresses: 0, scrollEvents: 0 };
   const pageId = performance.timeOrigin;
+  const portfolios = { studio: 'Studio portfolio', personal: 'Personal portfolio' };
   let panel, results, summary, status, actions, manualCopy, stylesheet;
+  let website, eve;
+  let eveVoice = /^\/artur(?:\/|$)/.test(location.pathname) ? 'personal' : 'studio';
   let renderTimer, frameRequest;
   let activeTest, lastTest;
   let eveRunning = false;
-  let eveRendered = false, renderedSearch, renderedValidation;
+  let renderedVoice, renderedSearch, renderedValidation;
   let movement = 0;
   let priorPages = readPriorPages();
 
@@ -205,7 +208,21 @@
 
   function savePage() {
     if (activeTest) finishTest('Page changed');
-    try { sessionStorage.setItem(reportKey, JSON.stringify(report().pages.slice(-6))); } catch {}
+    try {
+      sessionStorage.setItem(reportKey, JSON.stringify(report().pages.slice(-6)));
+      if (panel) sessionStorage.setItem(viewKey, JSON.stringify({
+        open: panel.open, website: website.open, eve: eve.open, voice: eveVoice,
+      }));
+    } catch {}
+  }
+
+  function restoreView(forceOpen = false) {
+    let view;
+    try { view = JSON.parse(sessionStorage.getItem(viewKey) || 'null'); } catch {}
+    panel.open = forceOpen || view?.open === true;
+    website.open = view?.website === true;
+    eve.open = view?.eve === true;
+    if (Object.hasOwn(portfolios, view?.voice)) eveVoice = view.voice;
   }
 
   async function copyReport() {
@@ -232,6 +249,7 @@
       sessionStorage.removeItem(enabledKey);
       sessionStorage.removeItem(reportKey);
       sessionStorage.removeItem(positionKey);
+      sessionStorage.removeItem(viewKey);
     } catch {}
     const url = new URL(location.href);
     url.searchParams.delete('diagnostics');
@@ -246,55 +264,122 @@
 
   async function runEveValidation() {
     if (eveRunning || !diagnostics.runEveValidation) return;
-    eveRunning = true;
-    state('eve-validation', 'Running', 'Checking published topics, catalogue, sitemap and every gallery.');
+    const voice = eveVoice;
+    const feature = 'eve-validation-' + voice;
+    eveRunning = voice;
+    state(feature, 'Running', 'Checking published topics, catalogue, sitemap and every gallery.');
     render();
     try {
-      const result = await diagnostics.runEveValidation();
-      if (!signal.aborted) state('eve-validation', 'Finished', undefined, result);
+      const result = await diagnostics.runEveValidation(voice);
+      if (!signal.aborted) state(feature, 'Finished', undefined, result);
     } catch {
-      if (!signal.aborted) state('eve-validation', 'Failed', 'Validation could not finish. Retry.');
+      if (!signal.aborted) state(feature, 'Failed', 'Validation could not finish. Retry.');
     } finally {
       eveRunning = false;
       if (!signal.aborted) render();
     }
   }
 
+  const ratio = (value, total) => value == null ? 'Unknown' : total == null
+    ? value + ' (total unknown)' : `${value}/${total}` + (total > 0 ? ' (' + (100 * value / total).toFixed(1) + '%)' : '');
+
+  function coverageRow(list, label, value) {
+    const dt = document.createElement('dt'), dd = document.createElement('dd');
+    dt.textContent = label;
+    dd.textContent = String(value);
+    list.append(dt, dd);
+  }
+
+  function renderCoverage(body, report) {
+    if (report) {
+      const source = document.createElement('p');
+      source.className = 'portfolio-diagnostics__coverage-source';
+      source.textContent = report.mode === 'full validation' ? 'Full validation' : 'Last normal EVE search';
+      body.append(source);
+    }
+    const { gallery = {}, artwork = {}, commentary = {} } = report ?? {};
+    for (const [label, value, total] of [
+      ['Gallery metadata', gallery.structured, gallery.expected],
+      ['Artwork metadata', artwork.resolvedPlacements, artwork.expectedPlacements],
+      ['Artwork indexing', artwork.indexedPlacements, artwork.expectedPlacements],
+      ['Gallery commentary', commentary.galleriesWithAuthoredNotes, gallery.expected],
+      ['Page commentary', commentary.pageTopics, commentary.pageTopics],
+    ]) {
+      const item = document.createElement('div');
+      item.className = 'portfolio-diagnostics__coverage-row';
+      const name = document.createElement('span'), count = document.createElement('strong');
+      name.textContent = label;
+      count.textContent = report ? ratio(value, total) : '—';
+      item.append(name, count);
+      const bar = document.createElement('progress');
+      bar.setAttribute('aria-hidden', 'true');
+      bar.max = total > 0 ? total : 1;
+      bar.value = value != null && total > 0 ? value : 0;
+      if (total > 0 && value === total) bar.dataset.complete = '';
+      item.append(bar);
+      body.append(item);
+    }
+    const figures = document.createElement('dl');
+    figures.className = 'portfolio-diagnostics__coverage-figures';
+    if (!report) return;
+    const cache = [report.topics?.state, report.artworkCatalogue?.state];
+    const cached = cache.filter(value => value === 'offline fallback').length;
+    coverageRow(figures, 'Failed gallery requests', gallery.failed ?? 'Unknown');
+    coverageRow(figures, 'Unresolved artwork UUIDs', artwork.unresolvedIds ?? 'Unknown');
+    coverageRow(figures, 'Offline cache fallback', cached ? `${cached} of 2 catalogues` :
+      cache.every(value => value === 'retrieved') ? 'None used' : 'Unknown');
+    coverageRow(figures, 'Metadata loading time', (report.durationMs / 1000).toFixed(2) + ' s');
+    body.append(figures);
+  }
+
+  function latestMeasurement(feature) {
+    const current = features[feature];
+    if (current?.details?.voice === eveVoice) return current;
+    for (let index = priorPages.length - 1; index >= 0; index--) {
+      const item = priorPages[index]?.features?.[feature];
+      if (item?.details?.voice === eveVoice) return item;
+    }
+  }
+
   function renderEve() {
-    const area = panel.querySelector('[data-eve-diagnostics]');
-    if (!area) return;
-    const button = area.querySelector('[data-eve-run]');
-    button.disabled = eveRunning || !diagnostics.runEveValidation;
+    const button = eve.querySelector('[data-eve-run]');
+    button.disabled = Boolean(eveRunning) || !diagnostics.runEveValidation;
     button.textContent = eveRunning ? 'Validating…' : 'Run full validation';
-    const stateText = area.querySelector('[data-eve-status]');
-    const validation = features['eve-validation'];
-    const lastSearch = features['eve-search'];
-    stateText.textContent = validation?.reason || (validation?.details
-      ? 'Full validation finished. See results below.' : 'EVE is unavailable or has not initialized on this page.');
-    if (eveRendered && renderedSearch === lastSearch && renderedValidation === validation) return;
-    eveRendered = true;
+    const feature = 'eve-validation-' + eveVoice;
+    const validation = latestMeasurement(feature) ?? latestMeasurement('eve-validation');
+    const lastSearch = latestMeasurement('eve-search');
+    const stateText = eve.querySelector('[data-eve-status]');
+    stateText.textContent = (eveRunning && `Checking ${portfolios[eveRunning]}…`) || features[feature]?.reason ||
+      (validation ? validation.details.status : diagnostics.runEveValidation
+        ? 'Run full validation to measure this portfolio.' : 'EVE validation is unavailable on this page.');
+    for (const choice of eve.querySelectorAll('[data-eve-voice]')) {
+      choice.setAttribute('aria-pressed', String(choice.dataset.eveVoice === eveVoice));
+    }
+    if (renderedVoice === eveVoice && renderedSearch === lastSearch && renderedValidation === validation) return;
+    renderedVoice = eveVoice;
     renderedSearch = lastSearch;
     renderedValidation = validation;
-    const body = area.querySelector('[data-eve-results]');
+    const body = eve.querySelector('[data-eve-results]');
     body.replaceChildren();
-    function row(list, label, value) {
-      const dt = document.createElement('dt'), dd = document.createElement('dd');
-      dt.textContent = label;
-      dd.textContent = String(value);
-      list.append(dt, dd);
-    }
-    const ratio = (value, total) => value == null ? 'Unknown' : total == null
-      ? value + ' (total unknown)' : value + ' / ' + total + (total > 0 ? ' (' + (100 * value / total).toFixed(1) + '%)' : '');
+    const report = validation?.details ?? lastSearch?.details;
+    renderCoverage(body, report);
+    if (!report) return;
+    const detailPanel = document.createElement('details');
+    const detailTitle = document.createElement('summary');
+    detailTitle.textContent = 'Technical details';
+    detailPanel.append(detailTitle);
+    body.append(detailPanel);
+    const row = coverageRow;
     const request = result => [result?.state, result?.failure, result?.revision && 'revision ' + result.revision.slice(0, 12)]
       .filter(Boolean).join(' · ');
     function renderReport(title, report, reason) {
       const heading = document.createElement('h4');
       heading.textContent = title;
-      body.append(heading);
+      detailPanel.append(heading);
       if (!report) {
         const message = document.createElement('p');
         message.textContent = reason || 'Not measured in this page session.';
-        body.append(message);
+        detailPanel.append(message);
         return;
       }
       const list = document.createElement('dl');
@@ -320,7 +405,7 @@
       row(list, 'Images without UUID / resolved but not indexed', artwork.unassignedImages + ' / ' + artwork.notIndexed);
       row(list, 'Commentary topics (pages / authored galleries)', (commentary.pageTopics ?? 'Unknown') + ' / ' + (commentary.galleriesWithAuthoredNotes ?? 'Unknown'));
       row(list, 'Duration / normal enrichment timeout', (report.durationMs / 1000).toFixed(2) + ' s / ' + (report.timedOut ? 'Yes' : 'No'));
-      body.append(list);
+      detailPanel.append(list);
       const details = document.createElement('details');
       const summary = document.createElement('summary');
       summary.textContent = 'Field coverage and gallery details';
@@ -343,7 +428,7 @@
         item.append(info);
         details.append(item);
       }
-      body.append(details);
+      detailPanel.append(details);
     }
     renderReport('Last normal EVE search', lastSearch?.details, lastSearch?.reason);
     renderReport('Full validation (fresh requests)', validation?.details, validation?.reason);
@@ -528,33 +613,44 @@
     document.head.append(stylesheet);
     panel = document.createElement('details');
     panel.className = 'portfolio-diagnostics';
-    panel.open = expandOnLoad;
     panel.innerHTML = '<summary>Diagnostics</summary>' +
       '<div class="portfolio-diagnostics__body">' +
       '<details class="portfolio-diagnostics__website" data-website-diagnostics><summary>Website diagnostics</summary>' +
       '<p data-environment></p><p data-libraries></p><dl></dl>' +
       '<div class="portfolio-diagnostics__actions"><button type="button" data-record>Record 10 seconds</button></div></details>' +
-      '<details class="portfolio-diagnostics__eve" data-eve-diagnostics><summary>EVE — Metadata diagnostics</summary>' +
+      '<details class="portfolio-diagnostics__eve" data-eve-diagnostics><summary>EVE — Knowledge Coverage</summary>' +
+      '<div class="portfolio-diagnostics__portfolios" role="group" aria-label="Portfolio coverage">' +
+      '<button type="button" data-eve-voice="studio" aria-pressed="false">Studio portfolio</button>' +
+      '<button type="button" data-eve-voice="personal" aria-pressed="false">Personal portfolio</button></div>' +
       '<p data-eve-status role="status">Not measured.</p><div class="portfolio-diagnostics__actions">' +
       '<button type="button" data-eve-run disabled>Run full validation</button></div>' +
-      '<p>Normal search and full validation are measured separately. Totals remain unknown if manifests are missing. Offline fallback may be outdated.</p>' +
       '<div data-eve-results></div></details>' +
       '<div class="portfolio-diagnostics__actions"><button type="button" data-copy>Copy report</button><button type="button" data-exit>Exit diagnostics</button></div>' +
       '<div class="portfolio-diagnostics__status" role="status"></div>' +
       '<textarea aria-label="Diagnostic report" rows="7" readonly hidden></textarea></div>';
     summary = panel.querySelector('summary');
+    website = panel.querySelector('[data-website-diagnostics]');
+    eve = panel.querySelector('[data-eve-diagnostics]');
     results = panel.querySelector('[data-website-diagnostics] dl');
     status = panel.querySelector('.portfolio-diagnostics__status');
     actions = panel.querySelector('[data-record]').parentElement;
     manualCopy = panel.querySelector('textarea');
-    panel.addEventListener('toggle', render);
+    panel.addEventListener('toggle', render, { signal });
+    for (const choice of eve.querySelectorAll('[data-eve-voice]')) {
+      choice.addEventListener('click', () => {
+        eveVoice = choice.dataset.eveVoice;
+        renderEve();
+      }, { signal });
+    }
     panel.querySelector('[data-eve-run]').addEventListener('click', runEveValidation);
     panel.addEventListener('wheel', event => event.stopPropagation(), { passive: true });
     actions.querySelector('[data-record]').addEventListener('click', recordTest);
     panel.querySelector('[data-copy]').addEventListener('click', copyReport);
     panel.querySelector('[data-exit]').addEventListener('click', exit);
+    restoreView(expandOnLoad);
     document.body.append(panel);
     installWindowMovement();
+    render();
   }
 
   Object.assign(diagnostics, { state, count, event, sample, report });
@@ -586,6 +682,12 @@
   window.addEventListener('pagehide', savePage, { signal });
   window.addEventListener('pageshow', event => {
     if (event.persisted) {
+      if (panel) {
+        try {
+          if (sessionStorage.getItem(enabledKey) !== '1') { exit(); return; }
+        } catch {}
+        restoreView();
+      }
       priorPages = readPriorPages();
       refreshSoon();
     }

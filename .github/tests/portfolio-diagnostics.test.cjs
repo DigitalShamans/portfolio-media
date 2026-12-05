@@ -151,7 +151,7 @@ test('EVE coverage snapshots appear in the existing diagnostic report without ex
 test('website and EVE diagnostics have independent, initially collapsed sections and shared report controls', () => {
   const markup = core.slice(core.indexOf("panel.innerHTML ="), core.indexOf("summary = panel.querySelector('summary')"));
   const website = markup.match(/<details class="portfolio-diagnostics__website" data-website-diagnostics><summary>Website diagnostics<\/summary>([\s\S]*?)<\/details>/);
-  const eve = markup.match(/<details class="portfolio-diagnostics__eve" data-eve-diagnostics><summary>EVE — Metadata diagnostics<\/summary>([\s\S]*?)<\/details>/);
+  const eve = markup.match(/<details class="portfolio-diagnostics__eve" data-eve-diagnostics><summary>EVE — Knowledge Coverage<\/summary>([\s\S]*?)<\/details>/);
   assert.ok(website, 'website diagnostics are independently collapsible and initially closed');
   assert.ok(eve, 'EVE diagnostics remain independently collapsible and initially closed');
   for (const selector of ['data-environment', 'data-libraries', '<dl>', 'data-record']) {
@@ -161,6 +161,42 @@ test('website and EVE diagnostics have independent, initially collapsed sections
   assert.doesNotMatch(website[1] + eve[1], /data-copy|data-exit/);
   assert.match(markup.slice(markup.indexOf(eve[0]) + eve[0].length), /data-copy[\s\S]*data-exit/);
   assert.match(core, /results = panel\.querySelector\('\[data-website-diagnostics\] dl'\)/);
+});
+
+test('diagnostics restore the open panel, sections and selected portfolio when navigating', () => {
+  const stored = new Map();
+  const source = core.slice(core.indexOf('  function savePage()'), core.indexOf('  async function copyReport()'));
+  function view() {
+    const context = {
+      viewKey: 'portfolio-diagnostics-view-v1', reportKey: 'reports',
+      panel: { open: false }, website: { open: false }, eve: { open: false }, eveVoice: 'studio',
+      portfolios: { studio: 'Studio portfolio', personal: 'Personal portfolio' },
+      activeTest: false, report: () => ({ pages: [] }),
+      sessionStorage: { getItem: key => stored.get(key), setItem: (key, value) => stored.set(key, value) },
+    };
+    vm.runInNewContext(source, context);
+    return context;
+  }
+  const first = view();
+  first.restoreView(true);
+  assert.equal(first.panel.open, true);
+  first.eve.open = true;
+  first.eveVoice = 'personal';
+  first.savePage();
+  const next = view();
+  next.restoreView();
+  assert.equal(next.panel.open, true);
+  assert.equal(next.website.open, false);
+  assert.equal(next.eve.open, true);
+  assert.equal(next.eveVoice, 'personal');
+  next.panel.open = false;
+  next.savePage();
+  first.restoreView();
+  assert.equal(first.panel.open, false);
+  first.restoreView(true);
+  assert.equal(first.panel.open, true, 'the footer shortcut explicitly opens the panel');
+  visit('https://example.test/?diagnostics=0', 2, stored);
+  assert.equal(stored.has(first.viewKey), false);
 });
 
 function floatingWindow(stored = new Map(), width = 900, height = 700) {
