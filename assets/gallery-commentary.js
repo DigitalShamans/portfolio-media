@@ -1757,7 +1757,7 @@
     // request store and never changes the visitor's search index or offline cache.
     if (window.PortfolioDiagnostics && metadata?.validateCoverage) {
       const diagnostic = window.PortfolioDiagnostics;
-      diagnostic.runEveValidation = () => metadata.validateCoverage({ voice,
+      diagnostic.runEveValidation = (portfolio = voice) => metadata.validateCoverage({ voice: portfolio,
         topicsUrl: searchForm.dataset.topics, artworksUrl: searchForm.dataset.artworks });
       diagnostic.state('eve-validation', 'Ready', 'Run full validation to measure coverage for this portfolio.');
     }
