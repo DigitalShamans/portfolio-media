@@ -136,6 +136,7 @@
   --career-copy-scale: .85;
 }
 .career-initializing .career-track { visibility: hidden; }
+.career-page .gallery-commentary[data-resume-flight] { scale: .8; }
 .career-scroll-cue-container { display: contents; }
 .career-scroll-cue {
   position: absolute;
