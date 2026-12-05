@@ -45,7 +45,8 @@
     }
   });
   const { place: placeDock, placeAt: placeDockAt, flyTo: flyDockTo, getPosition: dockPosition,
-    snapshotFlight: snapshotDockFlight, resumeFlight: resumeDockFlight } = enableDockMovement();
+    snapshotFlight: snapshotDockFlight, resumeFlight: resumeDockFlight,
+    manualPlacement: manualDockPlacement } = enableDockMovement();
 
   const notesById = new Map();
   const notesByFilename = new Map();
@@ -90,6 +91,7 @@
       [[.265, -.05, .40, .26], [-.378, -.103, -.025, .32], [-.061, -.392, .40, 0]]
     ];
     let position;
+    let lastManualPlacement;
     let flight;
     let glideFrame;
     let gesture;
@@ -234,8 +236,19 @@
       }
     }
 
+    function manualPlacement() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(storageKey));
+        if (saved && [saved.x, saved.y].every(value => Number.isFinite(value) && value >= 0 && value <= 1) &&
+            (saved.revision ?? 0) >= (lastManualPlacement?.revision ?? 0)) return saved;
+      } catch { /* Use the latest placement known to this page. */ }
+      return lastManualPlacement;
+    }
+
     function save() {
-      try { localStorage.setItem(storageKey, JSON.stringify(position)); }
+      const previousRevision = manualPlacement()?.revision ?? 0;
+      lastManualPlacement = { ...position, revision: Math.max(Date.now(), previousRevision + 1) };
+      try { localStorage.setItem(storageKey, JSON.stringify(lastManualPlacement)); }
       catch { /* The position is still available on this page. */ }
     }
 
@@ -294,12 +307,8 @@
     }
 
     function restorePosition() {
-      try {
-        const saved = JSON.parse(localStorage.getItem(storageKey));
-        if (saved && [saved.x, saved.y].every(value => Number.isFinite(value) && value >= 0 && value <= 1)) {
-          position = saved;
-        }
-      } catch { /* Use the default position when storage is unavailable. */ }
+      const saved = manualPlacement();
+      if (saved) position = { x: saved.x, y: saved.y };
       place();
     }
 
@@ -404,7 +413,7 @@
     viewport?.addEventListener('resize', place);
     viewport?.addEventListener('scroll', place);
     restorePosition();
-    return { place, placeAt, flyTo, snapshotFlight, resumeFlight, getPosition: () => position ?? null };
+    return { place, placeAt, flyTo, snapshotFlight, resumeFlight, manualPlacement, getPosition: () => position ?? null };
   }
 
   function enableIconGreetings(reload, onFirstGreeting) {
@@ -548,7 +557,14 @@
   }
 
   function captureHistorySource() {
-    return { top: Math.max(0, window.scrollY), mode, about: activeProject === about, dockPosition: dockPosition() };
+    return { top: Math.max(0, window.scrollY), mode, about: activeProject === about, dockPosition: dockPosition(),
+      dockPlacementRevision: manualDockPlacement()?.revision ?? 0 };
+  }
+
+  function historyDockPosition(entry) {
+    const manual = manualDockPlacement();
+    if (manual?.revision > (entry.dockPlacementRevision ?? 0)) return { x: manual.x, y: manual.y };
+    return entry.dockPosition;
   }
 
   function rememberHistorySource(source) {
@@ -560,7 +576,9 @@
 
   function pushHistoryLocation(href, destination, source) {
     rememberHistorySource(source);
-    history.pushState({ ...history.state, portfolioAssistant: { href, ...destination } }, '', href);
+    history.pushState({
+      ...history.state, portfolioAssistant: { href, dockPlacementRevision: source.dockPlacementRevision, ...destination }
+    }, '', href);
     updateLocationBack();
   }
 
@@ -577,7 +595,8 @@
     if (href === location.href) {
       history.replaceState({
         ...history.state,
-        portfolioAssistant: { href, destination: 'search', dockPosition: position }
+        portfolioAssistant: { href, destination: 'search', dockPosition: position,
+          dockPlacementRevision: manualDockPlacement()?.revision ?? 0 }
       }, '');
     }
     updateLocationBack();
@@ -1661,7 +1680,8 @@
       updateLocationBack();
       if (!entry || visitState() === 'dismissed') return false;
       searchRequest++;
-      if (entry.dockPosition !== undefined) placeDockAt(entry.dockPosition);
+      const position = historyDockPosition(entry);
+      if (position !== undefined) placeDockAt(position);
       // Revisit a previous search match with its selected comparison, if any.
       if (openMatchFromUrl(true, entry.top)) return true;
       activeProject = entry.about && about ? about : project;

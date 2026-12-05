@@ -332,6 +332,7 @@ function portfolioBrowser({ href = portfolioHome, from = '', navType = 'push',
     timingType = 'navigate', pendingArrival, viewer } = {}) {
   const windowEvents = {}, documentEvents = {};
   const fadeTimers = new Set();
+  const shellGuard = { setAttribute(name, value) { this[name] = value; } };
   const region = { scrollTop };
   const link = {
     href: new URL('galleries/hb-helipad/', href).href, target: '', closest: () => region, hasAttribute: () => false
@@ -339,7 +340,7 @@ function portfolioBrowser({ href = portfolioHome, from = '', navType = 'push',
   const document = {
     referrer: from,
     documentElement: { dataset: {} },
-    querySelector: () => region,
+    querySelector: selector => selector === 'link[data-eve-gallery-shell]' ? shellGuard : region,
     addEventListener(type, callback) { documentEvents[type] = callback; }
   };
   const window = {
@@ -364,7 +365,7 @@ function portfolioBrowser({ href = portfolioHome, from = '', navType = 'push',
   };
   vm.runInNewContext(portfolioTransition, { window, document, URL, URLSearchParams });
   return {
-    window, document, link, region, fadeTimers,
+    window, document, link, region, fadeTimers, shellGuard,
     click(overrides = {}) {
       documentEvents.click({
         button: 0, target: { closest: () => link },
@@ -450,6 +451,7 @@ test('only an EVE-initiated forward navigation fades into regular and recent gal
     const inbound = portfolioBrowser({ href: target, from: home, pendingArrival: target, viewer });
     assert.deepEqual([...inbound.reveal().types], ['eve-gallery']);
     assert.equal(inbound.window.__galleryDesktopEdgeArrived, true);
+    assert.equal(inbound.shellGuard.blocking, 'render');
     const revealing = inbound.ready();
     const state = inbound.document.documentElement.dataset;
     assert.equal(state.eveGalleryArtwork, 'loading');
@@ -463,6 +465,7 @@ test('only an EVE-initiated forward navigation fades into regular and recent gal
 
     const reduced = portfolioBrowser({ href: target, from: home, pendingArrival: target, reduced: true });
     assert.equal(reduced.reveal().skipped, true);
+    assert.equal(reduced.shellGuard.blocking, undefined);
     assert.equal(reduced.document.documentElement.dataset.eveGalleryArtwork, undefined);
     assert.deepEqual([...portfolioBrowser({ href: target, from: home, pendingArrival: target, navType: 'reload' }).reveal().types], []);
   }
@@ -538,7 +541,7 @@ test('the browser reveals the gallery snapshot without replaying or blending the
 
 test('the real home and gallery pages register the reveal before first paint', () => {
   assert.match(portfolioLayout, /page\.font_preview == nil %\}[\s\S]*?page\.url == '\/' or page\.url == site\.data\.personal_portfolio\.home[\s\S]*?include portfolio-gallery-transition\.html/);
-  assert.match(portfolioTransitionInclude, /portfolio-gallery-transition\.js' \| relative_url }}\?v=8"><\/script>/);
+  assert.match(portfolioTransitionInclude, /portfolio-gallery-transition\.js' \| relative_url }}\?v=9"><\/script>/);
   assert.match(portfolioLayout, /recent-galleries-scroll\.js' \| relative_url }}\?v=5/);
   for (const [layout, readyId] of [[layouts[0], 'portfolio-gallery-ready'], [layouts[1], 'access-message']]) {
     const head = layout.split('</head>')[0];
@@ -546,6 +549,14 @@ test('the real home and gallery pages register the reveal before first paint', (
     assert.ok(head.includes('href="{{ page.url | relative_url }}#' + readyId + '" blocking="render"'));
     assert.ok(layout.includes('id="' + readyId + '"'));
   }
+  assert.match(layouts[0], /<link rel="expect" href="{{ page\.url \| relative_url }}#eve-gallery-shell-ready" data-eve-gallery-shell>/);
+  assert.match(layouts[0], /include gallery-commentary\.html data=commentary[^\n]*\n\s*<span id="eve-gallery-shell-ready"/);
+});
+
+test('the EVE crossfade keeps an opaque gallery underneath the outgoing snapshot', () => {
+  assert.match(portfolioStyles, /:active-view-transition-type\(eve-gallery\)::view-transition-old\(root\)\s*\{[^}]*animation: eve-gallery-fade-out[^}]*z-index: 1/);
+  assert.match(portfolioStyles, /:active-view-transition-type\(eve-gallery\)::view-transition-new\(root\)\s*\{[^}]*animation: none !important[^}]*opacity: 1/);
+  assert.match(portfolioStyles, /:has\(\.gallery-commentary\[data-search-arrival\]:not\(\[hidden\]\)\)::view-transition-old\(eve-gallery-assistant\)/);
 });
 
 

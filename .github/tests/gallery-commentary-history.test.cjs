@@ -10,7 +10,7 @@ const script = fs.readFileSync(path.join(__dirname, '../../assets/gallery-commen
 const helpers = script.slice(script.indexOf('  function historyLocation()'), script.indexOf('  function setMode('));
 const home = 'https://digitalshamans.co.uk/artur/';
 
-function navigation(href, storage = new Map(), position = null, snapshot) {
+function navigation(href, storage = new Map(), position = null, snapshot, readManualPlacement = () => undefined) {
   const location = new URL(href);
   const locationBack = {};
   const events = {};
@@ -23,12 +23,13 @@ function navigation(href, storage = new Map(), position = null, snapshot) {
     }
   };
   const controls = vm.runInNewContext(helpers + `
-    ({ captureHistorySource, pushHistoryLocation, claimHistoryArrival, rememberCrossPageArrival, updateLocationBack });
+    ({ captureHistorySource, historyDockPosition, pushHistoryLocation, claimHistoryArrival, rememberCrossPageArrival, updateLocationBack });
   `, {
     history, location, locationBack,
     window: { scrollY: 210, addEventListener: (type, handler) => { events[type] = handler; } },
     mode: 'opening', activeProject: {}, about: undefined,
     dockPosition: () => position,
+    manualDockPlacement: readManualPlacement,
     snapshotDockFlight: () => snapshot,
     sessionStorage: { setItem: (key, value) => storage.set(key, value), getItem: key => storage.get(key),
       removeItem: key => storage.delete(key) },
@@ -54,6 +55,17 @@ test('a same-page assistant jump exposes Back only on its recorded destination',
   state.location.hash = '#portfolio';
   state.updateLocationBack();
   assert.equal(state.locationBack.hidden, true, 'another hash can inherit history.state without becoming an assistant destination');
+});
+
+test('Back keeps a newer manual placement and otherwise restores the recorded position', () => {
+  const old = { x: .86, y: .82 };
+  let manual = { ...old, revision: 1 };
+  const source = navigation(home, new Map(), old, undefined, () => manual);
+  const record = source.captureHistorySource();
+  assert.equal(record.dockPlacementRevision, 1);
+  assert.deepEqual(source.historyDockPosition(record), old);
+  manual = { x: .045, y: .79, revision: 2 };
+  assert.equal(JSON.stringify(source.historyDockPosition(record)), JSON.stringify({ x: .045, y: .79 }));
 });
 
 test('only an assistant-initiated cross-page search enables navigation Back on arrival', () => {
