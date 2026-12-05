@@ -722,8 +722,16 @@
     if (!(rebellion > 0 && trampers > rebellion && last > trampers)) return;
     const span = trampers - rebellion;
     const sweep = last - trampers;
-    const sweepStart = trampers + sweep * .20;
-    const cue = { entry: entries[trampersIndex], start: trampers - span * .28, end: trampers - span * .10 };
+    const bankEnd = rebellion + span * .43;
+    const reboundAt = trampers + sweep * .16;
+    const approachAt = reboundAt - (reboundAt - bankEnd) * .28;
+    const sweepStart = reboundAt + sweep * .29;
+    const recoilAt = reboundAt + (sweepStart - reboundAt) * .47;
+    const cue = { entry: entries[trampersIndex], start: trampers - span * .55, end: trampers - span * .34 };
+    // Fit the same sweep into the timeline space after the later rebound.
+    const originalSweepStart = trampers + sweep * .20;
+    const sweepRate = (1 - originalSweepStart) / (1 - sweepStart);
+    const sweepAt = progress => sweepStart + (progress - originalSweepStart) / sweepRate;
     const margin = 14;
     let panelWidth, panelHeight, route;
     // Measure the sweep in seconds so EVE can ease across it independently of fast scrolling.
@@ -742,11 +750,20 @@
         const floor = Math.min(height * .80, height - panelHeight - margin);
         const clearLeft = index => Math.max(margin, trackLeft + labels[index].left - panelWidth - 24);
         const bank = Math.min(width * .275, clearLeft(rebellionIndex));
-        const bounce = Math.min(width * .135, clearLeft(trampersIndex));
-        const left = Math.max(margin, Math.min(width * .075, bounce * .57));
-        const obstacleTop = scrollCamera.documentTop + labels[trampersIndex].top -
-          scrollCamera.start - scrollCamera.normalDistance * cue.end;
-        const above = Math.max(height * .13, Math.min(height * .40, obstacleTop - panelHeight - margin));
+        const obstacle = labels[trampersIndex];
+        const obstacleLeft = trackLeft + obstacle.left;
+        const aboveObstacle = progress => Math.max(margin, scrollCamera.documentTop + obstacle.top -
+          scrollCamera.start - scrollCamera.normalDistance * progress - panelHeight - margin);
+        const previousBounce = Math.min(width * .135, clearLeft(trampersIndex));
+        const previousLeft = Math.max(margin, Math.min(width * .075, previousBounce * .57));
+        const reboundDistance = Math.max(width * .115, (previousBounce - previousLeft) * 4);
+        const bounce = Math.max(margin, Math.min(bank * .95, obstacleLeft - panelWidth * .35));
+        const bounceY = Math.min(height * .45, aboveObstacle(reboundAt));
+        // Clear the visible card horizontally before banking down around it.
+        const besideObstacle = Math.max(margin, obstacleLeft - panelWidth - margin);
+        const left = Math.min(besideObstacle, Math.max(margin, bounce - reboundDistance));
+        const recoilX = Math.min(besideObstacle, left + (bounce - left) * .24);
+        const recoilY = Math.max(margin, bounceY - height * .025);
         const takeoff = eveTakeoff(width, height);
         const pastLastCard = trackLeft + labels.at(-1).right + margin;
         const roomAtRight = pastLastCard < right - margin;
@@ -757,18 +774,19 @@
           [rebellion * .40, takeoff.x + (bank - takeoff.x) * .23,
             height * .23, (bank - takeoff.x) * 3.3, height * .88],
           [rebellion, bank, height * .33, width * .14, height * .81],
-          [rebellion + span * .43, bank * .90, height * .44, -width * .22, 0],
-          [cue.start, Math.min(bank * .82, bounce + width * .095), above, -width * .62, 0],
-          [trampers, bounce, Math.min(height * .45, above + height * .09), -(bounce - left) * 16, height * .54],
-          [sweepStart, left, Math.min(height * .61, floor - height * .05), 0, height * 2.4],
-          [trampers + sweep * (roomAtRight ? .60 : .71), right * .56, floor - 2, right * 3.65, 0],
+          [bankEnd, bank * .90, Math.min(height * .44, aboveObstacle(bankEnd)), -width * .22, 0],
+          [approachAt, Math.min(bank, bounce + width * .026), Math.max(margin, bounceY - height * .055), -width * .10, 0],
+          [reboundAt, bounce, bounceY, -(bounce - left) * .24 / (sweepStart - reboundAt), 0],
+          [recoilAt, recoilX, recoilY, -(recoilX - left) * 1.3 / (sweepStart - recoilAt), height * .14],
+          [sweepStart, left, Math.min(height * .61, floor - height * .05), 0, height * 2.4 * sweepRate],
+          [sweepAt(trampers + sweep * (roomAtRight ? .60 : .71)), right * .56, floor - 2, right * 3.65 * sweepRate, 0],
           [1, right, roomAtRight ? floor - Math.min(16, height * .016) : floor, 0, 0]
         ];
         if (roomAtRight) {
-          route.splice(-1, 0, [trampers + sweep * .96, Math.max(pastLastCard, right * .94),
-            floor - 5, right * .30, -height * .08]);
+          route.splice(-1, 0, [sweepAt(trampers + sweep * .96), Math.max(pastLastCard, right * .94),
+            floor - 5, right * .30 * sweepRate, -height * .08 * sweepRate]);
         } else {
-          route.splice(-1, 0, [last + (1 - last) * .45, right * .97, floor - 2, right * .65, 0]);
+          route.splice(-1, 0, [sweepAt(last + (1 - last) * .45), right * .97, floor - 2, right * .65 * sweepRate, 0]);
         }
       }
       const end = route.findIndex(([at], index) => index > 0 && progress <= at);
