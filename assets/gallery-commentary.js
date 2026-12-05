@@ -38,7 +38,8 @@
   const topLeft = { x: 0, y: 0 };
   const navigationType = performance.getEntriesByType('navigation')[0]?.type;
   const reload = navigationType === 'reload';
-  const { hide: hideGreeting, hasGreeted } = enableIconGreetings(reload, () => {
+  const { hide: hideGreeting, show: showGreeting, hideAfter: hideGreetingAfter,
+    hasGreeted } = enableIconGreetings(reload, () => {
     if (mode === 'opening' && panelTitle.dataset.openingTitle) {
       updatePanelHeader();
       placeDock();
@@ -366,6 +367,7 @@
       const touch = event.pointerType === 'touch';
       const control = touch ? event.target.closest('button:not(:disabled), summary') : null;
       const touchToggle = !!control && (control === trigger || control === panelToggle);
+      const icon = touchToggle ? event.target.closest('.gallery-commentary__robot') : null;
       gesture = {
         id: event.pointerId, x: event.clientX, y: event.clientY, left, top,
         started: event.timeStamp,
@@ -374,14 +376,30 @@
         scrollable: touch && panelBody.contains(event.target) && panelBody.scrollHeight > panelBody.clientHeight + 1,
         control, touchToggle, dragDistance: touchToggle ? 10 : 6
       };
+      if (icon) {
+        gesture.greetingTimer = setTimeout(() => {
+          if (!showGreeting(icon)) return;
+          const { left, top } = dock.getBoundingClientRect();
+          Object.assign(gesture, { action: 'greeting', left, top });
+          suppressPointerClick = true;
+        }, 450);
+      }
+    });
+
+    dock.addEventListener('contextmenu', event => {
+      if (gesture?.greetingTimer !== undefined && event.target.closest('.gallery-commentary__robot')) {
+        event.preventDefault();
+      }
     });
 
     window.addEventListener('pointermove', event => {
       if (gesture?.id !== event.pointerId) return;
       const dx = event.clientX - gesture.x;
       const dy = event.clientY - gesture.y;
-      if (!gesture.action) {
+      if (!gesture.action || gesture.action === 'greeting') {
         if (Math.hypot(dx, dy) < gesture.dragDistance) return;
+        clearTimeout(gesture.greetingTimer);
+        if (gesture.action === 'greeting') hideGreeting();
         // A quick vertical swipe can scroll a long reply. A short hold or a sideways start moves the card.
         const scroll = gesture.scrollable && Math.abs(dy) > Math.abs(dx) &&
           event.timeStamp - gesture.started < 220 &&
@@ -408,9 +426,15 @@
 
     function finishGesture(event) {
       if (gesture?.id !== event.pointerId) return;
-      const { action, control, touchToggle, dragDistance, x, y, samples } = gesture;
+      const { action, control, touchToggle, dragDistance, x, y, samples, greetingTimer } = gesture;
+      clearTimeout(greetingTimer);
       gesture = undefined;
       delete dock.dataset.dragging;
+      if (action === 'greeting') {
+        if (event.type === 'pointerup') hideGreetingAfter(3000);
+        else hideGreeting();
+        return;
+      }
       if (action === 'drag' && (event.type !== 'pointerup' || !glideFromRelease(samples, event))) save();
       if (action || !control || event.type !== 'pointerup') return;
       if (Math.hypot(event.clientX - x, event.clientY - y) >= dragDistance) {
@@ -451,7 +475,11 @@
 
     new ResizeObserver(place).observe(dock);
     window.addEventListener('resize', place);
-    window.addEventListener('pagehide', stopGlide);
+    window.addEventListener('blur', () => clearTimeout(gesture?.greetingTimer));
+    window.addEventListener('pagehide', () => {
+      clearTimeout(gesture?.greetingTimer);
+      stopGlide();
+    });
     window.addEventListener('pageshow', event => { if (event.persisted) restorePosition(); });
     viewport?.addEventListener('resize', place);
     viewport?.addEventListener('scroll', place);
@@ -472,7 +500,7 @@
 
   function enableIconGreetings(reload, onFirstGreeting) {
     const tooltip = dock.querySelector('.gallery-commentary__greeting');
-    if (!tooltip) return { hide: () => {}, hasGreeted: () => false };
+    if (!tooltip) return { hide: () => {}, show: () => false, hideAfter: () => {}, hasGreeted: () => false };
     const storageKey = 'gallery-commentary:icon-greeting';
     const openingLines = ['Let me show you around.', 'Let me help you out.'];
     const contributionLine = 'Ask me who did what.';
@@ -542,7 +570,7 @@
     }
 
     function show(icon) {
-      if (!icon.getClientRects().length) return;
+      if (!icon.getClientRects().length) return false;
       const { first, text } = nextGreeting();
       if (first) onFirstGreeting();
       tooltip.textContent = text;
@@ -557,11 +585,16 @@
       }
       activeIcon = icon;
       icon.parentElement.setAttribute('aria-describedby', tooltip.id);
+      return true;
     }
 
-    function hideAfterLeaving() {
+    function hideAfter(delay) {
       clearTimeout(timer);
-      timer = setTimeout(hide, 180);
+      timer = setTimeout(hide, delay);
+    }
+
+    function hideAfterLeaving(event) {
+      if (event.pointerType !== 'touch') hideAfter(180);
     }
 
     for (const icon of dock.querySelectorAll('.gallery-commentary__robot')) {
@@ -574,9 +607,14 @@
       });
       icon.addEventListener('pointerleave', hideAfterLeaving);
     }
-    tooltip.addEventListener('pointerenter', () => clearTimeout(timer));
+    tooltip.addEventListener('pointerenter', event => {
+      if (event.pointerType !== 'touch') clearTimeout(timer);
+    });
     tooltip.addEventListener('pointerleave', hideAfterLeaving);
     dock.addEventListener('pointerdown', hide);
+    document.addEventListener('pointerdown', event => {
+      if (event.pointerType === 'touch' && !dock.contains(event.target)) hide();
+    });
     window.addEventListener('blur', hide);
     window.addEventListener('resize', hide);
     document.addEventListener('keydown', event => {
@@ -584,7 +622,7 @@
       if (tooltip.getClientRects().length) event.preventDefault();
       hide();
     });
-    return { hide, hasGreeted: () => Boolean(readGreeting()) };
+    return { hide, show, hideAfter, hasGreeted: () => Boolean(readGreeting()) };
   }
 
   function visitState() {

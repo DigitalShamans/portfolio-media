@@ -23,9 +23,12 @@ function initialize({ scale = 1, reducedMotion = false, scrollable = false, desk
   const styles = new Map();
   const animations = [];
   const frames = new Map();
+  const timers = new Map();
+  const greetingEvents = [];
   const storage = new Map();
   const panelBody = { contains: () => scrollable, scrollTop: 100, scrollHeight: 400, clientHeight: 100 };
   let frameId = 0;
+  let timerId = 0;
   let clock = 0;
 
   function click(target, detail = 1) {
@@ -73,11 +76,16 @@ function initialize({ scale = 1, reducedMotion = false, scrollable = false, desk
     performance: { now: () => clock },
     requestAnimationFrame: callback => { frames.set(++frameId, callback); return frameId; },
     cancelAnimationFrame: id => frames.delete(id),
+    setTimeout: (callback, delay) => { timers.set(++timerId, { callback, at: clock + delay }); return timerId; },
+    clearTimeout: id => timers.delete(id),
+    showGreeting: icon => { greetingEvents.push(['show', icon]); return true; },
+    hideGreeting: () => greetingEvents.push(['hide']),
+    hideGreetingAfter: delay => greetingEvents.push(['hideAfter', delay]),
   });
 
-  function begin(control, pointerType = 'touch') {
+  function begin(control, pointerType = 'touch', icon = null) {
     const start = { isPrimary: true, button: 0, pointerId: 1, pointerType, clientX: 100, clientY: 100,
-      timeStamp: clock, target: { closest: () => control } };
+      timeStamp: clock, target: { closest: selector => selector === '.gallery-commentary__robot' ? icon : control } };
     dockEvents.pointerdown(start);
     return (type, dx, dy, elapsed = 100) => {
       clock = start.timeStamp + elapsed;
@@ -94,14 +102,24 @@ function initialize({ scale = 1, reducedMotion = false, scrollable = false, desk
     }
   }
 
-  return { trigger, panelToggle, dismiss, captures, clicks, styles, begin, click, draw, placement, animations, viewport, panelBody, storage, frames };
+  function advanceTimers(elapsed) {
+    clock += elapsed;
+    for (const [id, timer] of timers) {
+      if (timer.at > clock) continue;
+      timers.delete(id);
+      timer.callback();
+    }
+  }
+
+  return { trigger, panelToggle, dismiss, captures, clicks, styles, begin, click, draw, placement, animations,
+    viewport, panelBody, storage, frames, advanceTimers, greetingEvents };
 }
 
 test('touching either assistant toggle can drift just under 10 px and activate once', () => {
   for (const controlName of ['trigger', 'panelToggle']) {
     const assistant = initialize();
     const toggle = assistant[controlName];
-    const pointer = assistant.begin(toggle);
+    const pointer = assistant.begin(toggle, 'touch', {});
     pointer('pointermove', 8, 5);
     pointer('pointerup', 8, 5);
     if (controlName === 'trigger') assistant.click(toggle);
@@ -110,6 +128,43 @@ test('touching either assistant toggle can drift just under 10 px and activate o
     assert.deepEqual(assistant.captures, []);
     assert.equal(assistant.styles.has('--commentary-left'), false);
     assert.deepEqual(assistant.clicks, [toggle]);
+    assistant.advanceTimers(500);
+    assert.deepEqual(assistant.greetingEvents, []);
+  }
+});
+
+test('holding either EVE icon opens its greeting and consumes the tap', () => {
+  for (const controlName of ['trigger', 'panelToggle']) {
+    const assistant = initialize();
+    const toggle = assistant[controlName];
+    const icon = {};
+    const pointer = assistant.begin(toggle, 'touch', icon);
+    assistant.advanceTimers(449);
+    assert.deepEqual(assistant.greetingEvents, []);
+    assistant.advanceTimers(1);
+    assert.deepEqual(assistant.greetingEvents, [['show', icon]]);
+    pointer('pointerup', 0, 0, 500);
+    assistant.click(toggle);
+    assistant.draw();
+    assert.deepEqual(assistant.clicks, []);
+    assert.deepEqual(assistant.greetingEvents, [['show', icon], ['hideAfter', 3000]]);
+  }
+});
+
+test('moving an icon cancels a pending hold or dismisses its visible greeting', () => {
+  for (const hold of [false, true]) {
+    const assistant = initialize();
+    const icon = {};
+    const pointer = assistant.begin(assistant.panelToggle, 'touch', icon);
+    if (hold) assistant.advanceTimers(450);
+    pointer('pointermove', 20, 0, hold ? 500 : 50);
+    assistant.advanceTimers(500);
+    pointer('pointerup', 20, 0, hold ? 1050 : 600);
+    assistant.click(assistant.panelToggle);
+    assistant.draw();
+    assert.deepEqual(assistant.greetingEvents, hold ? [['show', icon], ['hide']] : []);
+    assert.deepEqual(assistant.captures, [1]);
+    assert.deepEqual(assistant.clicks, []);
   }
 });
 
@@ -128,7 +183,9 @@ test('a toggle drag starts at 10 px and stays a drag after the finger moves back
 
 test('a touch toggle ignores a cancelled tap or a release beyond its tolerance', () => {
   const assistant = initialize();
-  assistant.begin(assistant.trigger)('pointercancel', 5, 0);
+  assistant.begin(assistant.trigger, 'touch', {})('pointercancel', 5, 0);
+  assistant.advanceTimers(500);
+  assert.deepEqual(assistant.greetingEvents, []);
   assistant.draw();
   assistant.begin(assistant.trigger)('pointerup', 10, 0);
   assistant.click(assistant.trigger);
@@ -414,13 +471,14 @@ function initializeGreetings({ random, storage, tooltipTop = 100, reload = false
   });
   const icons = [icon(), icon()];
   const dock = element({ offsetWidth: 350, querySelector: () => tooltip, querySelectorAll: () => icons,
+    contains: target => icons.includes(target) || tooltip.contains(target),
     getBoundingClientRect: () => ({ top: 12, width: 350 }),
   });
   const document = element();
   const math = Object.create(Math);
   math.random = typeof random === 'function' ? random : () => random;
   let pending;
-  const { hasGreeted } = runInNewContext(greetings + '\nenableIconGreetings(reload, onFirstGreeting);', {
+  const { show, hideAfter, hasGreeted } = runInNewContext(greetings + '\nenableIconGreetings(reload, onFirstGreeting);', {
     dock, document, window: element(), Math: math, reload, onFirstGreeting,
     sessionStorage: { getItem: key => storage.get(key) ?? null, setItem: (key, value) => storage.set(key, value),
       removeItem: key => storage.delete(key),
@@ -443,8 +501,28 @@ function initializeGreetings({ random, storage, tooltipTop = 100, reload = false
     assert.equal(tooltip.hidden, true);
     return text;
   }
-  return { icons, tooltip, document, flush, hover, hasGreeted };
+  return { icons, tooltip, document, flush, hover, show, hideAfter, hasGreeted };
 }
+
+test('touch and hover share one greeting rotation and outside touches dismiss the tooltip', () => {
+  const page = initializeGreetings({ random: .25, storage: new Map() });
+  const [icon] = page.icons;
+  assert.equal(page.show(icon), true);
+  assert.equal(page.tooltip.textContent, 'Hi! Let me show you around.');
+  icon.emit('pointerleave', { pointerType: 'touch' });
+  page.flush();
+  assert.equal(page.tooltip.hidden, false);
+  page.hideAfter(3000);
+  page.flush();
+  assert.equal(page.tooltip.hidden, true);
+
+  const hoverReply = page.hover();
+  assert.notEqual(hoverReply, 'Hi! Let me show you around.');
+  page.show(icon);
+  page.document.emit('pointerdown', { pointerType: 'touch', target: {} });
+  assert.equal(page.tooltip.hidden, true);
+  assert.equal(icon.parentElement.attributes.has('aria-describedby'), false);
+});
 
 test('both first-hover greetings are possible and the greetings continue across pages', () => {
   for (const [initial, first] of [
