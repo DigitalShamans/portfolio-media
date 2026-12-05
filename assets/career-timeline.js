@@ -54,6 +54,7 @@
   let canAnimate = false;
   let animation;
   let scrollTween;
+  let eveFlight;
   let milestoneReveals = [];
   let scrollCamera;
   let smoother;
@@ -209,6 +210,8 @@
 
   function reset() {
     scrollCamera = null;
+    eveFlight?.stop();
+    eveFlight = null;
     document.documentElement.classList.remove('career-portrait-opening');
     document.documentElement.style.removeProperty('--career-opening-inset');
     backdrops?.style.removeProperty('--career-backdrop-footer-space');
@@ -371,14 +374,19 @@
         current = i;
         if (keepRevealed) revealedOnTouch.add(reveal.entry);
       }
-      const shown = reached || (keepRevealed && revealedOnTouch.has(reveal.entry));
+      const cue = reveal.flightCue;
+      const cueProgress = cue && (reached ? 1 : Math.max(0, Math.min(1, (progress - cue.start) / (cue.end - cue.start))));
+      const shown = reached || cueProgress > 0 || (keepRevealed && revealedOnTouch.has(reveal.entry));
       if (shown !== reveal.shown) {
         reveal.shown = shown;
         reveal.entry.classList.toggle('career-milestone--awaiting-reveal', !shown);
         diagnostics?.event('resume-reveals', shown ? 'reveal started' : 'reversed', { card: reveal.entry.id });
-        if (shown) reveal.animation.play();
-        else reveal.animation.reverse();
+        if (!cue) {
+          if (shown) reveal.animation.play();
+          else reveal.animation.reverse();
+        }
       }
+      if (cue) reveal.animation.progress(cueProgress);
       reveal.projects.forEach(({ row, at }) => {
         const projectReached = progress + .0001 >= at ||
           (at === reveal.at && shown) || row.contains(document.activeElement);
@@ -714,10 +722,18 @@
     if (!(rebellion > 0 && trampers > rebellion && last > trampers)) return;
     const span = trampers - rebellion;
     const sweep = last - trampers;
+    const sweepStart = trampers + sweep * .20;
+    const cue = { entry: entries[trampersIndex], start: trampers - span * .28, end: trampers - span * .10 };
     const margin = 14;
     let panelWidth, panelHeight, route;
+    // Measure the sweep in seconds so EVE can ease across it independently of fast scrolling.
+    const leadDuration = .8;
+    const sweepDuration = leadDuration * 2.5;
+    let flightTime = 0;
+    let targetTime = 0;
+    let ticking = false;
 
-    return progress => {
+    function render(progress) {
       const rect = eve.getBoundingClientRect();
       if (!rect.width || !rect.height) return;
       if (panelWidth !== rect.width || panelHeight !== rect.height) {
@@ -728,6 +744,9 @@
         const bank = Math.min(width * .275, clearLeft(rebellionIndex));
         const bounce = Math.min(width * .135, clearLeft(trampersIndex));
         const left = Math.max(margin, Math.min(width * .075, bounce * .57));
+        const obstacleTop = scrollCamera.documentTop + labels[trampersIndex].top -
+          scrollCamera.start - scrollCamera.normalDistance * cue.end;
+        const above = Math.max(height * .13, Math.min(height * .40, obstacleTop - panelHeight - margin));
         const takeoff = eveTakeoff(width, height);
         const pastLastCard = trackLeft + labels.at(-1).right + margin;
         const roomAtRight = pastLastCard < right - margin;
@@ -738,11 +757,12 @@
           [rebellion * .40, takeoff.x + (bank - takeoff.x) * .23,
             height * .23, (bank - takeoff.x) * 3.3, height * .88],
           [rebellion, bank, height * .33, width * .14, height * .81],
-          [rebellion + span * .48, bank * .86, height * .49, -width * .34, height * .18],
-          [trampers, bounce, height * .45, -(bounce - left) * 16, height * .54],
-          [trampers + sweep * .20, left, height * .61, 0, height * 2.4],
+          [rebellion + span * .43, bank * .90, height * .44, -width * .22, 0],
+          [cue.start, Math.min(bank * .82, bounce + width * .095), above, -width * .62, 0],
+          [trampers, bounce, Math.min(height * .45, above + height * .09), -(bounce - left) * 16, height * .54],
+          [sweepStart, left, Math.min(height * .61, floor - height * .05), 0, height * 2.4],
           [trampers + sweep * (roomAtRight ? .60 : .71), right * .56, floor - 2, right * 3.65, 0],
-          [1, right, floor - Math.min(16, height * .016), 0, 0]
+          [1, right, roomAtRight ? floor - Math.min(16, height * .016) : floor, 0, 0]
         ];
         if (roomAtRight) {
           route.splice(-1, 0, [trampers + sweep * .96, Math.max(pastLastCard, right * .94),
@@ -761,7 +781,37 @@
         3 * s ** 2 * t * (from + duration * outgoing / 3) +
         3 * s * t ** 2 * (to - duration * incoming / 3) + t ** 3 * to;
       placeEve({ x: fly(x, nextX, vx, nextVx), y: fly(y, nextY, vy, nextVy) });
-    };
+    }
+
+    function stop() {
+      if (!ticking) return;
+      gsap.ticker.remove(advance);
+      ticking = false;
+    }
+
+    function advance(_, delta) {
+      const step = delta / 1000;
+      const remaining = targetTime - flightTime;
+      flightTime = Math.abs(remaining) <= step ? targetTime : flightTime + Math.sign(remaining) * step;
+      render(flightTime <= leadDuration ? sweepStart * flightTime / leadDuration
+        : Math.min(1, sweepStart + (1 - sweepStart) * (flightTime - leadDuration) / sweepDuration));
+      if (flightTime === targetTime) stop();
+    }
+
+    function seek(progress, immediate = false) {
+      targetTime = progress <= sweepStart ? leadDuration * progress / sweepStart
+        : leadDuration + sweepDuration * (progress - sweepStart) / (1 - sweepStart);
+      if (immediate || (targetTime <= leadDuration && flightTime <= leadDuration)) {
+        stop();
+        flightTime = targetTime;
+        render(progress);
+      } else if (!ticking && flightTime !== targetTime) {
+        ticking = true;
+        gsap.ticker.add(advance);
+      }
+    }
+
+    return { seek, cue, stop };
   }
 
   function rebuild() {
@@ -784,7 +834,6 @@
     const nextSignature = [width, viewport, largeViewport, scale, reducedMotion.matches, touchDevice.matches, desktop ? viewportWidth : 0, canAnimate, portraitOpening, guideEve].join(':');
     if (nextSignature === signature) return;
     signature = nextSignature;
-    eve?.toggleAttribute('data-resume-flight', guideEve);
     if (!guideEve) placeEve(null);
     reset();
     setMobileEnding(false);
@@ -961,14 +1010,14 @@
       anchor: cameraAnchor, length: metrics.length, lastStopAt, mobileStops, followY, minimumY, sceneScale,
       keepRevealed: useLocalScroll, portraitRelease
     };
-    const flyEve = guideEve ? createEveFlight(points, labels, trackLeft, viewportWidth, viewport) : null;
+    eveFlight = guideEve ? createEveFlight(points, labels, trackLeft, viewportWidth, viewport) : null;
     animation = gsap.timeline({
       paused: true,
       defaults: { ease: 'none' },
       onUpdate: () => {
         updateScrollCamera();
         updateMilestoneReveals();
-        flyEve?.(animation.progress());
+        eveFlight?.seek(animation.progress());
         diagnostics?.sample('resume-timeline', animation?.progress());
       }
     });
@@ -1040,7 +1089,8 @@
       const distance = journeyDistance(at, openingWeight);
       const reverseMargin = lastMobile ? Math.min((distance - journeyDistance(points[i - 1].progress, openingWeight)) * normalDistance * scrollMultiplier / 3, Math.max(48, largeViewport - viewport + 24)) : 0;
       const hideAt = lastMobile ? journeyProgress(Math.max(0, distance - reverseMargin / (normalDistance * scrollMultiplier)) / 1.5, openingWeight) : at;
-      milestoneReveals.push({ entry, at, hideAt, animation: reveal, shown, projects });
+      const flightCue = entry === eveFlight?.cue.entry ? eveFlight.cue : null;
+      milestoneReveals.push({ entry, at, hideAt, animation: reveal, shown, projects, flightCue });
     });
     const playhead = { progress: 0 };
     scrollTween = gsap.to(playhead, {
@@ -1080,7 +1130,7 @@
     scrollTween.progress(scrollTween.scrollTrigger.progress);
     updateScrollCamera();
     updateMilestoneReveals();
-    flyEve?.(animation.progress());
+    eveFlight?.seek(animation.progress(), true);
     diagnostics?.state('resume-timeline', 'GSAP ScrollTrigger',
       (narrow ? 'Narrow' : 'Wide') + ' timeline · ' + (useLocalScroll ? 'local' : 'window') + ' scroller',
       { scrollDistance, touchScrollFactor, triggerCreated: Boolean(scrollTween.scrollTrigger) });
@@ -1114,7 +1164,6 @@
   function initializeTimeline() {
     // Establish the takeoff position while the timeline waits for its fonts.
     if (eve && eveViewport.matches && !reducedMotion.matches && scrollTop() <= 1) {
-      eve.setAttribute('data-resume-flight', '');
       placeEve(eveTakeoff(document.documentElement.clientWidth, window.innerHeight));
     }
     function start() {
