@@ -722,64 +722,88 @@
     if (!(rebellion > 0 && trampers > rebellion && last > trampers)) return;
     const span = trampers - rebellion;
     const sweep = last - trampers;
-    const bankEnd = rebellion + span * .43;
+    const bankEnd = rebellion + span * .52;
     const reboundAt = trampers + sweep * .16;
-    const approachAt = reboundAt - (reboundAt - bankEnd) * .28;
-    const sweepStart = reboundAt + sweep * .29;
-    const recoilAt = reboundAt + (sweepStart - reboundAt) * .47;
-    const cue = { entry: entries[trampersIndex], start: trampers - span * .55, end: trampers - span * .34 };
-    // Fit the same sweep into the timeline space after the later rebound.
+    const sweepStart = reboundAt + sweep * .15;
+    const escapeAt = reboundAt + (sweepStart - reboundAt) * .58;
+    const cues = new Map([
+      [entries[rebellionIndex], { start: rebellion - Math.min(.042, rebellion * .14), end: rebellion - .009 }],
+      [entries[trampersIndex], { start: trampers - span * .55, end: trampers - span * .34 }]
+    ]);
     const originalSweepStart = trampers + sweep * .20;
     const sweepRate = (1 - originalSweepStart) / (1 - sweepStart);
     const sweepAt = progress => sweepStart + (progress - originalSweepStart) / sweepRate;
     const margin = 14;
+    const takeoff = eveTakeoff(width, height);
+    const canvasTop = canvas.getBoundingClientRect().top;
+    const artwork = entries.flatMap((entry, i) => [...entry.querySelectorAll('.career-preview')].map(preview => {
+      const { left, right, bottom } = preview.getBoundingClientRect();
+      return { left, right, bottom: bottom - canvasTop, at: points[i].progress };
+    }));
+    const artworkBottom = (box, progress) => scrollCamera.documentTop + box.bottom -
+      scrollCamera.start - scrollCamera.normalDistance * progress;
+    const firstRebellionArtwork = artwork.find(box => box.at === rebellion);
+    const upperCrossingAt = points[2].progress - .015;
+    const returnHeight = Math.max(height * .20,
+      ...artwork.filter(box => box.at < upperCrossingAt).map(box => artworkBottom(box, box.at) + margin));
     let panelWidth, panelHeight, route;
-    // Measure the sweep in seconds so EVE can ease across it independently of fast scrolling.
     const leadDuration = .8;
-    const sweepDuration = leadDuration * 2.5;
+    const sweepDuration = 2;
     let flightTime = 0;
-    let targetTime = 0;
+    let sweeping = false;
+    let scrollExtreme = 0;
+    let returnRoute;
+    let returnFrom = 0;
+    let returnTime = 0;
+    let returnTarget = 0;
+    let rejoin;
     let ticking = false;
 
-    function render(progress) {
+    function forwardPosition(progress) {
       const rect = eve.getBoundingClientRect();
-      if (!rect.width || !rect.height) return;
+      if (!rect.width || !rect.height) return null;
       if (panelWidth !== rect.width || panelHeight !== rect.height) {
         ({ width: panelWidth, height: panelHeight } = rect);
         const right = width - panelWidth - margin;
         const floor = Math.min(height * .80, height - panelHeight - margin);
-        const clearLeft = index => Math.max(margin, trackLeft + labels[index].left - panelWidth - 24);
-        const bank = Math.min(width * .275, clearLeft(rebellionIndex));
+        const bank = Math.min(width * .275, Math.max(margin, trackLeft + labels[rebellionIndex].left - panelWidth - 24));
         const obstacle = labels[trampersIndex];
         const obstacleLeft = trackLeft + obstacle.left;
-        const aboveObstacle = progress => Math.max(margin, scrollCamera.documentTop + obstacle.top -
-          scrollCamera.start - scrollCamera.normalDistance * progress - panelHeight - margin);
-        const previousBounce = Math.min(width * .135, clearLeft(trampersIndex));
-        const previousLeft = Math.max(margin, Math.min(width * .075, previousBounce * .57));
-        const reboundDistance = Math.max(width * .115, (previousBounce - previousLeft) * 4);
-        const bounce = Math.max(margin, Math.min(bank * .95, obstacleLeft - panelWidth * .35));
-        const bounceY = Math.min(height * .45, aboveObstacle(reboundAt));
-        // Clear the visible card horizontally before banking down around it.
+        const aboveObstacle = scrollCamera.documentTop + obstacle.top - scrollCamera.start -
+          scrollCamera.normalDistance * reboundAt - panelHeight - margin;
         const besideObstacle = Math.max(margin, obstacleLeft - panelWidth - margin);
-        const left = Math.min(besideObstacle, Math.max(margin, bounce - reboundDistance));
-        const recoilX = Math.min(besideObstacle, left + (bounce - left) * .24);
-        const recoilY = Math.max(margin, bounceY - height * .025);
-        const takeoff = eveTakeoff(width, height);
+        const passAbove = aboveObstacle >= height * .265;
+        const bounce = passAbove ? Math.min(bank * .95, obstacleLeft - panelWidth * .35)
+          : Math.min(bank, Math.max(besideObstacle, margin + width * .085));
+        const bounceY = Math.max(takeoff.y + 18, Math.min(height * .43, aboveObstacle - (passAbove ? height * .037 : 0)));
+        const bankY = Math.min(height * .33, bounceY - 12);
+        const departureY = Math.min(height * .23, takeoff.y + (bankY - takeoff.y) * .6);
+        const bankEndX = Math.max(bounce, Math.min(bank * .92, bounce + width * .045));
+        const bankEndY = bankY + (bounceY - bankY) * .48;
+        const approachSpeed = (bankEndX - bounce) / (reboundAt - bankEnd);
+        const contactDescent = Math.min(height * .23, 1.4 * (bounceY - bankEndY) / (reboundAt - bankEnd));
+        const left = Math.min(besideObstacle, Math.max(margin, Math.min(width * .027, bounce * .21)));
+        const escapeX = Math.min(besideObstacle, left + (bounce - left) * .20);
+        const escapeY = bounceY + height * .021;
+        const reboundSpeed = Math.min(approachSpeed * 1.35, (bounce - escapeX) * .27 / (escapeAt - reboundAt));
+        const lowY = Math.min(height * .625, floor - height * .035);
         const pastLastCard = trackLeft + labels.at(-1).right + margin;
         const roomAtRight = pastLastCard < right - margin;
+        const lowSweepAt = sweepAt(trampers + sweep * (roomAtRight ? .60 : .71));
+        const fallSpeed = Math.min(height * 2.4 * sweepRate,
+          2 * (lowY - escapeY) / (sweepStart - escapeAt), 2 * (floor - 2 - lowY) / (lowSweepAt - sweepStart));
         // [Timeline progress, x, y, x velocity, y velocity]. The shared velocities
         // keep the Bézier segments tangent through the bank and the rebound.
         route = [
           [0, takeoff.x, takeoff.y, 0, 0],
           [rebellion * .40, takeoff.x + (bank - takeoff.x) * .23,
-            height * .23, (bank - takeoff.x) * 3.3, height * .88],
-          [rebellion, bank, height * .33, width * .14, height * .81],
-          [bankEnd, bank * .90, Math.min(height * .44, aboveObstacle(bankEnd)), -width * .22, 0],
-          [approachAt, Math.min(bank, bounce + width * .026), Math.max(margin, bounceY - height * .055), -width * .10, 0],
-          [reboundAt, bounce, bounceY, -(bounce - left) * .24 / (sweepStart - reboundAt), 0],
-          [recoilAt, recoilX, recoilY, -(recoilX - left) * 1.3 / (sweepStart - recoilAt), height * .14],
-          [sweepStart, left, Math.min(height * .61, floor - height * .05), 0, height * 2.4 * sweepRate],
-          [sweepAt(trampers + sweep * (roomAtRight ? .60 : .71)), right * .56, floor - 2, right * 3.65 * sweepRate, 0],
+            departureY, (bank - takeoff.x) * 3.3, (bankY - departureY) / rebellion],
+          [rebellion, bank, bankY, width * .14, (bounceY - bankY) / span],
+          [bankEnd, bankEndX, bankEndY, -Math.min(width * .26, approachSpeed), 0],
+          [reboundAt, bounce, bounceY, -reboundSpeed, contactDescent],
+          [escapeAt, escapeX, escapeY, -(escapeX - left) * 1.1 / (sweepStart - escapeAt), height * .70],
+          [sweepStart, left, lowY, 0, fallSpeed],
+          [lowSweepAt, right * .56, floor - 2, right * 3.65 * sweepRate, 0],
           [1, right, roomAtRight ? floor - Math.min(16, height * .016) : floor, 0, 0]
         ];
         if (roomAtRight) {
@@ -789,16 +813,42 @@
           route.splice(-1, 0, [sweepAt(last + (1 - last) * .45), right * .97, floor - 2, right * .65 * sweepRate, 0]);
         }
       }
-      const end = route.findIndex(([at], index) => index > 0 && progress <= at);
-      const [start, x, y, vx, vy] = route[end - 1];
-      const [finish, nextX, nextY, nextVx, nextVy] = route[end];
+      return sample(route, progress);
+    }
+
+    function sample(path, progress) {
+      const end = path.findIndex(([at], index) => index > 0 && progress <= at);
+      const [start, x, y, vx, vy] = path[end - 1];
+      const [finish, nextX, nextY, nextVx, nextVy] = path[end];
       const duration = finish - start;
       const t = (progress - start) / duration;
       const s = 1 - t;
       const fly = (from, to, outgoing, incoming) => s ** 3 * from +
         3 * s ** 2 * t * (from + duration * outgoing / 3) +
         3 * s * t ** 2 * (to - duration * incoming / 3) + t ** 3 * to;
-      placeEve({ x: fly(x, nextX, vx, nextVx), y: fly(y, nextY, vy, nextVy) });
+      return { x: fly(x, nextX, vx, nextVx), y: fly(y, nextY, vy, nextVy) };
+    }
+
+    function pathHome(from, progress) {
+      const laneY = Math.min(Math.max(margin, from.y - height * .075), returnHeight);
+      const clearance = Math.max(laneY, ...artwork.filter(box => box.at <= progress && box.at >= progress * .74 &&
+        box.left < from.right && box.right > from.left)
+        .map(box => artworkBottom(box, box.at) + margin));
+      const firstRise = Math.min(from.y, Math.max(laneY, clearance, from.y - height * .085));
+      const leftTurn = takeoff.x + (from.x - takeoff.x) * .13;
+      const rebellionCue = cues.get(entries[rebellionIndex]);
+      const overRebellion = firstRebellionArtwork && progress > rebellionCue.start &&
+        firstRebellionArtwork.left < from.right && firstRebellionArtwork.right > from.left;
+      const bendY = Math.min(firstRise, Math.max(laneY + (firstRise - laneY) * .10,
+        overRebellion ? artworkBottom(firstRebellionArtwork, rebellionCue.start) + margin : laneY));
+      const bendAt = Math.max(.62, Math.min(.86, 1 - upperCrossingAt / Math.max(progress, .01)));
+      return [
+        [0, from.x, from.y, 0, 0],
+        [.25, from.x, firstRise, 0, -(from.y - firstRise) * 1.9],
+        [bendAt, from.x, bendY, 0, -(bendY - laneY) * 4],
+        [.96, leftTurn, laneY, -(leftTurn - takeoff.x) * 7, 0],
+        [1, takeoff.x, takeoff.y, 0, 0]
+      ];
     }
 
     function stop() {
@@ -807,29 +857,100 @@
       ticking = false;
     }
 
+    function paintForward() {
+      const progress = flightTime <= leadDuration ? sweepStart * flightTime / leadDuration
+        : Math.min(1, sweepStart + (1 - sweepStart) * (flightTime - leadDuration) / sweepDuration);
+      const position = forwardPosition(progress);
+      if (!position) return;
+      if (!rejoin) {
+        placeEve(position);
+        return;
+      }
+      const fraction = rejoin.progress ** 2 * (3 - 2 * rejoin.progress);
+      placeEve({ x: rejoin.x + (position.x - rejoin.x) * fraction, y: rejoin.y + (position.y - rejoin.y) * fraction });
+    }
+
     function advance(_, delta) {
       const step = delta / 1000;
-      const remaining = targetTime - flightTime;
-      flightTime = Math.abs(remaining) <= step ? targetTime : flightTime + Math.sign(remaining) * step;
-      render(flightTime <= leadDuration ? sweepStart * flightTime / leadDuration
-        : Math.min(1, sweepStart + (1 - sweepStart) * (flightTime - leadDuration) / sweepDuration));
-      if (flightTime === targetTime) stop();
+      if (returnRoute) {
+        const bend = returnRoute[2][0];
+        const riseDuration = .9;
+        const turnDuration = 1.1;
+        const target = returnTarget <= bend ? riseDuration * returnTarget / bend
+          : riseDuration + turnDuration * (returnTarget - bend) / (1 - bend);
+        returnTime = Math.min(target, returnTime + step);
+        placeEve(sample(returnRoute, returnTime <= riseDuration ? bend * returnTime / riseDuration
+          : Math.min(1, bend + (1 - bend) * (returnTime - riseDuration) / turnDuration)));
+        if (returnTime === target) stop();
+        return;
+      }
+      if (sweeping) flightTime = Math.min(leadDuration + sweepDuration, flightTime + step);
+      if (rejoin) {
+        rejoin.progress += step / .36;
+        if (rejoin.progress >= 1) rejoin = null;
+      }
+      paintForward();
+      if (!rejoin && (!sweeping || flightTime >= leadDuration + sweepDuration)) stop();
+    }
+
+    function startTicker() {
+      if (ticking) return;
+      ticking = true;
+      gsap.ticker.add(advance);
     }
 
     function seek(progress, immediate = false) {
-      targetTime = progress <= sweepStart ? leadDuration * progress / sweepStart
-        : leadDuration + sweepDuration * (progress - sweepStart) / (1 - sweepStart);
-      if (immediate || (targetTime <= leadDuration && flightTime <= leadDuration)) {
+      if (immediate) {
         stop();
-        flightTime = targetTime;
-        render(progress);
-      } else if (!ticking && flightTime !== targetTime) {
-        ticking = true;
-        gsap.ticker.add(advance);
+        scrollExtreme = progress;
+        returnRoute = null;
+        rejoin = null;
+        sweeping = progress >= sweepStart;
+        flightTime = sweeping ? leadDuration + sweepDuration * (progress - sweepStart) / (1 - sweepStart)
+          : leadDuration * progress / sweepStart;
+        paintForward();
+        if (sweeping && progress < 1) startTicker();
+        return;
+      }
+
+      const directionTolerance = .005;
+      if (!returnRoute && (progress < scrollExtreme - directionTolerance || (!progress && scrollExtreme > 0))) {
+        stop();
+        rejoin = null;
+        sweeping = false;
+        returnFrom = progress;
+        returnTime = 0;
+        returnTarget = 0;
+        scrollExtreme = progress;
+        returnRoute = pathHome(eve.getBoundingClientRect(), progress);
+      } else if (returnRoute && progress > scrollExtreme + directionTolerance) {
+        stop();
+        returnRoute = null;
+        scrollExtreme = progress;
+        const { x, y } = eve.getBoundingClientRect();
+        rejoin = { x, y, progress: 0 };
+        flightTime = leadDuration * Math.min(sweepStart, progress) / sweepStart;
+      }
+
+      if (returnRoute) {
+        scrollExtreme = Math.min(progress, scrollExtreme);
+        const target = scrollExtreme > 0 ? (returnFrom - scrollExtreme) / returnFrom : 1;
+        if (target !== returnTarget) {
+          returnTarget = target;
+          startTicker();
+        }
+      } else {
+        scrollExtreme = Math.max(progress, scrollExtreme);
+        if (!sweeping) {
+          if (scrollExtreme >= sweepStart) sweeping = true;
+          else flightTime = leadDuration * scrollExtreme / sweepStart;
+        }
+        paintForward();
+        if (rejoin || (sweeping && flightTime < leadDuration + sweepDuration)) startTicker();
       }
     }
 
-    return { seek, cue, stop };
+    return { seek, cues, stop };
   }
 
   function rebuild() {
@@ -1073,8 +1194,9 @@
       const entry = entries[i];
       const at = point.progress;
       const nextAt = points[i + 1]?.progress ?? 1;
+      const flightCue = eveFlight?.cues.get(entry);
       const projects = [...entry.querySelectorAll('.career-projects--sequenced > .career-project')].map((row, j, rows) => {
-        const staggeredAt = at + (nextAt - at) * j / rows.length;
+        const staggeredAt = j === 0 && flightCue ? flightCue.start : at + (nextAt - at) * j / rows.length;
         if (narrow) return { row, at: staggeredAt };
         // Give the image time to enter the frame on short, wide screens.
         const imageBottom = row.querySelector('.career-preview').getBoundingClientRect().bottom - canvasTop;
@@ -1107,7 +1229,6 @@
       const distance = journeyDistance(at, openingWeight);
       const reverseMargin = lastMobile ? Math.min((distance - journeyDistance(points[i - 1].progress, openingWeight)) * normalDistance * scrollMultiplier / 3, Math.max(48, largeViewport - viewport + 24)) : 0;
       const hideAt = lastMobile ? journeyProgress(Math.max(0, distance - reverseMargin / (normalDistance * scrollMultiplier)) / 1.5, openingWeight) : at;
-      const flightCue = entry === eveFlight?.cue.entry ? eveFlight.cue : null;
       milestoneReveals.push({ entry, at, hideAt, animation: reveal, shown, projects, flightCue });
     });
     const playhead = { progress: 0 };
