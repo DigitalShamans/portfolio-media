@@ -55,27 +55,42 @@
         </form>
       </div>
       <p class="gallery-commentary__search-status" role="status"></p>
-      <div class="gallery-commentary__filters" role="group" aria-label="Filter portfolio"
-        data-dialogue="{{ site.data.eve_filter_dialogue | jsonify | escape }}" hidden>
-        <button type="button" data-eve-filter="style">{{ site.data.eve_filter_dialogue.style.label | escape }}</button>
-        <button type="button" data-eve-filter="platform">{{ site.data.eve_filter_dialogue.platform.label | escape }}</button>
+      <div class="gallery-commentary__filters" role="group" aria-label="Filter portfolio" hidden>
+        {% for facet in site.data.eve_filter_dialogue %}
+          <button type="button" data-eve-filter="{{ facet[0] | escape }}" aria-expanded="false"
+            aria-controls="gallery-commentary-filter-{{ facet[0] | escape }}">{{ facet[1].label | escape }}</button>
+        {% endfor %}
         <button type="button" data-eve-remove-filters>Show all work</button>
       </div>
       {% if opening and opening.title == nil %}{{ invitation }}{% endif %}
       <div class="gallery-commentary__body">
-        <div class="gallery-commentary__subject-row">
-          <p class="gallery-commentary__subject"></p>
-          <div class="gallery-commentary__note-actions">
-            {% if show_dialogue %}
-              <button class="gallery-commentary__restart" type="button" hidden>Start over</button>
-            {% endif %}
-            <button class="gallery-commentary__search-back" type="button" aria-label="Back to page notes" hidden>Page notes</button>
+        {% for facet in site.data.eve_filter_dialogue %}
+          <div class="gallery-commentary__filter-options" id="gallery-commentary-filter-{{ facet[0] | escape }}"
+            role="group" aria-label="{{ facet[1].label | escape }}" hidden>
+            <p class="gallery-commentary__note">{{ facet[1].prompt | escape }}</p>
+            <div class="gallery-commentary__questions">
+              {% for choice in facet[1].choices %}
+                <button class="gallery-commentary__choice" type="button" data-eve-filter-value="{{ choice.value | escape }}"
+                  aria-pressed="false">{{ choice.label | escape }}</button>
+              {% endfor %}
+            </div>
           </div>
-        </div>
-        <p class="gallery-commentary__note" tabindex="-1"></p>
-        <div class="gallery-commentary__questions" hidden></div>
-        <div class="gallery-commentary__actions">
-          <button class="gallery-commentary__explore" type="button">{% if show_dialogue %}Ask about the work{% else %}Explore questions{% endif %}</button>
+        {% endfor %}
+        <div class="gallery-commentary__dialogue">
+          <div class="gallery-commentary__subject-row">
+            <p class="gallery-commentary__subject"></p>
+            <div class="gallery-commentary__note-actions">
+              {% if show_dialogue %}
+                <button class="gallery-commentary__restart" type="button" hidden>Start over</button>
+              {% endif %}
+              <button class="gallery-commentary__search-back" type="button" aria-label="Back to page notes" hidden>Page notes</button>
+            </div>
+          </div>
+          <p class="gallery-commentary__note" tabindex="-1"></p>
+          <div class="gallery-commentary__questions" hidden></div>
+          <div class="gallery-commentary__actions">
+            <button class="gallery-commentary__explore" type="button">{% if show_dialogue %}Ask about the work{% else %}Explore questions{% endif %}</button>
+          </div>
         </div>
       </div>
     </section>
