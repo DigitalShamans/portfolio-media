@@ -1826,7 +1826,6 @@
       const branches = JSON.parse(filterControls.dataset.dialogue);
       const clear = filterControls.querySelector('[data-eve-remove-filters]');
       function update() {
-        clear.hidden = !filters.active;
         const facet = conversation?.filter;
         if (facet && mode === 'questions') {
           questions.querySelectorAll('button[aria-pressed]').forEach((button, index) => {

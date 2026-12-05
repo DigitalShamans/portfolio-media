@@ -1,7 +1,7 @@
 {
   "style": {
     "label": "Art style",
-    "prompt": "Which art style would you like to see?",
+    "prompt": "Isolate artwork by style.",
     "choices": [
       { "value": "stylised", "label": "Stylised artwork" },
       { "value": "realistic", "label": "Realistic artwork" },
