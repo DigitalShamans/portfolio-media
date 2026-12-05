@@ -961,8 +961,15 @@
       } else {
         scrollExtreme = Math.max(progress, scrollExtreme);
         if (!finishing) {
-          if (scrollExtreme >= reboundAt) finishing = true;
-          else flightTime = leadDuration * scrollExtreme / reboundAt;
+          if (scrollExtreme >= reboundAt) {
+            finishing = true;
+            // A scrollbar jump can pass the whole approach in one update.
+            if (flightTime < leadDuration - .12) {
+              const { x, y } = eve.getBoundingClientRect();
+              rejoin = { x, y, progress: 0 };
+              flightTime = leadDuration;
+            }
+          } else flightTime = leadDuration * scrollExtreme / reboundAt;
         }
         paintForward();
         if (rejoin || (finishing && flightTime < flightDuration)) startTicker();
