@@ -450,12 +450,17 @@ body:has(dialog[open]) .gallery-commentary {
 .gallery-commentary__close:focus-visible { outline-offset: -4px; }
 
 .gallery-commentary__body {
+  position: relative;
   min-block-size: 0;
-  padding: calc(4px + var(--commentary-extra-spacing)) .9rem .35rem;
   overflow-y: auto;
   overscroll-behavior: contain;
   overflow-wrap: anywhere;
   touch-action: pinch-zoom;
+}
+
+.gallery-commentary__dialogue,
+.gallery-commentary__filter-options {
+  padding: calc(4px + var(--commentary-extra-spacing)) .9rem .35rem;
 }
 
 .gallery-commentary__subject-row {
@@ -692,7 +697,8 @@ body:has(dialog[open]) .gallery-commentary {
     max-block-size: min(49dvh, 25rem, var(--commentary-panel-height));
   }
 
-  .gallery-commentary__body {
+  .gallery-commentary__dialogue,
+  .gallery-commentary__filter-options {
     padding-inline: .65rem;
     padding-block-end: .25rem;
   }

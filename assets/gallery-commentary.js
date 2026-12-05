@@ -7,14 +7,15 @@
   const launcher = dock.querySelector('.gallery-commentary__launcher') ?? trigger;
   const panel = dock.querySelector('.gallery-commentary__panel');
   const panelBody = panel.querySelector('.gallery-commentary__body');
+  const panelDialogue = panelBody.querySelector('.gallery-commentary__dialogue');
   const panelToggle = panel.querySelector('.gallery-commentary__toggle');
   const panelTitle = panelToggle?.querySelector('.gallery-commentary__title');
   const heading = panel.querySelector('h2');
   const invitation = panel.querySelector('.gallery-commentary__invitation');
   const fullPortfolio = invitation && document.getElementById('full-portfolio');
   const subject = panel.querySelector('.gallery-commentary__subject');
-  const note = panel.querySelector('.gallery-commentary__note');
-  const questions = panelBody.querySelector('.gallery-commentary__questions');
+  const note = panelDialogue.querySelector('.gallery-commentary__note');
+  const questions = panelDialogue.querySelector('.gallery-commentary__questions');
   const explore = panel.querySelector('.gallery-commentary__explore');
   const searchForm = panel.querySelector('.gallery-commentary__search');
   const fallbackGalleries = JSON.parse(searchForm.dataset.fallbackGalleries ?? '{}');
@@ -957,7 +958,7 @@
     if (fullPortfolio || !staticPage) updatePanelHeader();
     if (fullPortfolio) {
       invitation.hidden = !opening;
-      panelBody.hidden = opening;
+      panelDialogue.hidden = opening;
     }
     questions.hidden = mode !== 'questions';
     explore.hidden = mode === 'questions';
@@ -1026,7 +1027,7 @@
     const turn = turns.get(history.at(-1));
     const canGoBack = history.length > 1;
     note.textContent = turn.reply ?? opening;
-    const choices = (turn.choices ?? []).filter(choice => choice.action || turns.has(choice.to)).map(({ label, to, action, selected }) => {
+    const choices = (turn.choices ?? []).filter(choice => turns.has(choice.to)).map(({ label, to }) => {
       const row = document.createElement('div');
       row.className = 'gallery-commentary__dialogue-row';
       if (canGoBack) row.append(makeDialogueBack());
@@ -1034,9 +1035,7 @@
       button.type = 'button';
       button.className = 'gallery-commentary__choice';
       button.textContent = label;
-      if (typeof selected === 'boolean') button.setAttribute('aria-pressed', String(selected));
       button.addEventListener('click', () => {
-        if (action) { action(button); return; }
         history.push(to);
         showTurn();
       });
@@ -1047,7 +1046,7 @@
     questions.replaceChildren(...choices);
     questions.hidden = choices.length === 0;
     if (restart) restart.hidden = history.length < 3;
-    panelBody.scrollTop = 0;
+    panelBody.scrollTop = panelDialogue.offsetTop;
     placeDock();
     if (moveFocus) note.focus({ preventScroll: true });
   }
@@ -1068,7 +1067,7 @@
       showTurn(false);
     } else {
       conversation = undefined;
-      panelBody.scrollTop = 0;
+      panelBody.scrollTop = panelDialogue.offsetTop;
       const answer = showQuestionList(match?.replies ?? prompts, match?.reply);
       if (answer) focusTarget = answer;
     }
@@ -1610,9 +1609,60 @@
     return topicCatalogue;
   }
 
+  function enableFilterControls(filters) {
+    const controls = panel.querySelector('.gallery-commentary__filters');
+    if (!filters || !controls) return;
+    const facets = Array.from(controls.querySelectorAll('[data-eve-filter]'), toggle => {
+      const options = document.getElementById(toggle.getAttribute('aria-controls'));
+      return { toggle, options, choices: options.querySelectorAll('[data-eve-filter-value]') };
+    });
+
+    function showOptions(open) {
+      for (const { toggle, options } of facets) {
+        const expanded = options === open;
+        options.hidden = !expanded;
+        toggle.setAttribute('aria-expanded', String(expanded));
+      }
+    }
+
+    function updateChoices() {
+      for (const { toggle, choices } of facets) {
+        const value = filters.state[toggle.dataset.eveFilter];
+        for (const choice of choices) choice.setAttribute('aria-pressed', String(choice.dataset.eveFilterValue === value));
+      }
+      placeDock();
+    }
+
+    for (const { toggle, options, choices } of facets) {
+      toggle.addEventListener('click', () => {
+        const opening = options.hidden;
+        showOptions(opening ? options : undefined);
+        if (opening) panelBody.scrollTop = 0;
+        placeDock();
+      });
+      for (const choice of choices) {
+        choice.addEventListener('click', async () => {
+          choice.disabled = true;
+          if (!await filters.select(toggle.dataset.eveFilter, choice.dataset.eveFilterValue)) {
+            searchStatus.textContent = 'Could not apply the filters. Try again.';
+          }
+          choice.disabled = false;
+        });
+      }
+    }
+    controls.querySelector('[data-eve-remove-filters]').addEventListener('click', async () => {
+      if (!await filters.select()) searchStatus.textContent = 'Could not clear the filters. Try again.';
+    });
+    document.addEventListener('portfolio-filterschange', updateChoices);
+    controls.hidden = false;
+    updateChoices();
+    return () => showOptions();
+  }
+
   async function start() {
     const galleryReady = staticPage ? undefined : window.GalleryViewer?.ready;
     const filters = globalThis.window?.PortfolioFilters;
+    const closeFilterOptions = enableFilterControls(filters);
     let searchIndex;
     let catalogue;
     let rendered;
@@ -1749,7 +1799,7 @@
     }
 
     function followsGallery() {
-      return !staticPage && (mode === 'preview' || (mode === 'questions' && !conversation?.filter));
+      return !staticPage && (mode === 'preview' || mode === 'questions');
     }
 
     function updatePreview() {
@@ -1805,7 +1855,7 @@
     }
 
     function openCurrent(context, moveFocus = true) {
-      if (conversation?.filter) conversation = undefined;
+      if (panel.hidden) closeFilterOptions?.();
       searchRequest++;
       searchInput.value = '';
       searchStatus.textContent = '';
@@ -1819,57 +1869,6 @@
       } else {
         showQuestions(context ?? commentaryFor(shownArtwork), undefined, moveFocus);
       }
-    }
-
-    const filterControls = panel.querySelector('.gallery-commentary__filters');
-    if (filters && filterControls) {
-      const branches = JSON.parse(filterControls.dataset.dialogue);
-      const clear = filterControls.querySelector('[data-eve-remove-filters]');
-      function update() {
-        const facet = conversation?.filter;
-        if (facet && mode === 'questions') {
-          questions.querySelectorAll('button[aria-pressed]').forEach((button, index) => {
-            button.setAttribute('aria-pressed', String(filters.state[facet] === branches[facet].choices[index].value));
-          });
-        }
-        placeDock();
-      }
-
-      function openFilter(facet) {
-        const branch = branches[facet];
-        if (!branch) return;
-        searchRequest++;
-        searchStatus.textContent = '';
-        searchBack.hidden = true;
-        showNote({ label: branch.label, note: branch.prompt });
-        setMode('questions');
-        const choices = branch.choices.map(({ label, value }) => ({
-          label, selected: filters.state[facet] === value,
-          action: async button => {
-            button.disabled = true;
-            if (!await filters.select(facet, value)) searchStatus.textContent = 'Could not apply the filters. Try again.';
-            button.disabled = false;
-          },
-        }));
-        conversation = { filter: facet, opening: branch.prompt, history: ['start'], turns: new Map([['start', { choices }]]) };
-        questions.setAttribute('role', 'group');
-        questions.setAttribute('aria-label', 'Dialogue choices');
-        showTurn();
-      }
-
-      for (const button of filterControls.querySelectorAll('[data-eve-filter]')) {
-        button.addEventListener('click', () => {
-          const facet = button.dataset.eveFilter;
-          if (mode === 'questions' && conversation?.filter === facet) openCurrent(undefined, false);
-          else openFilter(facet);
-        });
-      }
-      clear.addEventListener('click', async () => {
-        if (!await filters.select()) searchStatus.textContent = 'Could not clear the filters. Try again.';
-      });
-      document.addEventListener('portfolio-filterschange', update);
-      filterControls.hidden = false;
-      update();
     }
 
     invitation?.querySelector('button').addEventListener('click', () => {

@@ -103,3 +103,51 @@ test('unavailable filter data preserves access to the portfolio', async () => {
   assert.equal(await home.filters.select('platform', 'vr'), false);
   assert.equal(home.filters.active, false);
 });
+
+test('EVE opens, switches and closes filter options independently of its dialogue', async () => {
+  const commentary = source('assets/gallery-commentary.js');
+  const setup = commentary.slice(commentary.indexOf('  function enableFilterControls('), commentary.indexOf('  async function start('));
+  function button(dataset = {}, attributes = {}) {
+    let activate;
+    return { dataset, getAttribute: name => attributes[name], setAttribute: (name, value) => { attributes[name] = value; },
+      addEventListener: (_, listener) => { activate = listener; }, click: () => activate() };
+  }
+  const style = button({ eveFilter: 'style' }, { 'aria-controls': 'style' });
+  const platform = button({ eveFilter: 'platform' }, { 'aria-controls': 'platform' });
+  const stylised = button({ eveFilterValue: 'stylised' });
+  const sections = { style: { hidden: true, querySelectorAll: () => [stylised] },
+    platform: { hidden: true, querySelectorAll: () => [] } };
+  const clear = button();
+  const toolbar = { hidden: true, querySelectorAll: () => [style, platform], querySelector: () => clear };
+  const home = page('/', { isHome: true });
+  let updateChoices;
+  const filters = {
+    get state() { return home.filters.state; },
+    async select(...args) {
+      const applied = await home.filters.select(...args);
+      updateChoices();
+      return applied;
+    },
+  };
+  const close = runInNewContext(setup + '\nenableFilterControls(filters);', {
+    panel: { querySelector: selector => selector === '.gallery-commentary__filters' ? toolbar : null },
+    panelBody: { scrollTop: 0 }, filters, searchStatus: {}, placeDock() {},
+    document: { getElementById: id => sections[id], addEventListener: (_, handler) => { updateChoices = handler; } },
+  });
+  assert.equal(toolbar.hidden, false);
+  style.click();
+  assert.equal(sections.style.hidden, false);
+  assert.equal(style.getAttribute('aria-expanded'), 'true');
+  await stylised.click();
+  assert.equal(stylised.getAttribute('aria-pressed'), 'true');
+  platform.click();
+  assert.equal(sections.style.hidden, true);
+  assert.equal(sections.platform.hidden, false);
+  await clear.click();
+  assert.equal(stylised.getAttribute('aria-pressed'), 'false');
+  platform.click();
+  assert.equal(sections.platform.hidden, true);
+  style.click();
+  close();
+  assert.equal(style.getAttribute('aria-expanded'), 'false');
+});
