@@ -72,7 +72,7 @@ function initialize({ scale = 1, reducedMotion = false, scrollable = false, desk
     window: { matchMedia: query => ({ matches: media[query] ?? false }), addEventListener: (type, handler) => { windowEvents[type] = handler; } },
     document: { documentElement: viewport, elementFromPoint: () => null },
     localStorage: { getItem: key => storage.get(key) ?? null, setItem: (key, value) => storage.set(key, value) },
-    ResizeObserver: class { observe() {} },
+    ResizeObserver: class { observe() {} unobserve() {} },
     performance: { now: () => clock },
     requestAnimationFrame: callback => { frames.set(++frameId, callback); return frameId; },
     cancelAnimationFrame: id => frames.delete(id),
@@ -340,6 +340,36 @@ test('a flight starts at the displayed position and keeps its corner on resize',
   assistant.viewport.clientWidth = 800;
   assistant.placement.place();
   assert.equal(assistant.styles.get('--commentary-left'), '12px');
+});
+
+test('a gallery crossing lands on the moving artwork and follows it until a drag', async () => {
+  const assistant = initialize();
+  let artworkTop = 220;
+  const artwork = {
+    getBoundingClientRect: () => ({ left: 30, right: 382, top: artworkTop, bottom: artworkTop + 300, height: 300 }),
+  };
+  const crossing = assistant.placement.crossGallery(true, [artwork]);
+  assistant.draw(120);
+  artworkTop -= 70;
+  assistant.draw(900);
+  assert.equal(await crossing, true);
+  assert.equal(assistant.styles.get('--commentary-left'), '174px');
+  assert.equal(assistant.styles.get('--commentary-top'), '280px');
+
+  artworkTop -= 40;
+  assistant.placement.followArtwork();
+  assert.equal(assistant.styles.get('--commentary-top'), '240px');
+  artworkTop -= 500;
+  assistant.placement.followArtwork();
+  assert.equal(assistant.styles.get('--commentary-top'), '12px');
+
+  const pointer = assistant.begin(assistant.panelToggle);
+  pointer('pointermove', -35, 40, 100);
+  pointer('pointerup', -35, 40, 200);
+  artworkTop += 500;
+  assistant.placement.followArtwork();
+  assert.equal(assistant.styles.get('--commentary-left'), '139px');
+  assert.equal(assistant.styles.get('--commentary-top'), '52px');
 });
 
 async function completeFlight(assistant, start) {

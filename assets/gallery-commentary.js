@@ -45,7 +45,7 @@
       placeDock();
     }
   });
-  const { place: placeDock, placeAt: placeDockAt, flyTo: flyDockTo, crossGallery, getPosition: dockPosition,
+  const { place: placeDock, placeAt: placeDockAt, flyTo: flyDockTo, crossGallery, followArtwork, getPosition: dockPosition,
     snapshotFlight: snapshotDockFlight, resumeFlight: resumeDockFlight,
     manualPlacement: manualDockPlacement } = enableDockMovement();
 
@@ -79,6 +79,7 @@
   function enableDockMovement() {
     const storageKey = 'gallery-commentary:position';
     const margin = 12;
+    const artworkInset = 8;
     const flickSampleWindow = 90;
     const viewport = window.visualViewport;
     const nudge = { ArrowLeft: [-24, 0], ArrowRight: [24, 0], ArrowUp: [0, -24], ArrowDown: [0, 24] };
@@ -94,6 +95,8 @@
     let lastManualPlacement;
     let flight;
     let glideFrame;
+    let galleryAnchor;
+    let galleryFlight;
     let galleryVerticalStep = 1;
     let gesture;
     let pendingTap;
@@ -110,8 +113,24 @@
       };
     }
 
+    function fitDockPoint(point, rect, { left, top, width, height }) {
+      return {
+        x: Math.max(left + margin, Math.min(point.x, left + width - rect.width - margin)),
+        y: Math.max(top + margin, Math.min(point.y, top + height - rect.height - margin)),
+      };
+    }
+
+    function artworkPoint(anchor, panelWidth) {
+      const { left, right, top, height } = anchor.element.getBoundingClientRect();
+      return {
+        x: anchor.right ? right - artworkInset - panelWidth : left + artworkInset,
+        y: top + height * anchor.fraction,
+      };
+    }
+
     function place() {
-      const { left, top, width, height } = viewportBounds();
+      const bounds = viewportBounds();
+      const { left, top, width, height } = bounds;
       const maxWidth = Math.max(1, width - margin * 2);
       const maxHeight = Math.max(1, height - margin * 2);
       dock.style.setProperty('--commentary-max-width', maxWidth + 'px');
@@ -121,10 +140,11 @@
       if (!position || !width || !height || !dock.offsetWidth) return;
       dock.dataset.positioned = '';
       const rect = dock.getBoundingClientRect();
-      const x = left + Math.max(margin, Math.min(position.x * width, width - rect.width - margin));
-      // Keep gallery landings vertically aligned when the panel changes height.
-      const verticalSpan = position.alignY ? height - rect.height : height;
-      const y = top + Math.max(margin, Math.min(position.y * verticalSpan, height - rect.height - margin));
+      const point = galleryFlight?.point ?? (galleryAnchor ? artworkPoint(galleryAnchor, rect.width) : {
+        x: left + position.x * width,
+        y: top + position.y * (position.alignY ? height - rect.height : height),
+      });
+      const { x, y } = fitDockPoint(point, rect, bounds);
       dock.style.setProperty('--commentary-left', x + 'px');
       dock.style.setProperty('--commentary-top', y + 'px');
       return { x: (x - left) / width, y: (y - top) / height };
@@ -134,6 +154,8 @@
       const { left, top, width, height } = viewportBounds();
       if (!width || !height) return;
       flight?.animation.cancel();
+      stopGalleryFlight();
+      watchArtwork(undefined);
       position = { x: (x - left) / width, y: (y - top) / height };
       position = place() ?? position;
     }
@@ -141,6 +163,8 @@
     function placeAt(next) {
       stopGlide();
       flight?.animation.cancel();
+      stopGalleryFlight();
+      watchArtwork(undefined);
       position = next;
       if (!position) delete dock.dataset.positioned;
       return place();
@@ -169,9 +193,10 @@
       const landingY = keepYVisible(to.top + approachY * height * bend) - to.top;
       const dx = from.left - to.left;
       const dy = from.top - to.top;
-      const { keyframes, pathLength } = sampleFlightPath(
+      const { samples, pathLength } = sampleFlightPath(
         { x: dx, y: dy }, { x: takeoffX, y: takeoffY }, { x: landingX, y: landingY }
       );
+      const keyframes = samples.map(({ x, y, offset }) => ({ translate: `${x}px ${y}px`, offset }));
       return { keyframes, duration: Math.round(300 + 820 * pathLength / Math.hypot(width, height)) };
     }
 
@@ -192,10 +217,10 @@
         pathLength += Math.hypot(x - previousX, y - previousY);
         previousX = x;
         previousY = y;
-        return { translate: `${x}px ${y}px`, distance: pathLength };
+        return { x, y, distance: pathLength };
       });
       return {
-        keyframes: samples.map(sample => ({ translate: sample.translate, offset: sample.distance / pathLength })),
+        samples: samples.map(({ x, y, distance }) => ({ x, y, offset: distance / pathLength })),
         pathLength,
       };
     }
@@ -204,7 +229,7 @@
       return dock.animate && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     }
 
-    function flyTo(destination, path = flightPath) {
+    function flyTo(destination) {
       const from = dock.getBoundingClientRect();
       placeAt(destination);
       const to = dock.getBoundingClientRect();
@@ -213,7 +238,7 @@
       if (distance < 1 || !bounds.width || !bounds.height || !canFly()) return true;
 
       // Move the layout to the destination first, then animate the visual offset in viewport pixels.
-      return playFlight(path(from, to, bounds, distance));
+      return playFlight(flightPath(from, to, bounds, distance));
     }
 
     function galleryCrossingPath(from, to, { top, width, height }, distance, jump) {
@@ -231,24 +256,102 @@
         x: (jump ? -.32 : -.06) * horizontal,
         y: visibleY(jump ? to.top + bend : to.top - vertical * .30),
       };
-      const { keyframes } = sampleFlightPath({ x: -horizontal, y: -vertical }, launch, approach);
+      const { samples } = sampleFlightPath({ x: -horizontal, y: -vertical }, launch, approach);
       const duration = jump ? 340 + 340 * distance / width : 860 + 740 * distance / width;
-      return { keyframes, duration: Math.round(duration) };
+      return { samples, duration: Math.round(duration) };
     }
 
-    function crossGallery(jump) {
-      if (flight || gesture || glideFrame !== undefined || !dock.offsetWidth ||
+    function landingOnArtwork(artworks, right, row, panel, bounds) {
+      const wantedY = fitDockPoint({
+        x: bounds.left,
+        y: bounds.top + (bounds.height - panel.height) * row / 2,
+      }, panel, bounds).y;
+      let anchor;
+      let distance = Infinity;
+      for (const element of artworks) {
+        const { top, bottom, height } = element.getBoundingClientRect();
+        const inset = Math.min(artworkInset, height / 4);
+        const first = Math.max(bounds.top + margin, top + inset);
+        const last = Math.min(bounds.top + bounds.height - margin, bottom - inset);
+        if (!height || last - first < Math.min(24, height / 4)) continue;
+        const y = Math.max(first, Math.min(wantedY, last));
+        if (Math.abs(wantedY - y) >= distance) continue;
+        distance = Math.abs(wantedY - y);
+        anchor = { element, right, row, fraction: (y - top) / height };
+      }
+      return anchor;
+    }
+
+    function watchArtwork(anchor) {
+      if (galleryAnchor) dockResize.unobserve(galleryAnchor.element);
+      galleryAnchor = anchor;
+      if (anchor) dockResize.observe(anchor.element);
+    }
+
+    function followArtwork() {
+      if (galleryAnchor && !galleryFlight) place();
+    }
+
+    function stopGalleryFlight() {
+      if (!galleryFlight) return;
+      cancelAnimationFrame(galleryFlight.frame);
+      galleryFlight.resolve(false);
+      galleryFlight = undefined;
+    }
+
+    function crossGallery(jump, artworks) {
+      if (flight || galleryFlight || gesture || glideFrame !== undefined || !dock.offsetWidth ||
           document.activeElement === searchInput || !canFly()) return false;
-      const { left, top, width, height } = viewportBounds();
-      const rect = dock.getBoundingClientRect();
-      if (width - rect.width <= margin * 2 + 1 || height <= 0) return false;
-      const right = rect.left + rect.width / 2 <= left + width / 2;
-      const travelY = Math.max(1, height - rect.height - margin * 2);
-      const row = Math.max(0, Math.min(2, Math.round(2 * (rect.top - top - margin) / travelY)));
+      const bounds = viewportBounds();
+      const { left, top, width, height } = bounds;
+      const from = dock.getBoundingClientRect();
+      if (width - from.width <= margin * 2 + 1 || height <= 0) return false;
+      const right = galleryAnchor ? !galleryAnchor.right : from.left + from.width / 2 <= left + width / 2;
+      const travelY = Math.max(1, height - from.height - margin * 2);
+      const row = galleryAnchor?.row ?? Math.max(0, Math.min(2, Math.round(2 * (from.top - top - margin) / travelY)));
       // Reverse vertical travel at the top and bottom, passing through the middle.
       if (row !== 1) galleryVerticalStep = 1 - row;
-      return flyTo({ x: Number(right), y: (row + galleryVerticalStep) / 2, alignY: true },
-        (from, to, bounds, distance) => galleryCrossingPath(from, to, bounds, distance, jump));
+      const anchor = landingOnArtwork(artworks, right, row + galleryVerticalStep, from, bounds);
+      if (!anchor) return false;
+      const landing = fitDockPoint(artworkPoint(anchor, from.width), from, bounds);
+      const distance = Math.hypot(landing.x - from.left, landing.y - from.top);
+      if (distance < 1) return false;
+      const to = { left: landing.x, top: landing.y, height: from.height };
+      const { samples, duration } = galleryCrossingPath(from, to, bounds, distance, jump);
+      position = { x: Number(right), y: anchor.row / 2, alignY: true };
+      watchArtwork(anchor);
+      const started = performance.now();
+      return new Promise(resolve => {
+        const movement = { point: { x: from.left, y: from.top }, resolve };
+        galleryFlight = movement;
+        function advance(now) {
+          if (!dock.offsetWidth) {
+            stopGalleryFlight();
+            return;
+          }
+          const time = Math.min(1, Math.max(0, (now - started) / duration));
+          if (time === 1) {
+            galleryFlight = undefined;
+            place();
+            resolve(true);
+            return;
+          }
+          const progress = time * time * (3 - 2 * time);
+          const next = samples.findIndex((sample, index) => index > 0 && sample.offset >= progress);
+          const [a, b] = [samples[next - 1], samples[next]];
+          const t = (progress - a.offset) / (b.offset - a.offset);
+          const panel = dock.getBoundingClientRect();
+          const target = fitDockPoint(artworkPoint(anchor, panel.width), panel, viewportBounds());
+          // Pull the path toward the scrolling artwork as EVE approaches it.
+          movement.point = {
+            x: landing.x + a.x + (b.x - a.x) * t + (target.x - landing.x) * progress,
+            y: landing.y + a.y + (b.y - a.y) * t + (target.y - landing.y) * progress,
+          };
+          place();
+          movement.frame = requestAnimationFrame(advance);
+        }
+        movement.frame = requestAnimationFrame(advance);
+      });
     }
 
     async function playFlight({ keyframes, duration, elapsed = 0 }) {
@@ -352,7 +455,10 @@
 
     function restorePosition() {
       const saved = manualPlacement();
-      if (saved) position = { x: saved.x, y: saved.y };
+      if (saved) {
+        watchArtwork(undefined);
+        position = { x: saved.x, y: saved.y };
+      }
       place();
     }
 
@@ -473,12 +579,14 @@
       save();
     });
 
-    new ResizeObserver(place).observe(dock);
+    const dockResize = new ResizeObserver(place);
+    dockResize.observe(dock);
     window.addEventListener('resize', place);
     window.addEventListener('blur', () => clearTimeout(gesture?.greetingTimer));
     window.addEventListener('pagehide', () => {
       clearTimeout(gesture?.greetingTimer);
       stopGlide();
+      stopGalleryFlight();
     });
     window.addEventListener('pageshow', event => { if (event.persisted) restorePosition(); });
     viewport?.addEventListener('resize', place);
@@ -495,7 +603,8 @@
         flightPosition = position;
       });
     }
-    return { place, placeAt, flyTo, crossGallery, snapshotFlight, resumeFlight, manualPlacement, getPosition: () => position ?? null };
+    return { place, placeAt, flyTo, crossGallery, followArtwork, snapshotFlight, resumeFlight, manualPlacement,
+      getPosition: () => (galleryAnchor ? place() : position) ?? null };
   }
 
   function enableIconGreetings(reload, onFirstGreeting) {
@@ -1447,6 +1556,7 @@
       crossingFrame = requestAnimationFrame(() => {
         crossingFrame = undefined;
         if (document.hidden || document.querySelector('dialog[open]')) return;
+        followArtwork();
         const index = currentImage();
         if (index === undefined) return;
         const artwork = index + 1;
@@ -1458,7 +1568,8 @@
         const steps = Math.trunc((artwork - lastCrossingArtwork) / crossingInterval);
         if (!steps) return;
         lastCrossingArtwork += steps * crossingInterval;
-        const crossing = crossGallery(jumpNext);
+        const artworks = Array.from(visible, element => items[itemIndex.get(element)].link);
+        const crossing = crossGallery(jumpNext, artworks);
         if (!crossing) return;
         jumpNext = !jumpNext;
         crossingInProgress = true;
