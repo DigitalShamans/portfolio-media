@@ -193,7 +193,7 @@ function browser({ desktop = true, reduced = false, prefix = '', gsap = true, ar
 test('desktop rails expose the shared links as framed hit targets outside fullscreen', () => {
   assert.match(markup, /gallery-navigation[^>]+hidden/);
   assert.match(markup, /gallery-navigation__destination/);
-  assert.match(markup, /gallery-desktop-panels\.js'.*\?v=15/);
+  assert.match(markup, /gallery-desktop-panels\.js'.*\?v=16/);
   assert.match(styles, /\.gallery-navigation\s*\{\s*display:\s*none/);
   assert.match(styles, /\.viewer-arrows button/);
   assert.doesNotMatch(styles, /gallery-desktop-scroll-stage/);
