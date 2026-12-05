@@ -47,6 +47,7 @@
   <link rel="expect" href="#gallery-edge-ready" blocking="render">
   {% if gallery_page.gallery_embeds %}<link rel="stylesheet" href="../gallery-embeds.css?v=3">{% endif %}
   {% if gallery_page.gallery_youtube_id %}<link rel="stylesheet" href="{{ '/assets/gallery-video.css' | relative_url }}?v=1">{% endif %}
+  <link rel="expect" href="{{ page.url | relative_url }}#eve-gallery-shell-ready" data-eve-gallery-shell>
   {% include portfolio-gallery-transition.html %}
   {% if recent_gallery %}
     <link rel="expect" href="{{ page.url | relative_url }}#portfolio-gallery-ready" blocking="render" media="(prefers-reduced-motion: no-preference)">
@@ -135,6 +136,7 @@
   {% include gallery-back-to-top.html %}
   {% include gallery-viewer.html %}
   {% if commentary[commentary_voice] or gallery_metadata %}{% include gallery-commentary.html data=commentary voice=commentary_voice gallery_title=gallery_title gallery_description=gallery_description %}{% endif %}
+  <span id="eve-gallery-shell-ready" hidden></span>
 
   <script src="{{ '/assets/gallery-resolution.js' | relative_url }}?v=11"></script>
   <script src="../gallery-data.js?v=5"></script>
@@ -142,7 +144,7 @@
   <script src="../gallery-viewer.js?v={{ gallery_viewer_version | escape }}"></script>
   {% if commentary[commentary_voice] or gallery_metadata %}
     <script src="{{ '/assets/portfolio-metadata.js' | relative_url }}?v=7" defer></script>
-    <script src="{{ '/assets/gallery-commentary.js' | relative_url }}?v=39" defer></script>
+    <script src="{{ '/assets/gallery-commentary.js' | relative_url }}?v=40" defer></script>
   {% endif %}
   {% if gallery_page.gallery_captions %}<script src="../gallery-captions.js?v=2" defer></script>{% endif %}
   <script src="{{ '/assets/page-scroll-motion.js' | relative_url }}?v=8" defer></script>

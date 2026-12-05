@@ -98,6 +98,8 @@
 
   if (eveArrival && !reducedMotion.matches) {
     const root = document.documentElement;
+    // Let Chrome capture a complete gallery shell even when HTML arrives in chunks.
+    document.querySelector('link[data-eve-gallery-shell]')?.setAttribute('blocking', 'render');
     root.dataset.eveGalleryArtwork = 'loading';
     document.addEventListener('DOMContentLoaded', async () => {
       try {
