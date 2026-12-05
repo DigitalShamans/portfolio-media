@@ -21,7 +21,10 @@
     {% if include.about %}data-commentary-about="{{ include.about | jsonify | escape }}"{% endif %}>
     <div class="gallery-commentary__launcher">
       <button class="gallery-commentary__trigger" type="button" aria-controls="gallery-commentary-panel"
-        aria-expanded="false" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown">{% include gallery-commentary-robot.html %} I'm here if you need me.</button>
+        aria-expanded="false" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown">
+        {% include gallery-commentary-robot.html %}
+        <span class="gallery-commentary__launcher-text">I'm here if you need me.</span>
+      </button>
       <button class="gallery-commentary__close" data-commentary-dismiss type="button"
         aria-label="Dismiss Behind the Work" title="Hide on this page">×</button>
     </div>

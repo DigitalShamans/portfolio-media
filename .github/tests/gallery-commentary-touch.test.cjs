@@ -543,15 +543,17 @@ function initializeGreetings({ random, storage, tooltipTop = 100, reload = false
     getBoundingClientRect: () => ({ top: 12, width: 350 }),
   });
   const document = element();
+  const window = element();
   const math = Object.create(Math);
   math.random = typeof random === 'function' ? random : () => random;
   let pending;
+  let pendingDelay;
   const { show, hideAfter, hasGreeted } = runInNewContext(greetings + '\nenableIconGreetings(reload, onFirstGreeting);', {
-    dock, document, window: element(), Math: math, reload, onFirstGreeting,
+    dock, document, window, Math: math, reload, onFirstGreeting,
     sessionStorage: { getItem: key => storage.get(key) ?? null, setItem: (key, value) => storage.set(key, value),
       removeItem: key => storage.delete(key),
     },
-    setTimeout: callback => { pending = callback; return 1; },
+    setTimeout: (callback, delay) => { pending = callback; pendingDelay = delay; return 1; },
     clearTimeout: () => { pending = undefined; },
   });
   function flush() {
@@ -569,8 +571,29 @@ function initializeGreetings({ random, storage, tooltipTop = 100, reload = false
     assert.equal(tooltip.hidden, true);
     return text;
   }
-  return { icons, tooltip, document, flush, hover, show, hideAfter, hasGreeted };
+  return { icons, tooltip, document, window, flush, hover, show, hideAfter, hasGreeted, delay: () => pendingDelay };
 }
+
+test('a timed greeting survives scrolling touches and keeps its one-second timer', () => {
+  const page = initializeGreetings({ random: .25, storage: new Map() });
+  const [icon] = page.icons;
+  assert.equal(page.show(icon, 1000), true);
+  assert.equal(page.delay(), 1000);
+  assert.equal(page.tooltip.style.pointerEvents, 'none');
+
+  icon.emit('pointerenter', { pointerType: 'mouse' });
+  icon.emit('pointerleave', { pointerType: 'mouse' });
+  page.document.emit('pointerdown', { pointerType: 'touch', target: {} });
+  page.window.emit('resize');
+  assert.equal(page.delay(), 1000);
+  assert.equal(page.tooltip.hidden, false);
+
+  page.flush();
+  assert.equal(page.tooltip.hidden, true);
+  assert.equal(icon.parentElement.attributes.has('aria-describedby'), false);
+  assert.equal(page.show(icon), true);
+  assert.equal(page.tooltip.style.pointerEvents, '');
+});
 
 test('touch and hover share one greeting rotation and outside touches dismiss the tooltip', () => {
   const page = initializeGreetings({ random: .25, storage: new Map() });
