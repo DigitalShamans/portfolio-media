@@ -10,7 +10,7 @@
   },
   "platform": {
     "label": "Platform",
-    "prompt": "Which productions would you like to see?",
+    "prompt": "Isolate artworks by platform.",
     "choices": [
       { "value": "vr", "label": "VR productions" },
       { "value": "pc", "label": "PC productions" },
