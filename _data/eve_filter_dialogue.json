@@ -3,18 +3,18 @@
     "label": "Art style",
     "prompt": "Which art style would you like to see?",
     "choices": [
-      { "value": "stylised", "label": "Show stylised artwork" },
-      { "value": "realistic", "label": "Show realistic artwork" },
-      { "value": "", "label": "Show any art style" }
+      { "value": "stylised", "label": "Stylised artwork" },
+      { "value": "realistic", "label": "Realistic artwork" },
+      { "value": "", "label": "All artwork" }
     ]
   },
   "platform": {
     "label": "Platform",
     "prompt": "Which productions would you like to see?",
     "choices": [
-      { "value": "vr", "label": "Show VR productions" },
-      { "value": "pc", "label": "Show PC productions" },
-      { "value": "", "label": "Show any platform" }
+      { "value": "vr", "label": "VR productions" },
+      { "value": "pc", "label": "PC productions" },
+      { "value": "", "label": "All platforms" }
     ]
   }
 }

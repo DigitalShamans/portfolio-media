@@ -1852,7 +1852,6 @@
             button.disabled = false;
           },
         }));
-        choices.push({ label: 'Back to dialogue', action: () => openCurrent() });
         conversation = { filter: facet, opening: branch.prompt, history: ['start'], turns: new Map([['start', { choices }]]) };
         questions.setAttribute('role', 'group');
         questions.setAttribute('aria-label', 'Dialogue choices');
@@ -1860,7 +1859,11 @@
       }
 
       for (const button of filterControls.querySelectorAll('[data-eve-filter]')) {
-        button.addEventListener('click', () => openFilter(button.dataset.eveFilter));
+        button.addEventListener('click', () => {
+          const facet = button.dataset.eveFilter;
+          if (mode === 'questions' && conversation?.filter === facet) openCurrent(undefined, false);
+          else openFilter(facet);
+        });
       }
       clear.addEventListener('click', async () => {
         if (!await filters.select()) searchStatus.textContent = 'Could not clear the filters. Try again.';

@@ -15,8 +15,6 @@
 .portfolio-filter-status p { margin: 0; }
 .portfolio-filter-status button,
 .gallery-commentary__filters button {
-  min-block-size: 32px;
-  padding-inline: .5rem;
   border: 1px solid var(--border);
   border-radius: .35rem;
   color: inherit;
@@ -24,17 +22,32 @@
   font: inherit;
   cursor: pointer;
 }
+.portfolio-filter-status button {
+  min-block-size: 32px;
+  padding-inline: .5rem;
+}
 .portfolio-filter-status button:hover,
 .gallery-commentary__filters button:hover { background: rgb(255 255 255 / .06); }
 .gallery-commentary__filters {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: .35rem;
-  padding: .26rem .65rem;
+  padding: .2rem .65rem;
   border-block-end: 1px solid var(--border);
 }
-.gallery-commentary__choice[aria-pressed="true"] { background: rgb(255 255 255 / .08); }
+.gallery-commentary__filters button {
+  min-block-size: 22px;
+  padding: 0 .45rem;
+  line-height: 1.2;
+}
+.gallery-commentary__filters [data-eve-remove-filters] { margin-inline-start: auto; }
 @media (any-pointer: coarse) {
   .portfolio-filter-status button { min-block-size: 44px; }
-  .gallery-commentary__filters button { min-block-size: 44px; }
+}
+@media (pointer: coarse) {
+  .gallery-commentary__filters button { min-block-size: 26px; }
+}
+@media (hover: none) {
+  .gallery-commentary__choice[aria-pressed]:hover:not(:active, :focus-visible) { background: transparent; }
 }
