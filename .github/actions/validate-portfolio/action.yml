@@ -35,8 +35,18 @@ runs:
       shell: bash
       run: |
         # Jekyll's build container creates its output as root.
+        sudo chown "$(id -u):$(id -g)" ./_site
         sudo chown -R "$(id -u):$(id -g)" ./_site/galleries
         python3 .github/scripts/prune-unpublished-gallery-images.py ./_site --apply
     - name: Validate homepage gallery links
       shell: bash
       run: python3 .github/scripts/validate-homepage-gallery-links.py ./_site
+    - name: Verify the built gallery renderer
+      shell: bash
+      env:
+        PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+      run: |
+        export CHROMIUM_PATH="$(command -v google-chrome)"
+        test -x "$CHROMIUM_PATH"
+        npm install --prefix "$RUNNER_TEMP/gallery-playwright" --no-audit --no-fund --save-exact playwright@1.56.1
+        NODE_PATH="$RUNNER_TEMP/gallery-playwright/node_modules" node .github/scripts/attest-gallery-renderer.cjs _site

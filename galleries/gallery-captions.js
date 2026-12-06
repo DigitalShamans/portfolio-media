@@ -14,6 +14,8 @@
   }
   let sequence = 0;
   function showCaption(shot, text) {
+    const row = shot.closest('.gallery-asset') ?? shot;
+    if (row.nextElementSibling?.classList.contains('shot--joined-above')) text = '';
     let caption = shot.querySelector('.shot-caption');
     if (!text) {
       if (caption) {
@@ -37,7 +39,6 @@
 
   function mount() {
     for (const shot of gallery.querySelectorAll('.shot')) {
-      if (shot.querySelector('.shot-caption')) continue;
       let filename;
       try {
         const url = new URL(shot.getAttribute('href'), document.baseURI);
@@ -47,14 +48,17 @@
     }
   }
 
+  function observeRows(mountCaptions) {
+    if (typeof MutationObserver !== 'undefined') {
+      // Observe gallery rows only; adding a caption inside a shot cannot loop.
+      new MutationObserver(mountCaptions).observe(gallery, { childList: true });
+    }
+  }
+
   function bindLegacy() {
     if (!captions.size) return;
     mount();
-    if (typeof MutationObserver !== 'undefined') {
-      // Observe gallery replacement only; adding text inside a shot cannot loop.
-      const observer = new MutationObserver(mount);
-      observer.observe(gallery, { childList: true });
-    }
+    observeRows(mount);
   }
 
   const catalogueUrl = template.dataset?.artworks;
@@ -83,6 +87,9 @@
         }
       }
       mountByIdentity();
+      if (rendered.items.some(item => item.element?.classList.contains('shot--joined-above'))) {
+        observeRows(mountByIdentity);
+      }
       gallery.addEventListener('gallery-artworkchange', mountByIdentity);
     }).catch(bindLegacy);
 })();

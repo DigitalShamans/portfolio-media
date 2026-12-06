@@ -1592,6 +1592,7 @@ function createShot(entry, index, firstImage, avifSupported) {
     }
     const details = document.createElement('div');
     details.className = 'gallery-asset-details';
+    details.style.setProperty('--asset-width', image.width + 'px');
     const caption = document.createElement('span');
     caption.textContent = label;
     const download = document.createElement('a');
@@ -1606,6 +1607,37 @@ function createShot(entry, index, firstImage, avifSupported) {
   return { element, image, link, filenames, sources, comparison, comparisonTopCrop, comparisonFullAspect,
     displayOriginal: useOriginal, fullscreenOriginal: entry.fullscreenOriginal === true,
     artworkIds: entry.artworkIds, initialLoad: existing?.load };
+}
+
+function markVerticalJoins(entries) {
+  for (let index = 1; index < shots.length; index++) {
+    const upper = shots[index - 1];
+    const lower = shots[index];
+    if (upper.filenames.length === 1 && lower.filenames.length === 1 &&
+        entries[index].joinAbove === upper.filenames[0]) {
+      lower.element.classList.add('shot--joined-above');
+    }
+  }
+}
+
+function arrangeJoinedAssets() {
+  for (let first = 0; first < shots.length - 1;) {
+    let last = first;
+    while (last + 1 < shots.length && shots[last].element.nextElementSibling === shots[last + 1].element &&
+           shots[last + 1].element.classList.contains('shot--joined-above')) last++;
+    if (last > first) {
+      const bottomDetails = shots[last].element.querySelector(':scope > .gallery-asset-details');
+      for (let index = first; index <= last; index++) {
+        const { element } = shots[index];
+        if (index > first) {
+          const heading = element.querySelector(':scope > .gallery-asset-heading');
+          if (heading) shots[first].link.before(heading);
+        }
+        if (index < last) bottomDetails.before(element.querySelector(':scope > .gallery-asset-details'));
+      }
+    }
+    first = last + 1;
+  }
 }
 
 async function loadGallery() {
@@ -1647,27 +1679,23 @@ async function loadGallery() {
     const entries = filters?.filterEntries(allEntries) ?? allEntries;
     const restoreFocus = fallback && document.activeElement === fallback;
     shots.push(...entries.map((entry, index) => createShot(entry, index, firstImage, avifSupported)));
-    if (!localImages) {
-      for (let index = 1; index < shots.length; index++) {
-        const upper = shots[index - 1];
-        const lower = shots[index];
-        if (upper.filenames.length === 1 && lower.filenames.length === 1 &&
-            entries[index].joinAbove === upper.filenames[0]) {
-          lower.link.classList.add('shot--joined-above');
-        }
-      }
-    }
+    markVerticalJoins(entries);
     gallery.replaceChildren(...shots.map(shot => shot.element));
+    const renderEmbeds = (!filters || filters.matchesGalleryMedia()) && gallery.dataset.galleryEmbeds &&
+      typeof GalleryEmbeds !== 'undefined';
+    const joinedAssets = localImages && Boolean(gallery.querySelector(':scope > .shot--joined-above'));
+    if (joinedAssets && !renderEmbeds) arrangeJoinedAssets();
     const savedPosition = readGalleryPosition();
     const position = !filters?.active || (savedPosition?.filename &&
       entries.some(entry => GalleryData.images(entry).includes(savedPosition.filename))) ? savedPosition : undefined;
     const restoredShot = restoreGalleryPosition(position);
     const updatePosition = trackGalleryPosition();
     loadVisibleShotsFirst(updatePosition);
-    const embedsReady = (!filters || filters.matchesGalleryMedia()) && gallery.dataset.galleryEmbeds && typeof GalleryEmbeds !== 'undefined'
+    const mountedEmbeds = renderEmbeds
       ? GalleryEmbeds.mount(gallery, entries, shots.map(shot => shot.element),
         galleryAssetUrl(gallery.dataset.galleryEmbeds), galleryAssetUrl)
       : undefined;
+    const embedsReady = joinedAssets && mountedEmbeds ? mountedEmbeds.then(arrangeJoinedAssets) : mountedEmbeds;
     if (restoreFocus) shots[0]?.link.focus({ preventScroll: true });
     galleryStatus.hidden = entries.length > 0;
     if (!entries.length) galleryStatus.textContent = 'This gallery has no artworks with the selected filters.';
