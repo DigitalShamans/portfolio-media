@@ -13,6 +13,25 @@
       hideTimer = undefined;
     }
 
+    function loadInspector() {
+      const revision = "{{ site.data.portfolio_metadata_versions.artworks }}";
+      const catalogueUrl = access ? undefined : "{{ '/artworks.json' | relative_url }}" + (revision ? `?v=${revision}` : '');
+      loading ??= import("{{ '/assets/gallery-metadata-inspector.js?v=10' | relative_url }}")
+        .then(({ enableGalleryMetadataInspector }) => {
+          inspector = enableGalleryMetadataInspector({
+            catalogueUrl, access,
+            stylesheetUrl: "{{ '/assets/gallery-metadata-inspector.css?v=5' | relative_url }}",
+            onClose() {
+              closedForGesture = held;
+              cancelHide();
+            },
+          });
+          return inspector;
+        }).catch(error => console.warn('Could not load the artwork metadata preview.', error))
+        .finally(() => { loading = undefined; });
+      return loading;
+    }
+
     function refresh(force = false) {
       if (closedForGesture) return;
       if (held && inspector?.isHovered()) {
@@ -32,23 +51,9 @@
       }
       cancelHide();
       if (inspector) {
-        inspector.show(target, shown, force);
+        inspector.show(target, shown, { force });
       } else if (!loading) {
-        const revision = "{{ site.data.portfolio_metadata_versions.artworks }}";
-        const catalogueUrl = access ? undefined : "{{ '/artworks.json' | relative_url }}" + (revision ? `?v=${revision}` : '');
-        loading = import("{{ '/assets/gallery-metadata-inspector.js?v=9' | relative_url }}")
-          .then(({ enableGalleryMetadataInspector }) => {
-            inspector = enableGalleryMetadataInspector({
-              catalogueUrl, access,
-              stylesheetUrl: "{{ '/assets/gallery-metadata-inspector.css?v=5' | relative_url }}",
-              onClose() {
-                closedForGesture = held;
-                cancelHide();
-              },
-            });
-            refresh();
-          }).catch(error => console.warn('Could not load the artwork metadata preview.', error))
-          .finally(() => { loading = undefined; });
+        loadInspector().then(loaded => { if (loaded) refresh(); });
       }
     }
 
@@ -72,6 +77,20 @@
     document.addEventListener('keyup', event => {
       if (held && !inspectModifier(event)) release();
     });
+    document.addEventListener('click', async event => {
+      if (event.button !== 0 || event.detail === 0 || !inspectModifier(event)) return;
+      const open = viewer?.open;
+      const target = event.target.closest?.(open ? '#original' : '.gallery .shot');
+      const shown = open ? fullscreenImage : undefined;
+      if (!target || (open && !shown)) return;
+
+      // Capture the modified artwork click before the viewer or link handles it.
+      event.preventDefault();
+      event.stopPropagation();
+      cancelHide();
+      const activeInspector = inspector ?? await loadInspector();
+      activeInspector?.show(target, shown, { keepOpen: true });
+    }, { capture: true });
     document.addEventListener('pointermove', event => {
       if (event.pointerType !== 'mouse' && event.pointerType !== 'pen') return;
       if (inspectModifier(event)) {

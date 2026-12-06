@@ -1,6 +1,7 @@
 export function enableGalleryMetadataInspector({ catalogueUrl, access, stylesheetUrl, onClose }) {
   const body = document.body;
-  const frame = document.querySelector('#viewer-frame');
+  const viewer = document.querySelector('#viewer');
+  const frame = viewer?.querySelector('#viewer-frame');
   let catalogue;
   let selection;
   let pinned = false;
@@ -38,14 +39,17 @@ export function enableGalleryMetadataInspector({ catalogueUrl, access, styleshee
   const technical = panel.querySelector('[data-inspector-technical]');
   const bookkeeping = panel.querySelector('[data-inspector-bookkeeping]');
   const pin = panel.querySelector('[data-inspector-pin]');
+
+  function setPinned(value) {
+    pinned = value;
+    pin.setAttribute('aria-pressed', String(value));
+  }
+
   pin.addEventListener('click', event => {
-    pinned = !pinned;
-    pin.setAttribute('aria-pressed', String(pinned));
+    setPinned(!pinned);
     if (!pinned && !(event.ctrlKey && event.shiftKey)) hide();
   });
   panel.querySelector('[data-inspector-close]').addEventListener('click', () => {
-    pinned = false;
-    pin.setAttribute('aria-pressed', 'false');
     hide();
     onClose?.();
   });
@@ -198,6 +202,7 @@ export function enableGalleryMetadataInspector({ catalogueUrl, access, styleshee
   }
 
   function hide() {
+    setPinned(false);
     selection = undefined;
     panel.hidden = true;
   }
@@ -207,16 +212,18 @@ export function enableGalleryMetadataInspector({ catalogueUrl, access, styleshee
     if (panel.parentElement !== host) host.append(panel);
   }
 
-  async function show(target, displayed, force = false) {
+  async function show(target, displayed, { force = false, keepOpen = false } = {}) {
     if (access && !access.isActive()) { hide(); return; }
-    if (pinned || (!force && selection?.target === target && selection?.displayed === displayed)) return;
+    if (pinned) return;
+    if (keepOpen) setPinned(true);
+    if (!force && selection?.target === target && selection?.displayed === displayed) return;
     const current = selection = { target, displayed };
     identity.hidden = true;
     record.hidden = true;
     technical.hidden = true;
     technical.open = false;
     showStatus('Loading artwork metadata…');
-    moveToViewer(Boolean(displayed));
+    moveToViewer(Boolean(displayed && viewer?.open));
     if (!(await stylesReady) || selection !== current) return;
     panel.scrollTop = 0;
     panel.hidden = false;

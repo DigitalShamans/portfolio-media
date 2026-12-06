@@ -244,6 +244,11 @@ test('the locked inspector requests metadata after unlock and follows the curren
     link.dispatchEvent(new Event('gallery-artworkchange', { bubbles: true }));
   });
   await assertRecord(panel, primaryId, 'main.jpg');
+  await image.locator('img').click();
+  await page.keyboard.up('Shift');
+  await page.keyboard.up('Control');
+  await assertRecord(panel, primaryId, 'main.jpg');
+  assert.equal(await panel.getByRole('button', { name: 'Keep open' }).getAttribute('aria-pressed'), 'true');
   assert.equal(requests.filter(path => path === protectedCataloguePath).length, 1);
   assert.ok(!requests.includes(cataloguePath));
   assert.deepEqual(errors, []);
@@ -260,12 +265,33 @@ test('ordinary gallery hover and single modifiers leave the inspector unloaded',
     assert.equal(await panel.isVisible(), false);
     await page.keyboard.up(key);
   }
-  assert.ok(!requests.some(path => [inspectorPath, stylesheetPath, cataloguePath].includes(path)),
-    'ordinary and single-modifier hover leave the inspector resources unloaded');
   await image.click();
-  await image.click({ modifiers: ['Control', 'Shift'] });
-  assert.equal(await page.evaluate(() => window.fixtureGalleryClicks), 2);
+  await image.click({ modifiers: ['Control'] });
+  await image.click({ modifiers: ['Shift'] });
+  assert.ok(!requests.some(path => [inspectorPath, stylesheetPath, cataloguePath].includes(path)),
+    'ordinary and single-modifier input leave the inspector resources unloaded');
+  assert.equal(await page.evaluate(() => window.fixtureGalleryClicks), 3);
   await panel.waitFor({ state: 'hidden' });
+  assert.deepEqual(errors, []);
+});
+
+test('Ctrl+Shift+left click keeps the clicked artwork open when the inspector is still loading', async t => {
+  const { page, errors, panel } = await openGallery(t);
+  const { promise, resolve } = Promise.withResolvers();
+  await page.route(url => url.pathname === inspectorPath, async route => {
+    await promise;
+    await route.fallback();
+  });
+  try {
+    await page.locator('#comparison img').click({ modifiers: ['Control', 'Shift'] });
+    await page.locator('#unlisted img').hover();
+    assert.equal(await panel.count(), 0);
+    assert.equal(await page.evaluate(() => window.fixtureGalleryClicks), 0);
+  } finally {
+    resolve();
+  }
+  await assertRecord(panel, comparisonId, 'detail.jpg');
+  assert.equal(await panel.getByRole('button', { name: 'Keep open' }).getAttribute('aria-pressed'), 'true');
   assert.deepEqual(errors, []);
 });
 
@@ -388,15 +414,17 @@ test('the same artwork UUID presents the same fields in two galleries', async t 
   assert.deepEqual(records[0], records[1]);
 });
 
-test('keeping a comparison open allows copying a complete wrapped URL and closes on demand', async t => {
+test('Ctrl+Shift+left click pins the hovered comparison and allows copying its wrapped URL', async t => {
   const { page, panel, errors } = await openGallery(t);
-  await page.locator('#comparison img').hover();
+  const image = page.locator('#comparison img');
+  await image.hover();
   await page.keyboard.down('Control');
   await page.keyboard.down('Shift');
   await assertRecord(panel, comparisonId, 'detail.jpg');
   const pin = panel.getByRole('button', { name: 'Keep open' });
-  await pin.click();
+  await image.click();
   assert.equal(await pin.getAttribute('aria-pressed'), 'true');
+  assert.equal(await page.evaluate(() => window.fixtureGalleryClicks), 0);
   await page.keyboard.up('Shift');
   await page.keyboard.up('Control');
   await page.locator('#unlisted img').hover();
