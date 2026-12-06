@@ -50,7 +50,7 @@
     }
   });
   const { place: placeDock, placeAt: placeDockAt, flyTo: flyDockTo, crossGallery, followArtwork, getPosition: dockPosition,
-    flyBetweenDockAndLogo, snapshotFlight: snapshotDockFlight, resumeFlight: resumeDockFlight,
+    flyBetweenDockAndLogo, flyToAbout, stopFlight, snapshotFlight: snapshotDockFlight, resumeFlight: resumeDockFlight,
     manualPlacement: manualDockPlacement } = enableDockMovement();
 
   const notesById = new Map();
@@ -274,7 +274,7 @@
       return { keyframes, duration: Math.round(300 + 820 * pathLength / Math.hypot(width, height)) };
     }
 
-    function sampleFlightPath(start, launch, approach) {
+    function sampleFlightPath(start, launch, approach, end = { x: 0, y: 0 }) {
       // Space the samples by distance so the easing controls speed along the curve.
       const segments = 24;
       let previousX = start.x;
@@ -286,8 +286,8 @@
         const origin = u ** 3;
         const takeoff = 3 * u ** 2 * t;
         const landing = 3 * u * t ** 2;
-        const x = origin * start.x + takeoff * launch.x + landing * approach.x;
-        const y = origin * start.y + takeoff * launch.y + landing * approach.y;
+        const x = origin * start.x + takeoff * launch.x + landing * approach.x + t ** 3 * end.x;
+        const y = origin * start.y + takeoff * launch.y + landing * approach.y + t ** 3 * end.y;
         pathLength += Math.hypot(x - previousX, y - previousY);
         previousX = x;
         previousY = y;
@@ -299,11 +299,52 @@
       };
     }
 
+    function aboutFlightPath(from, to, { left, top, width, height }, distance) {
+      const start = { x: from.left, y: from.top };
+      const end = { x: to.left, y: to.top };
+      const horizontal = start.x - end.x;
+      const bow = Math.min(width * .059, distance * .31);
+      const dy = end.y - start.y;
+      const approach = { x: Math.max(left + margin, end.x - bow), y: end.y - dy * .06 };
+      let curves = [[start, { x: Math.max(left + margin, start.x - bow * .55), y: start.y + dy * .28 }, approach, end]];
+      if (start.x > left + width * .50 && horizontal > width * .25) {
+        // Descend on the right, turn under the copy, then rise along the left gutter.
+        const flightHeight = panel.hidden ? from.height : searchForm.getBoundingClientRect().bottom - end.y;
+        const floor = Math.min(top + height * .88, top + height - flightHeight - margin);
+        const drop = Math.max(0, floor - start.y);
+        const bend = { x: start.x, y: start.y + drop * .56 };
+        const bottom = { x: end.x + horizontal * .42, y: start.y + drop };
+        const swing = Math.min(horizontal * .065, Math.max(0, left + width - from.width - margin - start.x));
+        const across = horizontal * .22;
+        curves = [
+          [start, { x: start.x + swing, y: start.y + drop * .13 },
+            { x: bend.x + swing, y: bend.y - drop * .20 }, bend],
+          [bend, { x: bend.x - swing, y: bend.y + drop * .20 },
+            { x: bottom.x + across, y: bottom.y }, bottom],
+          [bottom, { x: bottom.x - across, y: bottom.y },
+            { x: approach.x, y: end.y + (bottom.y - end.y) * .28 }, end],
+        ];
+      }
+
+      const offsets = point => ({ x: point.x - end.x, y: point.y - end.y });
+      const segments = curves.map(curve => sampleFlightPath(...curve.map(offsets))).filter(segment => segment.pathLength > 0);
+      const length = segments.reduce((sum, segment) => sum + segment.pathLength, 0);
+      let traveled = 0;
+      const keyframes = segments.flatMap(({ samples, pathLength }, index) => {
+        const frames = samples.slice(index ? 1 : 0).map(({ x, y, offset }) => ({
+          translate: `${x}px ${y}px`, offset: (traveled + offset * pathLength) / length,
+        }));
+        traveled += pathLength;
+        return frames;
+      });
+      return { keyframes, duration: Math.round(420 + 1120 * length / Math.hypot(width, height)) };
+    }
+
     function canFly() {
       return dock.animate && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     }
 
-    function flyTo(destination, direction = 'normal') {
+    function flyTo(destination, direction = 'normal', path = flightPath) {
       const from = dock.getBoundingClientRect();
       placeAt(destination);
       const to = dock.getBoundingClientRect();
@@ -312,7 +353,26 @@
       if (distance < 1 || !bounds.width || !bounds.height || !canFly()) return true;
 
       // Move the layout to the destination first, then animate the visual offset in viewport pixels.
-      return playFlight({ ...flightPath(from, to, bounds, distance), direction });
+      return playFlight({ ...path(from, to, bounds, distance), direction });
+    }
+
+    function flyToAbout(section) {
+      const heading = section.querySelector('#about-title').getBoundingClientRect();
+      const { left, top, width, height } = viewportBounds();
+      const scale = dock.getBoundingClientRect().width / dock.offsetWidth;
+      const panelWidth = Number.parseFloat(window.getComputedStyle(panel).inlineSize) * scale;
+      const gutter = heading.left - panelWidth - 2 * margin;
+      const sectionLeft = section.getBoundingClientRect().left;
+      const beside = gutter >= left + margin;
+      const x = beside ? Math.min(sectionLeft, gutter) : sectionLeft;
+      const y = beside ? (heading.top + 6 - top) / height : 1;
+      return flyTo({ x: (x - left) / width, y, alignY: !beside }, 'normal', aboutFlightPath);
+    }
+
+    function stopFlight() {
+      if (!flight) return;
+      const { left, top } = dock.getBoundingClientRect();
+      moveTo(left, top);
     }
 
     async function flyBetweenDockAndLogo(direction) {
@@ -767,7 +827,7 @@
         flightPosition = position;
       });
     }
-    return { place, placeAt, flyTo, flyBetweenDockAndLogo, crossGallery, followArtwork, snapshotFlight, resumeFlight, manualPlacement,
+    return { place, placeAt, flyTo, flyBetweenDockAndLogo, flyToAbout, stopFlight, crossGallery, followArtwork, snapshotFlight, resumeFlight, manualPlacement,
       getPosition: () => (galleryAnchor ? place() : position) ?? null };
   }
 
@@ -2005,9 +2065,12 @@
       if (!event || (event.detail === 0 && event.isTrusted)) trigger.focus({ preventScroll: true });
     }
 
+    let flyingToAbout = false;
+
     function selectSection(section) {
       const context = section === 'about' ? about : project;
       if (!context || activeProject === context) return;
+      if (section !== 'about' && flyingToAbout) stopFlight();
       activeProject = context;
       if (panel.hidden) return;
       searchBack.hidden = true;
@@ -2019,6 +2082,21 @@
       const current = document.querySelector('.portfolio-home .site-nav[data-home-indicator] [data-home-link][aria-current]');
       selectSection(current?.dataset.homeLink ?? (location.hash === '#about-us' ? 'about' : 'portfolio'));
       document.addEventListener('portfolio-sectionchange', event => selectSection(event.detail));
+      document.querySelector('.portfolio-home #about-us')?.addEventListener('portfolio-sectionnavigate', async event => {
+        if (mode === 'dismissed' || dock.hasAttribute('data-logo-flight') || flyingToAbout) return;
+        selectSection('about');
+        hideGreeting();
+        flyingToAbout = true;
+        try {
+          const landed = await flyToAbout(event.currentTarget);
+          if (!landed || mode === 'dismissed' || activeProject !== about || !panel.hidden) return;
+          const landing = dock.getBoundingClientRect();
+          openCurrent(about, false);
+          if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches) revealPanelFrom(landing);
+        } finally {
+          flyingToAbout = false;
+        }
+      });
     }
 
     function showCurrentContext(context, moveFocus) {
@@ -2344,8 +2422,10 @@
         delete dock.dataset.logoFlight;
         if (mode === 'dismissed') openCurrent();
       }
-      if (!landed || panel.hidden) return;
+      if (landed && !panel.hidden) revealPanelFrom(landing);
+    }
 
+    function revealPanelFrom(landing) {
       // The bottom-docked panel grows upward when it opens. Start its reveal at the landing point.
       const opened = dock.getBoundingClientRect();
       const dx = landing.left - opened.left;
