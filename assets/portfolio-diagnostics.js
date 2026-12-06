@@ -313,7 +313,7 @@
       const current = knowledgeHistory[key]?.at(-1);
       const item = document.createElement('details');
       const heading = document.createElement('summary');
-      heading.textContent = current ? label + ' — v' + current.version : label + ' — unavailable';
+      heading.textContent = current ? label + ' - v' + current.version : label + ' - unavailable';
       item.append(heading);
       if (current) {
         const description = document.createElement('p');
@@ -371,7 +371,7 @@
     heading.textContent = 'Used in last search';
     body.append(heading);
     const summary = document.createElement('p');
-    summary.textContent = result ? [identifyMatch(result), result.method, ...(result.corrections ?? [])].filter(Boolean).join(' · ') :
+    summary.textContent = result ? [identifyMatch(result), result.method?.replaceAll(' \u2014 ', ' - '), ...(result.corrections ?? [])].filter(Boolean).join(' · ') :
       'Search with EVE to see what she used for the match.';
     body.append(summary);
     let checks;
@@ -383,7 +383,7 @@
       body.append(evidence, total);
       const isBonus = item => item.kind === 'bonus' || item.label.endsWith(' bonus');
       const rows = items => items.map(item => [
-        [item.label, sourceName(item.origin)].filter(Boolean).join(' — '), item.points,
+        [item.label, sourceName(item.origin)].filter(Boolean).join(' - '), item.points,
       ]);
       renderBars(body, rows(result.contributions.filter(item => !isBonus(item))), result.score, pointsShare);
       const bonuses = result.contributions.filter(isBonus);
@@ -422,7 +422,7 @@
       const list = document.createElement('ul');
       for (const [label, origin] of checks) {
         const item = document.createElement('li');
-        item.textContent = [label, sourceName(origin)].filter(Boolean).join(' — ');
+        item.textContent = [label, sourceName(origin)].filter(Boolean).join(' - ');
         list.append(item);
       }
       body.append(list);
@@ -565,7 +565,7 @@
       for (const gallery of report.galleries) {
         const item = document.createElement('details');
         const name = document.createElement('summary');
-        name.textContent = gallery.title + ' — ' + (gallery.retrieved
+        name.textContent = gallery.title + ' - ' + (gallery.retrieved
           ? ratio(gallery.indexedArtworks, gallery.expected) + ' artwork placements indexed'
           : gallery.request.state);
         item.append(name);
@@ -595,9 +595,9 @@
       ' · Reduced motion ' + (env.reducedMotion ? 'on' : 'off');
     const libraryStatus = [];
     if (allLibraries.length || !loading.length) {
-      libraryStatus.push('Loaded libraries — ' + (allLibraries.join(', ') || 'none'));
+      libraryStatus.push('Loaded libraries - ' + (allLibraries.join(', ') || 'none'));
     }
-    if (loading.length) libraryStatus.push('Loading libraries — ' + loading.join(', '));
+    if (loading.length) libraryStatus.push('Loading libraries - ' + loading.join(', '));
     panel.querySelector('[data-libraries]').textContent = libraryStatus.join(' · ');
     results.replaceChildren();
     function row(label, text) {
@@ -629,7 +629,7 @@
       }
       row(labels[feature], [
         mode?.mode || 'No initialization reported', mode?.reason, activity.join(' · ')
-      ].filter(Boolean).join(' — '));
+      ].filter(Boolean).join(' - '));
     }
     if (current.resume) row('Résumé image loading', current.resume.imagesLoaded + ' of ' + current.resume.images +
       ' thumbnails loaded · ' + current.resume.waiting + ' of ' + current.resume.milestones + ' cards awaiting reveal');
