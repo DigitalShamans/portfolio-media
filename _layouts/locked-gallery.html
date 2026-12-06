@@ -25,7 +25,7 @@
   {% include site-favicon.html %}
   <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}?v=15">
   <link rel="stylesheet" href="../gallery.css?v=58">
-  <link rel="stylesheet" href="{{ '/assets/gallery-commentary.css' | relative_url }}?v=27">
+  <link rel="stylesheet" href="{{ '/assets/gallery-commentary.css' | relative_url }}?v=28">
   <link rel="expect" href="#gallery-edge-ready" blocking="render">
   <style>
     .gallery-access { max-width: 34rem; padding-block: 2rem; }
@@ -273,7 +273,7 @@
         await loadScript('../gallery-data.js?v=5');
         await loadScript('../gallery-viewer.js?v={{ gallery_viewer_version }}');
         void loadScript("{{ '/assets/portfolio-metadata.js' | relative_url }}?v=8")
-          .then(() => loadScript("{{ '/assets/gallery-commentary.js' | relative_url }}?v=61")).catch(() => {});
+          .then(() => loadScript("{{ '/assets/gallery-commentary.js' | relative_url }}?v=62")).catch(() => {});
       } catch {
         document.querySelector('#gallery-status').textContent =
           'The gallery could not be loaded. Please reload to try again.';

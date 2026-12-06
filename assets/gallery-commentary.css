@@ -120,6 +120,26 @@ body:has(dialog[open]) .gallery-commentary {
 .gallery-commentary[data-dismissing] .gallery-commentary__launcher { visibility: hidden; }
 .gallery-commentary[data-dismissing] .gallery-commentary__launcher .gallery-commentary__robot { visibility: visible; }
 
+.gallery-commentary-logo-restore {
+  --commentary-robot-width: 20px;
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  inline-size: 32px;
+  block-size: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: .35rem;
+  background: transparent;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+/* Preserve the landing target while EVE's flying icon is visible. */
+.gallery-commentary-logo-restore[hidden] { visibility: hidden; }
+
 .gallery-commentary__trigger:not(:has(.gallery-commentary__robot))::before {
   content: '';
   inline-size: .44rem;
@@ -417,6 +437,7 @@ body:has(dialog[open]) .gallery-commentary {
     --commentary-touch-scale: .8;
     scale: var(--commentary-touch-scale);
   }
+  .gallery-commentary-logo-restore .gallery-commentary__robot { scale: .8; }
   .gallery-commentary__search button > span {
     position: relative;
     inset-block-start: 1px;
