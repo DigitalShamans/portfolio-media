@@ -331,7 +331,11 @@ test('a report written before point tracing still explains the recorded matching
   vm.runInNewContext(source + '\nrenderLastResult(body, legacy);', context);
   assert.equal(body.children[1].textContent, 'Vault · Direct match');
   assert.equal(body.children[2].textContent, 'Matching fields (legacy report)');
-  assert.equal(body.children[3].children[0].textContent, 'Dialogue question — Authored EVE commentary');
+  assert.equal(body.children[3].children[0].textContent, 'Dialogue question - Authored EVE commentary');
+  body.children.length = 0;
+  context.legacy = { method: 'Protected match \u2014 evidence not persisted' };
+  vm.runInNewContext(source + '\nrenderLastResult(body, legacy);', context);
+  assert.equal(body.children[1].textContent, 'Protected match - evidence not persisted');
 });
 
 test('knowledge versions are included in copied reports without an extra request', () => {
