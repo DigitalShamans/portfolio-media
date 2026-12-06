@@ -1,0 +1,104 @@
+<script type="module" id="gallery-metadata-inspector-bootstrap">
+  function bindInspector(access) {
+    const viewer = document.querySelector('#viewer');
+    let held = false;
+    let fullscreenImage;
+    let inspector;
+    let loading;
+    let hideTimer;
+    let closedForGesture = false;
+
+    function cancelHide() {
+      clearTimeout(hideTimer);
+      hideTimer = undefined;
+    }
+
+    function refresh(force = false) {
+      if (closedForGesture) return;
+      if (held && inspector?.isHovered()) {
+        cancelHide();
+        return;
+      }
+      const target = held && (viewer?.open
+        ? viewer.querySelector('#original:hover')
+        : document.querySelector('.gallery .shot:hover'));
+      const shown = viewer?.open ? fullscreenImage : undefined;
+      if (!target || (viewer?.open && !shown)) {
+        if (held && inspector) {
+          // Give the pointer time to cross the small gap to the card.
+          hideTimer ??= setTimeout(() => { hideTimer = undefined; inspector.hidePreview(); }, 250);
+        }
+        return;
+      }
+      cancelHide();
+      if (inspector) {
+        inspector.show(target, shown, force);
+      } else if (!loading) {
+        const revision = "{{ site.data.portfolio_metadata_versions.artworks }}";
+        const catalogueUrl = access ? undefined : "{{ '/artworks.json' | relative_url }}" + (revision ? `?v=${revision}` : '');
+        loading = import("{{ '/assets/gallery-metadata-inspector.js?v=9' | relative_url }}")
+          .then(({ enableGalleryMetadataInspector }) => {
+            inspector = enableGalleryMetadataInspector({
+              catalogueUrl, access,
+              stylesheetUrl: "{{ '/assets/gallery-metadata-inspector.css?v=5' | relative_url }}",
+              onClose() {
+                closedForGesture = held;
+                cancelHide();
+              },
+            });
+            refresh();
+          }).catch(error => console.warn('Could not load the artwork metadata preview.', error))
+          .finally(() => { loading = undefined; });
+      }
+    }
+
+    function release() {
+      held = false;
+      closedForGesture = false;
+      cancelHide();
+      inspector?.hidePreview();
+    }
+
+    function inspectModifier(event) {
+      return event.ctrlKey && event.shiftKey && !event.altKey && !event.metaKey;
+    }
+
+    document.addEventListener('keydown', event => {
+      if ((event.key === 'Control' || event.key === 'Shift') && !event.repeat && inspectModifier(event)) {
+        held = true;
+        refresh();
+      } else if (held && !inspectModifier(event)) release();
+    });
+    document.addEventListener('keyup', event => {
+      if (held && !inspectModifier(event)) release();
+    });
+    document.addEventListener('pointermove', event => {
+      if (event.pointerType !== 'mouse' && event.pointerType !== 'pen') return;
+      if (inspectModifier(event)) {
+        held = true;
+        refresh();
+      } else if (held) release();
+    }, { passive: true });
+    document.addEventListener('pointerout', event => { if (!event.relatedTarget) release(); });
+    window.addEventListener('blur', release);
+    document.addEventListener('gallery-artworkchange', () => { if (held) refresh(true); });
+    viewer?.addEventListener('gallery-imagechange', event => {
+      fullscreenImage = event.detail;
+      if (viewer.open) inspector?.followViewer(true);
+      if (held) refresh();
+    });
+    document.addEventListener('fullscreenchange', () => inspector?.followViewer(Boolean(viewer?.open)));
+    viewer?.addEventListener('close', () => {
+      fullscreenImage = undefined;
+      inspector?.followViewer(false);
+      release();
+    });
+  }
+  if (window.galleryAccess) {
+    bindInspector(window.galleryAccess);
+  } else if (document.querySelector('#gallery-access')) {
+    document.addEventListener('gallery-unlocked', () => bindInspector(window.galleryAccess), { once: true });
+  } else {
+    bindInspector();
+  }
+</script>

@@ -25,7 +25,8 @@
   {% include site-favicon.html %}
   <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}?v=15">
   <link rel="stylesheet" href="../gallery.css?v=58">
-  <link rel="stylesheet" href="{{ '/assets/gallery-commentary.css' | relative_url }}?v=28">
+  <link rel="stylesheet" href="{{ '/assets/gallery-commentary.css' | relative_url }}?v=29">
+  <link rel="stylesheet" href="{{ '/galleries/gallery-captions.css' | relative_url }}?v=1">
   <link rel="expect" href="#gallery-edge-ready" blocking="render">
   <style>
     .gallery-access { max-width: 34rem; padding-block: 2rem; }
@@ -89,6 +90,7 @@
           <p class="description">Environment art by Digital Shamans for Hard Bullet.</p>
         </header>
         <p id="gallery-status" role="status">Loading gallery…</p>
+        <template id="gallery-caption-data"></template>
         <section class="gallery" data-grouped-image-scroll aria-label="RZ Start screenshots"></section>
       </div>
       <footer class="site-footer">
@@ -121,7 +123,7 @@
         <p id="status" class="status" role="status" hidden></p>
       </div>
     </dialog>
-    {% include gallery-commentary.html data=commentary voice=commentary_voice %}
+    {% include gallery-commentary.html data=commentary voice=commentary_voice gallery_title='Hard Bullet - RZ Start' %}
   </template>
 
   <script src="{{ '/assets/gallery-resolution.js' | relative_url }}?v=10"></script>
@@ -168,7 +170,8 @@
 
       async function media(name, priority, size = resolution) {
         if (!validSession()) throw new Error('Gallery session expired.');
-        const folder = size === '1440p' && name !== 'gallery.json' ? '/media/1440p/' : '/media/';
+        const document = name === 'gallery.json' || name === 'artworks.json';
+        const folder = size === '1440p' && !document ? '/media/1440p/' : '/media/';
         const response = await fetch(new URL(folder + encodeURIComponent(name), gateway), {
           ...requestPolicy,
           headers: { Authorization: 'Bearer ' + session.token },
@@ -190,7 +193,9 @@
 
       return {
         resolution,
+        isActive: validSession,
         manifest: () => media('gallery.json'),
+        artworkCatalogue: () => media('artworks.json'),
         resolved: name => validSession() ? images.get(resolution + '/' + name) : undefined,
         discard(name, url, size = resolution) {
           const key = size + '/' + name;
@@ -272,8 +277,13 @@
       try {
         await loadScript('../gallery-data.js?v=5');
         await loadScript('../gallery-viewer.js?v={{ gallery_viewer_version }}');
-        void loadScript("{{ '/assets/portfolio-metadata.js' | relative_url }}?v=8")
-          .then(() => loadScript("{{ '/assets/gallery-commentary.js' | relative_url }}?v=63")).catch(() => {});
+        void loadScript("{{ '/assets/portfolio-metadata.js' | relative_url }}?v=10").then(() => {
+          document.dispatchEvent(new Event('gallery-unlocked'));
+          return Promise.all([
+            loadScript("{{ '/galleries/gallery-captions.js' | relative_url }}?v=3"),
+            loadScript("{{ '/assets/gallery-commentary.js' | relative_url }}?v=64"),
+          ]);
+        }).catch(() => {});
       } catch {
         document.querySelector('#gallery-status').textContent =
           'The gallery could not be loaded. Please reload to try again.';
@@ -287,6 +297,7 @@
     }
   </script>
   <script src="{{ '/assets/page-scroll-motion.js' | relative_url }}?v=8" defer></script>
+  {% include gallery-metadata-inspector-bootstrap.html %}
 </body>
 </html>
 

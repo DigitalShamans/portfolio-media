@@ -59,6 +59,39 @@ test('gallery renderer reads legacy and extended manifests, and ordering saves p
   assert.throws(() => GalleryData.parse(JSON.stringify({ ...album, schemaVersion: 10 })), /supported schema/);
 });
 
+test('protected artwork metadata stays in the unlocked gallery session and follows the comparison ID', async () => {
+  const comparisonId = '647b0b10-3f21-4973-93ca-91cb298b9fa5';
+  const unrelated = 'baf32eab-f45f-4052-9192-511c31896099';
+  const { PortfolioMetadata, GalleryData } = initialize(() => assert.fail('Unexpected public metadata request'), {
+    caches: { open: () => assert.fail('Unexpected persistent cache') },
+  });
+  const gallery = GalleryData.parseDocument(JSON.stringify({ ...album, items: [
+    { image: 'Image.jpg', compare: 'Compare.jpg', artworkIds: [artworkId, comparisonId] },
+  ] }));
+  const fixture = { schemaVersion: 1, artworks: {
+    [artworkId]: { title: 'Private original', description: 'First artwork' },
+    [comparisonId]: { title: 'Private comparison', fieldOrigins: { description: { source: 'manual' } } },
+    [unrelated]: { title: 'Outside this gallery' },
+  } };
+  let requests = 0;
+  let active = true;
+  const access = { isActive: () => active, artworkCatalogue: async () => { requests++; return response(fixture); } };
+  const first = PortfolioMetadata.loadProtectedArtworkCatalogue(access, Promise.resolve(gallery));
+  const second = PortfolioMetadata.loadProtectedArtworkCatalogue(access, Promise.resolve(gallery));
+  const records = await first;
+  assert.strictEqual(await second, records);
+  assert.equal(requests, 1);
+  assert.deepEqual(Object.keys(records), [artworkId, comparisonId]);
+  const items = PortfolioMetadata.addGalleryMetadata(topic, gallery, records).artworks;
+  assert.deepEqual(asObject(items.map(item => [item.reference, item.title, item.description])), [
+    [artworkId, 'Private original', 'First artwork'],
+    [comparisonId, 'Private comparison', ''],
+  ]);
+  active = false;
+  await assert.rejects(PortfolioMetadata.loadProtectedArtworkCatalogue(access, Promise.resolve(gallery)), /unlock required/);
+  assert.equal(requests, 1);
+});
+
 test('metadata requests are deduplicated and refresh by content revision', async () => {
   const requests = [];
   const { PortfolioMetadata } = initialize(async url => {
@@ -73,6 +106,36 @@ test('metadata requests are deduplicated and refresh by content revision', async
   await PortfolioMetadata.loadArtworkCatalogue('/artworks.json?v=one');
   await PortfolioMetadata.loadArtworkCatalogue('/artworks.json?v=two');
   assert.deepEqual(requests.map(url => new URL(url).search), ['?v=one', '?v=temporary-failure', '?v=two']);
+});
+
+test('EVE renders saved project links and clears them for the next artwork', () => {
+  const document = { createElement: tag => ({ tag, append(child) { this.child = child; } }) };
+  const { PortfolioMetadata, GalleryData } = initialize(undefined, { document });
+  const entries = [];
+  const list = { hidden: true, replaceChildren(...children) { entries.splice(0, entries.length, ...children); } };
+  const render = runInNewContext(
+    commentaryScript.slice(commentaryScript.indexOf('  function showNote('), commentaryScript.indexOf('  function showQuestionList(')) +
+    '\nshowNote',
+    { displayed: undefined, galleryTitle: album.title, metadata: PortfolioMetadata, document, subject: {}, note: {}, projectLinks: list },
+  );
+  const link = { label: 'Studio <project>', url: 'https://projects.example/work?a=1&b=2' };
+  const blockedLinks = [
+    { label: 'Script', url: 'javascript:alert(1)' },
+    { label: 'Relative', url: '/somewhere' },
+    { label: 'Credentials', url: 'https://user:pass@projects.example' },
+  ];
+  const catalogue = { [artworkId]: { ...data.artworks[artworkId], externalLinks: [link, ...blockedLinks] } };
+  const gallery = GalleryData.parseDocument(JSON.stringify({ ...album, externalLinks: [link] }));
+  const result = PortfolioMetadata.addGalleryMetadata(topic, gallery, catalogue);
+  assert.deepEqual(asObject(result.context.projectLinks), [link]);
+  render(result.artworks[0].context);
+  assert.equal(list.hidden, false);
+  assert.deepEqual(entries.map(({ tag, child }) => [tag, child.tag, child.textContent, child.href, child.target, child.rel]), [
+    ['li', 'a', link.label, link.url, '_blank', 'noopener noreferrer'],
+  ]);
+  render(topic.context);
+  assert.equal(list.hidden, true);
+  assert.equal(entries.length, 0);
 });
 
 test('unopened discoverable galleries are loaded once and an open gallery reuses the renderer document', async () => {
@@ -384,7 +447,7 @@ test('GO opens a curated gallery for a miss and preserves searches with supporti
       commentaryScript.slice(commentaryScript.indexOf('  const searchStopWords'), commentaryScript.indexOf('  function loadTopics')),
       commentaryScript.slice(commentaryScript.indexOf("    searchForm.addEventListener('submit'"), commentaryScript.indexOf("    searchInput.addEventListener('input'")),
     ].join('\n'), {
-      searchInput, searchStatus, searchRequest: 0, filters: undefined, URL, URLSearchParams, isCurrent: () => false,
+      searchInput, searchStatus, searchRequest: 0, filters: undefined, URL, URLSearchParams, isCurrent: () => false, protectedAccess: undefined,
       location, staticPage: true, topLeft, captureHistorySource: () => source, dockPosition: () => topLeft,
       flyDockTo: destination => { assert.equal(destination, topLeft); flights++; return flight; },
       pushHistoryLocation: (href, destination, originState) => samePageJumps.push({ href, destination, originState }),
@@ -731,7 +794,7 @@ test('the expanded Assistant follows the next gallery artwork and its displayed 
     commentaryScript.slice(commentaryScript.indexOf('    function showMatch('), commentaryScript.indexOf('    function revealMatch(')),
     '({ showMatch, schedulePreview })',
   ].join('\n'), {
-    mode: 'questions', staticPage: false, shownArtwork: undefined, galleryMatch: undefined, conversation: undefined,
+    mode: 'questions', staticPage: false, protectedAccess: undefined, shownArtwork: undefined, galleryMatch: undefined, conversation: undefined,
     metadata: PortfolioMetadata,
     document: { documentElement: { clientHeight: 600 }, querySelector: () => null },
     items, visible: new Set(elements), itemIndex: new Map(elements.map((element, index) => [element, index])),
@@ -785,7 +848,7 @@ test('a transient catalogue failure rebuilds the Assistant index and retries onl
     commentaryScript.slice(commentaryScript.indexOf('    async function loadSearchIndex()'), commentaryScript.indexOf('    function showMatch(')),
     'loadSearchIndex',
   ].join('\n'), {
-    metadata: PortfolioMetadata, searchForm: { dataset: { artworks: artworkUrl } },
+    metadata: PortfolioMetadata, protectedAccess: undefined, searchForm: { dataset: { artworks: artworkUrl } },
     loadTopics: () => PortfolioMetadata.loadTopics(topicUrl, 'studio'), isCurrent: () => true,
     catalogue: {}, noArtworks: {}, noTopics: [], schedulePreview() {}, searchIndex: undefined,
     galleryReady: undefined, location: { pathname: '/' },
@@ -817,7 +880,7 @@ test('opening a search result expands the panel and reveals the image before onl
     commentaryScript.slice(commentaryScript.indexOf('    function openMatchFromUrl('), commentaryScript.indexOf('    searchForm.addEventListener(\'submit\'')) +
     '\nopenMatchFromUrl', {
       mode: 'collapsed', localArtworks: [artwork], project: topic.context, metadata: PortfolioMetadata,
-      galleryReady: Promise.resolve(document), loadArtworks: () => promise,
+      galleryReady: Promise.resolve(document), loadCurrentArtworks: () => promise,
       searchRequest: 0, searchStatus: {}, standaloneVR: 'standalone vr',
       location: { hash: `#show-work=1&artwork=${artworkId}` }, URLSearchParams,
       currentTopic: () => ({ ...topic, artworks: [artwork] }),
@@ -863,7 +926,7 @@ test('arrival restores work-platform and recognized subject evidence in the sele
   ].join('\n'), {
     mode: 'collapsed', localArtworks: [], project: gallery.context, metadata: PortfolioMetadata,
     galleryReady: Promise.resolve(document),
-    loadArtworks: async () => ({ [artworkId]: { ...data.artworks[artworkId], tags: ['Dockyard'] } }),
+    loadCurrentArtworks: async () => ({ [artworkId]: { ...data.artworks[artworkId], tags: ['Dockyard'] } }),
     loadTopics: async () => [{ ...gallery, authoredGalleryEvidence: evidence }], searchRequest: 0,
     currentTopic: () => gallery, searchStatus: {}, URLSearchParams,
     location,

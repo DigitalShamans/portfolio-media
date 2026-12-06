@@ -15,6 +15,7 @@
   const fullPortfolio = invitation && document.getElementById('full-portfolio');
   const subject = panel.querySelector('.gallery-commentary__subject');
   const note = panelDialogue.querySelector('.gallery-commentary__note');
+  const projectLinks = panelDialogue.querySelector('.gallery-commentary__project-links');
   const questions = panelDialogue.querySelector('.gallery-commentary__questions');
   const explore = panel.querySelector('.gallery-commentary__explore');
   const searchForm = panel.querySelector('.gallery-commentary__search');
@@ -1051,6 +1052,18 @@
     displayed = context;
     subject.textContent = context.label ?? galleryTitle;
     note.textContent = context.note;
+    if (projectLinks) {
+      const links = Array.isArray(context.projectLinks) ? context.projectLinks : [];
+      const entries = links.flatMap(link => {
+        const anchor = metadata?.createProjectLink(link);
+        if (!anchor) return [];
+        const item = document.createElement('li');
+        item.append(anchor);
+        return [item];
+      });
+      projectLinks.replaceChildren(...entries);
+      projectLinks.hidden = entries.length === 0;
+    }
   }
 
   function showQuestionList(prompts, openedPrompt) {
@@ -1660,7 +1673,9 @@
       .slice(0, 3);
     const supporting = fields.filter(field => supportingFields.includes(field.label) ||
       (platforms && field.label === 'Platforms' && supportingFields.some(label => platformFacets.includes(label))));
-    const direct = [...new Set([...relevant, ...supporting])].map(field => `${field.label}: ${field.value}`).join(' · ');
+    const direct = [...new Set([...relevant, ...supporting])]
+      .filter(field => field.label !== 'Project links' || !entry.context?.projectLinks?.length)
+      .map(field => `${field.label}: ${field.value}`).join(' · ');
     const standaloneSource = entry.reference ? 'artwork documentation' : 'project commentary';
     return [standalone.length && `Platforms: ${standalone.join(', ')}. The ${standaloneSource} documents work for a standalone VR headset.`,
       direct && (entry.reference ? `Artwork metadata — ${direct}` : direct)].filter(Boolean).join('\n');
@@ -1740,6 +1755,7 @@
 
   async function start() {
     const galleryReady = staticPage ? undefined : window.GalleryViewer?.ready;
+    const protectedAccess = staticPage ? undefined : window.galleryAccess;
     const filters = globalThis.window?.PortfolioFilters;
     const closeFilterOptions = enableFilterControls(filters);
     let searchIndex;
@@ -1763,10 +1779,21 @@
     async function loadArtworks() {
       if (!metadata || !searchForm.dataset.artworks) return noArtworks;
       const loaded = await metadata.loadArtworkCatalogue(searchForm.dataset.artworks).catch(() => noArtworks);
+      if (!protectedAccess) useCurrentCatalogue(loaded);
+      return loaded;
+    }
+
+    function useCurrentCatalogue(loaded) {
       if (loaded !== catalogue) {
         catalogue = loaded;
         schedulePreview();
       }
+    }
+
+    async function loadCurrentArtworks() {
+      if (!protectedAccess || !metadata) return loadArtworks();
+      const loaded = await metadata.loadProtectedArtworkCatalogue(protectedAccess, galleryReady).catch(() => noArtworks);
+      useCurrentCatalogue(loaded);
       return loaded;
     }
 
@@ -1865,7 +1892,8 @@
     }
 
     function commentaryFor(artwork) {
-      if (!artwork || (artwork.catalogue === undefined && metadata && searchForm.dataset.artworks)) return activeProject;
+      if (!artwork || (artwork.catalogue === undefined && metadata && (protectedAccess || searchForm.dataset.artworks)))
+        return activeProject;
       const { artworkId, filename, label, variant } = artwork;
       const fallback = notesById.get(artworkId) ?? notesByFilename.get(filename);
       const context = metadata?.artworkContext(artwork.catalogue?.[artworkId], fallback) ?? fallback;
@@ -2008,7 +2036,7 @@
       const entries = metadata
         ? await metadata.enrichTopics(topics, artworks, { url: location.pathname, ready: galleryReady }, { audit })
         : [...topics];
-      if (!entries.some(isCurrent)) {
+      if (!protectedAccess && !entries.some(isCurrent)) {
         const topic = currentTopic();
         if (topic.title) entries.push(metadata?.addGalleryMetadata(topic, await galleryReady, artworks) ?? topic);
       }
@@ -2105,7 +2133,7 @@
         ? loadTopics().then(topics => topics.find(topic => topic.url === location.pathname)?.authoredGalleryEvidence)
           .catch(() => undefined)
         : undefined;
-      void Promise.all([galleryReady, loadArtworks(), galleryEvidence]).then(([manifest, artworks, authoredGalleryEvidence]) => {
+      void Promise.all([galleryReady, loadCurrentArtworks(), galleryEvidence]).then(([manifest, artworks, authoredGalleryEvidence]) => {
         if (hash !== location.hash || request !== searchRequest) return;
         const selected = metadata.addGalleryMetadata({ ...currentTopic(), authoredGalleryEvidence }, manifest, artworks);
         const candidate = reference
@@ -2137,6 +2165,12 @@
       if (request !== searchRequest) return;
       if (filters?.active) topics = topics.filter(filters.matchesTopic);
       const candidates = [...topics];
+      if (protectedAccess && metadata) {
+        const [manifest, records] = await Promise.all([galleryReady, loadCurrentArtworks()]);
+        if (request !== searchRequest || !protectedAccess.isActive()) return;
+        const current = metadata.addGalleryMetadata(currentTopic(), manifest, records);
+        if (!filters?.active || filters.matchesTopic(current)) candidates.push(current);
+      }
       for (const topic of [...candidates]) {
         for (const artwork of topic.artworks ?? []) {
           const entry = { ...artwork, url: topic.url, parent: topic.context };
@@ -2145,6 +2179,10 @@
       }
       const diagnostics = globalThis.window?.PortfolioDiagnostics;
       const result = findTopic(conditions, candidates, isCurrent, Boolean(diagnostics));
+      if (protectedAccess && result?.entry.url === location.pathname) {
+        if (protectedAccess.isActive()) showMatch(result, query, true);
+        return;
+      }
       const fallback = result ? undefined : chooseFallbackGallery(topics, fallbackGalleries, location.pathname) ??
         (filters?.active ? topics.find(topic => topic.manifest && topic.url !== location.pathname) ??
           topics.find(topic => topic.manifest) : undefined);
@@ -2352,8 +2390,8 @@
     }
 
     // Let the gallery and its visible artwork take priority over background data.
-    if (metadata && searchForm.dataset.artworks) {
-      const prefetch = () => setTimeout(() => { void loadArtworks(); }, 0);
+    if (metadata && (protectedAccess || searchForm.dataset.artworks)) {
+      const prefetch = () => setTimeout(() => { void loadCurrentArtworks(); }, 0);
       if (document.readyState === 'complete') prefetch();
       else window.addEventListener('load', prefetch, { once: true });
     }

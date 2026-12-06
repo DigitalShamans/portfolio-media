@@ -2,6 +2,7 @@
 
 const PortfolioMetadata = (() => {
   const requests = new Map();
+  const protectedRequests = new WeakMap();
   const topicInventories = new WeakMap();
   const maximumAttempts = 2;
   const cacheName = 'portfolio-public-metadata-v1';
@@ -84,6 +85,27 @@ const PortfolioMetadata = (() => {
     return url ? read(url, parseCatalogue, true, options) : Promise.resolve({});
   }
 
+  async function loadProtectedArtworkCatalogue(access, galleryReady) {
+    if (!access?.isActive()) throw new Error('Gallery unlock required.');
+    if (!protectedRequests.has(access)) {
+      const request = (async () => {
+        const gallery = await galleryReady;
+        if (!gallery?.entries || !access.isActive()) throw new Error('Protected gallery is unavailable.');
+        const records = parseCatalogue(await (await access.artworkCatalogue()).text());
+        const ids = new Set(gallery.entries.flatMap(row => row.artworkIds ?? []));
+        return Object.fromEntries([...ids].filter(id => id && Object.hasOwn(records, id) &&
+          records[id] && typeof records[id] === 'object' && !Array.isArray(records[id])).map(id => [id, records[id]]));
+      })().catch(error => {
+        protectedRequests.delete(access);
+        throw error;
+      });
+      protectedRequests.set(access, request);
+    }
+    const records = await protectedRequests.get(access);
+    if (!access.isActive()) throw new Error('Gallery unlock required.');
+    return records;
+  }
+
   function loadTopics(url, voice, options) {
     return read(url, text => {
       const topics = JSON.parse(text);
@@ -141,6 +163,34 @@ const PortfolioMetadata = (() => {
     return '';
   }
 
+  function projectUrl(value) {
+    if (typeof value !== 'string' || /[\x00-\x1f\x7f]/.test(value)) return;
+    try {
+      const url = new URL(value);
+      if (/^https?:$/.test(url.protocol) && url.host && !url.username && !url.password) return url.href;
+    } catch { /* Skip malformed destinations. */ }
+  }
+
+  function projectLinks(record) {
+    const links = Array.isArray(record?.externalLinks) ? record.externalLinks : [];
+    return links.flatMap(link => {
+      const url = projectUrl(link?.url);
+      const label = typeof link?.label === 'string' ? link.label.trim() : '';
+      return label && url ? [{ label, url }] : [];
+    });
+  }
+
+  function createProjectLink(link, text = link?.label) {
+    const url = projectUrl(link?.url);
+    if (!url || typeof text !== 'string' || !text.trim()) return;
+    const anchor = document.createElement('a');
+    anchor.href = url;
+    anchor.textContent = text;
+    anchor.target = '_blank';
+    anchor.rel = 'noopener noreferrer';
+    return anchor;
+  }
+
   function metadataFields(record, labels = fieldLabels, overrides = {}) {
     return labels.map(([key, label]) => ({ label, value: fieldText(overrides[key] ?? record?.[key]) }))
       .filter(field => field.value);
@@ -191,7 +241,9 @@ const PortfolioMetadata = (() => {
     if (!record) return fallback;
     const label = publishedText(record, 'title') ?? fallback?.label;
     const note = publishedText(record, 'description') ?? fallback?.note ?? publishedText(record, 'caption');
-    return label === fallback?.label && note === fallback?.note ? fallback : { ...fallback, label, note };
+    const links = projectLinks(record);
+    return label === fallback?.label && note === fallback?.note && !links.length
+      ? fallback : { ...fallback, label, note, ...(links.length ? { projectLinks: links } : {}) };
   }
 
   function artworkEvidenceOrigins(record, authored, title, description, fields) {
@@ -213,6 +265,8 @@ const PortfolioMetadata = (() => {
     if (!document) return topic.excluded?.length ? { ...topic, artworks: [] } : topic;
     const galleryPlatforms = platformValues(document.metadata ?? {}, true);
     const galleryFields = metadataFields(document.metadata, fieldLabels, { platforms: galleryPlatforms.values });
+    const links = projectLinks(document.metadata);
+    const context = links.length ? { ...topic.context, projectLinks: links } : topic.context;
     const selectable = new Set(document.entries.flatMap(row => [...GalleryData.images(row), ...(row.artworkIds ?? [])]));
     const artworkById = new Map((topic.artworks ?? []).filter(artwork => selectable.has(artwork.reference))
       .map(artwork => [artwork.reference, artwork]));
@@ -248,7 +302,7 @@ const PortfolioMetadata = (() => {
       ...artwork, artworkEvidence: [artwork.title, artwork.context?.note].filter(Boolean).join(' '),
       evidenceOrigins: { Title: 'commentary', Description: 'commentary' },
     }));
-    return { ...topic, metadataFields: galleryFields, galleryPlatforms, artworks: [...authoredArtworks, ...artworks] };
+    return { ...topic, context, metadataFields: galleryFields, galleryPlatforms, artworks: [...authoredArtworks, ...artworks] };
   }
 
   async function enrichTopics(topics, catalogue, current, options = {}) {
@@ -447,6 +501,7 @@ const PortfolioMetadata = (() => {
       store, sitemap, mode: 'full validation' });
   }
 
-  return { loadArtworkCatalogue, loadTopics, enrichTopics, addGalleryMetadata, artworkContext,
+  return { loadArtworkCatalogue, loadProtectedArtworkCatalogue, loadTopics, enrichTopics, addGalleryMetadata, artworkContext,
+    projectLinks, createProjectLink,
     createAudit, coverageReport, validateCoverage };
 })();
