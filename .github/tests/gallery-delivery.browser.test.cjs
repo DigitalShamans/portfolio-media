@@ -111,7 +111,7 @@ function pageHtml(path, { embeds, assetVersions = {}, map = false, diagnostics =
     ? lockedLayout.slice(lockedLayout.indexOf('  <main id="gallery-access"'), lockedLayout.indexOf('  <script src=', lockedLayout.indexOf('</head>')))
       .replace('{{ portfolio_url | relative_url }}', '/')
       .replace('{% include gallery-back-to-top.html %}', backToTop) + scripts(lockedLayout)
-      .replace('{{ site.data.gallery_delivery.service_origin | jsonify }}', JSON.stringify(media))
+      .replace('{{ site.data.gallery_delivery.protected_media_origin | default: site.data.gallery_delivery.service_origin | jsonify }}', JSON.stringify(media))
     : `<div class="gallery-content"><header class="intro"><h1>Hard Bullet - Egypt</h1></header>
         <p id="gallery-status" hidden></p>
         <template id="gallery-caption-data" data-artworks="/artworks.json?v=test"></template>

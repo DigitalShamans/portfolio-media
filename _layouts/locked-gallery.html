@@ -25,7 +25,7 @@
   {% include site-favicon.html %}
   <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}?v=15">
   <link rel="stylesheet" href="../gallery.css?v=59">
-  <link rel="stylesheet" href="{{ '/assets/gallery-commentary.css' | relative_url }}?v=30">
+  <link rel="stylesheet" href="{{ '/assets/gallery-commentary.css' | relative_url }}?v=31">
   <link rel="stylesheet" href="{{ '/galleries/gallery-captions.css' | relative_url }}?v=1">
   <link rel="expect" href="#gallery-edge-ready" blocking="render">
   <style>
@@ -128,7 +128,7 @@
 
   <script src="{{ '/assets/gallery-resolution.js' | relative_url }}?v=10"></script>
   <script type="module">
-    const gateway = {{ site.data.gallery_delivery.service_origin | jsonify }};
+    const gateway = {{ site.data.gallery_delivery.protected_media_origin | default: site.data.gallery_delivery.service_origin | jsonify }};
     const form = document.querySelector('#gallery-access-form');
     const password = document.querySelector('#gallery-password');
     const submit = form.querySelector('button');

@@ -35,6 +35,7 @@ runs:
       shell: bash
       run: |
         # Jekyll's build container creates its output as root.
+        sudo chown "$(id -u):$(id -g)" ./_site
         sudo chown -R "$(id -u):$(id -g)" ./_site/galleries
         python3 .github/scripts/prune-unpublished-gallery-images.py ./_site --apply
     - name: Validate homepage gallery links
