@@ -281,7 +281,7 @@
           document.dispatchEvent(new Event('gallery-unlocked'));
           return Promise.all([
             loadScript("{{ '/galleries/gallery-captions.js' | relative_url }}?v=3"),
-            loadScript("{{ '/assets/gallery-commentary.js' | relative_url }}?v=63"),
+            loadScript("{{ '/assets/gallery-commentary.js' | relative_url }}?v=64"),
           ]);
         }).catch(() => {});
       } catch {

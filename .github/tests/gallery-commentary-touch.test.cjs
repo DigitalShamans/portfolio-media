@@ -651,10 +651,10 @@ test('the opening heading gives way to the robot tab after the first tooltip', (
   const page = initializeGreetings({ random: .25, storage, onFirstGreeting: () => updateHeader() });
   updateHeader = runInNewContext(panelHeader + '\nupdatePanelHeader;', {
     dock: { toggleAttribute(name, visible) { assert.equal(name, 'data-robot-tab'); robotTab = visible; } },
-    panel: { hidden: false }, panelTitle: title, panelToggle: {
+    panel: { hidden: false, setAttribute() {} }, heading: { removeAttribute() {} }, panelTitle: title, panelToggle: {
       setAttribute: (_name, value) => { label = value; }, removeAttribute: () => { label = undefined; },
     },
-    mode: 'opening', hasGreeted: page.hasGreeted,
+    activeProject: {}, about: null, mode: 'opening', hasGreeted: page.hasGreeted,
   });
   updateHeader();
   assert.equal(title.textContent, 'Hi! Let me help you out.');
@@ -668,7 +668,7 @@ test('the opening heading gives way to the robot tab after the first tooltip', (
   assert.equal(initializeGreetings({ random: 0, storage, reload: true }).hasGreeted(), false);
 });
 
-test('expanded gallery, About Us and résumé panels share the compact robot tab', () => {
+test('About Us names the visible heading and collapse control while other expanded panels use the robot tab', () => {
   const project = {};
   const about = {};
   const views = [
@@ -679,6 +679,7 @@ test('expanded gallery, About Us and résumé panels share the compact robot tab
   for (const view of views) {
     const dock = { dataset: {}, toggleAttribute(name, visible) { this.dataset[name] = visible; } };
     const panel = { hidden: true, setAttribute(name, value) { this[name] = value; } };
+    const heading = { setAttribute(name, value) { this[name] = value; }, removeAttribute(name) { delete this[name]; } };
     const launcher = { hidden: false };
     const logoRestore = { hidden: true };
     const panelTitle = { dataset: {} };
@@ -686,27 +687,35 @@ test('expanded gallery, About Us and résumé panels share the compact robot tab
     const panelToggle = {
       setAttribute: (_name, value) => { label = value; }, removeAttribute: () => { label = undefined; },
     };
-    const setMode = runInNewContext(panelHeader + panelMode + '\nsetMode;', {
-      ...view, project, about, dock, panel, launcher, panelTitle, panelToggle, logoRestore,
+    const context = {
+      ...view, project, about, dock, panel, heading, launcher, panelTitle, panelToggle, logoRestore,
       invitation: {}, panelDialogue: {}, mode: 'collapsed', searchRequest: 0, searchStatus: {},
       questions: {}, explore: {}, restore: null, trigger: { setAttribute() {} },
       hideGreeting() {}, updateLocationBack() {}, placeDock() {},
-    });
+    };
+    const setMode = runInNewContext(panelHeader + panelMode + '\nsetMode;', context);
+    const showingAbout = view.activeProject === about;
+    const title = showingAbout ? 'About Us' : 'Behind the Work';
 
     setMode('questions');
-    assert.equal(dock.dataset['data-robot-tab'], true);
+    assert.equal(dock.dataset['data-robot-tab'], !showingAbout);
     assert.equal(launcher.hidden, true);
-    assert.equal(panelTitle.textContent, 'Behind the Work');
-    assert.equal(label, 'Collapse Behind the Work');
+    assert.equal(panelTitle.textContent, title);
+    assert.equal(panel['aria-label'], title);
+    assert.equal(heading['aria-label'], showingAbout ? title : undefined);
+    assert.equal(label, 'Collapse ' + title);
     setMode('dismissed');
     assert.equal(dock.hidden, true);
     assert.equal(logoRestore.hidden, false);
     setMode('collapsed');
     assert.equal(dock.dataset['data-robot-tab'], false);
     assert.equal(launcher.hidden, false);
+    context.activeProject = project;
     setMode('preview');
     assert.equal(dock.dataset['data-robot-tab'], true);
     assert.equal(panel.hidden, false);
+    assert.equal(panel['aria-label'], 'Behind the Work');
+    assert.equal(heading['aria-label'], undefined);
     assert.equal(logoRestore.hidden, true);
   }
 });

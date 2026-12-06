@@ -1004,11 +1004,17 @@
   }
 
   function updatePanelHeader() {
+    const aboutTitle = activeProject === about ? 'About Us' : undefined;
     const openingTitle = mode === 'opening' && !hasGreeted() ? panelTitle.dataset.openingTitle : undefined;
-    const robotTab = !panel.hidden && !openingTitle;
+    const visibleTitle = aboutTitle ?? openingTitle;
+    const panelName = aboutTitle ?? 'Behind the Work';
+    const robotTab = !panel.hidden && !visibleTitle;
     dock.toggleAttribute('data-robot-tab', robotTab);
-    panelTitle.textContent = openingTitle ?? 'Behind the Work';
-    if (robotTab) panelToggle.setAttribute('aria-label', 'Collapse Behind the Work');
+    panelTitle.textContent = visibleTitle ?? panelName;
+    panel.setAttribute('aria-label', panelName);
+    if (aboutTitle) heading.setAttribute('aria-label', aboutTitle);
+    else heading.removeAttribute('aria-label');
+    if (aboutTitle || robotTab) panelToggle.setAttribute('aria-label', 'Collapse ' + panelName);
     else panelToggle.removeAttribute('aria-label');
   }
 
@@ -1940,19 +1946,26 @@
       const context = section === 'about' ? about : project;
       if (!context || activeProject === context) return;
       activeProject = context;
-      if (!panel.hidden) setMode('collapsed');
+      if (panel.hidden) return;
+      searchBack.hidden = true;
+      galleryMatch = undefined;
+      showCurrentContext(context, false);
     }
 
     if (about) {
-      if (location.hash === '#about-us' || document.querySelector('[data-home-link="about"][aria-current]')) {
-        activeProject = about;
-      }
-      document.querySelector('.portfolio-home .site-nav')?.addEventListener('click', event => {
-        if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-        const section = event.target.closest('[data-home-link]')?.dataset.homeLink;
-        if (section) selectSection(section);
-      });
+      const current = document.querySelector('.portfolio-home .site-nav[data-home-indicator] [data-home-link][aria-current]');
+      selectSection(current?.dataset.homeLink ?? (location.hash === '#about-us' ? 'about' : 'portfolio'));
       document.addEventListener('portfolio-sectionchange', event => selectSection(event.detail));
+    }
+
+    function showCurrentContext(context, moveFocus) {
+      if (fullPortfolio && activeProject === project && !exploredPortfolio) {
+        rememberVisit();
+        setMode('opening');
+        if (moveFocus) panelToggle.focus({ preventScroll: true });
+      } else {
+        showQuestions(context ?? commentaryFor(shownArtwork), undefined, moveFocus);
+      }
     }
 
     function openCurrent(context, moveFocus = true) {
@@ -1963,13 +1976,7 @@
       searchBack.hidden = true;
       galleryMatch = undefined;
       shownArtwork = artworkInView();
-      if (fullPortfolio && activeProject === project && !exploredPortfolio) {
-        rememberVisit();
-        setMode('opening');
-        if (moveFocus) panelToggle.focus({ preventScroll: true });
-      } else {
-        showQuestions(context ?? commentaryFor(shownArtwork), undefined, moveFocus);
-      }
+      showCurrentContext(context, moveFocus);
     }
 
     invitation?.querySelector('button').addEventListener('click', () => {
@@ -2345,10 +2352,7 @@
     window.addEventListener('pagehide', () => { searchRequest++; });
     window.addEventListener('hashchange', () => {
       updateLocationBack();
-      if (historyLocation()) return;
-      if (openMatchFromUrl()) return;
-      if (location.hash === '#about-us') selectSection('about');
-      else if (['', '#portfolio', '#recent-work'].includes(location.hash)) selectSection('portfolio');
+      if (!historyLocation()) openMatchFromUrl();
     });
     document.addEventListener('visibilitychange', schedulePreview);
     document.addEventListener('close', schedulePreview, true);
@@ -2360,6 +2364,7 @@
       placeDockAt(arrivalPosition);
     }
     const state = visitState();
+    if (reload) rememberDismissal(false);
     if (isDismissed()) {
       setMode('dismissed');
       openMatchFromUrl(true, historyLocation()?.top);
