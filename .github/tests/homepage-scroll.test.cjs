@@ -119,23 +119,25 @@ function wheelHarness(position = 0, page = 0, reduced = false) {
   let inner = position;
   let time = 0;
   const frames = [];
+  const outside = {};
   const region = {
     scrollHeight: 1000,
     clientHeight: 600,
+    contains: target => target === region,
     get scrollTop() { return inner; },
     set scrollTop(value) { inner = Math.round(value); }
   };
   const state = { page };
   let handler;
-  region.addEventListener = (event, callback, opts) => {
-    assert.equal(event, 'wheel');
-    assert.equal(opts.passive, false);
-    handler = callback;
-  };
   vm.runInNewContext(wheel, {
     document: {
       querySelector: () => region,
-      scrollingElement: { scrollHeight: 2000, clientHeight: 800 }
+      scrollingElement: { scrollHeight: 2000, clientHeight: 800 },
+      addEventListener(event, callback, opts) {
+        assert.equal(event, 'wheel');
+        assert.equal(opts.passive, false);
+        handler = callback;
+      }
     },
     window: {
       get scrollY() { return state.page; },
@@ -151,7 +153,7 @@ function wheelHarness(position = 0, page = 0, reduced = false) {
   function send(deltaY, overrides = {}) {
     let prevented = false;
     handler({
-      deltaY, deltaX: 0, deltaMode: 0, cancelable: true,
+      target: region, deltaY, deltaX: 0, deltaMode: 0, cancelable: true,
       defaultPrevented: false, ctrlKey: false, metaKey: false,
       preventDefault() { prevented = true; },
       ...overrides
@@ -167,7 +169,7 @@ function wheelHarness(position = 0, page = 0, reduced = false) {
     for (let count = 0; frames.length && count < 60; count++) step();
     assert.equal(frames.length, 0, 'Wheel scrolling reaches its destination and settles');
   }
-  return { region, state, send, step, settle };
+  return { region, outside, state, send, step, settle };
 }
 
 test('one wheel step eases through the banner boundary and carries its full distance to the page', () => {
@@ -197,6 +199,47 @@ test('reverse scrolling eases through the upper boundary into the page', () => {
   h.settle();
   assert.equal(h.region.scrollTop, 0);
   assert.equal(h.state.page, 350);
+});
+
+test('upward wheel input outside Recent Work carries its remainder past the top into the banners', () => {
+  const h = wheelHarness(400, 120);
+  const outside = { target: h.outside };
+  assert.equal(h.send(90, outside), false);
+  assert.equal(h.send(-100, outside), false);
+  assert.equal(h.send(-200, outside), true);
+  h.step();
+  assert.ok(h.state.page < 120 && h.state.page > 0);
+  assert.equal(h.region.scrollTop, 400);
+  for (let frame = 0; frame < 60 && h.state.page > 0; frame++) {
+    assert.equal(h.region.scrollTop, 400);
+    h.step();
+  }
+  h.settle();
+  assert.equal(h.state.page, 0);
+  assert.equal(h.region.scrollTop, 320);
+});
+
+test('continued upward scrolling outside Recent Work at the top restores its first banners', () => {
+  const h = wheelHarness(400, 0);
+  const outside = { target: h.outside };
+  assert.equal(h.send(-120, outside), true);
+  h.step();
+  assert.equal(h.send(-240, outside), true);
+  assert.equal(h.send(-80, outside), true);
+  assert.equal(h.send(-100, outside), true, 'a pending return to the start keeps easing');
+  h.settle();
+  assert.equal(h.state.page, 0);
+  assert.equal(h.region.scrollTop, 0);
+  assert.equal(h.send(-100, outside), false);
+  assert.equal(h.send(100, outside), false);
+});
+
+test('the upward handoff uses the document page unit and respects reduced motion', () => {
+  const h = wheelHarness(400, 700, true);
+  assert.equal(h.send(-1, { target: h.outside, deltaMode: 2 }), true);
+  assert.equal(h.state.page, 0);
+  assert.equal(h.region.scrollTop, 300);
+  h.settle();
 });
 
 test('small and large wheel steps ease over time and keep their input distance', () => {
@@ -267,7 +310,7 @@ test('zoom and horizontal trackpad gestures are never hijacked', () => {
 });
 
 test('portfolio GSAP effects are scoped, scroll-safe and reduced-motion aware', () => {
-  assert.match(layout, /recent-galleries-scroll\.js' \| relative_url }}\?v=5/);
+  assert.match(layout, /recent-galleries-scroll\.js' \| relative_url }}\?v=6/);
   assert.match(layout, /portfolio-effects\.js' \| relative_url }}\?v=5/);
   assert.match(layout, /vendor\/gsap\/3\.15\.1\/gsap\.min\.js/);
   assert.match(layout, /vendor\/gsap\/3\.15\.1\/ScrollTrigger\.min\.js/);
