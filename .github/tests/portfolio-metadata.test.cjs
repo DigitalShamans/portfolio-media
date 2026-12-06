@@ -1137,3 +1137,21 @@ test('EVE ranking evidence reconciles with scores without changing search decisi
     assert.equal(findTopic('zzzzzzzzzz', entries, () => false, true), undefined);
   }
 });
+
+test('EVE evidence separates bonuses, eligibility and duplicate competing entries', () => {
+  const findTopic = initializeSearch();
+  const winner = { title: 'Dungeon', url: '/galleries/dungeon/', context: { note: 'Stone walls' },
+    metadataFields: [{ label: 'Engine', value: 'Unity' }, { label: 'Tags', value: 'Dungeon' }] };
+  const rival = { ...winner, title: 'Cellar', url: '/galleries/cellar/' };
+  const tied = { ...winner, url: '/galleries/other/' };
+  const result = findTopic('Dungeon', [winner, { ...winner }, rival, { ...rival }, tied], () => false, true);
+  assert.equal(result.entry, winner);
+  assert.equal(result.competitors.length, 2);
+  assert.equal(result.competitors[0].score, result.score);
+  assert.equal(result.competitors[1].score, 8);
+  assert.equal(result.contributions.find(item => item.label === 'Exact title bonus').points, 20);
+  const technical = findTopic('Unity dungeon', [winner], () => false, true);
+  assert.ok(technical.sources.some(([label]) => label.startsWith('Required metadata')));
+  assert.ok(technical.contributions.every(item => !item.label.startsWith('Required metadata')));
+  assert.equal(technical.contributions.reduce((sum, item) => sum + item.points, 0), technical.score);
+});
