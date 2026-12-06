@@ -139,8 +139,7 @@
 
   about.tabIndex = -1;
   aboutLink.addEventListener('click', event => {
-    const gsap = window.gsap;
-    if (!gsap || reducedMotion.matches || event.defaultPrevented || event.button ||
+    if (event.defaultPrevented || event.button ||
         event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
 
     event.preventDefault();
@@ -148,7 +147,10 @@
       window.history.pushState(window.history.state, '', aboutLink.hash);
     }
     scrollToSection(about, {
-      onComplete: () => about.focus({ preventScroll: true })
+      onComplete() {
+        about.focus({ preventScroll: true });
+        about.dispatchEvent(new Event('portfolio-sectionnavigate'));
+      }
     });
   });
 })();

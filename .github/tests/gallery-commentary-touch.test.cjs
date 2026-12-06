@@ -78,8 +78,12 @@ function initialize({ scale = 1, reducedMotion = false, scrollable = false, desk
 
   const media = { '(prefers-reduced-motion: reduce)': reducedMotion, '(hover: hover) and (pointer: fine)': desktop };
   const placement = runInNewContext(movement + '\nenableDockMovement();', {
-    dock, trigger, panelToggle, searchInput: {}, panelBody, logoRestore,
-    window: { matchMedia: query => ({ matches: media[query] ?? false }), addEventListener: (type, handler) => { windowEvents[type] = handler; } },
+    dock, trigger, panelToggle, searchInput: {}, panel: { hidden: true }, panelBody, logoRestore,
+    window: {
+      matchMedia: query => ({ matches: media[query] ?? false }),
+      getComputedStyle: () => ({ inlineSize: '352px' }),
+      addEventListener: (type, handler) => { windowEvents[type] = handler; },
+    },
     document: { documentElement: viewport, elementFromPoint: () => null },
     localStorage: { getItem: key => storage.get(key) ?? null, setItem: (key, value) => storage.set(key, value) },
     ResizeObserver: class { observe() {} unobserve() {} },
@@ -514,6 +518,34 @@ test('returning from the logo runs the dismissal flight backward with the same t
   const [outbound, returning] = assistant.animations;
   assert.deepEqual(returning.keyframes, outbound.keyframes);
   assert.deepEqual({ ...returning.options }, { ...outbound.options, direction: 'reverse' });
+});
+
+test('About Us flights take different arcs to the same dock beside the heading', async () => {
+  const section = {
+    querySelector: () => ({ getBoundingClientRect: () => ({ left: 720, top: 520 }) }),
+    getBoundingClientRect: () => ({ left: 280 }),
+  };
+  const routes = [];
+  for (const x of [.154, .751]) {
+    const assistant = initialize();
+    Object.assign(assistant.viewport, { clientWidth: 2560, clientHeight: 1305 });
+    assistant.placement.placeAt({ x, y: .14 });
+    const flight = assistant.placement.flyToAbout(section);
+    const { keyframes, options, finish } = assistant.animations.at(-1);
+    finish();
+    assert.equal(await flight, true);
+    assert.equal(assistant.styles.get('--commentary-left'), '280px');
+    assert.equal(assistant.styles.get('--commentary-top'), '526px');
+    assert.equal(keyframes.at(-1).translate, '0px 0px');
+    assert.equal(keyframes.at(-1).offset, 1);
+    routes.push({ duration: options.duration, points: keyframes.map(frame => frame.translate.split(' ').map(parseFloat)) });
+  }
+  const [short, sweep] = routes;
+  assert.ok(short.points.some(([x]) => x < -20));
+  assert.ok(short.points.every(([, y]) => y <= 0));
+  assert.ok(sweep.points.some(([x]) => x > sweep.points[0][0] + 40));
+  assert.ok(sweep.points.some(([, y]) => y > 500));
+  assert.ok(sweep.duration > short.duration);
 });
 
 test('reduced motion lands immediately and manual movement cancels a flight', async () => {
