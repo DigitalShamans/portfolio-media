@@ -1111,3 +1111,47 @@ test('EVE coverage identifies offline fallback rather than asserting current met
   assert.equal(result.artwork.indexedPlacements, 1);
   assert.equal(result.status, 'Incomplete or unverified');
 });
+
+test('EVE ranking evidence reconciles with scores without changing search decisions in either portfolio', () => {
+  const findTopic = initializeSearch();
+  for (const prefix of ['', '/artur']) {
+    const winner = { title: 'Dungeon', url: prefix + '/galleries/dungeon/', context: { note: 'Authored note.' },
+      metadataFields: [{ label: 'Tags', value: 'Dungeon' }, { label: 'Engine', value: 'Unity' }] };
+    const competitor = { title: 'Cellar', url: prefix + '/galleries/cellar/', context: { note: 'Authored note.' },
+      metadataFields: [{ label: 'Tags', value: 'Dungeon' }, { label: 'Engine', value: 'Unity' }] };
+    const entries = [competitor, winner];
+    for (const query of ['Dungeon', 'dangeon', 'Unity dungeon', 'zzzzzzzzzz']) {
+      const plain = findTopic(query, entries, () => false);
+      const traced = findTopic(query, entries, () => false, true);
+      assert.equal(traced?.entry, plain?.entry, query);
+      if (!plain) { assert.equal(traced, undefined); continue; }
+      assert.equal(traced.reply, plain.reply);
+      assert.equal(traced.contributions.reduce((sum, item) => sum + item.points, 0), traced.score);
+      assert.ok(traced.competitors.every(item => item.score <= traced.score));
+    }
+    const exact = findTopic('Dungeon', entries, () => false, true);
+    assert.equal(exact.score, 29);
+    assert.equal(exact.competitors[0].score, 8);
+    assert.equal(findTopic('Dungeon', entries, entry => entry === winner, true).score, 30);
+    assert.equal(findTopic('dangeon', entries, () => false, true).corrections.get('dangeon'), 'dungeon');
+    assert.equal(findTopic('zzzzzzzzzz', entries, () => false, true), undefined);
+  }
+});
+
+test('EVE evidence separates bonuses, eligibility and duplicate competing entries', () => {
+  const findTopic = initializeSearch();
+  const winner = { title: 'Dungeon', url: '/galleries/dungeon/', context: { note: 'Stone walls' },
+    metadataFields: [{ label: 'Engine', value: 'Unity' }, { label: 'Tags', value: 'Dungeon' }] };
+  const rival = { ...winner, title: 'Cellar', url: '/galleries/cellar/' };
+  const tied = { ...winner, url: '/galleries/other/' };
+  const result = findTopic('Dungeon', [winner, { ...winner }, rival, { ...rival }, tied], () => false, true);
+  assert.equal(result.entry, winner);
+  assert.equal(result.competitors.length, 2);
+  assert.equal(result.competitors[0].score, result.score);
+  assert.equal(result.competitors[1].score, 8);
+  assert.equal(result.contributions.find(item => item.label === 'Exact title bonus').points, 20);
+  const technical = findTopic('Unity dungeon', [winner], () => false, true);
+  assert.ok(technical.sources.some(([label]) => label.startsWith('Required metadata')));
+  assert.ok(technical.contributions.every(item => !item.label.startsWith('Required metadata')));
+  assert.equal(technical.contributions.reduce((sum, item) => sum + item.points, 0), technical.score);
+});

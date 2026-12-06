@@ -326,9 +326,33 @@
     summary.textContent = result ? [result.title, result.method, ...(result.corrections ?? [])].filter(Boolean).join(' · ') :
       'Search with EVE to see what she used for the match.';
     body.append(summary);
-    if (result?.sources?.length) {
+    if (result?.contributions?.length && result.score > 0) {
+      const label = document.createElement('p');
+      label.textContent = 'Ranking points: ' + result.score + ' · Shares of winning score, not confidence';
+      body.append(label);
+      renderBars(body, result.contributions.map(item => [
+        [item.label, evidenceSources[item.origin]].filter(Boolean).join(' — '), item.points
+      ]), result.score);
+      if (result.competitors?.length) {
+        const heading = document.createElement('h4');
+        heading.textContent = 'Competing matches (same search pass)';
+        body.append(heading);
+        renderBars(body, [[result.title + ' (selected)', result.score],
+          ...result.competitors.map(item => [item.title + (item.reference ? ' · ' + item.reference : item.url ? ' · ' + item.url : ''), item.score])], result.score);
+      }
+      const note = document.createElement('p');
+      note.textContent = 'Calibrated confidence: unavailable.';
+      body.append(note);
+    }
+    const checks = result?.contributions?.length
+      ? (result.sources ?? []).filter(([label]) => /^(Required metadata|Exclusion checked) · /.test(label))
+      : result?.sources;
+    if (checks?.length) {
+      const label = document.createElement('p');
+      label.textContent = result?.contributions?.length ? 'Eligibility checks (no additional points)' : 'Matching fields (legacy report)';
+      body.append(label);
       const list = document.createElement('ul');
-      for (const [label, origin] of result.sources) {
+      for (const [label, origin] of checks) {
         const item = document.createElement('li');
         item.textContent = [label, evidenceSources[origin]].filter(Boolean).join(' — ');
         list.append(item);
