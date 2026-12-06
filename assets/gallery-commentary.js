@@ -34,6 +34,7 @@
     note: dock.dataset.galleryDescription || dock.dataset.galleryTitle,
   };
   if (!project?.note) return;
+  const logoRestore = attachLogoRestore();
   const staticPage = dock.hasAttribute('data-commentary-page');
   const about = dock.dataset.commentaryAbout ? JSON.parse(dock.dataset.commentaryAbout) : null;
   const topLeft = { x: 0, y: 0 };
@@ -77,6 +78,39 @@
   const noArtworks = {};
   const noTopics = [];
   let searchRequest = 0;
+
+  function attachLogoRestore() {
+    const brand = document.querySelector('.site-brand');
+    const button = document.querySelector('.gallery-commentary-logo-restore');
+    if (!brand || !button) return;
+    const header = brand.parentElement;
+    const navigation = header.querySelector('.site-nav');
+    const studio = brand.classList.contains('site-brand--studio');
+    brand.after(button);
+
+    function placeLogoRestore() {
+      // The studio mark has room under “Digital”, to the left of “Shamans”.
+      let x = brand.offsetLeft + brand.offsetWidth * .18;
+      let y = brand.offsetTop + (studio ? brand.offsetHeight * .78 : brand.offsetHeight + 14);
+      const halfWidth = button.offsetWidth / 2;
+      const halfHeight = button.offsetHeight / 2;
+      if (navigation && x + halfWidth > navigation.offsetLeft &&
+          x - halfWidth < navigation.offsetLeft + navigation.offsetWidth &&
+          y + halfHeight > navigation.offsetTop && y - halfHeight < navigation.offsetTop + navigation.offsetHeight) {
+        if (studio) y = navigation.offsetTop - halfHeight - 2;
+        else x = navigation.offsetLeft - halfWidth - 4;
+      }
+      button.style.left = x + 'px';
+      button.style.top = y + 'px';
+    }
+
+    placeLogoRestore();
+    const resize = new ResizeObserver(placeLogoRestore);
+    resize.observe(brand);
+    resize.observe(header);
+    if (navigation) resize.observe(navigation);
+    return button;
+  }
 
   function enableDockMovement() {
     const storageKey = 'gallery-commentary:position';
@@ -255,22 +289,19 @@
     }
 
     async function flyUnderLogo() {
-      const brand = document.querySelector('.site-brand');
       const robot = trigger.querySelector('.gallery-commentary__robot');
-      if (!brand || !robot || !canFly()) return;
+      if (!logoRestore || !robot || !canFly()) return;
       const { left, top, width, height } = viewportBounds();
-      const mark = brand.getBoundingClientRect();
+      const mark = logoRestore.getBoundingClientRect();
       if (!width || !height || !mark.width || !mark.height || mark.bottom <= top || mark.top >= top + height) return;
       const from = dock.getBoundingClientRect();
       const icon = robot.getBoundingClientRect();
-      const studio = brand.classList.contains('site-brand--studio');
-      // The studio mark has room under “Digital”, to the left of “Shamans”.
-      const x = mark.left + mark.width * .18;
-      const y = studio ? mark.top + mark.height * .78 : mark.bottom + icon.height / 2 + 4;
+      const x = mark.left + mark.width / 2;
+      const y = mark.top + mark.height / 2;
       const previousPosition = position;
       const previousAnchor = galleryAnchor;
       try {
-        await flyTo({
+        return await flyTo({
           x: (from.left + x - icon.left - icon.width / 2 - left) / width,
           y: (from.top + y - icon.top - icon.height / 2 - top) / height,
         });
@@ -1004,6 +1035,7 @@
     questions.hidden = mode !== 'questions';
     explore.hidden = mode === 'questions';
     if (restore) restore.hidden = mode !== 'dismissed';
+    if (logoRestore) logoRestore.hidden = mode !== 'dismissed';
     updateLocationBack();
     placeDock();
   }
@@ -2162,10 +2194,12 @@
     });
 
     trigger.addEventListener('click', () => openCurrent());
-    restore?.addEventListener('click', () => {
+    function reopen() {
       rememberDismissal(false);
       openCurrent();
-    });
+    }
+    restore?.addEventListener('click', reopen);
+    logoRestore?.addEventListener('click', reopen);
     explore.addEventListener('click', () => openCurrent());
     searchBack.addEventListener('click', () => openCurrent());
     if (dialogueEnabled) {
@@ -2203,13 +2237,14 @@
       rememberDismissal(true);
       hideGreeting();
       dock.dataset.dismissing = '';
+      let landed;
       try {
-        await flyUnderLogo();
+        landed = await flyUnderLogo();
       } finally {
         setMode('dismissed');
         delete dock.dataset.dismissing;
         if (dock.contains(document.activeElement) || document.activeElement === document.body) {
-          focusTarget?.focus({ preventScroll: true });
+          (landed ? logoRestore : focusTarget)?.focus({ preventScroll: true });
         }
       }
     }
