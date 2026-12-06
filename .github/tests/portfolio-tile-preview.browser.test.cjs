@@ -290,6 +290,33 @@ test('both homepages dwell before a real CSS expansion, restore the tile view, a
   }
 });
 
+test('tile previews use a centered 80 percent hover area on both homepages', { timeout: 25_000 }, async t => {
+  for (const home of ['/', '/artur/']) {
+    await t.test(home, async t => {
+      const { page, errors } = await openHome(t, { home });
+      const card = await revealCard(page);
+      const rect = await card.boundingBox();
+      const move = (x, y) => page.mouse.move(rect.x + rect.width * x, rect.y + rect.height * y);
+      const layer = page.locator(layerSelector);
+      for (const [outerX, outerY, innerX, innerY] of [
+        [.07, .5, .13, .5], [.93, .5, .87, .5], [.5, .07, .5, .13], [.5, .93, .5, .87],
+      ]) {
+        await move(outerX, outerY);
+        await page.waitForTimeout(450);
+        assert.equal(await layer.isVisible(), false, 'the outer rim does not open a preview');
+        await move(innerX, innerY);
+        await settled(page);
+        await move(outerX, outerY);
+        await layer.waitFor({ state: 'hidden' });
+      }
+      assert.deepEqual(await card.boundingBox(), rect);
+      const destination = new URL(await card.getAttribute('href'), origin).href;
+      await Promise.all([page.waitForURL(destination), page.mouse.click(rect.x + rect.width * .07, rect.y + rect.height / 2)]);
+      assert.deepEqual(errors, []);
+    });
+  }
+});
+
 test('slow or failed gallery images cannot replace a newer preview or trap a link', { timeout: 15_000 }, async t => {
   const releaseFirst = signal(), firstRequested = signal();
   t.after(releaseFirst.release);
