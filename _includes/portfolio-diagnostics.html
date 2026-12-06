@@ -1,4 +1,11 @@
-<script data-eve-knowledge="{{ site.data.eve_knowledge_versions | jsonify | escape }}">
+{%- capture eve_knowledge -%}
+  {"components":{
+  {%- for component in site.data.eve_knowledge_versions.components -%}
+    {{ component[0] | jsonify }}:[{{ component[1] | last | jsonify }}]{% unless forloop.last %},{% endunless %}
+  {%- endfor -%}
+  }}
+{%- endcapture -%}
+<script data-eve-knowledge="{{ eve_knowledge | escape }}">
   (() => {
     const flag = new URLSearchParams(location.search).get('diagnostics');
     const enabledKey = 'portfolio-diagnostics-enabled-v1';

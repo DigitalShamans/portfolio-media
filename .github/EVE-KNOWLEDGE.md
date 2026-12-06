@@ -19,15 +19,21 @@ python3 .github/scripts/eve-knowledge-versions.py record pageCommentaryStudio --
 python3 .github/scripts/eve-knowledge-versions.py
 ```
 
-Record each changed component independently. The command increments only that
-component, stores its Git content fingerprint and UTC date, and regenerates
-`EVE_CHANGELOG.md`. Commit the content, registry, and changelog together.
-A subsequent edit needs another record, not a rewrite of published history.
-PR checks compare the registry with the base commit; shared publication checks
-reject unrecorded edits and malformed histories. Normal artwork and gallery
-metadata changes need no commentary bump. The existing cache hashes remain
-separate. No scheduled job, auto-commit, or auto-rewriting of dialogue is added.
+Record each changed component independently. The command stores its Git content
+fingerprint and UTC date and regenerates `EVE_CHANGELOG.md`. Commit the content,
+registry, and changelog together. When you edit a pending revision again,
+running the same command updates that revision in place. Reverting the source
+to its baseline drops the pending entry. The command uses the local
+`origin/main` reference as its baseline, or `HEAD` in a checkout without it.
+Fetch `origin` before editing to pick up revisions from other contributors.
+Use `--base <commit>` before `record` to select an explicit baseline.
 
-EVE Diagnostics > Knowledge Versions shows the versions embedded in that page's
-build, with links to the source file histories and changelog. This is not a
-claim that every asynchronously loaded search resource is current.
+PR checks protect the base branch history. Publication protects the last live
+revision on push and dispatch, using the source commit reported by the site.
+Each published history entry must have a recoverable source snapshot. Content
+checks reject broken Page Commentary choice destinations, including in the Jobs
+conversation. Normal artwork and gallery metadata changes need no commentary
+bump. Search cache hashes remain separate.
+
+EVE Diagnostics > Knowledge Versions shows the latest revision of each component
+in the page build. Its links open the full source histories and changelog.

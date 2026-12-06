@@ -26,6 +26,13 @@ class KnowledgeVersionsTest(unittest.TestCase):
             for key, (_, path) in versions.COMPONENTS.items()}}
         (self.root / versions.REGISTRY).write_text(json.dumps(registry), encoding="utf-8")
         (self.root / versions.CHANGELOG).write_text(versions.render_changelog(registry), encoding="utf-8")
+        self.commit("baseline")
+
+    def commit(self, message):
+        subprocess.run(["git", "add", "."], cwd=self.root, check=True)
+        subprocess.run(["git", "-c", "user.name=Test", "-c", "user.email=test@example.test",
+                        "commit", "-qm", message], cwd=self.root, check=True)
+        return subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=self.root, text=True).strip()
 
     def change(self, key):
         path = self.root / versions.COMPONENTS[key][1]
@@ -58,9 +65,7 @@ class KnowledgeVersionsTest(unittest.TestCase):
             versions.record(self.root, "personality", "Invalid rotation")
 
     def test_base_history_cannot_be_rewritten(self):
-        subprocess.run(["git", "add", "."], cwd=self.root, check=True)
-        subprocess.run(["git", "-c", "user.name=Test", "-c", "user.email=test@example.test",
-                        "commit", "-qm", "baseline"], cwd=self.root, check=True)
+        baseline = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=self.root, text=True).strip()
         self.change("galleryCommentary")
         versions.record(self.root, "galleryCommentary", "Add explanation")
         versions.validate(self.root, "HEAD")
@@ -69,8 +74,82 @@ class KnowledgeVersionsTest(unittest.TestCase):
         registry["components"]["galleryCommentary"][0]["summary"] = "Rewritten"
         path.write_text(json.dumps(registry), encoding="utf-8")
         (self.root / versions.CHANGELOG).write_text(versions.render_changelog(registry), encoding="utf-8")
+        versions.validate(self.root)
         with self.assertRaisesRegex(ValueError, "append-only"):
             versions.validate(self.root, "HEAD")
+        self.commit("Unpublished history rewrite")
+        self.change("pageCommentaryPersonal")
+        versions.record(self.root, "pageCommentaryPersonal", "Subsequent change")
+        versions.validate(self.root, "HEAD")
+        with self.assertRaisesRegex(ValueError, "append-only"):
+            versions.validate(self.root, baseline)
+
+    def test_dialogue_choices_resolve_even_on_pages_outside_the_site(self):
+        key = "pageCommentaryStudio"
+        path = self.root / versions.COMPONENTS[key][1]
+        dialogue = {
+            "start": {"choices": [{"label": "What roles are available?", "to": "roles"}]},
+            "roles": {"reply": "See our job listings.", "choices": [{"label": "Go back", "to": "start"}]},
+        }
+        source = {"jobs": {"label": "Jobs", "note": "Ask about open roles.", "dialogue": dialogue}}
+        path.write_text(json.dumps(source), encoding="utf-8")
+        self.assertEqual(versions.record(self.root, key, "Edit Jobs dialogue"), "0.02")
+        versions.validate(self.root, "HEAD")
+        dialogue["start"]["choices"][0]["to"] = "roels"
+        path.write_text(json.dumps(source), encoding="utf-8")
+        for check in (lambda: versions.record(self.root, key, "Edit Jobs dialogue"),
+                      lambda: versions.validate(self.root, "HEAD")):
+            with self.assertRaisesRegex(ValueError, "jobs / start: .*missing turn 'roels'"):
+                check()
+        del dialogue["start"]
+        path.write_text(json.dumps(source), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "jobs: dialogue needs a start turn"):
+            versions.validate(self.root, "HEAD")
+
+    def test_authored_follow_up_reply_does_not_enter_the_random_pool(self):
+        personality = {
+            "openingPrefix": "Hi! ", "collapsedText": "Ask me.",
+            "openingLines": ["First greeting", "Second greeting"],
+            "repeatSets": [["Question", "Another greeting", "Evening greeting"]],
+            "followUps": {"Question": "Reply"},
+        }
+        versions.validate_personality(personality)
+        personality["repeatSets"][0].append("Reply")
+        with self.assertRaisesRegex(ValueError, "replies must be reserved"):
+            versions.validate_personality(personality)
+
+    def test_pending_revision_is_replaced_and_can_be_reverted(self):
+        key = "pageCommentaryStudio"
+        path = self.root / versions.COMPONENTS[key][1]
+        original = path.read_bytes()
+        subprocess.run(["git", "update-ref", "refs/remotes/origin/main", "HEAD"], cwd=self.root, check=True)
+        self.change(key)
+        self.assertEqual(versions.record(self.root, key, "Initial draft"), "0.02")
+        self.change(key)
+        self.assertEqual(versions.record(self.root, key, "Second draft"), "0.02")
+        self.commit("Save draft")
+        self.change(key)
+        self.assertEqual(versions.record(self.root, key, "Final draft"), "0.02")
+        registry = versions.validate(self.root, "origin/main")
+        self.assertEqual([entry["summary"] for entry in registry["components"][key]], ["Baseline", "Final draft"])
+        path.write_bytes(original)
+        self.assertEqual(versions.record(self.root, key, "Revert draft"), "0.01")
+        self.assertEqual(len(versions.validate(self.root, "origin/main")["components"][key]), 1)
+
+    def test_multiple_revisions_require_snapshots_retained_by_publication(self):
+        key = "pageCommentaryPersonal"
+        base = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=self.root, text=True).strip()
+        self.change(key)
+        self.assertEqual(versions.record(self.root, key, "First change"), "0.02")
+        self.commit("v0.02 snapshot")
+        self.change(key)
+        self.assertEqual(versions.record(self.root, key, "Second change"), "0.03")
+        self.commit("v0.03 snapshot")
+        versions.validate(self.root, base)
+        subprocess.run(["git", "reset", "--soft", base], cwd=self.root, check=True)
+        self.commit("Squashed changes")
+        with self.assertRaisesRegex(ValueError, r"v0\.02 has no committed source snapshot"):
+            versions.validate(self.root, base)
 
     def test_real_repository_baseline(self):
         versions.validate(ROOT)
