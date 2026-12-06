@@ -49,6 +49,9 @@ function initialize({ scale = 1, reducedMotion = false, scrollable = false, desk
   const trigger = button();
   const panelToggle = button();
   const dismiss = button();
+  const logoRestore = {
+    getBoundingClientRect: () => ({ left: 140, top: 50, bottom: 74, width: 32, height: 24 }),
+  };
   const dock = {
     offsetWidth: 200,
     offsetHeight: 100,
@@ -65,10 +68,17 @@ function initialize({ scale = 1, reducedMotion = false, scrollable = false, desk
     setPointerCapture: id => captures.push(id),
     addEventListener: (type, handler) => { dockEvents[type] = handler; },
   };
+  const robot = {
+    getBoundingClientRect() {
+      const { left, top } = dock.getBoundingClientRect();
+      return { left: left + 9 * scale, top: top + 5 * scale, width: 20 * scale, height: 22 * scale };
+    },
+  };
+  trigger.querySelector = () => robot;
 
   const media = { '(prefers-reduced-motion: reduce)': reducedMotion, '(hover: hover) and (pointer: fine)': desktop };
   const placement = runInNewContext(movement + '\nenableDockMovement();', {
-    dock, trigger, panelToggle, searchInput: {}, panelBody,
+    dock, trigger, panelToggle, searchInput: {}, panelBody, logoRestore,
     window: { matchMedia: query => ({ matches: media[query] ?? false }), addEventListener: (type, handler) => { windowEvents[type] = handler; } },
     document: { documentElement: viewport, elementFromPoint: () => null },
     localStorage: { getItem: key => storage.get(key) ?? null, setItem: (key, value) => storage.set(key, value) },
@@ -488,6 +498,22 @@ test('flight timing follows the curve length and stays consistent after the firs
   const length = distances.at(-1);
   assert.ok(keyframes.every((frame, index) => Math.abs(frame.offset - distances[index] / length) < 1e-10));
   assert.ok(first.options.duration > 300 + 820 * Math.hypot(...points[0]) / Math.hypot(2000, 1000));
+});
+
+test('returning from the logo runs the dismissal flight backward with the same timing', async () => {
+  const assistant = initialize();
+  const position = { x: .23, y: .61 };
+  assistant.placement.placeAt(position);
+  for (const direction of ['normal', 'reverse']) {
+    const flight = assistant.placement.flyBetweenDockAndLogo(direction);
+    assistant.animations.at(-1).finish();
+    assert.equal(await flight, true);
+    assert.equal(assistant.placement.getPosition(), position);
+    assistant.placement.place();
+  }
+  const [outbound, returning] = assistant.animations;
+  assert.deepEqual(returning.keyframes, outbound.keyframes);
+  assert.deepEqual({ ...returning.options }, { ...outbound.options, direction: 'reverse' });
 });
 
 test('reduced motion lands immediately and manual movement cancels a flight', async () => {
