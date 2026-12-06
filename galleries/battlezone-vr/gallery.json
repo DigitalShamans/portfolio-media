@@ -125,9 +125,8 @@
       "modifiedAt": "2026-12-06T16:24:55.6278783+00:00"
     },
     "developer": {
-      "source": "record",
-      "modifiedAt": "2026-12-02T15:10:32Z",
-      "reference": "/artur/#career"
+      "source": "manual",
+      "modifiedAt": "2026-12-06T17:47:40.0226077+00:00"
     },
     "engine": {
       "source": "record",
@@ -145,9 +144,28 @@
       "reference": "/artur/#career"
     },
     "services": {
-      "source": "record",
-      "modifiedAt": "2026-12-02T15:10:32Z",
-      "reference": "/galleries/battlezone-vr/"
+      "source": "manual",
+      "modifiedAt": "2026-12-06T17:47:40.0226077+00:00"
+    },
+    "client": {
+      "source": "manual",
+      "modifiedAt": "2026-12-06T17:47:40.0226077+00:00"
+    },
+    "productionPeriod": {
+      "source": "manual",
+      "modifiedAt": "2026-12-06T17:47:40.0226077+00:00"
+    },
+    "responsibilities": {
+      "source": "manual",
+      "modifiedAt": "2026-12-06T17:47:40.0226077+00:00"
+    },
+    "contributors": {
+      "source": "manual",
+      "modifiedAt": "2026-12-06T17:47:40.0226077+00:00"
+    },
+    "genre": {
+      "source": "manual",
+      "modifiedAt": "2026-12-06T17:47:40.0226077+00:00"
     }
   },
   "description": "Environment art from Battlezone VR, featuring futuristic landscapes, structures and vehicle-combat environments.",
@@ -163,7 +181,7 @@
     "Tron",
     "VR"
   ],
-  "developer": "Rebellion",
+  "developer": "Rebellion Developments",
   "engine": [
     "Asura"
   ],
@@ -178,7 +196,15 @@
     }
   ],
   "services": [
-    "Environment Art"
+    "Level Art",
+    "Set-Dressing",
+    "Modelling",
+    "Environment Art",
+    "Colliders",
+    "Environment Art",
+    "Technical Meshes",
+    "LOS",
+    "VR Playtesting"
   ],
   "platformEvidence": {
     "roles": {
@@ -194,5 +220,21 @@
       "modifiedAt": "2026-12-02T15:10:32Z",
       "reference": "/artur/#career"
     }
-  }
+  },
+  "client": "Rebellion Developments",
+  "productionPeriod": "2016",
+  "responsibilities": [
+    "Bringing selection of a levels (environments) from prototyping stage to the shipping quality. Involving creation of new or adjusting existing 3d assets",
+    "set-dressing levels",
+    "creation of technical meshes. Daily and weekly playtesting in VR headset. Placement of vfx and light assets."
+  ],
+  "contributors": [
+    {
+      "name": "Artur Perzyna",
+      "role": "Environment Artist"
+    }
+  ],
+  "genre": [
+    "First-person tank combat game - solo and co-op"
+  ]
 }
