@@ -121,7 +121,7 @@
     },
     "tags": {
       "source": "manual",
-      "modifiedAt": "2026-12-06T16:24:55.6278783+00:00"
+      "modifiedAt": "2026-12-06T18:49:06.5293223+00:00"
     },
     "developer": {
       "source": "manual",
@@ -138,9 +138,8 @@
       "reference": "/artur/#career"
     },
     "externalLinks": {
-      "source": "record",
-      "modifiedAt": "2026-12-02T15:10:32Z",
-      "reference": "/artur/#career"
+      "source": "manual",
+      "modifiedAt": "2026-12-06T18:49:06.5293223+00:00"
     },
     "services": {
       "source": "manual",
@@ -176,10 +175,14 @@
   "artStyle": "Stylised",
   "tags": [
     "Cityscapes",
-    "Tanks",
+    "tanks",
     "SciFi",
     "Tron",
-    "VR"
+    "VR",
+    "outdoor",
+    "industrial",
+    "cities",
+    "city"
   ],
   "developer": "Rebellion Developments",
   "engine": [
@@ -191,7 +194,7 @@
   ],
   "externalLinks": [
     {
-      "label": "Battlezone at Rebellion",
+      "label": "Battlezone Gameplay Trailer",
       "url": "https://rebellion.com/games/battlezone/"
     }
   ],
