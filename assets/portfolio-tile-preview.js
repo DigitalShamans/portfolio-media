@@ -8,6 +8,7 @@
   const diagnostics = window.PortfolioDiagnostics;
   const feature = 'portfolio-preview';
   const diagnosticsEnabled = () => diagnostics && window.PortfolioDiagnostics === diagnostics;
+  const hoverInset = .1;
   const hoverDelay = 400;
   const closeDeadline = 330;
   const cache = new Map();
@@ -18,7 +19,7 @@
   layer.setAttribute('aria-hidden', 'true');
   document.body.append(layer);
 
-  let intent, active, hoverTimer, closeTimer, reportFrame, reportedAction;
+  let pointer, intent, active, hoverTimer, closeTimer, reportFrame, reportedAction;
 
   function reportReady() {
     if (!diagnosticsEnabled()) return;
@@ -157,9 +158,18 @@
     close(true);
   }
 
+  function isInHoverArea({ card, event }) {
+    const bounds = card.getBoundingClientRect();
+    const insetX = bounds.width * hoverInset;
+    const insetY = bounds.height * hoverInset;
+    return event.clientX >= bounds.left + insetX && event.clientX < bounds.right - insetX &&
+      event.clientY >= bounds.top + insetY && event.clientY < bounds.bottom - insetY;
+  }
+
   function open(request) {
     if (intent !== request || !request.dwelled || !request.image || !hover.matches ||
-        document.hidden || !request.card.isConnected || !request.card.matches(':hover')) return;
+        document.hidden || !request.card.isConnected || !request.card.matches(':hover') ||
+        pointer?.card !== request.card || !isInHoverArea(pointer)) return;
     finishClose();
     active = request;
     place(request.card, request.image);
@@ -196,11 +206,31 @@
     });
   }
 
+  function leave(card) {
+    if (intent?.card === card) cancelIntent();
+    if (active?.card === card) close();
+  }
+
+  function updateHoverArea() {
+    const inside = isInHoverArea(pointer);
+    if (inside === pointer.inside) return;
+    pointer.inside = inside;
+    if (inside) enter(pointer.card, pointer.event);
+    else leave(pointer.card);
+  }
+
   for (const card of cards) {
-    card.addEventListener('pointerenter', event => enter(card, event));
+    function track(event) {
+      if (!hover.matches || event.pointerType === 'touch') return;
+      if (pointer?.card !== card) pointer = { card, inside: false };
+      pointer.event = event;
+      updateHoverArea();
+    }
+    card.addEventListener('pointerenter', track);
+    card.addEventListener('pointermove', track, { passive: true });
     card.addEventListener('pointerleave', () => {
-      if (intent?.card === card) cancelIntent();
-      if (active?.card === card) close();
+      if (pointer?.card === card) pointer = undefined;
+      leave(card);
     });
   }
   // These observers never prevent scrolling or change an anchor's click behavior.
@@ -210,6 +240,7 @@
     close(true);
     // A pointer that enters a tile during eased scrolling can dwell once it settles.
     if (intent) waitForHover(intent);
+    if (pointer?.card.matches(':hover')) updateHoverArea();
   }, { capture: true, passive: true });
   window.addEventListener('wheel', reset, { capture: true, passive: true });
   window.addEventListener('resize', reset);
