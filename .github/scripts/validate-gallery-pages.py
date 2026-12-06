@@ -34,6 +34,7 @@ class GalleryPage(HTMLParser):
         self.canonical_urls = []
         self.has_password_gate = False
         self.page_commentary = []
+        self.knowledge_versions = []
         self.feed(html)
         self.close()
         self.has_matching_home_link = (len(self.home_links) == 1 and bool(self.home_links[0])
@@ -44,6 +45,8 @@ class GalleryPage(HTMLParser):
         classes = (attrs.get("class") or "").split()
         if tag == 'aside' and 'data-commentary-page' in attrs:
             self.page_commentary.append(attrs)
+        if tag == 'script' and 'data-eve-knowledge' in attrs:
+            self.knowledge_versions.append(json.loads(attrs['data-eve-knowledge']))
         if tag == "a" and "site-brand" in classes:
             self.brand_links.append(attrs.get("href"))
         if tag == "a" and "gallery-home" in classes:
@@ -88,7 +91,7 @@ def page_commentaries():
     }
 
 
-def validate_page_commentary(site, path, voice, key, pages):
+def validate_page_commentary(site, path, voice, key, pages, knowledge_versions):
     page = GalleryPage((site / path).read_text(encoding='utf-8'))
     if len(page.page_commentary) != 1:
         raise ValueError(f'{path}: expected one EVE page commentary widget')
@@ -101,6 +104,8 @@ def validate_page_commentary(site, path, voice, key, pages):
     expected_about = pages['studio']['about'] if voice == 'studio' and key == 'home' else None
     if (json.loads(about) if about is not None else None) != expected_about:
         raise ValueError(f'{path}: incorrect EVE About Us dialogue')
+    if page.knowledge_versions != [knowledge_versions]:
+        raise ValueError(f'{path}: EVE Diagnostics must embed the latest revision of each component.')
 
 
 def validate_commentary_topics(site, sitemap_paths, gallery_descriptions):
@@ -108,6 +113,8 @@ def validate_commentary_topics(site, sitemap_paths, gallery_descriptions):
     if set(catalogue) != {"studio", "personal"}:
         raise ValueError("commentary search must have a catalogue for each portfolio")
     pages = page_commentaries()
+    registry = json.loads((ROOT / '_data' / 'eve_knowledge_versions.json').read_text(encoding='utf-8'))
+    knowledge_versions = {'components': {key: entries[-1:] for key, entries in registry['components'].items()}}
     for voice, entries in catalogue.items():
         seen = set()
         for entry in entries:
@@ -133,7 +140,7 @@ def validate_commentary_topics(site, sitemap_paths, gallery_descriptions):
         for path, key in expected.items():
             if by_url[path]['key'] != key:
                 raise ValueError(f'{path}: incorrect EVE search page key')
-            validate_page_commentary(site, path.lstrip('/') + 'index.html', voice, key, pages)
+            validate_page_commentary(site, path.lstrip('/') + 'index.html', voice, key, pages, knowledge_versions)
 
 
 def main(site):

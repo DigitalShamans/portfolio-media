@@ -27,6 +27,21 @@ jobs:
           # A queued push or dispatch should deploy the latest committed portfolio.
           ref: main
           persist-credentials: false
+          fetch-depth: 0
+          filter: blob:none
+      - name: Resolve the live EVE knowledge baseline
+        id: eve-baseline
+        shell: bash
+        run: |
+          state_url="https://digitalshamans.co.uk/gallery-webp-state.json?verify=$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          source="$(curl --fail --silent --show-error --retry 2 --max-time 15 \
+            --header 'Cache-Control: no-cache' "$state_url" \
+            | jq -er '.source | select(type == "string" and test("^[a-f0-9]{40}$"))')"
+          if ! git merge-base --is-ancestor "$source" HEAD; then
+            echo 'The live portfolio revision is outside the publication checkout history.' >&2
+            exit 1
+          fi
+          printf 'source=%s\n' "$source" >> "$GITHUB_OUTPUT"
       - name: Record gallery publication revision
         run: |
           python3 - <<'PY'
@@ -46,6 +61,7 @@ jobs:
       - name: Validate portfolio
         uses: ./.github/actions/validate-portfolio
         with:
+          eve-knowledge-base: ${{ steps.eve-baseline.outputs.source }}
           keep-published-galleries: 'true'
       - uses: actions/upload-pages-artifact@v4
 

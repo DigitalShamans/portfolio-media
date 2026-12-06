@@ -1,0 +1,39 @@
+{
+  "openingPrefix": "Hi! ",
+  "collapsedText": "I'm here if you need me.",
+  "openingLines": [
+    "Let me show you around.",
+    "Let me help you out."
+  ],
+  "repeatSets": [
+    [
+      "Ask me who did what.",
+      "Got a project in mind?",
+      "What caught your eye?",
+      "Want the story behind it?"
+    ],
+    [
+      "Curious how it was made?",
+      "I can point out the details.",
+      "Ask me who did what.",
+      "What caught your eye?",
+      "The props have stories too.",
+      "Did you spot the trick?"
+    ],
+    [
+      "Curious?",
+      "Shall we go behind the scenes?",
+      "Pick a project. I’ll lead.",
+      "Want to find that scene?",
+      "Let’s take a closer look.",
+      "Still curious?",
+      "Want the short version?",
+      "I’m quite good at hovering."
+    ]
+  ],
+  "followUps": {
+    "Ask me who did what.": "Ask me.",
+    "Want to find that scene?": "I’ve got a few places in mind.",
+    "Want the short version?": "I can do short."
+  }
+}

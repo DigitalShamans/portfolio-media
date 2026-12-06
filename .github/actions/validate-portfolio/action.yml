@@ -1,6 +1,9 @@
 name: Validate portfolio
 description: Check portfolio source, run offline regressions and validate the Jekyll build.
 inputs:
+  eve-knowledge-base:
+    description: Git revision whose EVE knowledge history must be preserved.
+    required: true
   keep-published-galleries:
     description: Use the last published manifest for an existing gallery with an invalid draft.
     default: 'false'
@@ -16,7 +19,9 @@ runs:
       run: node .github/scripts/validate-public-galleries.cjs --keep-published-galleries
     - name: Validate EVE knowledge revisions
       shell: bash
-      run: python3 .github/scripts/eve-knowledge-versions.py
+      env:
+        EVE_KNOWLEDGE_BASE: ${{ inputs.eve-knowledge-base }}
+      run: python3 .github/scripts/eve-knowledge-versions.py --base "$EVE_KNOWLEDGE_BASE"
     - name: Check source, regressions and gallery manifests
       shell: bash
       run: python3 .github/scripts/check-portfolio.py

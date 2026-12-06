@@ -7,6 +7,7 @@ const test = require('node:test');
 const { runInNewContext } = require('node:vm');
 
 const script = readFileSync(join(__dirname, '../../assets/gallery-commentary.js'), 'utf8');
+const greetingFixture = readFileSync(join(__dirname, 'fixtures/eve-greeting-rotation.json'), 'utf8');
 const greetingStart = script.indexOf('  function enableIconGreetings(');
 const movement = script.slice(script.indexOf('  function enableDockMovement('), greetingStart);
 const greetings = script.slice(greetingStart, script.indexOf('  function visitState('));
@@ -617,7 +618,7 @@ function initializeGreetings({ random, storage, tooltipTop = 100, reload = false
     getBoundingClientRect: () => ({ bottom: 36 }),
   });
   const icons = [icon(), icon()];
-  const dock = element({ dataset: { evePersonality: readFileSync(join(__dirname, '../../_data/eve_personality.json'), 'utf8') },
+  const dock = element({ dataset: { evePersonality: greetingFixture },
     offsetWidth: 350, querySelector: () => tooltip, querySelectorAll: () => icons,
     contains: target => icons.includes(target) || tooltip.contains(target),
     getBoundingClientRect: () => ({ top: 12, width: 350 }),

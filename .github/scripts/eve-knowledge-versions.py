@@ -5,7 +5,6 @@ import json
 from pathlib import Path
 import re
 import subprocess
-import sys
 
 ROOT = Path(__file__).resolve().parents[2]
 REGISTRY = "_data/eve_knowledge_versions.json"
@@ -16,6 +15,7 @@ COMPONENTS = {
     "pageCommentaryPersonal": ("Personal Page Commentary", "_data/page_commentary_personal.json"),
     "personality": ("Personality & Tooltips", "_data/eve_personality.json"),
 }
+PAGE_COMMENTARY = {"pageCommentaryStudio", "pageCommentaryPersonal"}
 
 
 def read_json(path):
@@ -59,10 +59,43 @@ def validate_history(registry):
             previous = entry
 
 
-def validate_personality(data):
-    def phrase(value):
-        return isinstance(value, str) and bool(value.strip())
+def phrase(value):
+    return isinstance(value, str) and bool(value.strip())
 
+
+def validate_page_commentary(data, path):
+    if not isinstance(data, dict):
+        raise ValueError(f"{path}: expected page commentary keyed by page.")
+    for page, context in data.items():
+        location = f"{path} / {page}"
+        if not isinstance(context, dict) or not all(phrase(context.get(field)) for field in ("label", "note")):
+            raise ValueError(f"{location}: supply a page label and note.")
+        if "opening" in context:
+            opening = context["opening"]
+            if (not isinstance(opening, dict) or not phrase(opening.get("prompt"))
+                    or ("title" in opening and not phrase(opening["title"]))):
+                raise ValueError(f"{location}: supply an opening prompt and nonempty text for any opening title.")
+        turns = context.get("dialogue")
+        if not isinstance(turns, dict) or "start" not in turns:
+            raise ValueError(f"{location}: dialogue needs a start turn.")
+        for turn_id, turn in turns.items():
+            turn_location = f"{location} / {turn_id}"
+            if not phrase(turn_id) or not isinstance(turn, dict):
+                raise ValueError(f"{turn_location}: expected a named dialogue turn.")
+            if "reply" in turn and not phrase(turn["reply"]):
+                raise ValueError(f"{turn_location}: the reply must be nonempty text.")
+            choices = turn.get("choices", [])
+            if not isinstance(choices, list):
+                raise ValueError(f"{turn_location}: choices must be a list.")
+            for choice in choices:
+                if not isinstance(choice, dict) or not phrase(choice.get("label")):
+                    raise ValueError(f"{turn_location}: every choice needs a label.")
+                target = choice.get("to")
+                if not phrase(target) or target not in turns:
+                    raise ValueError(f"{turn_location}: choice {choice['label']!r} targets missing turn {target!r}.")
+
+
+def validate_personality(data):
     def phrases(value, minimum):
         return (isinstance(value, list) and len(value) >= minimum
                 and all(phrase(item) for item in value) and len(set(value)) == len(value))
@@ -82,12 +115,56 @@ def validate_personality(data):
         phrase(key) and phrase(value) for key, value in replies.items()
     ):
         raise ValueError("Invalid personality follow-ups.")
-    if not set(replies).issubset({line for pool in sets for line in pool}):
+    rotation_lines = {line for pool in sets for line in pool}
+    if not replies.keys() <= rotation_lines:
         raise ValueError("Every follow-up must have a trigger in a rotation set.")
-    if set(replies).intersection(replies.values()) or set(replies).intersection(data["openingLines"]):
-        raise ValueError("Follow-ups must not form chains or start during the introduction.")
+    if replies.keys() & set(data["openingLines"]):
+        raise ValueError("Follow-ups must start in the rotation sets.")
+    if set(replies.values()) & (rotation_lines | set(data["openingLines"])):
+        raise ValueError("Follow-up replies must be reserved for their triggers.")
     if any(len([line for line in pool if line not in replies]) < 2 for pool in sets):
         raise ValueError("Each rotation set needs at least two ordinary lines for safe transitions.")
+
+
+def validate_content(root, key, path):
+    if key in PAGE_COMMENTARY:
+        validate_page_commentary(read_json(root / path), path)
+    elif key == "personality":
+        validate_personality(read_json(root / path))
+
+
+def committed_components(root, ref):
+    data = subprocess.run(["git", "show", f"{ref}^{{commit}}:{REGISTRY}"], cwd=root, text=True, encoding="utf-8",
+                          capture_output=True)
+    if data.returncode:
+        raise ValueError(f"Cannot read the EVE knowledge registry at {ref}: {data.stderr.strip()}")
+    registry = json.loads(data.stdout)
+    validate_history(registry)
+    return registry["components"]
+
+
+def pending_revisions(key, entries, published):
+    if entries[:len(published)] != published:
+        raise ValueError(f"{key}: published history is append-only.")
+    return entries[len(published):]
+
+
+def validate_intermediate_revisions(root, base, key, path, pending):
+    # The final entry is checked against the candidate source. Earlier entries
+    # must survive a squash merge, so check the first-parent branch history.
+    if len(pending) < 2:
+        return
+    commits = subprocess.check_output(
+        ["git", "rev-list", "--first-parent", "--reverse", f"{base}..HEAD", "--", path], cwd=root, text=True
+    )
+    snapshots = (
+        subprocess.check_output(["git", "rev-parse", f"{commit}:{path}"], cwd=root, text=True).strip()
+        for commit in commits.splitlines()
+    )
+    for revision in pending[:-1]:
+        if revision["blob"] not in snapshots:
+            raise ValueError(f"{key}: v{revision['version']} has no committed source snapshot on this branch. "
+                             "Record the final edit against the published base.")
 
 
 def render_changelog(registry):
@@ -104,48 +181,55 @@ def render_changelog(registry):
 def validate(root, base=None):
     registry = read_json(root / REGISTRY)
     validate_history(registry)
-    validate_personality(read_json(root / COMPONENTS["personality"][1]))
     for key, (_, path) in COMPONENTS.items():
+        validate_content(root, key, path)
         if registry["components"][key][-1]["blob"] != blob(root, path):
             raise ValueError(f"{key}: content changed; run eve-knowledge-versions.py record {key} --summary 'Describe the change'.")
     if (root / CHANGELOG).read_text(encoding="utf-8") != render_changelog(registry):
         raise ValueError("EVE_CHANGELOG.md is not synchronized with the registry.")
-    if base:
-        subprocess.run(["git", "rev-parse", "--verify", base + "^{commit}"],
-                       cwd=root, check=True, stdout=subprocess.DEVNULL)
-        previous = subprocess.run(["git", "show", f"{base}:{REGISTRY}"],
-                                  cwd=root, text=True, capture_output=True)
-        if previous.returncode == 0:
-            old = json.loads(previous.stdout)
-            validate_history(old)
-            for key, entries in old["components"].items():
-                if registry["components"][key][:len(entries)] != entries:
-                    raise ValueError(f"{key}: published history is append-only.")
-        elif any(len(entries) != 1 for entries in registry["components"].values()):
-            raise ValueError("The initial registry must begin at version 0.01 for each component.")
+    if base is not None:
+        published = committed_components(root, base)
+        for key, (_, path) in COMPONENTS.items():
+            pending = pending_revisions(key, registry["components"][key], published[key])
+            validate_intermediate_revisions(root, base, key, path, pending)
     return registry
 
 
-def record(root, key, summary):
+def record(root, key, summary, base=None):
     registry = read_json(root / REGISTRY)
     validate_history(registry)
-    validate_personality(read_json(root / COMPONENTS["personality"][1]))
+    _, path = COMPONENTS[key]
+    validate_content(root, key, path)
+    if base is None:
+        remote = subprocess.run(["git", "rev-parse", "--verify", "-q", "refs/remotes/origin/main"],
+                                cwd=root, text=True, capture_output=True)
+        base = remote.stdout.strip() or "HEAD"
+    published = committed_components(root, base)[key]
     entries = registry["components"][key]
-    fingerprint = blob(root, COMPONENTS[key][1])
+    pending = pending_revisions(key, entries, published)
+    changelog_path = root / CHANGELOG
+    fingerprint = blob(root, path)
     if fingerprint == entries[-1]["blob"]:
+        changelog = render_changelog(registry)
+        if pending and (not changelog_path.is_file() or changelog_path.read_text(encoding="utf-8") != changelog):
+            changelog_path.write_text(changelog, encoding="utf-8")
+            return entries[-1]["version"]
         raise ValueError(f"{key}: content has not changed; no revision needed.")
-    entries.append({"version": version_at(len(entries) + 1),
-                    "date": datetime.now(timezone.utc).date().isoformat(),
-                    "blob": fingerprint, "summary": summary.strip()})
+    entries = published.copy()
+    if fingerprint != published[-1]["blob"]:
+        entries.append({"version": version_at(len(entries) + 1),
+                        "date": datetime.now(timezone.utc).date().isoformat(),
+                        "blob": fingerprint, "summary": summary.strip()})
+    registry["components"][key] = entries
     validate_history(registry)
     (root / REGISTRY).write_text(json.dumps(registry, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    (root / CHANGELOG).write_text(render_changelog(registry), encoding="utf-8")
+    changelog_path.write_text(render_changelog(registry), encoding="utf-8")
     return entries[-1]["version"]
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--base", help="Compare history with a base Git commit.")
+    parser.add_argument("--base", help="Published Git revision to compare against.")
     commands = parser.add_subparsers(dest="command")
     bump = commands.add_parser("record")
     bump.add_argument("component", choices=COMPONENTS)
@@ -153,7 +237,7 @@ def main():
     args = parser.parse_args()
     try:
         if args.command == "record":
-            print(f"{args.component}: recorded v{record(ROOT, args.component, args.summary)}")
+            print(f"{args.component}: v{record(ROOT, args.component, args.summary, args.base)}")
         else:
             validate(ROOT, args.base)
             print("EVE knowledge versions: valid.")

@@ -96,6 +96,9 @@ test('every pull request and publication use the same validation action', () => 
   assert.match(pr, /persist-credentials: false/);
   assert.doesNotMatch(pr, /pages: write|id-token: write|secrets\.|deploy-pages|upload-pages-artifact/);
   for (const workflow of [pr, publication]) assert.match(workflow, /uses: \.\/\.github\/actions\/validate-portfolio/);
+  assert.match(pr, /eve-knowledge-base: HEAD\^1/);
+  assert.match(publication, /eve-knowledge-base: \$\{\{ steps\.eve-baseline\.outputs\.source \}\}/);
+  assert.match(action, /eve-knowledge-versions\.py --base "\$EVE_KNOWLEDGE_BASE"/);
   for (const command of ['check-portfolio.py', 'generate-gallery-asset-versions.py',
     'actions/jekyll-build-pages@v1', 'prune-unpublished-gallery-images.py', 'validate-homepage-gallery-links.py']) {
     assert.ok(action.includes(command), command);

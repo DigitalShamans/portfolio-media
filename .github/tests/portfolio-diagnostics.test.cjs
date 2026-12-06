@@ -8,10 +8,14 @@ const vm = require('node:vm');
 
 const root = path.join(__dirname, '../..');
 const bootstrap = fs.readFileSync(path.join(root, '_includes/portfolio-diagnostics.html'), 'utf8')
-  .replace(/<script[^>]*>|<\/script>/g, '')
+  .replace(/^[\s\S]*?<script[^>]*>|<\/script>/g, '')
   .replace(/{{ include\.section \| jsonify }}/, '"gallery"')
   .replace(/{{ '([^']+)' \| relative_url \| jsonify }}/g, (_, asset) => JSON.stringify(asset));
 const core = fs.readFileSync(path.join(root, 'assets/portfolio-diagnostics.js'), 'utf8');
+const registry = JSON.parse(fs.readFileSync(path.join(root, '_data/eve_knowledge_versions.json'), 'utf8'));
+const knowledgeSnapshot = JSON.stringify({
+  components: Object.fromEntries(Object.entries(registry.components).map(([key, history]) => [key, history.slice(-1)]))
+});
 
 function visit(url, timeOrigin, stored = new Map()) {
   const listeners = {};
@@ -23,7 +27,7 @@ function visit(url, timeOrigin, stored = new Map()) {
     addEventListener: (name, callback) => { listeners[name] = callback; }
   };
   const document = {
-    scripts: [], currentScript: { dataset: { eveKnowledge: fs.readFileSync(path.join(root, '_data/eve_knowledge_versions.json'), 'utf8') } },
+    scripts: [], currentScript: { dataset: { eveKnowledge: knowledgeSnapshot } },
     readyState: 'loading', baseURI: location.href, addEventListener: (name, callback) => { listeners[name] = callback; },
     head: { append: element => loaded.push(element.src) },
     createElement: tagName => ({ tagName: tagName.toUpperCase(), addEventListener() {} })
@@ -343,7 +347,6 @@ test('a report written before point tracing still explains the recorded matching
 test('knowledge versions are included in copied reports without an extra request', () => {
   const current = visit('https://example.test/?diagnostics=1', 42);
   current.load();
-  const registry = JSON.parse(fs.readFileSync(path.join(root, '_data/eve_knowledge_versions.json'), 'utf8'));
   const versions = current.window.PortfolioDiagnostics.report().pages.at(-1).knowledgeVersions;
   for (const [key, history] of Object.entries(registry.components)) {
     assert.equal(versions[key].version, history.at(-1).version);
