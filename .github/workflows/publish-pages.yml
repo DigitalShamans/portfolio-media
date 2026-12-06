@@ -47,6 +47,14 @@ jobs:
         uses: ./.github/actions/validate-portfolio
         with:
           keep-published-galleries: 'true'
+      - name: Verify the built gallery renderer
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+        run: |
+          export CHROMIUM_PATH="$(command -v google-chrome)"
+          test -x "$CHROMIUM_PATH"
+          npm install --prefix "$RUNNER_TEMP/gallery-playwright" --no-audit --no-fund --save-exact playwright@1.56.1
+          NODE_PATH="$RUNNER_TEMP/gallery-playwright/node_modules" node .github/scripts/attest-gallery-renderer.cjs _site
       - uses: actions/upload-pages-artifact@v4
 
   deploy:

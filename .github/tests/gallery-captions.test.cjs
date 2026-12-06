@@ -8,6 +8,7 @@ const code = fs.readFileSync(path.join(root, 'galleries/gallery-captions.js'), '
 
 function shot(href) {
   return { href, children: [], attrs: {},
+    closest() { return this.asset ?? null; },
     getAttribute(name) { return name === 'href' ? this.href : this.attrs[name]; },
     setAttribute(name, value) { this.attrs[name] = value; },
     removeAttribute(name) { delete this.attrs[name]; },
@@ -121,6 +122,21 @@ test('a gallery without an authored caption renders the saved artwork caption', 
   await new Promise(setImmediate);
   assert.equal(image.children[0].textContent, 'Saved caption');
 });
+test('only the bottom image in a joined stack keeps its caption', () => {
+  const top = shot('top.jpg');
+  const middle = shot('middle.jpg');
+  const bottom = shot('bottom.jpg');
+  const joined = { classList: { contains: name => name === 'shot--joined-above' } };
+  top.nextElementSibling = joined;
+  middle.asset = { nextElementSibling: joined };
+  const state = run([['top.jpg', 'Top'], ['middle.jpg', 'Middle'], ['bottom.jpg', 'Bottom']], [top, middle, bottom]);
+  assert.equal(top.children.length, 0);
+  assert.equal(middle.children.length, 0);
+  assert.equal(bottom.children[0].textContent, 'Bottom');
+  top.nextElementSibling = { classList: { contains: () => false } }; // an embed breaks the join
+  state.notify();
+  assert.equal(top.children[0].textContent, 'Top');
+});
 test('both portfolio variants render inert escaped caption metadata and dependencies', () => {
   const layout = fs.readFileSync(path.join(root, '_layouts/gallery.html'), 'utf8');
   assert.match(layout, /gallery_page = site\.pages/);
@@ -130,5 +146,5 @@ test('both portfolio variants render inert escaped caption metadata and dependen
   assert.match(layout, /caption\[0\] \| escape/);
   assert.match(layout, /caption\[1\] \| escape/);
   assert.match(layout, /'\/galleries\/gallery-captions\.css' \| relative_url }}\?v=1/);
-  assert.match(layout, /'\/galleries\/gallery-captions\.js' \| relative_url }}\?v=3/);
+  assert.match(layout, /'\/galleries\/gallery-captions\.js' \| relative_url }}\?v=4/);
 });
