@@ -32,6 +32,16 @@
   const input = { wheel: 0, smallPixelWheel: 0, touchStarts: 0, mousePresses: 0, penPresses: 0, scrollEvents: 0 };
   const pageId = performance.timeOrigin;
   const portfolios = { studio: 'Studio portfolio', personal: 'Personal portfolio' };
+  const knowledgeComponents = {
+    galleryCommentary: ['Gallery Commentary', 'gallery_commentary.json'],
+    pageCommentary: ['Page Commentary', 'page_commentary.json'],
+    personality: ['Personality & Tooltips', 'eve_personality.json']
+  };
+  const knowledgeHistory = diagnostics.knowledgeVersions?.components ?? {};
+  const knowledgeVersions = Object.fromEntries(Object.keys(knowledgeComponents).flatMap(key => {
+    const current = knowledgeHistory[key]?.at(-1);
+    return current ? [[key, { version: current.version, date: current.date, blob: current.blob }]] : [];
+  }));
   const evidenceSources = {
     record: 'Production records', visual: 'Visual analysis', manual: 'Manual catalogue edits', commentary: 'Authored EVE commentary',
   };
@@ -97,7 +107,7 @@
     return {
       id: pageId, path: location.pathname, section, environment: environment(), libraries: libraries(),
       loadingLibraries: loading.length ? loading : undefined,
-      features, tallies, motion, input, resume: section === 'resume' ? resumeCards() : undefined, test: lastTest, events
+      knowledgeVersions, features, tallies, motion, input, resume: section === 'resume' ? resumeCards() : undefined, test: lastTest, events
     };
   }
 
@@ -295,6 +305,34 @@
     dt.textContent = label;
     dd.textContent = String(value);
     list.append(dt, dd);
+  }
+
+  function renderKnowledgeVersions(body) {
+    for (const [key, [label, file]] of Object.entries(knowledgeComponents)) {
+      const current = knowledgeHistory[key]?.at(-1);
+      const item = document.createElement('details');
+      const heading = document.createElement('summary');
+      heading.textContent = current ? label + ' — v' + current.version : label + ' — unavailable';
+      item.append(heading);
+      if (current) {
+        const description = document.createElement('p');
+        description.textContent = current.date + ' · ' + current.summary;
+        item.append(description);
+      }
+      const history = document.createElement('a');
+      history.href = 'https://github.com/DigitalShamans/portfolio-media/commits/main/_data/' + file;
+      history.textContent = 'Source history';
+      history.target = '_blank';
+      history.rel = 'noopener noreferrer';
+      item.append(history);
+      body.append(item);
+    }
+    const changelog = document.createElement('a');
+    changelog.href = 'https://github.com/DigitalShamans/portfolio-media/blob/main/EVE_CHANGELOG.md';
+    changelog.textContent = 'Full knowledge changelog';
+    changelog.target = '_blank';
+    changelog.rel = 'noopener noreferrer';
+    body.append(changelog);
   }
 
   function renderBars(body, rows, total, format = ratio) {
@@ -729,6 +767,7 @@
       '<div class="portfolio-diagnostics__portfolios" role="group" aria-label="Portfolio coverage">' +
       '<button type="button" data-eve-voice="studio" aria-pressed="false">Studio portfolio</button>' +
       '<button type="button" data-eve-voice="personal" aria-pressed="false">Personal portfolio</button></div>' +
+      '<h4>Knowledge Versions</h4><p>Content versions in this page build.</p><div data-eve-knowledge-versions></div>' +
       '<div data-eve-results></div><h4>Knowledge coverage</h4>' +
       '<p data-eve-status role="status">Not measured.</p><div class="portfolio-diagnostics__actions">' +
       '<button type="button" data-eve-run disabled>Run full validation</button></div>' +
@@ -739,6 +778,7 @@
     summary = panel.querySelector('summary');
     website = panel.querySelector('[data-website-diagnostics]');
     eve = panel.querySelector('[data-eve-diagnostics]');
+    renderKnowledgeVersions(eve.querySelector('[data-eve-knowledge-versions]'));
     results = panel.querySelector('[data-website-diagnostics] dl');
     status = panel.querySelector('.portfolio-diagnostics__status');
     actions = panel.querySelector('[data-record]').parentElement;

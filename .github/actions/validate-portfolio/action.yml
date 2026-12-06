@@ -14,6 +14,9 @@ runs:
       if: inputs.keep-published-galleries == 'true'
       shell: bash
       run: node .github/scripts/validate-public-galleries.cjs --keep-published-galleries
+    - name: Validate EVE knowledge revisions
+      shell: bash
+      run: python3 .github/scripts/eve-knowledge-versions.py
     - name: Check source, regressions and gallery manifests
       shell: bash
       run: python3 .github/scripts/check-portfolio.py

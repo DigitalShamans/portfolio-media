@@ -14,6 +14,7 @@
   {% endif %}
   <div class="gallery-commentary-layer">
   <aside class="gallery-commentary" aria-label="Behind the Work" hidden
+    data-eve-personality="{{ site.data.eve_personality | jsonify | escape }}"
     data-commentary="{{ include.data | jsonify | escape }}" data-voice="{{ include.voice | escape }}"
     {% if show_dialogue %}data-dialogue{% endif %}
     {% if include.gallery_title %}data-gallery-title="{{ include.gallery_title | escape }}" data-gallery-description="{{ include.gallery_description | escape }}"{% endif %}
@@ -23,7 +24,7 @@
       <button class="gallery-commentary__trigger" type="button" aria-controls="gallery-commentary-panel"
         aria-expanded="false" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown">
         {% include gallery-commentary-robot.html %}
-        <span class="gallery-commentary__launcher-text">I'm here if you need me.</span>
+        <span class="gallery-commentary__launcher-text">{{ site.data.eve_personality.collapsedText | escape }}</span>
       </button>
       <button class="gallery-commentary__close" data-commentary-dismiss type="button"
         aria-label="Dismiss Behind the Work" title="Hide for this visit"><span aria-hidden="true">×</span></button>

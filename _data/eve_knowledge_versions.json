@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "components": {
+    "galleryCommentary": [
+      {
+        "version": "0.01",
+        "date": "2026-12-06",
+        "blob": "4ae8a7fba751456b1f01cbde95ad980d08cc9387",
+        "summary": "Establish the versioning baseline for existing gallery and artwork commentary."
+      }
+    ],
+    "pageCommentary": [
+      {
+        "version": "0.01",
+        "date": "2026-12-06",
+        "blob": "5f2c374d24490d7c11ac1383c8a1c393edebc7ec",
+        "summary": "Establish the versioning baseline for existing page commentary."
+      }
+    ],
+    "personality": [
+      {
+        "version": "0.01",
+        "date": "2026-12-06",
+        "blob": "63e813b683564850dde6e66f76c3e234f0cf3b2f",
+        "summary": "Extract the existing rotating greetings and collapsed invitation without changing their wording or rotation."
+      }
+    ]
+  }
+}

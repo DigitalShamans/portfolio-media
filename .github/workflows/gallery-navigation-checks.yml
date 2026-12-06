@@ -17,5 +17,8 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
+          fetch-depth: 2
+      - name: Verify append-only EVE knowledge history
+        run: python3 .github/scripts/eve-knowledge-versions.py --base HEAD^1
       - name: Validate portfolio
         uses: ./.github/actions/validate-portfolio
