@@ -49,6 +49,12 @@ test('ordinary visits do not request diagnostics or install observers', () => {
   assert.deepEqual(current.listeners, {});
 });
 
+test('a bare diagnostics query enables opt-in diagnostics in the current tab', () => {
+  const current = visit('https://example.test/?diagnostics', 1);
+  assert.ok(current.window.PortfolioDiagnostics);
+  assert.ok(visit('https://example.test/galleries/example/', 2, current.stored).window.PortfolioDiagnostics);
+});
+
 test('diagnostics carry early failures and the actual transition engine across gallery pages', () => {
   const first = visit('https://example.test/galleries/hb-egypt/?diagnostics=1&privateQuery=omit', 1);
   const diagnostic = first.window.PortfolioDiagnostics;
@@ -151,7 +157,7 @@ test('EVE coverage snapshots appear in the existing diagnostic report without ex
 test('website and EVE diagnostics have independent, initially collapsed sections and shared report controls', () => {
   const markup = core.slice(core.indexOf("panel.innerHTML ="), core.indexOf("summary = panel.querySelector('summary')"));
   const website = markup.match(/<details class="portfolio-diagnostics__website" data-website-diagnostics><summary>Website diagnostics<\/summary>([\s\S]*?)<\/details>/);
-  const eve = markup.match(/<details class="portfolio-diagnostics__eve" data-eve-diagnostics><summary>EVE — Knowledge Coverage<\/summary>([\s\S]*?)<\/details>/);
+  const eve = markup.match(/<details class="portfolio-diagnostics__eve" data-eve-diagnostics><summary>EVE diagnostics<\/summary>([\s\S]*?)<\/details>/);
   assert.ok(website, 'website diagnostics are independently collapsible and initially closed');
   assert.ok(eve, 'EVE diagnostics remain independently collapsible and initially closed');
   for (const selector of ['data-environment', 'data-libraries', '<dl>', 'data-record']) {
@@ -292,4 +298,38 @@ test('EVE scoring evidence persists across navigation for both portfolio voices'
     const saved = next.window.PortfolioDiagnostics.report().pages[0].features['eve-result'].details;
     assert.deepEqual(JSON.parse(JSON.stringify(saved)), details);
   }
+});
+
+test('a recent miss supersedes the result on a restored page and older reports remain readable', () => {
+  const source = core.slice(core.indexOf('  function latestMeasurement('), core.indexOf('  function renderEve('));
+  const feature = 'eve-result';
+  const result = { details: { voice: 'studio', score: 29, method: 'Direct match' } };
+  const miss = { recordedAt: 27, details: { voice: 'studio', method: 'No result' } };
+  const otherVoice = { recordedAt: 28, details: { voice: 'personal', score: 30 } };
+  const restored = {
+    eveVoice: 'studio', features: { [feature]: result }, pageId: 1,
+    priorPages: [{ id: 2, features: { [feature]: miss } }, { id: 3, features: { [feature]: otherVoice } }],
+  };
+  vm.runInNewContext(source, restored);
+  assert.equal(restored.latestMeasurement(feature), miss);
+  restored.priorPages = [{ id: 2, features: { [feature]: result } }];
+  restored.features = {};
+  assert.equal(restored.latestMeasurement(feature), result);
+});
+
+test('a report written before point tracing still explains the recorded matching fields', () => {
+  const source = core.slice(core.indexOf('  function renderLastResult('), core.indexOf('  function renderCoverage('));
+  const container = () => ({
+    textContent: '', children: [], append(...items) { this.children.push(...items); },
+  });
+  const body = container();
+  const context = {
+    body, document: { createElement: container }, identifyMatch: match => match.title,
+    sourceName: origin => origin === 'commentary' ? 'Authored EVE commentary' : undefined,
+    legacy: { title: 'Vault', method: 'Direct match', sources: [['Dialogue question', 'commentary']] },
+  };
+  vm.runInNewContext(source + '\nrenderLastResult(body, legacy);', context);
+  assert.equal(body.children[1].textContent, 'Vault · Direct match');
+  assert.equal(body.children[2].textContent, 'Matching fields (legacy report)');
+  assert.equal(body.children[3].children[0].textContent, 'Dialogue question — Authored EVE commentary');
 });

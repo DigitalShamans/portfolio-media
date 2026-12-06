@@ -423,6 +423,7 @@ test('exclusions require a documented alternative on the same facet and reject a
 test('GO opens a curated gallery for a miss and preserves searches with supporting evidence', async () => {
   for (const prefix of ['', '/artur']) {
     const navigation = [];
+    const diagnostics = [];
     const recordedDestinations = [];
     const samePageJumps = [];
     const shown = [];
@@ -448,6 +449,8 @@ test('GO opens a curated gallery for a miss and preserves searches with supporti
       commentaryScript.slice(commentaryScript.indexOf("    searchForm.addEventListener('submit'"), commentaryScript.indexOf("    searchInput.addEventListener('input'")),
     ].join('\n'), {
       searchInput, searchStatus, searchRequest: 0, filters: undefined, URL, URLSearchParams, isCurrent: () => false, protectedAccess: undefined,
+      window: { PortfolioDiagnostics: { state(_feature, _mode, _reason, details) { diagnostics.push(details); } } },
+      voice: prefix ? 'personal' : 'studio',
       location, staticPage: true, topLeft, captureHistorySource: () => source, dockPosition: () => topLeft,
       flyDockTo: destination => { assert.equal(destination, topLeft); flights++; return flight; },
       pushHistoryLocation: (href, destination, originState) => samePageJumps.push({ href, destination, originState }),
@@ -470,6 +473,9 @@ test('GO opens a curated gallery for a miss and preserves searches with supporti
     await fallback;
     assert.equal(navigation[0].pathname, `${prefix}/galleries/unity-work/`);
     assert.equal(navigation[0].hash, '#show-work=1');
+    assert.equal(diagnostics.at(-1).method, 'Gallery fallback');
+    assert.equal(diagnostics.at(-1).score, undefined);
+    assert.equal(diagnostics.at(-1).contributions, undefined);
     assert.deepEqual(recordedDestinations, [navigation[0].href]);
     await go('Show me VR work without Unity or Asura');
     assert.match(searchStatus.textContent, /state each exclusion separately/);
@@ -483,6 +489,11 @@ test('GO opens a curated gallery for a miss and preserves searches with supporti
     assert.equal(selection.get('query'), valid);
     assert.equal(selection.get('evidence'), 'Engine');
     assert.equal(selection.has('spelling'), false);
+    assert.ok(diagnostics.at(-1).score > 0);
+    await go('Show me VR work without Unity or Asura');
+    assert.equal(diagnostics.at(-1).method, 'No result');
+    assert.equal(diagnostics.at(-1).score, undefined);
+    assert.equal(diagnostics.at(-1).competitors, undefined);
 
     const typo = 'Show me dangoen without Unity';
     await go(typo);
@@ -499,6 +510,9 @@ test('GO opens a curated gallery for a miss and preserves searches with supporti
     assert.equal(subject.get('subject'), '1');
     assert.equal(subject.get('evidence'), 'Engine');
 
+    await go('A hallawy without Unity');
+    assert.equal(diagnostics.at(-1).method, 'Spelling correction and subject recognition');
+
     location.href = `${origin}${gallery.url}`;
     const samePage = Promise.withResolvers();
     flight = samePage.promise;
@@ -507,13 +521,13 @@ test('GO opens a curated gallery for a miss and preserves searches with supporti
     assert.equal(samePageJumps.length, 0);
     samePage.resolve(true);
     await artworkJump;
-    assert.equal(flights, 5);
+    assert.equal(flights, 6);
     assert.deepEqual(shown, [artworkId]);
     assert.equal(samePageJumps[0].destination.dockPosition, topLeft);
     assert.equal(samePageJumps[0].originState, source);
     flight = Promise.resolve(false);
     await go('Vault Study');
-    assert.equal(navigation.length, 4);
+    assert.equal(navigation.length, 5);
     assert.equal(samePageJumps.length, 1);
     assert.equal(searchStatus.textContent, '');
   }
@@ -1154,4 +1168,84 @@ test('EVE evidence separates bonuses, eligibility and duplicate competing entrie
   assert.ok(technical.sources.some(([label]) => label.startsWith('Required metadata')));
   assert.ok(technical.contributions.every(item => !item.label.startsWith('Required metadata')));
   assert.equal(technical.contributions.reduce((sum, item) => sum + item.points, 0), technical.score);
+});
+
+test('EVE records the actual points and provenance for every scoring branch', () => {
+  const findTopic = initializeSearch();
+  const gallery = {
+    title: 'Stone Vault', url: '/galleries/vault/',
+    context: { note: 'Corridor', questions: [{ question: 'Baked lighting?', answer: 'Lanterns' }] },
+    description: 'Masonry',
+    metadataFields: [{ label: 'Engine', value: 'Unity' }, { label: 'Work platforms', value: 'PICO 4' }],
+    evidenceOrigins: { Engine: 'record', Platforms: 'record' },
+    authoredGalleryEvidence: ['We built this environment for standalone VR on PICO 4.'],
+  };
+  const cases = [
+    ['Stone Vault', 39, [['Current page bonus', 1], ['Page or gallery title / alias', 18], ['Exact title bonus', 20]]],
+    ['Baked lighting', 25, [['Current page bonus', 1], ['Dialogue question', 12, 'commentary'], ['Exact dialogue question bonus', 12]]],
+    ['Baked lanterns vault Unity', 26, [['Current page bonus', 1], ['Dialogue question', 6, 'commentary'],
+      ['Dialogue answer', 2, 'commentary'], ['Page or gallery title / alias', 9], ['Gallery metadata · Engine', 8, 'record']]],
+    ['Corridor masonry', 5, [['Current page bonus', 1], ['Page or gallery commentary', 2, 'commentary'],
+      ['Page or gallery description', 2]]],
+    ['Hallway', 3, [['Current page bonus', 1], ['Page or gallery commentary', 2, 'commentary']]],
+    ['Standalone VR', 9, [['Current page bonus', 1], ['Standalone VR platform evidence', 8, 'record']]],
+  ];
+  for (const [query, score, expected] of cases) {
+    const result = findTopic(query, [gallery], () => true, true);
+    assert.equal(result.score, score, query);
+    assert.equal(result.contributions.reduce((sum, item) => sum + item.points, 0), score);
+    assert.deepEqual(Array.from(result.contributions, ({ label, points, origin, kind }) => {
+      assert.equal(kind, label.endsWith(' bonus') ? 'bonus' : undefined);
+      return origin ? [label, points, origin] : [label, points];
+    }), expected);
+  }
+  assert.equal(findTopic('Hallway', [gallery], () => true, true).recognizedSubject, true);
+});
+
+test('EVE ranks distinct eligible artworks on the successful spelling pass', () => {
+  const findTopic = initializeSearch();
+  const item = (title, reference, galleryTitle, engine) => ({
+    title, reference, galleryTitle, url: `/galleries/${galleryTitle}/`,
+    catalogueArtwork: true, context: { note: 'Sandstone', questions: [] },
+    metadataFields: [{ label: 'Engine', value: engine }, { label: 'Tags', value: 'Dungeon' }],
+  });
+  const winner = item('Dungeon', 'one', 'A', 'Asura');
+  const duplicate = item('Dungeon', 'one', 'B', 'Asura');
+  const tied = item('Dungeon', 'two', 'C', 'Asura');
+  const excluded = item('Dungeon', 'three', 'D', 'Unity');
+  const secondary = item('Cellar', 'four', 'E', 'Asura');
+  const alternative = { ...item('Dangan', 'five', 'F', 'Asura'), metadataFields: [{ label: 'Engine', value: 'Asura' }] };
+  const entries = [winner, duplicate, tied, excluded, secondary, alternative];
+  const query = 'Dangeon Asura without Unity';
+  const result = findTopic(query, entries, () => false, true);
+  assert.equal(result.entry, findTopic(query, entries, () => false).entry);
+  assert.equal(result.entry, winner);
+  assert.equal(result.corrections.get('dangeon'), 'dungeon');
+  assert.deepEqual(Array.from(result.competitors, item => [item.reference, item.galleryTitle, item.score]),
+    [['two', 'C', 17], ['four', 'E', 16]]);
+  assert.deepEqual(Array.from(result.checks, item => [item.kind, item.field, item.terms.join(' ')]),
+    [['required', 'Engine', 'asura'], ['excluded', 'Engine', 'unity']]);
+});
+
+test('a protected match can be shown without putting its title, artwork or scores in diagnostics', async () => {
+  const start = commentaryScript.indexOf("    searchForm.addEventListener('submit'");
+  const end = commentaryScript.indexOf("    searchInput.addEventListener('input'");
+  const url = '/galleries/restricted-fixture/';
+  const entry = { title: 'Private fixture title', reference: 'private-fixture-artwork', url };
+  const publicMatch = { title: 'Public fixture', score: 9 };
+  const match = { entry, score: 29, contributions: [{ label: 'Artwork title', points: 29 }], competitors: [publicMatch] };
+  const report = [];
+  let submit, shown;
+  runInNewContext(commentaryScript.slice(start, end), {
+    searchForm: { addEventListener(_type, callback) { submit = callback; } },
+    searchInput: { value: 'sample' }, searchStatus: {}, searchRequest: 0, voice: 'studio',
+    window: { PortfolioDiagnostics: { state(_feature, _mode, _reason, details) { report.push(details); } } },
+    loadSearchIndex: async () => [], parseSearchQuery: () => ({}), findTopic: () => match, isCurrent: () => true,
+    protectedAccess: { isActive: () => true }, metadata: undefined, filters: undefined, location: { pathname: url },
+    showMatch: result => { shown = result; },
+  });
+  await submit({ preventDefault() {} });
+  assert.equal(shown, match);
+  assert.deepEqual(JSON.parse(JSON.stringify(report.at(-1))),
+    { voice: 'studio', method: 'Protected match — evidence not persisted' });
 });
