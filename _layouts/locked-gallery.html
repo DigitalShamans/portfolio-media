@@ -25,7 +25,7 @@
   {% include site-favicon.html %}
   <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}?v=15">
   <link rel="stylesheet" href="../gallery.css?v=59">
-  <link rel="stylesheet" href="{{ '/assets/gallery-commentary.css' | relative_url }}?v=32">
+  <link rel="stylesheet" href="{{ '/assets/gallery-commentary.css' | relative_url }}?v=33">
   <link rel="stylesheet" href="{{ '/galleries/gallery-captions.css' | relative_url }}?v=1">
   <link rel="expect" href="#gallery-edge-ready" blocking="render">
   <style>
@@ -281,7 +281,7 @@
           document.dispatchEvent(new Event('gallery-unlocked'));
           return Promise.all([
             loadScript("{{ '/galleries/gallery-captions.js' | relative_url }}?v=4"),
-            loadScript("{{ '/assets/gallery-commentary.js' | relative_url }}?v=66"),
+            loadScript("{{ '/assets/gallery-commentary.js' | relative_url }}?v=67"),
           ]);
         }).catch(() => {});
       } catch {

@@ -50,7 +50,7 @@
     }
   });
   const { place: placeDock, placeAt: placeDockAt, flyTo: flyDockTo, crossGallery, followArtwork, getPosition: dockPosition,
-    flyUnderLogo, snapshotFlight: snapshotDockFlight, resumeFlight: resumeDockFlight,
+    flyBetweenDockAndLogo, snapshotFlight: snapshotDockFlight, resumeFlight: resumeDockFlight,
     manualPlacement: manualDockPlacement } = enableDockMovement();
 
   const notesById = new Map();
@@ -303,7 +303,7 @@
       return dock.animate && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     }
 
-    function flyTo(destination) {
+    function flyTo(destination, direction = 'normal') {
       const from = dock.getBoundingClientRect();
       placeAt(destination);
       const to = dock.getBoundingClientRect();
@@ -312,10 +312,10 @@
       if (distance < 1 || !bounds.width || !bounds.height || !canFly()) return true;
 
       // Move the layout to the destination first, then animate the visual offset in viewport pixels.
-      return playFlight(flightPath(from, to, bounds, distance));
+      return playFlight({ ...flightPath(from, to, bounds, distance), direction });
     }
 
-    async function flyUnderLogo() {
+    async function flyBetweenDockAndLogo(direction) {
       const robot = trigger.querySelector('.gallery-commentary__robot');
       if (!logoRestore || !robot || !canFly()) return;
       const { left, top, width, height } = viewportBounds();
@@ -331,7 +331,7 @@
         return await flyTo({
           x: (from.left + x - icon.left - icon.width / 2 - left) / width,
           y: (from.top + y - icon.top - icon.height / 2 - top) / height,
-        });
+        }, direction);
       } finally {
         position = previousPosition;
         watchArtwork(previousAnchor);
@@ -513,10 +513,10 @@
       });
     }
 
-    async function playFlight({ keyframes, duration, elapsed = 0 }) {
-      const animation = dock.animate(keyframes, { duration, easing: 'ease-in-out' });
+    async function playFlight({ keyframes, duration, elapsed = 0, direction = 'normal' }) {
+      const animation = dock.animate(keyframes, { duration, easing: 'ease-in-out', direction });
       if (elapsed) animation.currentTime = elapsed;
-      flight = { animation, keyframes, duration };
+      flight = { animation, keyframes, duration, direction };
       updateFlightAppearance();
       try {
         await animation.finished;
@@ -533,9 +533,9 @@
 
     function snapshotFlight() {
       if (flight?.animation.playState !== 'running') return;
-      const { animation, keyframes, duration } = flight;
+      const { animation, keyframes, duration, direction } = flight;
       const elapsed = animation.currentTime ?? 0;
-      if (elapsed < duration) return { keyframes, duration, elapsed };
+      if (elapsed < duration) return { keyframes, duration, elapsed, direction };
     }
 
     function resumeFlight(snapshot) {
@@ -750,7 +750,7 @@
       clearTimeout(gesture?.greetingTimer);
       stopGlide();
       finishGalleryFlight(false);
-      if (dock.dataset.dismissing !== undefined) flight?.animation.cancel();
+      if (dock.dataset.logoFlight !== undefined) flight?.animation.cancel();
     });
     window.addEventListener('pageshow', event => { if (event.persisted) restorePosition(); });
     viewport?.addEventListener('resize', place);
@@ -767,7 +767,7 @@
         flightPosition = position;
       });
     }
-    return { place, placeAt, flyTo, flyUnderLogo, crossGallery, followArtwork, snapshotFlight, resumeFlight, manualPlacement,
+    return { place, placeAt, flyTo, flyBetweenDockAndLogo, crossGallery, followArtwork, snapshotFlight, resumeFlight, manualPlacement,
       getPosition: () => (galleryAnchor ? place() : position) ?? null };
   }
 
@@ -2290,8 +2290,40 @@
       rememberDismissal(false);
       openCurrent();
     }
+
+    async function reopenFromLogo() {
+      if (mode !== 'dismissed' || dock.hasAttribute('data-logo-flight')) return;
+      rememberDismissal(false);
+      dock.dataset.logoFlight = '';
+      dock.hidden = false;
+      logoRestore.hidden = true;
+      if (restore) restore.hidden = true;
+      placeDock();
+      const landing = dock.getBoundingClientRect();
+      let landed;
+      try {
+        landed = await flyBetweenDockAndLogo('reverse');
+      } finally {
+        delete dock.dataset.logoFlight;
+        if (mode === 'dismissed') openCurrent();
+      }
+      if (!landed || panel.hidden) return;
+
+      // The bottom-docked panel grows upward when it opens. Start its reveal at the landing point.
+      const opened = dock.getBoundingClientRect();
+      const dx = landing.left - opened.left;
+      const dy = landing.top - opened.top;
+      if (Math.hypot(dx, dy) <= 6) return;
+      const reveal = panel.getAnimations().find(animation => animation.animationName === 'gallery-commentary-in');
+      const scale = opened.width / dock.offsetWidth;
+      reveal?.effect.setKeyframes([
+        { opacity: 0, transform: `translate(${dx / scale}px, ${dy / scale}px)` },
+        { opacity: 1, transform: 'none' },
+      ]);
+    }
+
     restore?.addEventListener('click', reopen);
-    logoRestore?.addEventListener('click', reopen);
+    logoRestore?.addEventListener('click', reopenFromLogo);
     explore.addEventListener('click', () => openCurrent());
     searchBack.addEventListener('click', () => openCurrent());
     if (dialogueEnabled) {
@@ -2323,18 +2355,18 @@
     });
     (panelToggle ?? panel.querySelector('.gallery-commentary__close'))?.addEventListener('click', collapse);
     async function dismiss() {
-      if (dock.hasAttribute('data-dismissing')) return;
+      if (dock.hasAttribute('data-logo-flight')) return;
       const focusTarget = items[currentImage()]?.link ?? restore;
       rememberVisit();
       rememberDismissal(true);
       hideGreeting();
-      dock.dataset.dismissing = '';
+      dock.dataset.logoFlight = '';
       let landed;
       try {
-        landed = await flyUnderLogo();
+        landed = await flyBetweenDockAndLogo();
       } finally {
         setMode('dismissed');
-        delete dock.dataset.dismissing;
+        delete dock.dataset.logoFlight;
         if (dock.contains(document.activeElement) || document.activeElement === document.body) {
           (landed ? logoRestore : focusTarget)?.focus({ preventScroll: true });
         }
