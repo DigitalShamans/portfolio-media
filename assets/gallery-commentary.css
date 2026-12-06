@@ -376,11 +376,13 @@ body:has(dialog[open]) .gallery-commentary {
   border-radius: .5rem .5rem 0 0;
 }
 
-@media (forced-colors: none) {
-  .gallery-commentary[data-robot-tab] .gallery-commentary__toggle:focus-visible { outline: none; }
-  .gallery-commentary[data-robot-tab] .gallery-commentary__toggle:focus-visible .gallery-commentary__robot {
-    filter: brightness(1.4);
-  }
+.gallery-commentary[data-robot-tab] .gallery-commentary__toggle:focus-visible { outline-color: transparent; }
+.gallery-commentary[data-robot-tab] .gallery-commentary__toggle:focus-visible .gallery-commentary__robot {
+  filter: brightness(1.4);
+}
+
+@media (forced-colors: active) {
+  .gallery-commentary[data-robot-tab] .gallery-commentary__toggle:focus-visible { outline-color: ButtonText; }
 }
 
 .gallery-commentary[data-robot-tab] .gallery-commentary__title { display: none; }
