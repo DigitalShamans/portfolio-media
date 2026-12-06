@@ -2224,6 +2224,11 @@
         }
       }
       const result = findTopic(conditions, candidates, isCurrent, Boolean(diagnostics));
+      if (protectedAccess && result?.entry.url === location.pathname) {
+        diagnostics?.state('eve-result', 'Last search result', undefined, { voice, method: 'Protected match — evidence not persisted' });
+        if (protectedAccess.isActive()) showMatch(result, query, true);
+        return;
+      }
       const fallback = result ? undefined : chooseFallbackGallery(topics, fallbackGalleries, location.pathname) ??
         (filters?.active ? topics.find(topic => topic.manifest && topic.url !== location.pathname) ??
           topics.find(topic => topic.manifest) : undefined);
@@ -2232,12 +2237,8 @@
         method: !result ? fallback ? 'Gallery fallback' : 'No result' :
           result.corrections?.size ? 'Spelling correction' : result.recognizedSubject ? 'Subject recognition' : 'Direct match',
         corrections: result?.corrections && [...result.corrections.values()], sources: result?.sources,
-        score: result?.score, contributions: result?.contributions, competitors: result?.competitors,
+        score: result?.score, contributions: result?.contributions, competitors: protectedAccess ? undefined : result?.competitors,
       });
-      if (protectedAccess && result?.entry.url === location.pathname) {
-        if (protectedAccess.isActive()) showMatch(result, query, true);
-        return;
-      }
       if (!result && !fallback) {
         searchStatus.textContent = filters?.active ? 'Try another search or show all work.' :
           'Could not load gallery suggestions. Try again.';
