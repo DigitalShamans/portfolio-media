@@ -116,9 +116,9 @@ body:has(dialog[open]) .gallery-commentary {
   display: none;
 }
 
-.gallery-commentary[data-dismissing] { pointer-events: none; }
-.gallery-commentary[data-dismissing] .gallery-commentary__launcher { visibility: hidden; }
-.gallery-commentary[data-dismissing] .gallery-commentary__launcher .gallery-commentary__robot { visibility: visible; }
+.gallery-commentary[data-logo-flight] { pointer-events: none; }
+.gallery-commentary[data-logo-flight] .gallery-commentary__launcher { visibility: hidden; }
+.gallery-commentary[data-logo-flight] .gallery-commentary__launcher .gallery-commentary__robot { visibility: visible; }
 
 .gallery-commentary-logo-restore {
   --commentary-robot-width: 20px;
