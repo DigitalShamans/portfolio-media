@@ -225,9 +225,8 @@
       "modifiedAt": "2026-12-02T15:10:32Z"
     },
     "themes": {
-      "source": "visual",
-      "modifiedAt": "2026-12-02T15:10:32Z",
-      "reference": "/galleries/carve-snowboarding-vr-concept-art-design/"
+      "source": "manual",
+      "modifiedAt": "2026-12-06T22:25:54.0008083+00:00"
     },
     "artStyle": {
       "source": "visual",
@@ -235,9 +234,8 @@
       "reference": "/galleries/carve-snowboarding-vr-concept-art-design/"
     },
     "tags": {
-      "source": "visual",
-      "modifiedAt": "2026-12-02T15:10:32Z",
-      "reference": "/galleries/carve-snowboarding-vr-concept-art-design/"
+      "source": "manual",
+      "modifiedAt": "2026-12-06T22:25:54.0008083+00:00"
     },
     "developer": {
       "source": "record",
@@ -255,24 +253,34 @@
       "reference": "/galleries/carve-snowboarding-vr-concept-art-design/"
     },
     "services": {
-      "source": "record",
-      "modifiedAt": "2026-12-02T15:10:32Z",
-      "reference": "/galleries/carve-snowboarding-vr-concept-art-design/"
+      "source": "manual",
+      "modifiedAt": "2026-12-06T22:25:54.0008083+00:00"
     },
     "contributors": {
       "source": "record",
       "modifiedAt": "2026-12-02T15:10:32Z",
       "reference": "/galleries/carve-snowboarding-vr-concept-art-design/"
+    },
+    "client": {
+      "source": "manual",
+      "modifiedAt": "2026-12-06T22:25:54.0008083+00:00"
+    },
+    "productionPeriod": {
+      "source": "manual",
+      "modifiedAt": "2026-12-06T22:25:54.0008083+00:00"
     }
   },
   "description": "Concept Design of the Cabin (central game hub) and 6 snowboarding slopes along with game assets, designed for Oculus VR snowboarding game titled Carve Snowboarding. Released in May 2021, powered by Unreal 4.\n\nShelly Menville - leading concept artist ( https://www.artstation.com/corbaac )\nArtur Perzyna - art director (https://www.artstation.com/cg3d)\nDigital Shamans - game art outsourcing studio\nChuhai Labs - Game Developer\nOculus - Publisher",
   "themes": [
     "Winter",
-    "Mountain Landscapes"
+    "Mountain Landscapes",
+    "Cozy Winter House",
+    "Outdoor",
+    "Slopes"
   ],
   "artStyle": "Stylised",
   "tags": [
-    "Timber Cabin",
+    "Cabin",
     "Ice Caves",
     "Route Studies"
   ],
@@ -284,7 +292,10 @@
     "Oculus VR"
   ],
   "services": [
-    "Concept Art"
+    "Concept Design",
+    "Art Direction",
+    "Technical Meshes",
+    "Environment Art"
   ],
   "contributors": [
     {
@@ -307,5 +318,7 @@
       "modifiedAt": "2026-12-02T15:10:32Z",
       "reference": "/galleries/carve-snowboarding-vr-concept-art-design/"
     }
-  }
+  },
+  "client": "Vitei Backroom",
+  "productionPeriod": "2020"
 }
