@@ -63,6 +63,7 @@
   }
 
   const visitKey = 'gallery-commentary:' + voice;
+  const dismissalKey = 'gallery-commentary:dismissed';
   const arrivalKey = 'gallery-commentary:pending-arrival';
   const arrivalFlightKey = arrivalKey + ':flight';
   let mode = 'collapsed';
@@ -846,6 +847,18 @@
     } catch { /* The current page still keeps the visitor's choice. */ }
   }
 
+  function isDismissed() {
+    try { return sessionStorage.getItem(dismissalKey) === '1'; }
+    catch { return mode === 'dismissed'; }
+  }
+
+  function rememberDismissal(dismissed) {
+    try {
+      if (dismissed) sessionStorage.setItem(dismissalKey, '1');
+      else sessionStorage.removeItem(dismissalKey);
+    } catch { /* The current page still keeps the visitor's choice. */ }
+  }
+
   function historyLocation() {
     const entry = history.state?.portfolioAssistant;
     return entry?.href === location.href ? entry : undefined;
@@ -933,9 +946,11 @@
   function updatePanelHeader() {
     const openingTitle = mode === 'opening' && !hasGreeted() ? panelTitle.dataset.openingTitle : undefined;
     const robotTab = !panel.hidden && activeProject === project && !openingTitle;
+    const title = activeProject === about ? 'EVE' : 'Behind the Work';
     dock.toggleAttribute('data-robot-tab', robotTab);
-    panelTitle.textContent = openingTitle ?? 'Behind the Work';
-    if (robotTab) panelToggle.setAttribute('aria-label', 'Collapse Behind the Work');
+    panelTitle.textContent = openingTitle ?? title;
+    panel.setAttribute('aria-label', title);
+    if (robotTab) panelToggle.setAttribute('aria-label', 'Collapse ' + title);
     else panelToggle.removeAttribute('aria-label');
   }
 
@@ -1983,6 +1998,10 @@
       const selection = new URLSearchParams(location.hash.slice(1));
       if (selection.get('show-work') !== '1') return false;
       const reference = selection.get('artwork');
+      if (mode === 'dismissed') {
+        if (jump) revealMatch({ reference }, scrollTop);
+        return true;
+      }
       const artwork = localArtworks.find(item => item.reference === reference);
       const fallback = artwork ? { ...artwork, parent: project } : {
         title: project.label ?? galleryTitle,
@@ -2117,7 +2136,10 @@
     });
 
     trigger.addEventListener('click', () => openCurrent());
-    restore?.addEventListener('click', () => openCurrent());
+    restore?.addEventListener('click', () => {
+      rememberDismissal(false);
+      openCurrent();
+    });
     explore.addEventListener('click', () => openCurrent());
     searchBack.addEventListener('click', () => openCurrent());
     if (dialogueEnabled) {
@@ -2151,6 +2173,7 @@
     function dismiss() {
       const focusTarget = items[currentImage()]?.link ?? restore;
       rememberVisit();
+      rememberDismissal(true);
       setMode('dismissed');
       focusTarget?.focus({ preventScroll: true });
     }
@@ -2170,7 +2193,8 @@
     function restoreHistoryLocation() {
       const entry = historyLocation();
       updateLocationBack();
-      if (!entry || mode === 'dismissed') return false;
+      if (!entry) return false;
+      if (mode === 'dismissed') return openMatchFromUrl(true, entry.top);
       searchRequest++;
       const position = historyDockPosition(entry);
       if (position !== undefined) placeDockAt(position);
@@ -2201,6 +2225,11 @@
     window.addEventListener('pageshow', event => {
       if (!event.persisted) return;
       lastCrossingArtwork = undefined;
+      if (isDismissed()) {
+        setMode('dismissed');
+        restoreHistoryLocation();
+        return;
+      }
       if (mode === 'dismissed') setMode('collapsed');
       if (!restoreHistoryLocation() && !openMatchFromUrl(false)) setMode('collapsed');
     });
@@ -2208,7 +2237,7 @@
     window.addEventListener('hashchange', () => {
       updateLocationBack();
       if (historyLocation()) return;
-      if (mode !== 'dismissed' && openMatchFromUrl()) return;
+      if (openMatchFromUrl()) return;
       if (location.hash === '#about-us') selectSection('about');
       else if (['', '#portfolio', '#recent-work'].includes(location.hash)) selectSection('portfolio');
     });
@@ -2222,7 +2251,10 @@
       placeDockAt(arrivalPosition);
     }
     const state = visitState();
-    if (!(navigationType === 'back_forward' && restoreHistoryLocation()) && !openMatchFromUrl()) {
+    if (isDismissed()) {
+      setMode('dismissed');
+      openMatchFromUrl(true, historyLocation()?.top);
+    } else if (!(navigationType === 'back_forward' && restoreHistoryLocation()) && !openMatchFromUrl()) {
       if (reload || (navigationType !== 'back_forward' && (!sameSite || !state))) {
         if (staticPage) openCurrent(activeProject, false);
         else {

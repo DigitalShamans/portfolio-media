@@ -273,7 +273,7 @@
         await loadScript('../gallery-data.js?v=5');
         await loadScript('../gallery-viewer.js?v={{ gallery_viewer_version }}');
         void loadScript("{{ '/assets/portfolio-metadata.js' | relative_url }}?v=8")
-          .then(() => loadScript("{{ '/assets/gallery-commentary.js' | relative_url }}?v=58")).catch(() => {});
+          .then(() => loadScript("{{ '/assets/gallery-commentary.js' | relative_url }}?v=59")).catch(() => {});
       } catch {
         document.querySelector('#gallery-status').textContent =
           'The gallery could not be loaded. Please reload to try again.';
