@@ -344,8 +344,7 @@
       return dock.animate && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     }
 
-    function flyTo(destination, direction = 'normal', path = flightPath) {
-      const from = dock.getBoundingClientRect();
+    function flyTo(destination, direction = 'normal', path = flightPath, from = dock.getBoundingClientRect()) {
       placeAt(destination);
       const to = dock.getBoundingClientRect();
       const bounds = viewportBounds();
@@ -356,8 +355,13 @@
       return playFlight({ ...path(from, to, bounds, distance), direction });
     }
 
-    function flyToAbout(section) {
+    function flyToAbout(section, scrollTop = window.scrollY ?? 0, from) {
       const heading = section.querySelector('#about-title').getBoundingClientRect();
+      // Aim where the heading will be after scrolling and its entrance reveal.
+      const content = section.querySelector('.about-content');
+      const transform = content && window.getComputedStyle(content).transform;
+      const revealOffset = transform && transform !== 'none' ? new DOMMatrixReadOnly(transform).m42 : 0;
+      const headingTop = heading.top - revealOffset + (window.scrollY ?? 0) - scrollTop;
       const { left, top, width, height } = viewportBounds();
       const scale = dock.getBoundingClientRect().width / dock.offsetWidth;
       const panelWidth = Number.parseFloat(window.getComputedStyle(panel).inlineSize) * scale;
@@ -365,8 +369,8 @@
       const sectionLeft = section.getBoundingClientRect().left;
       const beside = gutter >= left + margin;
       const x = beside ? Math.min(sectionLeft, gutter) : sectionLeft;
-      const y = beside ? (heading.top + 6 - top) / height : 1;
-      return flyTo({ x: (x - left) / width, y, alignY: !beside }, 'normal', aboutFlightPath);
+      const y = beside ? (headingTop + 6 - top) / height : 1;
+      return flyTo({ x: (x - left) / width, y, alignY: !beside }, 'normal', aboutFlightPath, from);
     }
 
     function stopFlight() {
@@ -2065,12 +2069,15 @@
       if (!event || (event.detail === 0 && event.isTrusted)) trigger.focus({ preventScroll: true });
     }
 
-    let flyingToAbout = false;
+    let aboutFlight;
+    const currentSection = () => document.querySelector(
+      '.portfolio-home .site-nav[data-home-indicator] [data-home-link][aria-current]'
+    )?.dataset.homeLink;
 
     function selectSection(section) {
       const context = section === 'about' ? about : project;
       if (!context || activeProject === context) return;
-      if (section !== 'about' && flyingToAbout) stopFlight();
+      if (section !== 'about' && aboutFlight && !aboutFlight.pending) stopFlight();
       activeProject = context;
       if (panel.hidden) return;
       searchBack.hidden = true;
@@ -2079,22 +2086,42 @@
     }
 
     if (about) {
-      const current = document.querySelector('.portfolio-home .site-nav[data-home-indicator] [data-home-link][aria-current]');
-      selectSection(current?.dataset.homeLink ?? (location.hash === '#about-us' ? 'about' : 'portfolio'));
-      document.addEventListener('portfolio-sectionchange', event => selectSection(event.detail));
+      selectSection(currentSection() ?? (location.hash === '#about-us' ? 'about' : 'portfolio'));
+      document.addEventListener('portfolio-sectionchange', event => {
+        // Avoid opening the About Us dialogue for a frame before takeoff hides it.
+        if (event.detail !== 'about' || !aboutFlight?.pending) selectSection(event.detail);
+      });
       document.querySelector('.portfolio-home #about-us')?.addEventListener('portfolio-sectionnavigate', async event => {
-        if (mode === 'dismissed' || dock.hasAttribute('data-logo-flight') || flyingToAbout) return;
-        selectSection('about');
-        hideGreeting();
-        flyingToAbout = true;
+        if (mode === 'dismissed' || dock.hasAttribute('data-logo-flight') || aboutFlight) return;
+        const section = event.currentTarget;
+        const { scrollTop, takeoff, signal } = event.detail;
+        const navigation = { pending: true };
+        aboutFlight = navigation;
+        const cancel = () => {
+          if (!navigation.pending) stopFlight();
+          aboutFlight = undefined;
+          selectSection(currentSection() ?? 'portfolio');
+        };
+        signal.addEventListener('abort', cancel, { once: true });
         try {
-          const landed = await flyToAbout(event.currentTarget);
-          if (!landed || mode === 'dismissed' || activeProject !== about || !panel.hidden) return;
+          const ready = await takeoff;
+          if (!ready || signal.aborted || mode === 'dismissed' || dock.hasAttribute('data-logo-flight')) return;
+          navigation.pending = false;
+          const expandOnArrival = panel.hidden;
+          const from = dock.getBoundingClientRect();
+          hideGreeting();
+          selectSection('about');
+          const landed = await flyToAbout(section, scrollTop, from);
+          if (!landed || signal.aborted || mode === 'dismissed' || !expandOnArrival || activeProject !== about || !panel.hidden) return;
           const landing = dock.getBoundingClientRect();
           openCurrent(about, false);
           if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches) revealPanelFrom(landing);
         } finally {
-          flyingToAbout = false;
+          signal.removeEventListener('abort', cancel);
+          if (aboutFlight === navigation) {
+            aboutFlight = undefined;
+            if (navigation.pending) selectSection(currentSection() ?? 'portfolio');
+          }
         }
       });
     }

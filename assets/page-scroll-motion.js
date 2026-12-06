@@ -6,6 +6,7 @@
   const hasGallerySmoother = Boolean(document.querySelector('#gallery-scroll-wrapper'));
   const about = document.querySelector('.portfolio-home #about-us');
   const aboutLink = document.querySelector('.portfolio-home [data-home-link="about"]');
+  const aboutTakeoffDelay = .16;
   const elasticPeriod = .38;
   const elasticDuration = .98;
   let spring, sectionScroll;
@@ -81,13 +82,14 @@
     syncBoundary();
   }
 
-  function scrollToSection(section, { margin, onProgress, onComplete, onCancel } = {}) {
+  function scrollToSection(section, { margin, onStart, onProgress, onComplete, onCancel } = {}) {
     resetMotion();
     const start = scroller.scrollTop;
     const offset = margin ?? (Number.parseFloat(window.getComputedStyle(section).scrollMarginTop) || 0);
     const destination = Math.max(0, Math.min(scrollLimit(), start + section.getBoundingClientRect().top - offset));
     const distance = Math.abs(destination - start);
     const gsap = window.gsap;
+    onStart?.(destination);
     if (distance < 1 || !gsap || reducedMotion.matches) {
       window.scrollTo({ top: destination, behavior: 'instant' });
       syncBoundary();
@@ -102,7 +104,7 @@
       ease: 'power4.out',
       onUpdate() {
         window.scrollTo({ top: position.top, behavior: 'instant' });
-        onProgress?.(this.progress());
+        onProgress?.(this.progress(), this.time());
       },
       onComplete() {
         sectionScroll = undefined;
@@ -146,10 +148,25 @@
     if (window.location.hash !== aboutLink.hash) {
       window.history.pushState(window.history.state, '', aboutLink.hash);
     }
+    const navigation = new AbortController();
+    let resolveTakeoff;
+    const takeoff = new Promise(resolve => { resolveTakeoff = resolve; });
     scrollToSection(about, {
+      onStart(scrollTop) {
+        about.dispatchEvent(new CustomEvent('portfolio-sectionnavigate', {
+          detail: { scrollTop, takeoff, signal: navigation.signal }
+        }));
+      },
+      onProgress(_progress, elapsed) {
+        if (elapsed >= aboutTakeoffDelay) resolveTakeoff(true);
+      },
       onComplete() {
         about.focus({ preventScroll: true });
-        about.dispatchEvent(new Event('portfolio-sectionnavigate'));
+        resolveTakeoff(true);
+      },
+      onCancel() {
+        navigation.abort();
+        resolveTakeoff(false);
       }
     });
   });

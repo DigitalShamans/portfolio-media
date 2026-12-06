@@ -2561,6 +2561,14 @@ test('studio About Us uses power4.out and reaches its anchor during startup', as
     window.addEventListener('pageshow', () => { window.aboutPageShown = true; }, { once: true });
     window.aboutEases = [];
     window.aboutScrollWrites = [];
+    document.getElementById('about-us').addEventListener('portfolio-sectionnavigate', ({ detail }) => {
+      const start = scrollY;
+      const requested = performance.now();
+      void detail.takeoff.then(ready => {
+        window.aboutTakeoff = { ready, start, top: scrollY, destination: detail.scrollTop,
+          delay: performance.now() - requested, focused: document.activeElement?.id === 'about-us' };
+      });
+    });
     window.extraSprings = 0;
     const scroll = window.scrollTo;
     window.scrollTo = function(options) {
@@ -2594,6 +2602,11 @@ test('studio About Us uses power4.out and reaches its anchor during startup', as
     'the rendered page never moves backwards');
   assert.equal(phases[0].ease, 'power4.out');
   assert.ok(phases[0].duration >= .65 && phases[0].duration <= 1.2);
+  const takeoff = await page.evaluate(() => window.aboutTakeoff);
+  assert.equal(takeoff.ready, true);
+  assert.equal(takeoff.destination, phases[0].top);
+  assert.ok(takeoff.delay >= 100 && takeoff.start < takeoff.top && takeoff.top < takeoff.destination);
+  assert.equal(takeoff.focused, false);
   assert.equal(await page.evaluate(() => window.extraSprings), 0);
   assert.equal(await page.evaluate(() => document.scrollingElement.scrollHeight - innerHeight - scrollY), 0);
 });
