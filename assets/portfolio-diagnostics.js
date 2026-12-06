@@ -32,6 +32,7 @@
   const input = { wheel: 0, smallPixelWheel: 0, touchStarts: 0, mousePresses: 0, penPresses: 0, scrollEvents: 0 };
   const pageId = performance.timeOrigin;
   const portfolios = { studio: 'Studio portfolio', personal: 'Personal portfolio' };
+  const windowScales = [75, 90, 100, 110, 125, 150, 175, 200];
   const knowledgeComponents = {
     galleryCommentary: ['Gallery Commentary', 'gallery_commentary.json'],
     pageCommentaryStudio: ['Studio Page Commentary', 'page_commentary_studio.json'],
@@ -644,6 +645,7 @@
   function installWindowMovement() {
     const viewport = window.visualViewport;
     const margin = 12;
+    const scaleRow = panel.querySelector('.portfolio-diagnostics__scale');
     let position, gesture, suppressClick = false;
     try {
       const saved = JSON.parse(sessionStorage.getItem(positionKey) || 'null');
@@ -661,6 +663,8 @@
       const { left, top, width, height } = bounds();
       panel.style.setProperty('--diagnostics-viewport-width', width + 'px');
       panel.style.setProperty('--diagnostics-viewport-height', height + 'px');
+      const headerHeight = summary.getBoundingClientRect().height + scaleRow.getBoundingClientRect().height;
+      panel.style.setProperty('--diagnostics-header-height', headerHeight + 'px');
       if (!position || width <= 0 || height <= 0) return;
       const rect = panel.getBoundingClientRect();
       const clamp = (value, start, extent, size) =>
@@ -737,9 +741,38 @@
     if (typeof ResizeObserver !== 'undefined') {
       const resize = new ResizeObserver(place);
       resize.observe(panel);
+      resize.observe(summary);
+      resize.observe(scaleRow);
       signal.addEventListener('abort', () => resize.disconnect(), { once: true });
     }
     place();
+    return place;
+  }
+
+  function installWindowScale(place) {
+    const select = panel.querySelector('[data-diagnostics-scale]');
+    const scaleKey = 'portfolio-diagnostics-scale-v1';
+
+    function apply(value) {
+      const percent = Number(value);
+      const scale = windowScales.includes(percent) ? percent : 100;
+      select.value = String(scale);
+      panel.style.setProperty('--diagnostics-scale', scale / 100);
+      place();
+    }
+
+    function restore() {
+      let saved;
+      try { saved = localStorage.getItem(scaleKey); } catch { return; }
+      apply(saved);
+    }
+
+    select.addEventListener('change', () => {
+      apply(select.value);
+      try { localStorage.setItem(scaleKey, select.value); } catch {}
+    }, { signal });
+    window.addEventListener('pageshow', event => { if (event.persisted) restore(); }, { signal });
+    restore();
   }
 
   function mount() {
@@ -760,6 +793,9 @@
     panel = document.createElement('details');
     panel.className = 'portfolio-diagnostics';
     panel.innerHTML = '<summary>Diagnostics</summary>' +
+      '<label class="portfolio-diagnostics__scale">Scale <select data-diagnostics-scale>' +
+      windowScales.map(scale => `<option value="${scale}"${scale === 100 ? ' selected' : ''}>${scale}%</option>`).join('') +
+      '</select></label>' +
       '<div class="portfolio-diagnostics__body">' +
       '<details class="portfolio-diagnostics__website" data-website-diagnostics><summary>Website diagnostics</summary>' +
       '<p data-environment></p><p data-libraries></p><dl></dl>' +
@@ -798,7 +834,7 @@
     panel.querySelector('[data-exit]').addEventListener('click', exit);
     restoreView(expandOnLoad);
     document.body.append(panel);
-    installWindowMovement();
+    installWindowScale(installWindowMovement());
     render();
   }
 

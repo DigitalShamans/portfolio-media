@@ -1795,13 +1795,72 @@ test('opening diagnostics update when GSAP loads without scroll input', async t 
   });
   await page.goto(portfolio + gallery + '?diagnostics=1', { waitUntil: 'domcontentloaded' });
   await page.getByText('Diagnostics', { exact: true }).click({ timeout: 4000 });
-  await page.getByText('Loading libraries — gsap', { exact: true }).waitFor({ timeout: 4000 });
+  await page.getByText('Website diagnostics', { exact: true }).click();
+  await page.getByText('Loading libraries - gsap', { exact: true }).waitFor({ timeout: 4000 });
   gsapReady.release();
-  await page.getByText('Loaded libraries — gsap 3.15.1', { exact: true }).waitFor({ timeout: 4000 });
+  await page.getByText('Loaded libraries - gsap 3.15.1', { exact: true }).waitFor({ timeout: 4000 });
   const [report] = await page.evaluate(() => window.PortfolioDiagnostics.report().pages);
   assert.equal(report.input.wheel, 0);
   assert.equal(report.input.scrollEvents, 0);
   assert.ok(report.events.some(entry => entry.feature === 'libraries' && entry.details.file === 'gsap.min.js'));
+});
+
+test('the diagnostics window scales, reclamps when dragged, and remembers the size across portfolios', async t => {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  t.after(() => page.close());
+  const bootstrap = diagnosticsBootstrap();
+  await page.route('**/*', request => {
+    const { pathname } = new URL(request.request().url());
+    if (pathname === '/' || pathname === '/artur/') {
+      return request.fulfill({ contentType: 'text/html',
+        body: `<!doctype html><meta name="viewport" content="width=device-width, initial-scale=1">${bootstrap}` });
+    }
+    if (/^\/assets\/portfolio-diagnostics\.(js|css)$/.test(pathname)) {
+      return request.fulfill({ path: resolve(root, pathname.slice(1)) });
+    }
+    return request.fulfill({ status: 404 });
+  });
+  await page.goto(portfolio + '/?diagnostics=open');
+  const panel = page.locator('.portfolio-diagnostics');
+  const scale = panel.getByRole('combobox', { name: 'Scale' });
+  await scale.waitFor();
+  const geometry = () => panel.evaluate(element => ({
+    width: element.getBoundingClientRect().width,
+    text: parseFloat(getComputedStyle(element).fontSize),
+  }));
+  const original = await geometry();
+  assert.equal(await scale.inputValue(), '100');
+  await scale.selectOption('75');
+  assert.deepEqual(await geometry(), { width: original.width * .75, text: original.text * .75 });
+  await scale.selectOption('150');
+  assert.deepEqual(await geometry(), { width: original.width * 1.5, text: original.text * 1.5 });
+
+  const title = await panel.locator(':scope > summary').boundingBox();
+  await page.mouse.move(title.x + 25, title.y + title.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(1435, 895, { steps: 4 });
+  await page.mouse.up();
+  assert.equal(await panel.evaluate(element => element.dataset.positioned === '' && element.open), true);
+  await scale.selectOption('200');
+  const fits = () => page.waitForFunction(() => {
+    const { left, top, right, bottom } = document.querySelector('.portfolio-diagnostics').getBoundingClientRect();
+    return left >= 11 && top >= 11 && right <= innerWidth - 11 && bottom <= innerHeight - 11;
+  });
+  await fits();
+  await page.setViewportSize({ width: 320, height: 390 });
+  await fits();
+  await panel.getByText('EVE diagnostics', { exact: true }).click();
+  const body = panel.locator('.portfolio-diagnostics__body');
+  await body.evaluate(element => { element.scrollTop = element.scrollHeight; });
+  assert.ok(await body.evaluate(element => element.scrollTop > 0));
+  await scale.click({ trial: true });
+  await page.goto(portfolio + '/artur/');
+  await scale.waitFor();
+  assert.equal(await scale.inputValue(), '200');
+  assert.equal((await geometry()).text, original.text * 2);
+  await scale.selectOption('100');
+  await page.reload();
+  assert.equal(await scale.inputValue(), '100');
 });
 
 test('the first desktop wheel step animates the opening image into place', async t => {

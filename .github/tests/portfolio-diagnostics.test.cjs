@@ -211,10 +211,11 @@ function floatingWindow(stored = new Map(), width = 900, height = 700) {
   const positionKey = 'portfolio-diagnostics-position-v1';
   const window = { innerWidth: width, innerHeight: height,
     addEventListener: (type, callback) => { windowHandlers[type] = callback; } };
-  const summary = { setAttribute() {}, setPointerCapture() {},
+  const summary = { setAttribute() {}, setPointerCapture() {}, getBoundingClientRect: () => ({ height: 36 }),
     addEventListener: (type, callback) => { handlers[type] = callback; } };
   const panel = {
     dataset: {}, width: 200, height: 100,
+    querySelector: () => ({ getBoundingClientRect: () => ({ height: 35 }) }),
     style: { setProperty: (key, value) => properties.set(key, value) },
     addEventListener: (type, callback) => { panelHandlers[type] = callback; },
     getBoundingClientRect() { return {
@@ -281,6 +282,40 @@ test('floating diagnostics stay within the viewport, restore on navigation and s
   assert.equal(next.panel.dataset.dragging, undefined);
   visit('https://example.test/?diagnostics=0', 2, next.stored);
   assert.equal(next.stored.has(next.positionKey), false);
+});
+
+test('diagnostics restore a valid scale and can still scale with browser storage blocked', () => {
+  const source = core.slice(core.indexOf('  function installWindowScale('), core.indexOf('  function mount()'));
+  const properties = new Map(), listeners = {};
+  const select = { value: '100', addEventListener: (type, callback) => { listeners[type] = callback; } };
+  let saved = '125', blocked = false, placements = 0;
+  const window = { addEventListener: (type, callback) => { listeners[type] = callback; } };
+  const localStorage = {
+    getItem() { if (blocked) throw new Error('Storage disabled'); return saved; },
+    setItem(key, value) { if (blocked) throw new Error('Storage disabled'); saved = value; }
+  };
+  const panel = { querySelector: () => select, style: { setProperty: (key, value) => properties.set(key, value) } };
+  const signal = new AbortController().signal;
+  const scaleOptions = core.match(/const windowScales = \[[^\]]+\];/)[0];
+  vm.runInNewContext(scaleOptions + source + '\ninstallWindowScale(place);',
+    { panel, window, localStorage, signal, place: () => placements++ });
+
+  assert.equal(select.value, '125');
+  assert.equal(properties.get('--diagnostics-scale'), 1.25);
+  select.value = '150';
+  listeners.change();
+  assert.equal(saved, '150');
+  assert.equal(properties.get('--diagnostics-scale'), 1.5);
+  assert.equal(placements, 2);
+
+  saved = '2000';
+  listeners.pageshow({ persisted: true });
+  assert.equal(properties.get('--diagnostics-scale'), 1);
+  blocked = true;
+  select.value = '75';
+  listeners.change();
+  listeners.pageshow({ persisted: true });
+  assert.equal(properties.get('--diagnostics-scale'), .75);
 });
 
 test('EVE scoring evidence persists across navigation for both portfolio voices', () => {
