@@ -61,7 +61,6 @@
         {% endfor %}
         <button type="button" data-eve-remove-filters>Show all work</button>
       </div>
-      {% if opening %}{{ invitation }}{% endif %}
       <div class="gallery-commentary__body">
         {% for facet in site.data.eve_filter_dialogue %}
           <div class="gallery-commentary__filter-options" id="gallery-commentary-filter-{{ facet[0] | escape }}"
@@ -75,6 +74,7 @@
             </div>
           </div>
         {% endfor %}
+        {% if opening %}{{ invitation }}{% endif %}
         <div class="gallery-commentary__dialogue">
           <div class="gallery-commentary__subject-row">
             <p class="gallery-commentary__subject"></p>
