@@ -1,4 +1,4 @@
-// Optional captions, using the visible artwork UUID when its public record is available.
+// Saved captions follow the visible artwork UUID, with authored captions as a fallback.
 (() => {
   const gallery = document.querySelector('.gallery');
   const template = document.querySelector('#gallery-caption-data');
@@ -58,14 +58,20 @@
   }
 
   const catalogueUrl = template.dataset?.artworks;
-  if (!catalogueUrl || typeof PortfolioMetadata === 'undefined' || !window.GalleryViewer?.ready) {
+  const access = globalThis.window?.galleryAccess;
+  const ready = globalThis.window?.GalleryViewer?.ready;
+  if ((!catalogueUrl && !access) || typeof PortfolioMetadata === 'undefined' || !ready) {
     bindLegacy();
     return;
   }
-  void Promise.all([window.GalleryViewer.ready, PortfolioMetadata.loadArtworkCatalogue(catalogueUrl)])
+  const catalogue = access
+    ? PortfolioMetadata.loadProtectedArtworkCatalogue(access, ready)
+    : PortfolioMetadata.loadArtworkCatalogue(catalogueUrl);
+  void Promise.all([ready, catalogue])
     .then(([rendered, records]) => {
       if (!rendered?.items?.length) { bindLegacy(); return; }
       function mountByIdentity() {
+        if (access && !access.isActive()) return;
         for (const [index, item] of rendered.items.entries()) {
           const variant = item.visibleVariant ?? 0;
           const id = rendered.entries[index]?.artworkIds?.[variant];

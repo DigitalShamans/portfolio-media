@@ -11,6 +11,9 @@ const read = path => readFileSync(resolve(root, path), 'utf8');
 const origin = 'https://portfolio.example.test';
 const galleryPath = '/galleries/example/';
 const collectionPath = '/galleries/another-collection/';
+const protectedPath = '/galleries/locked-fixture/';
+const protectedCataloguePath = '/media/artworks.json';
+const metadataScript = '/assets/portfolio-metadata.js';
 const inspectorPath = '/assets/gallery-metadata-inspector.js';
 const stylesheetPath = '/assets/gallery-metadata-inspector.css';
 const galleryStylesheet = '/galleries/gallery.css';
@@ -66,11 +69,8 @@ const catalogue = {
 };
 
 function renderBootstrap() {
-  const [bootstrap] = read('_layouts/gallery.html').match(
-    /<script type="module" id="gallery-metadata-inspector-bootstrap">[\s\S]*?<\/script>/,
-  ) ?? [];
-  assert.ok(bootstrap, 'the public gallery layout enables the inspector');
-  return bootstrap
+  assert.match(read('_layouts/gallery.html'), /{% include gallery-metadata-inspector-bootstrap\.html %}/);
+  return read('_includes/gallery-metadata-inspector-bootstrap.html')
     .replace(/"{{\s*'([^']+)'\s*\|[^}]+}}"/g, (_, url) => JSON.stringify(url))
     .replace(/"{{\s*site\.data\.portfolio_metadata_versions\.artworks\s*}}"/g, '"fixture"')
     .replace('</script>', 'window.fixtureInspectorBootComplete = true;\n</script>');
@@ -78,10 +78,25 @@ function renderBootstrap() {
 
 function galleryPage(pathname) {
   const collection = pathname === collectionPath ? 'Another Collection' : 'Original Gallery';
+  const locked = pathname === protectedPath;
   return `<!doctype html>
 <title>${collection}</title>
 <link rel="stylesheet" href="${galleryStylesheet}">
 <style>.gallery { max-width: 18rem; }</style>
+<script src="${metadataScript}"></script>
+${locked ? `<div id="gallery-access"><button id="unlock">Unlock fixture</button></div>
+<script>
+  document.querySelector('#unlock').addEventListener('click', () => {
+    window.galleryAccess = {
+      isActive: () => true,
+      artworkCatalogue: () => fetch('${protectedCataloguePath}', {
+        headers: { Authorization: 'Bearer fixture-gallery-session' }, cache: 'no-store',
+      }),
+    };
+    document.querySelector('#gallery-access').remove();
+    document.dispatchEvent(new Event('gallery-unlocked'));
+  });
+</script>` : ''}
 <section class="gallery">
   <article>
     <a class="shot" id="comparison" href="/main.svg" data-fixture-variant="1"><img class="shot-primary" src="/main.svg" alt="Comparison row"></a>
@@ -145,7 +160,12 @@ async function openGallery(t, path = galleryPath) {
   await page.route(`${origin}/**`, async route => {
     const { pathname } = new URL(route.request().url());
     requests.push(pathname);
-    if ([galleryPath, collectionPath].includes(pathname)) return route.fulfill({ contentType: 'text/html', body: galleryPage(pathname) });
+    if ([galleryPath, collectionPath, protectedPath].includes(pathname)) return route.fulfill({ contentType: 'text/html', body: galleryPage(pathname) });
+    if (pathname === metadataScript) return route.fulfill({ contentType: 'text/javascript', body: read(pathname.slice(1)) });
+    if (pathname === protectedCataloguePath) {
+      assert.equal(route.request().headers().authorization, 'Bearer fixture-gallery-session');
+      return route.fulfill({ json: catalogue });
+    }
     if (pathname === inspectorPath) return route.fulfill({ contentType: 'text/javascript', body: read(pathname.slice(1)) });
     if (pathname === stylesheetPath || pathname === galleryStylesheet) {
       return route.fulfill({ contentType: 'text/css', body: read(pathname.slice(1)) });
@@ -203,6 +223,31 @@ async function assertRecord(panel, id, filename) {
   assert.equal(await panel.locator('pre').count(), 0, 'there is no raw JSON view');
   return record;
 }
+
+test('the locked inspector requests metadata after unlock and follows the current comparison UUID', async t => {
+  const { page, requests, errors, panel } = await openGallery(t, protectedPath);
+  const image = page.locator('#comparison');
+  await image.hover();
+  await page.keyboard.down('Control');
+  await page.keyboard.down('Shift');
+  assert.equal(await panel.count(), 0);
+  await page.keyboard.up('Shift');
+  await page.keyboard.up('Control');
+  assert.ok(!requests.includes(protectedCataloguePath));
+  await page.locator('#unlock').click();
+  await image.hover();
+  await page.keyboard.down('Control');
+  await page.keyboard.down('Shift');
+  await assertRecord(panel, comparisonId, 'detail.jpg');
+  await image.evaluate(link => {
+    link.dataset.fixtureVariant = '0';
+    link.dispatchEvent(new Event('gallery-artworkchange', { bubbles: true }));
+  });
+  await assertRecord(panel, primaryId, 'main.jpg');
+  assert.equal(requests.filter(path => path === protectedCataloguePath).length, 1);
+  assert.ok(!requests.includes(cataloguePath));
+  assert.deepEqual(errors, []);
+});
 
 test('ordinary gallery hover and single modifiers leave the inspector unloaded', async t => {
   const { page, requests, errors, panel } = await openGallery(t);
@@ -299,6 +344,12 @@ test('technical groups can be expanded while Ctrl and Shift are held', async t =
     const rendered = await details.evaluate(element => [element.innerText, ...[...element.querySelectorAll('a')]
       .map(link => link.href)].join('\n').toLowerCase());
     for (const value of content) assert.ok(rendered.includes(value.toLowerCase()), `${label} displays ${value}`);
+    if (label === 'Project links') {
+      const link = details.getByRole('link');
+      assert.equal(await link.getAttribute('href'), content[1]);
+      assert.equal(await link.getAttribute('target'), '_blank');
+      assert.equal(await link.getAttribute('rel'), 'noopener noreferrer');
+    }
     await details.locator('summary').click();
   }
   const technical = panel.locator('[data-inspector-technical]');

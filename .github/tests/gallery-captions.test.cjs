@@ -112,14 +112,23 @@ test('existing gallery captions use the visible artwork UUID and respect an inte
   assert.equal(image.children.length, 0);
   assert.equal(image.attrs['aria-describedby'], 'other-description');
 });
-test('both portfolio variants render opt-in inert escaped metadata and dependencies', () => {
+test('a gallery without an authored caption renders the saved artwork caption', async () => {
+  const image = shot('new.jpg');
+  const item = { link: image, filenames: ['new.jpg'], visibleVariant: 0 };
+  run([], [image], {
+    online: { records: { first: { caption: 'Saved caption' } }, rendered: { items: [item], entries: [{ artworkIds: ['first'] }] } },
+  });
+  await new Promise(setImmediate);
+  assert.equal(image.children[0].textContent, 'Saved caption');
+});
+test('both portfolio variants render inert escaped caption metadata and dependencies', () => {
   const layout = fs.readFileSync(path.join(root, '_layouts/gallery.html'), 'utf8');
   assert.match(layout, /gallery_page = site\.pages/);
-  assert.match(layout, /if gallery_page\.gallery_captions/);
   assert.match(layout, /<template id="gallery-caption-data"/);
+  assert.doesNotMatch(layout, /if gallery_page\.gallery_captions/);
   assert.match(layout, /data-artworks=".*portfolio_metadata_versions\.artworks/);
   assert.match(layout, /caption\[0\] \| escape/);
   assert.match(layout, /caption\[1\] \| escape/);
-  assert.match(layout, /gallery-captions\.css\?v=1/);
-  assert.match(layout, /gallery-captions\.js\?v=2/);
+  assert.match(layout, /'\/galleries\/gallery-captions\.css' \| relative_url }}\?v=1/);
+  assert.match(layout, /'\/galleries\/gallery-captions\.js' \| relative_url }}\?v=3/);
 });
