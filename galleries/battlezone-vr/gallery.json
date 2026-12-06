@@ -111,9 +111,8 @@
       "modifiedAt": "2026-12-02T15:10:32Z"
     },
     "themes": {
-      "source": "visual",
-      "modifiedAt": "2026-12-02T15:10:32Z",
-      "reference": "/galleries/battlezone-vr/"
+      "source": "manual",
+      "modifiedAt": "2026-12-06T17:48:28.2703003+00:00"
     },
     "artStyle": {
       "source": "visual",
@@ -171,7 +170,8 @@
   "description": "Environment art from Battlezone VR, featuring futuristic landscapes, structures and vehicle-combat environments.",
   "themes": [
     "Science Fiction",
-    "Futuristic City"
+    "Futuristic",
+    "Arcade"
   ],
   "artStyle": "Stylised",
   "tags": [
