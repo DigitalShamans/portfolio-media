@@ -945,12 +945,10 @@
 
   function updatePanelHeader() {
     const openingTitle = mode === 'opening' && !hasGreeted() ? panelTitle.dataset.openingTitle : undefined;
-    const robotTab = !panel.hidden && activeProject === project && !openingTitle;
-    const title = activeProject === about ? 'EVE' : 'Behind the Work';
+    const robotTab = !panel.hidden && !openingTitle;
     dock.toggleAttribute('data-robot-tab', robotTab);
-    panelTitle.textContent = openingTitle ?? title;
-    panel.setAttribute('aria-label', title);
-    if (robotTab) panelToggle.setAttribute('aria-label', 'Collapse ' + title);
+    panelTitle.textContent = openingTitle ?? 'Behind the Work';
+    if (robotTab) panelToggle.setAttribute('aria-label', 'Collapse Behind the Work');
     else panelToggle.removeAttribute('aria-label');
   }
 
@@ -970,7 +968,7 @@
     launcher.hidden = expanded;
     trigger.setAttribute('aria-expanded', String(expanded));
     panel.hidden = !expanded;
-    if (fullPortfolio || !staticPage) updatePanelHeader();
+    updatePanelHeader();
     if (fullPortfolio) {
       invitation.hidden = !opening;
       panelDialogue.hidden = opening;

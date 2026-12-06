@@ -645,17 +645,16 @@ test('tabs with a greeting from the earlier rotation can continue without anothe
 
 test('the opening heading gives way to the robot tab after the first tooltip', () => {
   const storage = new Map();
-  const project = {};
   const title = { dataset: { openingTitle: 'Hi! Let me help you out.' } };
   let updateHeader;
   let robotTab, label;
   const page = initializeGreetings({ random: .25, storage, onFirstGreeting: () => updateHeader() });
   updateHeader = runInNewContext(panelHeader + '\nupdatePanelHeader;', {
     dock: { toggleAttribute(name, visible) { assert.equal(name, 'data-robot-tab'); robotTab = visible; } },
-    panel: { hidden: false, setAttribute() {} }, panelTitle: title, panelToggle: {
+    panel: { hidden: false }, panelTitle: title, panelToggle: {
       setAttribute: (_name, value) => { label = value; }, removeAttribute: () => { label = undefined; },
     },
-    mode: 'opening', activeProject: project, project, about: null, hasGreeted: page.hasGreeted,
+    mode: 'opening', hasGreeted: page.hasGreeted,
   });
   updateHeader();
   assert.equal(title.textContent, 'Hi! Let me help you out.');
@@ -669,48 +668,42 @@ test('the opening heading gives way to the robot tab after the first tooltip', (
   assert.equal(initializeGreetings({ random: 0, storage, reload: true }).hasGreeted(), false);
 });
 
-test('expanded gallery arrivals and previews use the compact robot tab', () => {
-  const project = {};
-  const dock = { dataset: {}, toggleAttribute(name, visible) { this.dataset[name] = visible; } };
-  const panel = { hidden: true, setAttribute() {} };
-  const launcher = { hidden: false };
-  const setMode = runInNewContext(panelHeader + panelMode + '\nsetMode;', {
-    dock, panel, launcher, staticPage: false, fullPortfolio: null, activeProject: project, project, about: null,
-    mode: 'collapsed', searchRequest: 0, searchStatus: {}, questions: {}, explore: {}, restore: null,
-    trigger: { setAttribute() {} }, panelTitle: { dataset: {} }, panelToggle: { setAttribute() {}, removeAttribute() {} },
-    hideGreeting() {}, updateLocationBack() {}, placeDock() {},
-  });
-
-  setMode('questions');
-  assert.equal(dock.dataset['data-robot-tab'], true);
-  assert.equal(launcher.hidden, true);
-  setMode('collapsed');
-  assert.equal(dock.dataset['data-robot-tab'], false);
-  assert.equal(launcher.hidden, false);
-  setMode('preview');
-  assert.equal(dock.dataset['data-robot-tab'], true);
-  assert.equal(panel.hidden, false);
-});
-
-test('only the About Us context uses EVE for the heading and panel name', () => {
+test('expanded gallery, About Us and résumé panels share the compact robot tab', () => {
   const project = {};
   const about = {};
-  const panelTitle = {};
-  const panel = { hidden: false, setAttribute(name, value) { this[name] = value; } };
-  const context = {
-    dock: { toggleAttribute() {} }, panel, panelTitle, mode: 'questions', activeProject: about, project, about,
-    panelToggle: { setAttribute() {}, removeAttribute() {} },
-  };
-  const updateHeader = runInNewContext(panelHeader + '\nupdatePanelHeader;', context);
+  const views = [
+    { staticPage: false, fullPortfolio: null, activeProject: project },
+    { staticPage: true, fullPortfolio: {}, activeProject: about },
+    { staticPage: true, fullPortfolio: null, activeProject: project },
+  ];
+  for (const view of views) {
+    const dock = { dataset: {}, toggleAttribute(name, visible) { this.dataset[name] = visible; } };
+    const panel = { hidden: true, setAttribute(name, value) { this[name] = value; } };
+    const launcher = { hidden: false };
+    const panelTitle = { dataset: {} };
+    let label;
+    const panelToggle = {
+      setAttribute: (_name, value) => { label = value; }, removeAttribute: () => { label = undefined; },
+    };
+    const setMode = runInNewContext(panelHeader + panelMode + '\nsetMode;', {
+      ...view, project, about, dock, panel, launcher, panelTitle, panelToggle,
+      invitation: {}, panelDialogue: {}, mode: 'collapsed', searchRequest: 0, searchStatus: {},
+      questions: {}, explore: {}, restore: null, trigger: { setAttribute() {} },
+      hideGreeting() {}, updateLocationBack() {}, placeDock() {},
+    });
 
-  updateHeader();
-  assert.equal(panelTitle.textContent, 'EVE');
-  assert.equal(panel['aria-label'], 'EVE');
-
-  context.activeProject = project;
-  updateHeader();
-  assert.equal(panelTitle.textContent, 'Behind the Work');
-  assert.equal(panel['aria-label'], 'Behind the Work');
+    setMode('questions');
+    assert.equal(dock.dataset['data-robot-tab'], true);
+    assert.equal(launcher.hidden, true);
+    assert.equal(panelTitle.textContent, 'Behind the Work');
+    assert.equal(label, 'Collapse Behind the Work');
+    setMode('collapsed');
+    assert.equal(dock.dataset['data-robot-tab'], false);
+    assert.equal(launcher.hidden, false);
+    setMode('preview');
+    assert.equal(dock.dataset['data-robot-tab'], true);
+    assert.equal(panel.hidden, false);
+  }
 });
 
 test('five hovers draw from each of the first two sets before the final set takes over', () => {
