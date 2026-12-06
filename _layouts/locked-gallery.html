@@ -128,7 +128,7 @@
 
   <script src="{{ '/assets/gallery-resolution.js' | relative_url }}?v=10"></script>
   <script type="module">
-    const gateway = {{ site.data.gallery_delivery.service_origin | jsonify }};
+    const gateway = {{ site.data.gallery_delivery.protected_media_origin | default: site.data.gallery_delivery.service_origin | jsonify }};
     const form = document.querySelector('#gallery-access-form');
     const password = document.querySelector('#gallery-password');
     const submit = form.querySelector('button');
