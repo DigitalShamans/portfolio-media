@@ -311,15 +311,20 @@
         // Descend on the right, turn under the copy, then rise along the left gutter.
         const flightHeight = panel.hidden ? from.height : searchForm.getBoundingClientRect().bottom - end.y;
         const floor = Math.min(top + height * .88, top + height - flightHeight - margin);
-        const drop = Math.max(0, floor - start.y);
-        const bend = { x: start.x, y: start.y + drop * .56 };
+        // Blend into an inward bank as the room to descend runs out.
+        const descent = floor - start.y;
+        const bank = 1 - Math.min(1, Math.max(0, descent) / (height * .14));
+        const drop = descent - height * .05 * bank;
+        const inward = horizontal * .18 * bank;
+        const bend = { x: start.x - inward, y: start.y + drop * .56 };
         const bottom = { x: end.x + horizontal * .42, y: start.y + drop };
-        const swing = Math.min(horizontal * .065, Math.max(0, left + width - from.width - margin - start.x));
+        const swing = Math.min(horizontal * .065, Math.max(0, left + width - from.width - margin - start.x)) * (1 - bank);
+        const turn = swing + inward * .28;
         const across = horizontal * .22;
         curves = [
-          [start, { x: start.x + swing, y: start.y + drop * .13 },
-            { x: bend.x + swing, y: bend.y - drop * .20 }, bend],
-          [bend, { x: bend.x - swing, y: bend.y + drop * .20 },
+          [start, { x: start.x + swing - inward * .36, y: start.y + drop * .13 },
+            { x: bend.x + turn, y: bend.y - drop * .20 }, bend],
+          [bend, { x: bend.x - turn, y: bend.y + drop * .20 },
             { x: bottom.x + across, y: bottom.y }, bottom],
           [bottom, { x: bottom.x - across, y: bottom.y },
             { x: approach.x, y: end.y + (bottom.y - end.y) * .28 }, end],

@@ -548,6 +548,27 @@ test('About Us flights take different arcs to the same dock beside the heading',
   assert.ok(sweep.duration > short.duration);
 });
 
+test('low About Us flights bank away from the right edge at takeoff', async () => {
+  const section = {
+    querySelector: () => ({ getBoundingClientRect: () => ({ left: 720, top: 520 }) }),
+    getBoundingClientRect: () => ({ left: 280 }),
+  };
+  for (const [x, y] of [[.84, .85], [.84, .90], [.96, .97]]) {
+    const assistant = initialize();
+    Object.assign(assistant.viewport, { clientWidth: 2560, clientHeight: 1305 });
+    assistant.placement.placeAt({ x, y });
+    const flight = assistant.placement.flyToAbout(section);
+    const { keyframes, finish } = assistant.animations.at(-1);
+    finish();
+    assert.equal(await flight, true);
+    const points = keyframes.map(frame => frame.translate.split(' ').map(parseFloat));
+    const [start, next] = points;
+    assert.ok(next[0] < start[0] && next[1] < start[1]);
+    assert.ok(points.every(([horizontal]) => horizontal <= start[0]));
+    assert.deepEqual(points.at(-1), [0, 0]);
+  }
+});
+
 test('reduced motion lands immediately and manual movement cancels a flight', async () => {
   const reduced = initialize({ reducedMotion: true });
   assert.equal(await reduced.placement.flyTo({ x: 0, y: 0 }), true);
