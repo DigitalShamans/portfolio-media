@@ -50,6 +50,9 @@ body:has(dialog[open]) .gallery-commentary {
   body:has(.gallery-navigation:not([hidden])) .gallery-commentary:not([data-positioned]) {
     inset-inline-start: max(clamp(46px, 3.2vw, 64px), env(safe-area-inset-left, 0px));
   }
+
+  .gallery-commentary:not([data-icon-only]) .gallery-commentary__launcher-text { translate: 0 -1px; }
+  .gallery-commentary__launcher .gallery-commentary__close > span { translate: 0 -2px; }
 }
 
 .gallery-commentary button,
