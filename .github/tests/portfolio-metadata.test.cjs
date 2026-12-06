@@ -816,7 +816,7 @@ test('opening a search result expands the panel and reveals the image before onl
   const openMatchFromUrl = runInNewContext(
     commentaryScript.slice(commentaryScript.indexOf('    function openMatchFromUrl('), commentaryScript.indexOf('    searchForm.addEventListener(\'submit\'')) +
     '\nopenMatchFromUrl', {
-      localArtworks: [artwork], project: topic.context, metadata: PortfolioMetadata,
+      mode: 'collapsed', localArtworks: [artwork], project: topic.context, metadata: PortfolioMetadata,
       galleryReady: Promise.resolve(document), loadArtworks: () => promise,
       searchRequest: 0, searchStatus: {}, standaloneVR: 'standalone vr',
       location: { hash: `#show-work=1&artwork=${artworkId}` }, URLSearchParams,
@@ -834,6 +834,19 @@ test('opening a search result expands the panel and reveals the image before onl
     { shown: '', note: '', jump: false }]);
 });
 
+test('a dismissed assistant can reveal a linked artwork without reopening', () => {
+  const revealed = [];
+  const openMatchFromUrl = runInNewContext(
+    commentaryScript.slice(commentaryScript.indexOf('    function openMatchFromUrl('), commentaryScript.indexOf('    searchForm.addEventListener(\'submit\'')) +
+    '\nopenMatchFromUrl', {
+      mode: 'dismissed', location: { hash: `#show-work=1&artwork=${artworkId}` }, URLSearchParams,
+      revealMatch: ({ reference }, top) => revealed.push({ reference, top }),
+    },
+  );
+  assert.equal(openMatchFromUrl(true, 480), true);
+  assert.deepEqual(revealed, [{ reference: artworkId, top: 480 }]);
+});
+
 test('arrival restores work-platform and recognized subject evidence in the selected portfolio voice', async () => {
   const { GalleryData, PortfolioMetadata } = initialize();
   const document = GalleryData.parseDocument(JSON.stringify({ ...album, platforms: ['PC VR'], workPlatforms: ['PICO 4'] }));
@@ -848,7 +861,7 @@ test('arrival restores work-platform and recognized subject evidence in the sele
     commentaryScript.slice(commentaryScript.indexOf('    function openMatchFromUrl('), commentaryScript.indexOf('    searchForm.addEventListener(\'submit\'')),
     'openMatchFromUrl',
   ].join('\n'), {
-    localArtworks: [], project: gallery.context, metadata: PortfolioMetadata,
+    mode: 'collapsed', localArtworks: [], project: gallery.context, metadata: PortfolioMetadata,
     galleryReady: Promise.resolve(document),
     loadArtworks: async () => ({ [artworkId]: { ...data.artworks[artworkId], tags: ['Dockyard'] } }),
     loadTopics: async () => [{ ...gallery, authoredGalleryEvidence: evidence }], searchRequest: 0,
