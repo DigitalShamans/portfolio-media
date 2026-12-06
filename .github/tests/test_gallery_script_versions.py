@@ -17,13 +17,17 @@ class GalleryScriptVersionsTests(unittest.TestCase):
     def test_portfolio_filters_keep_artwork_overrides_combinations_and_personal_exclusions(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            document = {'artStyle': 'Stylised', 'platforms': ['PC VR'], 'items': [
+            document = {'artStyle': 'Stylised', 'platforms': ['PC VR'], 'engine': ['Unity 6.6'], 'items': [
                 {'image': 'Base.jpg'},
                 {'image': 'Alternate.jpg', 'artworkIds': ['alternate']},
+                {'image': 'Other.jpg', 'artworkIds': ['other']},
             ]}
             for path, data in {
                 '_data/portfolio.json': {'recent': [{'folder': 'locked', 'locked': True}]},
-                'artworks.json': {'artworks': {'alternate': {'artStyle': 'Realistic', 'platforms': ['PC', 'Xbox']}}},
+                'artworks.json': {'artworks': {
+                    'alternate': {'artStyle': 'Realistic', 'platforms': ['PC', 'Xbox'], 'engine': 'Unreal Engine 5.4'},
+                    'other': {'engine': 'Asura'},
+                }},
                 'galleries/example/index.html': '---\nlayout: gallery\n---\n',
                 'artur/galleries/example/index.html': '---\nlayout: gallery\ngallery_exclude: ["Base.jpg"]\n---\n',
                 'galleries/example/gallery.json': document,
@@ -35,10 +39,13 @@ class GalleryScriptVersionsTests(unittest.TestCase):
             with patch.object(versions, 'ROOT', root):
                 index = versions.portfolio_filter_data(['example', 'locked'])
             self.assertEqual(list(index['artworks']), ['example'])
-            self.assertEqual(index['artworks']['example']['Base.jpg'], ['stylised', 'vr'])
-            self.assertEqual(index['artworks']['example']['alternate'], ['realistic', 'pc'])
-            self.assertEqual(index['routes']['/galleries/example/']['matches'], [['realistic', 'pc'], ['stylised', 'vr']])
-            self.assertEqual(index['routes']['/artur/galleries/example/']['matches'], [['realistic', 'pc']])
+            self.assertEqual(index['artworks']['example']['Base.jpg'], ['stylised', 'vr', 'unity'])
+            self.assertEqual(index['artworks']['example']['alternate'], ['realistic', 'pc', 'unreal'])
+            self.assertEqual(index['artworks']['example']['other'], ['stylised', 'vr'])
+            self.assertEqual(index['routes']['/galleries/example/']['matches'],
+                             [['realistic', 'pc', 'unreal'], ['stylised', 'vr'], ['stylised', 'vr', 'unity']])
+            self.assertEqual(index['routes']['/artur/galleries/example/']['matches'],
+                             [['realistic', 'pc', 'unreal'], ['stylised', 'vr']])
 
     def test_tile_ids_keep_the_shared_cover_when_the_image_and_gallery_move(self):
         with tempfile.TemporaryDirectory() as directory:

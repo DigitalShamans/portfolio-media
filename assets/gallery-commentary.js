@@ -47,7 +47,7 @@
     }
   });
   const { place: placeDock, placeAt: placeDockAt, flyTo: flyDockTo, crossGallery, followArtwork, getPosition: dockPosition,
-    snapshotFlight: snapshotDockFlight, resumeFlight: resumeDockFlight,
+    flyUnderLogo, snapshotFlight: snapshotDockFlight, resumeFlight: resumeDockFlight,
     manualPlacement: manualDockPlacement } = enableDockMovement();
 
   const notesById = new Map();
@@ -252,6 +252,33 @@
 
       // Move the layout to the destination first, then animate the visual offset in viewport pixels.
       return playFlight(flightPath(from, to, bounds, distance));
+    }
+
+    async function flyUnderLogo() {
+      const brand = document.querySelector('.site-brand');
+      const robot = trigger.querySelector('.gallery-commentary__robot');
+      if (!brand || !robot || !canFly()) return;
+      const { left, top, width, height } = viewportBounds();
+      const mark = brand.getBoundingClientRect();
+      if (!width || !height || !mark.width || !mark.height || mark.bottom <= top || mark.top >= top + height) return;
+      const from = dock.getBoundingClientRect();
+      const icon = robot.getBoundingClientRect();
+      const studio = brand.classList.contains('site-brand--studio');
+      // The studio mark has room under “Digital”, to the left of “Shamans”.
+      const x = mark.left + mark.width * .18;
+      const y = studio ? mark.top + mark.height * .78 : mark.bottom + icon.height / 2 + 4;
+      const previousPosition = position;
+      const previousAnchor = galleryAnchor;
+      try {
+        await flyTo({
+          x: (from.left + x - icon.left - icon.width / 2 - left) / width,
+          y: (from.top + y - icon.top - icon.height / 2 - top) / height,
+        });
+      } finally {
+        position = previousPosition;
+        watchArtwork(previousAnchor);
+        if (!position) delete dock.dataset.positioned;
+      }
     }
 
     function galleryCrossingPath(from, to, { top, width, height }, distance, jump) {
@@ -665,6 +692,7 @@
       clearTimeout(gesture?.greetingTimer);
       stopGlide();
       finishGalleryFlight(false);
+      if (dock.dataset.dismissing !== undefined) flight?.animation.cancel();
     });
     window.addEventListener('pageshow', event => { if (event.persisted) restorePosition(); });
     viewport?.addEventListener('resize', place);
@@ -681,7 +709,7 @@
         flightPosition = position;
       });
     }
-    return { place, placeAt, flyTo, crossGallery, followArtwork, snapshotFlight, resumeFlight, manualPlacement,
+    return { place, placeAt, flyTo, flyUnderLogo, crossGallery, followArtwork, snapshotFlight, resumeFlight, manualPlacement,
       getPosition: () => (galleryAnchor ? place() : position) ?? null };
   }
 
@@ -2168,12 +2196,22 @@
       showTurn();
     });
     (panelToggle ?? panel.querySelector('.gallery-commentary__close'))?.addEventListener('click', collapse);
-    function dismiss() {
+    async function dismiss() {
+      if (dock.hasAttribute('data-dismissing')) return;
       const focusTarget = items[currentImage()]?.link ?? restore;
       rememberVisit();
       rememberDismissal(true);
-      setMode('dismissed');
-      focusTarget?.focus({ preventScroll: true });
+      hideGreeting();
+      dock.dataset.dismissing = '';
+      try {
+        await flyUnderLogo();
+      } finally {
+        setMode('dismissed');
+        delete dock.dataset.dismissing;
+        if (dock.contains(document.activeElement) || document.activeElement === document.body) {
+          focusTarget?.focus({ preventScroll: true });
+        }
+      }
     }
 
     dock.querySelector('[data-commentary-dismiss], .gallery-commentary__dismiss')?.addEventListener('click', dismiss);
