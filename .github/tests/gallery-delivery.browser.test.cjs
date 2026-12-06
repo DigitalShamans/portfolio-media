@@ -361,6 +361,72 @@ test('local MP4 uses asset versions, native controls and fullscreen on both gall
   }
 });
 
+test('vertical joins remove only paired artwork gaps on desktop and touch', async t => {
+  const galleryEntries = [
+    { image: 'First.jpg' },
+    { image: 'Second.jpg', joinAbove: 'First.jpg' },
+    { image: 'Third.jpg', joinAbove: 'Wrong.jpg' },
+    { image: 'Fourth.jpg', compare: 'Fourth_Checker.jpg', joinAbove: 'Third.jpg' },
+    { image: 'Fifth.jpg', joinAbove: 'Fourth.jpg' },
+    { image: 'Sixth.jpg', joinAbove: 'Fifth.jpg' },
+  ];
+  const embeds = [{ type: 'youtube', id: 'PGp2Fjsuni8', title: 'Between artworks', after: 'Fifth.jpg' }];
+  for (const viewport of [{ width: 2800 }, { width: 390, height: 844, hasTouch: true }]) {
+    await t.test(`viewport ${viewport.width}`, async t => {
+      const { page, errors } = await openPage(t, { ...viewport, galleryEntries, embeds });
+      await page.waitForFunction(() => window.GalleryViewer?.ready);
+      const readGaps = () => page.locator('.gallery').evaluate(gallery => {
+        const bounds = Array.from(gallery.children, child => child.getBoundingClientRect());
+        return bounds.slice(1).map((box, index) => box.top - bounds[index].bottom);
+      });
+      const result = await page.evaluate(async () => {
+        const { firstReady, items } = await window.GalleryViewer.ready;
+        await firstReady;
+        return {
+          widths: items.map(item => item.element.getBoundingClientRect().width),
+          filenames: items.map(item => item.filenames),
+        };
+      });
+      assert.equal(result.filenames.length, galleryEntries.length);
+      assert.deepEqual(result.filenames.slice(0, 2), [['First.jpg'], ['Second.jpg']]);
+      assert.deepEqual(result.filenames[3], ['Fourth.jpg', 'Fourth_Checker.jpg']);
+      const ordinaryGap = Math.max(12, Math.min(28, viewport.width * .02));
+      const assertGaps = gaps => {
+        assert.equal(gaps.length, 6);
+        for (const [index, gap] of gaps.entries()) {
+          assert.ok(Math.abs(gap - (index === 0 ? 0 : ordinaryGap)) < .1, `Gap ${index}: ${gap}px`);
+        }
+      };
+      assertGaps(await readGaps());
+      assert.equal(result.widths[0], result.widths[1]);
+      for (const filename of ['First.jpg', 'Second.jpg']) {
+        assert.ok(await page.evaluate(name => window.GalleryViewer.openImage(name), filename));
+        await page.locator('#viewer').waitFor({ state: 'visible' });
+        await page.evaluate(() => window.GalleryViewer.close());
+      }
+      // Even a strip shorter than the gap must leave the following row correctly spaced.
+      await page.addStyleTag({ content: '.shot--joined-above img { height: 2px; }' });
+      assertGaps(await readGaps());
+      assert.deepEqual(errors, []);
+    });
+  }
+  await t.test('GSAP wheel steps still reach the joined lower artwork', async t => {
+    const { page, errors } = await openPage(t, {
+      map: true, width: 1440, diagnostics: true, reducedMotion: 'no-preference', galleryEntries: galleryEntries.slice(0, 4),
+    });
+    await page.locator('#map-screenshots .shot--joined-above').waitFor();
+    await gallerySmootherReady(page);
+    await gallerySmootherLayoutReady(page);
+    const [upper, lower] = await galleryScrollTargets(page, '#map-screenshots');
+    assert.ok(lower > upper);
+    await page.evaluate(top => window.ScrollSmoother.get().scrollTo(top, false), upper);
+    await page.mouse.move(300, 300);
+    await page.mouse.wheel(0, 160);
+    await completedGalleryStep(page, lower, 1);
+    assert.deepEqual(errors, []);
+  });
+});
+
 test('invalid local video metadata keeps the loaded image gallery usable', async t => {
   const { page, errors } = await openPage(t, {
     embeds: [{ type: 'video', file: '../private.mp4', title: 'Invalid video', after: 'First.jpg' }],

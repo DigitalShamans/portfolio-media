@@ -1621,6 +1621,16 @@ async function loadGallery() {
     const entries = filters?.filterEntries(allEntries) ?? allEntries;
     const restoreFocus = fallback && document.activeElement === fallback;
     shots.push(...entries.map((entry, index) => createShot(entry, index, firstImage, avifSupported)));
+    if (!localImages) {
+      for (let index = 1; index < shots.length; index++) {
+        const upper = shots[index - 1];
+        const lower = shots[index];
+        if (upper.filenames.length === 1 && lower.filenames.length === 1 &&
+            entries[index].joinAbove === upper.filenames[0]) {
+          lower.link.classList.add('shot--joined-above');
+        }
+      }
+    }
     gallery.replaceChildren(...shots.map(shot => shot.element));
     const savedPosition = readGalleryPosition();
     const position = !filters?.active || (savedPosition?.filename &&

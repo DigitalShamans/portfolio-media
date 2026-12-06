@@ -131,9 +131,16 @@ body:has(#viewer[open]) :is(.gallery-back-to-top, .gallery-home) { display: none
 :is(.gallery-back-to-top__icon, .gallery-home__icon)::after { top: 12px; }
 
 .gallery {
+  --gallery-row-gap: clamp(12px, 2vw, 28px);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: clamp(12px, 2vw, 28px);
+  gap: var(--gallery-row-gap);
+}
+.gallery:has(> .shot + .shot--joined-above) {
+  row-gap: 0;
+}
+.gallery:has(> .shot + .shot--joined-above) > :not(:last-child, .shot:has(+ .shot--joined-above)) {
+  margin-block-end: var(--gallery-row-gap);
 }
 .shot-entry { position: relative; }
 .shot {
