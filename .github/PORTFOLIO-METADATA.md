@@ -38,7 +38,7 @@ Artwork facts follow the UUID across galleries. Artwork Manager shows the artwor
 | --- | --- | --- |
 | Project | `project` | Name of the project the artwork was made for. |
 | Title | `title` | Short name used in portfolio commentary and EVE results. |
-| Captions | `caption` | Short text displayed with the image in galleries that use captions. |
+| Captions | `caption` | Short text displayed beneath the visible artwork. An intentional blank overrides any older caption authored in the gallery. |
 | Description | `description` | Context about what the artwork shows, how it was made or why it matters. |
 | Tags | `tags` | Specific subjects or visual details, such as Snow or Conifer Trees. |
 | Themes | `themes` | Broad settings, subjects or atmospheres. |
@@ -48,7 +48,7 @@ Artwork facts follow the UUID across galleries. Artwork Manager shows the artwor
 | Genre | `genre` | Optional list of documented genres for the artwork's project or experience. Enter one per line in Artwork Manager. |
 | Responsibilities | `responsibilities` | Authored list of work carried out, such as Environment Art, Lighting or Set Dressing. |
 | Contributions | `contributors` | People or studios credited, with optional roles. |
-| External Links | `externalLinks` | Labelled project references. |
+| External Links | `externalLinks` | Labelled project references with clickable HTTP(S) links in the artwork inspector and EVE. |
 
 The full eye marks Title and Captions as website presentation fields. The half eye marks published metadata available in the artwork inspector with Ctrl+Shift and hover. EVE can use those fields to answer visitors' prompts. The crossed eye marks values kept in the Artwork Manager workspace. Hover over a field in Artwork Manager for its purpose and visibility.
 
@@ -77,6 +77,8 @@ In **Artwork Manager v0.26 and later**, **Commit portfolio metadata to GitHub au
 Portfolio fields for private originals without a public record use `portfolio-media-private/unpublished/artworks.json`. The RZ Start gallery uses its separate `portfolio-media-private/protected/artworks.json` catalogue. The AppData `catalogue.json` keeps the workstation's file index, Notes and other workspace records.
 
 The websites serve the authoritative artwork JSON from their ordinary static deployment. The Assistant loads it in the background, shares pending requests and caches the result for the current page. Browser caches use the metadata revision on subsequent visits. Gallery image selection, navigation and fullscreen viewing use the filenames in `gallery.json`. The artwork IDs in those rows connect the displayed images to their public catalogue metadata.
+
+RZ Start uses the same artwork schema in `protected/artworks.json` in the private media repository. Its private `protected/gallery.json` determines membership and order. The desktop editors use the maintainer's Git sign-in for protected metadata reads and writes. The website requests the catalogue through its authenticated gallery gateway after unlock. The inspector and EVE use the active comparison's artwork UUID. Private records stay in the current unlocked session and are excluded from the public catalogue, site build and public Assistant search.
 
 Assistant search requires the meaningful conditions to be supported by the same artwork or gallery result. Familiar request wording is ignored. If the first search finds no match, the Assistant can retry with limited spelling corrections. The corrected search still has to satisfy the same conditions. A named exclusion such as an engine or theme needs a documented value in the field where that condition is recorded. Queries with ambiguous exclusions stay on the current page and ask for clearer wording.
 

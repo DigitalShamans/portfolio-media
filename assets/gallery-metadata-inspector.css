@@ -65,6 +65,7 @@
 }
 
 .gallery-metadata-inspector details dd { margin-bottom: .25rem; }
+.gallery-metadata-inspector a { color: inherit; text-decoration: underline; overflow-wrap: anywhere; }
 
 .gallery-metadata-inspector [data-inspector-technical] {
   margin-top: .75rem;

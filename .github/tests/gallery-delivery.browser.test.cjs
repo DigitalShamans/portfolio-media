@@ -67,6 +67,7 @@ after(() => browser?.close());
 
 function scripts(layout) {
   return layout.slice(layout.indexOf('  <script src=', layout.indexOf('</head>')), layout.indexOf('</body>'))
+    .replace('{% include gallery-metadata-inspector-bootstrap.html %}', read('_includes/gallery-metadata-inspector-bootstrap.html'))
     .replace(/{{ '(\/[^']+)' \| relative_url }}/g, '$1');
 }
 
@@ -112,6 +113,7 @@ function pageHtml(path, { embeds, assetVersions = {}, map = false, diagnostics =
       .replace('{{ site.data.gallery_delivery.service_origin | jsonify }}', JSON.stringify(media))
     : `<div class="gallery-content"><header class="intro"><h1>Hard Bullet - Egypt</h1></header>
         <p id="gallery-status" hidden></p>
+        <template id="gallery-caption-data" data-artworks="/artworks.json?v=test"></template>
         <section class="gallery" data-grouped-image-scroll${responsive ? ' data-gallery-responsive' : ''}${embeds ? ' data-gallery-embeds="gallery-embeds.json"' : ''}>${(responsive ? measuredFallback : responsiveFallback)
           .replace(/{% if first_image\.(original|avif) %}([\s\S]*?){% endif %}/g, (_, field, markup) => first[field] ? markup : '')
           .replace('{{ first_image.name | escape }}', firstName)
@@ -126,6 +128,7 @@ function pageHtml(path, { embeds, assetVersions = {}, map = false, diagnostics =
     <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">${base}${diagnostics ? diagnosticsBootstrap() : ''}
     ${map ? '<link rel="stylesheet" href="/assets/site.css">' : ''}
     <link rel="stylesheet" href="/galleries/gallery.css">
+    <link rel="stylesheet" href="/galleries/gallery-captions.css">
     <link rel="stylesheet" href="/galleries/gallery-embeds.css">
     ${map ? '<link rel="stylesheet" href="/galleries/gallery-map.css">' : ''}</head>
     <body${map ? ' class="gallery-map-experiment"' : ''} data-gallery-revision="test" data-gallery-asset-versions="${JSON.stringify(assetVersions).replaceAll('"', '&quot;')}">${body}</body></html>`;
@@ -461,17 +464,22 @@ test('healthy 4K stays in 4K, and 1440p viewports go directly to WebP', async t 
 test('inspector follows each true gallery comparison and closes without exiting fullscreen', async t => {
   const primaryId = '647b0b10-3f21-4973-93ca-91cb298b9fa5';
   const comparisonId = 'baf32eab-f45f-4052-9192-511c31896099';
-  const artworkRecords = { [primaryId]: { title: 'Primary artwork' }, [comparisonId]: { title: 'Comparison artwork' } };
+  const artworkRecords = {
+    [primaryId]: { title: 'Primary artwork', caption: 'Saved primary caption' },
+    [comparisonId]: { title: 'Comparison artwork', caption: 'Saved comparison caption' },
+  };
   const { page, errors } = await openPage(t, {
     width: 1440, artworkRecords,
     galleryEntries: [{ image: 'First.jpg', compare: 'First_Checker.jpg', artworkIds: [primaryId, comparisonId] }],
   });
   const shot = page.locator('.gallery .shot');
   await displayed(page, '.shot-primary', preview('First'));
+  await shot.getByText('Saved primary caption', { exact: true }).waitFor();
   const primary = await inspectArtwork(page, shot, primaryId, 'First.jpg', 'Primary artwork');
   await releaseInspector(page, primary);
   await page.locator('.gallery').getByRole('button', { name: 'Show variant 2 of 2' }).press('Enter');
   await displayed(page, '.shot-comparison.is-visible', preview('First_Checker'));
+  await shot.getByText('Saved comparison caption', { exact: true }).waitFor();
   const comparison = await inspectArtwork(page, shot, comparisonId, 'First_Checker.jpg', 'Comparison artwork');
   await releaseInspector(page, comparison);
   await shot.press('Enter');
@@ -3670,9 +3678,11 @@ test('mobile navigation taps survive a missing click and cancel stale image gest
 
 test('RZ Start stays behind password and bearer-token delivery', async t => {
   const protectedRequests = [];
+  const artworkId = '647b0b10-3f21-4973-93ca-91cb298b9fa5';
   let primaryAttempts = 0;
   const { page, requests, errors } = await openPage(t, {
     route: '/artur' + locked,
+    galleryEntries: [{ image: 'First.jpg', artworkIds: [artworkId] }, ...manifest.slice(1)],
     intercept: async (request, url) => {
       if (url.pathname === '/unlock') {
         const { password } = request.request().postDataJSON();
@@ -3682,6 +3692,12 @@ test('RZ Start stays behind password and bearer-token delivery', async t => {
         return true;
       }
       if (url.pathname.startsWith('/media/')) protectedRequests.push(request.request().headers().authorization);
+      if (url.pathname === '/media/artworks.json') {
+        await request.fulfill({ json: { schemaVersion: 1, artworks: {
+          [artworkId]: { title: 'Unlocked artwork title', caption: 'Unlocked saved caption' },
+        } } });
+        return true;
+      }
       if (url.pathname === '/media/First.jpg' && ++primaryAttempts === 1) {
         await request.fulfill({ status: 503 });
         return true;
@@ -3697,13 +3713,19 @@ test('RZ Start stays behind password and bearer-token delivery', async t => {
   assert.equal(await page.locator('.gallery-back-to-top').count(), 0);
   await page.locator('#gallery-password').fill('fixture-password');
   await page.locator('button[type="submit"]').press('Enter');
-  await page.locator('.shot').first().press('Enter');
+  const shot = page.locator('.shot').first();
+  await shot.getByText('Unlocked saved caption', { exact: true }).waitFor();
+  const card = await inspectArtwork(page, shot, artworkId, 'First.jpg', 'Unlocked artwork title');
+  await releaseInspector(page, card);
+  await shot.press('Enter');
   await page.waitForFunction(() => {
     const image = document.querySelector('#original');
     return image?.complete && image.naturalWidth > 0 && image.currentSrc.startsWith('blob:');
   });
   assert.equal(primaryAttempts, 2);
   assert.equal(await page.locator('.gallery-back-to-top').count(), 1);
+  assert.equal(requests.filter(url => new URL(url).pathname === '/media/artworks.json').length, 1);
+  assert.ok(!requests.some(url => new URL(url).pathname === '/artworks.json'));
   assert.ok(protectedRequests.length >= 2 && protectedRequests.every(token => token === 'Bearer fixture-token'));
   assert.ok(!requests.some(url => url.includes('/public-media/') || url.includes('/1440p/')));
   assert.deepEqual(errors, []);
