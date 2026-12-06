@@ -291,6 +291,14 @@
       "source": "visual",
       "modifiedAt": "2026-12-02T15:10:32Z",
       "reference": "/galleries/branding/"
+    },
+    "developer": {
+      "source": "manual",
+      "modifiedAt": "2026-12-06T22:25:50.0083763+00:00"
+    },
+    "artStyle": {
+      "source": "manual",
+      "modifiedAt": "2026-12-06T22:25:50.0083763+00:00"
     }
   },
   "description": "Digital Shamans logos and favicons in their original formats.",
@@ -301,5 +309,7 @@
     "Wordmarks",
     "Favicons",
     "Colour Palettes"
-  ]
+  ],
+  "developer": "Digital Shamans",
+  "artStyle": "Stylised"
 }
