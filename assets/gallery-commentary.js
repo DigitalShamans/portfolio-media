@@ -2188,8 +2188,11 @@
       const query = searchInput.value.trim();
       if (!query) return;
       const request = ++searchRequest;
+      const diagnostics = globalThis.window?.PortfolioDiagnostics;
+      diagnostics?.state('eve-result', 'Last search result', undefined, { voice, method: 'Search pending' });
       const conditions = parseSearchQuery(query);
       if (conditions.ambiguousExclusion) {
+        diagnostics?.state('eve-result', 'Last search result', undefined, { voice, method: 'No result' });
         searchStatus.textContent = 'Name what you want to find and state each exclusion separately.';
         return;
       }
@@ -2199,7 +2202,10 @@
         topics = await loadSearchIndex();
         if (filters?.pending) await filters.ready;
       } catch {
-        if (request === searchRequest) searchStatus.textContent = 'Could not load topics. Try again.';
+        if (request === searchRequest) {
+          diagnostics?.state('eve-result', 'Last search result', undefined, { voice, method: 'Search unavailable' });
+          searchStatus.textContent = 'Could not load topics. Try again.';
+        }
         return;
       }
       if (request !== searchRequest) return;
@@ -2217,12 +2223,7 @@
           if (!filters?.active || filters.matchesTopic(entry)) candidates.push(entry);
         }
       }
-      const diagnostics = globalThis.window?.PortfolioDiagnostics;
       const result = findTopic(conditions, candidates, isCurrent, Boolean(diagnostics));
-      if (protectedAccess && result?.entry.url === location.pathname) {
-        if (protectedAccess.isActive()) showMatch(result, query, true);
-        return;
-      }
       const fallback = result ? undefined : chooseFallbackGallery(topics, fallbackGalleries, location.pathname) ??
         (filters?.active ? topics.find(topic => topic.manifest && topic.url !== location.pathname) ??
           topics.find(topic => topic.manifest) : undefined);
@@ -2233,6 +2234,10 @@
         corrections: result?.corrections && [...result.corrections.values()], sources: result?.sources,
         score: result?.score, contributions: result?.contributions, competitors: result?.competitors,
       });
+      if (protectedAccess && result?.entry.url === location.pathname) {
+        if (protectedAccess.isActive()) showMatch(result, query, true);
+        return;
+      }
       if (!result && !fallback) {
         searchStatus.textContent = filters?.active ? 'Try another search or show all work.' :
           'Could not load gallery suggestions. Try again.';
