@@ -1,0 +1,137 @@
+{
+  "home": {
+    "label": "Personal portfolio",
+    "opening": {
+      "prompt": "Ask where to start or how my role changed."
+    },
+    "note": "This portfolio brings together environment art from my time on game teams and projects I’ve led. Ask where to start or how my role changed.",
+    "dialogue": {
+      "start": {
+        "choices": [
+          {
+            "label": "Where should I start?",
+            "to": "start_here"
+          },
+          {
+            "label": "What roles have you worked in?",
+            "to": "roles"
+          }
+        ]
+      },
+      "start_here": {
+        "reply": "Hard Bullet shows the recent environment work I led with Digital Shamans. Strange Brigade and Sniper Elite 4 show environment work from my time at Rebellion.",
+        "choices": [
+          {
+            "label": "What did you lead on Hard Bullet?",
+            "to": "hard_bullet"
+          },
+          {
+            "label": "Where can I see the career timeline?",
+            "to": "timeline"
+          }
+        ]
+      },
+      "roles": {
+        "reply": "I’ve worked as a 3D artist and environment artist, led environment teams and directed art. The scope varies by project, and the galleries explain the relevant contribution.",
+        "choices": [
+          {
+            "label": "What did you lead on Hard Bullet?",
+            "to": "hard_bullet"
+          },
+          {
+            "label": "Where can I see the career timeline?",
+            "to": "timeline"
+          }
+        ]
+      },
+      "hard_bullet": {
+        "reply": "I led the environment art work at Digital Shamans on the GexagonVR collaboration, working with the team as the arenas came together in Unity.",
+        "choices": [
+          {
+            "label": "Which galleries should I look at?",
+            "to": "start_here"
+          },
+          {
+            "label": "What other roles have you worked in?",
+            "to": "roles"
+          }
+        ]
+      },
+      "timeline": {
+        "reply": "Open Resume in the navigation. The timeline connects my roles and teams to selected projects and galleries.",
+        "choices": [
+          {
+            "label": "Which galleries should I look at?",
+            "to": "start_here"
+          }
+        ]
+      }
+    }
+  },
+  "resume": {
+    "label": "Career timeline",
+    "note": "This timeline follows my work as a 3D and environment artist through to leading environment teams and directing art. Ask about a project or a role.",
+    "dialogue": {
+      "start": {
+        "choices": [
+          {
+            "label": "What do you do now?",
+            "to": "current"
+          },
+          {
+            "label": "Which earlier projects can I see?",
+            "to": "earlier"
+          }
+        ]
+      },
+      "current": {
+        "reply": "My recent work includes leading Digital Shamans’ environment art on Hard Bullet. I coordinated the team and reviewed the arenas as they came together in Unity.",
+        "choices": [
+          {
+            "label": "Where did you direct art?",
+            "to": "direction"
+          },
+          {
+            "label": "Which earlier projects can I see?",
+            "to": "earlier"
+          }
+        ]
+      },
+      "earlier": {
+        "reply": "At Rebellion I worked on Sniper Elite 4, Battlezone VR and Strange Brigade as an environment artist. I later worked on Phantom: Covert Ops at nDreams.",
+        "choices": [
+          {
+            "label": "Where did you direct art?",
+            "to": "direction"
+          },
+          {
+            "label": "How do I open the artwork?",
+            "to": "galleries"
+          }
+        ]
+      },
+      "direction": {
+        "reply": "I was the art director on our Carve Snowboarding VR concept work. On Couch Heroes, my roles included environment art lead and creative art direction.",
+        "choices": [
+          {
+            "label": "What do you do now?",
+            "to": "current"
+          },
+          {
+            "label": "How do I open the artwork?",
+            "to": "galleries"
+          }
+        ]
+      },
+      "galleries": {
+        "reply": "The project images in the timeline lead to the relevant galleries. Open Behind the Work in a gallery for a closer look at my contribution there.",
+        "choices": [
+          {
+            "label": "Which earlier projects can I see?",
+            "to": "earlier"
+          }
+        ]
+      }
+    }
+  }
+}

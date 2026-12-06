@@ -4,7 +4,12 @@
   {% assign show_dialogue = false %}
   {% if include.voice == 'studio' or include.page_context %}{% assign show_dialogue = true %}{% endif %}
   {% assign opening = nil %}
-  {% if include.page_context == 'home' %}{% assign opening = include.data[include.voice].opening %}{% endif %}
+  {% if include.page_context == 'home' %}{% assign opening = include.data.opening %}{% endif %}
+  {% if include.page_context %}
+    {% capture commentary_payload %}{ {{ include.voice | jsonify }}: {{ include.data | jsonify }} }{% endcapture %}
+  {% else %}
+    {% assign commentary_payload = include.data | jsonify %}
+  {% endif %}
   {% if opening %}
     {% capture invitation %}
       <div class="gallery-commentary__invitation gallery-commentary__questions" hidden>
@@ -15,7 +20,7 @@
   <div class="gallery-commentary-layer">
   <aside class="gallery-commentary" aria-label="Behind the Work" hidden
     data-eve-personality="{{ site.data.eve_personality | jsonify | escape }}"
-    data-commentary="{{ include.data | jsonify | escape }}" data-voice="{{ include.voice | escape }}"
+    data-commentary="{{ commentary_payload | escape }}" data-voice="{{ include.voice | escape }}"
     {% if show_dialogue %}data-dialogue{% endif %}
     {% if include.gallery_title %}data-gallery-title="{{ include.gallery_title | escape }}" data-gallery-description="{{ include.gallery_description | escape }}"{% endif %}
     {% if include.page_context %}data-commentary-page="{{ include.page_context | escape }}"{% endif %}

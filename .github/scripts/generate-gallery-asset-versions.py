@@ -223,7 +223,8 @@ def portfolio_metadata_versions(galleries):
     topics = hashlib.sha256()
     sources = (
         ROOT / '_data' / 'gallery_commentary.json',
-        ROOT / '_data' / 'page_commentary.json',
+        ROOT / '_data' / 'page_commentary_studio.json',
+        ROOT / '_data' / 'page_commentary_personal.json',
         ROOT / 'assets' / 'gallery-commentary-topics.liquid',
     )
     for path in sources:

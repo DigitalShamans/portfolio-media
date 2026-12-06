@@ -33,6 +33,7 @@ class GalleryPage(HTMLParser):
         self.noindex = set()
         self.canonical_urls = []
         self.has_password_gate = False
+        self.page_commentary = []
         self.feed(html)
         self.close()
         self.has_matching_home_link = (len(self.home_links) == 1 and bool(self.home_links[0])
@@ -41,6 +42,8 @@ class GalleryPage(HTMLParser):
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
         classes = (attrs.get("class") or "").split()
+        if tag == 'aside' and 'data-commentary-page' in attrs:
+            self.page_commentary.append(attrs)
         if tag == "a" and "site-brand" in classes:
             self.brand_links.append(attrs.get("href"))
         if tag == "a" and "gallery-home" in classes:
@@ -78,10 +81,33 @@ class GalleryPage(HTMLParser):
             self.values[self.active][-1] += data
 
 
+def page_commentaries():
+    return {
+        voice: json.loads((ROOT / '_data' / f'page_commentary_{voice}.json').read_text(encoding='utf-8'))
+        for voice in ('studio', 'personal')
+    }
+
+
+def validate_page_commentary(site, path, voice, key, pages):
+    page = GalleryPage((site / path).read_text(encoding='utf-8'))
+    if len(page.page_commentary) != 1:
+        raise ValueError(f'{path}: expected one EVE page commentary widget')
+    attrs = page.page_commentary[0]
+    if attrs.get('data-voice') != voice or attrs.get('data-commentary-page') != key:
+        raise ValueError(f'{path}: incorrect EVE page voice or key')
+    if json.loads(attrs['data-commentary']) != {voice: pages[voice][key]}:
+        raise ValueError(f'{path}: EVE page payload does not match the selected commentary')
+    about = attrs.get('data-commentary-about')
+    expected_about = pages['studio']['about'] if voice == 'studio' and key == 'home' else None
+    if (json.loads(about) if about is not None else None) != expected_about:
+        raise ValueError(f'{path}: incorrect EVE About Us dialogue')
+
+
 def validate_commentary_topics(site, sitemap_paths, gallery_descriptions):
     catalogue = json.loads((site / "assets/gallery-commentary-topics.json").read_text(encoding="utf-8"))
     if set(catalogue) != {"studio", "personal"}:
         raise ValueError("commentary search must have a catalogue for each portfolio")
+    pages = page_commentaries()
     for voice, entries in catalogue.items():
         seen = set()
         for entry in entries:
@@ -90,6 +116,10 @@ def validate_commentary_topics(site, sitemap_paths, gallery_descriptions):
                 raise ValueError(f"invalid {voice} commentary search result: {path!r}")
             if not entry["title"] or not entry["context"].get("note"):
                 raise ValueError(f"commentary search result is missing its title or note: {path!r}")
+            if not entry.get('manifest'):
+                authored = pages[voice].get(entry.get('key'))
+                if authored is None or entry['context'] != authored or entry['title'] != authored['label']:
+                    raise ValueError(f'{path}: search context differs from {voice} page commentary')
             if path in gallery_descriptions:
                 description = DESCRIPTION_WHITESPACE.sub(" ", entry["description"]).strip(" ")
                 if description != gallery_descriptions[path]:
@@ -98,6 +128,12 @@ def validate_commentary_topics(site, sitemap_paths, gallery_descriptions):
         home, resume = ("/artur/", "/artur/resume/") if voice == "personal" else ("/", "/resume/")
         if not {home, resume}.issubset(seen) or not seen.intersection(gallery_descriptions):
             raise ValueError(f"commentary search is missing public pages for the {voice} portfolio")
+        expected = {home: 'home', resume: 'resume' if voice == 'personal' else 'about'}
+        by_url = {entry['url']: entry for entry in entries}
+        for path, key in expected.items():
+            if by_url[path]['key'] != key:
+                raise ValueError(f'{path}: incorrect EVE search page key')
+            validate_page_commentary(site, path.lstrip('/') + 'index.html', voice, key, pages)
 
 
 def main(site):

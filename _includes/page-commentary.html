@@ -1,6 +1,12 @@
-{% assign commentary_page = site.data.page_commentary[page.commentary] %}
 {% assign commentary_page_voice = page.portfolio | default: 'studio' %}
-{% if commentary_page[commentary_page_voice] %}
+{% assign commentary_pages = nil %}
+{% if commentary_page_voice == 'studio' %}
+  {% assign commentary_pages = site.data.page_commentary_studio %}
+{% elsif commentary_page_voice == 'personal' %}
+  {% assign commentary_pages = site.data.page_commentary_personal %}
+{% endif %}
+{% assign commentary_page = commentary_pages[page.commentary] %}
+{% if commentary_page %}
   {% if include.part == 'head' %}
     <link rel="stylesheet" href="{{ '/assets/gallery-commentary.css' | relative_url }}?v=35">
     <script src="{{ '/galleries/gallery-data.js' | relative_url }}?v=5" defer></script>
@@ -12,7 +18,7 @@
   {% else %}
     {% assign commentary_about = nil %}
     {% if page.commentary == 'home' and commentary_page_voice == 'studio' %}
-      {% assign commentary_about = site.data.page_commentary.about.studio %}
+      {% assign commentary_about = commentary_pages.about %}
     {% endif %}
     {% include gallery-commentary.html data=commentary_page voice=commentary_page_voice page_context=page.commentary about=commentary_about %}
   {% endif %}

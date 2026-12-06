@@ -34,7 +34,8 @@
   const portfolios = { studio: 'Studio portfolio', personal: 'Personal portfolio' };
   const knowledgeComponents = {
     galleryCommentary: ['Gallery Commentary', 'gallery_commentary.json'],
-    pageCommentary: ['Page Commentary', 'page_commentary.json'],
+    pageCommentaryStudio: ['Studio Page Commentary', 'page_commentary_studio.json'],
+    pageCommentaryPersonal: ['Personal Page Commentary', 'page_commentary_personal.json'],
     personality: ['Personality & Tooltips', 'eve_personality.json']
   };
   const knowledgeHistory = diagnostics.knowledgeVersions?.components ?? {};

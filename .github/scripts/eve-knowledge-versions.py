@@ -12,7 +12,8 @@ REGISTRY = "_data/eve_knowledge_versions.json"
 CHANGELOG = "EVE_CHANGELOG.md"
 COMPONENTS = {
     "galleryCommentary": ("Gallery Commentary", "_data/gallery_commentary.json"),
-    "pageCommentary": ("Page Commentary", "_data/page_commentary.json"),
+    "pageCommentaryStudio": ("Studio Page Commentary", "_data/page_commentary_studio.json"),
+    "pageCommentaryPersonal": ("Personal Page Commentary", "_data/page_commentary_personal.json"),
     "personality": ("Personality & Tooltips", "_data/eve_personality.json"),
 }
 

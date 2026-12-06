@@ -206,12 +206,12 @@ test('ordinary production tool and work platform searches find published work in
   const findTopic = initializeSearch();
   const catalogue = JSON.parse(source('artworks.json')).artworks;
   const commentary = JSON.parse(source('_data/gallery_commentary.json'));
-  const pages = JSON.parse(source('_data/page_commentary.json'));
   const galleries = readdirSync(join(root, 'galleries'), { withFileTypes: true });
   const documents = new Map();
   for (const [voice, prefix] of [['studio', ''], ['personal', '/artur']]) {
-    rawTopics[voice] = Object.entries(pages).filter(([, page]) => page[voice]?.note)
-      .map(([key, page]) => ({ key, title: page[voice].label, context: page[voice], url: key === 'about' ? `${prefix}/#about-us` : `${prefix}/` }));
+    const pages = JSON.parse(source(`_data/page_commentary_${voice}.json`));
+    rawTopics[voice] = Object.entries(pages).filter(([key, page]) => key !== 'jobs' && page?.note)
+      .map(([key, page]) => ({ key, title: page.label, context: page, url: key === 'about' || key === 'resume' ? `${prefix}/resume/` : `${prefix}/` }));
     for (const gallery of galleries) {
       const { name: key } = gallery;
       const manifestPath = `galleries/${key}/gallery.json`;

@@ -1,20 +1,21 @@
 # EVE knowledge versioning
 
-The studio and personal voices share one version per content component, while the
-files retain independent voice sections. Versions are monotonically increasing
+Studio and Personal page commentary have separate authoring files and versions.
+Gallery commentary and personality remain shared between both portfolios. Versions are monotonically increasing
 two-digit minor revisions (0.01, 0.02, …, 0.99, 1.00). They do not version
 JavaScript behavior, flight paths, metadata, or the generated search index.
 
 | Component | Source |
 |---|---|
 | galleryCommentary | `_data/gallery_commentary.json` |
-| pageCommentary | `_data/page_commentary.json` |
+| pageCommentaryStudio | `_data/page_commentary_studio.json` |
+| pageCommentaryPersonal | `_data/page_commentary_personal.json` |
 | personality | `_data/eve_personality.json` |
 
 After changing content, run from the repository root:
 
 ```sh
-python3 .github/scripts/eve-knowledge-versions.py record pageCommentary --summary "Describe the actual change"
+python3 .github/scripts/eve-knowledge-versions.py record pageCommentaryStudio --summary "Describe the actual change"
 python3 .github/scripts/eve-knowledge-versions.py
 ```
 

@@ -9,12 +9,20 @@
         "summary": "Establish the versioning baseline for existing gallery and artwork commentary."
       }
     ],
-    "pageCommentary": [
+    "pageCommentaryStudio": [
       {
         "version": "0.01",
         "date": "2026-12-06",
-        "blob": "5f2c374d24490d7c11ac1383c8a1c393edebc7ec",
-        "summary": "Establish the versioning baseline for existing page commentary."
+        "blob": "b12fae3e624d54c5cca5a844fc29251f6a75d694",
+        "summary": "Establish the independent Studio page commentary baseline; preserve existing Home, About and Jobs dialogue."
+      }
+    ],
+    "pageCommentaryPersonal": [
+      {
+        "version": "0.01",
+        "date": "2026-12-06",
+        "blob": "0e129fae604ef31275212f42a9a5dee09dae0999",
+        "summary": "Establish the independent Personal page commentary baseline; preserve existing Home and Resume dialogue."
       }
     ],
     "personality": [

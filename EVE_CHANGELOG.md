@@ -6,9 +6,13 @@ Generated from `_data/eve_knowledge_versions.json`. Do not edit directly.
 
 - **v0.01 — 2026-12-06:** Establish the versioning baseline for existing gallery and artwork commentary.
 
-## Page Commentary
+## Studio Page Commentary
 
-- **v0.01 — 2026-12-06:** Establish the versioning baseline for existing page commentary.
+- **v0.01 — 2026-12-06:** Establish the independent Studio page commentary baseline; preserve existing Home, About and Jobs dialogue.
+
+## Personal Page Commentary
+
+- **v0.01 — 2026-12-06:** Establish the independent Personal page commentary baseline; preserve existing Home and Resume dialogue.
 
 ## Personality & Tooltips
 

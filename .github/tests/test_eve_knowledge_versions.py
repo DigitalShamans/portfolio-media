@@ -33,15 +33,18 @@ class KnowledgeVersionsTest(unittest.TestCase):
 
     def test_baseline_and_independent_version_increment(self):
         versions.validate(self.root)
-        self.change("pageCommentary")
-        with self.assertRaisesRegex(ValueError, "content changed"):
-            versions.validate(self.root)
-        self.assertEqual(versions.record(self.root, "pageCommentary", "Improve dialogue"), "0.02")
-        registry = versions.validate(self.root)
-        self.assertEqual(registry["components"]["galleryCommentary"][-1]["version"], "0.01")
-        self.assertEqual(registry["components"]["personality"][-1]["version"], "0.01")
-        with self.assertRaisesRegex(ValueError, "has not changed"):
-            versions.record(self.root, "pageCommentary", "No change")
+        for changed in ("pageCommentaryStudio", "pageCommentaryPersonal"):
+            before = versions.validate(self.root)
+            self.change(changed)
+            with self.assertRaisesRegex(ValueError, changed + ": content changed"):
+                versions.validate(self.root)
+            self.assertEqual(versions.record(self.root, changed, "Improve dialogue"), "0.02")
+            after = versions.validate(self.root)
+            for key, entries in before["components"].items():
+                if key != changed:
+                    self.assertEqual(after["components"][key], entries)
+            with self.assertRaisesRegex(ValueError, "has not changed"):
+                versions.record(self.root, changed, "No change")
 
     def test_changelog_and_personality_are_validated(self):
         (self.root / versions.CHANGELOG).write_text("wrong", encoding="utf-8")
