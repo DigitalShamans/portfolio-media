@@ -162,6 +162,16 @@ body:has(dialog[open]) .gallery-commentary {
 
 .gallery-commentary__robot > span { pointer-events: none; }
 
+[data-eve-christmas] .gallery-commentary__robot > span { display: none; }
+
+[data-eve-christmas] .gallery-commentary__robot::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('./eve-christmas-2026.webp') center / contain no-repeat;
+  pointer-events: none;
+}
+
 .gallery-commentary__greeting {
   position: absolute;
   z-index: 1;
@@ -768,7 +778,10 @@ body:has(dialog[open]) .gallery-commentary {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .gallery-commentary__robot > span { animation: gallery-commentary-bob 1.55s ease-in-out infinite; }
+  .gallery-commentary__robot > span,
+  [data-eve-christmas] .gallery-commentary__robot::before {
+    animation: gallery-commentary-bob 1.55s ease-in-out infinite;
+  }
   .gallery-commentary__robot-screen::after { animation: gallery-commentary-cursor 1.55s steps(1, end) infinite; }
   .gallery-commentary__panel:not([hidden]) { animation: gallery-commentary-in 160ms ease-out; }
   @keyframes gallery-commentary-bob {
