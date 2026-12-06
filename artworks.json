@@ -5082,14 +5082,12 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/battlezone-vr/1440p/digital-shamans-artur-perzyna-battlezone-cg3d-6.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/battlezone-vr/1440p/digital-shamans-artur-perzyna-battlezone-cg3d-6.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
         },
         "width": {
           "source": "derived",
@@ -5118,15 +5116,39 @@
           "source": "record",
           "reference": "https://www.artstation.com/artwork/9mb0zW",
           "modifiedAt": "2026-12-03T03:20:59Z"
+        },
+        "caption": {
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
+        },
+        "responsibilities": {
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
+        },
+        "contributors": {
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
         }
       },
       "tags": [
+        "Stereoscopic",
+        "View",
+        "Cityscape",
         "Cockpit",
-        "Stereoscopic View",
-        "Cityscape"
+        "Outdoor"
       ],
       "themes": [
-        "Aviation"
+        "Futuristic",
+        "Science Fiction",
+        "Arcade"
       ],
       "width": 3840,
       "height": 2160,
@@ -5151,7 +5173,23 @@
           "reference": "https://digitalshamans.co.uk/galleries/battlezone-vr/",
           "modifiedAt": "2026-12-03T03:20:59Z"
         }
-      }
+      },
+      "caption": "PlayStation VR - first-person battletank combat game",
+      "genre": [
+        "First-person tank combat game - solo and co-op"
+      ],
+      "responsibilities": [
+        "Bringing selection of a few levels (environments) from prototyping stage to the shipping quality. Involved creation new or adjusting existing 3d assets",
+        "level set-dressing",
+        "creation of technical meshes. Daily and weekly playtesting in VR headset. Placement of vfx and light assets."
+      ],
+      "contributors": [
+        {
+          "name": "Artur Perzyna",
+          "role": "Environment Artist"
+        }
+      ],
+      "title": "Battlezone VR"
     },
     "158f827e-c901-8b07-844b-ed8d5dc3aada": {
       "media": [
@@ -5295,9 +5333,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/battlezone-vr/1440p/the-digital-shaman-battlezone.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
         },
         "width": {
           "source": "derived",
@@ -5326,12 +5363,38 @@
           "source": "record",
           "reference": "https://www.artstation.com/artwork/9mb0zW",
           "modifiedAt": "2026-12-03T03:20:59Z"
+        },
+        "caption": {
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
+        },
+        "responsibilities": {
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
+        },
+        "contributors": {
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
         }
       },
       "tags": [
-        "Logo",
-        "Night",
-        "Cityscape"
+        "Stereoscopic",
+        "View",
+        "Cityscape",
+        "Cockpit",
+        "Outdoor"
       ],
       "width": 3840,
       "height": 2160,
@@ -5356,7 +5419,28 @@
           "reference": "https://digitalshamans.co.uk/galleries/battlezone-vr/",
           "modifiedAt": "2026-12-03T03:20:59Z"
         }
-      }
+      },
+      "caption": "PlayStation VR - first-person battletank combat game",
+      "themes": [
+        "Futuristic",
+        "Science Fiction",
+        "Arcade"
+      ],
+      "genre": [
+        "First-person tank combat game - solo and co-op"
+      ],
+      "responsibilities": [
+        "Bringing selection of a few levels (environments) from prototyping stage to the shipping quality. Involved creation new or adjusting existing 3d assets",
+        "level set-dressing",
+        "creation of technical meshes. Daily and weekly playtesting in VR headset. Placement of vfx and light assets."
+      ],
+      "contributors": [
+        {
+          "name": "Artur Perzyna",
+          "role": "Environment Artist"
+        }
+      ],
+      "title": "Battlezone VR"
     },
     "161f4c7d-2ae3-8d82-bdfc-fecbeccc79a4": {
       "media": [
@@ -6693,14 +6777,12 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/battlezone-vr/1440p/digital-shamans-artur-perzyna-battlezone-cg3d-3.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/battlezone-vr/1440p/digital-shamans-artur-perzyna-battlezone-cg3d-3.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
         },
         "width": {
           "source": "derived",
@@ -6729,15 +6811,39 @@
           "source": "record",
           "reference": "https://www.artstation.com/artwork/9mb0zW",
           "modifiedAt": "2026-12-03T03:20:59Z"
+        },
+        "caption": {
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
+        },
+        "responsibilities": {
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
+        },
+        "contributors": {
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
         }
       },
       "tags": [
+        "Stereoscopic",
+        "View",
+        "Cityscape",
         "Cockpit",
-        "Stereoscopic View",
-        "Cityscape"
+        "Outdoor"
       ],
       "themes": [
-        "Aviation"
+        "Futuristic",
+        "Science Fiction",
+        "Arcade"
       ],
       "width": 3840,
       "height": 2160,
@@ -6762,7 +6868,23 @@
           "reference": "https://digitalshamans.co.uk/galleries/battlezone-vr/",
           "modifiedAt": "2026-12-03T03:20:59Z"
         }
-      }
+      },
+      "caption": "PlayStation VR - first-person battletank combat game",
+      "genre": [
+        "First-person tank combat game - solo and co-op"
+      ],
+      "responsibilities": [
+        "Bringing selection of a few levels (environments) from prototyping stage to the shipping quality. Involved creation new or adjusting existing 3d assets",
+        "level set-dressing",
+        "creation of technical meshes. Daily and weekly playtesting in VR headset. Placement of vfx and light assets."
+      ],
+      "contributors": [
+        {
+          "name": "Artur Perzyna",
+          "role": "Environment Artist"
+        }
+      ],
+      "title": "Battlezone VR"
     },
     "1a460242-bc58-8b4e-af0c-215a00a18328": {
       "media": [
@@ -9667,6 +9789,10 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
         }
       },
       "tags": [
@@ -9674,7 +9800,8 @@
         "Prop Model"
       ],
       "width": 3840,
-      "height": 2160
+      "height": 2160,
+      "artStyle": "Stylised"
     },
     "23af4a71-68a6-86f0-9337-66af7a89b997": {
       "media": [
@@ -9829,14 +9956,12 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/battlezone-vr/1440p/digital-shamans-artur-perzyna-battlezone-presentation-a01-impr-denoised.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/battlezone-vr/1440p/digital-shamans-artur-perzyna-battlezone-presentation-a01-impr-denoised.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
         },
         "width": {
           "source": "derived",
@@ -9865,15 +9990,39 @@
           "source": "record",
           "reference": "https://www.artstation.com/artwork/9mb0zW",
           "modifiedAt": "2026-12-03T03:20:59Z"
+        },
+        "caption": {
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
+        },
+        "responsibilities": {
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
+        },
+        "contributors": {
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
         }
       },
       "tags": [
+        "Stereoscopic",
+        "View",
         "Cityscape",
-        "Night",
-        "Architecture"
+        "Cockpit",
+        "Outdoor"
       ],
       "themes": [
-        "Architecture"
+        "Futuristic",
+        "Science Fiction",
+        "Arcade"
       ],
       "width": 3840,
       "height": 2160,
@@ -9898,7 +10047,23 @@
           "reference": "https://digitalshamans.co.uk/galleries/battlezone-vr/",
           "modifiedAt": "2026-12-03T03:20:59Z"
         }
-      }
+      },
+      "caption": "PlayStation VR - first-person battletank combat game",
+      "genre": [
+        "First-person tank combat game - solo and co-op"
+      ],
+      "responsibilities": [
+        "Bringing selection of a few levels (environments) from prototyping stage to the shipping quality. Involved creation new or adjusting existing 3d assets",
+        "level set-dressing",
+        "creation of technical meshes. Daily and weekly playtesting in VR headset. Placement of vfx and light assets."
+      ],
+      "contributors": [
+        {
+          "name": "Artur Perzyna",
+          "role": "Environment Artist"
+        }
+      ],
+      "title": "Battlezone VR"
     },
     "2429e370-30c2-84c5-a4d5-658386b16e26": {
       "media": [
@@ -10581,14 +10746,12 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/battlezone-vr/1440p/digital-shamans-artur-perzyna-battlezone-presentation-c01-impr-denoised-m.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/battlezone-vr/1440p/digital-shamans-artur-perzyna-battlezone-presentation-c01-impr-denoised-m.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
         },
         "width": {
           "source": "derived",
@@ -10617,15 +10780,39 @@
           "source": "record",
           "reference": "https://www.artstation.com/artwork/9mb0zW",
           "modifiedAt": "2026-12-03T03:20:59Z"
+        },
+        "caption": {
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
+        },
+        "responsibilities": {
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
+        },
+        "contributors": {
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
         }
       },
       "tags": [
+        "Stereoscopic",
+        "View",
         "Cityscape",
-        "Night",
-        "Architecture"
+        "Cockpit",
+        "Outdoor"
       ],
       "themes": [
-        "Architecture"
+        "Futuristic",
+        "Science Fiction",
+        "Arcade"
       ],
       "width": 3840,
       "height": 2160,
@@ -10650,7 +10837,23 @@
           "reference": "https://digitalshamans.co.uk/galleries/battlezone-vr/",
           "modifiedAt": "2026-12-03T03:20:59Z"
         }
-      }
+      },
+      "caption": "PlayStation VR - first-person battletank combat game",
+      "genre": [
+        "First-person tank combat game - solo and co-op"
+      ],
+      "responsibilities": [
+        "Bringing selection of a few levels (environments) from prototyping stage to the shipping quality. Involved creation new or adjusting existing 3d assets",
+        "level set-dressing",
+        "creation of technical meshes. Daily and weekly playtesting in VR headset. Placement of vfx and light assets."
+      ],
+      "contributors": [
+        {
+          "name": "Artur Perzyna",
+          "role": "Environment Artist"
+        }
+      ],
+      "title": "Battlezone VR"
     },
     "27d9ff43-7c3a-8673-9aac-bf6e9bd6a77a": {
       "media": [
@@ -14490,6 +14693,10 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "project": {
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
         }
       },
       "tags": [
@@ -14498,7 +14705,8 @@
         "3D Model"
       ],
       "width": 3840,
-      "height": 2880
+      "height": 2880,
+      "project": "Castle Gear"
     },
     "33f5103a-89b7-825b-b959-4ab91cf5c404": {
       "media": [
@@ -18712,6 +18920,10 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
         }
       },
       "tags": [
@@ -18719,7 +18931,8 @@
         "Prop Model"
       ],
       "width": 1920,
-      "height": 1080
+      "height": 1080,
+      "artStyle": "Stylised"
     },
     "4282e44d-6e4f-8ab0-b755-419e36c04a17": {
       "media": [
@@ -22383,14 +22596,12 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/battlezone-vr/1440p/digital-shamans-artur-perzyna-battlezone-cg3d-5.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/battlezone-vr/1440p/digital-shamans-artur-perzyna-battlezone-cg3d-5.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
         },
         "width": {
           "source": "derived",
@@ -22419,15 +22630,39 @@
           "source": "record",
           "reference": "https://www.artstation.com/artwork/9mb0zW",
           "modifiedAt": "2026-12-03T03:20:59Z"
+        },
+        "caption": {
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
+        },
+        "responsibilities": {
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
+        },
+        "contributors": {
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
         }
       },
       "tags": [
+        "Stereoscopic",
+        "View",
+        "Cityscape",
         "Cockpit",
-        "Stereoscopic View",
-        "Cityscape"
+        "Outdoor"
       ],
       "themes": [
-        "Aviation"
+        "Futuristic",
+        "Science Fiction",
+        "Arcade"
       ],
       "width": 3840,
       "height": 2160,
@@ -22452,7 +22687,23 @@
           "reference": "https://digitalshamans.co.uk/galleries/battlezone-vr/",
           "modifiedAt": "2026-12-03T03:20:59Z"
         }
-      }
+      },
+      "caption": "PlayStation VR - first-person battletank combat game",
+      "genre": [
+        "First-person tank combat game - solo and co-op"
+      ],
+      "responsibilities": [
+        "Bringing selection of a few levels (environments) from prototyping stage to the shipping quality. Involved creation new or adjusting existing 3d assets",
+        "level set-dressing",
+        "creation of technical meshes. Daily and weekly playtesting in VR headset. Placement of vfx and light assets."
+      ],
+      "contributors": [
+        {
+          "name": "Artur Perzyna",
+          "role": "Environment Artist"
+        }
+      ],
+      "title": "Battlezone VR"
     },
     "50f57590-6b41-8100-abf5-cdd3870e57d7": {
       "media": [
@@ -30817,14 +31068,12 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/battlezone-vr/1440p/digital-shamans-artur-perzyna-battlezone-cg3d-1.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/battlezone-vr/1440p/digital-shamans-artur-perzyna-battlezone-cg3d-1.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
         },
         "width": {
           "source": "derived",
@@ -30853,15 +31102,39 @@
           "source": "record",
           "reference": "https://www.artstation.com/artwork/9mb0zW",
           "modifiedAt": "2026-12-03T03:20:59Z"
+        },
+        "caption": {
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
+        },
+        "responsibilities": {
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
+        },
+        "contributors": {
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
         }
       },
       "tags": [
+        "Stereoscopic",
+        "View",
+        "Cityscape",
         "Cockpit",
-        "Stereoscopic View",
-        "Cityscape"
+        "Outdoor"
       ],
       "themes": [
-        "Aviation"
+        "Futuristic",
+        "Science Fiction",
+        "Arcade"
       ],
       "width": 3840,
       "height": 2160,
@@ -30886,7 +31159,23 @@
           "reference": "https://digitalshamans.co.uk/galleries/battlezone-vr/",
           "modifiedAt": "2026-12-03T03:20:59Z"
         }
-      }
+      },
+      "caption": "PlayStation VR - first-person battletank combat game",
+      "genre": [
+        "First-person tank combat game - solo and co-op"
+      ],
+      "responsibilities": [
+        "Bringing selection of a few levels (environments) from prototyping stage to the shipping quality. Involved creation new or adjusting existing 3d assets",
+        "level set-dressing",
+        "creation of technical meshes. Daily and weekly playtesting in VR headset. Placement of vfx and light assets."
+      ],
+      "contributors": [
+        {
+          "name": "Artur Perzyna",
+          "role": "Environment Artist"
+        }
+      ],
+      "title": "Battlezone VR"
     },
     "6ef120bc-fff0-8f71-bbbc-0636ace4117a": {
       "media": [
@@ -34222,14 +34511,12 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/battlezone-vr/1440p/digital-shamans-artur-perzyna-battlezone-presentation-a04-impr-denoised.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/battlezone-vr/1440p/digital-shamans-artur-perzyna-battlezone-presentation-a04-impr-denoised.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
         },
         "width": {
           "source": "derived",
@@ -34258,15 +34545,39 @@
           "source": "record",
           "reference": "https://www.artstation.com/artwork/9mb0zW",
           "modifiedAt": "2026-12-03T03:20:59Z"
+        },
+        "caption": {
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
+        },
+        "responsibilities": {
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
+        },
+        "contributors": {
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
         }
       },
       "tags": [
+        "Stereoscopic",
+        "View",
         "Cityscape",
-        "Night",
-        "Architecture"
+        "Cockpit",
+        "Outdoor"
       ],
       "themes": [
-        "Architecture"
+        "Futuristic",
+        "Science Fiction",
+        "Arcade"
       ],
       "width": 3840,
       "height": 2160,
@@ -34291,7 +34602,23 @@
           "reference": "https://digitalshamans.co.uk/galleries/battlezone-vr/",
           "modifiedAt": "2026-12-03T03:20:59Z"
         }
-      }
+      },
+      "caption": "PlayStation VR - first-person battletank combat game",
+      "genre": [
+        "First-person tank combat game - solo and co-op"
+      ],
+      "responsibilities": [
+        "Bringing selection of a few levels (environments) from prototyping stage to the shipping quality. Involved creation new or adjusting existing 3d assets",
+        "level set-dressing",
+        "creation of technical meshes. Daily and weekly playtesting in VR headset. Placement of vfx and light assets."
+      ],
+      "contributors": [
+        {
+          "name": "Artur Perzyna",
+          "role": "Environment Artist"
+        }
+      ],
+      "title": "Battlezone VR"
     },
     "7bbb2f76-92a1-8727-84bf-622c8484ee6d": {
       "media": [
@@ -39454,14 +39781,12 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/battlezone-vr/1440p/digital-shamans-artur-perzyna-battlezone-presentation-c02-impr-denoised-m.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/battlezone-vr/1440p/digital-shamans-artur-perzyna-battlezone-presentation-c02-impr-denoised-m.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
         },
         "width": {
           "source": "derived",
@@ -39490,16 +39815,39 @@
           "source": "record",
           "reference": "https://www.artstation.com/artwork/9mb0zW",
           "modifiedAt": "2026-12-03T03:20:59Z"
+        },
+        "caption": {
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
+        },
+        "responsibilities": {
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
+        },
+        "contributors": {
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
         }
       },
       "tags": [
+        "Stereoscopic",
+        "View",
+        "Cityscape",
         "Cockpit",
-        "Night",
-        "Architecture"
+        "Outdoor"
       ],
       "themes": [
-        "Architecture",
-        "Aviation"
+        "Futuristic",
+        "Science Fiction",
+        "Arcade"
       ],
       "width": 3840,
       "height": 2160,
@@ -39524,7 +39872,23 @@
           "reference": "https://digitalshamans.co.uk/galleries/battlezone-vr/",
           "modifiedAt": "2026-12-03T03:20:59Z"
         }
-      }
+      },
+      "caption": "PlayStation VR - first-person battletank combat game",
+      "genre": [
+        "First-person tank combat game - solo and co-op"
+      ],
+      "responsibilities": [
+        "Bringing selection of a few levels (environments) from prototyping stage to the shipping quality. Involved creation new or adjusting existing 3d assets",
+        "level set-dressing",
+        "creation of technical meshes. Daily and weekly playtesting in VR headset. Placement of vfx and light assets."
+      ],
+      "contributors": [
+        {
+          "name": "Artur Perzyna",
+          "role": "Environment Artist"
+        }
+      ],
+      "title": "Battlezone VR"
     },
     "8dddc739-8951-829e-9ebe-74d5124d249d": {
       "media": [
@@ -49426,14 +49790,12 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/battlezone-vr/1440p/digital-shamans-artur-perzyna-battlezone-cg3d-7.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/battlezone-vr/1440p/digital-shamans-artur-perzyna-battlezone-cg3d-7.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
         },
         "width": {
           "source": "derived",
@@ -49462,15 +49824,39 @@
           "source": "record",
           "reference": "https://www.artstation.com/artwork/9mb0zW",
           "modifiedAt": "2026-12-03T03:20:59Z"
+        },
+        "caption": {
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
+        },
+        "responsibilities": {
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
+        },
+        "contributors": {
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
         }
       },
       "tags": [
+        "Stereoscopic",
+        "View",
+        "Cityscape",
         "Cockpit",
-        "Stereoscopic View",
-        "Cityscape"
+        "Outdoor"
       ],
       "themes": [
-        "Aviation"
+        "Futuristic",
+        "Science Fiction",
+        "Arcade"
       ],
       "width": 3840,
       "height": 2160,
@@ -49495,7 +49881,23 @@
           "reference": "https://digitalshamans.co.uk/galleries/battlezone-vr/",
           "modifiedAt": "2026-12-03T03:20:59Z"
         }
-      }
+      },
+      "caption": "PlayStation VR - first-person battletank combat game",
+      "genre": [
+        "First-person tank combat game - solo and co-op"
+      ],
+      "responsibilities": [
+        "Bringing selection of a few levels (environments) from prototyping stage to the shipping quality. Involved creation new or adjusting existing 3d assets",
+        "level set-dressing",
+        "creation of technical meshes. Daily and weekly playtesting in VR headset. Placement of vfx and light assets."
+      ],
+      "contributors": [
+        {
+          "name": "Artur Perzyna",
+          "role": "Environment Artist"
+        }
+      ],
+      "title": "Battlezone VR"
     },
     "b123087f-ec1c-8a37-ab66-c5026b58fcdc": {
       "media": [
@@ -51632,9 +52034,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/stylised-artworks/1440p/the-digital-shaman-presentation-3-4-wireframe-01.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
         },
         "width": {
           "source": "derived",
@@ -51643,14 +52044,25 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
         }
       },
       "tags": [
         "Sword",
-        "Prop Model"
+        "Weapon",
+        "Stylised"
       ],
       "width": 1920,
-      "height": 1080
+      "height": 1080,
+      "artStyle": "Stylised",
+      "title": "Stylised Sword"
     },
     "b8ce3c93-3b93-8672-8bd4-d9a4299d9fc8": {
       "media": [
@@ -52463,6 +52875,10 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
         }
       },
       "tags": [
@@ -52470,7 +52886,8 @@
         "Prop Model"
       ],
       "width": 1920,
-      "height": 1080
+      "height": 1080,
+      "artStyle": "Stylised"
     },
     "bc852765-84d6-83be-9828-3e632f8eb222": {
       "media": [
@@ -54272,6 +54689,10 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
         }
       },
       "tags": [
@@ -54279,7 +54700,8 @@
         "Prop Model"
       ],
       "width": 3840,
-      "height": 2160
+      "height": 2160,
+      "artStyle": "Stylised"
     },
     "c3589071-c5d1-848c-bffc-7e0a06ab4ce9": {
       "media": [
@@ -60943,6 +61365,10 @@
         "height": {
           "source": "derived",
           "modifiedAt": "2026-12-02T15:10:32Z"
+        },
+        "project": {
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
         }
       },
       "tags": [
@@ -60951,7 +61377,8 @@
         "3D Model"
       ],
       "width": 3840,
-      "height": 2880
+      "height": 2880,
+      "project": "Castle Gear"
     },
     "d7f07cf8-32fb-8b23-a528-97cbf4e40af6": {
       "media": [
@@ -61577,14 +62004,12 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/battlezone-vr/1440p/digital-shamans-artur-perzyna-battlezone-cg3d-8.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/battlezone-vr/1440p/digital-shamans-artur-perzyna-battlezone-cg3d-8.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
         },
         "width": {
           "source": "derived",
@@ -61613,15 +62038,39 @@
           "source": "record",
           "reference": "https://www.artstation.com/artwork/9mb0zW",
           "modifiedAt": "2026-12-03T03:20:59Z"
+        },
+        "caption": {
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
+        },
+        "responsibilities": {
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
+        },
+        "contributors": {
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
         }
       },
       "tags": [
+        "Stereoscopic",
+        "View",
+        "Cityscape",
         "Cockpit",
-        "Stereoscopic View",
-        "Cityscape"
+        "Outdoor"
       ],
       "themes": [
-        "Aviation"
+        "Futuristic",
+        "Science Fiction",
+        "Arcade"
       ],
       "width": 3840,
       "height": 2160,
@@ -61646,7 +62095,23 @@
           "reference": "https://digitalshamans.co.uk/galleries/battlezone-vr/",
           "modifiedAt": "2026-12-03T03:20:59Z"
         }
-      }
+      },
+      "caption": "PlayStation VR - first-person battletank combat game",
+      "genre": [
+        "First-person tank combat game - solo and co-op"
+      ],
+      "responsibilities": [
+        "Bringing selection of a few levels (environments) from prototyping stage to the shipping quality. Involved creation new or adjusting existing 3d assets",
+        "level set-dressing",
+        "creation of technical meshes. Daily and weekly playtesting in VR headset. Placement of vfx and light assets."
+      ],
+      "contributors": [
+        {
+          "name": "Artur Perzyna",
+          "role": "Environment Artist"
+        }
+      ],
+      "title": "Battlezone VR"
     },
     "da0d4ddc-c977-8158-8971-4f4b1c080781": {
       "media": [
@@ -61729,14 +62194,12 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/battlezone-vr/1440p/digital-shamans-artur-perzyna-battlezone-cg3d-4.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/battlezone-vr/1440p/digital-shamans-artur-perzyna-battlezone-cg3d-4.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
         },
         "width": {
           "source": "derived",
@@ -61765,15 +62228,39 @@
           "source": "record",
           "reference": "https://www.artstation.com/artwork/9mb0zW",
           "modifiedAt": "2026-12-03T03:20:59Z"
+        },
+        "caption": {
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
+        },
+        "responsibilities": {
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
+        },
+        "contributors": {
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
         }
       },
       "tags": [
+        "Stereoscopic",
+        "View",
+        "Cityscape",
         "Cockpit",
-        "Stereoscopic View",
-        "Cityscape"
+        "Outdoor"
       ],
       "themes": [
-        "Aviation"
+        "Futuristic",
+        "Science Fiction",
+        "Arcade"
       ],
       "width": 3840,
       "height": 2160,
@@ -61798,7 +62285,23 @@
           "reference": "https://digitalshamans.co.uk/galleries/battlezone-vr/",
           "modifiedAt": "2026-12-03T03:20:59Z"
         }
-      }
+      },
+      "caption": "PlayStation VR - first-person battletank combat game",
+      "genre": [
+        "First-person tank combat game - solo and co-op"
+      ],
+      "responsibilities": [
+        "Bringing selection of a few levels (environments) from prototyping stage to the shipping quality. Involved creation new or adjusting existing 3d assets",
+        "level set-dressing",
+        "creation of technical meshes. Daily and weekly playtesting in VR headset. Placement of vfx and light assets."
+      ],
+      "contributors": [
+        {
+          "name": "Artur Perzyna",
+          "role": "Environment Artist"
+        }
+      ],
+      "title": "Battlezone VR"
     },
     "da9ad4c0-6584-8d82-986f-fba734ab7061": {
       "media": [
@@ -62278,14 +62781,12 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/battlezone-vr/1440p/digital-shamans-artur-perzyna-battlezone-presentation-a10-impr-denoised.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/battlezone-vr/1440p/digital-shamans-artur-perzyna-battlezone-presentation-a10-impr-denoised.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
         },
         "width": {
           "source": "derived",
@@ -62314,15 +62815,39 @@
           "source": "record",
           "reference": "https://www.artstation.com/artwork/9mb0zW",
           "modifiedAt": "2026-12-03T03:20:59Z"
+        },
+        "caption": {
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
+        },
+        "responsibilities": {
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
+        },
+        "contributors": {
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
         }
       },
       "tags": [
+        "Stereoscopic",
+        "View",
         "Cityscape",
-        "Night",
-        "Architecture"
+        "Cockpit",
+        "Outdoor"
       ],
       "themes": [
-        "Architecture"
+        "Futuristic",
+        "Science Fiction",
+        "Arcade"
       ],
       "width": 3840,
       "height": 2160,
@@ -62347,7 +62872,23 @@
           "reference": "https://digitalshamans.co.uk/galleries/battlezone-vr/",
           "modifiedAt": "2026-12-03T03:20:59Z"
         }
-      }
+      },
+      "caption": "PlayStation VR - first-person battletank combat game",
+      "genre": [
+        "First-person tank combat game - solo and co-op"
+      ],
+      "responsibilities": [
+        "Bringing selection of a few levels (environments) from prototyping stage to the shipping quality. Involved creation new or adjusting existing 3d assets",
+        "level set-dressing",
+        "creation of technical meshes. Daily and weekly playtesting in VR headset. Placement of vfx and light assets."
+      ],
+      "contributors": [
+        {
+          "name": "Artur Perzyna",
+          "role": "Environment Artist"
+        }
+      ],
+      "title": "Battlezone VR"
     },
     "dcf107ae-99d3-8764-871d-a012b930cfaa": {
       "media": [
@@ -62500,14 +63041,12 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/battlezone-vr/1440p/digital-shamans-artur-perzyna-battlezone-cg3d-2.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/battlezone-vr/1440p/digital-shamans-artur-perzyna-battlezone-cg3d-2.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
         },
         "width": {
           "source": "derived",
@@ -62536,15 +63075,39 @@
           "source": "record",
           "reference": "https://www.artstation.com/artwork/9mb0zW",
           "modifiedAt": "2026-12-03T03:20:59Z"
+        },
+        "caption": {
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
+        },
+        "responsibilities": {
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
+        },
+        "contributors": {
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
         }
       },
       "tags": [
+        "Stereoscopic",
+        "View",
+        "Cityscape",
         "Cockpit",
-        "Stereoscopic View",
-        "Cityscape"
+        "Outdoor"
       ],
       "themes": [
-        "Aviation"
+        "Futuristic",
+        "Science Fiction",
+        "Arcade"
       ],
       "width": 3840,
       "height": 2160,
@@ -62569,7 +63132,23 @@
           "reference": "https://digitalshamans.co.uk/galleries/battlezone-vr/",
           "modifiedAt": "2026-12-03T03:20:59Z"
         }
-      }
+      },
+      "caption": "PlayStation VR - first-person battletank combat game",
+      "genre": [
+        "First-person tank combat game - solo and co-op"
+      ],
+      "responsibilities": [
+        "Bringing selection of a few levels (environments) from prototyping stage to the shipping quality. Involved creation new or adjusting existing 3d assets",
+        "level set-dressing",
+        "creation of technical meshes. Daily and weekly playtesting in VR headset. Placement of vfx and light assets."
+      ],
+      "contributors": [
+        {
+          "name": "Artur Perzyna",
+          "role": "Environment Artist"
+        }
+      ],
+      "title": "Battlezone VR"
     },
     "dde3f616-f886-8c53-8968-3e70ef81ef91": {
       "media": [
@@ -63880,14 +64459,12 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/battlezone-vr/1440p/digital-shamans-artur-perzyna-battlezone-presentation-a00b-impr2-denoised.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/battlezone-vr/1440p/digital-shamans-artur-perzyna-battlezone-presentation-a00b-impr2-denoised.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
         },
         "width": {
           "source": "derived",
@@ -63916,15 +64493,39 @@
           "source": "record",
           "reference": "https://www.artstation.com/artwork/9mb0zW",
           "modifiedAt": "2026-12-03T03:20:59Z"
+        },
+        "caption": {
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
+        },
+        "responsibilities": {
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
+        },
+        "contributors": {
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
         }
       },
       "tags": [
+        "Stereoscopic",
+        "View",
         "Cityscape",
-        "Night",
-        "Architecture"
+        "Cockpit",
+        "Outdoor"
       ],
       "themes": [
-        "Architecture"
+        "Futuristic",
+        "Science Fiction",
+        "Arcade"
       ],
       "width": 3840,
       "height": 2160,
@@ -63949,7 +64550,23 @@
           "reference": "https://digitalshamans.co.uk/galleries/battlezone-vr/",
           "modifiedAt": "2026-12-03T03:20:59Z"
         }
-      }
+      },
+      "caption": "PlayStation VR - first-person battletank combat game",
+      "genre": [
+        "First-person tank combat game - solo and co-op"
+      ],
+      "responsibilities": [
+        "Bringing selection of a few levels (environments) from prototyping stage to the shipping quality. Involved creation new or adjusting existing 3d assets",
+        "level set-dressing",
+        "creation of technical meshes. Daily and weekly playtesting in VR headset. Placement of vfx and light assets."
+      ],
+      "contributors": [
+        {
+          "name": "Artur Perzyna",
+          "role": "Environment Artist"
+        }
+      ],
+      "title": "Battlezone VR"
     },
     "e5e0b386-9547-8d62-b795-baf42bdb4944": {
       "media": [
@@ -63964,14 +64581,12 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/battlezone-vr/1440p/digital-shamans-artur-perzyna-battlezone-presentation-c06-impr-denoised-m.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/battlezone-vr/1440p/digital-shamans-artur-perzyna-battlezone-presentation-c06-impr-denoised-m.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
         },
         "width": {
           "source": "derived",
@@ -64000,15 +64615,39 @@
           "source": "record",
           "reference": "https://www.artstation.com/artwork/9mb0zW",
           "modifiedAt": "2026-12-03T03:20:59Z"
+        },
+        "caption": {
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
+        },
+        "responsibilities": {
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
+        },
+        "contributors": {
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-06T21:32:32.7998828+00:00"
         }
       },
       "tags": [
+        "Stereoscopic",
+        "View",
         "Cityscape",
-        "Night",
-        "Architecture"
+        "Cockpit",
+        "Outdoor"
       ],
       "themes": [
-        "Architecture"
+        "Futuristic",
+        "Science Fiction",
+        "Arcade"
       ],
       "width": 3840,
       "height": 2160,
@@ -64033,7 +64672,23 @@
           "reference": "https://digitalshamans.co.uk/galleries/battlezone-vr/",
           "modifiedAt": "2026-12-03T03:20:59Z"
         }
-      }
+      },
+      "caption": "PlayStation VR - first-person battletank combat game",
+      "genre": [
+        "First-person tank combat game - solo and co-op"
+      ],
+      "responsibilities": [
+        "Bringing selection of a few levels (environments) from prototyping stage to the shipping quality. Involved creation new or adjusting existing 3d assets",
+        "level set-dressing",
+        "creation of technical meshes. Daily and weekly playtesting in VR headset. Placement of vfx and light assets."
+      ],
+      "contributors": [
+        {
+          "name": "Artur Perzyna",
+          "role": "Environment Artist"
+        }
+      ],
+      "title": "Battlezone VR"
     },
     "e5ea0049-3ff8-820c-91c1-71a10c96ce28": {
       "media": [
