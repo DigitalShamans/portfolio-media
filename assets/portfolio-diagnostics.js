@@ -35,6 +35,7 @@
   const evidenceSources = {
     record: 'Production records', visual: 'Visual analysis', manual: 'Manual catalogue edits', commentary: 'Authored EVE commentary',
   };
+  const sourceName = origin => origin === 'catalogue' ? 'Artwork catalogue' : evidenceSources[origin];
   let panel, results, summary, status, actions, manualCopy, stylesheet;
   let website, eve;
   let eveVoice = /^\/artur(?:\/|$)/.test(location.pathname) ? 'personal' : 'studio';
@@ -116,6 +117,9 @@
     const before = features[feature];
     if (before?.mode === mode && before.reason === reason && !details) return;
     features[feature] = { mode, reason, details };
+    if (feature === 'eve-result' || feature === 'eve-search') {
+      features[feature].recordedAt = pageId + performance.now();
+    }
     refreshSoon();
   }
 
@@ -293,13 +297,13 @@
     list.append(dt, dd);
   }
 
-  function renderBars(body, rows, total) {
+  function renderBars(body, rows, total, format = ratio) {
     for (const [label, value] of rows) {
       const item = document.createElement('div');
       item.className = 'portfolio-diagnostics__coverage-row';
       const name = document.createElement('span'), count = document.createElement('strong');
       name.textContent = label;
-      count.textContent = ratio(value, total);
+      count.textContent = format(value, total);
       item.append(name, count);
       const bar = document.createElement('progress');
       bar.setAttribute('aria-hidden', 'true');
@@ -310,6 +314,11 @@
       body.append(item);
     }
   }
+
+  const pointsShare = (value, total) => `${value} pts · ${(100 * value / total).toFixed(1)}%`;
+  const identifyMatch = match => [match.title, match.galleryTitle ||
+    (match.reference && match.url?.split('/').filter(Boolean).at(-1)?.replace(/-/g, ' '))]
+    .filter(Boolean).join(' · ');
 
   function indexCounts(report) {
     const count = (value, total) => `${value ?? 'Unknown'}/${total ?? '?'}`;
@@ -323,30 +332,50 @@
     heading.textContent = 'Used in last search';
     body.append(heading);
     const summary = document.createElement('p');
-    summary.textContent = result ? [result.title, result.method, ...(result.corrections ?? [])].filter(Boolean).join(' · ') :
+    summary.textContent = result ? [identifyMatch(result), result.method, ...(result.corrections ?? [])].filter(Boolean).join(' · ') :
       'Search with EVE to see what she used for the match.';
     body.append(summary);
+    let checks;
     if (result?.contributions?.length && result.score > 0) {
-      const label = document.createElement('p');
-      label.textContent = 'Ranking points: ' + result.score + ' · Shares of winning score, not confidence';
-      body.append(label);
-      renderBars(body, result.contributions.map(item => [
-        [item.label, evidenceSources[item.origin]].filter(Boolean).join(' — '), item.points
-      ]), result.score);
+      const evidence = document.createElement('h4');
+      evidence.textContent = 'Evidence contribution';
+      const total = document.createElement('p');
+      total.textContent = `${result.score} ranking points. Shares use the selected match’s total, including bonuses.`;
+      body.append(evidence, total);
+      const isBonus = item => item.kind === 'bonus' || item.label.endsWith(' bonus');
+      const rows = items => items.map(item => [
+        [item.label, sourceName(item.origin)].filter(Boolean).join(' — '), item.points,
+      ]);
+      renderBars(body, rows(result.contributions.filter(item => !isBonus(item))), result.score, pointsShare);
+      const bonuses = result.contributions.filter(isBonus);
+      if (bonuses.length) {
+        const label = document.createElement('h4');
+        label.textContent = 'Ranking bonuses';
+        body.append(label);
+        renderBars(body, rows(bonuses), result.score, pointsShare);
+      }
+
+      const ranking = document.createElement('h4');
+      ranking.textContent = 'Ranking strength';
+      const comparison = document.createElement('p');
+      comparison.textContent = result.competitors?.length
+        ? 'Scores relative to the selected match in the same search pass.'
+        : 'No competing scores recorded for this match.';
+      body.append(ranking, comparison);
       if (result.competitors?.length) {
-        const heading = document.createElement('h4');
-        heading.textContent = 'Competing matches (same search pass)';
-        body.append(heading);
-        renderBars(body, [[result.title + ' (selected)', result.score],
-          ...result.competitors.map(item => [item.title + (item.reference ? ' · ' + item.reference : item.url ? ' · ' + item.url : ''), item.score])], result.score);
+        renderBars(body, [[identifyMatch(result) + ' (selected)', result.score],
+          ...result.competitors.map(item => [identifyMatch(item) + (item.score === result.score ? ' (tied)' : ''), item.score])],
+        result.score, pointsShare);
       }
       const note = document.createElement('p');
-      note.textContent = 'Calibrated confidence: unavailable.';
+      note.textContent = 'Calibrated confidence is unavailable.';
       body.append(note);
+      checks = result.checks?.map(({ kind, field, terms, origin }) =>
+        [[kind === 'required' ? 'Required' : 'Excluded', field, terms?.join(' ')].filter(Boolean).join(' · '), origin])
+        ?? (result.sources ?? []).filter(([label]) => /^(Required metadata|Exclusion checked) · /.test(label));
+    } else {
+      checks = result?.sources;
     }
-    const checks = result?.contributions?.length
-      ? (result.sources ?? []).filter(([label]) => /^(Required metadata|Exclusion checked) · /.test(label))
-      : result?.sources;
     if (checks?.length) {
       const label = document.createElement('p');
       label.textContent = result?.contributions?.length ? 'Eligibility checks (no additional points)' : 'Matching fields (legacy report)';
@@ -354,7 +383,7 @@
       const list = document.createElement('ul');
       for (const [label, origin] of checks) {
         const item = document.createElement('li');
-        item.textContent = [label, evidenceSources[origin]].filter(Boolean).join(' — ');
+        item.textContent = [label, sourceName(origin)].filter(Boolean).join(' — ');
         list.append(item);
       }
       body.append(list);
@@ -363,7 +392,7 @@
       note.textContent = 'EVE selected a preset gallery because the search found no match.';
       body.append(note);
     }
-    if (result && search) {
+    if (result && search && (result.title || result.score)) {
       const index = document.createElement('p');
       index.className = 'portfolio-diagnostics__coverage-source';
       index.textContent = 'Last search index · ' + indexCounts(search);
@@ -372,9 +401,6 @@
   }
 
   function renderCoverage(body, report) {
-    const heading = document.createElement('h4');
-    heading.textContent = 'Available to EVE';
-    body.append(heading);
     if (!report) return;
     const { gallery, artwork, knowledge } = report;
     const source = document.createElement('p');
@@ -405,12 +431,16 @@
   }
 
   function latestMeasurement(feature) {
-    const current = features[feature];
-    if (current?.details?.voice === eveVoice) return current;
-    for (let index = priorPages.length - 1; index >= 0; index--) {
-      const item = priorPages[index]?.features?.[feature];
-      if (item?.details?.voice === eveVoice) return item;
+    let latest, latestTime = -Infinity;
+    for (const { id, features: measurements } of [...priorPages, { id: pageId, features }]) {
+      const item = measurements?.[feature];
+      const time = item?.recordedAt ?? id;
+      if (item?.details?.voice === eveVoice && time >= latestTime) {
+        latest = item;
+        latestTime = time;
+      }
     }
+    return latest;
   }
 
   function renderEve() {
@@ -434,16 +464,18 @@
     renderedValidation = validation;
     renderedResult = lastResult;
     const body = eve.querySelector('[data-eve-results]');
+    const coverage = eve.querySelector('[data-eve-coverage]');
     body.replaceChildren();
+    coverage.replaceChildren();
     const report = validation?.details ?? lastSearch?.details;
     renderLastResult(body, lastResult?.details, lastSearch?.details);
-    renderCoverage(body, report);
+    renderCoverage(coverage, report);
     if (!report) return;
     const detailPanel = document.createElement('details');
     const detailTitle = document.createElement('summary');
     detailTitle.textContent = 'Technical details';
     detailPanel.append(detailTitle);
-    body.append(detailPanel);
+    coverage.append(detailPanel);
     const row = coverageRow;
     const request = result => [result?.state, result?.failure, result?.revision && 'revision ' + result.revision.slice(0, 12)]
       .filter(Boolean).join(' · ');
@@ -693,13 +725,14 @@
       '<details class="portfolio-diagnostics__website" data-website-diagnostics><summary>Website diagnostics</summary>' +
       '<p data-environment></p><p data-libraries></p><dl></dl>' +
       '<div class="portfolio-diagnostics__actions"><button type="button" data-record>Record 10 seconds</button></div></details>' +
-      '<details class="portfolio-diagnostics__eve" data-eve-diagnostics><summary>EVE — Knowledge Coverage</summary>' +
+      '<details class="portfolio-diagnostics__eve" data-eve-diagnostics><summary>EVE diagnostics</summary>' +
       '<div class="portfolio-diagnostics__portfolios" role="group" aria-label="Portfolio coverage">' +
       '<button type="button" data-eve-voice="studio" aria-pressed="false">Studio portfolio</button>' +
       '<button type="button" data-eve-voice="personal" aria-pressed="false">Personal portfolio</button></div>' +
+      '<div data-eve-results></div><h4>Knowledge coverage</h4>' +
       '<p data-eve-status role="status">Not measured.</p><div class="portfolio-diagnostics__actions">' +
       '<button type="button" data-eve-run disabled>Run full validation</button></div>' +
-      '<div data-eve-results></div></details>' +
+      '<div data-eve-coverage></div></details>' +
       '<div class="portfolio-diagnostics__actions"><button type="button" data-copy>Copy report</button><button type="button" data-exit>Exit diagnostics</button></div>' +
       '<div class="portfolio-diagnostics__status" role="status"></div>' +
       '<textarea aria-label="Diagnostic report" rows="7" readonly hidden></textarea></div>';

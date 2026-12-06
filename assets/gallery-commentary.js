@@ -1451,18 +1451,19 @@
     return { entry, context, turns, replies: searchReplies(turns) };
   }
 
-  function searchCandidate(entry) {
+  function searchCandidate(entry, trace) {
     const artwork = Boolean(entry.reference);
     const names = (artwork ? [entry.searchTitle ?? entry.title] : [entry.title, entry.key, ...(entry.aliases ?? [])])
       .filter(Boolean).map(searchWords);
-    const contextWords = artwork
-      ? searchWords(entry.artworkEvidence ?? entry.context?.note ?? '')
-      : [entry.context.note, entry.description].filter(Boolean).flatMap(searchWords);
+    const commentaryWords = !artwork ? searchWords(entry.context.note ?? '') : undefined;
+    const contextWords = artwork ? searchWords(entry.artworkEvidence ?? entry.context?.note ?? '')
+      : [...commentaryWords, ...searchWords(entry.description ?? '')];
     const replies = artwork
       ? searchReplies(dialogueTurns(entry.context, entry.context.questions ?? []))
       : searchTopic(entry).replies;
     return {
       entry, fields: searchFields(entry), names, nameWords: names.flat(), contextWords,
+      commentaryWords: trace ? commentaryWords : undefined,
       replies: replies.map(reply => ({
         reply, labels: [reply.id, ...reply.labels].map(searchWords), answerWords: searchWords(reply.answer),
       })),
@@ -1474,6 +1475,8 @@
       ...candidate,
       nameWords: [...candidate.nameWords, ...candidate.names.flatMap(recognizeSubjects)],
       contextWords: [...candidate.contextWords, ...recognizeSubjects(candidate.contextWords)],
+      commentaryWords: candidate.commentaryWords &&
+        [...candidate.commentaryWords, ...recognizeSubjects(candidate.commentaryWords)],
       fields: candidate.fields.map(field => subjectFields.has(field.label)
         ? { ...field, terms: [...field.terms, ...field.values.flatMap(recognizeSubjects)] }
         : field),
@@ -1564,9 +1567,10 @@
     let best;
     let bestScore = 0;
     const ranked = trace ? new Map() : undefined;
-    const identity = entry => JSON.stringify([entry.url ?? '', entry.reference ?? '', entry.title]);
+    const identity = entry => entry.catalogueArtwork && entry.reference
+      ? 'artwork:' + entry.reference : JSON.stringify([entry.url, entry.reference, entry.key ?? entry.title]);
 
-    for (const { entry, fields, names, nameWords, contextWords, replies } of candidates) {
+    for (const { entry, fields, names, nameWords, contextWords, commentaryWords, replies } of candidates) {
       const artwork = Boolean(entry.reference);
       const requirement = artwork ? artworkRequirements : galleryRequirements;
       if (!requirement) continue;
@@ -1596,11 +1600,16 @@
         const sources = trace ? new Map() : undefined;
         const points = trace ? new Map() : undefined;
         let score = currentScore;
-        const add = (label, value, origin) => {
+        const add = (label, value, origin, kind) => {
           score += value;
-          if (points) points.set(label, { label, origin, points: (points.get(label)?.points ?? 0) + value });
+          if (points) {
+            const key = label + ':' + (origin ?? '');
+            points.set(key, { label, origin, kind, points: (points.get(key)?.points ?? 0) + value });
+          }
         };
-        if (currentScore && points) points.set('Current page bonus', { label: 'Current page bonus', points: currentScore });
+        if (currentScore && points) {
+          points.set('Current page bonus', { label: 'Current page bonus', kind: 'bonus', points: currentScore });
+        }
         for (const word of words) {
           const field = fields.find(({ terms }) => matchesWord(terms, word));
           if (word === standaloneVR) {
@@ -1619,27 +1628,40 @@
             sources?.set('Dialogue answer', 'commentary');
             add('Dialogue answer', 2, 'commentary');
           } else if (matchesWord(contextWords, word)) {
-            sources?.set(artwork ? 'Artwork description / caption' : 'Page or gallery description / commentary',
-              entry.evidenceOrigins?.Description);
-            add(artwork ? 'Artwork description / caption' : 'Page or gallery description / commentary', 2, entry.evidenceOrigins?.Description);
+            const commentary = commentaryWords && matchesWord(commentaryWords, word);
+            const label = artwork ? 'Artwork description / caption'
+              : commentary ? 'Page or gallery commentary' : 'Page or gallery description';
+            const origin = commentary ? 'commentary' : entry.evidenceOrigins?.Description;
+            sources?.set(label, origin);
+            add(label, 2, origin);
           } else return;
         }
         // Prefer a named project to passing references, and a matching prompt to general copy.
-        if (!reply && names.some(name => name.join(' ') === phrase)) { add('Exact title bonus', 20); }
-        if (reply && labels.some(label => label.join(' ') === phrase)) { add('Exact dialogue question bonus', 12); }
+        if (!reply && names.some(name => name.join(' ') === phrase)) add('Exact title bonus', 20, undefined, 'bonus');
+        if (reply && labels.some(label => label.join(' ') === phrase)) add('Exact dialogue question bonus', 12, undefined, 'bonus');
         if (ranked) {
           const key = identity(entry);
-          if (score > (ranked.get(key)?.score ?? 0)) ranked.set(key, { title: entry.title, reference: entry.reference, url: entry.url, score });
+          if (score > (ranked.get(key)?.score ?? 0)) {
+            ranked.set(key, { title: entry.title, galleryTitle: entry.galleryTitle, reference: entry.reference, url: entry.url, score });
+          }
         }
         if (score > bestScore) {
+          let checks;
           if (sources) {
-            for (const requirement of technical) {
-              const field = fields.find(item => requirement.labels.includes(item.label) && matchesValue(item, requirement.words));
+            checks = standaloneQuery
+              ? [{ kind: 'required', field: 'Standalone VR production target', origin: artwork ? undefined : 'commentary' }]
+              : [];
+            for (const { labels, words } of technical) {
+              const field = fields.find(item => labels.includes(item.label) && matchesValue(item, words));
               sources.set(`Required metadata · ${field.label}`, fieldOrigin(field.label));
+              checks.push({ kind: 'required', field: field.label, terms: words, origin: fieldOrigin(field.label) });
             }
-            for (const label of supportingFields) sources.set(`Exclusion checked · ${label}`, fieldOrigin(label));
+            for (const [index, label] of supportingFields.entries()) {
+              sources.set(`Exclusion checked · ${label}`, fieldOrigin(label));
+              checks.push({ kind: 'excluded', field: label, terms: exclusionsByFacet[index].terms, origin: fieldOrigin(label) });
+            }
           }
-          best = { entry, reply, supportingFields, score, sources: sources && [...sources], contributions: points && [...points.values()] };
+          best = { entry, reply, supportingFields, score, checks, sources: sources && [...sources], contributions: points && [...points.values()] };
           bestScore = score;
         }
       }
@@ -1655,7 +1677,7 @@
   function findTopic(query, entries, isCurrent, trace = false) {
     const conditions = typeof query === 'string' ? parseSearchQuery(query) : query;
     if (!conditions.words.length || conditions.ambiguousExclusion) return;
-    const candidates = entries.map(searchCandidate);
+    const candidates = entries.map(entry => searchCandidate(entry, trace));
     const fields = candidates.flatMap(candidate => candidate.fields);
     let subjectCandidates;
 
@@ -1685,9 +1707,10 @@
       }
     }
     if (!best) return;
-    const { entry, reply, supportingFields, words, recognizedSubject, sources, score, contributions, competitors } = best;
+    const { entry, reply, supportingFields, words, recognizedSubject, sources, score, contributions, competitors, checks } = best;
     const evidence = metadataEvidence(entry, words, supportingFields, conditions.platformScope, conditions.explicitWorkTarget);
-    return { ...searchTopic(entry, evidence), reply, supportingFields, corrections, recognizedSubject, sources, ...(trace ? { score, contributions, competitors } : {}) };
+    return { ...searchTopic(entry, evidence), reply, supportingFields, corrections, recognizedSubject, sources,
+      ...(trace ? { score, contributions, competitors, checks } : {}) };
   }
 
   function metadataEvidence(entry, words, supportingFields = [], platformScope, explicitWorkTarget) {
@@ -2186,9 +2209,13 @@
     searchForm.addEventListener('submit', async event => {
       event.preventDefault();
       const query = searchInput.value.trim();
-      if (!query) return;
       const request = ++searchRequest;
       const diagnostics = globalThis.window?.PortfolioDiagnostics;
+      const trace = Boolean(diagnostics) && !protectedAccess;
+      if (!query) {
+        diagnostics?.state('eve-result', 'Last search result', undefined, { voice, method: 'No result' });
+        return;
+      }
       diagnostics?.state('eve-result', 'Last search result', undefined, { voice, method: 'Search pending' });
       const conditions = parseSearchQuery(query);
       if (conditions.ambiguousExclusion) {
@@ -2219,26 +2246,36 @@
       }
       for (const topic of [...candidates]) {
         for (const artwork of topic.artworks ?? []) {
-          const entry = { ...artwork, url: topic.url, parent: topic.context };
+          const entry = { ...artwork, url: topic.url, parent: topic.context, ...(trace ? { galleryTitle: topic.title } : {}) };
           if (!filters?.active || filters.matchesTopic(entry)) candidates.push(entry);
         }
       }
-      const result = findTopic(conditions, candidates, isCurrent, Boolean(diagnostics));
-      if (protectedAccess && result?.entry.url === location.pathname) {
-        diagnostics?.state('eve-result', 'Last search result', undefined, { voice, method: 'Protected match — evidence not persisted' });
-        if (protectedAccess.isActive()) showMatch(result, query, true);
-        return;
+      const result = findTopic(conditions, candidates, isCurrent, trace);
+      if (protectedAccess) {
+        // The protected index can influence eligibility and spelling even when a public entry wins.
+        const protectedMatch = result?.entry.url === location.pathname;
+        const method = protectedMatch ? 'Protected match — evidence not persisted' : 'Restricted gallery search';
+        diagnostics?.state('eve-result', 'Last search result', undefined, { voice, method });
+        if (protectedMatch) {
+          if (protectedAccess.isActive()) showMatch(result, query, true);
+          return;
+        }
       }
       const fallback = result ? undefined : chooseFallbackGallery(topics, fallbackGalleries, location.pathname) ??
         (filters?.active ? topics.find(topic => topic.manifest && topic.url !== location.pathname) ??
           topics.find(topic => topic.manifest) : undefined);
-      diagnostics?.state('eve-result', 'Last search result', undefined, {
-        voice, title: (result?.entry ?? fallback)?.title,
-        method: !result ? fallback ? 'Gallery fallback' : 'No result' :
-          result.corrections?.size ? 'Spelling correction' : result.recognizedSubject ? 'Subject recognition' : 'Direct match',
-        corrections: result?.corrections && [...result.corrections.values()], sources: result?.sources,
-        score: result?.score, contributions: result?.contributions, competitors: protectedAccess ? undefined : result?.competitors,
-      });
+      if (trace) {
+        const method = !result ? fallback ? 'Gallery fallback' : 'No result'
+          : result.corrections?.size ? result.recognizedSubject ? 'Spelling correction and subject recognition' : 'Spelling correction'
+            : result.recognizedSubject ? 'Subject recognition' : 'Direct match';
+        diagnostics.state('eve-result', 'Last search result', undefined, {
+          voice, title: (result?.entry ?? fallback)?.title,
+          method,
+          corrections: result?.corrections && [...result.corrections.values()], sources: result?.sources,
+          score: result?.score, contributions: result?.contributions, checks: result?.checks,
+          galleryTitle: result?.entry.galleryTitle, competitors: result?.competitors,
+        });
+      }
       if (!result && !fallback) {
         searchStatus.textContent = filters?.active ? 'Try another search or show all work.' :
           'Could not load gallery suggestions. Try again.';
