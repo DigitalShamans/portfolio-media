@@ -155,7 +155,7 @@
     },
     "responsibilities": {
       "source": "manual",
-      "modifiedAt": "2026-12-06T17:47:40.0226077+00:00"
+      "modifiedAt": "2026-12-06T22:25:45.7880552+00:00"
     },
     "contributors": {
       "source": "manual",
@@ -228,8 +228,7 @@
   "productionPeriod": "2016",
   "responsibilities": [
     "Bringing selection of a levels (environments) from prototyping stage to the shipping quality. Involving creation of new or adjusting existing 3d assets",
-    "set-dressing levels",
-    "creation of technical meshes. Daily and weekly playtesting in VR headset. Placement of vfx and light assets."
+    "set-dressing levels and creation of technical meshes. Daily and weekly playtesting in VR headset. Placement of vfx and light assets."
   ],
   "contributors": [
     {
