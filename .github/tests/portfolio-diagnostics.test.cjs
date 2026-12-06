@@ -211,10 +211,11 @@ function floatingWindow(stored = new Map(), width = 900, height = 700) {
   const positionKey = 'portfolio-diagnostics-position-v1';
   const window = { innerWidth: width, innerHeight: height,
     addEventListener: (type, callback) => { windowHandlers[type] = callback; } };
-  const summary = { setAttribute() {}, setPointerCapture() {},
+  const summary = { dataset: {}, setAttribute() {}, setPointerCapture() {}, getBoundingClientRect: () => ({ height: 36 }),
     addEventListener: (type, callback) => { handlers[type] = callback; } };
   const panel = {
     dataset: {}, width: 200, height: 100,
+    querySelectorAll: () => [],
     style: { setProperty: (key, value) => properties.set(key, value) },
     addEventListener: (type, callback) => { panelHandlers[type] = callback; },
     getBoundingClientRect() { return {
@@ -229,6 +230,7 @@ function floatingWindow(stored = new Map(), width = 900, height = 700) {
     sessionStorage, positionKey, signal: controller.signal });
   function fire(type, overrides = {}) {
     const event = { type, button: 0, pointerId: 1, clientX: 400, clientY: 520, detail: 1,
+      currentTarget: summary,
       preventDefault() { this.prevented = true; }, stopPropagation() {}, stopImmediatePropagation() {}, ...overrides };
     handlers[type](event);
     return event;

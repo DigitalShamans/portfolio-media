@@ -1,10 +1,13 @@
 .portfolio-diagnostics {
+  --diagnostics-resize-edge: 10px;
+  --diagnostics-resize-corner: 20px;
   position: fixed;
   z-index: 90;
   inset-block-end: max(.75rem, env(safe-area-inset-bottom));
   inset-inline: 0;
-  width: min(35rem, calc(var(--diagnostics-viewport-width, 100%) - 1.5rem));
-  max-width: calc(var(--diagnostics-viewport-width, 100%) - 1.5rem);
+  box-sizing: border-box;
+  width: min(var(--diagnostics-width, 35rem), calc(var(--diagnostics-viewport-width, 100%) - 24px));
+  max-width: calc(var(--diagnostics-viewport-width, 100%) - 24px);
   margin-inline: auto;
   color-scheme: dark;
   color: #f4f4f4;
@@ -15,6 +18,13 @@
   box-shadow: 0 4px 20px #0008;
 }
 .portfolio-diagnostics:not([open]) { width: fit-content; }
+.portfolio-diagnostics[open][data-resized] {
+  --diagnostics-window-height: min(var(--diagnostics-height), calc(var(--diagnostics-viewport-height, 100dvh) - 24px));
+  height: var(--diagnostics-window-height);
+}
+@media (pointer: coarse) {
+  .portfolio-diagnostics { --diagnostics-resize-edge: 16px; --diagnostics-resize-corner: 24px; }
+}
 @media (max-width: 40rem) and (pointer: coarse) {
   .portfolio-diagnostics:not([open]):not([data-positioned]) { margin-inline: auto .75rem; }
 }
@@ -23,11 +33,57 @@
 .portfolio-diagnostics > summary::after { content: ''; position: absolute; right: .7rem; top: 50%; width: .65rem; height: .6rem; transform: translateY(-50%); background: repeating-linear-gradient(to bottom, currentColor 0 1px, transparent 1px 4px); opacity: .6; }
 .portfolio-diagnostics[data-dragging] > summary { cursor: grabbing; }
 .portfolio-diagnostics__body {
-  max-height: min(62dvh, 30rem, max(0px, calc(var(--diagnostics-viewport-height, 100dvh) - 4.5rem)));
+  box-sizing: border-box;
+  max-height: min(62dvh, 30rem,
+    max(0px, calc(var(--diagnostics-viewport-height, 100dvh) - var(--diagnostics-header-height, 3rem) - 26px)));
   overflow: auto;
   overscroll-behavior: contain;
   border-top: 1px solid #414141;
   padding: .65rem .8rem;
+}
+.portfolio-diagnostics[open][data-resized] > .portfolio-diagnostics__body {
+  max-height: none;
+  height: max(0px, calc(var(--diagnostics-window-height) - var(--diagnostics-header-height, 3rem) - 2px));
+}
+.portfolio-diagnostics__resize {
+  position: absolute;
+  z-index: 1;
+  touch-action: none;
+}
+.portfolio-diagnostics:not([open]) > .portfolio-diagnostics__resize { display: none; }
+.portfolio-diagnostics__resize:is([data-resize-edge="top"], [data-resize-edge="bottom"]) {
+  left: 10px;
+  right: 10px;
+  height: var(--diagnostics-resize-edge);
+  cursor: ns-resize;
+}
+.portfolio-diagnostics__resize:is([data-resize-edge="left"], [data-resize-edge="right"]) {
+  top: 10px;
+  bottom: 10px;
+  width: var(--diagnostics-resize-edge);
+  cursor: ew-resize;
+}
+.portfolio-diagnostics__resize[data-resize-edge~="top"] { top: calc(-.5 * var(--diagnostics-resize-edge)); }
+.portfolio-diagnostics__resize[data-resize-edge~="bottom"] { bottom: calc(-.5 * var(--diagnostics-resize-edge)); }
+.portfolio-diagnostics__resize[data-resize-edge~="left"] { left: calc(-.5 * var(--diagnostics-resize-edge)); }
+.portfolio-diagnostics__resize[data-resize-edge~="right"] { right: calc(-.5 * var(--diagnostics-resize-edge)); }
+.portfolio-diagnostics__resize[data-resize-edge*=" "] {
+  z-index: 2;
+  width: var(--diagnostics-resize-corner);
+  height: var(--diagnostics-resize-corner);
+}
+.portfolio-diagnostics__resize:is([data-resize-edge="top left"], [data-resize-edge="bottom right"]) { cursor: nwse-resize; }
+.portfolio-diagnostics__resize:is([data-resize-edge="top right"], [data-resize-edge="bottom left"]) { cursor: nesw-resize; }
+.portfolio-diagnostics__resize[data-resize-edge="bottom right"]::after {
+  content: '';
+  position: absolute;
+  right: calc(.5 * var(--diagnostics-resize-edge) + 2px);
+  bottom: calc(.5 * var(--diagnostics-resize-edge) + 2px);
+  width: 9px;
+  height: 9px;
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+  background: repeating-linear-gradient(135deg, transparent 0 2px, currentColor 2px 3px, transparent 3px 4px);
+  opacity: .6;
 }
 .portfolio-diagnostics p { margin: 0 0 .55rem; }
 .portfolio-diagnostics dl { margin: 0 0 .7rem; }

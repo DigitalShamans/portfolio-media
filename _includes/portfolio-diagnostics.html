@@ -45,7 +45,7 @@
 
     const diagnostics = window.PortfolioDiagnostics = {
       pending, knowledgeVersions, observer, enabledKey, reportKey, positionKey, viewKey, loadingLibraries, expandOnLoad, section: {{ include.section | jsonify }},
-      style: {{ '/assets/portfolio-diagnostics.css?v=7' | relative_url | jsonify }}
+      style: {{ '/assets/portfolio-diagnostics.css?v=9' | relative_url | jsonify }}
     };
     for (const method of ['state', 'event', 'count', 'sample']) {
       diagnostics[method] = (...args) => {
@@ -72,7 +72,7 @@
       });
     }, { capture: true, signal: observer.signal });
     const script = document.createElement('script');
-    script.src = {{ '/assets/portfolio-diagnostics.js?v=17' | relative_url | jsonify }};
+    script.src = {{ '/assets/portfolio-diagnostics.js?v=19' | relative_url | jsonify }};
     script.addEventListener('error', () => {
       const message = document.createElement('p');
       message.textContent = 'Website diagnostics could not load. Reload to retry.';
