@@ -2211,6 +2211,7 @@
       const query = searchInput.value.trim();
       const request = ++searchRequest;
       const diagnostics = globalThis.window?.PortfolioDiagnostics;
+      const trace = Boolean(diagnostics) && !protectedAccess;
       if (!query) {
         diagnostics?.state('eve-result', 'Last search result', undefined, { voice, method: 'No result' });
         return;
@@ -2245,29 +2246,36 @@
       }
       for (const topic of [...candidates]) {
         for (const artwork of topic.artworks ?? []) {
-          const entry = { ...artwork, url: topic.url, parent: topic.context, ...(diagnostics ? { galleryTitle: topic.title } : {}) };
+          const entry = { ...artwork, url: topic.url, parent: topic.context, ...(trace ? { galleryTitle: topic.title } : {}) };
           if (!filters?.active || filters.matchesTopic(entry)) candidates.push(entry);
         }
       }
-      const result = findTopic(conditions, candidates, isCurrent, Boolean(diagnostics));
-      if (protectedAccess && result?.entry.url === location.pathname) {
-        diagnostics?.state('eve-result', 'Last search result', undefined, { voice, method: 'Protected match — evidence not persisted' });
-        if (protectedAccess.isActive()) showMatch(result, query, true);
-        return;
+      const result = findTopic(conditions, candidates, isCurrent, trace);
+      if (protectedAccess) {
+        // The protected index can influence eligibility and spelling even when a public entry wins.
+        const protectedMatch = result?.entry.url === location.pathname;
+        const method = protectedMatch ? 'Protected match — evidence not persisted' : 'Restricted gallery search';
+        diagnostics?.state('eve-result', 'Last search result', undefined, { voice, method });
+        if (protectedMatch) {
+          if (protectedAccess.isActive()) showMatch(result, query, true);
+          return;
+        }
       }
       const fallback = result ? undefined : chooseFallbackGallery(topics, fallbackGalleries, location.pathname) ??
         (filters?.active ? topics.find(topic => topic.manifest && topic.url !== location.pathname) ??
           topics.find(topic => topic.manifest) : undefined);
-      const method = !result ? fallback ? 'Gallery fallback' : 'No result'
-        : result.corrections?.size ? result.recognizedSubject ? 'Spelling correction and subject recognition' : 'Spelling correction'
-          : result.recognizedSubject ? 'Subject recognition' : 'Direct match';
-      diagnostics?.state('eve-result', 'Last search result', undefined, {
-        voice, title: (result?.entry ?? fallback)?.title,
-        method,
-        corrections: result?.corrections && [...result.corrections.values()], sources: result?.sources,
-        score: result?.score, contributions: result?.contributions, checks: result?.checks,
-        galleryTitle: result?.entry.galleryTitle, competitors: protectedAccess ? undefined : result?.competitors,
-      });
+      if (trace) {
+        const method = !result ? fallback ? 'Gallery fallback' : 'No result'
+          : result.corrections?.size ? result.recognizedSubject ? 'Spelling correction and subject recognition' : 'Spelling correction'
+            : result.recognizedSubject ? 'Subject recognition' : 'Direct match';
+        diagnostics.state('eve-result', 'Last search result', undefined, {
+          voice, title: (result?.entry ?? fallback)?.title,
+          method,
+          corrections: result?.corrections && [...result.corrections.values()], sources: result?.sources,
+          score: result?.score, contributions: result?.contributions, checks: result?.checks,
+          galleryTitle: result?.entry.galleryTitle, competitors: result?.competitors,
+        });
+      }
       if (!result && !fallback) {
         searchStatus.textContent = filters?.active ? 'Try another search or show all work.' :
           'Could not load gallery suggestions. Try again.';

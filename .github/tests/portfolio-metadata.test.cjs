@@ -1227,25 +1227,36 @@ test('EVE ranks distinct eligible artworks on the successful spelling pass', () 
     [['required', 'Engine', 'asura'], ['excluded', 'Engine', 'unity']]);
 });
 
-test('a protected match can be shown without putting its title, artwork or scores in diagnostics', async () => {
+test('searches started in a protected gallery keep private evidence out of diagnostics for every winner', async () => {
   const start = commentaryScript.indexOf("    searchForm.addEventListener('submit'");
   const end = commentaryScript.indexOf("    searchInput.addEventListener('input'");
-  const url = '/galleries/restricted-fixture/';
-  const entry = { title: 'Private fixture title', reference: 'private-fixture-artwork', url };
-  const publicMatch = { title: 'Public fixture', score: 9 };
-  const match = { entry, score: 29, contributions: [{ label: 'Artwork title', points: 29 }], competitors: [publicMatch] };
-  const report = [];
-  let submit, shown;
-  runInNewContext(commentaryScript.slice(start, end), {
-    searchForm: { addEventListener(_type, callback) { submit = callback; } },
-    searchInput: { value: 'sample' }, searchStatus: {}, searchRequest: 0, voice: 'studio',
-    window: { PortfolioDiagnostics: { state(_feature, _mode, _reason, details) { report.push(details); } } },
-    loadSearchIndex: async () => [], parseSearchQuery: () => ({}), findTopic: () => match, isCurrent: () => true,
-    protectedAccess: { isActive: () => true }, metadata: undefined, filters: undefined, location: { pathname: url },
-    showMatch: result => { shown = result; },
-  });
-  await submit({ preventDefault() {} });
-  assert.equal(shown, match);
-  assert.deepEqual(JSON.parse(JSON.stringify(report.at(-1))),
-    { voice: 'studio', method: 'Protected match — evidence not persisted' });
+  const restricted = '/galleries/restricted-fixture/';
+  const publicPage = '/galleries/public-fixture/';
+  for (const [url, method] of [[restricted, 'Protected match — evidence not persisted'], [publicPage, 'Restricted gallery search']]) {
+    const entry = url === restricted ? { title: 'Private fixture title', reference: 'private-fixture-artwork', url }
+      : { title: 'Public fixture title', url };
+    const match = {
+      entry, score: 29, contributions: [{ label: 'Title', points: 29 }], supportingFields: ['Engine'],
+      checks: [{ kind: 'excluded', field: 'Engine', terms: ['private-fixture-engine'] }],
+      competitors: [{ title: 'Other fixture', score: 8 }],
+    };
+    const report = [];
+    const location = new URL(restricted, origin);
+    let submit, shown, destination;
+    location.assign = href => { destination = new URL(href); };
+    runInNewContext(commentaryScript.slice(start, end), {
+      searchForm: { addEventListener(_type, callback) { submit = callback; } },
+      searchInput: { value: 'sample' }, searchStatus: {}, searchRequest: 0, voice: 'studio',
+      window: { PortfolioDiagnostics: { state(_feature, _mode, _reason, details) { report.push(details); } } },
+      loadSearchIndex: async () => [], parseSearchQuery: () => ({}), isCurrent: () => true,
+      findTopic: (_conditions, _candidates, _current, trace) => { assert.equal(trace, false); return match; },
+      protectedAccess: { isActive: () => true }, metadata: undefined, filters: undefined, location,
+      showMatch: result => { shown = result; }, URL, URLSearchParams, staticPage: false,
+      captureHistorySource: () => ({}), rememberCrossPageArrival: () => {},
+    });
+    await submit({ preventDefault() {} });
+    if (url === restricted) assert.equal(shown, match);
+    else assert.equal(destination.pathname, publicPage);
+    assert.deepEqual(JSON.parse(JSON.stringify(report.at(-1))), { voice: 'studio', method });
+  }
 });
