@@ -617,7 +617,8 @@ function initializeGreetings({ random, storage, tooltipTop = 100, reload = false
     getBoundingClientRect: () => ({ bottom: 36 }),
   });
   const icons = [icon(), icon()];
-  const dock = element({ offsetWidth: 350, querySelector: () => tooltip, querySelectorAll: () => icons,
+  const dock = element({ dataset: { evePersonality: readFileSync(join(__dirname, '../../_data/eve_personality.json'), 'utf8') },
+    offsetWidth: 350, querySelector: () => tooltip, querySelectorAll: () => icons,
     contains: target => icons.includes(target) || tooltip.contains(target),
     getBoundingClientRect: () => ({ top: 12, width: 350 }),
   });

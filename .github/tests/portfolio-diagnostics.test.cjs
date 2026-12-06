@@ -8,7 +8,7 @@ const vm = require('node:vm');
 
 const root = path.join(__dirname, '../..');
 const bootstrap = fs.readFileSync(path.join(root, '_includes/portfolio-diagnostics.html'), 'utf8')
-  .replace(/<\/?script>/g, '')
+  .replace(/<script[^>]*>|<\/script>/g, '')
   .replace(/{{ include\.section \| jsonify }}/, '"gallery"')
   .replace(/{{ '([^']+)' \| relative_url \| jsonify }}/g, (_, asset) => JSON.stringify(asset));
 const core = fs.readFileSync(path.join(root, 'assets/portfolio-diagnostics.js'), 'utf8');
@@ -23,7 +23,7 @@ function visit(url, timeOrigin, stored = new Map()) {
     addEventListener: (name, callback) => { listeners[name] = callback; }
   };
   const document = {
-    scripts: [],
+    scripts: [], currentScript: { dataset: { eveKnowledge: fs.readFileSync(path.join(root, '_data/eve_knowledge_versions.json'), 'utf8') } },
     readyState: 'loading', baseURI: location.href, addEventListener: (name, callback) => { listeners[name] = callback; },
     head: { append: element => loaded.push(element.src) },
     createElement: tagName => ({ tagName: tagName.toUpperCase(), addEventListener() {} })
@@ -332,4 +332,17 @@ test('a report written before point tracing still explains the recorded matching
   assert.equal(body.children[1].textContent, 'Vault · Direct match');
   assert.equal(body.children[2].textContent, 'Matching fields (legacy report)');
   assert.equal(body.children[3].children[0].textContent, 'Dialogue question — Authored EVE commentary');
+});
+
+test('knowledge versions are included in copied reports without an extra request', () => {
+  const current = visit('https://example.test/?diagnostics=1', 42);
+  current.load();
+  const registry = JSON.parse(fs.readFileSync(path.join(root, '_data/eve_knowledge_versions.json'), 'utf8'));
+  const versions = current.window.PortfolioDiagnostics.report().pages.at(-1).knowledgeVersions;
+  for (const [key, history] of Object.entries(registry.components)) {
+    assert.equal(versions[key].version, history.at(-1).version);
+    assert.equal(versions[key].blob, history.at(-1).blob);
+  }
+  assert.equal(current.loaded.length, 1);
+  assert.match(core, /data-eve-knowledge-versions/);
 });

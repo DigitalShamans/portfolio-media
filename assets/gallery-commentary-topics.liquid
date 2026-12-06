@@ -8,6 +8,11 @@ sitemap: false
 {%- for voice in voices -%}
   {{ voice | jsonify }}: [
   {%- assign separator = '' -%}
+  {%- if voice == 'studio' -%}
+    {%- assign page_commentary = site.data.page_commentary_studio -%}
+  {%- else -%}
+    {%- assign page_commentary = site.data.page_commentary_personal -%}
+  {%- endif -%}
   {%- for entry in site.pages -%}
     {%- if entry.seo_noindex or entry.sitemap == false or entry.layout == 'locked-gallery' or entry.redirect_to or entry.redirect -%}
       {%- continue -%}
@@ -26,6 +31,7 @@ sitemap: false
       {%- assign portfolio_entry = site.data.portfolio.recent | where: 'folder', key | first -%}
       {%- if portfolio_entry.locked -%}{%- continue -%}{%- endif -%}
       {%- assign commentary = site.data.gallery_commentary[key] -%}
+      {%- assign context = commentary[voice] -%}
       {%- assign versions = site.data.gallery_asset_versions[key] -%}
       {%- if versions.presentation -%}
         {%- assign title = versions.presentation.title -%}
@@ -42,14 +48,14 @@ sitemap: false
       {%- assign aliases = commentary.aliases -%}
     {%- elsif entry.commentary -%}
       {%- assign key = entry.commentary -%}
-      {%- assign commentary = site.data.page_commentary[key] -%}
-      {%- assign title = commentary[voice].label -%}
+      {%- assign commentary = nil -%}
+      {%- assign context = page_commentary[key] -%}
+      {%- assign title = context.label -%}
       {%- assign description = '' -%}
       {%- assign aliases = nil -%}
     {%- else -%}
       {%- continue -%}
     {%- endif -%}
-    {%- assign context = commentary[voice] -%}
     {%- if title and context.note or title and entry.layout == 'gallery' and versions.presentation -%}
       {{ separator }}{
         "key": {{ key | jsonify }},

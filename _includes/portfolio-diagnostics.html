@@ -1,4 +1,4 @@
-<script>
+<script data-eve-knowledge="{{ site.data.eve_knowledge_versions | jsonify | escape }}">
   (() => {
     const flag = new URLSearchParams(location.search).get('diagnostics');
     const enabledKey = 'portfolio-diagnostics-enabled-v1';
@@ -20,6 +20,8 @@
       if (requested) sessionStorage.setItem(enabledKey, '1');
     } catch {}
     if (!enabled) return;
+    let knowledgeVersions;
+    try { knowledgeVersions = JSON.parse(document.currentScript?.dataset.eveKnowledge ?? 'null'); } catch {}
     const pending = [];
     const observer = new AbortController();
     const libraryFile = /^(gsap|Flip|ScrollTrigger|ScrollSmoother|DrawSVGPlugin|MotionPathPlugin)\.min\.js$/;
@@ -42,7 +44,7 @@
     }
 
     const diagnostics = window.PortfolioDiagnostics = {
-      pending, observer, enabledKey, reportKey, positionKey, viewKey, loadingLibraries, expandOnLoad, section: {{ include.section | jsonify }},
+      pending, knowledgeVersions, observer, enabledKey, reportKey, positionKey, viewKey, loadingLibraries, expandOnLoad, section: {{ include.section | jsonify }},
       style: {{ '/assets/portfolio-diagnostics.css?v=7' | relative_url | jsonify }}
     };
     for (const method of ['state', 'event', 'count', 'sample']) {
@@ -70,7 +72,7 @@
       });
     }, { capture: true, signal: observer.signal });
     const script = document.createElement('script');
-    script.src = {{ '/assets/portfolio-diagnostics.js?v=15' | relative_url | jsonify }};
+    script.src = {{ '/assets/portfolio-diagnostics.js?v=16' | relative_url | jsonify }};
     script.addEventListener('error', () => {
       const message = document.createElement('p');
       message.textContent = 'Website diagnostics could not load. Reload to retry.';

@@ -31,7 +31,7 @@ For a branching studio conversation, add a `dialogue` object with a `start` turn
 
 Use the artwork’s `artworkId` from `gallery.json` when available. Use `image` with the original filename for artwork awaiting an ID. Replace the filename anchor with the assigned ID so the note follows the artwork through later renames and reordering.
 
-Edit `_data/page_commentary.json` for the homepages, About Us, Resume and the future Jobs page. For a new on-site Jobs listing, set `commentary: jobs` in its front matter. Include `page-commentary.html` with `part='head'` in the head and include it again before the closing body tag. The shared copyright footer includes the restore button.
+Edit `_data/page_commentary_studio.json` for Studio Home, About Us and the future Jobs page, or `_data/page_commentary_personal.json` for Personal Home and Resume. Both use the same dialogue schema and renderer; record revisions independently as described in [EVE knowledge versioning](.github/EVE-KNOWLEDGE.md). For a new on-site Jobs listing, set `commentary: jobs` in its front matter. Include `page-commentary.html` with `part='head'` in the head and include it again before the closing body tag. The shared copyright footer includes the restore button.
 
 ## Publish gallery image updates
 

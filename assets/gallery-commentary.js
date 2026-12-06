@@ -844,22 +844,14 @@
     const tooltip = dock.querySelector('.gallery-commentary__greeting');
     if (!tooltip) return { hide: () => {}, show: () => false, hideAfter: () => {}, hasGreeted: () => false };
     const storageKey = 'gallery-commentary:icon-greeting';
-    const openingLines = ['Let me show you around.', 'Let me help you out.'];
-    const contributionLine = 'Ask me who did what.';
-    const sceneLine = 'Want to find that scene?';
-    const shortVersionLine = 'Want the short version?';
-    const followUps = new Map([
-      [contributionLine, 'Ask me.'],
-      [sceneLine, 'I’ve got a few places in mind.'],
-      [shortVersionLine, 'I can do short.'],
-    ]);
-    const repeatSets = [
-      [contributionLine, 'Got a project in mind?', 'What caught your eye?', 'Want the story behind it?'],
-      ['Curious how it was made?', 'I can point out the details.', contributionLine, 'What caught your eye?',
-        'The props have stories too.', 'Did you spot the trick?'],
-      ['Curious?', 'Shall we go behind the scenes?', 'Pick a project. I’ll lead.', sceneLine,
-        'Let’s take a closer look.', 'Still curious?', shortVersionLine, 'I’m quite good at hovering.'],
-    ];
+    let personality;
+    try { personality = JSON.parse(dock.dataset?.evePersonality ?? 'null'); } catch {}
+    // Older cached markup may not contain the new content payload.
+    if (!personality?.openingLines?.length || !personality?.repeatSets?.length) {
+      return { hide: () => {}, show: () => false, hideAfter: () => {}, hasGreeted: () => false };
+    }
+    const { openingLines, repeatSets, openingPrefix } = personality;
+    const followUps = new Map(Object.entries(personality.followUps));
     const knownLines = new Set([...openingLines, ...repeatSets.flat(), ...followUps.values()]);
     const hoversPerSet = 5;
     const finalSet = repeatSets.length - 1;
@@ -910,7 +902,7 @@
       lastGreeting = { phrase, repeats: first ? 0 : Math.min(finalSet * hoversPerSet, repeats + 1) };
       try { greetingStorage?.setItem(storageKey, JSON.stringify(lastGreeting)); }
       catch { greetingStorage = undefined; }
-      return { first, text: first ? `Hi! ${phrase}` : phrase };
+      return { first, text: first ? `${openingPrefix}${phrase}` : phrase };
     }
 
     function positionGreeting(icon) {
