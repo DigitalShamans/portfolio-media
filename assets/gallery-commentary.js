@@ -35,6 +35,7 @@
     note: dock.dataset.galleryDescription || dock.dataset.galleryTitle,
   };
   if (!project?.note) return;
+  enableChristmasIcon(document.currentScript?.src);
   const logoRestore = attachLogoRestore();
   const staticPage = dock.hasAttribute('data-commentary-page');
   const about = dock.dataset.commentaryAbout ? JSON.parse(dock.dataset.commentaryAbout) : null;
@@ -79,6 +80,31 @@
   const noArtworks = {};
   const noTopics = [];
   let searchRequest = 0;
+
+  function enableChristmasIcon(scriptUrl) {
+    // Keep the Christmas icon through 12 January in Athens.
+    const expiresAt = Date.parse('2027-01-13T00:00:00+02:00');
+    if (!scriptUrl || Date.now() >= expiresAt) return;
+
+    const icon = new Image();
+    icon.addEventListener('load', () => {
+      const root = document.documentElement;
+      const maxTimerDelay = 2 ** 31 - 1;
+      let expiryTimer;
+
+      function updateIcon() {
+        clearTimeout(expiryTimer);
+        const remaining = expiresAt - Date.now();
+        root.toggleAttribute('data-eve-christmas', remaining > 0);
+        if (remaining > 0) expiryTimer = setTimeout(updateIcon, Math.min(remaining, maxTimerDelay));
+      }
+
+      updateIcon();
+      window.addEventListener('pageshow', updateIcon);
+      document.addEventListener('visibilitychange', updateIcon);
+    }, { once: true });
+    icon.src = new URL('eve-christmas-2026.webp', scriptUrl).href;
+  }
 
   function attachLogoRestore() {
     const brand = document.querySelector('.site-brand');
