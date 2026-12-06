@@ -1805,7 +1805,7 @@ test('opening diagnostics update when GSAP loads without scroll input', async t 
   assert.ok(report.events.some(entry => entry.feature === 'libraries' && entry.details.file === 'gsap.min.js'));
 });
 
-test('the diagnostics window scales, reclamps when dragged, and remembers the size across portfolios', async t => {
+test('diagnostics resize from each edge and corner and remember the window size across portfolios', async t => {
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
   t.after(() => page.close());
   const bootstrap = diagnosticsBootstrap();
@@ -1822,26 +1822,47 @@ test('the diagnostics window scales, reclamps when dragged, and remembers the si
   });
   await page.goto(portfolio + '/?diagnostics=open');
   const panel = page.locator('.portfolio-diagnostics');
-  const scale = panel.getByRole('combobox', { name: 'Scale' });
-  await scale.waitFor();
-  const geometry = () => panel.evaluate(element => ({
-    width: element.getBoundingClientRect().width,
-    text: parseFloat(getComputedStyle(element).fontSize),
-  }));
-  const original = await geometry();
-  assert.equal(await scale.inputValue(), '100');
-  await scale.selectOption('75');
-  assert.deepEqual(await geometry(), { width: original.width * .75, text: original.text * .75 });
-  await scale.selectOption('150');
-  assert.deepEqual(await geometry(), { width: original.width * 1.5, text: original.text * 1.5 });
+  const title = panel.locator(':scope > summary');
+  const handle = edge => panel.locator(`[data-resize-edge="${edge}"]`);
+  const drag = async (target, dx, dy) => {
+    const box = await target.boundingBox();
+    const x = box.x + box.width / 2, y = box.y + box.height / 2;
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.mouse.move(x + dx, y + dy, { steps: 4 });
+    await page.mouse.up();
+  };
+  const near = (a, b) => assert.ok(Math.abs(a - b) <= 1, `expected ${a} within 1px of ${b}`);
+  await handle('right').waitFor();
+  const fontSize = await panel.evaluate(element => getComputedStyle(element).fontSize);
+  const original = await panel.boundingBox();
+  await drag(title, -130, 180 - original.y);
+  for (const [edge, dx, dy] of [
+    ['right', 45, 0], ['left', -35, 0], ['top', 0, -30], ['bottom', 0, 40],
+    ['top left', -20, -20], ['top right', 20, -20], ['bottom left', -20, 20], ['bottom right', 20, 20],
+  ]) {
+    const before = await panel.boundingBox();
+    await drag(handle(edge), dx, dy);
+    const after = await panel.boundingBox();
+    near(after.x, before.x + (edge.includes('left') ? dx : 0));
+    near(after.y, before.y + (edge.includes('top') ? dy : 0));
+    near(after.width, before.width + Math.abs(dx));
+    near(after.height, before.height + Math.abs(dy));
+  }
+  assert.equal(await panel.evaluate(element => getComputedStyle(element).fontSize), fontSize);
 
-  const title = await panel.locator(':scope > summary').boundingBox();
-  await page.mouse.move(title.x + 25, title.y + title.height / 2);
-  await page.mouse.down();
-  await page.mouse.move(1435, 895, { steps: 4 });
-  await page.mouse.up();
-  assert.equal(await panel.evaluate(element => element.dataset.positioned === '' && element.open), true);
-  await scale.selectOption('200');
+  const grown = await panel.boundingBox();
+  await drag(handle('bottom right'), 40 - grown.width, 40 - grown.height);
+  const minimum = await panel.boundingBox();
+  near(minimum.width, 240);
+  near(minimum.height, 120);
+  await drag(handle('bottom right'), 420, 290);
+  const saved = await panel.boundingBox();
+  await title.click();
+  assert.equal(await handle('right').isVisible(), false);
+  await title.click();
+  near((await panel.boundingBox()).height, saved.height);
+
   const fits = () => page.waitForFunction(() => {
     const { left, top, right, bottom } = document.querySelector('.portfolio-diagnostics').getBoundingClientRect();
     return left >= 11 && top >= 11 && right <= innerWidth - 11 && bottom <= innerHeight - 11;
@@ -1853,14 +1874,16 @@ test('the diagnostics window scales, reclamps when dragged, and remembers the si
   const body = panel.locator('.portfolio-diagnostics__body');
   await body.evaluate(element => { element.scrollTop = element.scrollHeight; });
   assert.ok(await body.evaluate(element => element.scrollTop > 0));
-  await scale.click({ trial: true });
+
+  await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(portfolio + '/artur/');
-  await scale.waitFor();
-  assert.equal(await scale.inputValue(), '200');
-  assert.equal((await geometry()).text, original.text * 2);
-  await scale.selectOption('100');
+  await handle('right').waitFor();
+  near((await panel.boundingBox()).width, saved.width);
+  near((await panel.boundingBox()).height, saved.height);
+  await title.press('Shift+ArrowLeft');
   await page.reload();
-  assert.equal(await scale.inputValue(), '100');
+  await handle('right').waitFor();
+  near((await panel.boundingBox()).width, saved.width - 24);
 });
 
 test('the first desktop wheel step animates the opening image into place', async t => {

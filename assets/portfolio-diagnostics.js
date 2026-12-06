@@ -32,7 +32,7 @@
   const input = { wheel: 0, smallPixelWheel: 0, touchStarts: 0, mousePresses: 0, penPresses: 0, scrollEvents: 0 };
   const pageId = performance.timeOrigin;
   const portfolios = { studio: 'Studio portfolio', personal: 'Personal portfolio' };
-  const windowScales = [75, 90, 100, 110, 125, 150, 175, 200];
+  const resizeEdges = ['top', 'right', 'bottom', 'left', 'top left', 'top right', 'bottom left', 'bottom right'];
   const knowledgeComponents = {
     galleryCommentary: ['Gallery Commentary', 'gallery_commentary.json'],
     pageCommentaryStudio: ['Studio Page Commentary', 'page_commentary_studio.json'],
@@ -645,7 +645,8 @@
   function installWindowMovement() {
     const viewport = window.visualViewport;
     const margin = 12;
-    const scaleRow = panel.querySelector('.portfolio-diagnostics__scale');
+    const sizeKey = 'portfolio-diagnostics-size-v1';
+    const clamp = (value, min, max) => Math.max(min, Math.min(value, max));
     let position, gesture, suppressClick = false;
     try {
       const saved = JSON.parse(sessionStorage.getItem(positionKey) || 'null');
@@ -663,14 +664,11 @@
       const { left, top, width, height } = bounds();
       panel.style.setProperty('--diagnostics-viewport-width', width + 'px');
       panel.style.setProperty('--diagnostics-viewport-height', height + 'px');
-      const headerHeight = summary.getBoundingClientRect().height + scaleRow.getBoundingClientRect().height;
-      panel.style.setProperty('--diagnostics-header-height', headerHeight + 'px');
+      panel.style.setProperty('--diagnostics-header-height', summary.getBoundingClientRect().height + 'px');
       if (!position || width <= 0 || height <= 0) return;
       const rect = panel.getBoundingClientRect();
-      const clamp = (value, start, extent, size) =>
-        Math.max(start + margin, Math.min(value, start + extent - size - margin));
-      const x = clamp(position.x, left, width, rect.width);
-      const y = clamp(position.y, top, height, rect.height);
+      const x = clamp(position.x, left + margin, left + width - rect.width - margin);
+      const y = clamp(position.y, top + margin, top + height - rect.height - margin);
       panel.dataset.positioned = '';
       panel.style.setProperty('--diagnostics-x', x + 'px');
       panel.style.setProperty('--diagnostics-y', y + 'px');
@@ -683,39 +681,95 @@
       try { sessionStorage.setItem(positionKey, JSON.stringify(position)); } catch {}
     }
 
-    summary.title = 'Click to expand or collapse. Drag to move, or use the arrow keys.';
-    summary.setAttribute('aria-keyshortcuts', 'ArrowLeft ArrowRight ArrowUp ArrowDown');
-    summary.addEventListener('pointerdown', event => {
+    function setSize(width, height) {
+      panel.dataset.resized = '';
+      panel.style.setProperty('--diagnostics-width', width + 'px');
+      panel.style.setProperty('--diagnostics-height', height + 'px');
+    }
+
+    function restoreSize() {
+      let saved;
+      try { saved = JSON.parse(localStorage.getItem(sizeKey) || 'null'); } catch { return; }
+      if (Number.isFinite(saved?.width) && saved.width > 0 && Number.isFinite(saved.height) && saved.height > 0) {
+        setSize(saved.width, saved.height);
+      }
+    }
+
+    function rememberSize() {
+      if (!panel.open) return;
+      const { width, height } = panel.getBoundingClientRect();
+      try { localStorage.setItem(sizeKey, JSON.stringify({ width, height })); } catch {}
+    }
+
+    function resizeAxis(origin, size, min, max, delta, leading, trailing, minimumSize) {
+      const start = clamp(origin, min, max - 1);
+      const end = clamp(origin + size, start + 1, max);
+      const minimum = Math.min(minimumSize, end - start);
+      // Move the active edge while keeping its opposite edge anchored.
+      if (leading) {
+        const next = clamp(start + delta, min, end - minimum);
+        return { start: next, size: end - next };
+      }
+      return { start, size: (trailing ? clamp(end + delta, start + minimum, max) : end) - start };
+    }
+
+    function resizeWindow(rect, edges, dx, dy) {
+      const { left, top, width, height } = bounds();
+      if (width <= 2 * margin || height <= 2 * margin) return;
+      const horizontal = resizeAxis(rect.left, rect.width, left + margin, left + width - margin,
+        dx, edges.includes('left'), edges.includes('right'), 240);
+      const vertical = resizeAxis(rect.top, rect.height, top + margin, top + height - margin,
+        dy, edges.includes('top'), edges.includes('bottom'), 120);
+      position = { x: horizontal.start, y: vertical.start };
+      setSize(horizontal.size, vertical.size);
+      place();
+    }
+
+    summary.title = 'Click to expand or collapse. Drag to move. Use Shift + arrow keys to resize.';
+    summary.setAttribute('aria-keyshortcuts', 'ArrowLeft ArrowRight ArrowUp ArrowDown Shift+ArrowLeft Shift+ArrowRight Shift+ArrowUp Shift+ArrowDown');
+    function start(event) {
       if (event.button !== 0 || event.isPrimary === false || gesture) return;
       suppressClick = false;
-      const rect = panel.getBoundingClientRect();
+      const edges = event.currentTarget.dataset.resizeEdge;
       gesture = { id: event.pointerId, x: event.clientX, y: event.clientY,
-        left: rect.left, top: rect.top, moved: false };
-      summary.setPointerCapture?.(event.pointerId);
+        rect: panel.getBoundingClientRect(), edges, moved: false };
+      event.currentTarget.setPointerCapture?.(event.pointerId);
+      if (edges) event.preventDefault();
       event.stopPropagation();
-    }, { signal });
-    summary.addEventListener('pointermove', event => {
+    }
+    function move(event) {
       if (gesture?.id !== event.pointerId) return;
       const dx = event.clientX - gesture.x, dy = event.clientY - gesture.y;
       if (!gesture.moved && Math.hypot(dx, dy) < 5) return;
       gesture.moved = true;
-      suppressClick = true;
-      panel.dataset.dragging = '';
-      position = { x: gesture.left + dx, y: gesture.top + dy };
-      place();
+      if (gesture.edges) {
+        if (panel.open) resizeWindow(gesture.rect, gesture.edges, dx, dy);
+      } else {
+        suppressClick = true;
+        panel.dataset.dragging = '';
+        position = { x: gesture.rect.left + dx, y: gesture.rect.top + dy };
+        place();
+      }
       event.preventDefault();
       event.stopPropagation();
-    }, { signal });
+    }
     function finish(event) {
       if (gesture?.id !== event.pointerId) return;
-      const moved = gesture.moved;
+      const { moved, edges } = gesture;
       gesture = undefined;
       delete panel.dataset.dragging;
-      if (moved) rememberPosition();
+      if (moved) {
+        rememberPosition();
+        if (edges) rememberSize();
+      }
       if (event.type !== 'lostpointercapture') event.stopPropagation();
     }
-    for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
-      summary.addEventListener(type, finish, { signal });
+    for (const handle of [summary, ...panel.querySelectorAll('[data-resize-edge]')]) {
+      handle.addEventListener('pointerdown', start, { signal });
+      handle.addEventListener('pointermove', move, { signal });
+      for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+        handle.addEventListener(type, finish, { signal });
+      }
     }
     summary.addEventListener('click', event => {
       if (suppressClick && (event.detail !== 0 || event.pointerType)) {
@@ -726,53 +780,34 @@
     }, { capture: true, signal });
     summary.addEventListener('keydown', event => {
       const delta = { ArrowLeft: [-24, 0], ArrowRight: [24, 0], ArrowUp: [0, -24], ArrowDown: [0, 24] }[event.key];
-      if (!delta || event.altKey || event.ctrlKey || event.metaKey) return;
+      if (!delta || event.altKey || event.ctrlKey || event.metaKey || (event.shiftKey && !panel.open)) return;
       event.preventDefault();
       event.stopPropagation();
       const rect = panel.getBoundingClientRect();
-      position = { x: rect.left + delta[0], y: rect.top + delta[1] };
-      place();
+      if (event.shiftKey) {
+        resizeWindow(rect, 'right bottom', ...delta);
+        rememberSize();
+      } else {
+        position = { x: rect.left + delta[0], y: rect.top + delta[1] };
+        place();
+      }
       rememberPosition();
     }, { signal });
     panel.addEventListener('toggle', place, { signal });
     window.addEventListener('resize', place, { passive: true, signal });
+    window.addEventListener('pageshow', event => {
+      if (event.persisted) { restoreSize(); place(); }
+    }, { signal });
     viewport?.addEventListener('resize', place, { passive: true, signal });
     viewport?.addEventListener('scroll', place, { passive: true, signal });
     if (typeof ResizeObserver !== 'undefined') {
       const resize = new ResizeObserver(place);
       resize.observe(panel);
       resize.observe(summary);
-      resize.observe(scaleRow);
       signal.addEventListener('abort', () => resize.disconnect(), { once: true });
     }
+    restoreSize();
     place();
-    return place;
-  }
-
-  function installWindowScale(place) {
-    const select = panel.querySelector('[data-diagnostics-scale]');
-    const scaleKey = 'portfolio-diagnostics-scale-v1';
-
-    function apply(value) {
-      const percent = Number(value);
-      const scale = windowScales.includes(percent) ? percent : 100;
-      select.value = String(scale);
-      panel.style.setProperty('--diagnostics-scale', scale / 100);
-      place();
-    }
-
-    function restore() {
-      let saved;
-      try { saved = localStorage.getItem(scaleKey); } catch { return; }
-      apply(saved);
-    }
-
-    select.addEventListener('change', () => {
-      apply(select.value);
-      try { localStorage.setItem(scaleKey, select.value); } catch {}
-    }, { signal });
-    window.addEventListener('pageshow', event => { if (event.persisted) restore(); }, { signal });
-    restore();
   }
 
   function mount() {
@@ -793,9 +828,6 @@
     panel = document.createElement('details');
     panel.className = 'portfolio-diagnostics';
     panel.innerHTML = '<summary>Diagnostics</summary>' +
-      '<label class="portfolio-diagnostics__scale">Scale <select data-diagnostics-scale>' +
-      windowScales.map(scale => `<option value="${scale}"${scale === 100 ? ' selected' : ''}>${scale}%</option>`).join('') +
-      '</select></label>' +
       '<div class="portfolio-diagnostics__body">' +
       '<details class="portfolio-diagnostics__website" data-website-diagnostics><summary>Website diagnostics</summary>' +
       '<p data-environment></p><p data-libraries></p><dl></dl>' +
@@ -811,7 +843,8 @@
       '<div data-eve-coverage></div></details>' +
       '<div class="portfolio-diagnostics__actions"><button type="button" data-copy>Copy report</button><button type="button" data-exit>Exit diagnostics</button></div>' +
       '<div class="portfolio-diagnostics__status" role="status"></div>' +
-      '<textarea aria-label="Diagnostic report" rows="7" readonly hidden></textarea></div>';
+      '<textarea aria-label="Diagnostic report" rows="7" readonly hidden></textarea></div>' +
+      resizeEdges.map(edge => `<span class="portfolio-diagnostics__resize" data-resize-edge="${edge}" aria-hidden="true"></span>`).join('');
     summary = panel.querySelector('summary');
     website = panel.querySelector('[data-website-diagnostics]');
     eve = panel.querySelector('[data-eve-diagnostics]');
@@ -834,7 +867,7 @@
     panel.querySelector('[data-exit]').addEventListener('click', exit);
     restoreView(expandOnLoad);
     document.body.append(panel);
-    installWindowScale(installWindowMovement());
+    installWindowMovement();
     render();
   }
 

@@ -1,101 +1,123 @@
 .portfolio-diagnostics {
-  --diagnostics-unit: calc(1rem * var(--diagnostics-scale, 1));
+  --diagnostics-resize-edge: 10px;
+  --diagnostics-resize-corner: 20px;
   position: fixed;
   z-index: 90;
   inset-block-end: max(.75rem, env(safe-area-inset-bottom));
   inset-inline: 0;
   box-sizing: border-box;
-  width: min(calc(35 * var(--diagnostics-unit)), calc(var(--diagnostics-viewport-width, 100%) - 1.5rem));
-  max-width: calc(var(--diagnostics-viewport-width, 100%) - 1.5rem);
+  width: min(var(--diagnostics-width, 35rem), calc(var(--diagnostics-viewport-width, 100%) - 24px));
+  max-width: calc(var(--diagnostics-viewport-width, 100%) - 24px);
   margin-inline: auto;
   color-scheme: dark;
   color: #f4f4f4;
   background: #181818;
   border: 1px solid #656565;
-  border-radius: calc(.45 * var(--diagnostics-unit));
-  font: calc(14px * var(--diagnostics-scale, 1))/1.4 system-ui, sans-serif;
+  border-radius: .45rem;
+  font: 14px/1.4 system-ui, sans-serif;
   box-shadow: 0 4px 20px #0008;
 }
 .portfolio-diagnostics:not([open]) { width: fit-content; }
+.portfolio-diagnostics[open][data-resized] {
+  --diagnostics-window-height: min(var(--diagnostics-height), calc(var(--diagnostics-viewport-height, 100dvh) - 24px));
+  height: var(--diagnostics-window-height);
+}
+@media (pointer: coarse) {
+  .portfolio-diagnostics { --diagnostics-resize-edge: 16px; --diagnostics-resize-corner: 24px; }
+}
 @media (max-width: 40rem) and (pointer: coarse) {
   .portfolio-diagnostics:not([open]):not([data-positioned]) { margin-inline: auto .75rem; }
 }
 .portfolio-diagnostics[data-positioned] { inset: auto; margin: 0; left: var(--diagnostics-x); top: var(--diagnostics-y); }
-.portfolio-diagnostics > summary {
-  padding: calc(.55 * var(--diagnostics-unit)) calc(2 * var(--diagnostics-unit)) calc(.55 * var(--diagnostics-unit)) calc(.8 * var(--diagnostics-unit));
-  overflow-wrap: anywhere;
-  cursor: grab;
-  touch-action: none;
-  user-select: none;
-  -webkit-user-select: none;
-  position: relative;
-}
-.portfolio-diagnostics > summary::after {
-  content: '';
-  position: absolute;
-  right: calc(.7 * var(--diagnostics-unit));
-  top: 50%;
-  width: calc(.65 * var(--diagnostics-unit));
-  height: calc(.6 * var(--diagnostics-unit));
-  transform: translateY(-50%);
-  background: repeating-linear-gradient(to bottom, currentColor 0 1px, transparent 1px 4px);
-  opacity: .6;
-}
+.portfolio-diagnostics > summary { padding: .55rem 2rem .55rem .8rem; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; position: relative; }
+.portfolio-diagnostics > summary::after { content: ''; position: absolute; right: .7rem; top: 50%; width: .65rem; height: .6rem; transform: translateY(-50%); background: repeating-linear-gradient(to bottom, currentColor 0 1px, transparent 1px 4px); opacity: .6; }
 .portfolio-diagnostics[data-dragging] > summary { cursor: grabbing; }
 .portfolio-diagnostics__body {
   box-sizing: border-box;
-  max-height: min(62dvh, calc(30 * var(--diagnostics-unit)),
-    max(0px, calc(var(--diagnostics-viewport-height, 100dvh) - var(--diagnostics-header-height, 3rem) - 1.5rem - 2px)));
+  max-height: min(62dvh, 30rem,
+    max(0px, calc(var(--diagnostics-viewport-height, 100dvh) - var(--diagnostics-header-height, 3rem) - 26px)));
   overflow: auto;
   overscroll-behavior: contain;
   border-top: 1px solid #414141;
-  padding: calc(.65 * var(--diagnostics-unit)) calc(.8 * var(--diagnostics-unit));
+  padding: .65rem .8rem;
 }
-.portfolio-diagnostics__scale {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: calc(.45 * var(--diagnostics-unit));
-  padding: 0 calc(.8 * var(--diagnostics-unit)) calc(.4 * var(--diagnostics-unit));
+.portfolio-diagnostics[open][data-resized] > .portfolio-diagnostics__body {
+  max-height: none;
+  height: max(0px, calc(var(--diagnostics-window-height) - var(--diagnostics-header-height, 3rem) - 2px));
 }
-.portfolio-diagnostics p { margin: 0 0 calc(.55 * var(--diagnostics-unit)); }
-.portfolio-diagnostics dl { margin: 0 0 calc(.7 * var(--diagnostics-unit)); }
+.portfolio-diagnostics__resize {
+  position: absolute;
+  z-index: 1;
+  touch-action: none;
+}
+.portfolio-diagnostics:not([open]) > .portfolio-diagnostics__resize { display: none; }
+.portfolio-diagnostics__resize:is([data-resize-edge="top"], [data-resize-edge="bottom"]) {
+  left: 10px;
+  right: 10px;
+  height: var(--diagnostics-resize-edge);
+  cursor: ns-resize;
+}
+.portfolio-diagnostics__resize:is([data-resize-edge="left"], [data-resize-edge="right"]) {
+  top: 10px;
+  bottom: 10px;
+  width: var(--diagnostics-resize-edge);
+  cursor: ew-resize;
+}
+.portfolio-diagnostics__resize[data-resize-edge~="top"] { top: calc(-.5 * var(--diagnostics-resize-edge)); }
+.portfolio-diagnostics__resize[data-resize-edge~="bottom"] { bottom: calc(-.5 * var(--diagnostics-resize-edge)); }
+.portfolio-diagnostics__resize[data-resize-edge~="left"] { left: calc(-.5 * var(--diagnostics-resize-edge)); }
+.portfolio-diagnostics__resize[data-resize-edge~="right"] { right: calc(-.5 * var(--diagnostics-resize-edge)); }
+.portfolio-diagnostics__resize[data-resize-edge*=" "] {
+  z-index: 2;
+  width: var(--diagnostics-resize-corner);
+  height: var(--diagnostics-resize-corner);
+}
+.portfolio-diagnostics__resize:is([data-resize-edge="top left"], [data-resize-edge="bottom right"]) { cursor: nwse-resize; }
+.portfolio-diagnostics__resize:is([data-resize-edge="top right"], [data-resize-edge="bottom left"]) { cursor: nesw-resize; }
+.portfolio-diagnostics__resize[data-resize-edge="bottom right"]::after {
+  content: '';
+  position: absolute;
+  right: calc(.5 * var(--diagnostics-resize-edge) + 2px);
+  bottom: calc(.5 * var(--diagnostics-resize-edge) + 2px);
+  width: 9px;
+  height: 9px;
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+  background: repeating-linear-gradient(135deg, transparent 0 2px, currentColor 2px 3px, transparent 3px 4px);
+  opacity: .6;
+}
+.portfolio-diagnostics p { margin: 0 0 .55rem; }
+.portfolio-diagnostics dl { margin: 0 0 .7rem; }
 .portfolio-diagnostics dt { font-weight: 700; }
-.portfolio-diagnostics dd { margin: calc(.08 * var(--diagnostics-unit)) 0 calc(.5 * var(--diagnostics-unit)); color: #d2d2d2; }
-.portfolio-diagnostics__actions { display: flex; flex-wrap: wrap; gap: calc(.45 * var(--diagnostics-unit)); }
-.portfolio-diagnostics button, .portfolio-diagnostics select {
-  min-height: calc(2.45 * var(--diagnostics-unit));
-  padding: calc(.35 * var(--diagnostics-unit)) calc(.6 * var(--diagnostics-unit));
+.portfolio-diagnostics dd { margin: .08rem 0 .5rem; color: #d2d2d2; }
+.portfolio-diagnostics__actions { display: flex; flex-wrap: wrap; gap: .45rem; }
+.portfolio-diagnostics button {
+  min-height: 2.45rem;
+  padding: .35rem .6rem;
   border: 1px solid #686868;
-  border-radius: calc(.3 * var(--diagnostics-unit));
+  border-radius: .3rem;
   font: inherit;
   color: inherit;
   background: #292929;
   cursor: pointer;
 }
-.portfolio-diagnostics__scale select { min-height: max(28px, calc(1.9 * var(--diagnostics-unit))); padding-block: 0; }
-.portfolio-diagnostics :is(button, select):hover { background: #373737; }
-.portfolio-diagnostics :is(button, select, summary):focus-visible {
+.portfolio-diagnostics button:hover { background: #373737; }
+.portfolio-diagnostics button:focus-visible, .portfolio-diagnostics summary:focus-visible {
   outline: 2px solid #e18842;
   outline-offset: 2px;
 }
-.portfolio-diagnostics__status { margin-block-start: calc(.45 * var(--diagnostics-unit)); color: #f4ceac; }
-.portfolio-diagnostics textarea {
-  width: 100%;
-  margin-block-start: calc(.5 * var(--diagnostics-unit));
-  font: calc(12px * var(--diagnostics-scale, 1))/1.35 monospace;
-}
+.portfolio-diagnostics__status { margin-block-start: .45rem; color: #f4ceac; }
+.portfolio-diagnostics textarea { width: 100%; margin-block-start: .5rem; font: 12px/1.35 monospace; }
 
-.portfolio-diagnostics__website, .portfolio-diagnostics__eve { border-bottom: 1px solid #414141; padding: calc(.55 * var(--diagnostics-unit)) 0; margin-bottom: calc(.5 * var(--diagnostics-unit)); }
+.portfolio-diagnostics__website, .portfolio-diagnostics__eve { border-bottom: 1px solid #414141; padding: .55rem 0; margin-bottom: .5rem; }
 .portfolio-diagnostics__website > summary, .portfolio-diagnostics__eve > summary { cursor: pointer; font-weight: 700; }
-.portfolio-diagnostics__website[open] > summary, .portfolio-diagnostics__eve[open] > summary { margin-bottom: calc(.55 * var(--diagnostics-unit)); }
-.portfolio-diagnostics__eve h4 { margin: calc(.65 * var(--diagnostics-unit)) 0 calc(.35 * var(--diagnostics-unit)); font-size: 1em; }
-.portfolio-diagnostics__eve details { padding: calc(.35 * var(--diagnostics-unit)) 0; }
+.portfolio-diagnostics__website[open] > summary, .portfolio-diagnostics__eve[open] > summary { margin-bottom: .55rem; }
+.portfolio-diagnostics__eve h4 { margin: .65rem 0 .35rem; font-size: 1em; }
+.portfolio-diagnostics__eve details { padding: .35rem 0; }
 .portfolio-diagnostics__eve pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .85em; }
 .portfolio-diagnostics__eve dd { overflow-wrap: anywhere; }
-.portfolio-diagnostics__portfolios { display: flex; flex-wrap: wrap; gap: calc(.35 * var(--diagnostics-unit)); margin-block: calc(.6 * var(--diagnostics-unit)); }
+.portfolio-diagnostics__portfolios { display: flex; flex-wrap: wrap; gap: .35rem; margin-block: .6rem; }
 .portfolio-diagnostics__portfolios button {
-  min-height: calc(2 * var(--diagnostics-unit));
+  min-height: 2rem;
   border-color: transparent;
   border-radius: 2rem;
   background: transparent;
@@ -103,12 +125,12 @@
   font-weight: 600;
 }
 .portfolio-diagnostics__portfolios button[aria-pressed="true"] { background: #313131; color: #fff; }
-.portfolio-diagnostics__coverage-source { margin-block: calc(.8 * var(--diagnostics-unit)) calc(.35 * var(--diagnostics-unit)); color: #d2d2d2; }
+.portfolio-diagnostics__coverage-source { margin-block: .8rem .35rem; color: #d2d2d2; }
 .portfolio-diagnostics__coverage-row {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  gap: calc(.35 * var(--diagnostics-unit)) calc(.7 * var(--diagnostics-unit));
-  margin-block: calc(.65 * var(--diagnostics-unit));
+  gap: .35rem .7rem;
+  margin-block: .65rem;
 }
 .portfolio-diagnostics__coverage-row span { overflow-wrap: anywhere; }
 .portfolio-diagnostics__coverage-row strong { text-align: end; font-variant-numeric: tabular-nums; }
@@ -116,7 +138,7 @@
   grid-column: 1 / -1;
   appearance: none;
   width: 100%;
-  height: calc(.42 * var(--diagnostics-unit));
+  height: .42rem;
   border: 0;
   border-radius: 1rem;
   background: #333;
