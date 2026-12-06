@@ -329,7 +329,7 @@ function nativeTransition() {
 
 function portfolioBrowser({ href = portfolioHome, from = '', navType = 'push',
     navigationAPI = true, reduced = false, scrollTop = 0, historyState = null,
-    timingType = 'navigate', pendingArrival, viewer } = {}) {
+    timingType = 'navigate', pendingArrival, viewer, typedCSS = true } = {}) {
   const windowEvents = {}, documentEvents = {};
   const fadeTimers = new Set();
   const shellGuard = { setAttribute(name, value) { this[name] = value; } };
@@ -347,6 +347,7 @@ function portfolioBrowser({ href = portfolioHome, from = '', navType = 'push',
     location: new URL(href),
     sessionStorage: { getItem: () => pendingArrival },
     GalleryViewer: viewer,
+    CSS: { supports: () => typedCSS },
     navigation: navigationAPI ? { activation: { from: from ? { url: from } : null, navigationType: navType } } : undefined,
     history: {
       get state() { return historyState; },
@@ -456,7 +457,7 @@ test('only an EVE-initiated forward navigation fades into regular and recent gal
     const state = inbound.document.documentElement.dataset;
     assert.equal(state.eveGalleryArtwork, 'loading');
     assert.equal(state.eveGalleryFadeWaiting, '');
-    assert.equal([...inbound.fadeTimers][0].delay, 160);
+    assert.ok([...inbound.fadeTimers].some(timer => timer.delay === 160));
     firstReady.resolve();
     await revealing;
     assert.equal(state.eveGalleryArtwork, 'visible');
@@ -478,7 +479,7 @@ test('a slow first artwork releases the page fade and fades in when ready', asyn
   const inbound = portfolioBrowser({ href: target, from: portfolioHome, pendingArrival: target, viewer });
   inbound.reveal();
   const revealing = inbound.ready();
-  const [deadline] = inbound.fadeTimers;
+  const deadline = [...inbound.fadeTimers].find(timer => timer.delay === 160);
   deadline.callback();
   const state = inbound.document.documentElement.dataset;
   assert.equal(state.eveGalleryFadeWaiting, undefined);
@@ -541,8 +542,8 @@ test('the browser reveals the gallery snapshot without replaying or blending the
 
 test('the real home and gallery pages register the reveal before first paint', () => {
   assert.match(portfolioLayout, /page\.font_preview == nil %\}[\s\S]*?page\.url == '\/' or page\.url == site\.data\.personal_portfolio\.home[\s\S]*?include portfolio-gallery-transition\.html/);
-  assert.match(portfolioTransitionInclude, /portfolio-gallery-transition\.js' \| relative_url }}\?v=9"><\/script>/);
-  assert.match(portfolioLayout, /recent-galleries-scroll\.js' \| relative_url }}\?v=5/);
+  assert.match(portfolioTransitionInclude, /portfolio-gallery-transition\.js' \| relative_url }}\?v=10"><\/script>/);
+  assert.match(portfolioLayout, /recent-galleries-scroll\.js' \| relative_url }}\?v=6/);
   for (const [layout, readyId] of [[layouts[0], 'portfolio-gallery-ready'], [layouts[1], 'access-message']]) {
     const head = layout.split('</head>')[0];
     assert.match(head, /include portfolio-gallery-transition\.html/);
@@ -576,10 +577,43 @@ test('personal Vegetation excludes the configured images regardless of studio or
   assert.ok(start >= 0 && end > start);
   const run = dataset => vm.runInNewContext(
     '(async () => {' + viewer.slice(start, end) + 'return JSON.stringify(entries);})()',
-    { gallery: { dataset }, GalleryData: { parseDocument: () => ({ entries: original }) }, response: { text: async () => manifest } }
+    { filters: undefined, gallery: { dataset }, GalleryData: { parseDocument: () => ({ entries: original }) },
+      response: { text: async () => manifest } }
   );
   assert.deepEqual(JSON.parse(await run({ galleryExclude: JSON.stringify(excluded) })),
     original.filter(entry => !excluded.includes(entry.image)));
   assert.deepEqual(JSON.parse(await run({})), original);
 });
 
+
+ test('EVE skips incomplete native transitions and retains independent artwork reveal on both portfolios', async () => {
+  for (const home of [studioHome, portfolioHome]) {
+    const target = home + 'galleries/hb-helipad/#show-work=1';
+    for (const options of [{ typedCSS: false }, { navigationAPI: false }, {}]) {
+      const incoming = portfolioBrowser({ href: target, from: home, pendingArrival: target, ...options });
+      const transition = nativeTransition();
+      if (options.typedCSS === undefined && options.navigationAPI === undefined) delete transition.types;
+      assert.equal(incoming.reveal(transition).skipped, true);
+      await incoming.ready();
+      assert.equal(incoming.document.documentElement.dataset.eveGalleryArtwork, 'ready');
+    }
+    const outgoing = portfolioBrowser({ href: home, pendingArrival: target, typedCSS: false });
+    assert.equal(outgoing.swap(target).skipped, true);
+    const history = portfolioBrowser({ href: target, pendingArrival: target, navType: 'traverse' });
+    assert.equal(history.reveal().skipped, true);
+    assert.equal(history.document.documentElement.dataset.eveGalleryArtwork, undefined);
+  }
+});
+
+test('stalled artwork readiness releases visibility after a bounded deadline', () => {
+  const target = portfolioGallery + '#show-work=1';
+  const incoming = portfolioBrowser({ href: target, pendingArrival: target,
+    viewer: { ready: new Promise(() => {}) } });
+  incoming.reveal();
+  void incoming.ready();
+  const deadline = [...incoming.fadeTimers].find(timer => timer.delay === 8000);
+  assert.ok(deadline);
+  deadline.callback();
+  assert.notEqual(incoming.document.documentElement.dataset.eveGalleryArtwork, 'loading');
+  assert.equal(incoming.fadeTimers.size, 0);
+});

@@ -8,16 +8,16 @@ order, never crossing into the other site or the Hard Bullet gallery set.
 {% assign navigation_loop = 'hard-bullet' %}
 {% if page.portfolio == 'personal' %}
   {% for personal_project in site.data.personal_portfolio.full %}
-    {% if personal_project.url == current_gallery_route %}
-      {% assign navigation_items = site.data.personal_portfolio.full %}
+    {% if personal_project.url == current_gallery_route and personal_project.filterOnly != true %}
+      {% assign navigation_items = site.data.personal_portfolio.full | where_exp: "project", "project.filterOnly != true" %}
       {% assign navigation_loop = 'full' %}
       {% break %}
     {% endif %}
   {% endfor %}
 {% else %}
   {% for studio_project in site.data.portfolio.full %}
-    {% if studio_project.url == current_gallery_route %}
-      {% assign navigation_items = site.data.portfolio.full %}
+    {% if studio_project.url == current_gallery_route and studio_project.filterOnly != true %}
+      {% assign navigation_items = site.data.portfolio.full | where_exp: "project", "project.filterOnly != true" %}
       {% assign navigation_loop = 'full' %}
       {% break %}
     {% endif %}
@@ -49,8 +49,19 @@ order, never crossing into the other site or the Hard Bullet gallery set.
         {% assign navigation_previous_url = include.portfolio_url | append: 'galleries/' | append: navigation_previous.folder | append: '/' %}
         {% assign navigation_next_url = include.portfolio_url | append: 'galleries/' | append: navigation_next.folder | append: '/' %}
       {% endif %}
+      {% capture filter_gallery_order %}[
+        {% for item in navigation_items %}
+          {% if navigation_loop == 'full' %}
+            {% assign filter_gallery_url = item.url %}
+          {% else %}
+            {% assign filter_gallery_url = include.portfolio_url | append: 'galleries/' | append: item.folder | append: '/' %}
+          {% endif %}
+          {"url":{{ filter_gallery_url | relative_url | jsonify }},"title":{{ item.title | jsonify }}}{% unless forloop.last %},{% endunless %}
+        {% endfor %}
+      ]{% endcapture %}
       {% comment %}Desktop rails and shared destinations for gallery gestures.{% endcomment %}
       <nav class="gallery-navigation" data-gallery-loop="{{ navigation_loop }}"
+        data-gallery-order="{{ filter_gallery_order | strip_newlines | escape }}"
         aria-label="{% if navigation_loop == 'full' %}Full Portfolio{% else %}Hard Bullet{% endif %} galleries" hidden>
         <a class="gallery-navigation__link gallery-navigation__link--previous"
            href="{{ navigation_previous_url | relative_url }}"
@@ -65,8 +76,8 @@ order, never crossing into the other site or the Hard Bullet gallery set.
           <span class="gallery-navigation__destination" aria-hidden="true">{{ navigation_next.title | escape }}{% if navigation_next.locked %} (password required){% endif %}</span>
         </a>
       </nav>
-      <script src="{{ '/galleries/gallery-navigation.js' | relative_url }}?v=6" defer></script>
-      <script src="{{ '/galleries/gallery-desktop-panels.js' | relative_url }}?v=15" defer></script>
+      <script src="{{ '/galleries/gallery-navigation.js' | relative_url }}?v=7" defer></script>
+      <script src="{{ '/galleries/gallery-desktop-panels.js' | relative_url }}?v=16" defer></script>
       <script src="{{ '/galleries/gallery-document-prefetch.js' | relative_url }}?v=3" defer></script>
       {% break %}
     {% endif %}

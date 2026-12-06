@@ -14,6 +14,7 @@ const browserEngine = process.env.GALLERY_TEST_BROWSER || 'chromium';
 assert.ok(['chromium', 'webkit'].includes(browserEngine), 'Unsupported gallery test browser');
 
 const root = resolve(__dirname, '../..');
+const builtSite = process.env.GALLERY_RENDERER_BUILT_SITE;
 const read = path => readFileSync(resolve(root, path), 'utf8');
 const galleryLayout = read('_layouts/gallery.html');
 const responsiveFallback = galleryLayout.match(/<a class="shot" data-gallery-fallback[^>]*>\s*<picture>[\s\S]*?<\/a>/)[0];
@@ -67,6 +68,7 @@ after(() => browser?.close());
 
 function scripts(layout) {
   return layout.slice(layout.indexOf('  <script src=', layout.indexOf('</head>')), layout.indexOf('</body>'))
+    .replace('{% include gallery-metadata-inspector-bootstrap.html %}', read('_includes/gallery-metadata-inspector-bootstrap.html'))
     .replace(/{{ '(\/[^']+)' \| relative_url }}/g, '$1');
 }
 
@@ -97,7 +99,7 @@ function mapBody() {
 }
 
 function pageHtml(path, { embeds, assetVersions = {}, map = false, diagnostics = false, urls = routedUrls,
-                          responsive = path.endsWith(sniperGallery) } = {}) {
+                          responsive = path.endsWith(sniperGallery), rendererCheck = false, branding = false } = {}) {
   const { media, originals, preview } = urls;
   const firstName = Object.keys(assetVersions.images ?? {})[0] ?? 'First.jpg';
   const first = assetVersions.images?.[firstName] ?? { preview: preview('First'), original: originals('First') };
@@ -109,9 +111,10 @@ function pageHtml(path, { embeds, assetVersions = {}, map = false, diagnostics =
     ? lockedLayout.slice(lockedLayout.indexOf('  <main id="gallery-access"'), lockedLayout.indexOf('  <script src=', lockedLayout.indexOf('</head>')))
       .replace('{{ portfolio_url | relative_url }}', '/')
       .replace('{% include gallery-back-to-top.html %}', backToTop) + scripts(lockedLayout)
-      .replace('{{ site.data.gallery_delivery.service_origin | jsonify }}', JSON.stringify(media))
+      .replace('{{ site.data.gallery_delivery.protected_media_origin | default: site.data.gallery_delivery.service_origin | jsonify }}', JSON.stringify(media))
     : `<div class="gallery-content"><header class="intro"><h1>Hard Bullet - Egypt</h1></header>
         <p id="gallery-status" hidden></p>
+        <template id="gallery-caption-data" data-artworks="/artworks.json?v=test"></template>
         <section class="gallery" data-grouped-image-scroll${responsive ? ' data-gallery-responsive' : ''}${embeds ? ' data-gallery-embeds="gallery-embeds.json"' : ''}>${(responsive ? measuredFallback : responsiveFallback)
           .replace(/{% if first_image\.(original|avif) %}([\s\S]*?){% endif %}/g, (_, field, markup) => first[field] ? markup : '')
           .replace('{{ first_image.name | escape }}', firstName)
@@ -122,11 +125,13 @@ function pageHtml(path, { embeds, assetVersions = {}, map = false, diagnostics =
           .replaceAll('{{ label }}', 'Hard Bullet - Egypt screenshot 1')
           .replaceAll('{{ gallery_page.gallery_title | escape }}', 'Hard Bullet - Egypt')}</section></div>
         ${backToTop}${galleryViewer}${scripts(galleryLayout).replace('{{ site.data.portfolio_metadata_versions.artworks }}', 'test')}`;
-  return `<!doctype html><html data-gallery4k-media="${desktopQuery}" ${settings}>
+  return `<!doctype html><html data-gallery4k-media="${desktopQuery}" ${settings}${branding ? ' data-gallery-local-images="true"' : ''}>
     <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">${base}${diagnostics ? diagnosticsBootstrap() : ''}
-    ${map ? '<link rel="stylesheet" href="/assets/site.css">' : ''}
+    ${map || rendererCheck ? '<link rel="stylesheet" href="/assets/site.css">' : ''}
     <link rel="stylesheet" href="/galleries/gallery.css">
+    <link rel="stylesheet" href="/galleries/gallery-captions.css">
     <link rel="stylesheet" href="/galleries/gallery-embeds.css">
+    ${branding ? '<link rel="stylesheet" href="/galleries/branding/branding.css">' : ''}
     ${map ? '<link rel="stylesheet" href="/galleries/gallery-map.css">' : ''}</head>
     <body${map ? ' class="gallery-map-experiment"' : ''} data-gallery-revision="test" data-gallery-asset-versions="${JSON.stringify(assetVersions).replaceAll('"', '&quot;')}">${body}</body></html>`;
 }
@@ -178,7 +183,7 @@ async function startFixtureServer(t, serve, errors) {
 async function openPage(t, {
   route = gallery, width = 2800, height = 900, deviceScaleFactor = 1, hasTouch = false, intercept, embeds, assetVersions,
   map = false, diagnostics = false, reducedMotion, cacheImages = false, galleryEntries = manifest, pageHeaders, artworkRecords,
-  responsive,
+  responsive, rendererCheck = false, branding = false,
 } = {}) {
   if (map) route = mapRoute;
   // hasTouch alone also represents a desktop with a touchscreen. WebKit needs
@@ -200,7 +205,7 @@ async function openPage(t, {
     if (url.pathname === route) {
       return request.fulfill({
         headers: pageHeaders, contentType: 'text/html',
-        body: pageHtml(route, { embeds, assetVersions, map, diagnostics, urls, responsive }),
+        body: pageHtml(route, { embeds, assetVersions, map, diagnostics, urls, responsive, rendererCheck, branding }),
       });
     }
     if (map && url.pathname === `${gallery}gallery-map.json`) return request.fulfill({ json: mapManifest });
@@ -210,14 +215,16 @@ async function openPage(t, {
     if (artworkRecords && url.pathname === '/artworks.json') {
       return request.fulfill({ json: { schemaVersion: 1, artworks: artworkRecords } });
     }
-    if (embeds && url.pathname === `${gallery}gallery-embeds.json`) return request.fulfill({ json: embeds });
+    if (embeds && (url.pathname === `${gallery}gallery-embeds.json` || url.pathname === `${assetRoute}gallery-embeds.json`)) {
+      return request.fulfill({ json: embeds });
+    }
     if (url.pathname.endsWith('.webp')) return request.fulfill({ headers: imageHeaders, contentType: 'image/webp', body: webp });
     if (url.pathname.endsWith('.avif')) return request.fulfill({ headers: imageHeaders, contentType: 'image/avif', body: avif });
     if (url.pathname.endsWith('.jpg')) {
       return request.fulfill({ headers: { ...imageHeaders, 'Access-Control-Allow-Origin': '*' }, contentType: 'image/jpeg', body: jpeg });
     }
     if (url.origin === urls.portfolio && /^\/(?:assets|galleries)\/[\w./-]+\.(?:js|css)$/.test(url.pathname)) {
-      return request.fulfill({ path: resolve(root, url.pathname.slice(1)) });
+      return request.fulfill({ path: resolve((rendererCheck && builtSite) || root, url.pathname.slice(1)) });
     }
     return request.fulfill({ status: 404 });
   }
@@ -361,6 +368,72 @@ test('local MP4 uses asset versions, native controls and fullscreen on both gall
   }
 });
 
+test('vertical joins remove only paired artwork gaps on desktop and touch', async t => {
+  const galleryEntries = [
+    { image: 'First.jpg' },
+    { image: 'Second.jpg', joinAbove: 'First.jpg' },
+    { image: 'Third.jpg', joinAbove: 'Wrong.jpg' },
+    { image: 'Fourth.jpg', compare: 'Fourth_Checker.jpg', joinAbove: 'Third.jpg' },
+    { image: 'Fifth.jpg', joinAbove: 'Fourth.jpg' },
+    { image: 'Sixth.jpg', joinAbove: 'Fifth.jpg' },
+  ];
+  const embeds = [{ type: 'youtube', id: 'PGp2Fjsuni8', title: 'Between artworks', after: 'Fifth.jpg' }];
+  for (const viewport of [{ width: 2800 }, { width: 390, height: 844, hasTouch: true }]) {
+    await t.test(`viewport ${viewport.width}`, async t => {
+      const { page, errors } = await openPage(t, { ...viewport, galleryEntries, embeds });
+      await page.waitForFunction(() => window.GalleryViewer?.ready);
+      const readGaps = () => page.locator('.gallery').evaluate(gallery => {
+        const bounds = Array.from(gallery.children, child => child.getBoundingClientRect());
+        return bounds.slice(1).map((box, index) => box.top - bounds[index].bottom);
+      });
+      const result = await page.evaluate(async () => {
+        const { firstReady, items } = await window.GalleryViewer.ready;
+        await firstReady;
+        return {
+          widths: items.map(item => item.element.getBoundingClientRect().width),
+          filenames: items.map(item => item.filenames),
+        };
+      });
+      assert.equal(result.filenames.length, galleryEntries.length);
+      assert.deepEqual(result.filenames.slice(0, 2), [['First.jpg'], ['Second.jpg']]);
+      assert.deepEqual(result.filenames[3], ['Fourth.jpg', 'Fourth_Checker.jpg']);
+      const ordinaryGap = Math.max(12, Math.min(28, viewport.width * .02));
+      const assertGaps = gaps => {
+        assert.equal(gaps.length, 6);
+        for (const [index, gap] of gaps.entries()) {
+          assert.ok(Math.abs(gap - (index === 0 ? 0 : ordinaryGap)) < .1, `Gap ${index}: ${gap}px`);
+        }
+      };
+      assertGaps(await readGaps());
+      assert.equal(result.widths[0], result.widths[1]);
+      for (const filename of ['First.jpg', 'Second.jpg']) {
+        assert.ok(await page.evaluate(name => window.GalleryViewer.openImage(name), filename));
+        await page.locator('#viewer').waitFor({ state: 'visible' });
+        await page.evaluate(() => window.GalleryViewer.close());
+      }
+      // Even a strip shorter than the gap must leave the following row correctly spaced.
+      await page.addStyleTag({ content: '.shot--joined-above img { height: 2px; }' });
+      assertGaps(await readGaps());
+      assert.deepEqual(errors, []);
+    });
+  }
+  await t.test('GSAP wheel steps still reach the joined lower artwork', async t => {
+    const { page, errors } = await openPage(t, {
+      map: true, width: 1440, diagnostics: true, reducedMotion: 'no-preference', galleryEntries: galleryEntries.slice(0, 4),
+    });
+    await page.locator('#map-screenshots .shot--joined-above').waitFor();
+    await gallerySmootherReady(page);
+    await gallerySmootherLayoutReady(page);
+    const [upper, lower] = await galleryScrollTargets(page, '#map-screenshots');
+    assert.ok(lower > upper);
+    await page.evaluate(top => window.ScrollSmoother.get().scrollTo(top, false), upper);
+    await page.mouse.move(300, 300);
+    await page.mouse.wheel(0, 160);
+    await completedGalleryStep(page, lower, 1);
+    assert.deepEqual(errors, []);
+  });
+});
+
 test('invalid local video metadata keeps the loaded image gallery usable', async t => {
   const { page, errors } = await openPage(t, {
     embeds: [{ type: 'video', file: '../private.mp4', title: 'Invalid video', after: 'First.jpg' }],
@@ -392,20 +465,95 @@ test('healthy 4K stays in 4K, and 1440p viewports go directly to WebP', async t 
   }
 });
 
+const rendererViewports = [
+  { width: 1440, height: 900 },
+  { width: 390, height: 844, hasTouch: true },
+];
+const rendererIds = [
+  '647b0b10-3f21-4973-93ca-91cb298b9fa5',
+  'baf32eab-f45f-4052-9192-511c31896099',
+  '683bf41a-7379-47f3-9377-37ef88db9960',
+  '729a8321-4922-40c3-8248-b484f038b543',
+];
+
+function renderedSeams(page) {
+  return page.locator('.gallery').evaluate(gallery => {
+    const rects = Array.from(gallery.querySelectorAll('img.shot-primary'), image => image.getBoundingClientRect());
+    return rects.slice(1).map((rect, index) => rect.top - rects[index].bottom);
+  });
+}
+
+test('renderer release: vertical-join-bottom-caption', async t => {
+  const galleryEntries = [
+    { image: 'First.jpg', artworkIds: [rendererIds[0]] },
+    { image: 'Second.jpg', joinAbove: 'First.jpg', artworkIds: [rendererIds[1]] },
+    { image: 'Third.jpg', joinAbove: 'Second.jpg', artworkIds: [rendererIds[2]] },
+    { image: 'Fourth.jpg', artworkIds: [rendererIds[3]] },
+  ];
+  const artworkRecords = Object.fromEntries(rendererIds.map((id, index) =>
+    [id, { caption: ['Top caption', 'Middle caption', 'Bottom caption', 'Standalone caption'][index] }]));
+  for (const viewport of rendererViewports) {
+    await t.test(String(viewport.width), async t => {
+      const { page, errors } = await openPage(t, {
+        ...viewport, route: '/galleries/stylised-artworks/', rendererCheck: true, galleryEntries, artworkRecords,
+      });
+      const captions = page.locator('.gallery .shot-caption');
+      await captions.filter({ hasText: 'Bottom caption' }).waitFor();
+      assert.deepEqual(await captions.allTextContents(), ['Bottom caption', 'Standalone caption']);
+      const [first, second, after] = await renderedSeams(page);
+      assert.ok(Math.abs(first) < .1 && Math.abs(second) < .1, 'Expected both image seams to be flush');
+      assert.ok(after > 12, 'Expected the bottom caption and ordinary spacing after the stack');
+      assert.deepEqual(errors, []);
+    });
+  }
+});
+
+test('renderer release: branding-vertical-join', async t => {
+  const galleryEntries = [
+    { image: 'First.jpg', label: 'First', width: 1200, height: 320 },
+    { image: 'Second.jpg', label: 'Second', heading: 'Joined section', width: 900, height: 320, joinAbove: 'First.jpg' },
+    { image: 'Third.jpg', label: 'Third', width: 1200, height: 320, joinAbove: 'Second.jpg' },
+    { image: 'Fourth.jpg', label: 'Fourth', width: 1200, height: 320 },
+  ];
+  for (const viewport of rendererViewports) {
+    await t.test(String(viewport.width), async t => {
+      const { page, errors } = await openPage(t, {
+        ...viewport, route: '/galleries/branding/', rendererCheck: true, branding: true, galleryEntries,
+      });
+      const cards = page.locator('.gallery > .gallery-asset');
+      await cards.nth(3).waitFor();
+      const [first, second, after] = await renderedSeams(page);
+      assert.ok(Math.abs(first) < .1 && Math.abs(second) < .1, 'Expected both Branding image seams to be flush');
+      assert.ok(after > 12, 'Expected ordinary spacing after the Branding downloads');
+      assert.equal(await cards.nth(0).locator('.gallery-asset-heading').textContent(), 'Joined section');
+      const downloads = await cards.nth(2).locator('a[download]').evaluateAll(links => links.map(link => link.download));
+      assert.deepEqual(downloads, ['First.jpg', 'Second.jpg', 'Third.jpg']);
+      assert.equal(await cards.nth(0).locator('.gallery-asset-details').count(), 0);
+      assert.equal(await cards.nth(1).locator('.gallery-asset-details').count(), 0);
+      assert.deepEqual(errors, []);
+    });
+  }
+});
+
 test('inspector follows each true gallery comparison and closes without exiting fullscreen', async t => {
   const primaryId = '647b0b10-3f21-4973-93ca-91cb298b9fa5';
   const comparisonId = 'baf32eab-f45f-4052-9192-511c31896099';
-  const artworkRecords = { [primaryId]: { title: 'Primary artwork' }, [comparisonId]: { title: 'Comparison artwork' } };
+  const artworkRecords = {
+    [primaryId]: { title: 'Primary artwork', caption: 'Saved primary caption' },
+    [comparisonId]: { title: 'Comparison artwork', caption: 'Saved comparison caption' },
+  };
   const { page, errors } = await openPage(t, {
     width: 1440, artworkRecords,
     galleryEntries: [{ image: 'First.jpg', compare: 'First_Checker.jpg', artworkIds: [primaryId, comparisonId] }],
   });
   const shot = page.locator('.gallery .shot');
   await displayed(page, '.shot-primary', preview('First'));
+  await shot.getByText('Saved primary caption', { exact: true }).waitFor();
   const primary = await inspectArtwork(page, shot, primaryId, 'First.jpg', 'Primary artwork');
   await releaseInspector(page, primary);
   await page.locator('.gallery').getByRole('button', { name: 'Show variant 2 of 2' }).press('Enter');
   await displayed(page, '.shot-comparison.is-visible', preview('First_Checker'));
+  await shot.getByText('Saved comparison caption', { exact: true }).waitFor();
   const comparison = await inspectArtwork(page, shot, comparisonId, 'First_Checker.jpg', 'Comparison artwork');
   await releaseInspector(page, comparison);
   await shot.press('Enter');
@@ -3604,9 +3752,11 @@ test('mobile navigation taps survive a missing click and cancel stale image gest
 
 test('RZ Start stays behind password and bearer-token delivery', async t => {
   const protectedRequests = [];
+  const artworkId = '647b0b10-3f21-4973-93ca-91cb298b9fa5';
   let primaryAttempts = 0;
   const { page, requests, errors } = await openPage(t, {
     route: '/artur' + locked,
+    galleryEntries: [{ image: 'First.jpg', artworkIds: [artworkId] }, ...manifest.slice(1)],
     intercept: async (request, url) => {
       if (url.pathname === '/unlock') {
         const { password } = request.request().postDataJSON();
@@ -3616,6 +3766,12 @@ test('RZ Start stays behind password and bearer-token delivery', async t => {
         return true;
       }
       if (url.pathname.startsWith('/media/')) protectedRequests.push(request.request().headers().authorization);
+      if (url.pathname === '/media/artworks.json') {
+        await request.fulfill({ json: { schemaVersion: 1, artworks: {
+          [artworkId]: { title: 'Unlocked artwork title', caption: 'Unlocked saved caption' },
+        } } });
+        return true;
+      }
       if (url.pathname === '/media/First.jpg' && ++primaryAttempts === 1) {
         await request.fulfill({ status: 503 });
         return true;
@@ -3631,13 +3787,19 @@ test('RZ Start stays behind password and bearer-token delivery', async t => {
   assert.equal(await page.locator('.gallery-back-to-top').count(), 0);
   await page.locator('#gallery-password').fill('fixture-password');
   await page.locator('button[type="submit"]').press('Enter');
-  await page.locator('.shot').first().press('Enter');
+  const shot = page.locator('.shot').first();
+  await shot.getByText('Unlocked saved caption', { exact: true }).waitFor();
+  const card = await inspectArtwork(page, shot, artworkId, 'First.jpg', 'Unlocked artwork title');
+  await releaseInspector(page, card);
+  await shot.press('Enter');
   await page.waitForFunction(() => {
     const image = document.querySelector('#original');
     return image?.complete && image.naturalWidth > 0 && image.currentSrc.startsWith('blob:');
   });
   assert.equal(primaryAttempts, 2);
   assert.equal(await page.locator('.gallery-back-to-top').count(), 1);
+  assert.equal(requests.filter(url => new URL(url).pathname === '/media/artworks.json').length, 1);
+  assert.ok(!requests.some(url => new URL(url).pathname === '/artworks.json'));
   assert.ok(protectedRequests.length >= 2 && protectedRequests.every(token => token === 'Bearer fixture-token'));
   assert.ok(!requests.some(url => url.includes('/public-media/') || url.includes('/1440p/')));
   assert.deepEqual(errors, []);

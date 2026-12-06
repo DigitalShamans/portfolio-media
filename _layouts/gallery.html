@@ -40,10 +40,10 @@
   {% endif %}
   {% include site-favicon.html %}
   <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}?v=15">
-  <link rel="stylesheet" href="../gallery.css?v=57">
-  {% if commentary[commentary_voice] or gallery_metadata %}<link rel="stylesheet" href="{{ '/assets/gallery-commentary.css' | relative_url }}?v=25">{% endif %}
+  <link rel="stylesheet" href="../gallery.css?v=59">
+  {% if commentary[commentary_voice] or gallery_metadata %}<link rel="stylesheet" href="{{ '/assets/gallery-commentary.css' | relative_url }}?v=32">{% endif %}
   {% if gallery_page.gallery_stylesheet %}<link rel="stylesheet" href="{{ gallery_page.gallery_stylesheet | relative_url }}?v=2">{% endif %}
-  {% if gallery_page.gallery_captions %}<link rel="stylesheet" href="../gallery-captions.css?v=1">{% endif %}
+  <link rel="stylesheet" href="{{ '/galleries/gallery-captions.css' | relative_url }}?v=1">
   <link rel="expect" href="#gallery-edge-ready" blocking="render">
   {% if gallery_page.gallery_embeds %}<link rel="stylesheet" href="../gallery-embeds.css?v=3">{% endif %}
   {% if gallery_page.gallery_youtube_id %}<link rel="stylesheet" href="{{ '/assets/gallery-video.css' | relative_url }}?v=1">{% endif %}
@@ -69,10 +69,8 @@
         <p class="description">{{ gallery_description | escape | newline_to_br }}</p>
       </header>
       <p id="gallery-status" role="status" hidden></p>
-      {% if gallery_page.gallery_captions %}
-      <template id="gallery-caption-data"{% if site.data.portfolio_metadata_versions.artworks %}
-        data-artworks="{{ '/artworks.json' | relative_url }}?v={{ site.data.portfolio_metadata_versions.artworks | escape }}"{% endif %}>{% for caption in gallery_page.gallery_captions %}<span data-image="{{ caption[0] | escape }}">{{ caption[1] | escape }}</span>{% endfor %}</template>
-      {% endif %}
+      <template id="gallery-caption-data"
+        data-artworks="{{ '/artworks.json' | relative_url }}{% if site.data.portfolio_metadata_versions.artworks %}?v={{ site.data.portfolio_metadata_versions.artworks | escape }}{% endif %}">{% for caption in gallery_page.gallery_captions %}<span data-image="{{ caption[0] | escape }}">{{ caption[1] | escape }}</span>{% endfor %}</template>
       <section class="gallery" data-grouped-image-scroll
         {% if measured_originals %}data-gallery-responsive{% endif %}
         {% if gallery_page.gallery_comparison_top_crop %}data-comparison-top-crop{% endif %}
@@ -140,109 +138,16 @@
 
   <script src="{{ '/assets/gallery-resolution.js' | relative_url }}?v=11"></script>
   <script src="../gallery-data.js?v=5"></script>
+  {% include portfolio-filters.html %}
   {% if gallery_page.gallery_embeds %}<script src="../gallery-embeds.js?v=5"></script>{% endif %}
   <script src="../gallery-viewer.js?v={{ gallery_viewer_version | escape }}"></script>
+  <script src="{{ '/assets/portfolio-metadata.js' | relative_url }}?v=10" defer></script>
+  <script src="{{ '/galleries/gallery-captions.js' | relative_url }}?v=4" defer></script>
   {% if commentary[commentary_voice] or gallery_metadata %}
-    <script src="{{ '/assets/portfolio-metadata.js' | relative_url }}?v=8" defer></script>
-    <script src="{{ '/assets/gallery-commentary.js' | relative_url }}?v=55" defer></script>
+    <script src="{{ '/assets/gallery-commentary.js' | relative_url }}?v=66" defer></script>
   {% endif %}
-  {% if gallery_page.gallery_captions %}<script src="../gallery-captions.js?v=2" defer></script>{% endif %}
   <script src="{{ '/assets/page-scroll-motion.js' | relative_url }}?v=8" defer></script>
-  <script type="module" id="gallery-metadata-inspector-bootstrap">
-    const viewer = document.querySelector('#viewer');
-    let held = false;
-    let fullscreenImage;
-    let inspector;
-    let loading;
-    let hideTimer;
-    let closedForGesture = false;
-
-    function cancelHide() {
-      clearTimeout(hideTimer);
-      hideTimer = undefined;
-    }
-
-    function refresh(force = false) {
-      if (closedForGesture) return;
-      if (held && inspector?.isHovered()) {
-        cancelHide();
-        return;
-      }
-      const target = held && (viewer?.open
-        ? viewer.querySelector('#original:hover')
-        : document.querySelector('.gallery .shot:hover'));
-      const shown = viewer?.open ? fullscreenImage : undefined;
-      if (!target || (viewer?.open && !shown)) {
-        if (held && inspector) {
-          // Give the pointer time to cross the small gap to the card.
-          hideTimer ??= setTimeout(() => { hideTimer = undefined; inspector.hidePreview(); }, 250);
-        }
-        return;
-      }
-      cancelHide();
-      if (inspector) {
-        inspector.show(target, shown, force);
-      } else if (!loading) {
-        const revision = "{{ site.data.portfolio_metadata_versions.artworks }}";
-        const catalogueUrl = "{{ '/artworks.json' | relative_url }}" + (revision ? `?v=${revision}` : '');
-        loading = import("{{ '/assets/gallery-metadata-inspector.js?v=7' | relative_url }}")
-          .then(({ enableGalleryMetadataInspector }) => {
-            inspector = enableGalleryMetadataInspector({
-              catalogueUrl,
-              stylesheetUrl: "{{ '/assets/gallery-metadata-inspector.css?v=4' | relative_url }}",
-              onClose() {
-                closedForGesture = held;
-                cancelHide();
-              },
-            });
-            refresh();
-          }).catch(error => console.warn('Could not load the artwork metadata preview.', error))
-          .finally(() => { loading = undefined; });
-      }
-    }
-
-    function release() {
-      held = false;
-      closedForGesture = false;
-      cancelHide();
-      inspector?.hidePreview();
-    }
-
-    function inspectModifier(event) {
-      return event.ctrlKey && event.shiftKey && !event.altKey && !event.metaKey;
-    }
-
-    document.addEventListener('keydown', event => {
-      if ((event.key === 'Control' || event.key === 'Shift') && !event.repeat && inspectModifier(event)) {
-        held = true;
-        refresh();
-      } else if (held && !inspectModifier(event)) release();
-    });
-    document.addEventListener('keyup', event => {
-      if (held && !inspectModifier(event)) release();
-    });
-    document.addEventListener('pointermove', event => {
-      if (event.pointerType !== 'mouse' && event.pointerType !== 'pen') return;
-      if (inspectModifier(event)) {
-        held = true;
-        refresh();
-      } else if (held) release();
-    }, { passive: true });
-    document.addEventListener('pointerout', event => { if (!event.relatedTarget) release(); });
-    window.addEventListener('blur', release);
-    document.addEventListener('gallery-artworkchange', () => { if (held) refresh(true); });
-    viewer?.addEventListener('gallery-imagechange', event => {
-      fullscreenImage = event.detail;
-      if (viewer.open) inspector?.followViewer(true);
-      if (held) refresh();
-    });
-    document.addEventListener('fullscreenchange', () => inspector?.followViewer(Boolean(viewer?.open)));
-    viewer?.addEventListener('close', () => {
-      fullscreenImage = undefined;
-      inspector?.followViewer(false);
-      release();
-    });
-  </script>
+  {% include gallery-metadata-inspector-bootstrap.html %}
 </body>
 </html>
 

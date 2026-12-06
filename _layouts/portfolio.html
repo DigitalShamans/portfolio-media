@@ -23,9 +23,9 @@
       <script src="{{ '/assets/gallery-resolution.js' | relative_url }}?v=11" defer></script>
     {% endif %}
     <link rel="stylesheet" href="{{ '/assets/portfolio-tile-preview.css' | relative_url }}?v=1">
-    <script src="{{ '/assets/portfolio-tile-preview.js' | relative_url }}?v=5" defer></script>
+    <script src="{{ '/assets/portfolio-tile-preview.js' | relative_url }}?v=6" defer></script>
   {% endif %}
-  <script src="{{ '/assets/recent-galleries-scroll.js' | relative_url }}?v=5" defer></script>
+  <script src="{{ '/assets/recent-galleries-scroll.js' | relative_url }}?v=6" defer></script>
   <script src="{{ '/assets/vendor/gsap/3.15.1/gsap.min.js' | relative_url }}" defer></script>
   <script src="{{ '/assets/vendor/gsap/3.15.1/ScrollTrigger.min.js' | relative_url }}" defer></script>
   <script src="{{ '/assets/portfolio-effects.js' | relative_url }}?v=5" defer></script>
@@ -99,7 +99,7 @@
       <h1 id="portfolio-title" class="portfolio-heading">Full Portfolio</h1>
       <ul class="portfolio-grid">
         {% for project in portfolio.full %}
-          <li>
+          <li{% if project.filterOnly %} data-filter-only hidden{% endif %}>
             {% assign studio_project_url = 'https://www.artstation.com/artwork/' | append: project.id %}
             {% assign preview_url = nil %}
             {% if page.font_preview == nil and project.url %}

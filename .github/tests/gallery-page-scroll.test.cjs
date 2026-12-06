@@ -60,6 +60,7 @@ function wheelPage({ map = false, smootherReady = false, ownsGallery = true,
   const visiblePosition = () => ready && ownsGallery && map ? rendered : native;
   const entries = [500, 1300, 2100, 2900].map((top, index) => ({
     id: 'shot-' + index,
+    querySelector: () => null,
     getBoundingClientRect: () => ({ top: top - visiblePosition(), bottom: top + 600 - visiblePosition(), height: 600 }),
   }));
   const gallery = {
@@ -153,10 +154,21 @@ function wheelPage({ map = false, smootherReady = false, ownsGallery = true,
     get native() { return native; }, get rendered() { return visiblePosition(); },
     get getCalls() { return getCalls; }, get pendingFrames() { return frames.size; },
     wheel(values = {}) { return document.emit('wheel', { deltaY: 120, deltaX: 0, deltaMode: 0, ...values }); },
+    visibleFraction(index) {
+      const rect = entries[index].getBoundingClientRect();
+      return Math.max(0, Math.min(rect.bottom, height) - Math.max(rect.top, 0)) / rect.height;
+    },
     controllerChange() { document.emit('gallery-scrollcontrollerchange'); },
     setReady(value) { const before = visiblePosition(); ready = value; native = rendered = before; },
     externalPosition(value) { native = rendered = clamp(value); },
   };
+}
+
+function roll(page, direction, ticks, spacing = 25) {
+  for (let tick = 0; tick < ticks; tick++) {
+    if (tick) page.advance(spacing);
+    assert.equal(page.wheel({ deltaY: direction * 133.333 }).defaultPrevented, true);
+  }
 }
 
 test('listed galleries retain their single native step controller and ignore unrelated GSAP', () => {
@@ -230,6 +242,48 @@ test('a new stroke extends the active GSAP step without jumping at the new input
   page.advance(1000);
   assert.equal(page.rendered, 1900);
   assert.equal(page.native, 1900);
+});
+
+for (const map of [false, true]) {
+  test(`another roll starts from the half-visible artwork with ${map ? 'GSAP' : 'classic'} scrolling`, () => {
+    for (const [direction, start, incoming, single, fast] of [[1, 300, 1, 1900, 2700], [-1, 2700, 2, 1100, 300]]) {
+      for (const [ticks, expected] of [[4, single], [7, fast]]) {
+        const page = wheelPage({ map, smootherReady: map, position: start });
+        roll(page, direction, 4, 17);
+        page.advance(170);
+        assert.ok(page.visibleFraction(incoming) >= .5);
+        const incomingCenter = 300 + 800 * incoming;
+        assert.ok((incomingCenter - page.rendered) * direction > 24, 'the first step is still underway');
+
+        const before = page.rendered;
+        roll(page, direction, 1);
+        assert.equal(page.rendered, before, 'retargeting begins at the rendered position');
+        page.advance(25);
+        roll(page, direction, ticks - 1);
+        page.advance(1600);
+        assert.equal(page.rendered, expected, `${ticks} ticks in direction ${direction}`);
+      }
+    }
+  });
+}
+
+test('a fast roll before the incoming artwork is half visible extends only the current step', () => {
+  const page = wheelPage({ height: 550, position: 525 });
+  roll(page, 1, 1);
+  page.advance(150);
+  assert.ok(page.visibleFraction(1) < .5);
+  roll(page, 1, 7);
+  page.advance(1600);
+  assert.equal(page.rendered, 2125);
+});
+
+test('a fast roll can add one artwork while ticks spaced over a longer interval stay grouped', () => {
+  for (const [spacing, expected] of [[25, 1900], [55, 1100]]) {
+    const page = wheelPage({ map: true, smootherReady: true });
+    roll(page, 1, 10, spacing);
+    page.advance(1600);
+    assert.equal(page.rendered, expected);
+  }
 });
 
 test('reversing a GSAP step cancels the old writer and targets the preceding image', () => {

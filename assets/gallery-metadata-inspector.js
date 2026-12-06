@@ -1,6 +1,7 @@
-export function enableGalleryMetadataInspector({ catalogueUrl, stylesheetUrl, onClose }) {
+export function enableGalleryMetadataInspector({ catalogueUrl, access, stylesheetUrl, onClose }) {
   const body = document.body;
-  const frame = document.querySelector('#viewer-frame');
+  const viewer = document.querySelector('#viewer');
+  const frame = viewer?.querySelector('#viewer-frame');
   let catalogue;
   let selection;
   let pinned = false;
@@ -38,14 +39,17 @@ export function enableGalleryMetadataInspector({ catalogueUrl, stylesheetUrl, on
   const technical = panel.querySelector('[data-inspector-technical]');
   const bookkeeping = panel.querySelector('[data-inspector-bookkeeping]');
   const pin = panel.querySelector('[data-inspector-pin]');
+
+  function setPinned(value) {
+    pinned = value;
+    pin.setAttribute('aria-pressed', String(value));
+  }
+
   pin.addEventListener('click', event => {
-    pinned = !pinned;
-    pin.setAttribute('aria-pressed', String(pinned));
+    setPinned(!pinned);
     if (!pinned && !(event.ctrlKey && event.shiftKey)) hide();
   });
   panel.querySelector('[data-inspector-close]').addEventListener('click', () => {
-    pinned = false;
-    pin.setAttribute('aria-pressed', 'false');
     hide();
     onClose?.();
   });
@@ -136,8 +140,8 @@ export function enableGalleryMetadataInspector({ catalogueUrl, stylesheetUrl, on
       const role = text(contributor?.role);
       return name && (role ? `${name} (${role})` : name);
     }).filter(Boolean).join(', ') : '';
-    const links = Array.isArray(artwork.externalLinks) ? artwork.externalLinks.map((link, index) =>
-      [text(link?.label) || `Link ${index + 1}`, text(link?.url)]) : [];
+    const links = typeof PortfolioMetadata === 'undefined' ? [] : PortfolioMetadata.projectLinks(artwork)
+      .map(link => [link.label, PortfolioMetadata.createProjectLink(link, link.url)]);
     const media = Array.isArray(artwork.media) ? artwork.media.map((file, index) =>
       [fieldLabel(text(file?.role)) || `File ${index + 1}`, text(file?.url)]) : [];
     const sources = Object.entries(artwork.fieldOrigins ?? {}).filter(([field]) => !noteFields.has(field))
@@ -179,6 +183,7 @@ export function enableGalleryMetadataInspector({ catalogueUrl, stylesheetUrl, on
   }
 
   async function fetchCatalogue() {
+    if (access) return PortfolioMetadata.loadProtectedArtworkCatalogue(access, window.GalleryViewer?.ready);
     if (typeof PortfolioMetadata !== 'undefined') return PortfolioMetadata.loadArtworkCatalogue(catalogueUrl);
     const response = await fetch(catalogueUrl, { signal: AbortSignal.timeout(6000) });
     if (!response.ok) throw new Error('Artwork catalogue unavailable.');
@@ -197,6 +202,7 @@ export function enableGalleryMetadataInspector({ catalogueUrl, stylesheetUrl, on
   }
 
   function hide() {
+    setPinned(false);
     selection = undefined;
     panel.hidden = true;
   }
@@ -206,15 +212,18 @@ export function enableGalleryMetadataInspector({ catalogueUrl, stylesheetUrl, on
     if (panel.parentElement !== host) host.append(panel);
   }
 
-  async function show(target, displayed, force = false) {
-    if (pinned || (!force && selection?.target === target && selection?.displayed === displayed)) return;
+  async function show(target, displayed, { force = false, keepOpen = false } = {}) {
+    if (access && !access.isActive()) { hide(); return; }
+    if (pinned) return;
+    if (keepOpen) setPinned(true);
+    if (!force && selection?.target === target && selection?.displayed === displayed) return;
     const current = selection = { target, displayed };
     identity.hidden = true;
     record.hidden = true;
     technical.hidden = true;
     technical.open = false;
     showStatus('Loading artwork metadata…');
-    moveToViewer(Boolean(displayed));
+    moveToViewer(Boolean(displayed && viewer?.open));
     if (!(await stylesReady) || selection !== current) return;
     panel.scrollTop = 0;
     panel.hidden = false;
@@ -236,9 +245,10 @@ export function enableGalleryMetadataInspector({ catalogueUrl, stylesheetUrl, on
       }
       const artworks = await loadCatalogue();
       if (selection !== current) return;
+      if (access && !access.isActive()) { hide(); return; }
       if (!Object.hasOwn(artworks, id)) {
         showRecord();
-        showStatus('This artwork has no public catalogue record.');
+        showStatus(access ? 'This artwork has no protected catalogue record.' : 'This artwork has no public catalogue record.');
         return;
       }
       showRecord(artworks[id]);

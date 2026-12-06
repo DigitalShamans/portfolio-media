@@ -7,14 +7,16 @@
   const launcher = dock.querySelector('.gallery-commentary__launcher') ?? trigger;
   const panel = dock.querySelector('.gallery-commentary__panel');
   const panelBody = panel.querySelector('.gallery-commentary__body');
+  const panelDialogue = panelBody.querySelector('.gallery-commentary__dialogue');
   const panelToggle = panel.querySelector('.gallery-commentary__toggle');
   const panelTitle = panelToggle?.querySelector('.gallery-commentary__title');
   const heading = panel.querySelector('h2');
   const invitation = panel.querySelector('.gallery-commentary__invitation');
   const fullPortfolio = invitation && document.getElementById('full-portfolio');
   const subject = panel.querySelector('.gallery-commentary__subject');
-  const note = panel.querySelector('.gallery-commentary__note');
-  const questions = panelBody.querySelector('.gallery-commentary__questions');
+  const note = panelDialogue.querySelector('.gallery-commentary__note');
+  const projectLinks = panelDialogue.querySelector('.gallery-commentary__project-links');
+  const questions = panelDialogue.querySelector('.gallery-commentary__questions');
   const explore = panel.querySelector('.gallery-commentary__explore');
   const searchForm = panel.querySelector('.gallery-commentary__search');
   const fallbackGalleries = JSON.parse(searchForm.dataset.fallbackGalleries ?? '{}');
@@ -33,6 +35,8 @@
     note: dock.dataset.galleryDescription || dock.dataset.galleryTitle,
   };
   if (!project?.note) return;
+  enableChristmasIcon(document.currentScript?.src);
+  const logoRestore = attachLogoRestore();
   const staticPage = dock.hasAttribute('data-commentary-page');
   const about = dock.dataset.commentaryAbout ? JSON.parse(dock.dataset.commentaryAbout) : null;
   const topLeft = { x: 0, y: 0 };
@@ -46,7 +50,7 @@
     }
   });
   const { place: placeDock, placeAt: placeDockAt, flyTo: flyDockTo, crossGallery, followArtwork, getPosition: dockPosition,
-    snapshotFlight: snapshotDockFlight, resumeFlight: resumeDockFlight,
+    flyUnderLogo, snapshotFlight: snapshotDockFlight, resumeFlight: resumeDockFlight,
     manualPlacement: manualDockPlacement } = enableDockMovement();
 
   const notesById = new Map();
@@ -62,6 +66,7 @@
   }
 
   const visitKey = 'gallery-commentary:' + voice;
+  const dismissalKey = 'gallery-commentary:dismissed';
   const arrivalKey = 'gallery-commentary:pending-arrival';
   const arrivalFlightKey = arrivalKey + ':flight';
   let mode = 'collapsed';
@@ -75,6 +80,64 @@
   const noArtworks = {};
   const noTopics = [];
   let searchRequest = 0;
+
+  function enableChristmasIcon(scriptUrl) {
+    // Keep the Christmas icon through 12 January in Athens.
+    const expiresAt = Date.parse('2027-01-13T00:00:00+02:00');
+    if (!scriptUrl || Date.now() >= expiresAt) return;
+
+    const icon = new Image();
+    icon.addEventListener('load', () => {
+      const root = document.documentElement;
+      const maxTimerDelay = 2 ** 31 - 1;
+      let expiryTimer;
+
+      function updateIcon() {
+        clearTimeout(expiryTimer);
+        const remaining = expiresAt - Date.now();
+        root.toggleAttribute('data-eve-christmas', remaining > 0);
+        if (remaining > 0) expiryTimer = setTimeout(updateIcon, Math.min(remaining, maxTimerDelay));
+      }
+
+      updateIcon();
+      window.addEventListener('pageshow', updateIcon);
+      document.addEventListener('visibilitychange', updateIcon);
+    }, { once: true });
+    icon.src = new URL('eve-christmas-2026.webp', scriptUrl).href;
+  }
+
+  function attachLogoRestore() {
+    const brand = document.querySelector('.site-brand');
+    const button = document.querySelector('.gallery-commentary-logo-restore');
+    if (!brand || !button) return;
+    const header = brand.parentElement;
+    const navigation = header.querySelector('.site-nav');
+    const studio = brand.classList.contains('site-brand--studio');
+    brand.after(button);
+
+    function placeLogoRestore() {
+      // The studio mark has room under “Digital”, to the left of “Shamans”.
+      let x = brand.offsetLeft + brand.offsetWidth * .18;
+      let y = brand.offsetTop + (studio ? brand.offsetHeight * .78 : brand.offsetHeight + 14);
+      const halfWidth = button.offsetWidth / 2;
+      const halfHeight = button.offsetHeight / 2;
+      if (navigation && x + halfWidth > navigation.offsetLeft &&
+          x - halfWidth < navigation.offsetLeft + navigation.offsetWidth &&
+          y + halfHeight > navigation.offsetTop && y - halfHeight < navigation.offsetTop + navigation.offsetHeight) {
+        if (studio) y = navigation.offsetTop - halfHeight - 2;
+        else x = navigation.offsetLeft - halfWidth - 4;
+      }
+      button.style.left = x + 'px';
+      button.style.top = y + 'px';
+    }
+
+    placeLogoRestore();
+    const resize = new ResizeObserver(placeLogoRestore);
+    resize.observe(brand);
+    resize.observe(header);
+    if (navigation) resize.observe(navigation);
+    return button;
+  }
 
   function enableDockMovement() {
     const storageKey = 'gallery-commentary:position';
@@ -250,6 +313,30 @@
 
       // Move the layout to the destination first, then animate the visual offset in viewport pixels.
       return playFlight(flightPath(from, to, bounds, distance));
+    }
+
+    async function flyUnderLogo() {
+      const robot = trigger.querySelector('.gallery-commentary__robot');
+      if (!logoRestore || !robot || !canFly()) return;
+      const { left, top, width, height } = viewportBounds();
+      const mark = logoRestore.getBoundingClientRect();
+      if (!width || !height || !mark.width || !mark.height || mark.bottom <= top || mark.top >= top + height) return;
+      const from = dock.getBoundingClientRect();
+      const icon = robot.getBoundingClientRect();
+      const x = mark.left + mark.width / 2;
+      const y = mark.top + mark.height / 2;
+      const previousPosition = position;
+      const previousAnchor = galleryAnchor;
+      try {
+        return await flyTo({
+          x: (from.left + x - icon.left - icon.width / 2 - left) / width,
+          y: (from.top + y - icon.top - icon.height / 2 - top) / height,
+        });
+      } finally {
+        position = previousPosition;
+        watchArtwork(previousAnchor);
+        if (!position) delete dock.dataset.positioned;
+      }
     }
 
     function galleryCrossingPath(from, to, { top, width, height }, distance, jump) {
@@ -663,6 +750,7 @@
       clearTimeout(gesture?.greetingTimer);
       stopGlide();
       finishGalleryFlight(false);
+      if (dock.dataset.dismissing !== undefined) flight?.animation.cancel();
     });
     window.addEventListener('pageshow', event => { if (event.persisted) restorePosition(); });
     viewport?.addEventListener('resize', place);
@@ -679,7 +767,7 @@
         flightPosition = position;
       });
     }
-    return { place, placeAt, flyTo, crossGallery, followArtwork, snapshotFlight, resumeFlight, manualPlacement,
+    return { place, placeAt, flyTo, flyUnderLogo, crossGallery, followArtwork, snapshotFlight, resumeFlight, manualPlacement,
       getPosition: () => (galleryAnchor ? place() : position) ?? null };
   }
 
@@ -845,6 +933,18 @@
     } catch { /* The current page still keeps the visitor's choice. */ }
   }
 
+  function isDismissed() {
+    try { return sessionStorage.getItem(dismissalKey) === '1'; }
+    catch { return mode === 'dismissed'; }
+  }
+
+  function rememberDismissal(dismissed) {
+    try {
+      if (dismissed) sessionStorage.setItem(dismissalKey, '1');
+      else sessionStorage.removeItem(dismissalKey);
+    } catch { /* The current page still keeps the visitor's choice. */ }
+  }
+
   function historyLocation() {
     const entry = history.state?.portfolioAssistant;
     return entry?.href === location.href ? entry : undefined;
@@ -930,11 +1030,17 @@
   }
 
   function updatePanelHeader() {
+    const aboutTitle = activeProject === about ? 'About Us' : undefined;
     const openingTitle = mode === 'opening' && !hasGreeted() ? panelTitle.dataset.openingTitle : undefined;
-    const robotTab = !panel.hidden && activeProject === project && !openingTitle;
+    const visibleTitle = aboutTitle ?? openingTitle;
+    const panelName = aboutTitle ?? 'Behind the Work';
+    const robotTab = !panel.hidden && !visibleTitle;
     dock.toggleAttribute('data-robot-tab', robotTab);
-    panelTitle.textContent = openingTitle ?? 'Behind the Work';
-    if (robotTab) panelToggle.setAttribute('aria-label', 'Collapse Behind the Work');
+    panelTitle.textContent = visibleTitle ?? panelName;
+    panel.setAttribute('aria-label', panelName);
+    if (aboutTitle) heading.setAttribute('aria-label', aboutTitle);
+    else heading.removeAttribute('aria-label');
+    if (aboutTitle || robotTab) panelToggle.setAttribute('aria-label', 'Collapse ' + panelName);
     else panelToggle.removeAttribute('aria-label');
   }
 
@@ -954,14 +1060,15 @@
     launcher.hidden = expanded;
     trigger.setAttribute('aria-expanded', String(expanded));
     panel.hidden = !expanded;
-    if (fullPortfolio || !staticPage) updatePanelHeader();
+    updatePanelHeader();
     if (fullPortfolio) {
       invitation.hidden = !opening;
-      panelBody.hidden = opening;
+      panelDialogue.hidden = opening;
     }
     questions.hidden = mode !== 'questions';
     explore.hidden = mode === 'questions';
     if (restore) restore.hidden = mode !== 'dismissed';
+    if (logoRestore) logoRestore.hidden = mode !== 'dismissed';
     updateLocationBack();
     placeDock();
   }
@@ -971,6 +1078,18 @@
     displayed = context;
     subject.textContent = context.label ?? galleryTitle;
     note.textContent = context.note;
+    if (projectLinks) {
+      const links = Array.isArray(context.projectLinks) ? context.projectLinks : [];
+      const entries = links.flatMap(link => {
+        const anchor = metadata?.createProjectLink(link);
+        if (!anchor) return [];
+        const item = document.createElement('li');
+        item.append(anchor);
+        return [item];
+      });
+      projectLinks.replaceChildren(...entries);
+      projectLinks.hidden = entries.length === 0;
+    }
   }
 
   function showQuestionList(prompts, openedPrompt) {
@@ -1044,8 +1163,8 @@
     if (!choices.length && canGoBack) note.prepend(makeDialogueBack());
     questions.replaceChildren(...choices);
     questions.hidden = choices.length === 0;
-    restart.hidden = history.length < 3;
-    panelBody.scrollTop = 0;
+    if (restart) restart.hidden = history.length < 3;
+    panelBody.scrollTop = panelDialogue.offsetTop;
     placeDock();
     if (moveFocus) note.focus({ preventScroll: true });
   }
@@ -1065,7 +1184,8 @@
       questions.setAttribute('aria-label', 'Dialogue choices');
       showTurn(false);
     } else {
-      panelBody.scrollTop = 0;
+      conversation = undefined;
+      panelBody.scrollTop = panelDialogue.offsetTop;
       const answer = showQuestionList(match?.replies ?? prompts, match?.reply);
       if (answer) focusTarget = answer;
     }
@@ -1444,6 +1564,7 @@
     let best;
     let bestScore = 0;
     const ranked = trace ? new Map() : undefined;
+    const identity = entry => JSON.stringify([entry.url ?? '', entry.reference ?? '', entry.title]);
 
     for (const { entry, fields, names, nameWords, contextWords, replies } of candidates) {
       const artwork = Boolean(entry.reference);
@@ -1506,7 +1627,10 @@
         // Prefer a named project to passing references, and a matching prompt to general copy.
         if (!reply && names.some(name => name.join(' ') === phrase)) { add('Exact title bonus', 20); }
         if (reply && labels.some(label => label.join(' ') === phrase)) { add('Exact dialogue question bonus', 12); }
-        if (ranked && score > (ranked.get(entry)?.score ?? 0)) ranked.set(entry, { title: entry.title, reference: entry.reference, score });
+        if (ranked) {
+          const key = identity(entry);
+          if (score > (ranked.get(key)?.score ?? 0)) ranked.set(key, { title: entry.title, reference: entry.reference, url: entry.url, score });
+        }
         if (score > bestScore) {
           if (sources) {
             for (const requirement of technical) {
@@ -1523,7 +1647,7 @@
       consider(null, [], []);
       for (const { reply, labels, answerWords } of replies) consider(reply, labels, answerWords);
     }
-    if (best && ranked) best.competitors = [...ranked.entries()].filter(([entry]) => entry !== best.entry)
+    if (best && ranked) best.competitors = [...ranked.entries()].filter(([key]) => key !== identity(best.entry))
       .map(([, candidate]) => candidate).sort((a, b) => b.score - a.score).slice(0, 3);
     return best;
   }
@@ -1589,7 +1713,9 @@
       .slice(0, 3);
     const supporting = fields.filter(field => supportingFields.includes(field.label) ||
       (platforms && field.label === 'Platforms' && supportingFields.some(label => platformFacets.includes(label))));
-    const direct = [...new Set([...relevant, ...supporting])].map(field => `${field.label}: ${field.value}`).join(' · ');
+    const direct = [...new Set([...relevant, ...supporting])]
+      .filter(field => field.label !== 'Project links' || !entry.context?.projectLinks?.length)
+      .map(field => `${field.label}: ${field.value}`).join(' · ');
     const standaloneSource = entry.reference ? 'artwork documentation' : 'project commentary';
     return [standalone.length && `Platforms: ${standalone.join(', ')}. The ${standaloneSource} documents work for a standalone VR headset.`,
       direct && (entry.reference ? `Artwork metadata — ${direct}` : direct)].filter(Boolean).join('\n');
@@ -1617,8 +1743,61 @@
     return topicCatalogue;
   }
 
+  function enableFilterControls(filters) {
+    const controls = panel.querySelector('.gallery-commentary__filters');
+    if (!filters || !controls) return;
+    const facets = Array.from(controls.querySelectorAll('[data-eve-filter]'), toggle => {
+      const options = document.getElementById(toggle.getAttribute('aria-controls'));
+      return { toggle, options, choices: options.querySelectorAll('[data-eve-filter-value]') };
+    });
+
+    function showOptions(open) {
+      for (const { toggle, options } of facets) {
+        const expanded = options === open;
+        options.hidden = !expanded;
+        toggle.setAttribute('aria-expanded', String(expanded));
+      }
+    }
+
+    function updateChoices() {
+      for (const { toggle, choices } of facets) {
+        const value = filters.state[toggle.dataset.eveFilter];
+        for (const choice of choices) choice.setAttribute('aria-pressed', String(choice.dataset.eveFilterValue === value));
+      }
+      placeDock();
+    }
+
+    for (const { toggle, options, choices } of facets) {
+      toggle.addEventListener('click', () => {
+        const opening = options.hidden;
+        showOptions(opening ? options : undefined);
+        if (opening) panelBody.scrollTop = 0;
+        placeDock();
+      });
+      for (const choice of choices) {
+        choice.addEventListener('click', async () => {
+          choice.disabled = true;
+          if (!await filters.select(toggle.dataset.eveFilter, choice.dataset.eveFilterValue)) {
+            searchStatus.textContent = 'Could not apply the filters. Try again.';
+          }
+          choice.disabled = false;
+        });
+      }
+    }
+    controls.querySelector('[data-eve-remove-filters]').addEventListener('click', async () => {
+      if (!await filters.select()) searchStatus.textContent = 'Could not clear the filters. Try again.';
+    });
+    document.addEventListener('portfolio-filterschange', updateChoices);
+    controls.hidden = false;
+    updateChoices();
+    return () => showOptions();
+  }
+
   async function start() {
     const galleryReady = staticPage ? undefined : window.GalleryViewer?.ready;
+    const protectedAccess = staticPage ? undefined : window.galleryAccess;
+    const filters = globalThis.window?.PortfolioFilters;
+    const closeFilterOptions = enableFilterControls(filters);
     let searchIndex;
     let catalogue;
     let rendered;
@@ -1640,10 +1819,21 @@
     async function loadArtworks() {
       if (!metadata || !searchForm.dataset.artworks) return noArtworks;
       const loaded = await metadata.loadArtworkCatalogue(searchForm.dataset.artworks).catch(() => noArtworks);
+      if (!protectedAccess) useCurrentCatalogue(loaded);
+      return loaded;
+    }
+
+    function useCurrentCatalogue(loaded) {
       if (loaded !== catalogue) {
         catalogue = loaded;
         schedulePreview();
       }
+    }
+
+    async function loadCurrentArtworks() {
+      if (!protectedAccess || !metadata) return loadArtworks();
+      const loaded = await metadata.loadProtectedArtworkCatalogue(protectedAccess, galleryReady).catch(() => noArtworks);
+      useCurrentCatalogue(loaded);
       return loaded;
     }
 
@@ -1742,7 +1932,8 @@
     }
 
     function commentaryFor(artwork) {
-      if (!artwork || (artwork.catalogue === undefined && metadata && searchForm.dataset.artworks)) return activeProject;
+      if (!artwork || (artwork.catalogue === undefined && metadata && (protectedAccess || searchForm.dataset.artworks)))
+        return activeProject;
       const { artworkId, filename, label, variant } = artwork;
       const fallback = notesById.get(artworkId) ?? notesByFilename.get(filename);
       const context = metadata?.artworkContext(artwork.catalogue?.[artworkId], fallback) ?? fallback;
@@ -1795,28 +1986,19 @@
       const context = section === 'about' ? about : project;
       if (!context || activeProject === context) return;
       activeProject = context;
-      if (!panel.hidden) setMode('collapsed');
+      if (panel.hidden) return;
+      searchBack.hidden = true;
+      galleryMatch = undefined;
+      showCurrentContext(context, false);
     }
 
     if (about) {
-      if (location.hash === '#about-us' || document.querySelector('[data-home-link="about"][aria-current]')) {
-        activeProject = about;
-      }
-      document.querySelector('.portfolio-home .site-nav')?.addEventListener('click', event => {
-        if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-        const section = event.target.closest('[data-home-link]')?.dataset.homeLink;
-        if (section) selectSection(section);
-      });
+      const current = document.querySelector('.portfolio-home .site-nav[data-home-indicator] [data-home-link][aria-current]');
+      selectSection(current?.dataset.homeLink ?? (location.hash === '#about-us' ? 'about' : 'portfolio'));
       document.addEventListener('portfolio-sectionchange', event => selectSection(event.detail));
     }
 
-    function openCurrent(context, moveFocus = true) {
-      searchRequest++;
-      searchInput.value = '';
-      searchStatus.textContent = '';
-      searchBack.hidden = true;
-      galleryMatch = undefined;
-      shownArtwork = artworkInView();
+    function showCurrentContext(context, moveFocus) {
       if (fullPortfolio && activeProject === project && !exploredPortfolio) {
         rememberVisit();
         setMode('opening');
@@ -1824,6 +2006,17 @@
       } else {
         showQuestions(context ?? commentaryFor(shownArtwork), undefined, moveFocus);
       }
+    }
+
+    function openCurrent(context, moveFocus = true) {
+      if (panel.hidden) closeFilterOptions?.();
+      searchRequest++;
+      searchInput.value = '';
+      searchStatus.textContent = '';
+      searchBack.hidden = true;
+      galleryMatch = undefined;
+      shownArtwork = artworkInView();
+      showCurrentContext(context, moveFocus);
     }
 
     invitation?.querySelector('button').addEventListener('click', () => {
@@ -1883,7 +2076,7 @@
       const entries = metadata
         ? await metadata.enrichTopics(topics, artworks, { url: location.pathname, ready: galleryReady }, { audit })
         : [...topics];
-      if (!entries.some(isCurrent)) {
+      if (!protectedAccess && !entries.some(isCurrent)) {
         const topic = currentTopic();
         if (topic.title) entries.push(metadata?.addGalleryMetadata(topic, await galleryReady, artworks) ?? topic);
       }
@@ -1938,6 +2131,10 @@
       const selection = new URLSearchParams(location.hash.slice(1));
       if (selection.get('show-work') !== '1') return false;
       const reference = selection.get('artwork');
+      if (mode === 'dismissed') {
+        if (jump) revealMatch({ reference }, scrollTop);
+        return true;
+      }
       const artwork = localArtworks.find(item => item.reference === reference);
       const fallback = artwork ? { ...artwork, parent: project } : {
         title: project.label ?? galleryTitle,
@@ -1976,7 +2173,7 @@
         ? loadTopics().then(topics => topics.find(topic => topic.url === location.pathname)?.authoredGalleryEvidence)
           .catch(() => undefined)
         : undefined;
-      void Promise.all([galleryReady, loadArtworks(), galleryEvidence]).then(([manifest, artworks, authoredGalleryEvidence]) => {
+      void Promise.all([galleryReady, loadCurrentArtworks(), galleryEvidence]).then(([manifest, artworks, authoredGalleryEvidence]) => {
         if (hash !== location.hash || request !== searchRequest) return;
         const selected = metadata.addGalleryMetadata({ ...currentTopic(), authoredGalleryEvidence }, manifest, artworks);
         const candidate = reference
@@ -2000,20 +2197,35 @@
       let topics;
       try {
         topics = await loadSearchIndex();
+        if (filters?.pending) await filters.ready;
       } catch {
         if (request === searchRequest) searchStatus.textContent = 'Could not load topics. Try again.';
         return;
       }
       if (request !== searchRequest) return;
+      if (filters?.active) topics = topics.filter(filters.matchesTopic);
       const candidates = [...topics];
+      if (protectedAccess && metadata) {
+        const [manifest, records] = await Promise.all([galleryReady, loadCurrentArtworks()]);
+        if (request !== searchRequest || !protectedAccess.isActive()) return;
+        const current = metadata.addGalleryMetadata(currentTopic(), manifest, records);
+        if (!filters?.active || filters.matchesTopic(current)) candidates.push(current);
+      }
       for (const topic of [...candidates]) {
         for (const artwork of topic.artworks ?? []) {
-          candidates.push({ ...artwork, url: topic.url, parent: topic.context });
+          const entry = { ...artwork, url: topic.url, parent: topic.context };
+          if (!filters?.active || filters.matchesTopic(entry)) candidates.push(entry);
         }
       }
       const diagnostics = globalThis.window?.PortfolioDiagnostics;
       const result = findTopic(conditions, candidates, isCurrent, Boolean(diagnostics));
-      const fallback = result ? undefined : chooseFallbackGallery(topics, fallbackGalleries, location.pathname);
+      if (protectedAccess && result?.entry.url === location.pathname) {
+        if (protectedAccess.isActive()) showMatch(result, query, true);
+        return;
+      }
+      const fallback = result ? undefined : chooseFallbackGallery(topics, fallbackGalleries, location.pathname) ??
+        (filters?.active ? topics.find(topic => topic.manifest && topic.url !== location.pathname) ??
+          topics.find(topic => topic.manifest) : undefined);
       diagnostics?.state('eve-result', 'Last search result', undefined, {
         voice, title: (result?.entry ?? fallback)?.title,
         method: !result ? fallback ? 'Gallery fallback' : 'No result' :
@@ -2022,7 +2234,8 @@
         score: result?.score, contributions: result?.contributions, competitors: result?.competitors,
       });
       if (!result && !fallback) {
-        searchStatus.textContent = 'Could not load gallery suggestions. Try again.';
+        searchStatus.textContent = filters?.active ? 'Try another search or show all work.' :
+          'Could not load gallery suggestions. Try again.';
         return;
       }
       const match = result ?? searchTopic(fallback);
@@ -2067,7 +2280,12 @@
     });
 
     trigger.addEventListener('click', () => openCurrent());
-    restore?.addEventListener('click', () => openCurrent());
+    function reopen() {
+      rememberDismissal(false);
+      openCurrent();
+    }
+    restore?.addEventListener('click', reopen);
+    logoRestore?.addEventListener('click', reopen);
     explore.addEventListener('click', () => openCurrent());
     searchBack.addEventListener('click', () => openCurrent());
     if (dialogueEnabled) {
@@ -2098,11 +2316,23 @@
       showTurn();
     });
     (panelToggle ?? panel.querySelector('.gallery-commentary__close'))?.addEventListener('click', collapse);
-    function dismiss() {
+    async function dismiss() {
+      if (dock.hasAttribute('data-dismissing')) return;
       const focusTarget = items[currentImage()]?.link ?? restore;
       rememberVisit();
-      setMode('dismissed');
-      focusTarget?.focus({ preventScroll: true });
+      rememberDismissal(true);
+      hideGreeting();
+      dock.dataset.dismissing = '';
+      let landed;
+      try {
+        landed = await flyUnderLogo();
+      } finally {
+        setMode('dismissed');
+        delete dock.dataset.dismissing;
+        if (dock.contains(document.activeElement) || document.activeElement === document.body) {
+          (landed ? logoRestore : focusTarget)?.focus({ preventScroll: true });
+        }
+      }
     }
 
     dock.querySelector('[data-commentary-dismiss], .gallery-commentary__dismiss')?.addEventListener('click', dismiss);
@@ -2120,7 +2350,8 @@
     function restoreHistoryLocation() {
       const entry = historyLocation();
       updateLocationBack();
-      if (!entry || mode === 'dismissed') return false;
+      if (!entry) return false;
+      if (mode === 'dismissed') return openMatchFromUrl(true, entry.top);
       searchRequest++;
       const position = historyDockPosition(entry);
       if (position !== undefined) placeDockAt(position);
@@ -2151,16 +2382,18 @@
     window.addEventListener('pageshow', event => {
       if (!event.persisted) return;
       lastCrossingArtwork = undefined;
+      if (isDismissed()) {
+        setMode('dismissed');
+        restoreHistoryLocation();
+        return;
+      }
       if (mode === 'dismissed') setMode('collapsed');
       if (!restoreHistoryLocation() && !openMatchFromUrl(false)) setMode('collapsed');
     });
     window.addEventListener('pagehide', () => { searchRequest++; });
     window.addEventListener('hashchange', () => {
       updateLocationBack();
-      if (historyLocation()) return;
-      if (mode !== 'dismissed' && openMatchFromUrl()) return;
-      if (location.hash === '#about-us') selectSection('about');
-      else if (['', '#portfolio', '#recent-work'].includes(location.hash)) selectSection('portfolio');
+      if (!historyLocation()) openMatchFromUrl();
     });
     document.addEventListener('visibilitychange', schedulePreview);
     document.addEventListener('close', schedulePreview, true);
@@ -2172,7 +2405,11 @@
       placeDockAt(arrivalPosition);
     }
     const state = visitState();
-    if (!(navigationType === 'back_forward' && restoreHistoryLocation()) && !openMatchFromUrl()) {
+    if (reload) rememberDismissal(false);
+    if (isDismissed()) {
+      setMode('dismissed');
+      openMatchFromUrl(true, historyLocation()?.top);
+    } else if (!(navigationType === 'back_forward' && restoreHistoryLocation()) && !openMatchFromUrl()) {
       if (reload || (navigationType !== 'back_forward' && (!sameSite || !state))) {
         if (staticPage) openCurrent(activeProject, false);
         else {
@@ -2194,8 +2431,8 @@
     }
 
     // Let the gallery and its visible artwork take priority over background data.
-    if (metadata && searchForm.dataset.artworks) {
-      const prefetch = () => setTimeout(() => { void loadArtworks(); }, 0);
+    if (metadata && (protectedAccess || searchForm.dataset.artworks)) {
+      const prefetch = () => setTimeout(() => { void loadCurrentArtworks(); }, 0);
       if (document.readyState === 'complete') prefetch();
       else window.addEventListener('load', prefetch, { once: true });
     }

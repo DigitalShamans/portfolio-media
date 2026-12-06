@@ -84,8 +84,8 @@ body:has(dialog[open]) .gallery-commentary {
   display: flex;
   align-items: center;
   gap: .55rem;
-  min-block-size: 44px;
-  padding: .5rem .85rem;
+  min-block-size: 30px;
+  padding: 0 .5rem;
   font-weight: 600;
 }
 
@@ -116,6 +116,30 @@ body:has(dialog[open]) .gallery-commentary {
   display: none;
 }
 
+.gallery-commentary[data-dismissing] { pointer-events: none; }
+.gallery-commentary[data-dismissing] .gallery-commentary__launcher { visibility: hidden; }
+.gallery-commentary[data-dismissing] .gallery-commentary__launcher .gallery-commentary__robot { visibility: visible; }
+
+.gallery-commentary-logo-restore {
+  --commentary-robot-width: 20px;
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  inline-size: 32px;
+  block-size: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: .35rem;
+  background: transparent;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+/* Preserve the landing target while EVE's flying icon is visible. */
+.gallery-commentary-logo-restore[hidden] { visibility: hidden; }
+
 .gallery-commentary__trigger:not(:has(.gallery-commentary__robot))::before {
   content: '';
   inline-size: .44rem;
@@ -137,6 +161,16 @@ body:has(dialog[open]) .gallery-commentary {
 }
 
 .gallery-commentary__robot > span { pointer-events: none; }
+
+[data-eve-christmas] .gallery-commentary__robot > span { display: none; }
+
+[data-eve-christmas] .gallery-commentary__robot::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('./eve-christmas-2026.webp') center / contain no-repeat;
+  pointer-events: none;
+}
 
 .gallery-commentary__greeting {
   position: absolute;
@@ -342,6 +376,19 @@ body:has(dialog[open]) .gallery-commentary {
   border-radius: .5rem .5rem 0 0;
 }
 
+.gallery-commentary[data-robot-tab] .gallery-commentary__toggle .gallery-commentary__robot {
+  inset-block-start: 1px;
+}
+
+.gallery-commentary[data-robot-tab] .gallery-commentary__toggle:focus-visible { outline-color: transparent; }
+.gallery-commentary[data-robot-tab] .gallery-commentary__toggle:focus-visible .gallery-commentary__robot {
+  filter: brightness(1.4);
+}
+
+@media (forced-colors: active) {
+  .gallery-commentary[data-robot-tab] .gallery-commentary__toggle:focus-visible { outline-color: ButtonText; }
+}
+
 .gallery-commentary[data-robot-tab] .gallery-commentary__title { display: none; }
 
 .gallery-commentary__search {
@@ -413,6 +460,7 @@ body:has(dialog[open]) .gallery-commentary {
     --commentary-touch-scale: .8;
     scale: var(--commentary-touch-scale);
   }
+  .gallery-commentary-logo-restore .gallery-commentary__robot { scale: .8; }
   .gallery-commentary__search button > span {
     position: relative;
     inset-block-start: 1px;
@@ -427,12 +475,15 @@ body:has(dialog[open]) .gallery-commentary {
 .gallery-commentary__search-status:not(:empty) { padding: .25rem .9rem 0; }
 
 .gallery-commentary .gallery-commentary__close {
+  display: grid;
+  place-content: center;
+  padding: 0;
   border: 0;
   background: transparent;
-  inline-size: 44px;
-  block-size: 44px;
+  inline-size: 34px;
+  block-size: 30px;
   font-size: calc(1.5rem * var(--commentary-close-scale, 1));
-  flex: 0 0 44px;
+  flex: 0 0 34px;
 }
 
 .gallery-commentary__launcher .gallery-commentary__close {
@@ -450,12 +501,17 @@ body:has(dialog[open]) .gallery-commentary {
 .gallery-commentary__close:focus-visible { outline-offset: -4px; }
 
 .gallery-commentary__body {
+  position: relative;
   min-block-size: 0;
-  padding: calc(4px + var(--commentary-extra-spacing)) .9rem .35rem;
   overflow-y: auto;
   overscroll-behavior: contain;
   overflow-wrap: anywhere;
   touch-action: pinch-zoom;
+}
+
+.gallery-commentary__dialogue,
+.gallery-commentary__filter-options {
+  padding: calc(4px + var(--commentary-extra-spacing)) .9rem .35rem;
 }
 
 .gallery-commentary__subject-row {
@@ -473,6 +529,8 @@ body:has(dialog[open]) .gallery-commentary {
 }
 
 .gallery-commentary__note { margin: 0 0 calc(4px + var(--commentary-extra-spacing)); }
+.gallery-commentary__project-links { margin-block: 0 .6rem; padding-inline-start: 1.3rem; }
+.gallery-commentary__project-links a { color: inherit; text-decoration: underline; overflow-wrap: anywhere; }
 
 .gallery-commentary__note-actions {
   display: flex;
@@ -692,7 +750,8 @@ body:has(dialog[open]) .gallery-commentary {
     max-block-size: min(49dvh, 25rem, var(--commentary-panel-height));
   }
 
-  .gallery-commentary__body {
+  .gallery-commentary__dialogue,
+  .gallery-commentary__filter-options {
     padding-inline: .65rem;
     padding-block-end: .25rem;
   }
@@ -735,7 +794,10 @@ body:has(dialog[open]) .gallery-commentary {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .gallery-commentary__robot > span { animation: gallery-commentary-bob 1.55s ease-in-out infinite; }
+  .gallery-commentary__robot > span,
+  [data-eve-christmas] .gallery-commentary__robot::before {
+    animation: gallery-commentary-bob 1.55s ease-in-out infinite;
+  }
   .gallery-commentary__robot-screen::after { animation: gallery-commentary-cursor 1.55s steps(1, end) infinite; }
   .gallery-commentary__panel:not([hidden]) { animation: gallery-commentary-in 160ms ease-out; }
   @keyframes gallery-commentary-bob {

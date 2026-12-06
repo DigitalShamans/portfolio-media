@@ -318,6 +318,8 @@ function setupClassicGalleryScroll() {
   const groupedImageScroll = gallery.hasAttribute('data-grouped-image-scroll');
   const useExpoOut = gallery.dataset.galleryScrollEase === 'expo.out';
   const combinedImageScroll = groupedImageScroll || gallery.hasAttribute('data-combined-image-scroll');
+  const fastRollTicks = 6;
+  const fastRollWindowMs = 200;
   let movingDirection = 0;
   let activeStep;
   let wheelStroke;
@@ -428,13 +430,14 @@ function setupClassicGalleryScroll() {
     gsapGalleryScroll ? 'Shared image stepping uses GSAP when the page smoother is ready.'
       : 'The wheel controller is independent of GSAP.', { imageResolution });
 
-  function recordWheelStroke(direction, time) {
+  function recordWheelStroke(direction, time, fullTick) {
     // Start immediately, then group ticks until the wheel has been quiet for 150ms.
     if (!wheelStroke || wheelStroke.direction !== direction || time - wheelStroke.last >= 150) {
-      wheelStroke = { direction, last: time, handled: false };
+      wheelStroke = { direction, started: time, last: time, ticks: 0, handled: false };
     } else {
       wheelStroke.last = Math.max(wheelStroke.last, time);
     }
+    if (fullTick && time - wheelStroke.started < fastRollWindowMs) wheelStroke.ticks++;
     return wheelStroke;
   }
 
@@ -473,20 +476,21 @@ function setupClassicGalleryScroll() {
     activeStep.moveTo?.(activeStep.target + extension.offset, extension.duration);
   }
 
-  function animateGalleryStep(offset, oneImageOffset, extraOffset) {
+  function animateGalleryStep({ movement, oneImageOffset, extraOffset, entry, extraEntry, stroke }) {
     const smoother = getGallerySmoother();
     const start = smoother ? smoother.scrollTop() : scroller.scrollTop;
     const started = performance.now();
-    const duration = scrollDuration(oneImageOffset);
-    const extension = extraOffset === undefined ? undefined : { offset: extraOffset };
-    const step = { end: started + duration, extension, frame: undefined };
+    // Keep even short steps open for the rest of the roll to arrive.
+    const duration = Math.max(scrollDuration(oneImageOffset), stroke && extraOffset !== undefined ? fastRollWindowMs : 0);
+    const extension = extraOffset === undefined ? undefined : { offset: extraOffset, entry: extraEntry };
+    const step = { end: started + duration, extension, frame: undefined, entry, stroke };
     activeStep = step;
 
     if (smoother) {
       // Tween the rendered position directly. Easing window.scrollTo as well
       // would apply a second smoothing pass and shift the image destinations.
       step.smoother = smoother;
-      step.target = start + offset;
+      step.target = start + movement;
       step.moveTo = (target, milliseconds) => {
         step.retargeting = true;
         step.tween?.kill();
@@ -539,7 +543,7 @@ function setupClassicGalleryScroll() {
         extra = extension.offset * extraProgress;
         extending = extraProgress < 1;
       }
-      window.scrollTo({ top: start + offset * progress + extra, behavior: 'instant' });
+      window.scrollTo({ top: start + movement * progress + extra, behavior: 'instant' });
       lastPosition = scroller.scrollTop;
       galleryDiagnostics?.sample('gallery-wheel', lastPosition);
       if (progress === 1 && !extending) {
@@ -582,31 +586,48 @@ function setupClassicGalleryScroll() {
     return target >= 0 && target <= scroller.scrollHeight - scroller.clientHeight ? offset : null;
   }
 
-  function groupedCenterOffsets(direction) {
+  function atLeastHalfVisible(entry) {
+    const rect = (entry?.querySelector('.shot') ?? entry)?.getBoundingClientRect();
+    if (!rect || rect.height <= 0) return false;
+    const height = scroller.clientHeight;
+    const visible = Math.min(height, rect.bottom) - Math.max(0, rect.top);
+    return visible >= Math.min(height, rect.height / 2);
+  }
+
+  function incomingArtwork() {
+    const extension = activeStep?.extension;
+    if (extension?.started !== undefined && atLeastHalfVisible(extension.entry)) return extension.entry;
+    if (atLeastHalfVisible(activeStep?.entry)) return activeStep.entry;
+  }
+
+  function groupedCenterOffsets(direction, anchor) {
     const entries = gallery.children;
     const top = galleryScrollTop();
     const height = scroller.clientHeight;
     const maxScroll = Math.max(0, scroller.scrollHeight - height);
-    const start = direction > 0 ? 0 : entries.length - 1;
-    let nearCenter = false;
-    let movement;
+    const anchorIndex = anchor ? Array.prototype.indexOf.call(entries, anchor) : -1;
+    const start = anchorIndex >= 0 ? anchorIndex + direction : direction > 0 ? 0 : entries.length - 1;
+    let nearCenter = anchorIndex >= 0;
+    let targets;
 
     // Use the actual row positions even when the viewport centre is over a gap.
     for (let index = start; index >= 0 && index < entries.length; index += direction) {
-      const rect = entries[index].getBoundingClientRect();
+      const entry = entries[index];
+      const rect = entry.getBoundingClientRect();
       if (rect.height <= 0) continue;
       const center = top + rect.top + (rect.height - height) / 2;
       const offset = Math.max(0, Math.min(maxScroll, center)) - top;
       if (Math.abs(offset) <= 24) nearCenter = true;
       if (offset * direction <= 24) continue;
-      if (movement !== undefined) {
-        if ((offset - movement) * direction > 1) return { movement, extraOffset: offset - movement };
+      if (targets) {
+        const extraOffset = offset - targets.movement;
+        if (extraOffset * direction > 1) return { ...targets, extraOffset, extraEntry: entry };
         continue;
       }
-      movement = offset;
+      targets = { movement: offset, entry };
       if (!nearCenter) break;
     }
-    if (movement !== undefined) return { movement };
+    if (targets) return targets;
     // The overview is the stop before the experiment's first screenshot.
     if (gsapGalleryScroll && direction < 0 && top > 0) return { movement: -top };
   }
@@ -624,8 +645,9 @@ function setupClassicGalleryScroll() {
     const delta = event.deltaY;
     const distance = Math.abs(delta);
     const vertical = distance > Math.abs(event.deltaX);
+    const fullTick = vertical && (mode !== 0 || distance >= 32);
     const direction = Math.sign(delta);
-    const stroke = groupedImageScroll && vertical ? recordWheelStroke(direction, event.timeStamp) : undefined;
+    const stroke = groupedImageScroll && vertical ? recordWheelStroke(direction, event.timeStamp, fullTick) : undefined;
     if (!event.cancelable) {
       galleryDiagnostics?.count('gallery-wheel', 'browser-owned wheel');
       cancelGalleryStep();
@@ -633,9 +655,10 @@ function setupClassicGalleryScroll() {
     }
     if (stroke?.handled) {
       event.preventDefault();
+      if (activeStep?.stroke === stroke && stroke.ticks >= fastRollTicks) extendGalleryStep();
       return;
     }
-    if (!vertical || (mode === 0 && distance < 32)) {
+    if (!fullTick) {
       galleryDiagnostics?.count('gallery-wheel', vertical ? 'small wheel delta left native' : 'horizontal wheel left native');
       galleryDiagnostics?.state('gallery-wheel', 'Native wheel scrolling', vertical
         ? 'Small wheel deltas stay with the browser.' : 'Horizontal wheel movement stays with the browser.');
@@ -644,7 +667,11 @@ function setupClassicGalleryScroll() {
       return;
     }
 
-    if (direction === movingDirection) {
+    // A distinct roll can step from the incoming artwork before it settles.
+    const anchor = groupedImageScroll ? incomingArtwork() : undefined;
+    const targets = groupedImageScroll && (direction !== movingDirection || anchor)
+      ? groupedCenterOffsets(direction, anchor) : undefined;
+    if (direction === movingDirection && !targets) {
       event.preventDefault();
       if (stroke) stroke.handled = true;
       extendGalleryStep();
@@ -657,7 +684,6 @@ function setupClassicGalleryScroll() {
     let oneImageOffset;
     let extraOffset;
     if (groupedImageScroll) {
-      const targets = groupedCenterOffsets(direction);
       if (!targets) {
         galleryDiagnostics?.count('gallery-wheel', 'no step target');
         return;
@@ -701,7 +727,7 @@ function setupClassicGalleryScroll() {
         smoother ? 'GSAP moves to the image selected by the shared wheel controller.'
           : useExpoOut ? 'Image steps use expo.out easing.' : 'This wheel animation uses requestAnimationFrame.');
       galleryDiagnostics?.count('gallery-wheel', 'animated step started');
-      animateGalleryStep(movement, oneImageOffset, extraOffset);
+      animateGalleryStep({ movement, oneImageOffset, extraOffset, entry: targets?.entry, extraEntry: targets?.extraEntry, stroke });
     } else {
       galleryDiagnostics?.state('gallery-wheel', reducedMotion.matches ? 'Instant step' : 'Browser smooth step',
         reducedMotion.matches ? 'Reduced motion is enabled.' : 'The browser receives a smooth scroll request.');
@@ -1566,6 +1592,7 @@ function createShot(entry, index, firstImage, avifSupported) {
     }
     const details = document.createElement('div');
     details.className = 'gallery-asset-details';
+    details.style.setProperty('--asset-width', image.width + 'px');
     const caption = document.createElement('span');
     caption.textContent = label;
     const download = document.createElement('a');
@@ -1582,15 +1609,49 @@ function createShot(entry, index, firstImage, avifSupported) {
     artworkIds: entry.artworkIds, initialLoad: existing?.load };
 }
 
+function markVerticalJoins(entries) {
+  for (let index = 1; index < shots.length; index++) {
+    const upper = shots[index - 1];
+    const lower = shots[index];
+    if (upper.filenames.length === 1 && lower.filenames.length === 1 &&
+        entries[index].joinAbove === upper.filenames[0]) {
+      lower.element.classList.add('shot--joined-above');
+    }
+  }
+}
+
+function arrangeJoinedAssets() {
+  for (let first = 0; first < shots.length - 1;) {
+    let last = first;
+    while (last + 1 < shots.length && shots[last].element.nextElementSibling === shots[last + 1].element &&
+           shots[last + 1].element.classList.contains('shot--joined-above')) last++;
+    if (last > first) {
+      const bottomDetails = shots[last].element.querySelector(':scope > .gallery-asset-details');
+      for (let index = first; index <= last; index++) {
+        const { element } = shots[index];
+        if (index > first) {
+          const heading = element.querySelector(':scope > .gallery-asset-heading');
+          if (heading) shots[first].link.before(heading);
+        }
+        if (index < last) bottomDetails.before(element.querySelector(':scope > .gallery-asset-details'));
+      }
+    }
+    first = last + 1;
+  }
+}
+
 async function loadGallery() {
   const fallback = gallery.querySelector('[data-gallery-fallback]');
+  const filters = window.PortfolioFilters;
+  if (fallback && filters?.active) fallback.hidden = true;
   galleryStatus.textContent = 'Loading gallery…';
   galleryStatus.hidden = false;
   try {
     const avifSupported = !galleryAccess && (responsiveImages || imageResolution === '1440p') &&
       Object.values(galleryAssetVersions.images ?? {}).some(files => files.avif) && await canDecodeAvif();
     let firstImage;
-    if (fallback) {
+    if (fallback && !filters?.active) {
+      fallback.hidden = false;
       const placeholder = fallback.querySelector('template');
       const image = placeholder?.content.firstElementChild.cloneNode() ?? fallback.querySelector('img');
       const picture = fallback.querySelector('picture');
@@ -1613,20 +1674,31 @@ async function loadGallery() {
     if (!response.ok) throw new Error('Gallery order unavailable.');
     const excluded = new Set(JSON.parse(gallery.dataset.galleryExclude || '[]'));
     const manifest = GalleryData.parseDocument(await response.text());
-    const entries = manifest.entries.filter(entry => !excluded.has(entry.image));
+    const allEntries = manifest.entries.filter(entry => !excluded.has(entry.image));
+    if (filters?.pending) await filters.ready;
+    const entries = filters?.filterEntries(allEntries) ?? allEntries;
     const restoreFocus = fallback && document.activeElement === fallback;
     shots.push(...entries.map((entry, index) => createShot(entry, index, firstImage, avifSupported)));
+    markVerticalJoins(entries);
     gallery.replaceChildren(...shots.map(shot => shot.element));
-    const position = readGalleryPosition();
+    const renderEmbeds = (!filters || filters.matchesGalleryMedia()) && gallery.dataset.galleryEmbeds &&
+      typeof GalleryEmbeds !== 'undefined';
+    const joinedAssets = localImages && Boolean(gallery.querySelector(':scope > .shot--joined-above'));
+    if (joinedAssets && !renderEmbeds) arrangeJoinedAssets();
+    const savedPosition = readGalleryPosition();
+    const position = !filters?.active || (savedPosition?.filename &&
+      entries.some(entry => GalleryData.images(entry).includes(savedPosition.filename))) ? savedPosition : undefined;
     const restoredShot = restoreGalleryPosition(position);
     const updatePosition = trackGalleryPosition();
     loadVisibleShotsFirst(updatePosition);
-    const embedsReady = gallery.dataset.galleryEmbeds && typeof GalleryEmbeds !== 'undefined'
+    const mountedEmbeds = renderEmbeds
       ? GalleryEmbeds.mount(gallery, entries, shots.map(shot => shot.element),
         galleryAssetUrl(gallery.dataset.galleryEmbeds), galleryAssetUrl)
       : undefined;
-    if (restoreFocus) shots[0].link.focus({ preventScroll: true });
-    galleryStatus.hidden = true;
+    const embedsReady = joinedAssets && mountedEmbeds ? mountedEmbeds.then(arrangeJoinedAssets) : mountedEmbeds;
+    if (restoreFocus) shots[0]?.link.focus({ preventScroll: true });
+    galleryStatus.hidden = entries.length > 0;
+    if (!entries.length) galleryStatus.textContent = 'This gallery has no artworks with the selected filters.';
 
     const arrivalShot = restoredShot ?? shots[0];
     const arrivalReady = (restoredShot || window.__galleryDesktopEdgeArrived) && arrivalShot
@@ -1634,6 +1706,7 @@ async function loadGallery() {
     return {
       entries,
       metadata: manifest.metadata,
+      fullDocument: entries === allEntries ? undefined : { entries: allEntries, metadata: manifest.metadata },
       items: shots.map(shot => ({
         element: shot.element, link: shot.link, image: shot.image, filenames: shot.filenames,
         get visibleVariant() { return shot.comparison?.visibleVariant ?? 0; }

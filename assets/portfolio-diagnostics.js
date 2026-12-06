@@ -338,15 +338,21 @@
         heading.textContent = 'Competing matches (same search pass)';
         body.append(heading);
         renderBars(body, [[result.title + ' (selected)', result.score],
-          ...result.competitors.map(item => [item.title + (item.reference ? ' · ' + item.reference : ''), item.score])], result.score);
+          ...result.competitors.map(item => [item.title + (item.reference ? ' · ' + item.reference : item.url ? ' · ' + item.url : ''), item.score])], result.score);
       }
       const note = document.createElement('p');
-      note.textContent = 'Calibrated confidence: unavailable. Eligibility checks below award no additional points.';
+      note.textContent = 'Calibrated confidence: unavailable.';
       body.append(note);
     }
-    if (result?.sources?.length) {
+    const checks = result?.contributions?.length
+      ? (result.sources ?? []).filter(([label]) => /^(Required metadata|Exclusion checked) · /.test(label))
+      : result?.sources;
+    if (checks?.length) {
+      const label = document.createElement('p');
+      label.textContent = result?.contributions?.length ? 'Eligibility checks (no additional points)' : 'Matching fields (legacy report)';
+      body.append(label);
       const list = document.createElement('ul');
-      for (const [label, origin] of result.sources) {
+      for (const [label, origin] of checks) {
         const item = document.createElement('li');
         item.textContent = [label, evidenceSources[origin]].filter(Boolean).join(' — ');
         list.append(item);

@@ -141,6 +141,14 @@
       "cover": "/projects/strangebrigade/strange-brigade-environment-art-tile.webp",
       "tileId": "3a0c3064-8978-48b6-aa6d-1906dea32c05",
       "coverArtworkId": "98ea2e87-a815-4e09-9dd1-2c9b2ece7733"
+    },
+    {
+      "title": "Couch Heroes",
+      "url": "/galleries/couch-heroes/",
+      "cover": "/galleries/couch-heroes-complete/1440p/Couch_Heroes_Logo_02.webp",
+      "tileId": "b89c7e82-a1b3-4528-bfdd-166654b7cf14",
+      "coverArtworkId": "1fc98d1a-5c91-8735-a32d-2a340d35aea4",
+      "filterOnly": true
     }
   ]
 }

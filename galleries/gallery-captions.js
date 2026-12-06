@@ -1,4 +1,4 @@
-// Optional captions, using the visible artwork UUID when its public record is available.
+// Saved captions follow the visible artwork UUID, with authored captions as a fallback.
 (() => {
   const gallery = document.querySelector('.gallery');
   const template = document.querySelector('#gallery-caption-data');
@@ -14,6 +14,8 @@
   }
   let sequence = 0;
   function showCaption(shot, text) {
+    const row = shot.closest('.gallery-asset') ?? shot;
+    if (row.nextElementSibling?.classList.contains('shot--joined-above')) text = '';
     let caption = shot.querySelector('.shot-caption');
     if (!text) {
       if (caption) {
@@ -37,7 +39,6 @@
 
   function mount() {
     for (const shot of gallery.querySelectorAll('.shot')) {
-      if (shot.querySelector('.shot-caption')) continue;
       let filename;
       try {
         const url = new URL(shot.getAttribute('href'), document.baseURI);
@@ -47,25 +48,34 @@
     }
   }
 
-  function bindLegacy() {
-    if (!captions.size) return;
-    mount();
+  function observeRows(mountCaptions) {
     if (typeof MutationObserver !== 'undefined') {
-      // Observe gallery replacement only; adding text inside a shot cannot loop.
-      const observer = new MutationObserver(mount);
-      observer.observe(gallery, { childList: true });
+      // Observe gallery rows only; adding a caption inside a shot cannot loop.
+      new MutationObserver(mountCaptions).observe(gallery, { childList: true });
     }
   }
 
+  function bindLegacy() {
+    if (!captions.size) return;
+    mount();
+    observeRows(mount);
+  }
+
   const catalogueUrl = template.dataset?.artworks;
-  if (!catalogueUrl || typeof PortfolioMetadata === 'undefined' || !window.GalleryViewer?.ready) {
+  const access = globalThis.window?.galleryAccess;
+  const ready = globalThis.window?.GalleryViewer?.ready;
+  if ((!catalogueUrl && !access) || typeof PortfolioMetadata === 'undefined' || !ready) {
     bindLegacy();
     return;
   }
-  void Promise.all([window.GalleryViewer.ready, PortfolioMetadata.loadArtworkCatalogue(catalogueUrl)])
+  const catalogue = access
+    ? PortfolioMetadata.loadProtectedArtworkCatalogue(access, ready)
+    : PortfolioMetadata.loadArtworkCatalogue(catalogueUrl);
+  void Promise.all([ready, catalogue])
     .then(([rendered, records]) => {
       if (!rendered?.items?.length) { bindLegacy(); return; }
       function mountByIdentity() {
+        if (access && !access.isActive()) return;
         for (const [index, item] of rendered.items.entries()) {
           const variant = item.visibleVariant ?? 0;
           const id = rendered.entries[index]?.artworkIds?.[variant];
@@ -77,6 +87,9 @@
         }
       }
       mountByIdentity();
+      if (rendered.items.some(item => item.element?.classList.contains('shot--joined-above'))) {
+        observeRows(mountByIdentity);
+      }
       gallery.addEventListener('gallery-artworkchange', mountByIdentity);
     }).catch(bindLegacy);
 })();

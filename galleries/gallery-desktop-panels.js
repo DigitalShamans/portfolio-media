@@ -1,9 +1,14 @@
-(function () {
+(function enableDesktopGalleryNavigation() {
   'use strict';
 
   // Desktop gallery rails. Mobile touch swipes use the same destinations.
   const diagnostics = window.PortfolioDiagnostics;
   const navigation = document.querySelector('.gallery-navigation');
+  if (window.PortfolioFilters?.pending) {
+    void window.PortfolioFilters.ready.then(enableDesktopGalleryNavigation);
+    return;
+  }
+  if (navigation?.dataset?.filtersNoDestinations !== undefined) return;
   const desktop = window.matchMedia('(hover: hover) and (pointer: fine)');
   if (!navigation || !desktop.matches) {
     diagnostics?.state('gallery-edge', 'Unavailable', navigation
@@ -11,7 +16,7 @@
     return;
   }
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const scriptURL = document.currentScript?.src || window.location.href;
+  const scriptURL = document.currentScript?.src || new URL('../gallery-desktop-panels.js', document.baseURI).href;
   const prefix = window.location.pathname.split('/galleries/')[0];
   const galleryLoop = navigation.dataset?.galleryLoop === 'full' ? 'full' : 'hard-bullet';
   const isFullPortfolio = galleryLoop === 'full';

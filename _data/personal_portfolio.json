@@ -94,6 +94,14 @@
       "cover": "/projects/hex/hex-the-journey-tile.webp",
       "tileId": "76c873d0-4c1e-44b3-996c-06b6270ade87",
       "coverArtworkId": "a338ec42-852a-4f16-add0-cae39f5196eb"
+    },
+    {
+      "title": "Couch Heroes",
+      "url": "/artur/galleries/couch-heroes/",
+      "cover": "/galleries/couch-heroes-complete/1440p/Couch_Heroes_Logo_02.webp",
+      "tileId": "2ffca257-7b70-4532-b2e7-b87c03cc6f54",
+      "coverArtworkId": "1fc98d1a-5c91-8735-a32d-2a340d35aea4",
+      "filterOnly": true
     }
   ]
 }

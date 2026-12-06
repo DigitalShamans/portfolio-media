@@ -1,0 +1,28 @@
+{
+  "style": {
+    "label": "Art style",
+    "prompt": "Isolate artwork by style.",
+    "choices": [
+      { "value": "stylised", "label": "Stylised artwork" },
+      { "value": "realistic", "label": "Realistic artwork" },
+      { "value": "", "label": "All artwork" }
+    ]
+  },
+  "platform": {
+    "label": "Platform",
+    "prompt": "Isolate artworks by platform.",
+    "choices": [
+      { "value": "vr", "label": "VR productions" },
+      { "value": "pc", "label": "PC productions" },
+      { "value": "", "label": "All platforms" }
+    ]
+  },
+  "engine": {
+    "label": "Engine",
+    "prompt": "Isolate artwork by game engine.",
+    "choices": [
+      { "value": "unreal", "label": "Unreal" },
+      { "value": "unity", "label": "Unity" }
+    ]
+  }
+}

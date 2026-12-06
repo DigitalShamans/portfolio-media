@@ -1,0 +1,8 @@
+{% if site.data.portfolio_filters.revision %}
+  {% assign filter_home = '/' %}
+  {% if page.portfolio == 'personal' %}{% assign filter_home = site.data.personal_portfolio.home %}{% endif %}
+  <link rel="stylesheet" href="{{ '/assets/portfolio-filters.css' | relative_url }}?v=2">
+  <script src="{{ '/assets/portfolio-filters.js' | relative_url }}?v=3"
+    data-index="{{ '/assets/portfolio-filter-data.json' | relative_url }}?v={{ site.data.portfolio_filters.revision }}"
+    data-base="{{ '/' | relative_url }}" data-home="{{ filter_home | relative_url }}"{% if include.defer %} defer{% endif %}></script>
+{% endif %}
