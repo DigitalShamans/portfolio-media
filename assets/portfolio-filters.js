@@ -1,8 +1,10 @@
 (() => {
   'use strict';
 
-  const choices = { style: ['stylised', 'realistic'], platform: ['vr', 'pc'] };
-  const labels = { stylised: 'Stylised', realistic: 'Realistic', vr: 'VR', pc: 'PC' };
+  const choices = { style: ['stylised', 'realistic'], platform: ['vr', 'pc'], engine: ['unreal', 'unity'] };
+  const labels = { stylised: 'Stylised', realistic: 'Realistic', vr: 'VR', pc: 'PC', unreal: 'Unreal', unity: 'Unity' };
+  const facets = Object.keys(choices);
+  const emptyState = Object.fromEntries(facets.map(facet => [facet, '']));
   const storageKey = 'portfolio-filters-v1';
   const script = document.currentScript;
   if (!script?.dataset.index) return;
@@ -31,26 +33,25 @@
   function readState() {
     try {
       const saved = JSON.parse(sessionStorage.getItem(storageKey) || '{}');
-      return {
-        style: choices.style.includes(saved?.style) ? saved.style : '',
-        platform: choices.platform.includes(saved?.platform) ? saved.platform : '',
-      };
-    } catch { return { style: '', platform: '' }; }
+      return Object.fromEntries(facets.map(facet =>
+        [facet, choices[facet].includes(saved?.[facet]) ? saved[facet] : '']));
+    } catch { return { ...emptyState }; }
   }
 
   function saveState(next) {
     try {
-      if (next.style || next.platform) sessionStorage.setItem(storageKey, JSON.stringify(next));
+      if (active(next)) sessionStorage.setItem(storageKey, JSON.stringify(next));
       else sessionStorage.removeItem(storageKey);
       return true;
     } catch { return false; }
   }
 
-  function active() { return Boolean(state.style || state.platform); }
+  function active(filters = state) { return facets.some(facet => filters[facet]); }
+
+  function sameSelection(next) { return facets.every(facet => state[facet] === next[facet]); }
 
   function matches(tags) {
-    return !active() || Boolean(tags && (!state.style || tags.includes(state.style)) &&
-      (!state.platform || tags.includes(state.platform)));
+    return !active() || Boolean(tags && facets.every(facet => !state[facet] || tags.includes(state[facet])));
   }
 
   function matchesGallery(path) {
@@ -125,7 +126,7 @@
   function apply() {
     const filtered = active();
     document.documentElement.toggleAttribute('data-portfolio-filtered', filtered);
-    const heading = [labels[state.style], labels[state.platform]].filter(Boolean).join(' · ');
+    const heading = facets.map(facet => labels[state[facet]]).filter(Boolean).join(' · ');
     const visible = new Set();
     for (const card of cards) {
       const path = route(card.querySelector('a').href);
@@ -173,9 +174,9 @@
   async function select(facet, value = '') {
     if (facet !== undefined && (!Object.hasOwn(choices, facet) || (value && !choices[facet].includes(value)))) return false;
     const action = ++selection;
-    let next = facet ? { ...state, [facet]: value } : { style: '', platform: '' };
-    if (state.style === next.style && state.platform === next.platform) return true;
-    if (next.style || next.platform) {
+    let next = facet ? { ...state, [facet]: value } : { ...emptyState };
+    if (sameSelection(next)) return true;
+    if (active(next)) {
       try { await loadIndex(); }
       catch { return false; }
       if (action !== selection) return true;
@@ -204,7 +205,7 @@
     if (active()) {
       try { await loadIndex(); }
       catch {
-        state = { style: '', platform: '' };
+        state = { ...emptyState };
         saveState(state);
         error = 'Portfolio filters could not load. Showing all work.';
       }
@@ -219,7 +220,7 @@
   window.addEventListener('pageshow', event => {
     if (!event.persisted) return;
     const next = readState();
-    if (next.style === state.style && next.platform === state.platform) return;
+    if (sameSelection(next)) return;
     if (galleryPage) location.reload();
     else {
       state = next;

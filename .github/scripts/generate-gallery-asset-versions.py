@@ -280,6 +280,12 @@ def portfolio_filter_data(galleries):
             result.append('vr')
         if any(label in ('pc', 'windows', 'microsoft windows', 'linux', 'macos', 'mac os') for label in platforms):
             result.append('pc')
+        engines = [name.strip().lower() for name in as_list(record.get('engine') or gallery.get('engine'))
+                   if isinstance(name, str)]
+        if any(re.match(r'^(?:unreal|ue\s*\d+)\b', name) for name in engines):
+            result.append('unreal')
+        if any(re.match(r'^unity(?:3d)?\b', name) for name in engines):
+            result.append('unity')
         return result
 
     def gallery_page(folder, voice):
@@ -318,7 +324,7 @@ def portfolio_filter_data(galleries):
                 group.append(flags)
             groups.append((item['image'], group))
         for route, excluded in pages:
-            # Keep style/platform combinations that occur on the same artwork placement.
+            # Keep filter combinations that occur on the same artwork placement.
             matches = sorted({'+'.join(flags) for primary, group in groups if primary not in excluded
                               for flags in group})
             routes[route] = {'folder': folder, 'matches': [value.split('+') for value in matches if value],

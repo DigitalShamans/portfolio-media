@@ -11,13 +11,13 @@ const source = path => readFileSync(join(root, path), 'utf8');
 const origin = 'https://portfolio.example';
 const data = {
   routes: Object.fromEntries(['', '/artur'].flatMap(prefix => [
-    [`${prefix}/galleries/mixed/`, { folder: 'mixed', matches: [['realistic', 'pc'], ['stylised', 'vr']], galleryLabels: [] }],
-    [`${prefix}/galleries/flat/`, { folder: 'flat', matches: [['realistic', 'pc']], galleryLabels: ['realistic', 'pc'] }],
-    [`${prefix}/galleries/vr/`, { folder: 'vr', matches: [['stylised', 'vr']], galleryLabels: ['vr'] }],
+    [`${prefix}/galleries/mixed/`, { folder: 'mixed', matches: [['realistic', 'pc', 'unity'], ['stylised', 'vr', 'unreal']], galleryLabels: [] }],
+    [`${prefix}/galleries/flat/`, { folder: 'flat', matches: [['realistic', 'pc', 'unity']], galleryLabels: ['realistic', 'pc', 'unity'] }],
+    [`${prefix}/galleries/vr/`, { folder: 'vr', matches: [['stylised', 'vr', 'unreal']], galleryLabels: ['vr', 'unreal'] }],
     [`${prefix}/galleries/couch-heroes/`, { folder: 'couch-heroes', matches: [['stylised', 'pc']], galleryLabels: ['stylised'] }],
   ])),
-  artworks: { mixed: { 'realistic-id': ['realistic', 'pc'], 'stylised-id': ['stylised', 'vr'],
-    'compare.jpg': ['stylised', 'vr'] }, flat: {}, vr: {} },
+  artworks: { mixed: { 'realistic-id': ['realistic', 'pc', 'unity'], 'stylised-id': ['stylised', 'vr', 'unreal'],
+    'compare.jpg': ['stylised', 'vr', 'unreal'] }, flat: {}, vr: {} },
 };
 
 function node() {
@@ -101,6 +101,30 @@ test('filter-only Couch Heroes tiles appear for matching filters and hide when a
     assert.equal(tile.hidden, true);
     assert.equal(home.stored(), undefined);
   }
+});
+
+test('engine selection intersects other facets and keeps matching artwork variants', async () => {
+  const home = page('/', { isHome: true, stored: '{"platform":"pc"}' });
+  const { filters, cards } = home;
+  await filters.ready;
+  await filters.select('engine', 'unreal');
+  assert.deepEqual(cards.map(card => card.hidden), [true, true, true]);
+  await filters.select('platform');
+  assert.deepEqual(cards.map(card => card.hidden), [false, true, false]);
+
+  const gallery = page('/galleries/mixed/', { stored: home.stored() });
+  await gallery.filters.ready;
+  const entries = [{ image: 'primary.jpg', compare: 'compare.jpg',
+    artworkIds: ['realistic-id', 'stylised-id'] }, { image: 'unspecified.jpg' }];
+  assert.deepEqual(JSON.parse(JSON.stringify(gallery.filters.filterEntries(entries))),
+    [{ image: 'compare.jpg', artworkIds: ['stylised-id'] }]);
+  assert.equal(gallery.filters.matchesTopic({ url: '/galleries/mixed/', reference: 'realistic-id' }), false);
+
+  await filters.select('engine', 'unity');
+  assert.deepEqual(cards.map(card => card.hidden), [false, false, true]);
+  await filters.select();
+  assert.deepEqual(cards.map(card => card.hidden), [false, false, false]);
+  assert.equal(home.stored(), undefined);
 });
 
 test('gallery filtering keeps only matching comparison variants and offers matching adjacent galleries', async () => {

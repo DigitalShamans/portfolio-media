@@ -16,5 +16,14 @@
       { "value": "pc", "label": "PC productions" },
       { "value": "", "label": "All platforms" }
     ]
+  },
+  "engine": {
+    "label": "Engine",
+    "prompt": "Isolate artwork by game engine.",
+    "choices": [
+      { "value": "unreal", "label": "Unreal" },
+      { "value": "unity", "label": "Unity" },
+      { "value": "", "label": "All engines" }
+    ]
   }
 }
