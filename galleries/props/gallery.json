@@ -275,6 +275,34 @@
       "source": "visual",
       "modifiedAt": "2026-12-02T15:10:32Z",
       "reference": "/galleries/props/"
+    },
+    "platforms": {
+      "source": "manual",
+      "modifiedAt": "2026-12-07T04:15:21.1462622+00:00"
+    },
+    "developer": {
+      "source": "manual",
+      "modifiedAt": "2026-12-07T04:15:21.1462622+00:00"
+    },
+    "client": {
+      "source": "manual",
+      "modifiedAt": "2026-12-07T04:15:21.1462622+00:00"
+    },
+    "artStyle": {
+      "source": "manual",
+      "modifiedAt": "2026-12-07T04:15:21.1462622+00:00"
+    },
+    "engine": {
+      "source": "manual",
+      "modifiedAt": "2026-12-07T04:15:21.1462622+00:00"
+    },
+    "productionPeriod": {
+      "source": "manual",
+      "modifiedAt": "2026-12-07T04:15:21.1462622+00:00"
+    },
+    "services": {
+      "source": "manual",
+      "modifiedAt": "2026-12-07T04:15:21.1462622+00:00"
     }
   },
   "description": "Game props, environment assets and prop breakdowns from Digital Shamans.",
@@ -287,5 +315,28 @@
     "Cargo Crates",
     "Furniture",
     "Set Dressing"
+  ],
+  "platformEvidence": {
+    "roles": {}
+  },
+  "platforms": [
+    "PC",
+    "Oculus Rift",
+    "Oculus VR"
+  ],
+  "developer": "nDreams, Vitei Backroom, Rebellion Developments, Super Trampers, CI Games",
+  "client": "nDreams, Vitei Backroom, Rebellion Developments, Super Trampers, CI Games",
+  "artStyle": [
+    "Realistic",
+    "Stylised"
+  ],
+  "engine": [
+    "Unreal Engine 4",
+    "Asura",
+    "CryEngine 3"
+  ],
+  "productionPeriod": "2010-2020",
+  "services": [
+    "3D Asset Creation"
   ]
 }
