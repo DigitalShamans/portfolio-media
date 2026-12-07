@@ -103,19 +103,16 @@
       "reference": "/galleries/strange-brigade-ancient-weapons/"
     },
     "developer": {
-      "source": "record",
-      "modifiedAt": "2026-12-02T15:10:32Z",
-      "reference": "https://shop.rebellion.com/products/strange-brigade"
+      "source": "manual",
+      "modifiedAt": "2026-12-07T04:15:34.3840881+00:00"
     },
     "genre": {
-      "source": "record",
-      "modifiedAt": "2026-12-02T15:10:32Z",
-      "reference": "https://shop.rebellion.com/products/strange-brigade"
+      "source": "manual",
+      "modifiedAt": "2026-12-07T04:15:34.3840881+00:00"
     },
     "externalLinks": {
-      "source": "record",
-      "modifiedAt": "2026-12-02T15:10:32Z",
-      "reference": "https://shop.rebellion.com/products/strange-brigade"
+      "source": "manual",
+      "modifiedAt": "2026-12-07T04:15:34.3840881+00:00"
     },
     "engine": {
       "source": "record",
@@ -126,6 +123,22 @@
       "source": "record",
       "modifiedAt": "2026-12-02T15:10:32Z",
       "reference": "/artur/#career"
+    },
+    "client": {
+      "source": "manual",
+      "modifiedAt": "2026-12-07T04:15:34.3840881+00:00"
+    },
+    "artStyle": {
+      "source": "manual",
+      "modifiedAt": "2026-12-07T04:15:34.3840881+00:00"
+    },
+    "productionPeriod": {
+      "source": "manual",
+      "modifiedAt": "2026-12-07T04:15:34.3840881+00:00"
+    },
+    "services": {
+      "source": "manual",
+      "modifiedAt": "2026-12-07T04:15:34.3840881+00:00"
     }
   },
   "description": "Variety of weapons made for Strange Brigade video game.",
@@ -138,14 +151,13 @@
     "Swords",
     "Asset Boards"
   ],
-  "developer": "Rebellion",
+  "developer": "Rebellion Developments",
   "genre": [
-    "Third-Person Action",
-    "Adventure"
+    "Third-Person Action Adventure"
   ],
   "externalLinks": [
     {
-      "label": "Strange Brigade at Rebellion",
+      "label": "Strange Brigade",
       "url": "https://shop.rebellion.com/products/strange-brigade"
     }
   ],
@@ -174,5 +186,13 @@
       "modifiedAt": "2026-12-02T15:10:32Z",
       "reference": "/artur/#career"
     }
-  }
+  },
+  "client": "Rebellion Developments",
+  "artStyle": [
+    "Realistic"
+  ],
+  "productionPeriod": "2016-2017",
+  "services": [
+    "3D Asset Creation"
+  ]
 }
