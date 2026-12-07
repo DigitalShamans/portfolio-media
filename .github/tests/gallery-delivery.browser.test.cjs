@@ -585,15 +585,15 @@ for (const scope of ['studio', 'personal']) {
         const eve = page.locator('.gallery-commentary');
         assert.deepEqual(JSON.parse(await eve.getAttribute('data-commentary')), authored);
         const search = eve.getByRole('searchbox');
-        await search.fill('Show me work using SpeedTree');
+        const query = 'Show me work using SpeedTree';
+        await search.fill(query);
         const go = eve.getByRole('button', { name: 'Go to match' });
         if (hasTouch) await go.tap();
         else await go.click();
-        await page.waitForFunction(note => {
-          const text = document.querySelector('.gallery-commentary__note')?.textContent;
-          return text?.startsWith(note) && text.includes('Software: SpeedTree');
-        }, authored.context.note);
-        assert.equal(new URL(page.url()).pathname, route);
+        await page.waitForURL(url => url.pathname === route && new URLSearchParams(url.hash.slice(1)).get('query') === query);
+        const note = await eve.locator('.gallery-commentary__dialogue .gallery-commentary__note').textContent();
+        assert.ok(note.startsWith(authored.context.note));
+        assert.match(note, /Software: SpeedTree/);
         const vegetationManifests = requests.map(url => new URL(url).pathname)
           .filter(path => /^\/galleries\/vegetation\/gallery(?:-(?:personal|studio))?\.json$/.test(path));
         assert.deepEqual([...new Set(vegetationManifests)], [manifestPath]);
