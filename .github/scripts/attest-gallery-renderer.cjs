@@ -15,6 +15,7 @@ const scenarios = {
   'branding-vertical-join': ['branding', [...standardAssets, '/galleries/branding/branding.css']],
   'studio-gallery-metadata': ['vegetation', standardAssets, 'studio'],
   'personal-gallery-metadata': ['vegetation', standardAssets, 'personal'],
+  'gallery-classification-lists': ['vegetation', [...standardAssets, '/assets/portfolio-filters.js'], 'studio'],
 };
 const origin = 'https://digitalshamans.co.uk';
 const sha256 = content => createHash('sha256').update(content).digest('hex');

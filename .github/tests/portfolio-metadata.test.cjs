@@ -572,6 +572,22 @@ test('a gallery software field cannot establish how an individual artwork was ma
   assert.equal(findTopic(query, direct.artworks, () => false)?.entry.reference, artworkId);
 });
 
+test('multiple gallery classifications are visible in EVE without changing artwork classifications', () => {
+  const { GalleryData, PortfolioMetadata } = initialize();
+  const document = GalleryData.parseDocument(JSON.stringify({
+    ...album, artStyle: ['Stylised', 'Realistic'], engine: ['Unity', 'Unreal Engine 5'], genre: ['Adventure', 'Puzzle'],
+  }));
+  const record = { ...data.artworks[artworkId], artStyle: 'Stylised', engine: 'Asura', genre: ['Simulation'] };
+  const entry = PortfolioMetadata.addGalleryMetadata(topic, document, { [artworkId]: record });
+  const fields = result => Object.fromEntries(result.metadataFields.map(field => [field.label, field.value]));
+  for (const [label, expected] of [['Art style', 'Stylised, Realistic'], ['Engine', 'Unity, Unreal Engine 5'], ['Genre', 'Adventure, Puzzle']]) {
+    assert.equal(fields(entry)[label], expected);
+  }
+  for (const [label, expected] of [['Art style', 'Stylised'], ['Engine', 'Asura'], ['Genre', 'Simulation']]) {
+    assert.equal(fields(entry.artworks[0])[label], expected);
+  }
+});
+
 test('one artwork has the same project facts and search evidence in every gallery', () => {
   const { GalleryData, PortfolioMetadata } = initialize();
   const findTopic = initializeSearch();

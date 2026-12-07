@@ -52,15 +52,20 @@ class GalleryScriptVersionsTests(unittest.TestCase):
             root = Path(directory)
             document = {
                 'title': 'Shared title', 'description': 'Shared description', 'platforms': ['PC VR'],
-                'workPlatforms': ['PC VR'], 'software': ['Unity'], 'engine': ['Unity'], 'items': [{'image': 'Base.jpg'}],
+                'workPlatforms': ['PC VR'], 'software': ['Unity'], 'engine': 'Unity', 'artStyle': 'Stylised',
+                'items': [{'image': 'Base.jpg'}, {'image': 'Artwork.jpg', 'artworkIds': ['artwork-id']}],
                 'portfolioOverrides': {
-                    'personal': {'title': 'Personal title', 'description': None, 'engine': ['Unreal Engine 5'], 'platforms': ['PC']},
+                    'personal': {
+                        'title': 'Personal title', 'description': None, 'platforms': ['PC'],
+                        'artStyle': ['Stylized', 'Photorealistic'], 'engine': ['Unity', 'Unreal Engine 5'],
+                        'genre': ['Adventure', 'Puzzle'],
+                    },
                     'studio': {'title': 'Studio title'},
                 },
             }
             items = {
                 '_data/portfolio.json': {'recent': []},
-                'artworks.json': {'artworks': {}},
+                'artworks.json': {'artworks': {'artwork-id': {'artStyle': 'Realistic', 'engine': 'Asura'}}},
                 'galleries/example/index.html': '---\nlayout: gallery\n---\n',
                 'artur/galleries/example/index.html': '---\nlayout: gallery\n---\n',
                 'galleries/example/gallery.json': document,
@@ -88,8 +93,13 @@ class GalleryScriptVersionsTests(unittest.TestCase):
                              {'title': 'Personal title', 'description': ''})
             personal_route = filters['routes']['/artur/galleries/example/']
             studio_route = filters['routes']['/galleries/example/']
-            self.assertEqual(filters['artworks'][personal_route['artworkKey']]['Base.jpg'], ['pc', 'unreal'])
-            self.assertEqual(filters['artworks'][studio_route['artworkKey']]['Base.jpg'], ['vr', 'unity'])
+            self.assertEqual(personal['genre'], ['Adventure', 'Puzzle'])
+            self.assertEqual(personal_route['galleryLabels'], ['stylised', 'realistic', 'pc', 'unreal', 'unity'])
+            self.assertEqual(filters['artworks'][personal_route['artworkKey']]['Base.jpg'],
+                             ['stylised', 'realistic', 'pc', 'unreal', 'unity'])
+            self.assertEqual(filters['artworks'][studio_route['artworkKey']]['Base.jpg'], ['stylised', 'vr', 'unity'])
+            self.assertEqual(filters['artworks'][personal_route['artworkKey']]['artwork-id'], ['realistic', 'pc'])
+            self.assertEqual(filters['artworks'][studio_route['artworkKey']]['artwork-id'], ['realistic', 'vr'])
             with self.assertRaisesRegex(ValueError, 'Invalid personal'):
                 versions.portfolio_gallery_document({'portfolioOverrides': {'personal': {'items': []}}}, 'personal')
 

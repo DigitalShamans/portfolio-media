@@ -308,12 +308,12 @@ def portfolio_filter_data(galleries):
                 for label in as_list(record.get(field)) if isinstance(label, str) and label.strip()]
 
     def labels(record, gallery):
-        style = record.get('artStyle') or gallery.get('artStyle')
-        style = style.strip().lower() if isinstance(style, str) else ''
+        styles = {value.strip().lower() for value in as_list(record.get('artStyle') or gallery.get('artStyle'))
+                  if isinstance(value, str)}
         result = []
-        if style in ('stylised', 'stylized'):
+        if styles.intersection(('stylised', 'stylized')):
             result.append('stylised')
-        elif style in ('realistic', 'photorealistic', 'photorealism'):
+        if styles.intersection(('realistic', 'photorealistic', 'photorealism')):
             result.append('realistic')
         platforms = platform_labels(record) or platform_labels(gallery)
         if any(re.search(r'\b(?:vr|virtual reality|oculus|meta quest|psvr)\b', label) for label in platforms):

@@ -563,6 +563,27 @@ for (const scope of ['studio', 'personal']) {
   });
 }
 
+test('renderer release: gallery-classification-lists', { skip: !builtSite }, () => {
+  const built = name => readFileSync(resolve(builtSite, name), 'utf8');
+  const filterPage = built('assets/portfolio-filter-data.json');
+  const index = JSON.parse(filterPage);
+  const routes = Object.entries(index.routes);
+  assert.ok(routes.some(([route]) => route.startsWith('/artur/galleries/')));
+  for (const [route, entry] of routes) {
+    const scope = route.startsWith('/artur/') ? 'personal' : 'studio';
+    const base = JSON.parse(built('galleries/' + entry.folder + '/gallery.json'));
+    const overrides = base.portfolioOverrides?.[scope] ?? {};
+    const styles = Object.hasOwn(overrides, 'artStyle') ? overrides.artStyle : base.artStyle;
+    const values = Array.isArray(styles) ? styles : typeof styles === 'string' ? styles.split(',') : [];
+    const terms = values.filter(value => typeof value === 'string').map(value => value.trim().toLowerCase());
+    const expected = [];
+    if (terms.some(value => /^(stylised|stylized)$/.test(value))) expected.push('stylised');
+    if (terms.some(value => /^(realistic|photorealistic|photorealism)$/.test(value))) expected.push('realistic');
+    assert.deepEqual(entry.galleryLabels.filter(value => /^(stylised|realistic)$/.test(value)), expected, route);
+  }
+  assert.ok(built('galleries/vegetation/index.html').includes('data-index="/assets/portfolio-filter-data.json?v=' + index.revision + '"'));
+});
+
 test('inspector follows each true gallery comparison and closes without exiting fullscreen', async t => {
   const primaryId = '647b0b10-3f21-4973-93ca-91cb298b9fa5';
   const comparisonId = 'baf32eab-f45f-4052-9192-511c31896099';
