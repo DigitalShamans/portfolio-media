@@ -109,6 +109,18 @@ for (const [folder, directory] of Object.entries(localGalleries)) {
   }
   localImages.set(folder, { names, ambiguous });
 }
+// Curated galleries can use an existing gallery's approved original and keep their own preview and order.
+const originalSources = delivery.gallery_original_sources ?? {};
+const isObject = value => value !== null && typeof value === 'object' && !Array.isArray(value);
+const isPublicOriginalGallery = folder => /^[a-z0-9-]+$/.test(folder) &&
+  !['hb-rzstart', 'protected'].includes(folder) && publicFolders.includes(folder) && !localImages.has(folder);
+if (!isObject(originalSources) || Object.entries(originalSources).some(([folder, sources]) =>
+  !remoteOriginals || !delivery.public_originals_origin || !isPublicOriginalGallery(folder) ||
+  !isObject(sources) || Object.entries(sources).some(([name, source]) =>
+    !/^[A-Za-z0-9_.-]+\.jpe?g$/i.test(name) || typeof source !== 'string' || source === folder ||
+    !isPublicOriginalGallery(source) || !Object.hasOwn(approved[source] || {}, name)))) {
+  throw new Error('Shared gallery originals must reference an exact approved image in another public gallery.');
+}
 const artworkRecords = existsSync(cataloguePath) ? readArtworkCatalogue() : null;
 if (delivery.gallery_revisions !== undefined) {
   const revisions = delivery.gallery_revisions;
@@ -192,7 +204,7 @@ function validateManifest(folder, files, text) {
   if (remoteOriginals) {
     const siteOriginals = siteOriginalsByFolder.get(folder) ?? [];
     const unavailable = [...new Set([...filenames, ...siteOriginals])].filter(name =>
-      !Object.hasOwn(approved[folder] || {}, name));
+      !Object.hasOwn(approved[originalSources[folder]?.[name] ?? folder] || {}, name));
     if (unavailable.length) {
       throw new Error(`The gallery references an image outside the approved originals for this media revision: ${unavailable.join(', ')}.`);
     }

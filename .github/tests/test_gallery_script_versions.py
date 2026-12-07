@@ -244,6 +244,17 @@ class GalleryScriptVersionsTests(unittest.TestCase):
                     'original': f'{origin}/public-replacements/example/{"c" * 40}/First.jpg',
                 })
                 self.assertEqual(images['Compare.jpg']['original'], f'{origin}/public-media/{"d" * 40}/example/Compare.jpg')
+                config.write_text(json.dumps({
+                    **settings, 'public_originals_origin': origin, 'public_originals_revision': 'd' * 40,
+                    'gallery_original_sources': {'example': {'First.jpg': 'source', 'Compare.jpg': 'source'}},
+                }))
+                shared = versions.gallery_versions({manifest: 'manifest'}, webps, {'source': {'First.jpg': 'c' * 40}})
+                images = shared['example']['images']
+                self.assertEqual(images['First.jpg'], {
+                    'preview': '/galleries/example/1440p/First.webp?v=First',
+                    'original': f'{origin}/public-replacements/source/{"c" * 40}/First.jpg',
+                })
+                self.assertEqual(images['Compare.jpg']['original'], f'{origin}/public-media/{"d" * 40}/source/Compare.jpg')
 
     def test_artwork_catalogue_and_gallery_revisions_change_independently_of_style_and_images(self):
         with tempfile.TemporaryDirectory() as directory:
