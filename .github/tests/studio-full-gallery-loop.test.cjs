@@ -12,8 +12,10 @@ const defaultStudioTiles = studio.full.filter(project => !project.filterOnly);
 const navigation = fs.readFileSync(path.join(root, '_includes/gallery-navigation.html'), 'utf8');
 const homepage = fs.readFileSync(path.join(root, '_layouts/portfolio.html'), 'utf8');
 
-test('the studio Full Portfolio has thirteen default cards and all cards link to local galleries', () => {
-  assert.equal(defaultStudioTiles.length, 13);
+test('the studio Full Portfolio has fourteen default cards and all cards link to local galleries', () => {
+  assert.equal(defaultStudioTiles.length, 14);
+  assert(defaultStudioTiles.some(project => project.url === '/galleries/couch-heroes-complete/'));
+  assert(studio.full.some(project => project.url === '/galleries/couch-heroes/'));
   assert.match(homepage, /for project in portfolio\.full/);
   assert.match(homepage, /project\.url \| default: studio_project_url/);
   const seen = new Set();
