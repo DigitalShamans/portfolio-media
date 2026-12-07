@@ -156,9 +156,40 @@
       "reference": "/galleries/stylised-artworks/"
     },
     "tags": {
-      "source": "visual",
-      "modifiedAt": "2026-12-02T15:10:32Z",
-      "reference": "/galleries/stylised-artworks/"
+      "source": "manual",
+      "modifiedAt": "2026-12-07T04:15:17.1645272+00:00"
+    },
+    "platforms": {
+      "source": "manual",
+      "modifiedAt": "2026-12-07T04:15:17.1645272+00:00"
+    },
+    "developer": {
+      "source": "manual",
+      "modifiedAt": "2026-12-07T04:15:17.1645272+00:00"
+    },
+    "client": {
+      "source": "manual",
+      "modifiedAt": "2026-12-07T04:15:17.1645272+00:00"
+    },
+    "engine": {
+      "source": "manual",
+      "modifiedAt": "2026-12-07T04:15:17.1645272+00:00"
+    },
+    "productionPeriod": {
+      "source": "manual",
+      "modifiedAt": "2026-12-07T04:15:17.1645272+00:00"
+    },
+    "genre": {
+      "source": "manual",
+      "modifiedAt": "2026-12-07T04:15:17.1645272+00:00"
+    },
+    "services": {
+      "source": "manual",
+      "modifiedAt": "2026-12-07T04:15:17.1645272+00:00"
+    },
+    "contributors": {
+      "source": "manual",
+      "modifiedAt": "2026-12-07T04:15:17.1645272+00:00"
     }
   },
   "description": "Selection of stylised assets.",
@@ -170,6 +201,56 @@
   "tags": [
     "Creatures",
     "Cityscapes",
-    "Character Models"
+    "Sword",
+    "MMORPG",
+    "Social Roleplay",
+    "WOW",
+    "Battletanks",
+    "Battlezone"
+  ],
+  "platformEvidence": {
+    "roles": {}
+  },
+  "platforms": [
+    "PC",
+    "PlayStation VR",
+    "Nintendo Switch"
+  ],
+  "developer": "Couch Heroes, Rebellion Developments",
+  "client": "Couch Heroes, Rebellion Developments",
+  "engine": [
+    "Unreal Engine 5",
+    "Asura"
+  ],
+  "productionPeriod": "2023-2024, 2016",
+  "genre": [
+    "Social Multiplayer Roleplay Game",
+    "First-person tank combat game - solo and co-op"
+  ],
+  "services": [
+    "Environment Art",
+    "Game Art Development"
+  ],
+  "contributors": [
+    {
+      "name": "Artur Perzyna",
+      "role": "Creative Art Director - Couch Heroes"
+    },
+    {
+      "name": "Artur Perzyna",
+      "role": "Environment Artist - Battlezone"
+    },
+    {
+      "name": "Artur Perzyna",
+      "role": "Art Director - Hex"
+    },
+    {
+      "name": "Shelly Menville",
+      "role": "Concept Artist - Hex"
+    },
+    {
+      "name": "Julie Rebella",
+      "role": "Concept Artist - Hex"
+    }
   ]
 }
