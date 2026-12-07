@@ -191,10 +191,25 @@ def main(site):
                 description = DESCRIPTION_WHITESPACE.sub(" ", intro[0]).strip(" ")
                 if page.descriptions != {name: [description] for name in DESCRIPTION_META_TAGS}:
                     raise ValueError("visible, SEO and link preview descriptions differ")
-                if folder.parent.name == "artur":
+                voice = "personal" if folder.parent.name == "artur" else "studio"
+                gallery_slug = path.parent.name
+                if voice == "personal":
                     target = PERSONAL_GALLERY.search(front_matter)
-                    if not target or gallery_descriptions.get(f"/galleries/{target[1]}/") != description:
-                        raise ValueError("personal gallery description differs from its company source")
+                    if not target:
+                        raise ValueError("personal gallery is missing its shared gallery reference")
+                    gallery_slug = target[1]
+                manifest = site / "galleries" / gallery_slug / "gallery.json"
+                if manifest.is_file():
+                    shared = json.loads(manifest.read_text(encoding="utf-8-sig"))
+                    if isinstance(shared, dict):
+                        overrides = shared.get("portfolioOverrides", {}).get(voice, {})
+                        expected_title = overrides.get("title", shared["title"])
+                        expected_description = overrides.get("description", shared.get("description")) or ""
+                        expected_description = DESCRIPTION_WHITESPACE.sub(" ", expected_description).strip(" ")
+                        if titles != [expected_title.strip()] or description != expected_description:
+                            raise ValueError(f"{voice} gallery metadata differs from its effective saved values")
+                    elif voice == "personal" and gallery_descriptions.get(f"/galleries/{gallery_slug}/") != description:
+                        raise ValueError("legacy personal gallery description differs from its company source")
                 gallery_descriptions[url.path] = description
             except (OSError, ValueError) as error:
                 print(f"{path}: {error}", file=sys.stderr)

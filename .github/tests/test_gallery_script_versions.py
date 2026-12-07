@@ -47,6 +47,52 @@ class GalleryScriptVersionsTests(unittest.TestCase):
             self.assertEqual(index['routes']['/artur/galleries/example/']['matches'],
                              [['realistic', 'pc', 'unreal'], ['stylised', 'vr']])
 
+    def test_portfolio_overrides_generate_independent_gallery_metadata_and_filters(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            document = {
+                'title': 'Shared title', 'description': 'Shared description', 'platforms': ['PC VR'],
+                'workPlatforms': ['PC VR'], 'software': ['Unity'], 'engine': ['Unity'], 'items': [{'image': 'Base.jpg'}],
+                'portfolioOverrides': {
+                    'personal': {'title': 'Personal title', 'description': None, 'engine': ['Unreal Engine 5'], 'platforms': ['PC']},
+                    'studio': {'title': 'Studio title'},
+                },
+            }
+            items = {
+                '_data/portfolio.json': {'recent': []},
+                'artworks.json': {'artworks': {}},
+                'galleries/example/index.html': '---\nlayout: gallery\n---\n',
+                'artur/galleries/example/index.html': '---\nlayout: gallery\n---\n',
+                'galleries/example/gallery.json': document,
+            }
+            for path, data in items.items():
+                target = root / path
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_text(data if isinstance(data, str) else json.dumps(data), encoding='utf-8')
+            gallery_assets = {'example': {}}
+            with patch.object(versions, 'ROOT', root):
+                versions.generate_portfolio_manifests(gallery_assets)
+                filters = versions.portfolio_filter_data(gallery_assets)
+            folder = root / 'galleries/example'
+            personal = json.loads((folder / 'gallery-personal.json').read_text())
+            studio = json.loads((folder / 'gallery-studio.json').read_text())
+            self.assertEqual((personal['title'], personal['description']), ('Personal title', None))
+            self.assertEqual((studio['title'], studio['description']), ('Studio title', 'Shared description'))
+            self.assertEqual(personal['items'], studio['items'])
+            self.assertEqual(personal['items'], document['items'])
+            self.assertNotIn('portfolioOverrides', personal)
+            self.assertNotIn('workPlatforms', personal)
+            self.assertNotIn('software', personal)
+            self.assertEqual(json.loads((folder / 'gallery.json').read_text()), document)
+            self.assertEqual(gallery_assets['example']['portfolioPresentation']['personal'],
+                             {'title': 'Personal title', 'description': ''})
+            personal_route = filters['routes']['/artur/galleries/example/']
+            studio_route = filters['routes']['/galleries/example/']
+            self.assertEqual(filters['artworks'][personal_route['artworkKey']]['Base.jpg'], ['pc', 'unreal'])
+            self.assertEqual(filters['artworks'][studio_route['artworkKey']]['Base.jpg'], ['vr', 'unity'])
+            with self.assertRaisesRegex(ValueError, 'Invalid personal'):
+                versions.portfolio_gallery_document({'portfolioOverrides': {'personal': {'items': []}}}, 'personal')
+
     def test_tile_ids_keep_the_shared_cover_when_the_image_and_gallery_move(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

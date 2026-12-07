@@ -33,16 +33,18 @@ sitemap: false
       {%- assign commentary = site.data.gallery_commentary[key] -%}
       {%- assign context = commentary[voice] -%}
       {%- assign versions = site.data.gallery_asset_versions[key] -%}
-      {%- if versions.presentation -%}
-        {%- assign title = versions.presentation.title -%}
-        {%- assign description = versions.presentation.description -%}
+      {%- assign presentation = versions.portfolioPresentation[voice] | default: versions.presentation -%}
+      {%- if presentation -%}
+        {%- assign title = presentation.title -%}
+        {%- assign description = presentation.description -%}
       {%- else -%}
         {%- assign title = gallery_page.gallery_title -%}
         {%- assign description = gallery_page.gallery_description | default: '' -%}
       {%- endif -%}
       {%- assign manifest = 'gallery.json' -%}
-      {%- if voice == 'personal' and versions['gallery-personal.json'] -%}
-        {%- assign manifest = 'gallery-personal.json' -%}
+      {%- assign portfolio_manifest = 'gallery-' | append: voice | append: '.json' -%}
+      {%- if versions[portfolio_manifest] -%}
+        {%- assign manifest = portfolio_manifest -%}
       {%- endif -%}
       {%- assign manifest_url = gallery_page.url | append: manifest | relative_url | append: '?v=' | append: versions[manifest] -%}
       {%- assign aliases = commentary.aliases -%}

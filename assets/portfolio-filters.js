@@ -59,7 +59,8 @@
   }
 
   function artworkLabels(path) {
-    return index?.artworks[index.routes[path]?.folder];
+    const route = index?.routes[path];
+    return route ? index.artworks[route.artworkKey ?? route.folder] : undefined;
   }
 
   function matchesGalleryMedia() { return matches(index?.routes[here]?.galleryLabels); }

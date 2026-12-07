@@ -569,7 +569,7 @@ test('personal Vegetation excludes the configured images regardless of studio or
   const original = Array.isArray(document) ? document : document.items;
   const excluded = JSON.parse(personal.match(/^gallery_exclude: (.+)$/m)[1]);
   assert.doesNotMatch(studio, /^gallery_exclude:/m);
-  assert.match(layouts[0], /data-gallery-manifest="gallery-personal\.json"/);
+  assert.match(layouts[0], /data-gallery-manifest="{{ portfolio_manifest }}"/);
   assert.ok(viewer.includes("galleryAssetUrl(gallery.dataset.galleryManifest || 'gallery.json')"));
   assert.match(layouts[0], /data-gallery-exclude="{{ page.gallery_exclude \| jsonify \| escape }}"/);
   const start = viewer.indexOf('    const excluded = new Set(JSON.parse(gallery.dataset.galleryExclude');

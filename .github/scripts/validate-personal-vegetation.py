@@ -42,8 +42,20 @@ assert personal.gallery['data-gallery-manifest'] == 'gallery-personal.json'
 assert urljoin(personal.base, personal.gallery['data-gallery-manifest']) == '/galleries/vegetation/gallery-personal.json'
 assert filtered_items == [entry for entry in full_items if entry['image'] not in excluded]
 if isinstance(full, dict):
-    assert filtered == {**full, 'items': filtered_items}
-assert 'data-gallery-manifest' not in studio.gallery and 'data-gallery-exclude' not in studio.gallery
+    portfolios = full.get('portfolioOverrides', {})
+    personal_metadata = portfolios.get('personal', {})
+    assert 'portfolioOverrides' not in filtered
+    for field in ('title', 'description', 'tags', 'contributors', 'platforms'):
+        assert filtered.get(field) == personal_metadata.get(field, full.get(field))
+    if portfolios.get('studio'):
+        name = studio.gallery['data-gallery-manifest']
+        assert name == 'gallery-studio.json'
+        studio_payload = (folder / name).read_bytes()
+        assert studio.versions[name] == hashlib.sha256(studio_payload).hexdigest()
+        assert json.loads(studio_payload)['items'] == full_items
+    else:
+        assert 'data-gallery-manifest' not in studio.gallery
+assert 'data-gallery-exclude' not in studio.gallery
 assert personal.versions['gallery-personal.json'] == hashlib.sha256(payload).hexdigest()
 viewer = (site / 'galleries/gallery-viewer.js').read_bytes()
 for page in (personal, studio):

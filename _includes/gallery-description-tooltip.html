@@ -1,11 +1,13 @@
 {%- assign description_page = site.pages | where: 'url', include.url | first -%}
-{%- if description_page.portfolio == 'personal' and description_page.layout == 'gallery' -%}
+{%- assign description_voice = description_page.portfolio | default: 'studio' -%}
+{%- if description_voice == 'personal' and description_page.layout == 'gallery' -%}
   {%- assign description_path = '/galleries/' | append: description_page.gallery | append: '/' -%}
   {%- assign description_page = site.pages | where: 'url', description_path | first -%}
 {%- endif -%}
 {%- if description_page.layout == 'gallery' -%}
   {%- assign description_folder = description_page.url | remove_first: '/galleries/' | split: '/' | first -%}
-  {%- assign presentation = site.data.gallery_asset_versions[description_folder].presentation -%}
+  {%- assign description_versions = site.data.gallery_asset_versions[description_folder] -%}
+  {%- assign presentation = description_versions.portfolioPresentation[description_voice] | default: description_versions.presentation -%}
   {%- assign description_text = description_page.gallery_description | default: '' | normalize_whitespace -%}
   {%- if presentation -%}{%- assign description_text = presentation.description | normalize_whitespace -%}{%- endif -%}
   {%- if description_text != '' %} title="{{ description_text | escape }}"{% endif -%}

@@ -13,20 +13,28 @@ const standardAssets = [
 const scenarios = {
   'vertical-join-bottom-caption': ['stylised-artworks', standardAssets],
   'branding-vertical-join': ['branding', [...standardAssets, '/galleries/branding/branding.css']],
+  'studio-gallery-metadata': ['vegetation', standardAssets, 'studio'],
+  'personal-gallery-metadata': ['vegetation', standardAssets, 'personal'],
 };
 const origin = 'https://digitalshamans.co.uk';
 const sha256 = content => createHash('sha256').update(content).digest('hex');
 
-function readScenario(site, [gallery, expectedAssets]) {
-  const page = `/galleries/${gallery}/`;
+function readScenario(site, [gallery, expectedAssets, scope]) {
+  const page = (scope === 'personal' ? '/artur' : '') + '/galleries/' + gallery + '/';
   const html = readFileSync(join(site, page, 'index.html'));
   const markup = html.toString('utf8');
   const branding = /<html\b[^>]*\bdata-gallery-local-images="true"/i.test(markup);
   if (branding !== (gallery === 'branding') || !/<template\s+id="gallery-caption-data"/.test(markup)) {
     throw new Error(`Unexpected renderer markup in ${page}`);
   }
+  if (scope && !markup.includes('data-gallery-metadata-scope="' + scope + '"')) {
+    throw new Error('The built gallery at ' + page + ' cannot select its portfolio metadata.');
+  }
+  const baseHref = markup.match(/<base\b[^>]*\bhref="([^"]+)"/i)?.[1];
+  const baseUrl = new URL(baseHref?.replaceAll('&amp;', '&') ?? page, origin + page);
+  if (baseUrl.origin !== origin) throw new Error('The gallery base URL must remain on the portfolio site.');
   const links = [...markup.matchAll(/<(?:script|link)\b[^>]*\b(?:src|href)="([^"]+)"[^>]*>/gi)]
-    .map(([, link]) => new URL(link.replaceAll('&amp;', '&'), origin + page));
+    .map(([, link]) => new URL(link.replaceAll('&amp;', '&'), baseUrl));
   const assets = Object.fromEntries(expectedAssets.map(path => {
     const matches = new Set(links.filter(url => url.origin === origin && url.pathname === path)
       .map(url => url.pathname + url.search));

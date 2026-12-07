@@ -535,6 +535,34 @@ test('renderer release: branding-vertical-join', async t => {
   }
 });
 
+for (const scope of ['studio', 'personal']) {
+  test('renderer release: ' + scope + '-gallery-metadata', { skip: !builtSite }, () => {
+    const route = scope === 'personal' ? '/artur/galleries/vegetation/' : '/galleries/vegetation/';
+    const readBuilt = path => readFileSync(resolve(builtSite, path), 'utf8');
+    const page = readBuilt('.' + route + 'index.html');
+    const match = page.match(/data-gallery-manifest="([^"]+)"/);
+    const manifestName = match?.[1] ?? 'gallery.json';
+    if (scope === 'personal') assert.equal(manifestName, 'gallery-personal.json');
+    else assert.match(manifestName, /^(gallery|gallery-studio)\.json$/);
+    assert.ok(page.includes('data-gallery-metadata-scope="' + scope + '"'));
+
+    const shared = JSON.parse(readBuilt('./galleries/vegetation/gallery.json'));
+    const manifest = JSON.parse(readBuilt('./galleries/vegetation/' + manifestName));
+    const overrides = shared.portfolioOverrides?.[scope] ?? {};
+    const title = overrides.title ?? shared.title;
+    assert.equal(manifest.title, title);
+    assert.equal(manifest.description ?? '', Object.hasOwn(overrides, 'description') ? overrides.description ?? '' : shared.description ?? '');
+    const heading = title.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
+      .replaceAll('"', '&quot;').replaceAll("'", '&#39;');
+    assert.ok(page.includes('<h1>' + heading + '</h1>'));
+
+    const topics = JSON.parse(readBuilt('./assets/gallery-commentary-topics.json'));
+    const topic = topics[scope].find(entry => entry.url === route);
+    assert.equal(topic.title, title);
+    assert.equal(new URL(topic.manifest, 'https://example.test').pathname, '/galleries/vegetation/' + manifestName);
+  });
+}
+
 test('inspector follows each true gallery comparison and closes without exiting fullscreen', async t => {
   const primaryId = '647b0b10-3f21-4973-93ca-91cb298b9fa5';
   const comparisonId = 'baf32eab-f45f-4052-9192-511c31896099';

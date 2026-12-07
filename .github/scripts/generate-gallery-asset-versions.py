@@ -124,23 +124,61 @@ def gallery_versions(tracked, webps, releases):
     return versions
 
 
-def generate_personal_vegetation_manifest(galleries):
-    """Publish a filtered manifest derived from the shared order, not a second hand-edited list."""
-    page = ROOT / 'artur/galleries/vegetation/index.html'
-    excluded = set(json.loads(next(line.split(':', 1)[1] for line in
-                                  page.read_text(encoding='utf-8').splitlines()
-                                  if line.startswith('gallery_exclude:'))))
-    folder = ROOT / 'galleries/vegetation'
-    document = json.loads((folder / 'gallery.json').read_text(encoding='utf-8-sig'))
-    entries = manifest_items(document)
-    filtered = [entry for entry in entries if entry['image'] not in excluded]
-    if not filtered:
-        raise ValueError('Personal Vegetation must retain at least one image.')
-    name = 'gallery-personal.json'
-    output = {**document, 'items': filtered} if isinstance(document, dict) else filtered
-    payload = (json.dumps(output, indent=2) + '\n').encode('utf-8')
-    (folder / name).write_bytes(payload)
-    galleries['vegetation'][name] = hashlib.sha256(payload).hexdigest()
+PORTFOLIO_FIELDS = frozenset({
+    'title', 'description', 'tags', 'developer', 'client', 'productionPeriod',
+    'responsibilities', 'services', 'contributors', 'themes', 'artStyle',
+    'platforms', 'engine', 'genre', 'externalLinks',
+})
+
+
+def portfolio_gallery_document(document, voice):
+    if not isinstance(document, dict):
+        return document
+    portfolios = document.get('portfolioOverrides', {})
+    if not isinstance(portfolios, dict) or set(portfolios) - {'personal', 'studio'}:
+        raise ValueError('Invalid portfolio gallery overrides.')
+    fields = portfolios.get(voice, {})
+    if not isinstance(fields, dict) or set(fields) - PORTFOLIO_FIELDS:
+        raise ValueError(f'Invalid {voice} gallery metadata fields.')
+    if 'title' in fields and (not isinstance(fields['title'], str) or not fields['title'].strip()):
+        raise ValueError(f'The {voice} gallery title cannot be blank.')
+    result = {key: value for key, value in document.items() if key != 'portfolioOverrides'}
+    result.update(fields)
+    if 'platforms' in fields:
+        result.pop('workPlatforms', None)
+        result.pop('platformEvidence', None)
+    if 'engine' in fields:
+        result.pop('software', None)
+    return result
+
+
+def generate_portfolio_manifests(galleries):
+    for slug, versions in galleries.items():
+        folder = ROOT / 'galleries' / slug
+        document = json.loads((folder / 'gallery.json').read_text(encoding='utf-8-sig'))
+        overrides = document.get('portfolioOverrides', {}) if isinstance(document, dict) else {}
+        for voice in ('personal', 'studio'):
+            variant = portfolio_gallery_document(document, voice)
+            if voice == 'personal' and slug == 'vegetation':
+                page = ROOT / 'artur/galleries/vegetation/index.html'
+                excluded = set(json.loads(next(line.split(':', 1)[1] for line in
+                                              page.read_text(encoding='utf-8').splitlines()
+                                              if line.startswith('gallery_exclude:'))))
+                filtered = [entry for entry in manifest_items(variant) if entry['image'] not in excluded]
+                if not filtered:
+                    raise ValueError('Personal Vegetation must retain at least one image.')
+                variant = {**variant, 'items': filtered} if isinstance(variant, dict) else filtered
+            elif not overrides.get(voice):
+                continue
+
+            name = f'gallery-{voice}.json'
+            payload = (json.dumps(variant, indent=2) + '\n').encode()
+            (folder / name).write_bytes(payload)
+            versions[name] = hashlib.sha256(payload).hexdigest()
+            if isinstance(variant, dict):
+                versions.setdefault('portfolioPresentation', {})[voice] = {
+                    'title': variant['title'], 'description': variant.get('description') or '',
+                }
 
 
 def gallery_script_versions():
@@ -245,7 +283,8 @@ def portfolio_metadata_versions(galleries):
                 metadata = {key: value for key, value in zip(fields[1::2], fields[2::2]) if key in topic_fields}
                 topics.update(str(path.relative_to(ROOT).as_posix()).encode('utf-8'))
                 topics.update(json.dumps(metadata, sort_keys=True).encode('utf-8'))
-    hash_inputs = {slug: {name: files[name] for name in ('gallery.json', 'gallery-personal.json') if name in files}
+    hash_inputs = {slug: {name: files[name] for name in ('gallery.json', 'gallery-personal.json', 'gallery-studio.json')
+                          if name in files}
                    for slug, files in galleries.items()}
     topics.update(json.dumps(hash_inputs, sort_keys=True).encode('utf-8'))
     result = {'topics': topics.hexdigest()}
@@ -306,30 +345,31 @@ def portfolio_filter_data(galleries):
     for folder in galleries:
         if folder in locked:
             continue
-        pages = [page for voice in ('studio', 'personal') if (page := gallery_page(folder, voice))]
+        pages = [(voice, page) for voice in ('studio', 'personal') if (page := gallery_page(folder, voice))]
         if not pages:
             continue
         document = json.loads((ROOT / 'galleries' / folder / 'gallery.json').read_text(encoding='utf-8-sig'))
-        gallery = document if isinstance(document, dict) else {}
-        artwork_labels = artworks[folder] = {}
-        groups = []
-        for item in manifest_items(document):
-            names = [name for name in (item['image'], item.get('compare'), *(item.get('additionalImages') or [])) if name]
-            ids = item.get('artworkIds') or [None] * len(names)
-            group = []
-            for name, artwork_id in zip(names, ids):
-                flags = labels(catalogue.get(artwork_id, {}), gallery)
-                artwork_labels[name] = flags
-                if artwork_id:
-                    artwork_labels[artwork_id] = flags
-                group.append(flags)
-            groups.append((item['image'], group))
-        for route, excluded in pages:
-            # Keep filter combinations that occur on the same artwork placement.
-            matches = sorted({'+'.join(flags) for primary, group in groups if primary not in excluded
-                              for flags in group})
-            routes[route] = {'folder': folder, 'matches': [value.split('+') for value in matches if value],
+        overrides = document.get('portfolioOverrides', {}) if isinstance(document, dict) else {}
+        for voice, (route, excluded) in pages:
+            variant = portfolio_gallery_document(document, voice)
+            gallery = variant if isinstance(variant, dict) else {}
+            artwork_key = route if overrides.get(voice) else folder
+            artwork_labels = artworks.setdefault(artwork_key, {})
+            matches = set()
+            for item in manifest_items(variant):
+                names = [name for name in (item['image'], item.get('compare'), *(item.get('additionalImages') or [])) if name]
+                ids = item.get('artworkIds') or [None] * len(names)
+                for name, artwork_id in zip(names, ids):
+                    flags = labels(catalogue.get(artwork_id, {}), gallery)
+                    artwork_labels[name] = flags
+                    if artwork_id:
+                        artwork_labels[artwork_id] = flags
+                    if flags and item['image'] not in excluded:
+                        matches.add('+'.join(flags))
+            routes[route] = {'folder': folder, 'matches': [value.split('+') for value in sorted(matches)],
                              'galleryLabels': labels({}, gallery)}
+            if artwork_key != folder:
+                routes[route]['artworkKey'] = artwork_key
     result = {'routes': routes, 'artworks': artworks}
     revision = hashlib.sha256(json.dumps(result, sort_keys=True).encode()).hexdigest()
     return {'revision': revision, **result}
@@ -343,7 +383,7 @@ if __name__ == '__main__':
     galleries = gallery_versions(tracked, webps, release.get('releases', {}))
     banners = banner_versions()
     card_images = portfolio_card_image_urls(banners, webps)
-    generate_personal_vegetation_manifest(galleries)
+    generate_portfolio_manifests(galleries)
     for name, versions in (
         ('gallery_asset_versions', galleries),
         ('gallery_webp_asset_versions', webps),

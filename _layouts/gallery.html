@@ -10,7 +10,9 @@
 {% endif %}
 {% assign gallery_folder = gallery_page.url | remove_first: '/galleries/' | split: '/' | first %}
 {% assign gallery_asset_versions = site.data.gallery_asset_versions[gallery_folder] %}
-{% assign gallery_metadata = gallery_asset_versions.presentation %}
+{% assign commentary_voice = page.portfolio | default: 'studio' %}
+{% assign gallery_metadata = gallery_asset_versions.portfolioPresentation[commentary_voice] | default: gallery_asset_versions.presentation %}
+{% assign portfolio_manifest = 'gallery-' | append: commentary_voice | append: '.json' %}
 {% assign gallery_title = gallery_page.gallery_title %}
 {% assign gallery_description = gallery_page.gallery_description | default: '' %}
 {% if gallery_metadata %}
@@ -18,7 +20,6 @@
   {% assign gallery_description = gallery_metadata.description %}
 {% endif %}
 {% assign commentary = site.data.gallery_commentary[gallery_folder] %}
-{% assign commentary_voice = page.portfolio | default: 'studio' %}
 {% assign recent_gallery = site.data.portfolio.recent | where: 'folder', gallery_folder | first %}
 {% assign local_gallery_source = site.data.gallery_delivery.local_galleries[gallery_folder] %}
 {% assign public_mode = site.data.gallery_delivery.public_mode %}
@@ -75,7 +76,8 @@
         {% if measured_originals %}data-gallery-responsive{% endif %}
         {% if gallery_page.gallery_comparison_top_crop %}data-comparison-top-crop{% endif %}
         {% if page.gallery_exclude %}data-gallery-exclude="{{ page.gallery_exclude | jsonify | escape }}"{% endif %}
-        {% if page.portfolio == "personal" and page.gallery == "vegetation" and gallery_asset_versions["gallery-personal.json"] %}data-gallery-manifest="gallery-personal.json"{% endif %}
+        data-gallery-metadata-scope="{{ commentary_voice }}"
+        {% if gallery_asset_versions[portfolio_manifest] %}data-gallery-manifest="{{ portfolio_manifest }}"{% endif %}
         {% if gallery_page.gallery_scroll_ease %}data-gallery-scroll-ease="{{ gallery_page.gallery_scroll_ease | escape }}"{% endif %}
         {% if gallery_page.gallery_embeds %}data-gallery-embeds="gallery-embeds.json"{% endif %}
         aria-label="{{ gallery_title | escape }}">
