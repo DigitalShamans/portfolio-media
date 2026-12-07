@@ -1,7 +1,8 @@
 {% assign gallery_viewer_fallback = site.time | date: '%s' %}
 {% assign gallery_viewer_version = site.data.gallery_script_versions.viewer | default: gallery_viewer_fallback %}
-{% assign commentary = site.data.gallery_commentary['hb-rzstart'] %}
 {% assign commentary_voice = page.portfolio | default: 'studio' %}
+{% assign commentary_source = 'gallery_commentary_' | append: commentary_voice %}
+{% assign commentary = site.data[commentary_source]['hb-rzstart'] %}
 {% if page.portfolio == 'personal' %}
   {% assign portfolio_name = site.data.personal_portfolio.name %}
   {% assign portfolio_url = site.data.personal_portfolio.home %}
@@ -277,11 +278,11 @@
       try {
         await loadScript('../gallery-data.js?v=5');
         await loadScript('../gallery-viewer.js?v={{ gallery_viewer_version }}');
-        void loadScript("{{ '/assets/portfolio-metadata.js' | relative_url }}?v=10").then(() => {
+        void loadScript("{{ '/assets/portfolio-metadata.js' | relative_url }}?v=11").then(() => {
           document.dispatchEvent(new Event('gallery-unlocked'));
           return Promise.all([
             loadScript("{{ '/galleries/gallery-captions.js' | relative_url }}?v=4"),
-            loadScript("{{ '/assets/gallery-commentary.js' | relative_url }}?v=73"),
+            loadScript("{{ '/assets/gallery-commentary.js' | relative_url }}?v=74"),
           ]);
         }).catch(() => {});
       } catch {

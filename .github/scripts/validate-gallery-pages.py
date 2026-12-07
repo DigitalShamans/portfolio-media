@@ -30,10 +30,12 @@ class GalleryPage(HTMLParser):
         self.active = None
         self.active_tag = None
         self.gallery_labels = []
+        self.gallery_manifests = []
         self.noindex = set()
         self.canonical_urls = []
         self.has_password_gate = False
         self.page_commentary = []
+        self.gallery_commentary = []
         self.knowledge_versions = []
         self.feed(html)
         self.close()
@@ -45,6 +47,8 @@ class GalleryPage(HTMLParser):
         classes = (attrs.get("class") or "").split()
         if tag == 'aside' and 'data-commentary-page' in attrs:
             self.page_commentary.append(attrs)
+        elif tag == 'aside' and 'data-commentary' in attrs:
+            self.gallery_commentary.append(attrs)
         if tag == 'script' and 'data-eve-knowledge' in attrs:
             self.knowledge_versions.append(json.loads(attrs['data-eve-knowledge']))
         if tag == "a" and "site-brand" in classes:
@@ -61,6 +65,8 @@ class GalleryPage(HTMLParser):
             self.homepage_cards.append((attrs.get("href") or "", classes, "title" in attrs))
         elif tag == "section" and "data-grouped-image-scroll" in attrs:
             self.gallery_labels.append(attrs.get("aria-label"))
+            self.gallery_manifests.append((attrs.get('data-gallery-metadata-scope'),
+                                           attrs.get('data-gallery-manifest', 'gallery.json')))
         elif tag == "meta":
             name = (attrs.get("name") or "").lower()
             directives = re.split(r"[,\s]+", (attrs.get("content") or "").lower())
@@ -84,9 +90,9 @@ class GalleryPage(HTMLParser):
             self.values[self.active][-1] += data
 
 
-def page_commentaries():
+def portfolio_commentaries(kind):
     return {
-        voice: json.loads((ROOT / '_data' / f'page_commentary_{voice}.json').read_text(encoding='utf-8'))
+        voice: json.loads((ROOT / '_data' / f'{kind}_commentary_{voice}.json').read_text(encoding='utf-8'))
         for voice in ('studio', 'personal')
     }
 
@@ -98,7 +104,7 @@ def validate_page_commentary(site, path, voice, key, pages, knowledge_versions):
     attrs = page.page_commentary[0]
     if attrs.get('data-voice') != voice or attrs.get('data-commentary-page') != key:
         raise ValueError(f'{path}: incorrect EVE page voice or key')
-    if json.loads(attrs['data-commentary']) != {voice: pages[voice][key]}:
+    if json.loads(attrs['data-commentary']) != {'context': pages[voice][key]}:
         raise ValueError(f'{path}: EVE page payload does not match the selected commentary')
     about = attrs.get('data-commentary-about')
     expected_about = pages['studio']['about'] if voice == 'studio' and key == 'home' else None
@@ -108,11 +114,21 @@ def validate_page_commentary(site, path, voice, key, pages, knowledge_versions):
         raise ValueError(f'{path}: EVE Diagnostics must embed the latest revision of each component.')
 
 
-def validate_commentary_topics(site, sitemap_paths, gallery_descriptions):
+def validate_gallery_commentary(page, voice, commentary):
+    if not commentary and not page.gallery_commentary:
+        return
+    if len(page.gallery_commentary) != 1:
+        raise ValueError(f'expected one {voice} EVE gallery commentary widget')
+    attrs = page.gallery_commentary[0]
+    if attrs.get('data-voice') != voice or json.loads(attrs['data-commentary']) != commentary:
+        raise ValueError(f'EVE gallery payload does not match the selected {voice} commentary')
+
+
+def validate_commentary_topics(site, sitemap_paths, gallery_descriptions, gallery_profiles, gallery_commentary):
     catalogue = json.loads((site / "assets/gallery-commentary-topics.json").read_text(encoding="utf-8"))
     if set(catalogue) != {"studio", "personal"}:
         raise ValueError("commentary search must have a catalogue for each portfolio")
-    pages = page_commentaries()
+    pages = portfolio_commentaries('page')
     registry = json.loads((ROOT / '_data' / 'eve_knowledge_versions.json').read_text(encoding='utf-8'))
     knowledge_versions = {'components': {key: entries[-1:] for key, entries in registry['components'].items()}}
     for voice, entries in catalogue.items():
@@ -127,6 +143,20 @@ def validate_commentary_topics(site, sitemap_paths, gallery_descriptions):
                 authored = pages[voice].get(entry.get('key'))
                 if authored is None or entry['context'] != authored or entry['title'] != authored['label']:
                     raise ValueError(f'{path}: search context differs from {voice} page commentary')
+            else:
+                slug, manifest = gallery_profiles[path]
+                if entry['key'] != slug or urlsplit(entry['manifest']).path != manifest:
+                    raise ValueError(f'{path}: search must use the effective {voice} gallery manifest')
+                authored = gallery_commentary[voice].get(slug, {})
+                context = authored.get('context', {'note': entry['description'] or entry['title']})
+                artworks = [
+                    {'reference': artwork.get('artworkId', artwork.get('image')), 'title': artwork['label'],
+                     'context': artwork['context']}
+                    for artwork in authored.get('artworks', [])
+                ]
+                if (entry['context'] != context or entry['authoredCommentary'] != bool(authored)
+                        or entry['aliases'] != authored.get('aliases', []) or entry.get('artworks', []) != artworks):
+                    raise ValueError(f'{path}: search context differs from {voice} gallery commentary')
             if path in gallery_descriptions:
                 description = DESCRIPTION_WHITESPACE.sub(" ", entry["description"]).strip(" ")
                 if description != gallery_descriptions[path]:
@@ -151,6 +181,8 @@ def main(site):
     sitemap_paths = {urlsplit(url).path for url in sitemap_urls}
     checked = failures = 0
     gallery_descriptions = {}
+    gallery_profiles = {}
+    gallery_commentary = portfolio_commentaries('gallery')
     for folder in (ROOT / "galleries", ROOT / "artur" / "galleries"):
         for source in sorted(folder.glob("*/index.html")):
             path = source.relative_to(ROOT)
@@ -199,10 +231,13 @@ def main(site):
                         raise ValueError("personal gallery is missing its shared gallery reference")
                     gallery_slug = target[1]
                 manifest = site / "galleries" / gallery_slug / "gallery.json"
+                manifest_name = 'gallery.json'
                 if manifest.is_file():
                     shared = json.loads(manifest.read_text(encoding="utf-8-sig"))
                     if isinstance(shared, dict):
                         overrides = shared.get("portfolioOverrides", {}).get(voice, {})
+                        if overrides or (voice == 'personal' and gallery_slug == 'vegetation'):
+                            manifest_name = f'gallery-{voice}.json'
                         expected_title = overrides.get("title", shared["title"])
                         expected_description = overrides.get("description", shared.get("description")) or ""
                         expected_description = DESCRIPTION_WHITESPACE.sub(" ", expected_description).strip(" ")
@@ -210,7 +245,13 @@ def main(site):
                             raise ValueError(f"{voice} gallery metadata differs from its effective saved values")
                     elif voice == "personal" and gallery_descriptions.get(f"/galleries/{gallery_slug}/") != description:
                         raise ValueError("legacy personal gallery description differs from its company source")
+                if page.gallery_manifests != [(voice, manifest_name)]:
+                    raise ValueError(f'gallery viewer must use {manifest_name} for the {voice} profile')
+                if not manifest.with_name(manifest_name).is_file():
+                    raise ValueError(f'missing gallery manifest {manifest_name}')
+                validate_gallery_commentary(page, voice, gallery_commentary[voice].get(gallery_slug))
                 gallery_descriptions[url.path] = description
+                gallery_profiles[url.path] = (gallery_slug, f'/galleries/{gallery_slug}/{manifest_name}')
             except (OSError, ValueError) as error:
                 print(f"{path}: {error}", file=sys.stderr)
                 failures += 1
@@ -238,12 +279,14 @@ def main(site):
                 raise ValueError("gallery home shortcut must link to the same homepage as the logo")
             if "robots" not in page.noindex or f"/{folder}/" in sitemap_paths or not page.has_password_gate:
                 raise ValueError("protected gallery must use a password gate and noindex and stay out of the sitemap")
+            voice = 'personal' if folder.startswith('artur/') else 'studio'
+            validate_gallery_commentary(page, voice, gallery_commentary[voice]['hb-rzstart'])
         except (OSError, ValueError) as error:
             print(f"{folder}: {error}", file=sys.stderr)
             failures += 1
 
     try:
-        validate_commentary_topics(site, sitemap_paths, gallery_descriptions)
+        validate_commentary_topics(site, sitemap_paths, gallery_descriptions, gallery_profiles, gallery_commentary)
     except (OSError, KeyError, ValueError) as error:
         print(f"Commentary search catalogue: {error}", file=sys.stderr)
         failures += 1

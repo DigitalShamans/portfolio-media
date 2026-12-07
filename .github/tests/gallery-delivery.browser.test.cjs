@@ -2,7 +2,7 @@
 
 const assert = require('node:assert/strict');
 const { once } = require('node:events');
-const { readFileSync } = require('node:fs');
+const { existsSync, readFileSync } = require('node:fs');
 const { createServer } = require('node:http');
 const { resolve } = require('node:path');
 const { after, before, test } = require('node:test');
@@ -536,15 +536,15 @@ test('renderer release: branding-vertical-join', async t => {
 });
 
 for (const scope of ['studio', 'personal']) {
-  test('renderer release: ' + scope + '-gallery-metadata', { skip: !builtSite }, () => {
+  test('renderer release: ' + scope + '-gallery-metadata', { skip: !builtSite }, async t => {
     const route = scope === 'personal' ? '/artur/galleries/vegetation/' : '/galleries/vegetation/';
     const readBuilt = path => readFileSync(resolve(builtSite, path), 'utf8');
-    const page = readBuilt('.' + route + 'index.html');
-    const match = page.match(/data-gallery-manifest="([^"]+)"/);
+    const markup = readBuilt('.' + route + 'index.html');
+    const match = markup.match(/data-gallery-manifest="([^"]+)"/);
     const manifestName = match?.[1] ?? 'gallery.json';
     if (scope === 'personal') assert.equal(manifestName, 'gallery-personal.json');
     else assert.match(manifestName, /^(gallery|gallery-studio)\.json$/);
-    assert.ok(page.includes('data-gallery-metadata-scope="' + scope + '"'));
+    assert.ok(markup.includes('data-gallery-metadata-scope="' + scope + '"'));
 
     const shared = JSON.parse(readBuilt('./galleries/vegetation/gallery.json'));
     const manifest = JSON.parse(readBuilt('./galleries/vegetation/' + manifestName));
@@ -554,12 +554,52 @@ for (const scope of ['studio', 'personal']) {
     assert.equal(manifest.description ?? '', Object.hasOwn(overrides, 'description') ? overrides.description ?? '' : shared.description ?? '');
     const heading = title.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
       .replaceAll('"', '&quot;').replaceAll("'", '&#39;');
-    assert.ok(page.includes('<h1>' + heading + '</h1>'));
+    assert.ok(markup.includes('<h1>' + heading + '</h1>'));
 
     const topics = JSON.parse(readBuilt('./assets/gallery-commentary-topics.json'));
     const topic = topics[scope].find(entry => entry.url === route);
+    const authored = JSON.parse(read(`_data/gallery_commentary_${scope}.json`)).vegetation;
+    assert.deepEqual(topic.context, authored.context);
     assert.equal(topic.title, title);
-    assert.equal(new URL(topic.manifest, 'https://example.test').pathname, '/galleries/vegetation/' + manifestName);
+    const manifestPath = '/galleries/vegetation/' + manifestName;
+    assert.equal(new URL(topic.manifest, 'https://example.test').pathname, manifestPath);
+
+    for (const hasTouch of [false, true]) {
+      await t.test(hasTouch ? 'touch' : 'desktop', async t => {
+        const { page, requests, errors } = await openPage(t, {
+          route, hasTouch, width: hasTouch ? 390 : 1440, rendererCheck: true, reducedMotion: 'reduce',
+          async intercept(request, url, urls) {
+            if (url.origin !== urls.portfolio) return false;
+            if (url.pathname === route) {
+              await request.fulfill({ body: markup, contentType: 'text/html' });
+              return true;
+            }
+            const relative = '.' + url.pathname;
+            if (relative.endsWith('.json') && existsSync(resolve(builtSite, relative))) {
+              await request.fulfill({ json: JSON.parse(readBuilt(relative)) });
+              return true;
+            }
+            return false;
+          },
+        });
+        const eve = page.locator('.gallery-commentary');
+        assert.deepEqual(JSON.parse(await eve.getAttribute('data-commentary')), authored);
+        const search = eve.getByRole('searchbox');
+        const query = 'Show me work using SpeedTree';
+        await search.fill(query);
+        const go = eve.getByRole('button', { name: 'Go to match' });
+        if (hasTouch) await go.tap();
+        else await go.click();
+        await page.waitForURL(url => url.pathname === route && new URLSearchParams(url.hash.slice(1)).get('query') === query);
+        const note = await eve.locator('.gallery-commentary__dialogue .gallery-commentary__note').textContent();
+        assert.ok(note.startsWith(authored.context.note));
+        assert.match(note, /Software: SpeedTree/);
+        const vegetationManifests = requests.map(url => new URL(url).pathname)
+          .filter(path => /^\/galleries\/vegetation\/gallery(?:-(?:personal|studio))?\.json$/.test(path));
+        assert.deepEqual([...new Set(vegetationManifests)], [manifestPath]);
+        assert.deepEqual(errors, []);
+      });
+    }
   });
 }
 

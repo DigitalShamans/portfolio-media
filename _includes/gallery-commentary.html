@@ -6,7 +6,7 @@
   {% assign opening = nil %}
   {% if include.page_context == 'home' %}{% assign opening = include.data.opening %}{% endif %}
   {% if include.page_context %}
-    {% capture commentary_payload %}{ {{ include.voice | jsonify }}: {{ include.data | jsonify }} }{% endcapture %}
+    {% capture commentary_payload %}{"context":{{ include.data | jsonify }}}{% endcapture %}
   {% else %}
     {% assign commentary_payload = include.data | jsonify %}
   {% endif %}

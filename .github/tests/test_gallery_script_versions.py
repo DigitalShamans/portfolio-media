@@ -260,7 +260,8 @@ class GalleryScriptVersionsTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             for path, text in {
-                '_data/gallery_commentary.json': '{}', '_data/page_commentary_studio.json': '{}',
+                '_data/gallery_commentary_studio.json': '{}', '_data/gallery_commentary_personal.json': '{}',
+                '_data/page_commentary_studio.json': '{}',
                 '_data/page_commentary_personal.json': '{}',
                 '_data/portfolio.json': '{"recent": []}', 'assets/gallery-commentary-topics.liquid': 'topics',
                 'artworks.json': '{"schemaVersion": 1, "artworks": {}}',
@@ -286,9 +287,10 @@ class GalleryScriptVersionsTests(unittest.TestCase):
                 self.assertNotEqual(after_artwork_edit['artworks'], after_gallery_edit['artworks'])
                 self.assertEqual(after_artwork_edit['topics'], after_gallery_edit['topics'])
                 previous = after_artwork_edit
-                for voice in ('studio', 'personal'):
-                    (root / f'_data/page_commentary_{voice}.json').write_text('{"home": {}}', encoding='utf-8')
-                    current = versions.portfolio_metadata_versions(gallery)
-                    self.assertNotEqual(current['topics'], previous['topics'])
-                    self.assertEqual(current['artworks'], previous['artworks'])
-                    previous = current
+                for kind in ('page', 'gallery'):
+                    for voice in ('studio', 'personal'):
+                        (root / f'_data/{kind}_commentary_{voice}.json').write_text('{"changed": {}}', encoding='utf-8')
+                        current = versions.portfolio_metadata_versions(gallery)
+                        self.assertNotEqual(current['topics'], previous['topics'])
+                        self.assertEqual(current['artworks'], previous['artworks'])
+                        previous = current

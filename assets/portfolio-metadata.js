@@ -110,19 +110,12 @@ const PortfolioMetadata = (() => {
     return read(url, text => {
       const topics = JSON.parse(text);
       if (!Array.isArray(topics?.studio) || !Array.isArray(topics.personal)) throw new Error('Invalid portfolio topics.');
-      // Share factual evidence only for gallery topics discoverable in the requested voice.
-      const evidence = new Map();
+      // Each topic uses the production evidence from its own portfolio profile.
       for (const topic of [...topics.studio, ...topics.personal]) {
         if (!topic.manifest) continue;
         const context = topic.context ?? {};
-        const texts = [topic.description, context.note, ...(context.questions ?? []).map(item => item.answer),
+        topic.authoredGalleryEvidence = [topic.description, context.note, ...(context.questions ?? []).map(item => item.answer),
           ...Object.values(context.dialogue ?? {}).map(item => item.reply)].filter(value => typeof value === 'string');
-        evidence.set(topic.key, [...(evidence.get(topic.key) ?? []), ...texts]);
-      }
-      for (const entries of [topics.studio, topics.personal]) {
-        for (const topic of entries) {
-          if (topic.manifest) topic.authoredGalleryEvidence = evidence.get(topic.key);
-        }
       }
       return topics;
     }, true, options).then(topics => {

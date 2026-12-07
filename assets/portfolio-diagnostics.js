@@ -34,7 +34,8 @@
   const portfolios = { studio: 'Studio portfolio', personal: 'Personal portfolio' };
   const resizeEdges = ['top', 'right', 'bottom', 'left', 'top left', 'top right', 'bottom left', 'bottom right'];
   const knowledgeComponents = {
-    galleryCommentary: ['Gallery Commentary', 'gallery_commentary.json'],
+    galleryCommentaryStudio: ['Studio Gallery Commentary', 'gallery_commentary_studio.json'],
+    galleryCommentaryPersonal: ['Personal Gallery Commentary', 'gallery_commentary_personal.json'],
     pageCommentaryStudio: ['Studio Page Commentary', 'page_commentary_studio.json'],
     pageCommentaryPersonal: ['Personal Page Commentary', 'page_commentary_personal.json'],
     personality: ['Personality & Tooltips', 'eve_personality.json']

@@ -10,11 +10,14 @@ ROOT = Path(__file__).resolve().parents[2]
 REGISTRY = "_data/eve_knowledge_versions.json"
 CHANGELOG = "EVE_CHANGELOG.md"
 COMPONENTS = {
-    "galleryCommentary": ("Gallery Commentary", "_data/gallery_commentary.json"),
+    "galleryCommentaryStudio": ("Studio Gallery Commentary", "_data/gallery_commentary_studio.json"),
+    "galleryCommentaryPersonal": ("Personal Gallery Commentary", "_data/gallery_commentary_personal.json"),
     "pageCommentaryStudio": ("Studio Page Commentary", "_data/page_commentary_studio.json"),
     "pageCommentaryPersonal": ("Personal Page Commentary", "_data/page_commentary_personal.json"),
     "personality": ("Personality & Tooltips", "_data/eve_personality.json"),
 }
+ARCHIVED_GALLERY = "galleryCommentary"
+GALLERY_COMMENTARY = {"galleryCommentaryStudio", "galleryCommentaryPersonal"}
 PAGE_COMMENTARY = {"pageCommentaryStudio", "pageCommentaryPersonal"}
 
 
@@ -32,11 +35,14 @@ def version_at(number):
     return f"{number // 100}.{number % 100:02d}"
 
 
-def validate_history(registry):
+def validate_history(registry, *, allow_pre_split=False):
     if (not isinstance(registry, dict) or set(registry) != {"schemaVersion", "components"}
             or registry["schemaVersion"] != 1
-            or not isinstance(registry["components"], dict)
-            or set(registry["components"]) != set(COMPONENTS)):
+            or not isinstance(registry["components"], dict)):
+        raise ValueError("Invalid EVE knowledge registry.")
+    keys = set(registry["components"])
+    expected = {*COMPONENTS, ARCHIVED_GALLERY}
+    if keys != expected and not (allow_pre_split and keys == expected - GALLERY_COMMENTARY):
         raise ValueError("Invalid EVE knowledge registry.")
     for key, entries in registry["components"].items():
         if not isinstance(entries, list) or not entries:
@@ -63,6 +69,26 @@ def phrase(value):
     return isinstance(value, str) and bool(value.strip())
 
 
+def validate_dialogue(turns, location, inherited=()):
+    if not isinstance(turns, dict) or "start" not in turns:
+        raise ValueError(f"{location}: dialogue needs a start turn.")
+    for turn_id, turn in turns.items():
+        turn_location = f"{location} / {turn_id}"
+        if not phrase(turn_id) or not isinstance(turn, dict):
+            raise ValueError(f"{turn_location}: expected a named dialogue turn.")
+        if "reply" in turn and not phrase(turn["reply"]):
+            raise ValueError(f"{turn_location}: the reply must be nonempty text.")
+        choices = turn.get("choices", [])
+        if not isinstance(choices, list):
+            raise ValueError(f"{turn_location}: choices must be a list.")
+        for choice in choices:
+            if not isinstance(choice, dict) or not phrase(choice.get("label")):
+                raise ValueError(f"{turn_location}: every choice needs a label.")
+            target = choice.get("to")
+            if not phrase(target) or (target not in turns and target not in inherited):
+                raise ValueError(f"{turn_location}: choice {choice['label']!r} targets missing turn {target!r}.")
+
+
 def validate_page_commentary(data, path):
     if not isinstance(data, dict):
         raise ValueError(f"{path}: expected page commentary keyed by page.")
@@ -75,24 +101,44 @@ def validate_page_commentary(data, path):
             if (not isinstance(opening, dict) or not phrase(opening.get("prompt"))
                     or ("title" in opening and not phrase(opening["title"]))):
                 raise ValueError(f"{location}: supply an opening prompt and nonempty text for any opening title.")
-        turns = context.get("dialogue")
-        if not isinstance(turns, dict) or "start" not in turns:
-            raise ValueError(f"{location}: dialogue needs a start turn.")
-        for turn_id, turn in turns.items():
-            turn_location = f"{location} / {turn_id}"
-            if not phrase(turn_id) or not isinstance(turn, dict):
-                raise ValueError(f"{turn_location}: expected a named dialogue turn.")
-            if "reply" in turn and not phrase(turn["reply"]):
-                raise ValueError(f"{turn_location}: the reply must be nonempty text.")
-            choices = turn.get("choices", [])
-            if not isinstance(choices, list):
-                raise ValueError(f"{turn_location}: choices must be a list.")
-            for choice in choices:
-                if not isinstance(choice, dict) or not phrase(choice.get("label")):
-                    raise ValueError(f"{turn_location}: every choice needs a label.")
-                target = choice.get("to")
-                if not phrase(target) or target not in turns:
-                    raise ValueError(f"{turn_location}: choice {choice['label']!r} targets missing turn {target!r}.")
+        validate_dialogue(context.get("dialogue"), location)
+
+
+def validate_gallery_context(context, location, inherited=()):
+    if not isinstance(context, dict) or not phrase(context.get("note")):
+        raise ValueError(f"{location}: supply a commentary note.")
+    questions = context.get("questions", [])
+    if not isinstance(questions, list) or not all(isinstance(item, dict) and phrase(item.get("question"))
+                                                  and phrase(item.get("answer")) for item in questions):
+        raise ValueError(f"{location}: every question needs text and an answer.")
+    if "dialogue" in context:
+        validate_dialogue(context["dialogue"], location, inherited)
+
+
+def validate_gallery_commentary(data, path):
+    if not isinstance(data, dict):
+        raise ValueError(f"{path}: expected gallery commentary keyed by gallery slug.")
+    for slug, gallery in data.items():
+        location = f"{path} / {slug}"
+        if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug) or not isinstance(gallery, dict):
+            raise ValueError(f"{location}: expected gallery commentary keyed by gallery slug.")
+        context = gallery.get("context")
+        validate_gallery_context(context, location)
+        aliases = gallery.get("aliases", [])
+        if not isinstance(aliases, list) or not all(phrase(alias) for alias in aliases):
+            raise ValueError(f"{location}: aliases must be a list of nonempty text values.")
+        artworks = gallery.get("artworks", [])
+        if not isinstance(artworks, list):
+            raise ValueError(f"{location}: artworks must be a list.")
+        references = set()
+        for artwork in artworks:
+            if not isinstance(artwork, dict) or not phrase(artwork.get("label")):
+                raise ValueError(f"{location}: each artwork needs a label.")
+            reference = artwork.get("artworkId", artwork.get("image"))
+            if not phrase(reference) or reference in references:
+                raise ValueError(f"{location}: each artwork needs a unique UUID or filename reference.")
+            references.add(reference)
+            validate_gallery_context(artwork.get("context"), f"{location} / {reference}", context.get("dialogue", ()))
 
 
 def validate_personality(data):
@@ -129,6 +175,8 @@ def validate_personality(data):
 def validate_content(root, key, path):
     if key in PAGE_COMMENTARY:
         validate_page_commentary(read_json(root / path), path)
+    elif key in GALLERY_COMMENTARY:
+        validate_gallery_commentary(read_json(root / path), path)
     elif key == "personality":
         validate_personality(read_json(root / path))
 
@@ -139,7 +187,7 @@ def committed_components(root, ref):
     if data.returncode:
         raise ValueError(f"Cannot read the EVE knowledge registry at {ref}: {data.stderr.strip()}")
     registry = json.loads(data.stdout)
-    validate_history(registry)
+    validate_history(registry, allow_pre_split=True)
     return registry["components"]
 
 
@@ -170,7 +218,9 @@ def validate_intermediate_revisions(root, base, key, path, pending):
 def render_changelog(registry):
     lines = ["# EVE knowledge changelog", "",
              "Generated from \x60_data/eve_knowledge_versions.json\x60. Do not edit directly.", ""]
-    for key, (label, _) in COMPONENTS.items():
+    labels = {key: label for key, (label, _) in COMPONENTS.items()}
+    labels[ARCHIVED_GALLERY] = "Shared Gallery Commentary (historical)"
+    for key, label in labels.items():
         lines.extend([f"## {label}", ""])
         for entry in reversed(registry["components"][key]):
             lines.append(f"- **v{entry['version']} — {entry['date']}:** {entry['summary']}")
@@ -189,8 +239,10 @@ def validate(root, base=None):
         raise ValueError("EVE_CHANGELOG.md is not synchronized with the registry.")
     if base is not None:
         published = committed_components(root, base)
+        if registry["components"][ARCHIVED_GALLERY] != published[ARCHIVED_GALLERY]:
+            raise ValueError(f"{ARCHIVED_GALLERY}: published history is archived and cannot be changed.")
         for key, (_, path) in COMPONENTS.items():
-            pending = pending_revisions(key, registry["components"][key], published[key])
+            pending = pending_revisions(key, registry["components"][key], published.get(key, []))
             validate_intermediate_revisions(root, base, key, path, pending)
     return registry
 
@@ -204,7 +256,7 @@ def record(root, key, summary, base=None):
         remote = subprocess.run(["git", "rev-parse", "--verify", "-q", "refs/remotes/origin/main"],
                                 cwd=root, text=True, capture_output=True)
         base = remote.stdout.strip() or "HEAD"
-    published = committed_components(root, base)[key]
+    published = committed_components(root, base).get(key, [])
     entries = registry["components"][key]
     pending = pending_revisions(key, entries, published)
     changelog_path = root / CHANGELOG
@@ -216,7 +268,7 @@ def record(root, key, summary, base=None):
             return entries[-1]["version"]
         raise ValueError(f"{key}: content has not changed; no revision needed.")
     entries = published.copy()
-    if fingerprint != published[-1]["blob"]:
+    if not published or fingerprint != published[-1]["blob"]:
         entries.append({"version": version_at(len(entries) + 1),
                         "date": datetime.now(timezone.utc).date().isoformat(),
                         "blob": fingerprint, "summary": summary.strip()})

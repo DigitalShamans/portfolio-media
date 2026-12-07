@@ -24,6 +24,9 @@ class KnowledgeVersionsTest(unittest.TestCase):
             key: [{"version": "0.01", "date": "2026-01-01",
                    "blob": versions.blob(self.root, path), "summary": "Baseline"}]
             for key, (_, path) in versions.COMPONENTS.items()}}
+        registry["components"][versions.ARCHIVED_GALLERY] = [{
+            "version": "0.01", "date": "2026-01-01", "blob": "a" * 40, "summary": "Historical baseline",
+        }]
         (self.root / versions.REGISTRY).write_text(json.dumps(registry), encoding="utf-8")
         (self.root / versions.CHANGELOG).write_text(versions.render_changelog(registry), encoding="utf-8")
         self.commit("baseline")
@@ -40,7 +43,7 @@ class KnowledgeVersionsTest(unittest.TestCase):
 
     def test_baseline_and_independent_version_increment(self):
         versions.validate(self.root)
-        for changed in ("pageCommentaryStudio", "pageCommentaryPersonal"):
+        for changed in ("pageCommentaryStudio", "pageCommentaryPersonal", "galleryCommentaryStudio", "galleryCommentaryPersonal"):
             before = versions.validate(self.root)
             self.change(changed)
             with self.assertRaisesRegex(ValueError, changed + ": content changed"):
@@ -66,12 +69,12 @@ class KnowledgeVersionsTest(unittest.TestCase):
 
     def test_base_history_cannot_be_rewritten(self):
         baseline = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=self.root, text=True).strip()
-        self.change("galleryCommentary")
-        versions.record(self.root, "galleryCommentary", "Add explanation")
+        self.change("galleryCommentaryStudio")
+        versions.record(self.root, "galleryCommentaryStudio", "Add explanation")
         versions.validate(self.root, "HEAD")
         path = self.root / versions.REGISTRY
         registry = json.loads(path.read_text(encoding="utf-8"))
-        registry["components"]["galleryCommentary"][0]["summary"] = "Rewritten"
+        registry["components"]["galleryCommentaryStudio"][0]["summary"] = "Rewritten"
         path.write_text(json.dumps(registry), encoding="utf-8")
         (self.root / versions.CHANGELOG).write_text(versions.render_changelog(registry), encoding="utf-8")
         versions.validate(self.root)
@@ -83,6 +86,37 @@ class KnowledgeVersionsTest(unittest.TestCase):
         versions.validate(self.root, "HEAD")
         with self.assertRaisesRegex(ValueError, "append-only"):
             versions.validate(self.root, baseline)
+
+    def test_split_validates_against_a_pre_split_publication_and_keeps_shared_history(self):
+        path = self.root / versions.REGISTRY
+        split = versions.read_json(path)
+        legacy = versions.read_json(path)
+        for key in versions.GALLERY_COMMENTARY:
+            del legacy["components"][key]
+        path.write_text(json.dumps(legacy), encoding="utf-8")
+        base = self.commit("Pre-split registry")
+        path.write_text(json.dumps(split), encoding="utf-8")
+        versions.validate(self.root, base)
+
+        self.change("galleryCommentaryPersonal")
+        self.assertEqual(versions.record(self.root, "galleryCommentaryPersonal", "Revise the pending baseline", base), "0.01")
+        updated = versions.validate(self.root, base)
+        self.assertEqual(updated["components"]["galleryCommentaryStudio"], split["components"]["galleryCommentaryStudio"])
+
+        updated["components"][versions.ARCHIVED_GALLERY][0]["summary"] = "Rewritten"
+        path.write_text(json.dumps(updated), encoding="utf-8")
+        (self.root / versions.CHANGELOG).write_text(versions.render_changelog(updated), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "archived and cannot be changed"):
+            versions.validate(self.root, base)
+
+    def test_artwork_dialogue_can_reuse_gallery_turns_in_the_same_portfolio(self):
+        key = "galleryCommentaryStudio"
+        path = self.root / versions.COMPONENTS[key][1]
+        gallery = versions.read_json(path)["hb-egypt"]
+        versions.validate_gallery_commentary({"hb-egypt": gallery}, path)
+        gallery["artworks"][0]["context"]["dialogue"]["start"]["choices"][0]["to"] = "other-portfolio-turn"
+        with self.assertRaisesRegex(ValueError, "missing turn 'other-portfolio-turn'"):
+            versions.validate_gallery_commentary({"hb-egypt": gallery}, path)
 
     def test_dialogue_choices_resolve_even_on_pages_outside_the_site(self):
         key = "pageCommentaryStudio"
