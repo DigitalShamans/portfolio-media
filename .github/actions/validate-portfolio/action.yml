@@ -46,9 +46,9 @@ runs:
         sudo chown "$(id -u):$(id -g)" ./_site
         sudo chown -R "$(id -u):$(id -g)" ./_site/galleries
         python3 .github/scripts/prune-unpublished-gallery-images.py ./_site --apply
-    - name: Validate homepage gallery links
+    - name: Validate homepage gallery links and publish gallery listings
       shell: bash
-      run: python3 .github/scripts/validate-homepage-gallery-links.py ./_site
+      run: python3 .github/scripts/validate-homepage-gallery-links.py ./_site --write-listings
     - name: Verify the built gallery renderer
       shell: bash
       env:

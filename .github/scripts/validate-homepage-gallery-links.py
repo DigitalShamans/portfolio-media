@@ -4,11 +4,17 @@ import argparse
 from html.parser import HTMLParser
 import json
 from pathlib import Path
+import re
+import subprocess
 import sys
 from urllib.parse import unquote, urljoin, urlsplit
 
 
 HOMEPAGES = (Path('index.html'), Path('artur/index.html'))
+PERSONAL_RESUME = Path('artur/resume/index.html')
+SITE_URL = 'https://digitalshamans.co.uk/'
+SITE_HOSTS = {'digitalshamans.co.uk', 'www.digitalshamans.co.uk'}
+GALLERY_ROUTE = re.compile(r'^/(artur/)?galleries/([a-z0-9][a-z0-9_-]*)(?:/index\.html|/)?$')
 
 
 class HomepageGalleryLinks(HTMLParser):
@@ -16,11 +22,15 @@ class HomepageGalleryLinks(HTMLParser):
         super().__init__()
         self.banners = []
         self.tiles = []
+        self.links = []
+        self.base = None
+        self.redirect = None
         self.active_card = None
 
     def handle_starttag(self, tag, attrs):
         if tag == 'a':
             anchor = dict(attrs)
+            self.links.append(anchor.get('href'))
             classes = (anchor.get('class') or '').split()
             if 'recent-gallery' in classes:
                 self.active_card = {'href': anchor.get('href')}
@@ -28,6 +38,14 @@ class HomepageGalleryLinks(HTMLParser):
             elif 'portfolio-card' in classes:
                 self.active_card = {'tile_id': anchor.get('data-tile-id'), 'href': anchor.get('href')}
                 self.tiles.append(self.active_card)
+        elif tag == 'base':
+            self.base = self.base or dict(attrs).get('href')
+        elif tag == 'meta':
+            attributes = dict(attrs)
+            if (attributes.get('http-equiv') or '').lower() == 'refresh':
+                redirect = re.fullmatch(r'\s*0\s*;\s*url\s*=\s*(.+?)\s*', attributes.get('content') or '', re.I)
+                if redirect:
+                    self.redirect = redirect[1].strip("'\"")
         elif tag == 'img' and self.active_card is not None:
             image = dict(attrs)
             self.active_card.update(artwork_id=image.get('data-artwork-id'), src=image.get('src'))
@@ -35,6 +53,48 @@ class HomepageGalleryLinks(HTMLParser):
     def handle_endtag(self, tag):
         if tag == 'a':
             self.active_card = None
+
+
+def gallery_route(page_url, href):
+    if not href:
+        return None
+    target = urlsplit(urljoin(page_url, href))
+    if target.scheme not in ('http', 'https') or target.hostname not in SITE_HOSTS:
+        return None
+    return GALLERY_ROUTE.fullmatch(unquote(target.path))
+
+
+def published_gallery(site, page_url, href):
+    for _ in range(4):
+        route = gallery_route(page_url, href)
+        if not route:
+            return None
+        personal, slug = route.groups()
+        relative = f'{personal or ""}galleries/{slug}/'
+        rendered = site / relative / 'index.html'
+        if not rendered.is_file():
+            return None
+        if not personal and ((site / relative / 'gallery.json').is_file() or slug == 'hb-rzstart'):
+            return slug
+        parser = HomepageGalleryLinks()
+        parser.feed(rendered.read_text(encoding='utf-8'))
+        parser.close()
+        page_url = urljoin(SITE_URL, relative)
+        href = parser.redirect or parser.base
+    return None
+
+
+def collect_gallery_listings(site, homepages, resume):
+    def galleries(page, links):
+        result = {published_gallery(site, urljoin(SITE_URL, page.as_posix()), link) for link in links}
+        return result - {None}
+
+    studio, personal = (
+        galleries(page, (card['href'] for card in homepages[page].banners + homepages[page].tiles))
+        for page in HOMEPAGES
+    )
+    personal |= galleries(PERSONAL_RESUME, resume.links)
+    return {'personal': sorted(personal), 'studio': sorted(studio)}
 
 
 def has_gallery_page(site, homepage, href):
@@ -78,15 +138,19 @@ def has_registered_image(site, card, catalogue):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('site', type=Path, help='Jekyll output directory')
-    site = parser.parse_args().site.resolve()
+    parser.add_argument('--write-listings', action='store_true', help='Publish verified gallery memberships')
+    args = parser.parse_args()
+    site = args.site.resolve()
     catalogue = json.loads((site / 'artworks.json').read_text(encoding='utf-8'))['artworks']
     banners = failures = 0
     tile_ids = set()
+    homepages = {}
     for homepage in HOMEPAGES:
         links = HomepageGalleryLinks()
         try:
             links.feed((site / homepage).read_text(encoding='utf-8'))
             links.close()
+            homepages[homepage] = links
         except (OSError, UnicodeError) as error:
             print(f'Could not read generated homepage {homepage} ({error}).', file=sys.stderr)
             failures += 1
@@ -119,6 +183,14 @@ def main():
     if failures:
         return 1
     print(f'Validated {banners} Recent Work banners and {len(tile_ids)} Full Portfolio tiles across both homepages.')
+    if args.write_listings:
+        resume = HomepageGalleryLinks()
+        resume.feed((site / PERSONAL_RESUME).read_text(encoding='utf-8'))
+        resume.close()
+        revision = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+        listings = {'schemaVersion': 1, 'source': revision, **collect_gallery_listings(site, homepages, resume)}
+        (site / 'gallery-listings.json').write_text(json.dumps(listings, indent=2) + '\n', encoding='utf-8')
+        print(f'Published {len(listings["personal"])} Personal and {len(listings["studio"])} Studio gallery listings.')
     return 0
 
 
