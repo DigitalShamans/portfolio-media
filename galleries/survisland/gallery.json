@@ -333,7 +333,7 @@
     },
     "services": {
       "source": "manual",
-      "modifiedAt": "2026-12-07T04:15:42.4420418+00:00"
+      "modifiedAt": "2026-12-07T05:03:35.6835651+00:00"
     },
     "contributors": {
       "source": "manual",
@@ -383,7 +383,8 @@
   ],
   "services": [
     "Concept Art",
-    "Concept Design"
+    "Concept Design",
+    "3D Asset Creation"
   ],
   "contributors": [
     {
