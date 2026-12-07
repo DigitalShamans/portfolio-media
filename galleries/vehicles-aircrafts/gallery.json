@@ -153,9 +153,8 @@
       "modifiedAt": "2026-12-02T15:10:32Z"
     },
     "themes": {
-      "source": "visual",
-      "modifiedAt": "2026-12-02T15:10:32Z",
-      "reference": "/galleries/vehicles-aircrafts/"
+      "source": "manual",
+      "modifiedAt": "2026-12-07T04:15:51.0468505+00:00"
     },
     "artStyle": {
       "source": "visual",
@@ -163,20 +162,85 @@
       "reference": "/galleries/vehicles-aircrafts/"
     },
     "tags": {
-      "source": "visual",
-      "modifiedAt": "2026-12-02T15:10:32Z",
-      "reference": "/galleries/vehicles-aircrafts/"
+      "source": "manual",
+      "modifiedAt": "2026-12-07T04:15:51.0468505+00:00"
+    },
+    "platforms": {
+      "source": "manual",
+      "modifiedAt": "2026-12-07T04:15:51.0468505+00:00"
+    },
+    "developer": {
+      "source": "manual",
+      "modifiedAt": "2026-12-07T04:15:51.0468505+00:00"
+    },
+    "client": {
+      "source": "manual",
+      "modifiedAt": "2026-12-07T04:15:51.0468505+00:00"
+    },
+    "engine": {
+      "source": "manual",
+      "modifiedAt": "2026-12-07T04:15:51.0468505+00:00"
+    },
+    "genre": {
+      "source": "manual",
+      "modifiedAt": "2026-12-07T04:15:51.0468505+00:00"
+    },
+    "productionPeriod": {
+      "source": "manual",
+      "modifiedAt": "2026-12-07T04:15:51.0468505+00:00"
+    },
+    "services": {
+      "source": "manual",
+      "modifiedAt": "2026-12-07T04:15:51.0468505+00:00"
+    },
+    "contributors": {
+      "source": "manual",
+      "modifiedAt": "2026-12-07T04:15:51.0468505+00:00"
     }
   },
   "description": "Aircraft models and interiors for Take Off and Phantom: Covert Ops, including the Cessna 206 and 340, Boeing 747-800, and Chinook interior. The gallery includes four interactive 3D models.",
   "themes": [
-    "Aviation",
-    "Transport"
+    "Aviation"
   ],
   "artStyle": "Realistic",
   "tags": [
-    "Cockpits",
-    "Instrument Panels",
-    "Passenger Cabins"
+    "Vehicles",
+    "Airplanes",
+    "Aircrafts",
+    "Cabin",
+    "Cockpit",
+    "Chinook",
+    "Boeing 747-800",
+    "JumpbJet",
+    "Cessna 340",
+    "Cerssna 206"
+  ],
+  "platformEvidence": {
+    "roles": {}
+  },
+  "platforms": [
+    "iOS",
+    "Oculus VR",
+    "Android"
+  ],
+  "developer": "JujuBee Games",
+  "client": "JujuBee Games",
+  "engine": [
+    "Unity",
+    "Unreal Engine 4"
+  ],
+  "genre": [
+    "VR Arcade Snowboarding Simulation"
+  ],
+  "productionPeriod": "2015-2019",
+  "services": [
+    "3D Asset Creation",
+    "Hero Assets Creation"
+  ],
+  "contributors": [
+    {
+      "name": "Artur Perzyna",
+      "role": "3D Vehicle Artist"
+    }
   ]
 }
