@@ -46,6 +46,7 @@ def manifest_items(document):
 def gallery_versions(tracked, webps, releases):
     delivery = json.loads((ROOT / '_data/gallery_delivery.json').read_text(encoding='utf-8'))
     local_galleries = delivery.get('local_galleries', {})
+    original_sources = delivery.get('gallery_original_sources', {})
     site_previews = delivery.get('public_mode') == 'site-previews'
     site_original_galleries = set(delivery.get('site_original_galleries', []))
     public_originals_origin = delivery.get('public_originals_origin')
@@ -82,9 +83,7 @@ def gallery_versions(tracked, webps, releases):
             files['presentation'] = {'title': document['title'], 'description': document.get('description') or ''}
         folder = path.parent.name
         source_directory = local_galleries.get(folder)
-        replacements = releases.get(folder, {})
-        revision = (public_originals_revision if public_originals_origin else
-                    delivery.get('gallery_revisions', {}).get(folder, delivery['revision']))
+        sources = original_sources.get(folder, {})
         local_assets = {}
         if source_directory:
             for asset, digest in tracked_versions(source_directory):
@@ -109,13 +108,17 @@ def gallery_versions(tracked, webps, releases):
                     original = path.parent / '4k' / name
                     images[name]['original'] = asset_url(original, tracked[original])
                 elif public_originals_origin or not site_previews:
+                    original_folder = sources.get(name, folder)
+                    replacements = releases.get(original_folder, {})
+                    revision = (public_originals_revision if public_originals_origin else
+                                delivery.get('gallery_revisions', {}).get(original_folder, delivery['revision']))
                     name_url = quote(name, safe="~!*'()")
                     if not delivery['revision'] and not public_originals_origin:
                         original = asset_url(path.parent / name, tracked[path.parent / name])
                     elif name in replacements:
-                        original = f'{original_origin}/public-replacements/{folder}/{replacements[name]}/{name_url}'
+                        original = f'{original_origin}/public-replacements/{original_folder}/{replacements[name]}/{name_url}'
                     else:
-                        original = f'{original_origin}/public-media/{revision}/{folder}/{name_url}'
+                        original = f'{original_origin}/public-media/{revision}/{original_folder}/{name_url}'
                     images[name]['original'] = original
                 avif = preview.with_suffix('.avif')
                 if avif in tracked:
