@@ -135,6 +135,46 @@
       "source": "visual",
       "modifiedAt": "2026-12-02T15:10:32Z",
       "reference": "/galleries/firearms/"
+    },
+    "platforms": {
+      "source": "manual",
+      "modifiedAt": "2026-12-07T04:14:59.6178911+00:00"
+    },
+    "developer": {
+      "source": "manual",
+      "modifiedAt": "2026-12-07T04:14:59.6178911+00:00"
+    },
+    "client": {
+      "source": "manual",
+      "modifiedAt": "2026-12-07T04:14:59.6178911+00:00"
+    },
+    "artStyle": {
+      "source": "manual",
+      "modifiedAt": "2026-12-07T04:14:59.6178911+00:00"
+    },
+    "engine": {
+      "source": "manual",
+      "modifiedAt": "2026-12-07T04:14:59.6178911+00:00"
+    },
+    "genre": {
+      "source": "manual",
+      "modifiedAt": "2026-12-07T04:14:59.6178911+00:00"
+    },
+    "productionPeriod": {
+      "source": "manual",
+      "modifiedAt": "2026-12-07T04:14:59.6178911+00:00"
+    },
+    "services": {
+      "source": "manual",
+      "modifiedAt": "2026-12-07T04:14:59.6178911+00:00"
+    },
+    "contributors": {
+      "source": "manual",
+      "modifiedAt": "2026-12-07T04:14:59.6178911+00:00"
+    },
+    "responsibilities": {
+      "source": "manual",
+      "modifiedAt": "2026-12-07T04:14:59.6178911+00:00"
     }
   },
   "description": "Firearm and weapon prop models, with a Phantom: Covert Ops shooting challenge video.",
@@ -146,5 +186,39 @@
     "Rifles",
     "Scopes",
     "Prop Models"
+  ],
+  "platformEvidence": {
+    "roles": {}
+  },
+  "platforms": [
+    "PC",
+    "PC VR",
+    "Oculus VR"
+  ],
+  "developer": "nDreams, CI Games",
+  "client": "nDreams, CI Games",
+  "artStyle": "Realistic",
+  "engine": [
+    "Unreal Engine 4",
+    "CryEngine 3"
+  ],
+  "genre": [
+    "FPP Stealth Shooter",
+    "TPP Stealth Shooter"
+  ],
+  "productionPeriod": "2019",
+  "services": [
+    "3D Asset Creation",
+    "Modelling",
+    "Texturing"
+  ],
+  "contributors": [
+    {
+      "name": "Artur Perzyna",
+      "role": "3D Artist"
+    }
+  ],
+  "responsibilities": [
+    "Creation of player weapons and accessories."
   ]
 }
