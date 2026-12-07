@@ -333,14 +333,24 @@
       "reference": "https://store.steampowered.com/app/839630/"
     },
     "services": {
-      "source": "record",
-      "modifiedAt": "2026-12-02T15:10:32Z",
-      "reference": "/galleries/survisland/"
+      "source": "manual",
+      "modifiedAt": "2026-12-07T05:03:40.2046844+00:00"
     },
     "contributors": {
-      "source": "record",
-      "modifiedAt": "2026-12-02T15:10:32Z",
-      "reference": "/galleries/survisland/"
+      "source": "manual",
+      "modifiedAt": "2026-12-07T05:03:40.2046844+00:00"
+    },
+    "artStyle": {
+      "source": "manual",
+      "modifiedAt": "2026-12-07T05:03:40.2046844+00:00"
+    },
+    "engine": {
+      "source": "manual",
+      "modifiedAt": "2026-12-07T05:03:40.2046844+00:00"
+    },
+    "productionPeriod": {
+      "source": "manual",
+      "modifiedAt": "2026-12-07T05:03:40.2046844+00:00"
     }
   },
   "description": "Sketches made for Survisland video game by: \nShelly Menville ( https://www.artstation.com/corbaac )\nRicardo Caria (https://www.artstation.com/ellemnian)\n\nPresented: modular traps made for in-game crafitng system.\n\nUnder development survival simulator, available on STEAM:\nhttps://store.steampowered.com/app/839630/Survisland/",
@@ -368,14 +378,21 @@
     }
   ],
   "services": [
-    "Concept Art"
+    "Concept Art",
+    "3D Asset Creation"
   ],
   "contributors": [
     {
-      "name": "Shelly Menville"
+      "name": "Shelly Menville",
+      "role": "Concept Artist"
     },
     {
-      "name": "Ricardo Caria"
+      "name": "Ricardo Caria",
+      "role": "Concept Artist"
+    },
+    {
+      "name": "Artur Perzyna",
+      "role": "Art Director"
     }
   ],
   "platformEvidence": {
@@ -389,5 +406,13 @@
       "modifiedAt": "2026-12-02T15:10:32Z",
       "reference": "https://store.steampowered.com/app/839630/"
     }
-  }
+  },
+  "artStyle": [
+    "Realistic",
+    "Hand Painted"
+  ],
+  "engine": [
+    "Unity"
+  ],
+  "productionPeriod": "2020-2021"
 }
