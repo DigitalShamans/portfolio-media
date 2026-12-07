@@ -136,9 +136,8 @@
       "reference": "https://ndreams.com/games/phantom-covert-ops/"
     },
     "genre": {
-      "source": "record",
-      "modifiedAt": "2026-12-02T15:10:32Z",
-      "reference": "https://ndreams.com/games/phantom-covert-ops/"
+      "source": "manual",
+      "modifiedAt": "2026-12-07T04:15:04.3024440+00:00"
     },
     "externalLinks": {
       "source": "record",
@@ -146,9 +145,24 @@
       "reference": "https://ndreams.com/games/phantom-covert-ops/"
     },
     "services": {
-      "source": "record",
-      "modifiedAt": "2026-12-02T15:10:32Z",
-      "reference": "/galleries/phantom-covert-ops/"
+      "source": "manual",
+      "modifiedAt": "2026-12-07T04:15:04.3024440+00:00"
+    },
+    "client": {
+      "source": "manual",
+      "modifiedAt": "2026-12-07T04:15:04.3024440+00:00"
+    },
+    "engine": {
+      "source": "manual",
+      "modifiedAt": "2026-12-07T04:15:04.3024440+00:00"
+    },
+    "productionPeriod": {
+      "source": "manual",
+      "modifiedAt": "2026-12-07T04:15:04.3024440+00:00"
+    },
+    "responsibilities": {
+      "source": "manual",
+      "modifiedAt": "2026-12-07T04:15:04.3024440+00:00"
     }
   },
   "description": "Environment art, props, and visual effects for Phantom: Covert Ops, with the project video.",
@@ -169,7 +183,7 @@
     "Oculus Rift"
   ],
   "genre": [
-    "Stealth Action"
+    "FPP Stealth Shooter"
   ],
   "externalLinks": [
     {
@@ -180,7 +194,7 @@
   "services": [
     "Environment Art",
     "Prop Art",
-    "Visual Effects"
+    "Game Art Development"
   ],
   "platformEvidence": {
     "roles": {
@@ -196,5 +210,14 @@
       "modifiedAt": "2026-12-02T15:10:32Z",
       "reference": "https://ndreams.com/games/phantom-covert-ops/"
     }
-  }
+  },
+  "client": "nDreams",
+  "engine": [
+    "Unreal Engine 4"
+  ],
+  "productionPeriod": "2019",
+  "responsibilities": [
+    "Environment creation and 3d assets creation. Including VR playtesting",
+    "profiling and creation of technical environmental meshes."
+  ]
 }
