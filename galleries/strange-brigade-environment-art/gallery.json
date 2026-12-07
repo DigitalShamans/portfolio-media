@@ -213,9 +213,8 @@
       "modifiedAt": "2026-12-02T15:10:32Z"
     },
     "themes": {
-      "source": "visual",
-      "modifiedAt": "2026-12-02T15:10:32Z",
-      "reference": "/galleries/strange-brigade-environment-art/"
+      "source": "manual",
+      "modifiedAt": "2026-12-07T04:15:38.4784894+00:00"
     },
     "artStyle": {
       "source": "visual",
@@ -223,24 +222,20 @@
       "reference": "/galleries/strange-brigade-environment-art/"
     },
     "tags": {
-      "source": "visual",
-      "modifiedAt": "2026-12-02T15:10:32Z",
-      "reference": "/galleries/strange-brigade-environment-art/"
+      "source": "manual",
+      "modifiedAt": "2026-12-07T04:15:38.4784894+00:00"
     },
     "developer": {
-      "source": "record",
-      "modifiedAt": "2026-12-02T15:10:32Z",
-      "reference": "https://shop.rebellion.com/products/strange-brigade"
+      "source": "manual",
+      "modifiedAt": "2026-12-07T04:15:38.4784894+00:00"
     },
     "genre": {
-      "source": "record",
-      "modifiedAt": "2026-12-02T15:10:32Z",
-      "reference": "https://shop.rebellion.com/products/strange-brigade"
+      "source": "manual",
+      "modifiedAt": "2026-12-07T04:15:38.4784894+00:00"
     },
     "externalLinks": {
-      "source": "record",
-      "modifiedAt": "2026-12-02T15:10:32Z",
-      "reference": "https://shop.rebellion.com/products/strange-brigade"
+      "source": "manual",
+      "modifiedAt": "2026-12-07T04:15:38.4784894+00:00"
     },
     "engine": {
       "source": "record",
@@ -253,31 +248,45 @@
       "reference": "/artur/#career"
     },
     "services": {
-      "source": "record",
-      "modifiedAt": "2026-12-02T15:10:32Z",
-      "reference": "/galleries/strange-brigade-environment-art/"
+      "source": "manual",
+      "modifiedAt": "2026-12-07T04:15:38.4784894+00:00"
+    },
+    "client": {
+      "source": "manual",
+      "modifiedAt": "2026-12-07T04:15:38.4784894+00:00"
+    },
+    "productionPeriod": {
+      "source": "manual",
+      "modifiedAt": "2026-12-07T04:15:38.4784894+00:00"
     }
   },
   "description": "From a blockout to the production quality. Terrain, Set-dressing, Textures, Assets management and creation, Material Creation, Lighting, VFX placement, Technical Meshes, Profiling and Optimising, BugFixing",
   "themes": [
-    "Ancient Egypt",
+    "Ancient Mesopotamia",
     "Archaeology",
-    "Architecture"
+    "Architecture",
+    "Adventure"
   ],
   "artStyle": "Realistic",
   "tags": [
-    "Ruins",
+    "Catacombs",
     "Caverns",
-    "Stone Interiors"
+    "Indiana Jones",
+    "Mesopotamia",
+    "Ancient",
+    "Outdoor"
   ],
-  "developer": "Rebellion",
+  "developer": "Rebellion Developments",
   "genre": [
-    "Third-Person Action",
-    "Adventure"
+    "Third-Person Action Adventure"
   ],
   "externalLinks": [
     {
       "label": "Strange Brigade at Rebellion",
+      "url": "https://shop.rebellion.com/products/strange-brigade"
+    },
+    {
+      "label": "Strange Brigade",
       "url": "https://shop.rebellion.com/products/strange-brigade"
     }
   ],
@@ -290,7 +299,9 @@
     "Xbox"
   ],
   "services": [
-    "Environment Art"
+    "Environment Art",
+    "3D Asset Creation",
+    "Game Art Development"
   ],
   "platformEvidence": {
     "roles": {
@@ -309,5 +320,7 @@
       "modifiedAt": "2026-12-02T15:10:32Z",
       "reference": "/artur/#career"
     }
-  }
+  },
+  "client": "Rebellion Developments",
+  "productionPeriod": "2016-2017"
 }
