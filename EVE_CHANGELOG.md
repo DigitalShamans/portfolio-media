@@ -4,6 +4,7 @@ Generated from `_data/eve_knowledge_versions.json`. Do not edit directly.
 
 ## Gallery Commentary
 
+- **v0.02 — 2026-12-07:** Carry Survisland commentary into the separate Personal gallery.
 - **v0.01 — 2026-12-06:** Establish the versioning baseline for existing gallery and artwork commentary.
 
 ## Studio Page Commentary

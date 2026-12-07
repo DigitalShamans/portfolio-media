@@ -802,6 +802,17 @@
       ]
     }
   },
+    "survisland-concept-art-personal": {
+      "personal": {
+        "note": "I worked as a 3D artist on Survisland. These concept sketches are by Shelly Menville and Ricardo Caria.",
+        "questions": [
+          {
+            "question": "What are the sketches showing?",
+            "answer": "They explore traps made from modular pieces for Survisland’s crafting system."
+          }
+        ]
+      }
+    },
   "survisland": {
     "studio": {
       "note": "These are concept sketches for modular traps in Survisland’s crafting system.",
