@@ -276,7 +276,7 @@
   "developer": "GexagonVR",
   "platforms": [
     "PC VR",
-    "Meta Quest 3"
+    "Meta Quest 3 VR"
   ],
   "genre": [
     "Action",
@@ -299,7 +299,7 @@
       "PC VR": [
         "release"
       ],
-      "Meta Quest 3": [
+      "Meta Quest 3 VR": [
         "work"
       ]
     },

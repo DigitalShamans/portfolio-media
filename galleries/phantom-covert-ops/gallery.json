@@ -179,7 +179,7 @@
   ],
   "developer": "nDreams",
   "platforms": [
-    "Oculus Quest",
+    "Oculus Quest VR",
     "Oculus Rift"
   ],
   "genre": [
@@ -198,7 +198,7 @@
   ],
   "platformEvidence": {
     "roles": {
-      "Oculus Quest": [
+      "Oculus Quest VR": [
         "release"
       ],
       "Oculus Rift": [
