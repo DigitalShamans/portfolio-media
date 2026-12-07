@@ -190,6 +190,42 @@
       "source": "record",
       "modifiedAt": "2026-12-02T15:10:32Z",
       "reference": "/galleries/vegetation/"
+    },
+    "platforms": {
+      "source": "manual",
+      "modifiedAt": "2026-12-07T04:15:46.5018593+00:00"
+    },
+    "developer": {
+      "source": "manual",
+      "modifiedAt": "2026-12-07T04:15:46.5018593+00:00"
+    },
+    "client": {
+      "source": "manual",
+      "modifiedAt": "2026-12-07T04:15:46.5018593+00:00"
+    },
+    "artStyle": {
+      "source": "manual",
+      "modifiedAt": "2026-12-07T04:15:46.5018593+00:00"
+    },
+    "genre": {
+      "source": "manual",
+      "modifiedAt": "2026-12-07T04:15:46.5018593+00:00"
+    },
+    "productionPeriod": {
+      "source": "manual",
+      "modifiedAt": "2026-12-07T04:15:46.5018593+00:00"
+    },
+    "services": {
+      "source": "manual",
+      "modifiedAt": "2026-12-07T04:15:46.5018593+00:00"
+    },
+    "engine": {
+      "source": "manual",
+      "modifiedAt": "2026-12-07T04:15:46.5018593+00:00"
+    },
+    "contributors": {
+      "source": "manual",
+      "modifiedAt": "2026-12-07T04:15:46.5018593+00:00"
     }
   },
   "description": "Selection of vegetation made for various games, using Speed Tree and Plant Factory.",
@@ -205,5 +241,39 @@
   "software": [
     "SpeedTree",
     "PlantFactory"
+  ],
+  "platformEvidence": {
+    "roles": {}
+  },
+  "platforms": [
+    "PC",
+    "Oculus Rift",
+    "Oculus VR"
+  ],
+  "developer": "nDreams, Super Trampers, Rebellion Developments",
+  "client": "nDreams, Super Trampers, Rebellion Developments",
+  "artStyle": [
+    "Realistic"
+  ],
+  "genre": [
+    "TPP Stealth Shooter",
+    "Sandbox Survival",
+    "FPP Stealth Shooter"
+  ],
+  "productionPeriod": "2015-2022",
+  "services": [
+    "3D Asset Creation",
+    "Vegetation Creation"
+  ],
+  "engine": [
+    "Asura",
+    "Unity",
+    "Unreal Engine 4"
+  ],
+  "contributors": [
+    {
+      "name": "Artur Perzyna",
+      "role": "3D Environment Artist"
+    }
   ]
 }
