@@ -1,13 +1,14 @@
 # EVE knowledge versioning
 
-Studio and Personal page commentary have separate authoring files and versions.
-Gallery commentary and personality remain shared between both portfolios. Versions are monotonically increasing
+Studio and Personal each have their own page and gallery commentary files and versions.
+Both portfolios use the shared personality and tooltip file. Versions are monotonically increasing
 two-digit minor revisions (0.01, 0.02, …, 0.99, 1.00). They do not version
 JavaScript behavior, flight paths, metadata, or the generated search index.
 
 | Component | Source |
 |---|---|
-| galleryCommentary | `_data/gallery_commentary.json` |
+| galleryCommentaryStudio | `_data/gallery_commentary_studio.json` |
+| galleryCommentaryPersonal | `_data/gallery_commentary_personal.json` |
 | pageCommentaryStudio | `_data/page_commentary_studio.json` |
 | pageCommentaryPersonal | `_data/page_commentary_personal.json` |
 | personality | `_data/eve_personality.json` |
@@ -31,9 +32,13 @@ Use `--base <commit>` before `record` to select an explicit baseline.
 PR checks protect the base branch history. Publication protects the last live
 revision on push and dispatch, using the source commit reported by the site.
 Each published history entry must have a recoverable source snapshot. Content
-checks reject broken Page Commentary choice destinations, including in the Jobs
-conversation. Normal artwork and gallery metadata changes need no commentary
-bump. Search cache hashes remain separate.
+checks reject broken dialogue choice destinations. Artwork choices can refer to
+their parent gallery's turns. Normal artwork and gallery metadata changes need
+no commentary bump. Search cache hashes remain separate.
+
+Studio and Personal Gallery Commentary each began at v0.01. The old shared
+`galleryCommentary` revisions remain in the changelog and registry as archived
+history. Its final source snapshot is available in Git.
 
 EVE Diagnostics > Knowledge Versions shows the latest revision of each component
 in the page build. Its links open the full source histories and changelog.

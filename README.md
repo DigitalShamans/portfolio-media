@@ -25,13 +25,17 @@ Adding new originals or replacing image bytes uses the media publication workflo
 
 ## Edit Behind the Work
 
-Edit `_data/gallery_commentary.json` by gallery folder. The `studio` and `personal` entries each contain a project note and its questions and answers. Add an entry under `artworks` for an image or comparison with its own commentary.
+Edit [`gallery_commentary_studio.json`](_data/gallery_commentary_studio.json) for Digital Shamans or [`gallery_commentary_personal.json`](_data/gallery_commentary_personal.json) for Artur's portfolio. Find the entry by gallery folder. Its `context` contains the gallery note and questions or dialogue. An `artworks` entry has its own `label` and `context`. Optional `aliases` help EVE find the gallery in **Show me**.
+
+EVE uses the active portfolio's commentary and effective gallery metadata. Personal uses the AP overrides and Studio uses the DS overrides, with shared gallery values wherever a field has no override. Both use the published artwork catalogue for artwork facts linked by UUID.
 
 For a branching studio conversation, add a `dialogue` object with a `start` turn and named reply turns. Each turn can have a `reply` and a list of `choices` with a `label` and `to` turn name. The opening uses the note text by default. Artwork conversations can reuse gallery turns and supply their own `start`. A choice can lead back to any existing turn.
 
 Use the artwork’s `artworkId` from `gallery.json` when available. Use `image` with the original filename for artwork awaiting an ID. Replace the filename anchor with the assigned ID so the note follows the artwork through later renames and reordering.
 
-Edit `_data/page_commentary_studio.json` for Studio Home, About Us and the future Jobs page, or `_data/page_commentary_personal.json` for Personal Home and Resume. Both use the same dialogue schema and renderer; record revisions independently as described in [EVE knowledge versioning](.github/EVE-KNOWLEDGE.md). For a new on-site Jobs listing, set `commentary: jobs` in its front matter. Include `page-commentary.html` with `part='head'` in the head and include it again before the closing body tag. The shared copyright footer includes the restore button.
+Edit `_data/page_commentary_studio.json` for Studio Home, About Us and the future Jobs page, or `_data/page_commentary_personal.json` for Personal Home and Resume. Both use the same dialogue schema and renderer. Record revisions for each changed page or gallery commentary file independently. [EVE knowledge versioning](.github/EVE-KNOWLEDGE.md)
+
+For a new on-site Jobs listing, set `commentary: jobs` in its front matter. Include `page-commentary.html` with `part='head'` in the head and include it again before the closing body tag. The shared copyright footer includes the restore button.
 
 ## Publish gallery image updates
 

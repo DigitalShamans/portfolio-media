@@ -1,18 +1,20 @@
 {
   "schemaVersion": 1,
   "components": {
-    "galleryCommentary": [
+    "galleryCommentaryStudio": [
       {
         "version": "0.01",
-        "date": "2026-12-06",
-        "blob": "4ae8a7fba751456b1f01cbde95ad980d08cc9387",
-        "summary": "Establish the versioning baseline for existing gallery and artwork commentary."
-      },
-      {
-        "version": "0.02",
         "date": "2026-12-07",
-        "blob": "65bbc378ad9d58e8f9170c00b6086fe989a04625",
-        "summary": "Carry Survisland commentary into the separate Personal gallery."
+        "blob": "356d5a413a22baa7f7bbcd4ee0129c9e316776f9",
+        "summary": "Establish the independent Studio baseline with the existing gallery and artwork commentary."
+      }
+    ],
+    "galleryCommentaryPersonal": [
+      {
+        "version": "0.01",
+        "date": "2026-12-07",
+        "blob": "fb069fae76e771a1ba6987973d5bf4dbfaeebf30",
+        "summary": "Establish the independent Personal baseline with the existing gallery and artwork commentary."
       }
     ],
     "pageCommentaryStudio": [
@@ -37,6 +39,20 @@
         "date": "2026-12-06",
         "blob": "63e813b683564850dde6e66f76c3e234f0cf3b2f",
         "summary": "Extract the existing rotating greetings and collapsed invitation without changing their wording or rotation."
+      }
+    ],
+    "galleryCommentary": [
+      {
+        "version": "0.01",
+        "date": "2026-12-06",
+        "blob": "4ae8a7fba751456b1f01cbde95ad980d08cc9387",
+        "summary": "Establish the versioning baseline for existing gallery and artwork commentary."
+      },
+      {
+        "version": "0.02",
+        "date": "2026-12-07",
+        "blob": "65bbc378ad9d58e8f9170c00b6086fe989a04625",
+        "summary": "Carry Survisland commentary into the separate Personal gallery."
       }
     ]
   }

@@ -263,7 +263,8 @@ def portfolio_metadata_versions(galleries):
     """Version each public payload from the content that determines it."""
     topics = hashlib.sha256()
     sources = (
-        ROOT / '_data' / 'gallery_commentary.json',
+        ROOT / '_data' / 'gallery_commentary_studio.json',
+        ROOT / '_data' / 'gallery_commentary_personal.json',
         ROOT / '_data' / 'page_commentary_studio.json',
         ROOT / '_data' / 'page_commentary_personal.json',
         ROOT / 'assets' / 'gallery-commentary-topics.liquid',

@@ -95,7 +95,7 @@ RZ Start uses the same artwork schema in `protected/artworks.json` in the privat
 
 **Show me** builds a local search index from the published `artworks.json`, the effective gallery manifests and `/assets/gallery-commentary-topics.json`. EVE loads these from the portfolio site, shares pending requests and reuses the completed index in memory on the current page. Public metadata URLs carry content revisions for browser caching.
 
-The topic file combines gallery presentation data with authored commentary. [Studio Page Commentary](../_data/page_commentary_studio.json) · [Personal Page Commentary](../_data/page_commentary_personal.json) · [Gallery Commentary](../_data/gallery_commentary.json)
+The topic file combines gallery presentation data with each portfolio's authored commentary. Search uses the active portfolio's commentary and effective gallery manifest. [Studio Page Commentary](../_data/page_commentary_studio.json) · [Personal Page Commentary](../_data/page_commentary_personal.json) · [Studio Gallery Commentary](../_data/gallery_commentary_studio.json) · [Personal Gallery Commentary](../_data/gallery_commentary_personal.json)
 
 Search requires the meaningful conditions to be supported by the same artwork or gallery result. Familiar request wording is ignored. EVE can recognise supported phrases and retry with limited spelling corrections. A corrected search still has to satisfy the same conditions. A named exclusion such as an engine or theme needs a documented value in the field where that condition is recorded. Queries with ambiguous exclusions stay on the current page and ask for clearer wording. If no result qualifies, EVE can open an eligible fallback gallery.
 

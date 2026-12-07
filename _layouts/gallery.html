@@ -19,7 +19,8 @@
   {% assign gallery_title = gallery_metadata.title %}
   {% assign gallery_description = gallery_metadata.description %}
 {% endif %}
-{% assign commentary = site.data.gallery_commentary[gallery_folder] %}
+{% assign commentary_source = 'gallery_commentary_' | append: commentary_voice %}
+{% assign commentary = site.data[commentary_source][gallery_folder] %}
 {% assign recent_gallery = site.data.portfolio.recent | where: 'folder', gallery_folder | first %}
 {% assign local_gallery_source = site.data.gallery_delivery.local_galleries[gallery_folder] %}
 {% assign public_mode = site.data.gallery_delivery.public_mode %}
@@ -42,7 +43,7 @@
   {% include site-favicon.html %}
   <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}?v=15">
   <link rel="stylesheet" href="../gallery.css?v=59">
-  {% if commentary[commentary_voice] or gallery_metadata %}<link rel="stylesheet" href="{{ '/assets/gallery-commentary.css' | relative_url }}?v=35">{% endif %}
+  {% if commentary or gallery_metadata %}<link rel="stylesheet" href="{{ '/assets/gallery-commentary.css' | relative_url }}?v=35">{% endif %}
   {% if gallery_page.gallery_stylesheet %}<link rel="stylesheet" href="{{ gallery_page.gallery_stylesheet | relative_url }}?v=2">{% endif %}
   <link rel="stylesheet" href="{{ '/galleries/gallery-captions.css' | relative_url }}?v=1">
   <link rel="expect" href="#gallery-edge-ready" blocking="render">
@@ -129,13 +130,13 @@
     </div>
     <footer class="site-footer"{% if recent_gallery %} id="portfolio-gallery-ready"{% endif %}>
       <a class="back" href="{{ portfolio_url | relative_url }}#recent-work">Back to portfolio</a>
-      {% if commentary[commentary_voice] or gallery_metadata %}{% include gallery-commentary.html restore=true %}{% endif %}
+      {% if commentary or gallery_metadata %}{% include gallery-commentary.html restore=true %}{% endif %}
     </footer>
   </main>
 
   {% include gallery-back-to-top.html %}
   {% include gallery-viewer.html %}
-  {% if commentary[commentary_voice] or gallery_metadata %}{% include gallery-commentary.html data=commentary voice=commentary_voice gallery_title=gallery_title gallery_description=gallery_description %}{% endif %}
+  {% if commentary or gallery_metadata %}{% include gallery-commentary.html data=commentary voice=commentary_voice gallery_title=gallery_title gallery_description=gallery_description %}{% endif %}
   <span id="eve-gallery-shell-ready" hidden></span>
 
   <script src="{{ '/assets/gallery-resolution.js' | relative_url }}?v=11"></script>
@@ -143,10 +144,10 @@
   {% include portfolio-filters.html %}
   {% if gallery_page.gallery_embeds %}<script src="../gallery-embeds.js?v=5"></script>{% endif %}
   <script src="../gallery-viewer.js?v={{ gallery_viewer_version | escape }}"></script>
-  <script src="{{ '/assets/portfolio-metadata.js' | relative_url }}?v=10" defer></script>
+  <script src="{{ '/assets/portfolio-metadata.js' | relative_url }}?v=11" defer></script>
   <script src="{{ '/galleries/gallery-captions.js' | relative_url }}?v=4" defer></script>
-  {% if commentary[commentary_voice] or gallery_metadata %}
-    <script src="{{ '/assets/gallery-commentary.js' | relative_url }}?v=73" defer></script>
+  {% if commentary or gallery_metadata %}
+    <script src="{{ '/assets/gallery-commentary.js' | relative_url }}?v=74" defer></script>
   {% endif %}
   <script src="{{ '/assets/page-scroll-motion.js' | relative_url }}?v=10" defer></script>
   {% include gallery-metadata-inspector-bootstrap.html %}

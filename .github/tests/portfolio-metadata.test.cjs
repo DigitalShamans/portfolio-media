@@ -205,7 +205,8 @@ test('ordinary production tool and work platform searches find published work in
   const { GalleryData, PortfolioMetadata } = initialize(async () => response(rawTopics));
   const findTopic = initializeSearch();
   const catalogue = JSON.parse(source('artworks.json')).artworks;
-  const commentary = JSON.parse(source('_data/gallery_commentary.json'));
+  const commentary = Object.fromEntries(['studio', 'personal'].map(voice =>
+    [voice, JSON.parse(source(`_data/gallery_commentary_${voice}.json`))]));
   const galleries = readdirSync(join(root, 'galleries'), { withFileTypes: true });
   const documents = new Map();
   for (const [voice, prefix] of [['studio', ''], ['personal', '/artur']]) {
@@ -224,11 +225,11 @@ test('ordinary production tool and work platform searches find published work in
       if (!documents.has(key)) documents.set(key, GalleryData.parseDocument(source(manifestPath)));
       const document = documents.get(key);
       const { title, description } = document.metadata;
-      const authored = commentary[key];
-      const artworks = (authored?.artworks ?? []).filter(artwork => artwork[voice]?.note)
-        .map(artwork => ({ reference: artwork.artworkId ?? artwork.image, title: artwork.label, context: artwork[voice] }));
+      const authored = commentary[voice][key];
+      const artworks = (authored?.artworks ?? [])
+        .map(artwork => ({ reference: artwork.artworkId ?? artwork.image, title: artwork.label, context: artwork.context }));
       rawTopics[voice].push({ key, title, description, url, aliases: authored?.aliases, manifest: manifestPath,
-        context: authored?.[voice] ?? { note: description || title }, artworks });
+        context: authored?.context ?? { note: description || title }, artworks });
     }
   }
   for (const [voice, prefix] of [['studio', ''], ['personal', '/artur']]) {
@@ -263,7 +264,7 @@ test('ordinary production tool and work platform searches find published work in
     assert.equal(standalone?.entry.url, `${prefix}/galleries/hb-egypt/`, voice);
     assert.match(standalone.context.note, /Platforms: Meta Quest 3.*standalone VR headset/s);
     assert.doesNotMatch(standalone.context.note, /Platforms: PC VR/);
-    assert.ok(standalone.context.note.startsWith(commentary['hb-egypt'][voice].note));
+    assert.ok(standalone.context.note.startsWith(commentary[voice]['hb-egypt'].context.note));
     const unityQueries = ['Unity', 'Show me projects using Unity', 'Show me projects made in Unity',
       'Show me projects created in Unity', 'Show me work built in Unity', 'Show me games developed with Unity'];
     const unityDestinations = new Set();
@@ -534,21 +535,24 @@ test('GO opens a curated gallery for a miss and preserves searches with supporti
 });
 
 test('standalone VR requires affirmative gallery evidence for a recorded work platform', async () => {
+  const sourceUrl = '/assets/gallery-commentary-topics.json';
   const { GalleryData, PortfolioMetadata } = initialize(async () => response({
     studio: [{ ...topic, context: { note: 'We designed this arena for a standalone VR headset. We built and profiled it on PICO 4.' } },
       { ...topic, key: 'other-voice-only', url: '/galleries/other-voice-only/' }],
     personal: [topic],
   }));
-  const entries = await PortfolioMetadata.loadTopics('/assets/gallery-commentary-topics.json', 'personal');
-  assert.deepEqual(asObject(entries.map(entry => entry.url)), [topic.url]);
-  assert.equal(entries[0].context.note, topic.context.note);
+  const personal = await PortfolioMetadata.loadTopics(sourceUrl, 'personal');
+  const studio = await PortfolioMetadata.loadTopics(sourceUrl, 'studio');
+  assert.deepEqual(asObject(personal.map(entry => entry.url)), [topic.url]);
+  assert.equal(personal[0].context.note, topic.context.note);
   const findTopic = initializeSearch();
-  const match = (fields, entry = entries[0]) => {
+  const match = (fields, entry = studio[0]) => {
     const document = GalleryData.parseDocument(JSON.stringify({ ...album, platforms: ['PC VR'], ...fields }));
     return findTopic('Show me work for stand-alone virtual reality headsets',
       [PortfolioMetadata.addGalleryMetadata(entry, document, data.artworks)], () => false);
   };
   assert.match(match({ workPlatforms: ['PICO 4', 'PICO 5'] }).context.note, /Platforms: PICO 4\./);
+  assert.equal(match({ workPlatforms: ['PICO 4', 'PICO 5'] }, personal[0]), undefined);
   assert.equal(match({}), undefined);
   assert.equal(match({ workPlatforms: ['PC VR'] }), undefined);
   assert.equal(match({ workPlatforms: ['PICO 5'] }), undefined);
@@ -558,6 +562,38 @@ test('standalone VR requires affirmative gallery evidence for a recorded work pl
     authoredGalleryEvidence: ['We tested the PC VR release using PICO 4.'] }), undefined);
   assert.equal(match({ workPlatforms: ['PICO 4'] }, { ...topic,
     authoredGalleryEvidence: ['We did not develop it for a standalone VR headset. We tested on PICO 4.'] }), undefined);
+});
+
+test('EVE loads and searches the active gallery profile with a shared artwork UUID', async () => {
+  const topicsUrl = '/assets/gallery-commentary-topics.json?v=profiles';
+  const profiles = {
+    studio: { title: 'Studio example', url: '/galleries/example/', manifest: '/galleries/example/gallery-studio.json?v=ds',
+      description: 'Studio scope', context: { note: 'Studio scope' }, engine: 'Unity' },
+    personal: { title: 'Personal example', url: '/artur/galleries/example/', manifest: '/galleries/example/gallery-personal.json?v=ap',
+      description: 'Personal scope', context: { note: 'Personal scope' }, engine: 'Unreal Engine' },
+  };
+  const rawTopics = Object.fromEntries(Object.entries(profiles).map(([voice, profile]) => [voice, [{ ...topic, ...profile }]]));
+  const findTopic = initializeSearch();
+  for (const [voice, profile] of Object.entries(profiles)) {
+    const calls = [];
+    const { PortfolioMetadata } = initialize(async url => {
+      const path = url.slice(origin.length);
+      calls.push(path);
+      if (path === topicsUrl) return response(rawTopics);
+      assert.equal(path, profile.manifest);
+      return response({ ...album, title: profile.title, description: profile.description, engine: profile.engine });
+    });
+    const topics = await PortfolioMetadata.loadTopics(topicsUrl, voice);
+    const [entry] = await PortfolioMetadata.enrichTopics(topics, data.artworks);
+    const match = findTopic(`Work created with ${profile.engine}`, [entry], () => false);
+    assert.equal(match.entry.url, profile.url);
+    assert.match(match.context.note, new RegExp(`^${profile.context.note}.*Engine: ${profile.engine}`, 's'));
+    assert.equal(findTopic(`Work created with ${voice === 'studio' ? profiles.personal.engine : profiles.studio.engine}`,
+      [entry], () => false), undefined);
+    assert.equal(entry.artworks[0].reference, artworkId);
+    assert.equal(entry.artworks[0].title, data.artworks[artworkId].title);
+    assert.deepEqual(calls, [topicsUrl, profile.manifest]);
+  }
 });
 
 test('a gallery software field cannot establish how an individual artwork was made', () => {

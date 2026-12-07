@@ -30,7 +30,8 @@
   const restart = panel.querySelector('.gallery-commentary__restart');
   const dialogueEnabled = Boolean(restart);
   const data = JSON.parse(dock.dataset.commentary) ?? {};
-  const project = data[voice]?.note ? data[voice] : {
+  const context = data.context ?? data[voice];
+  const project = context?.note ? context : {
     label: dock.dataset.galleryTitle,
     note: dock.dataset.galleryDescription || dock.dataset.galleryTitle,
   };
@@ -57,8 +58,9 @@
   const notesByFilename = new Map();
   const localArtworks = [];
   for (const artwork of data.artworks ?? []) {
-    if (!artwork[voice]?.note) continue;
-    const text = { ...artwork[voice], label: artwork.label };
+    const artworkContext = artwork.context ?? artwork[voice];
+    if (!artworkContext?.note) continue;
+    const text = { ...artworkContext, label: artwork.label };
     if (artwork.artworkId) notesById.set(artwork.artworkId, text);
     else if (artwork.image) notesByFilename.set(artwork.image, text);
     const reference = artwork.artworkId ?? artwork.image;

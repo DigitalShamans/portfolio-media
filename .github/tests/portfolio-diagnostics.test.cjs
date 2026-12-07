@@ -348,7 +348,10 @@ test('knowledge versions are included in copied reports without an extra request
   const current = visit('https://example.test/?diagnostics=1', 42);
   current.load();
   const versions = current.window.PortfolioDiagnostics.report().pages.at(-1).knowledgeVersions;
-  for (const [key, history] of Object.entries(registry.components)) {
+  const { galleryCommentary, ...active } = registry.components;
+  assert.ok(galleryCommentary.length, 'the shared revisions remain in the archive');
+  assert.deepEqual(Object.keys(versions).sort(), Object.keys(active).sort());
+  for (const [key, history] of Object.entries(active)) {
     assert.equal(versions[key].version, history.at(-1).version);
     assert.equal(versions[key].blob, history.at(-1).blob);
   }

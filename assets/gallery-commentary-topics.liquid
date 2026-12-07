@@ -8,6 +8,8 @@ sitemap: false
 {%- for voice in voices -%}
   {{ voice | jsonify }}: [
   {%- assign separator = '' -%}
+  {%- assign commentary_source = 'gallery_commentary_' | append: voice -%}
+  {%- assign gallery_commentary = site.data[commentary_source] -%}
   {%- if voice == 'studio' -%}
     {%- assign page_commentary = site.data.page_commentary_studio -%}
   {%- else -%}
@@ -30,8 +32,8 @@ sitemap: false
       {%- assign key = gallery_page.url | remove_first: '/galleries/' | split: '/' | first -%}
       {%- assign portfolio_entry = site.data.portfolio.recent | where: 'folder', key | first -%}
       {%- if portfolio_entry.locked -%}{%- continue -%}{%- endif -%}
-      {%- assign commentary = site.data.gallery_commentary[key] -%}
-      {%- assign context = commentary[voice] -%}
+      {%- assign commentary = gallery_commentary[key] -%}
+      {%- assign context = commentary.context -%}
       {%- assign versions = site.data.gallery_asset_versions[key] -%}
       {%- assign presentation = versions.portfolioPresentation[voice] | default: versions.presentation -%}
       {%- if presentation -%}
@@ -76,11 +78,11 @@ sitemap: false
           {%- assign artwork_separator = '' -%}
           {%- for artwork in commentary.artworks -%}
             {%- assign reference = artwork.artworkId | default: artwork.image -%}
-            {%- if reference and artwork.label and artwork[voice].note -%}
+            {%- if reference and artwork.label and artwork.context.note -%}
               {{ artwork_separator }}{
                 "reference": {{ reference | jsonify }},
                 "title": {{ artwork.label | jsonify }},
-                "context": {{ artwork[voice] | jsonify }}
+                "context": {{ artwork.context | jsonify }}
               }
               {%- assign artwork_separator = ',' -%}
             {%- endif -%}
