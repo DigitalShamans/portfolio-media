@@ -324,14 +324,12 @@
       "reference": "/galleries/sniper-elite-4/"
     },
     "developer": {
-      "source": "record",
-      "modifiedAt": "2026-12-02T15:10:32Z",
-      "reference": "https://store.steampowered.com/app/312660/Sniper_Elite_4/"
+      "source": "manual",
+      "modifiedAt": "2026-12-07T04:15:30.3008312+00:00"
     },
     "genre": {
-      "source": "record",
-      "modifiedAt": "2026-12-02T15:10:32Z",
-      "reference": "https://store.steampowered.com/app/312660/Sniper_Elite_4/"
+      "source": "manual",
+      "modifiedAt": "2026-12-07T04:15:30.3008312+00:00"
     },
     "externalLinks": {
       "source": "record",
@@ -339,9 +337,8 @@
       "reference": "https://store.steampowered.com/app/312660/Sniper_Elite_4/"
     },
     "services": {
-      "source": "record",
-      "modifiedAt": "2026-12-02T15:10:32Z",
-      "reference": "/galleries/sniper-elite-4/"
+      "source": "manual",
+      "modifiedAt": "2026-12-07T04:15:30.3008312+00:00"
     },
     "engine": {
       "source": "record",
@@ -352,6 +349,14 @@
       "source": "record",
       "modifiedAt": "2026-12-02T15:10:32Z",
       "reference": "/artur/#career"
+    },
+    "client": {
+      "source": "manual",
+      "modifiedAt": "2026-12-07T04:15:30.3008312+00:00"
+    },
+    "productionPeriod": {
+      "source": "manual",
+      "modifiedAt": "2026-12-07T04:15:30.3008312+00:00"
     }
   },
   "description": "Environment art and a dockyard overview from Sniper Elite 4, set in wartime Italy.",
@@ -366,9 +371,9 @@
     "Industrial Buildings",
     "Night Lighting"
   ],
-  "developer": "Rebellion",
+  "developer": "Rebellion Developments",
   "genre": [
-    "Tactical Shooter"
+    "TPP Stealth Shooter"
   ],
   "externalLinks": [
     {
@@ -377,7 +382,8 @@
     }
   ],
   "services": [
-    "Environment Art"
+    "Environment Art",
+    "Game Art Development"
   ],
   "engine": [
     "Asura"
@@ -404,5 +410,7 @@
       "modifiedAt": "2026-12-02T15:10:32Z",
       "reference": "/artur/#career"
     }
-  }
+  },
+  "client": "Rebellion Developments",
+  "productionPeriod": "2015-2016"
 }
