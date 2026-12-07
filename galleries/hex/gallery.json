@@ -780,6 +780,38 @@
       "source": "visual",
       "modifiedAt": "2026-12-02T15:10:32Z",
       "reference": "/galleries/hex/"
+    },
+    "platforms": {
+      "source": "manual",
+      "modifiedAt": "2026-12-07T04:15:08.3488777+00:00"
+    },
+    "developer": {
+      "source": "manual",
+      "modifiedAt": "2026-12-07T04:15:08.3488777+00:00"
+    },
+    "client": {
+      "source": "manual",
+      "modifiedAt": "2026-12-07T04:15:08.3488777+00:00"
+    },
+    "engine": {
+      "source": "manual",
+      "modifiedAt": "2026-12-07T04:15:08.3488777+00:00"
+    },
+    "genre": {
+      "source": "manual",
+      "modifiedAt": "2026-12-07T04:15:08.3488777+00:00"
+    },
+    "productionPeriod": {
+      "source": "manual",
+      "modifiedAt": "2026-12-07T04:15:08.3488777+00:00"
+    },
+    "responsibilities": {
+      "source": "manual",
+      "modifiedAt": "2026-12-07T04:15:08.3488777+00:00"
+    },
+    "services": {
+      "source": "manual",
+      "modifiedAt": "2026-12-07T04:15:08.3488777+00:00"
     }
   },
   "description": "Environment props and foliage created for Cave Games.",
@@ -792,5 +824,29 @@
     "Creature Variants",
     "Foliage",
     "Inventory UI"
+  ],
+  "platformEvidence": {
+    "roles": {}
+  },
+  "platforms": [
+    "Nintendo Switch",
+    "Android"
+  ],
+  "developer": "Cave Games",
+  "client": "Cave Games",
+  "engine": [
+    "Unreal Engine"
+  ],
+  "genre": [
+    "Adventure"
+  ],
+  "productionPeriod": "2020-2021",
+  "responsibilities": [
+    "Concept Design and creation of 3D Characters and Assets."
+  ],
+  "services": [
+    "Concept Design",
+    "Character Art",
+    "3D Asset Creation"
   ]
 }
