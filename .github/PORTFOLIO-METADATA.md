@@ -6,25 +6,31 @@
 
 The document is a JSON object with `schemaVersion` (integer `1`), `galleryId` (a permanent UUID), `slug` (the current route identifier), `title` (display name) and `items` (the existing ordered list of artwork rows). The rows keep their existing `image`, `compare`, `additionalImages`, `artworkIds` and extension properties. Comparison artwork IDs follow member order. Move or rename a gallery by updating its slug while retaining its `galleryId`. Readers also accept the previous top-level array during the transition.
 
-| Field | Type and meaning |
-| --- | --- |
-| `title` | Required display name. |
-| `description` | Shared descriptive text used for gallery descriptions, introductions and search. Deliberate page-level overrides retain precedence in the places they control. |
-| `tags` | Specific and relevant subjects, objects or visual details. |
-| `developer`, `client` | Text. The studio that developed the project and the organisation that commissioned the work, respectively. |
-| `productionPeriod` | A date or range of dates for the work, expressed at the precision the evidence supports. A year is enough when finer detail is unknown. |
-| `responsibilities`, `services` | Human-readable term lists. Responsibilities hold deliberately entered individual contributions. Services describe the type of work shown when supported by records. |
-| `contributors` | List of objects with `name` and an optional `role`. Use verified credits. |
-| `themes` | Broad subject or setting terms. |
-| `artStyle` | Human-readable style, such as realistic or stylised. |
-| `platforms` | One list of documented platforms associated with the work shown or the project's release. |
-| `engine` | Human-readable engine names. Include the version when verified. |
-| `genre` | Human-readable project genre terms. |
-| `externalLinks` | List of objects with a `label` and an HTTP(S) `url`. |
+The table follows the display order in **Gallery Metadata** in DS Gallery Editor. JSON object keys can appear in any order.
+
+| Gallery Editor field | Manifest key | Use |
+| --- | --- | --- |
+| Title | `title` | Required display name. |
+| Developer | `developer` | Studio that developed the project. |
+| Client | `client` | Organisation that commissioned the work. |
+| Description | `description` | Gallery introduction and text used in search and link previews. |
+| Tags | `tags` | List of specific subjects, objects or visual details. |
+| Themes | `themes` | List of broad subjects or settings. |
+| Art Style | `artStyle` | List of visual styles, such as Realistic or Stylised. |
+| Platforms | `platforms` | List of documented platforms associated with the work shown or the project's release. |
+| Engine | `engine` | List of engine names. Include versions when verified. |
+| Genre | `genre` | List of project genres. |
+| Production Period | `productionPeriod` | A date or range for the work, expressed at the precision the evidence supports. A year is enough when finer detail is unknown. |
+| Responsibilities | `responsibilities` | List of deliberately entered individual contributions. |
+| Services | `services` | List of services the work demonstrates. |
+| Contributors | `contributors` | List of verified credits with a `name` and optional `role`. |
+| External Links | `externalLinks` | List of links with a `label` and an HTTP(S) `url`. |
+
+In **Gallery Metadata**, choose **Shared**, **Personal (AP)** or **Studio (DS)**. Shared values live at the top level of `gallery.json`. A portfolio inherits each shared field unless that field is overridden under `portfolioOverrides.personal` or `portfolioOverrides.studio`. Choose **Use shared value** to remove an override. The site build generates `gallery-personal.json` and `gallery-studio.json` where needed, using each portfolio's effective metadata for its gallery pages and EVE search.
 
 Gallery readers combine older `platforms` and `workPlatforms` values. Gallery Editor saves the combined list under `platforms`. Technical `platformEvidence` preserves documented release and work roles and their source records for specific Assistant queries. Older `software` values continue to provide tool information for search.
 
-Cover selections, maps and personal presentation overrides use their existing settings. Gallery membership is resolved from the ordered rows, including additional artwork within comparison groups.
+Cover selections and maps use their own settings. Gallery membership is resolved from the ordered rows, including additional artwork within comparison groups.
 
 Videos and viewers are configured in `galleries/<slug>/gallery-embeds.json`. Use `afterArtworkId` or `beforeArtworkId` to place an embed relative to an artwork in the gallery. The renderer also accepts filename anchors in older manifests.
 
@@ -32,7 +38,7 @@ Videos and viewers are configured in `galleries/<slug>/gallery-embeds.json`. Use
 
 The catalogue is `{ "schemaVersion": 1, "artworks": { "<uuid>": { ... } } }`. The UUID map key is the permanent identity. A gallery row may reference this identity from several galleries. A replacement image, alternate size or renamed file can keep the same UUID. File hashes identify concrete bytes for delivery and validation.
 
-Artwork facts follow the UUID across galleries. Artwork Manager shows the artwork ID, filename, format, resolution, size and gallery membership above the artwork fields.
+Artwork facts follow the UUID across galleries. Store facts about a specific image on its artwork record and facts about the collection on its gallery manifest. The table follows the display order in DS Artwork Manager. The artwork ID, filename, format, resolution, size and gallery membership appear above these fields.
 
 | Artwork Manager field | Catalogue key | Use |
 | --- | --- | --- |
@@ -52,7 +58,7 @@ Artwork facts follow the UUID across galleries. Artwork Manager shows the artwor
 
 The full eye marks Title and Captions as website presentation fields. The half eye marks published metadata available in the artwork inspector with Ctrl+Shift and hover. EVE can use those fields to answer visitors' prompts. The crossed eye marks values kept in the Artwork Manager workspace. Hover over a field in Artwork Manager for its purpose and visibility.
 
-Metadata Sources, Publication History and Online Change History follow the artwork fields. Local Change History, Publication Permission, Notes, Spaces, Sets and Relationships, and Files and URLs are workspace details. The workstation catalogue also stores editable values for artwork indexed outside the portfolio repositories. Genre is editable on a linked public artwork and follows that artwork across galleries.
+Metadata Sources, Publication History and Online Change History follow the artwork fields. Local artwork details include Local Change History, Publication Permission, Notes, Spaces, Sets and Relationships. Files and URLs appear below them. The workstation catalogue also stores editable values for artwork indexed outside the portfolio repositories.
 
 `width` and `height` hold image dimensions. `media` holds `{ "role": "original" | "preview", "url": "…" }` references to approved public image versions. Technical `platformEvidence` retains documented release and work roles for specific EVE queries. Readers also accept older artwork `workPlatforms`.
 
@@ -72,18 +78,31 @@ Optional `fieldOrigins` maps field names to an object with `source` (`manual`, `
 
 The desktop editors merge unrelated field changes and report competing edits to the same field for review. GitHub commits use the maintainer's existing Git sign-in. Git history records the values from accepted commits.
 
-In **Artwork Manager v0.26 and later**, **Commit portfolio metadata to GitHub automatically** is on by default in **Settings**. A confirmed commit appears in Fork's History after Fetch. If the GitHub save fails, Save can write to the matching repository checkout. Turn the checkbox off to save portfolio edits directly to the checkout. Those edits appear under Changes in Fork until you commit them. The save status reports its destination. Set the checkout paths in Settings if the app cannot detect them.
+Gallery Editor stages gallery metadata locally before committing. Artwork Manager does the same for artwork metadata.
+
+- In **Gallery Editor**, **Save metadata** stores drafts in AppData, including edits to Shared, Personal and Studio fields. **Save All** saves the checked categories. **Commit** sends the checked categories, so keep **Gallery Metadata** selected to send metadata edits.
+- In **Artwork Manager**, **Save artwork**, **Save changes** and **Save All** store portfolio edits on this PC across sessions. **Commit** sends the saved changes, with one commit per catalogue updated. Workspace fields such as Notes use the local profile and its autosave setting.
+
+With **Use GitHub for Commit** enabled, a confirmed commit appears in Fork's History after Fetch. Turn it off to use **Write to checkout**, then commit and push the changes in Fork. Check the reported destination if the app uses the checkout when GitHub is unavailable. Set the checkout paths in Settings if the app cannot detect them.
 
 Portfolio fields for private originals without a public record use `portfolio-media-private/unpublished/artworks.json`. The RZ Start gallery uses its separate `portfolio-media-private/protected/artworks.json` catalogue. The AppData `catalogue.json` keeps the workstation's file index, Notes and other workspace records.
 
-The websites serve the authoritative artwork JSON from their ordinary static deployment. The Assistant loads it in the background, shares pending requests and caches the result for the current page. Browser caches use the metadata revision on subsequent visits. Gallery image selection, navigation and fullscreen viewing use the filenames in `gallery.json`. The artwork IDs in those rows connect the displayed images to their public catalogue metadata.
+Gallery image selection, navigation and fullscreen viewing use the filenames in the gallery manifest. The artwork IDs in those rows connect the displayed images to their catalogue records.
 
 RZ Start uses the same artwork schema in `protected/artworks.json` in the private media repository. Its private `protected/gallery.json` determines membership and order. The desktop editors use the maintainer's Git sign-in for protected metadata reads and writes. The website requests the catalogue through its authenticated gallery gateway after unlock. The inspector and EVE use the active comparison's artwork UUID. Private records stay in the current unlocked session and are excluded from the public catalogue, site build and public Assistant search.
 
-Assistant search requires the meaningful conditions to be supported by the same artwork or gallery result. Familiar request wording is ignored. If the first search finds no match, the Assistant can retry with limited spelling corrections. The corrected search still has to satisfy the same conditions. A named exclusion such as an engine or theme needs a documented value in the field where that condition is recorded. Queries with ambiguous exclusions stay on the current page and ask for clearer wording.
+## EVE search
+
+**Show me** builds a local search index from the published `artworks.json`, the effective gallery manifests and `/assets/gallery-commentary-topics.json`. EVE loads these from the portfolio site, shares pending requests and reuses the completed index in memory on the current page. Public metadata URLs carry content revisions for browser caching.
+
+The topic file combines gallery presentation data with authored commentary. [Studio Page Commentary](../_data/page_commentary_studio.json) · [Personal Page Commentary](../_data/page_commentary_personal.json) · [Gallery Commentary](../_data/gallery_commentary.json)
+
+Search requires the meaningful conditions to be supported by the same artwork or gallery result. Familiar request wording is ignored. EVE can recognise supported phrases and retry with limited spelling corrections. A corrected search still has to satisfy the same conditions. A named exclusion such as an engine or theme needs a documented value in the field where that condition is recorded. Queries with ambiguous exclusions stay on the current page and ask for clearer wording. If no result qualifies, EVE can open an eligible fallback gallery.
 
 ## Browser preview
 
-On a public gallery, hold **Ctrl + Shift** and hover over an image to preview its public catalogue record. Empty artwork fields show **Not set**. Expand **Image Versions** for artwork URLs and **Technical metadata** for sources and proposed changes. The inspector follows the visible comparison image and works in fullscreen. Choose **Keep open** before releasing the keys to select or copy text. **Close** dismisses the card.
+Hold **Ctrl + Shift** and hover over an artwork to open its catalogue record. While holding the keys, left-click the artwork or choose **Keep open** to pin the card. The inspector follows the visible comparison image and works in fullscreen. **Close** dismisses the card.
+
+The inspector displays Title, Project, Engine, Genre, Platforms, Art style, Description, Caption, Themes, Tags, Responsibilities, Contributors and Project links, followed by Width, Height and Image Versions. Image file and Artwork ID appear separately. Empty artwork fields show **Not set**. Expand **Image Versions** for artwork URLs and **Technical metadata** for sources, proposed changes and available platform evidence.
 
 The [public metadata migration command](scripts/metadata/README.md) previews additions and reviewed enrichment before applying them to a checkout.
