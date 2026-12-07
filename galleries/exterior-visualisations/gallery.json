@@ -142,6 +142,22 @@
       "source": "visual",
       "modifiedAt": "2026-12-02T15:10:32Z",
       "reference": "/galleries/exterior-visualisations/"
+    },
+    "platforms": {
+      "source": "manual",
+      "modifiedAt": "2026-12-07T04:14:55.0746868+00:00"
+    },
+    "services": {
+      "source": "manual",
+      "modifiedAt": "2026-12-07T04:14:55.0746868+00:00"
+    },
+    "contributors": {
+      "source": "manual",
+      "modifiedAt": "2026-12-07T04:14:55.0746868+00:00"
+    },
+    "engine": {
+      "source": "manual",
+      "modifiedAt": "2026-12-07T04:14:55.0746868+00:00"
     }
   },
   "description": "Website: http://cg3d.pl\nFollow me on: https://www.facebook.com/pages/Artur-Perzyna/982223885155384?ref=profile\nHere I presented part of the content, which I made for package of buildings for architects and designers, available to buy in the future. Based on existing locations in real life, made according to google maps and street view as a reference.\nIt is possible to implement those buildings in a game if necessary. They have unique mapping, relatively low polycount and use diffusse, specular and gloss textures. Trees are kind of place holders.",
@@ -154,5 +170,25 @@
     "Aerial Views",
     "Site Layouts",
     "Commercial Buildings"
+  ],
+  "platformEvidence": {
+    "roles": {}
+  },
+  "platforms": [
+    "PC"
+  ],
+  "services": [
+    "Modelling",
+    "Texturing",
+    "Rendering"
+  ],
+  "contributors": [
+    {
+      "name": "Artur Perzyna",
+      "role": "3D Artist"
+    }
+  ],
+  "engine": [
+    "Vray"
   ]
 }
