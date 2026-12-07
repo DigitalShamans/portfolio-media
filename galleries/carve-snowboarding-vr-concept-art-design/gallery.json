@@ -229,9 +229,8 @@
       "modifiedAt": "2026-12-06T22:25:54.0008083+00:00"
     },
     "artStyle": {
-      "source": "visual",
-      "modifiedAt": "2026-12-02T15:10:32Z",
-      "reference": "/galleries/carve-snowboarding-vr-concept-art-design/"
+      "source": "manual",
+      "modifiedAt": "2026-12-07T04:14:37.6966434+00:00"
     },
     "tags": {
       "source": "manual",
@@ -248,13 +247,12 @@
       "reference": "/galleries/carve-snowboarding-vr-concept-art-design/"
     },
     "platforms": {
-      "source": "record",
-      "modifiedAt": "2026-12-02T15:10:32Z",
-      "reference": "/galleries/carve-snowboarding-vr-concept-art-design/"
+      "source": "manual",
+      "modifiedAt": "2026-12-07T04:14:37.6966434+00:00"
     },
     "services": {
       "source": "manual",
-      "modifiedAt": "2026-12-06T22:25:54.0008083+00:00"
+      "modifiedAt": "2026-12-07T04:14:37.6966434+00:00"
     },
     "contributors": {
       "source": "record",
@@ -268,6 +266,14 @@
     "productionPeriod": {
       "source": "manual",
       "modifiedAt": "2026-12-06T22:25:54.0008083+00:00"
+    },
+    "genre": {
+      "source": "manual",
+      "modifiedAt": "2026-12-07T04:14:37.6966434+00:00"
+    },
+    "responsibilities": {
+      "source": "manual",
+      "modifiedAt": "2026-12-07T04:14:37.6966434+00:00"
     }
   },
   "description": "Concept Design of the Cabin (central game hub) and 6 snowboarding slopes along with game assets, designed for Oculus VR snowboarding game titled Carve Snowboarding. Released in May 2021, powered by Unreal 4.\n\nShelly Menville - leading concept artist ( https://www.artstation.com/corbaac )\nArtur Perzyna - art director (https://www.artstation.com/cg3d)\nDigital Shamans - game art outsourcing studio\nChuhai Labs - Game Developer\nOculus - Publisher",
@@ -278,7 +284,10 @@
     "Outdoor",
     "Slopes"
   ],
-  "artStyle": "Stylised",
+  "artStyle": [
+    "Stylised",
+    "Hand Painted"
+  ],
   "tags": [
     "Cabin",
     "Ice Caves",
@@ -289,13 +298,13 @@
     "Unreal Engine 4"
   ],
   "platforms": [
-    "Oculus VR"
+    "Meta Quest 2"
   ],
   "services": [
     "Concept Design",
     "Art Direction",
-    "Technical Meshes",
-    "Environment Art"
+    "Environment Art",
+    "Game Art Development"
   ],
   "contributors": [
     {
@@ -308,11 +317,7 @@
     }
   ],
   "platformEvidence": {
-    "roles": {
-      "Oculus VR": [
-        "release"
-      ]
-    },
+    "roles": {},
     "releaseOrigin": {
       "source": "record",
       "modifiedAt": "2026-12-02T15:10:32Z",
@@ -320,5 +325,12 @@
     }
   },
   "client": "Vitei Backroom",
-  "productionPeriod": "2020"
+  "productionPeriod": "2020",
+  "genre": [
+    "VR Arcade Snowboarding Simulation"
+  ],
+  "responsibilities": [
+    "Concept Design Environments and key artworks setting the Visual Art Direction.",
+    "Before proceeding to development in Unreal 4."
+  ]
 }
