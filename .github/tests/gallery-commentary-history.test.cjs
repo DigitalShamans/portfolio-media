@@ -9,6 +9,7 @@ const vm = require('node:vm');
 const script = fs.readFileSync(path.join(__dirname, '../../assets/gallery-commentary.js'), 'utf8');
 const readWindow = script.slice(script.indexOf('  function galleryWindow()'), script.indexOf('  function enableDockMovement('));
 const helpers = readWindow + script.slice(script.indexOf('  function historyLocation()'), script.indexOf('  function setMode('));
+const drafts = script.slice(script.indexOf('  function rememberSearchDraft('), script.indexOf('  function historyLocation('));
 const home = 'https://digitalshamans.co.uk/artur/';
 
 function navigation(href, storage = new Map(), position = null, snapshot, readManualPlacement = () => undefined) {
@@ -39,6 +40,22 @@ function navigation(href, storage = new Map(), position = null, snapshot, readMa
   });
   return { ...controls, history, location, locationBack, storage, events };
 }
+
+test('a pasted search draft can be recovered by the next portfolio page', () => {
+  const saved = new Map();
+  function page(voice, value) {
+    return vm.runInNewContext(drafts + '\n({ rememberSearchDraft, homeSearchDraft });', {
+      searchInput: { value }, searchDraft: '', searchDraftKey: 'gallery-commentary:' + voice + ':search-draft',
+      sessionStorage: { setItem: (key, text) => saved.set(key, text), getItem: key => saved.get(key) },
+    });
+  }
+  const pasted = '  Chinook structural ribs  ';
+  page('studio', pasted).rememberSearchDraft();
+  assert.equal(page('studio', '').homeSearchDraft(), pasted);
+  assert.equal(page('personal', '').homeSearchDraft(), '');
+  page('studio', '').rememberSearchDraft();
+  assert.equal(page('studio', '').homeSearchDraft(), '');
+});
 
 test('a same-page assistant jump exposes Back only on its recorded destination', () => {
   const state = navigation(home);

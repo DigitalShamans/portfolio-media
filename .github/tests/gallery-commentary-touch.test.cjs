@@ -341,6 +341,17 @@ test('a flick stays inside the scaled viewport and can be grabbed mid-glide', ()
   assert.equal(assistant.styles.get('--commentary-left'), '220px');
 });
 
+test('a gallery landing leaves clearance below the Home button on desktop and touch', () => {
+  for (const scale of [1, .8]) {
+    const assistant = initialize({ scale });
+    assistant.placement.placeAt({ x: 0, y: 0, belowGalleryHome: true });
+    assert.equal(assistant.styles.get('--commentary-top'), '76px');
+    assert.equal(assistant.styles.get('--commentary-max-height'), '712px');
+    assistant.placement.placeAt({ x: 0, y: 0 });
+    assert.equal(assistant.styles.get('--commentary-top'), '12px');
+  }
+});
+
 test('a flight starts at the displayed position and keeps its corner on resize', async () => {
   const assistant = initialize({ scale: .8 });
   const flight = assistant.placement.flyTo({ x: 0, y: 0 });

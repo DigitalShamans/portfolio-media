@@ -455,7 +455,7 @@ test('GO reveals the curated fallback artwork and preserves searches with suppor
       searchInput, searchStatus, searchRequest: 0, filters, URL, URLSearchParams, isCurrent: () => false, protectedAccess: undefined,
       window: { PortfolioDiagnostics: { state(_feature, _mode, _reason, details) { diagnostics.push(details); } } },
       voice: prefix ? 'personal' : 'studio',
-      location, staticPage: true, topLeft, captureHistorySource: () => source, dockPosition: () => topLeft,
+      location, staticPage: true, galleryLanding: topLeft, captureHistorySource: () => source, dockPosition: () => topLeft,
       flyDockTo: destination => { assert.equal(destination, topLeft); flights++; return flight; },
       pushHistoryLocation: (href, destination, originState) => samePageJumps.push({ href, destination, originState }),
       showMatch: match => shown.push(match.entry.reference),
@@ -568,7 +568,7 @@ test('a gallery search commits even if EVE’s flight is interrupted', async () 
     commentaryScript.indexOf('    function mountGallery('));
   const showGalleryResult = runInNewContext(source + '\nshowGalleryResult;', {
     location: new URL('https://digitalshamans.co.uk/'), searchRequest: 1, galleryNavigationRequest: undefined,
-    canUseOriginalPage: () => false, searchStatus, topLeft: {}, dockPosition: () => ({}),
+    canUseOriginalPage: () => false, searchStatus, galleryLanding: {}, dockPosition: () => ({}),
     prepareGallery: async () => page, flyDockTo: async () => false,
     pushHistoryLocation: href => calls.push(href), mountGallery: view => calls.push(view),
     showMatch: result => calls.push(result)

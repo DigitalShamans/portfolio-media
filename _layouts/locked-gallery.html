@@ -282,7 +282,7 @@
           document.dispatchEvent(new Event('gallery-unlocked'));
           return Promise.all([
             loadScript("{{ '/galleries/gallery-captions.js' | relative_url }}?v=4"),
-            loadScript("{{ '/assets/gallery-commentary.js' | relative_url }}?v=77"),
+            loadScript("{{ '/assets/gallery-commentary.js' | relative_url }}?v=78"),
           ]);
         }).catch(() => {});
       } catch {

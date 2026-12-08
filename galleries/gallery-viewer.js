@@ -431,65 +431,80 @@ function setupClassicGalleryScroll() {
     cancelGalleryStep();
   }
 
-  function mountBackToTop() {
+  function mountGalleryControls() {
     const button = document.querySelector('.gallery-back-to-top');
-    if (!button) return;
-
-    const heading = galleryContent.querySelector('h1');
-    heading.tabIndex = -1;
-    button.inert = true;
-    button.hidden = false;
-
-    function positionButton() {
-      const gutter = scroller.clientWidth - galleryContent.getBoundingClientRect().right;
-      button.style.setProperty('--gallery-back-to-top-gutter', gutter + 'px');
-      button.classList.toggle('gallery-back-to-top--gutter', desktopScrolling.matches && gutter >= 80);
-    }
-
-    window.addEventListener('resize', positionButton);
-    desktopScrolling.addEventListener('change', positionButton);
-    new IntersectionObserver(([entry]) => {
-      const pastHeading = !entry.isIntersecting && entry.boundingClientRect.bottom <= 0;
-      if (pastHeading) positionButton();
-      else if (document.activeElement === button) heading.focus({ preventScroll: true });
-      button.inert = !pastHeading;
-    }).observe(heading);
-
-    button.addEventListener('click', () => {
-      interruptGalleryScroll();
-      const smoother = getGallerySmoother();
-      const smooth = !reducedMotion.matches;
-      if (smoother && !smoother.paused()) smoother.scrollTo(0, smooth);
-      else window.scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'instant' });
-    });
-  }
-
-  function mountGalleryHome() {
+    const heading = button && galleryContent.querySelector('h1');
     const link = document.querySelector('.gallery-home');
     const brand = document.querySelector('.site-brand');
-    if (!link || !brand) return;
+    const header = link && brand?.closest('.site-header');
+    if (!heading && !header) return;
+    let updateFrame;
 
-    const header = brand.closest('.site-header');
-    if (!header) return;
-
-    function positionLink() {
-      const gutter = galleryContent.getBoundingClientRect().left;
-      link.style.setProperty('--gallery-home-gutter', gutter + 'px');
+    function updateVisibility() {
+      updateFrame = undefined;
+      if (document.documentElement.hasAttribute('data-eve-gallery-open')) return;
+      const hideTop = heading?.getBoundingClientRect().bottom > 0;
+      const hideHome = header?.getBoundingClientRect().bottom >= -80;
+      if (heading && button.inert !== hideTop) {
+        if (hideTop && document.activeElement === button) heading.focus({ preventScroll: true });
+        button.inert = hideTop;
+      }
+      if (header && link.inert !== hideHome) {
+        if (hideHome && document.activeElement === link) brand.focus({ preventScroll: true });
+        link.inert = hideHome;
+      }
     }
 
-    positionLink();
-    link.inert = true;
-    link.hidden = false;
-    window.addEventListener('resize', positionLink);
-    new ResizeObserver(positionLink).observe(galleryContent);
-    new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting && document.activeElement === link) brand.focus({ preventScroll: true });
-      link.inert = entry.isIntersecting;
-    }, { rootMargin: '80px 0px 0px' }).observe(header);
+    function scheduleVisibility() {
+      // Measure against this gallery's viewport, including when it is embedded.
+      if (updateFrame === undefined) updateFrame = requestAnimationFrame(updateVisibility);
+    }
+
+    function positionControls() {
+      const bounds = galleryContent.getBoundingClientRect();
+      if (heading) {
+        const gutter = scroller.clientWidth - bounds.right;
+        button.style.setProperty('--gallery-back-to-top-gutter', gutter + 'px');
+        button.classList.toggle('gallery-back-to-top--gutter', desktopScrolling.matches && gutter >= 80);
+      }
+      if (header) link.style.setProperty('--gallery-home-gutter', bounds.left + 'px');
+      scheduleVisibility();
+    }
+
+    if (heading) {
+      heading.tabIndex = -1;
+      button.inert = true;
+      button.hidden = false;
+      button.addEventListener('click', () => {
+        interruptGalleryScroll();
+        const smoother = getGallerySmoother();
+        const smooth = !reducedMotion.matches;
+        if (smoother && !smoother.paused()) smoother.scrollTo(0, smooth);
+        else window.scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'instant' });
+      });
+    }
+    if (header) {
+      link.inert = true;
+      link.hidden = false;
+    }
+    updateVisibility();
+    positionControls();
+    window.addEventListener('scroll', scheduleVisibility, { passive: true });
+    window.addEventListener('resize', positionControls);
+    window.addEventListener('pageshow', scheduleVisibility);
+    desktopScrolling.addEventListener('change', positionControls);
+    const layout = new ResizeObserver(positionControls);
+    layout.observe(galleryContent);
+    if (heading) layout.observe(heading);
+    if (header) layout.observe(header);
+    if (gsapGalleryScroll) {
+      // The smoother can keep moving the rendered gallery after native scroll events stop.
+      if (heading) new IntersectionObserver(scheduleVisibility, { root: document }).observe(heading);
+      if (header) new IntersectionObserver(scheduleVisibility, { root: document, rootMargin: '80px 0px 0px' }).observe(header);
+    }
   }
 
-  mountGalleryHome();
-  mountBackToTop();
+  mountGalleryControls();
   if (gallery.hasAttribute('data-native-gallery-scroll')) {
     galleryDiagnostics?.state('gallery-wheel', 'Native wheel scrolling', 'This gallery uses native scrolling.');
     return;
