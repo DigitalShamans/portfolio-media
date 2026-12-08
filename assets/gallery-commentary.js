@@ -35,7 +35,7 @@
   enableChristmasIcon(document.currentScript?.src);
   const initialLogoRestore = attachLogoRestore();
   let logoRestore = initialLogoRestore;
-  const topLeft = { x: 0, y: 0 };
+  const galleryLanding = { x: 0, y: 0, belowGalleryHome: true };
   const navigationType = performance.getEntriesByType('navigation')[0]?.type;
   const reload = navigationType === 'reload';
   const { hide: hideGreeting, show: showGreeting, hideAfter: hideGreetingAfter,
@@ -50,6 +50,7 @@
     manualPlacement: manualDockPlacement } = enableDockMovement();
 
   const visitKey = 'gallery-commentary:' + voice;
+  const searchDraftKey = visitKey + ':search-draft';
   const dismissalKey = 'gallery-commentary:dismissed';
   const arrivalKey = 'gallery-commentary:pending-arrival';
   const arrivalFlightKey = arrivalKey + ':flight';
@@ -60,6 +61,7 @@
   let displayed;
   let conversation;
   let topicCatalogue;
+  let searchDraft = '';
   const metadata = typeof PortfolioMetadata === 'undefined' ? undefined : PortfolioMetadata;
   const noArtworks = {};
   const noTopics = [];
@@ -219,8 +221,11 @@
     function place() {
       const bounds = viewportBounds();
       const { left, top, width, height } = bounds;
+      const belowHome = position?.belowGalleryHome && !galleryAnchor && !galleryFlight;
+      const home = belowHome ? galleryWindow().document?.querySelector('.gallery-home') : undefined;
+      const topInset = belowHome ? Math.max(76, (home?.getBoundingClientRect().bottom ?? 0) - top + margin) : margin;
       const maxWidth = Math.max(1, width - margin * 2);
-      const maxHeight = Math.max(1, height - margin * 2);
+      const maxHeight = Math.max(1, height - topInset - margin);
       dock.style.setProperty('--commentary-max-width', maxWidth + 'px');
       dock.style.setProperty('--commentary-max-height', maxHeight + 'px');
       dock.style.setProperty('--commentary-visible-bottom',
@@ -230,7 +235,7 @@
       const rect = dock.getBoundingClientRect();
       const point = galleryFlight?.point ?? (galleryAnchor ? artworkPoint(galleryAnchor, rect.width) : {
         x: left + position.x * width,
-        y: top + position.y * (position.alignY ? height - rect.height : height),
+        y: top + (belowHome ? topInset : position.y * (position.alignY ? height - rect.height : height)),
       });
       if (galleryAnchor && !galleryFlight) {
         const { upper, lower } = galleryLandingBand(rect, bounds);
@@ -1022,6 +1027,17 @@
       if (dismissed) sessionStorage.setItem(dismissalKey, '1');
       else sessionStorage.removeItem(dismissalKey);
     } catch { /* The current page still keeps the visitor's choice. */ }
+  }
+
+  function rememberSearchDraft() {
+    searchDraft = searchInput.value;
+    try { sessionStorage.setItem(searchDraftKey, searchDraft); }
+    catch { /* The current page still retains the draft. */ }
+  }
+
+  function homeSearchDraft() {
+    try { return sessionStorage.getItem(searchDraftKey) ?? searchDraft; }
+    catch { return searchDraft; }
   }
 
   function historyLocation() {
@@ -2167,7 +2183,7 @@
     function openCurrent(context, moveFocus = true) {
       if (panel.hidden) closeFilterOptions?.();
       searchRequest++;
-      searchInput.value = '';
+      searchInput.value = staticPage && fullPortfolio ? homeSearchDraft() : '';
       searchStatus.textContent = '';
       searchBack.hidden = true;
       galleryMatch = undefined;
@@ -2193,7 +2209,6 @@
         stopLift();
         if (mode !== 'opening') return;
         pushHistoryLocation(location.href, { destination: 'grid', top: window.scrollY }, source);
-        searchInput.value = '';
         showQuestions(project);
       };
       if (window.PortfolioPageScroll) {
@@ -2446,14 +2461,14 @@
           await showGalleryResult(url, source, request, match, result ? query : undefined);
           return;
         }
-        if (galleryJump) void flyDockTo(topLeft);
+        if (galleryJump) void flyDockTo(galleryLanding);
         rememberCrossPageArrival(url, source, galleryJump);
         location.assign(url.href);
         return;
       }
       if (galleryJump) {
         const href = location.href;
-        const landed = await flyDockTo(topLeft);
+        const landed = await flyDockTo(galleryLanding);
         if (request !== searchRequest || href !== location.href) return;
         if (!landed) {
           searchStatus.textContent = '';
@@ -2466,6 +2481,7 @@
       showMatch(match, result ? query : undefined, true);
     });
     searchInput.addEventListener('input', () => {
+      if (!protectedAccess) rememberSearchDraft();
       pendingGallery?.abort();
       searchRequest++;
       searchStatus.textContent = '';
@@ -2594,7 +2610,7 @@
       searchStatus.textContent = 'Loading gallery…';
       const [view] = await Promise.all([
         original ? undefined : prepareGallery(url),
-        flyDockTo(topLeft),
+        flyDockTo(galleryLanding),
       ]);
       if (galleryNavigationRequest === request) galleryNavigationRequest = undefined;
       if (request !== searchRequest || href !== location.href) {
@@ -2709,6 +2725,7 @@
     function restoreHistoryLocation() {
       const entry = historyLocation();
       updateLocationBack();
+      if (staticPage && fullPortfolio) searchInput.value = homeSearchDraft();
       if (!entry) return false;
       if (mode === 'dismissed') return openMatchFromUrl(true, entry.top);
       searchRequest++;
@@ -2782,13 +2799,14 @@
     document.addEventListener('visibilitychange', schedulePreview);
     document.addEventListener('close', schedulePreview, true);
     const sameSite = document.referrer && new URL(document.referrer).origin === location.origin;
-    const arrivalPosition = staticPage ? undefined : topLeft;
+    const arrivalPosition = staticPage ? undefined : galleryLanding;
     const arrival = claimHistoryArrival(arrivalPosition);
     if (arrival && arrivalPosition) {
       dock.dataset.searchArrival = '';
       placeDockAt(arrivalPosition);
     }
     const state = visitState();
+    if (staticPage && fullPortfolio) searchInput.value = homeSearchDraft();
     if (reload) rememberDismissal(false);
     if (isDismissed()) {
       setMode('dismissed');

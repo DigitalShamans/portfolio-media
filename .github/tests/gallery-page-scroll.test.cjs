@@ -14,6 +14,38 @@ const end = viewerSource.indexOf('\nsetupClassicGalleryScroll();', start);
 assert.ok(start >= 0 && end > start, 'the shared page-wheel controller must be present');
 const controller = viewerSource.slice(start, end) + '\nsetupClassicGalleryScroll();';
 
+test('gallery controls recover when the embedded viewport scrolls past its header again', () => {
+  let scroll = 0;
+  const events = {};
+  const frames = [];
+  const heading = { getBoundingClientRect: () => ({ bottom: 96 - scroll }) };
+  const header = { getBoundingClientRect: () => ({ bottom: 75 - scroll }) };
+  const brand = { closest: () => header };
+  const link = { hidden: true, inert: false, style: { setProperty() {} } };
+  const button = { ...link, classList: { toggle() {} }, addEventListener() {} };
+  const selectors = { '.gallery-home': link, '.site-brand': brand, '.gallery-back-to-top': button };
+  const mount = viewerSource.slice(viewerSource.indexOf('  function mountGalleryControls('),
+    viewerSource.indexOf('  mountGalleryControls();'));
+  vm.runInNewContext(mount + '\nmountGalleryControls();', {
+    window: { addEventListener: (type, callback) => { events[type] = callback; } },
+    document: { documentElement: { hasAttribute: () => false }, querySelector: key => selectors[key] },
+    scroller: { clientWidth: 1400 },
+    galleryContent: { querySelector: () => heading, getBoundingClientRect: () => ({ left: 140, right: 1260 }) },
+    desktopScrolling: { matches: true, addEventListener() {} },
+    gsapGalleryScroll: false,
+    ResizeObserver: class { observe() {} },
+    requestAnimationFrame: callback => frames.push(callback),
+  });
+  assert.equal(link.hidden || button.hidden, false);
+  for (const [top, home, up] of [[0, true, true], [120, true, false], [500, false, false],
+    [0, true, true], [900, false, false]]) {
+    scroll = top;
+    events.scroll();
+    frames.splice(0).forEach(callback => callback());
+    assert.deepEqual([link.inert, button.inert], [home, up]);
+  }
+});
+
 // This fixture separates native scroll from rendered scroll. A smooth-scrolling
 // page can have different values; DOM rectangles follow the rendered position.
 function wheelPage({ map = false, smootherReady = false, ownsGallery = true,

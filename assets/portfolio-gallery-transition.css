@@ -2,7 +2,7 @@
 
 :root[data-eve-gallery-arrival] .gallery-commentary[hidden] {
   display: block;
-  inset: max(12px, env(safe-area-inset-top, 0px)) auto auto max(12px, env(safe-area-inset-left, 0px));
+  inset: calc(76px + env(safe-area-inset-top, 0px)) auto auto max(12px, env(safe-area-inset-left, 0px));
   transform-origin: left top;
   pointer-events: none;
 }
