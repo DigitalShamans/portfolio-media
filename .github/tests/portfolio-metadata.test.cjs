@@ -893,6 +893,7 @@ test('the expanded Assistant follows the next gallery artwork and its displayed 
       second: { title: 'Atrium', description: 'Second description' }, comparison: { caption: 'Comparison caption' } },
     activeProject: { label: 'Gallery', note: 'Gallery notes' }, notesById: new Map(), notesByFilename: new Map(),
     searchForm: { dataset: { artworks: '/artworks.json' } }, searchInput: {}, searchStatus: {}, searchBack, about: undefined,
+    artworkApproach: undefined,
     timer: undefined, setTimeout: callback => { previewTimer = callback; }, clearTimeout: () => { previewTimer = undefined; },
     showQuestions: (note, _match, moveFocus) => displayed.push({ label: note.label, note: note.note, moveFocus }),
   });

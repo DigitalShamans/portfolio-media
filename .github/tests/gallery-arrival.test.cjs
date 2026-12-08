@@ -329,9 +329,8 @@ function nativeTransition() {
 
 function portfolioBrowser({ href = portfolioHome, from = '', navType = 'push',
     navigationAPI = true, reduced = false, scrollTop = 0, historyState = null,
-    timingType = 'navigate', pendingArrival, viewer, typedCSS = true } = {}) {
+    timingType = 'navigate', pendingArrival, typedCSS = true } = {}) {
   const windowEvents = {}, documentEvents = {};
-  const fadeTimers = new Set();
   const shellGuard = { setAttribute(name, value) { this[name] = value; } };
   const region = { scrollTop };
   const link = {
@@ -346,7 +345,6 @@ function portfolioBrowser({ href = portfolioHome, from = '', navType = 'push',
   const window = {
     location: new URL(href),
     sessionStorage: { getItem: () => pendingArrival },
-    GalleryViewer: viewer,
     CSS: { supports: () => typedCSS },
     navigation: navigationAPI ? { activation: { from: from ? { url: from } : null, navigationType: navType } } : undefined,
     history: {
@@ -356,17 +354,11 @@ function portfolioBrowser({ href = portfolioHome, from = '', navType = 'push',
     performance: { getEntriesByType: () => [{ type: timingType }] },
     matchMedia: () => ({ matches: reduced }),
     requestAnimationFrame: callback => callback(),
-    setTimeout(callback, delay) {
-      const timer = { callback, delay };
-      fadeTimers.add(timer);
-      return timer;
-    },
-    clearTimeout: timer => fadeTimers.delete(timer),
     addEventListener(type, callback) { windowEvents[type] = callback; }
   };
   vm.runInNewContext(portfolioTransition, { window, document, URL, URLSearchParams });
   return {
-    window, document, link, region, fadeTimers, shellGuard,
+    window, document, link, region, shellGuard,
     click(overrides = {}) {
       documentEvents.click({
         button: 0, target: { closest: () => link },
@@ -383,7 +375,6 @@ function portfolioBrowser({ href = portfolioHome, from = '', navType = 'push',
       return viewTransition;
     },
     shown: persisted => windowEvents.pageshow?.({ persisted }),
-    ready: () => documentEvents.DOMContentLoaded?.(),
   };
 }
 
@@ -438,7 +429,7 @@ test('reduced motion and browsers without navigation activation can still open a
   assert.doesNotThrow(() => fallback.reveal(null));
 });
 
-test('only an EVE-initiated forward navigation fades into regular and recent galleries', async () => {
+test('only an EVE-initiated forward navigation shows EVE in the gallery shell', () => {
   for (const [home, folder] of [[studioHome, 'battlezone-vr'], [portfolioHome, 'hb-helipad']]) {
     const target = home + 'galleries/' + folder + '/#show-work=1&query=Example';
     const outbound = portfolioBrowser({ href: home, pendingArrival: target });
@@ -447,55 +438,19 @@ test('only an EVE-initiated forward navigation fades into regular and recent gal
     assert.equal(portfolioBrowser({ href: home, pendingArrival: target, reduced: true }).swap(target).skipped, true);
     assert.equal(portfolioBrowser({ href: home }).swap(target).skipped, true);
 
-    const firstReady = Promise.withResolvers();
-    const viewer = { ready: Promise.resolve({ firstReady: firstReady.promise }) };
-    const inbound = portfolioBrowser({ href: target, from: home, pendingArrival: target, viewer });
+    const inbound = portfolioBrowser({ href: target, from: home, pendingArrival: target });
     assert.deepEqual([...inbound.reveal().types], ['eve-gallery']);
     assert.equal(inbound.window.__galleryDesktopEdgeArrived, true);
     assert.equal(inbound.shellGuard.blocking, 'render');
-    const revealing = inbound.ready();
-    const state = inbound.document.documentElement.dataset;
-    assert.equal(state.eveGalleryArtwork, 'loading');
-    assert.equal(state.eveGalleryFadeWaiting, '');
-    assert.ok([...inbound.fadeTimers].some(timer => timer.delay === 160));
-    firstReady.resolve();
-    await revealing;
-    assert.equal(state.eveGalleryArtwork, 'visible');
-    assert.equal(state.eveGalleryFadeWaiting, undefined);
-    assert.equal(inbound.fadeTimers.size, 0);
+    assert.equal(inbound.document.documentElement.dataset.eveGalleryArrival, '');
 
     const reduced = portfolioBrowser({ href: target, from: home, pendingArrival: target, reduced: true });
     assert.equal(reduced.reveal().skipped, true);
-    assert.equal(reduced.shellGuard.blocking, undefined);
-    assert.equal(reduced.document.documentElement.dataset.eveGalleryArtwork, undefined);
-    assert.deepEqual([...portfolioBrowser({ href: target, from: home, pendingArrival: target, navType: 'reload' }).reveal().types], []);
+    assert.equal(reduced.document.documentElement.dataset.eveGalleryArrival, '');
+    const reload = portfolioBrowser({ href: target, from: home, pendingArrival: target, navType: 'reload' });
+    assert.deepEqual([...reload.reveal().types], []);
+    assert.equal(reload.document.documentElement.dataset.eveGalleryArrival, undefined);
   }
-});
-
-test('a slow first artwork releases the page fade and fades in when ready', async () => {
-  const target = portfolioGallery + '#show-work=1';
-  const firstReady = Promise.withResolvers();
-  const viewer = { ready: Promise.resolve({ firstReady: firstReady.promise }) };
-  const inbound = portfolioBrowser({ href: target, from: portfolioHome, pendingArrival: target, viewer });
-  inbound.reveal();
-  const revealing = inbound.ready();
-  const deadline = [...inbound.fadeTimers].find(timer => timer.delay === 160);
-  deadline.callback();
-  const state = inbound.document.documentElement.dataset;
-  assert.equal(state.eveGalleryFadeWaiting, undefined);
-  assert.equal(state.eveGalleryArtwork, 'loading');
-  firstReady.resolve();
-  await revealing;
-  assert.equal(state.eveGalleryArtwork, 'ready');
-});
-
-test('artwork ready before page reveal is shown by the page fade alone', async () => {
-  const target = portfolioGallery + '#show-work=1';
-  const inbound = portfolioBrowser({ href: target, from: portfolioHome, pendingArrival: target });
-  await inbound.ready();
-  inbound.reveal();
-  assert.equal(inbound.document.documentElement.dataset.eveGalleryArtwork, 'visible');
-  assert.equal(inbound.fadeTimers.size, 0);
 });
 
 test('a plain or keyboard banner click preserves Back’s nested scroll position without intercepting navigation', () => {
@@ -542,7 +497,7 @@ test('the browser reveals the gallery snapshot without replaying or blending the
 
 test('the real home and gallery pages register the reveal before first paint', () => {
   assert.match(portfolioLayout, /page\.font_preview == nil %\}[\s\S]*?page\.url == '\/' or page\.url == site\.data\.personal_portfolio\.home[\s\S]*?include portfolio-gallery-transition\.html/);
-  assert.match(portfolioTransitionInclude, /portfolio-gallery-transition\.js' \| relative_url }}\?v=10"><\/script>/);
+  assert.match(portfolioTransitionInclude, /portfolio-gallery-transition\.js' \| relative_url }}\?v=11"><\/script>/);
   assert.match(portfolioLayout, /recent-galleries-scroll\.js' \| relative_url }}\?v=6/);
   for (const [layout, readyId] of [[layouts[0], 'portfolio-gallery-ready'], [layouts[1], 'access-message']]) {
     const head = layout.split('</head>')[0];
@@ -554,10 +509,12 @@ test('the real home and gallery pages register the reveal before first paint', (
   assert.match(layouts[0], /include gallery-commentary\.html data=commentary[^\n]*\n\s*<span id="eve-gallery-shell-ready"/);
 });
 
-test('the EVE crossfade keeps an opaque gallery underneath the outgoing snapshot', () => {
-  assert.match(portfolioStyles, /:active-view-transition-type\(eve-gallery\)::view-transition-old\(root\)\s*\{[^}]*animation: eve-gallery-fade-out[^}]*z-index: 1/);
+test('EVE keeps the incoming gallery visible and removes the outgoing page snapshot', () => {
+  assert.match(portfolioStyles, /:active-view-transition-type\(eve-gallery\)::view-transition-old\(root\)\s*\{[^}]*animation: none !important[^}]*opacity: 0/);
   assert.match(portfolioStyles, /:active-view-transition-type\(eve-gallery\)::view-transition-new\(root\)\s*\{[^}]*animation: none !important[^}]*opacity: 1/);
-  assert.match(portfolioStyles, /:has\(\.gallery-commentary\[data-search-arrival\]:not\(\[hidden\]\)\)::view-transition-old\(eve-gallery-assistant\)/);
+  assert.match(portfolioStyles, /\[data-eve-gallery-arrival\] \.gallery-commentary\[hidden\]\s*\{[^}]*display: block/);
+  assert.match(portfolioStyles, /:has\(\.gallery-commentary\[data-search-arrival\]:not\(\[hidden\]\)\)\)::view-transition-old\(eve-gallery-assistant\)/);
+  assert.doesNotMatch(portfolioTransition, /DOMContentLoaded|GalleryViewer/);
 });
 
 
@@ -586,7 +543,7 @@ test('personal Vegetation excludes the configured images regardless of studio or
 });
 
 
- test('EVE skips incomplete native transitions and retains independent artwork reveal on both portfolios', async () => {
+test('EVE keeps the destination shell visible when native transitions are unavailable', () => {
   for (const home of [studioHome, portfolioHome]) {
     const target = home + 'galleries/hb-helipad/#show-work=1';
     for (const options of [{ typedCSS: false }, { navigationAPI: false }, {}]) {
@@ -594,26 +551,12 @@ test('personal Vegetation excludes the configured images regardless of studio or
       const transition = nativeTransition();
       if (options.typedCSS === undefined && options.navigationAPI === undefined) delete transition.types;
       assert.equal(incoming.reveal(transition).skipped, true);
-      await incoming.ready();
-      assert.equal(incoming.document.documentElement.dataset.eveGalleryArtwork, 'ready');
+      assert.equal(incoming.document.documentElement.dataset.eveGalleryArrival, '');
     }
     const outgoing = portfolioBrowser({ href: home, pendingArrival: target, typedCSS: false });
     assert.equal(outgoing.swap(target).skipped, true);
     const history = portfolioBrowser({ href: target, pendingArrival: target, navType: 'traverse' });
     assert.equal(history.reveal().skipped, true);
-    assert.equal(history.document.documentElement.dataset.eveGalleryArtwork, undefined);
+    assert.equal(history.document.documentElement.dataset.eveGalleryArrival, undefined);
   }
-});
-
-test('stalled artwork readiness releases visibility after a bounded deadline', () => {
-  const target = portfolioGallery + '#show-work=1';
-  const incoming = portfolioBrowser({ href: target, pendingArrival: target,
-    viewer: { ready: new Promise(() => {}) } });
-  incoming.reveal();
-  void incoming.ready();
-  const deadline = [...incoming.fadeTimers].find(timer => timer.delay === 8000);
-  assert.ok(deadline);
-  deadline.callback();
-  assert.notEqual(incoming.document.documentElement.dataset.eveGalleryArtwork, 'loading');
-  assert.equal(incoming.fadeTimers.size, 0);
 });

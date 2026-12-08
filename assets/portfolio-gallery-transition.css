@@ -1,5 +1,16 @@
 .gallery-commentary-layer { display: contents; }
 
+:root[data-eve-gallery-arrival] .gallery-commentary[hidden] {
+  display: block;
+  inset: max(12px, env(safe-area-inset-top, 0px)) auto auto max(12px, env(safe-area-inset-left, 0px));
+  transform-origin: left top;
+  pointer-events: none;
+}
+
+:root[data-eve-gallery-arrival] .gallery-commentary[hidden] :is(.gallery-commentary__launcher-text, .gallery-commentary__close) {
+  display: none;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
 
@@ -8,9 +19,8 @@
   }
 
   :root:active-view-transition-type(eve-gallery)::view-transition-old(root) {
-    animation: eve-gallery-fade-out 360ms ease-in-out both !important;
-    mix-blend-mode: normal;
-    z-index: 1;
+    animation: none !important;
+    opacity: 0;
   }
 
   :root:active-view-transition-type(eve-gallery)::view-transition-new(root) {
@@ -19,11 +29,7 @@
     opacity: 1;
   }
 
-  :root[data-eve-gallery-fade-waiting]:active-view-transition-type(eve-gallery)::view-transition-old(root) {
-    animation-play-state: paused !important;
-  }
-
-  /* The fixed layer keeps EVE's moving panel live above the document fade. */
+  /* The fixed layer keeps EVE separate from the page swap. */
   :root:active-view-transition-type(eve-gallery) .gallery-commentary-layer {
     display: block;
     position: fixed;
@@ -47,7 +53,7 @@
     mix-blend-mode: normal;
   }
 
-  :root:has(.gallery-commentary[data-search-arrival]:not([hidden]))::view-transition-old(eve-gallery-assistant) {
+  :root:is([data-eve-gallery-arrival], :has(.gallery-commentary[data-search-arrival]:not([hidden])))::view-transition-old(eve-gallery-assistant) {
     opacity: 0;
   }
 
@@ -58,15 +64,6 @@
 
   .gallery-commentary[data-search-arrival] .gallery-commentary__panel:not([hidden]) {
     animation: none;
-  }
-
-  :root[data-eve-gallery-artwork="loading"] .gallery-content > .gallery {
-    opacity: 0;
-    visibility: hidden;
-  }
-
-  :root[data-eve-gallery-artwork="ready"] .gallery-content > .gallery {
-    animation: eve-gallery-fade-in 240ms ease-in-out both;
   }
 
   :root:active-view-transition-type(portfolio-gallery) .site-header {
@@ -98,16 +95,6 @@
     animation: none;
     mix-blend-mode: normal;
   }
-}
-
-@keyframes eve-gallery-fade-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@keyframes eve-gallery-fade-out {
-  from { opacity: 1; }
-  to { opacity: 0; }
 }
 
 @keyframes portfolio-gallery-reveal {

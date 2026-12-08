@@ -183,6 +183,74 @@ function scrollTopForGalleryRow(element, offset) {
   return window.scrollY + rect.top + offset * rect.height - document.documentElement.clientHeight / 2;
 }
 
+let artworkApproach;
+
+function scrollToArtworkFromAbove(index, topForTarget) {
+  const approach = new AbortController();
+  artworkApproach = approach;
+  const { signal } = approach;
+  const hash = window.location.hash;
+  const leadIndex = Math.max(0, index - 3);
+  const lead = shots[leadIndex];
+  const leadReady = prioritizeShot(lead);
+  for (const shot of shots.slice(leadIndex + 1, index)) prioritizeShot(shot);
+
+  function scroll(top) {
+    const smoother = window.ScrollSmoother?.get?.();
+    if (smoother?.content().contains(gallery) && !smoother.paused()) smoother.scrollTo(top, false);
+    else window.scrollTo({ top, behavior: 'instant' });
+  }
+
+  scroll(scrollTopForGalleryRow(lead.element, .5));
+  return new Promise(resolve => {
+    let frame;
+    let timer;
+    let moving = false;
+    let completed = false;
+    signal.addEventListener('abort', () => {
+      cancelAnimationFrame(frame);
+      clearTimeout(timer);
+      if (artworkApproach === approach) artworkApproach = undefined;
+      resolve(completed);
+    }, { once: true });
+    for (const type of ['pointerdown', 'wheel', 'keydown', 'pagehide', 'popstate', 'hashchange']) {
+      window.addEventListener(type, () => approach.abort(), { capture: true, passive: true, signal });
+    }
+
+    function start() {
+      if (signal.aborted) return;
+      clearTimeout(timer);
+      moving = true;
+      const startTop = window.scrollY;
+      const started = performance.now();
+      const duration = 1000;
+      function move(time) {
+        if (window.location.hash !== hash || viewer.open) {
+          approach.abort();
+          return;
+        }
+        const progress = Math.max(0, Math.min(1, (time - started) / duration));
+        const eased = progress * progress * (3 - 2 * progress);
+        scroll(startTop + (topForTarget() - startTop) * eased);
+        if (progress < 1) frame = requestAnimationFrame(move);
+        else {
+          completed = true;
+          approach.abort();
+        }
+      }
+      frame = requestAnimationFrame(move);
+    }
+
+    // Let the first image paint before scrolling, with a bound for slow connections.
+    timer = setTimeout(start, 500);
+    void leadReady.then(() => {
+      if (signal.aborted || moving) return;
+      clearTimeout(timer);
+      timer = setTimeout(start, 160);
+    });
+  });
+}
+
 function restoreGalleryPosition(position) {
   if (!position) return;
   const shot = Number.isFinite(position.offset)
@@ -1711,18 +1779,24 @@ async function loadGallery() {
         element: shot.element, link: shot.link, image: shot.image, filenames: shot.filenames,
         get visibleVariant() { return shot.comparison?.visibleVariant ?? 0; }
       })),
-      revealImage(reference, scrollTop) {
+      revealImage(reference, scrollTop, { approach = false } = {}) {
+        artworkApproach?.abort();
         const found = findGalleryImage(reference);
         if (!found) return false;
-        const { shot, variant } = found;
+        const { index, shot, variant } = found;
         const hash = window.location.hash;
+        const topForTarget = () => scrollTop ?? scrollTopForGalleryRow(shot.element, .5);
         const center = () => {
           if (window.location.hash !== hash) return;
-          const top = scrollTop ?? scrollTopForGalleryRow(shot.element, .5);
-          window.scrollTo({ top, behavior: 'instant' });
+          window.scrollTo({ top: topForTarget(), behavior: 'instant' });
         };
         const ready = prioritizeShot(shot);
         shot.comparison?.select(variant);
+        if (approach && index > 0 && scrollTop === undefined && !reducedMotion.matches) {
+          return scrollToArtworkFromAbove(index, topForTarget).then(completed => {
+            if (completed) void settleGalleryLayout(center, ready, embedsReady);
+          });
+        }
         center();
         void settleGalleryLayout(center, ready, embedsReady);
         return true;

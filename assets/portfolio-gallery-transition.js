@@ -9,8 +9,6 @@
   const transitionType = 'portfolio-gallery';
   const eveTransitionType = 'eve-gallery';
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let releaseEveFade;
-  const artworkDeadlineMs = 8000;
 
   function supportsTypedTransition(viewTransition) {
     return typeof viewTransition.types?.add === 'function' &&
@@ -53,31 +51,6 @@
     return Boolean(homePath && isNewVisit() && from?.pathname === homePath);
   }
 
-  function startEveFade(viewTransition) {
-    if (!supportsTypedTransition(viewTransition) || !window.navigation?.activation) {
-      viewTransition.skipTransition();
-      return;
-    }
-    viewTransition.types.add(eveTransitionType);
-    const root = document.documentElement;
-    if (root.dataset.eveGalleryArtwork === 'ready') {
-      // The page fade can reveal artwork that is already decoded.
-      root.dataset.eveGalleryArtwork = 'visible';
-    } else if (root.dataset.eveGalleryArtwork === 'loading') {
-      // Give a quick image load one shared reveal, with a bounded wait for slow arrivals.
-      root.dataset.eveGalleryFadeWaiting = '';
-      const release = () => {
-        if (releaseEveFade !== release) return;
-        window.clearTimeout(deadline);
-        delete root.dataset.eveGalleryFadeWaiting;
-        releaseEveFade = undefined;
-      };
-      const deadline = window.setTimeout(release, 160);
-      releaseEveFade = release;
-      viewTransition.finished?.then(release, release);
-    }
-  }
-
   window.addEventListener('pageswap', ({ activation, viewTransition }) => {
     if (!viewTransition) return;
     const destination = localURL(activation?.entry?.url);
@@ -100,8 +73,9 @@
   window.addEventListener('pagereveal', ({ viewTransition }) => {
     if (!viewTransition) return;
     if (eveArrival && isNewVisit()) {
-      if (reducedMotion.matches) viewTransition.skipTransition();
-      else startEveFade(viewTransition);
+      if (!reducedMotion.matches && supportsTypedTransition(viewTransition) && window.navigation?.activation) {
+        viewTransition.types.add(eveTransitionType);
+      } else viewTransition.skipTransition();
     } else if (portfolioHome || hasEveTarget(localURL(window.location.href))) {
       viewTransition.skipTransition();
     } else if (fromPortfolio()) {
@@ -113,31 +87,10 @@
   // Keep the first screenshot prioritised and disarm any stationary edge pointer.
   if (fromPortfolio() || eveArrival) window.__galleryDesktopEdgeArrived = true;
 
-  if (eveArrival && !reducedMotion.matches) {
-    const root = document.documentElement;
-    // Let Chrome capture a complete gallery shell even when HTML arrives in chunks.
+  if (eveArrival) {
+    // Show EVE in the destination shell while the gallery scripts initialize.
+    document.documentElement.dataset.eveGalleryArrival = '';
     document.querySelector('link[data-eve-gallery-shell]')?.setAttribute('blocking', 'render');
-    root.dataset.eveGalleryArtwork = 'loading';
-    let artworkReleased = false;
-    const revealArtwork = () => {
-      if (artworkReleased) return;
-      artworkReleased = true;
-      window.clearTimeout(artworkDeadline);
-      root.dataset.eveGalleryArtwork = releaseEveFade ? 'visible' : 'ready';
-      releaseEveFade?.();
-    };
-    const artworkDeadline = window.setTimeout(revealArtwork, artworkDeadlineMs);
-    window.addEventListener('pageshow', event => {
-      if (event.persisted) revealArtwork();
-    });
-    document.addEventListener('DOMContentLoaded', async () => {
-      try {
-        const gallery = await window.GalleryViewer?.ready;
-        await gallery?.firstReady;
-        if (gallery?.arrivalImage?.naturalWidth) await gallery.arrivalImage.decode?.();
-      } catch { /* The gallery can still display its fallback or error status. */ }
-      revealArtwork();
-    }, { once: true });
   }
 
   if (portfolioHome) {
