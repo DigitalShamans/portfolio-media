@@ -159,9 +159,9 @@
     {
       "title": "Couch Heroes",
       "url": "/galleries/couch-heroes/",
-      "cover": "/galleries/couch-heroes-complete/1440p/Couch_Heroes_Logo_02.webp",
+      "cover": "/projects/couch-heroes/couch_heroes_tile.webp",
       "tileId": "b89c7e82-a1b3-4528-bfdd-166654b7cf14",
-      "coverArtworkId": "1fc98d1a-5c91-8735-a32d-2a340d35aea4",
+      "coverArtworkId": "47a7de99-3372-4b6c-8805-1caa7fee24ba",
       "filterOnly": true
     }
   ]
