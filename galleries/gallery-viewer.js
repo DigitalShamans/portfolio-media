@@ -397,7 +397,7 @@ function trackGalleryPosition() {
       updatePosition();
     }
   });
-  return updatePosition;
+  return { capturePosition, updatePosition };
 }
 
 function setupClassicGalleryScroll() {
@@ -1794,7 +1794,7 @@ async function loadGallery() {
     const position = !filters?.active || (savedPosition?.filename &&
       entries.some(entry => GalleryData.images(entry).includes(savedPosition.filename))) ? savedPosition : undefined;
     const restoredShot = restoreGalleryPosition(position);
-    const updatePosition = trackGalleryPosition();
+    const { capturePosition, updatePosition } = trackGalleryPosition();
     loadVisibleShotsFirst(updatePosition);
     const mountedEmbeds = renderEmbeds
       ? GalleryEmbeds.mount(gallery, entries, shots.map(shot => shot.element),
@@ -1830,7 +1830,11 @@ async function loadGallery() {
         const rows = approach && !reducedMotion.matches ? artworkLeadIn(shot.element) : [];
         const lead = rows[0] ?? shot.element;
         const ready = prioritizeGalleryRow(lead);
-        const place = () => scrollGalleryTo(rows.length ? scrollTopForGalleryRow(lead, .5) : scrollTopForArtwork(lead));
+        const place = () => {
+          scrollGalleryTo(rows.length ? scrollTopForGalleryRow(lead, .5) : scrollTopForArtwork(lead));
+          // Showing the frame can resize its viewport before the scroll event is delivered.
+          capturePosition();
+        };
         place();
         if (ready) {
           let timeout;

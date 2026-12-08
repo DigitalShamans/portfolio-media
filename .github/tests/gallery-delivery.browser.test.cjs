@@ -433,6 +433,25 @@ test('renderer release: EVE keeps its dock while a gallery loads in place', asyn
   assert.deepEqual(errors, []);
 });
 
+test('renderer release: the first artwork keeps its staged position when the frame widens', async t => {
+  const { page, errors } = await openPage(t, { width: 1440 });
+  const placement = await page.evaluate(async () => {
+    const gallery = await window.GalleryViewer.ready;
+    await gallery.firstReady;
+    document.querySelector('.intro').style.minHeight = '250px';
+    await gallery.stageArtworkArrival('First.jpg', { approach: true });
+    const before = scrollY;
+    // Removing the outer document's scrollbar gutter fires resize before the staged scroll event.
+    Object.defineProperty(window, 'innerWidth', { configurable: true, value: innerWidth + 15 });
+    window.dispatchEvent(new Event('resize'));
+    delete window.innerWidth;
+    return { before, after: scrollY };
+  });
+  assert.ok(placement.before > 0);
+  assert.equal(placement.after, placement.before);
+  assert.deepEqual(errors, []);
+});
+
 test('artwork arrivals scroll through three preceding rows on desktop and touch', async t => {
   const galleryEntries = Array.from({ length: 9 }, (_, index) => ({ image: `Arrival-${index + 1}.jpg` }));
   for (const viewport of [{ width: 1440 }, { width: 412, height: 839, hasTouch: true }]) {
