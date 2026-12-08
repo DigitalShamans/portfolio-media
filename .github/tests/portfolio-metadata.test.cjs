@@ -1117,6 +1117,32 @@ test('a dismissed assistant can reveal a linked artwork without reopening', () =
   assert.deepEqual(revealed, [{ reference: artworkId, top: 480 }]);
 });
 
+test('a tile opens its gallery with an approach to an artwork that is visible under the active filters', async () => {
+  const { GalleryData } = initialize();
+  const revealed = [];
+  const location = new URL('https://digitalshamans.co.uk/galleries/example/#show-work=1&from-tile=1&artwork=hidden');
+  const history = {
+    state: { portfolioAssistant: { destination: 'tile', href: location.href } },
+    replaceState(state, _title, url) {
+      this.state = state;
+      location.href = url;
+    },
+  };
+  const source = commentaryScript.slice(commentaryScript.indexOf('    function openMatchFromUrl('),
+    commentaryScript.indexOf("    searchForm.addEventListener('submit'"));
+  const openMatchFromUrl = runInNewContext(source + '\nopenMatchFromUrl;', {
+    mode: 'collapsed', location, history, URL, URLSearchParams, GalleryData, searchRequest: 0,
+    historyLocation: () => history.state.portfolioAssistant,
+    galleryReady: Promise.resolve({ entries: [{ image: 'Visible.jpg', artworkIds: [artworkId] }] }),
+    revealMatch: ({ reference }, top, approach) => revealed.push({ reference, top, approach }),
+  });
+  assert.equal(openMatchFromUrl(true, undefined, true), true);
+  await new Promise(setImmediate);
+  assert.equal(new URLSearchParams(location.hash.slice(1)).get('artwork'), artworkId);
+  assert.equal(history.state.portfolioAssistant.href, location.href);
+  assert.deepEqual(revealed, [{ reference: artworkId, top: undefined, approach: true }]);
+});
+
 test('arrival restores work-platform and recognized subject evidence in the selected portfolio voice', async () => {
   const { GalleryData, PortfolioMetadata } = initialize();
   const document = GalleryData.parseDocument(JSON.stringify({ ...album, platforms: ['PC VR'], workPlatforms: ['PICO 4'] }));
