@@ -576,7 +576,6 @@ test('GO reveals the curated fallback artwork and preserves searches with suppor
 test('GO cycles through every configured artwork in order and resumes the sequence after navigation', async () => {
   const fallbackGalleries = JSON.parse(source('_data/assistant_fallback_galleries.json'));
   const [first, second] = fallbackGalleries;
-  assert.equal(fallbackGalleries.filter(pick => pick.gallery === 'hb-harbor').length, 2);
   assert.equal(new Set(fallbackGalleries.map(pick => pick.artwork)).size, fallbackGalleries.length);
   const storage = new Map();
   const sessionStorage = { getItem: key => storage.get(key), setItem: (key, value) => storage.set(key, value) };
