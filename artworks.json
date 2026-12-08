@@ -89684,6 +89684,39 @@
       "title": "High-Poly Models portfolio cover",
       "width": 400
     },
+    "47a7de99-3372-4b6c-8805-1caa7fee24ba": {
+      "fieldOrigins": {
+        "height": {
+          "modifiedAt": "2026-12-08T16:59:51Z",
+          "reference": "/projects/couch-heroes/couch_heroes_tile.webp",
+          "source": "derived"
+        },
+        "media": {
+          "modifiedAt": "2026-12-08T16:59:51Z",
+          "reference": "/projects/couch-heroes/couch_heroes_tile.webp",
+          "source": "derived"
+        },
+        "title": {
+          "modifiedAt": "2026-12-08T16:59:51Z",
+          "reference": "/projects/couch-heroes/couch_heroes_tile.webp",
+          "source": "record"
+        },
+        "width": {
+          "modifiedAt": "2026-12-08T16:59:51Z",
+          "reference": "/projects/couch-heroes/couch_heroes_tile.webp",
+          "source": "derived"
+        }
+      },
+      "height": 400,
+      "media": [
+        {
+          "role": "preview",
+          "url": "/projects/couch-heroes/couch_heroes_tile.webp"
+        }
+      ],
+      "title": "Couch Heroes - Complete Gallery portfolio cover",
+      "width": 400
+    },
     "bbe11d1e-af71-4870-88e2-008915107109": {
       "fieldOrigins": {
         "height": {
