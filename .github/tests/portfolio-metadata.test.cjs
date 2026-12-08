@@ -421,7 +421,7 @@ test('exclusions require a documented alternative on the same facet and reject a
   assert.equal(match(sciFiQuery, [mixed, noClassification, onlyStyle, sciFi]).entry, sciFi);
 });
 
-test('GO opens a curated gallery for a miss and preserves searches with supporting evidence', async () => {
+test('GO reveals the curated fallback artwork and preserves searches with supporting evidence', async () => {
   for (const prefix of ['', '/artur']) {
     const navigation = [];
     const diagnostics = [];
@@ -430,6 +430,9 @@ test('GO opens a curated gallery for a miss and preserves searches with supporti
     const shown = [];
     const searchInput = {};
     const searchStatus = {};
+    const fallbackArtworkId = '24299ccf-0938-87fb-b138-9a7e50b72d9d';
+    const fallbackGalleries = { 'unity-work': fallbackArtworkId };
+    const filters = { active: false, matchesTopic: entry => entry.reference !== fallbackArtworkId };
     const topLeft = { x: 0, y: 0 };
     const source = { top: 120, dockPosition: { x: .6, y: .5 } };
     const location = new URL(`${origin}${prefix}/`);
@@ -449,14 +452,14 @@ test('GO opens a curated gallery for a miss and preserves searches with supporti
       commentaryScript.slice(commentaryScript.indexOf('  const searchStopWords'), commentaryScript.indexOf('  function loadTopics')),
       commentaryScript.slice(commentaryScript.indexOf("    searchForm.addEventListener('submit'"), commentaryScript.indexOf("    searchInput.addEventListener('input'")),
     ].join('\n'), {
-      searchInput, searchStatus, searchRequest: 0, filters: undefined, URL, URLSearchParams, isCurrent: () => false, protectedAccess: undefined,
+      searchInput, searchStatus, searchRequest: 0, filters, URL, URLSearchParams, isCurrent: () => false, protectedAccess: undefined,
       window: { PortfolioDiagnostics: { state(_feature, _mode, _reason, details) { diagnostics.push(details); } } },
       voice: prefix ? 'personal' : 'studio',
       location, staticPage: true, topLeft, captureHistorySource: () => source, dockPosition: () => topLeft,
       flyDockTo: destination => { assert.equal(destination, topLeft); flights++; return flight; },
       pushHistoryLocation: (href, destination, originState) => samePageJumps.push({ href, destination, originState }),
       showMatch: match => shown.push(match.entry.reference),
-      fallbackGalleries: { 'unity-work': artworkId },
+      fallbackGalleries,
       searchForm: { addEventListener(_type, handler) { submit = handler; } },
       loadSearchIndex: async () => [candidate('unity-work', 'Unity'), gallery],
       rememberCrossPageArrival: (url, originState, flying) => {
@@ -466,14 +469,15 @@ test('GO opens a curated gallery for a miss and preserves searches with supporti
       },
     });
     const go = query => { searchInput.value = query; return submit({ preventDefault() {} }); };
-    const fallback = go('Show me VR work using Unity with dinosaurs');
+    const miss = 'Show me VR work using Unity with dinosaurs';
+    const fallback = go(miss);
     await new Promise(setImmediate);
     assert.equal(flights, 1);
     assert.equal(navigation.length, 1, 'the browser navigates while the flight is pending');
     takeoff.resolve(true);
     await fallback;
     assert.equal(navigation[0].pathname, `${prefix}/galleries/unity-work/`);
-    assert.equal(navigation[0].hash, '#show-work=1');
+    assert.equal(navigation[0].hash, `#show-work=1&artwork=${fallbackArtworkId}`);
     assert.equal(diagnostics.at(-1).method, 'Gallery fallback');
     assert.equal(diagnostics.at(-1).score, undefined);
     assert.equal(diagnostics.at(-1).contributions, undefined);
@@ -531,6 +535,26 @@ test('GO opens a curated gallery for a miss and preserves searches with supporti
     assert.equal(navigation.length, 5);
     assert.equal(samePageJumps.length, 1);
     assert.equal(searchStatus.textContent, '');
+
+    location.href = `${origin}${prefix}/galleries/unity-work/`;
+    flight = Promise.resolve(true);
+    await go(miss);
+    assert.equal(navigation.length, 5);
+    assert.equal(new URL(samePageJumps.at(-1).href).hash, `#show-work=1&artwork=${fallbackArtworkId}`);
+    assert.deepEqual(shown, [artworkId, fallbackArtworkId]);
+
+    location.href = `${origin}${prefix}/`;
+    filters.active = true;
+    await go(miss);
+    assert.equal(navigation.at(-1).pathname, `${prefix}/galleries/unity-work/`);
+    assert.equal(navigation.at(-1).hash, '#show-work=1', 'a hidden pick can only fall back to the gallery');
+
+    fallbackGalleries['asura-work'] = artworkId;
+    await go(miss);
+    assert.equal(navigation.at(-1).pathname, gallery.url);
+    assert.equal(navigation.at(-1).hash, `#show-work=1&artwork=${artworkId}`);
+    assert.equal(diagnostics.at(-1).title, 'Vault Study');
+    assert.equal(diagnostics.at(-1).galleryTitle, gallery.title);
   }
 });
 
