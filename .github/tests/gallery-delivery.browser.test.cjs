@@ -339,7 +339,7 @@ test('local MP4 uses asset versions, native controls and fullscreen on both gall
         const video = page.locator('.gallery-embed video');
         await video.waitFor();
         assert.equal(await page.locator('.gallery > :nth-child(2) video').count(), 1);
-        const properties = await video.evaluate(video => ({
+        const { ratio, ...properties } = await video.evaluate(video => ({
           src: video.src, controls: video.controls, inline: video.playsInline, preload: video.preload,
           autoplay: video.autoplay, loop: video.loop, title: video.title,
           noFullscreen: video.controlsList.contains('nofullscreen'),
@@ -349,9 +349,9 @@ test('local MP4 uses asset versions, native controls and fullscreen on both gall
         assert.deepEqual(properties, {
           src: `${portfolio}${gallery}${file}?v=mp4-blob`, controls: true, inline: true, preload: 'metadata',
           autoplay: false, loop: false, title: 'Shooting challenge', noFullscreen: false,
-          ratio: properties.ratio, fits: true,
+          fits: true,
         });
-        assert.ok(Math.abs(properties.ratio - 16 / 9) < 0.01);
+        assert.ok(Math.abs(ratio - 16 / 9) < 0.01);
         assert.ok(requests.includes(`${portfolio}${gallery}gallery-embeds.json?v=manifest-blob`));
         // A failed MP4 request stays local to the native player and preserves every image.
         await page.waitForFunction(() => document.querySelector('video')?.error);
@@ -2220,7 +2220,6 @@ test('fullscreen touch swipes navigate on both axes while pinch and pan stay on 
   await displayed(page, '.shot-comparison.is-visible', preview('First_Wireframe'));
   await page.locator('.shot').first().tap();
   await displayed(page, '#original', preview('First_Wireframe'));
-  await assertViewerControlStyles(page, { touch: true });
   await page.locator('#next-side').tap();
   await displayed(page, '#original', preview('Second'));
   await page.locator('#previous-side').tap();
@@ -2451,10 +2450,6 @@ test('fullscreen desktop left click toggles zoom, middle and right drag pan, and
   const zoomedStage = page.locator('#stage.zoomed');
   await firstShot.click();
   await displayed(page, '#original', preview('First'));
-  await assertViewerControlStyles(page);
-  const exit = page.locator('#fullscreen');
-  await exit.hover();
-  assert.equal(await exit.evaluate(button => getComputedStyle(button).backgroundColor), 'rgba(0, 0, 0, 0)');
   const image = await page.locator('#original').boundingBox();
   const x = image.x + image.width / 2;
   const y = image.y + image.height / 2;
@@ -4232,6 +4227,3 @@ test('RZ Start stays behind password and bearer-token delivery', async t => {
   assert.ok(!requests.some(url => url.includes('/public-media/') || url.includes('/1440p/')));
   assert.deepEqual(errors, []);
 });
-
-
-

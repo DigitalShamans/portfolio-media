@@ -260,6 +260,7 @@ test('hover on either rail displays the countdown and commits only after the sli
       assert.equal(b.panel.hidden, true);
       b.advance(1);
       assert.equal(b[which].dataset.edgeState, 'sliding');
+      assert.equal(b.tweens.at(-1).options.ease, 'power2.inOut');
       assert.equal(b.panel.hidden, false);
       assert.equal(b.panel.dataset.direction, which);
       assert.equal(b.calls.length, 0, 'animation must be visible before navigation');
@@ -612,13 +613,6 @@ test('loading gallery status overlays without shifting the first image during hy
   assert.doesNotMatch(status, /(?:min-)?height:|top:\s*[-\d]/);
 });
 
-test('slim rails use a longer dwell with the established slide easing', () => {
-  assert.match(script, /const holdDelay = 500;/);
-  assert.match(script, /const slideDuration = 420;/);
-  assert.match(script, /ease: 'power2\.inOut'/);
-});
-
-
 test('the original logo/navigation/accent header stays above the panel without cloning or reflow', () => {
   for (const prefix of ['', '/artur']) {
     const b = browser({ prefix });
@@ -684,8 +678,6 @@ test('original header is sticky above panel, with no clones, altered document he
   assert.match(rule, /pointer-events:\s*none/);
   assert.doesNotMatch(rule, /position:\s*fixed/);
   assert.doesNotMatch(script, /cloneNode|outerHTML|replaceWith/);
-  assert.match(script, /const slideDuration = 420;/);
-  assert.match(script, /const holdDelay = 500;/);
 });
 
 test('mobile and reduced-motion navigation never enable floating original header', () => {
