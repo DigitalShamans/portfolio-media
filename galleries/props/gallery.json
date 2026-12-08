@@ -260,31 +260,31 @@
     },
     "platforms": {
       "source": "manual",
-      "modifiedAt": "2026-12-07T04:15:21.1462622+00:00"
+      "modifiedAt": "2026-12-07T04:15:21.1462622\u002B00:00"
     },
     "developer": {
       "source": "manual",
-      "modifiedAt": "2026-12-07T04:15:21.1462622+00:00"
+      "modifiedAt": "2026-12-07T04:15:21.1462622\u002B00:00"
     },
     "client": {
       "source": "manual",
-      "modifiedAt": "2026-12-07T04:15:21.1462622+00:00"
+      "modifiedAt": "2026-12-07T04:15:21.1462622\u002B00:00"
     },
     "artStyle": {
       "source": "manual",
-      "modifiedAt": "2026-12-07T04:15:21.1462622+00:00"
+      "modifiedAt": "2026-12-07T04:15:21.1462622\u002B00:00"
     },
     "engine": {
       "source": "manual",
-      "modifiedAt": "2026-12-07T04:15:21.1462622+00:00"
+      "modifiedAt": "2026-12-07T04:15:21.1462622\u002B00:00"
     },
     "productionPeriod": {
       "source": "manual",
-      "modifiedAt": "2026-12-07T04:15:21.1462622+00:00"
+      "modifiedAt": "2026-12-07T04:15:21.1462622\u002B00:00"
     },
     "services": {
       "source": "manual",
-      "modifiedAt": "2026-12-07T04:15:21.1462622+00:00"
+      "modifiedAt": "2026-12-07T04:15:21.1462622\u002B00:00"
     }
   },
   "description": "Game props, environment assets and prop breakdowns from Digital Shamans.",

@@ -104,15 +104,15 @@
     },
     "developer": {
       "source": "manual",
-      "modifiedAt": "2026-12-07T04:15:34.3840881+00:00"
+      "modifiedAt": "2026-12-07T04:15:34.3840881\u002B00:00"
     },
     "genre": {
       "source": "manual",
-      "modifiedAt": "2026-12-07T04:15:34.3840881+00:00"
+      "modifiedAt": "2026-12-07T04:15:34.3840881\u002B00:00"
     },
     "externalLinks": {
       "source": "manual",
-      "modifiedAt": "2026-12-07T04:15:34.3840881+00:00"
+      "modifiedAt": "2026-12-07T04:15:34.3840881\u002B00:00"
     },
     "engine": {
       "source": "record",
@@ -126,19 +126,19 @@
     },
     "client": {
       "source": "manual",
-      "modifiedAt": "2026-12-07T04:15:34.3840881+00:00"
+      "modifiedAt": "2026-12-07T04:15:34.3840881\u002B00:00"
     },
     "artStyle": {
       "source": "manual",
-      "modifiedAt": "2026-12-07T04:15:34.3840881+00:00"
+      "modifiedAt": "2026-12-07T04:15:34.3840881\u002B00:00"
     },
     "productionPeriod": {
       "source": "manual",
-      "modifiedAt": "2026-12-07T04:15:34.3840881+00:00"
+      "modifiedAt": "2026-12-07T04:15:34.3840881\u002B00:00"
     },
     "services": {
       "source": "manual",
-      "modifiedAt": "2026-12-07T04:15:34.3840881+00:00"
+      "modifiedAt": "2026-12-07T04:15:34.3840881\u002B00:00"
     }
   },
   "description": "Variety of weapons made for Strange Brigade video game.",
