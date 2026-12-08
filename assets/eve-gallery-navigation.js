@@ -21,6 +21,12 @@
   let background = [];
   let fullscreenObserver;
 
+  function syncViewer() {
+    const viewer = current?.document.querySelector('#viewer');
+    const fullscreen = Boolean(current && document.fullscreenElement === current.frame);
+    document.documentElement.toggleAttribute('data-eve-gallery-viewer-open', viewer?.open === true || fullscreen);
+  }
+
   function supports(url) {
     return url.origin === initialUrl.origin && url.pathname.startsWith(base + '/') &&
       galleryPath.test(url.pathname.slice(base.length));
@@ -91,7 +97,6 @@
     view.frame.removeAttribute('aria-hidden');
     view.frame.inert = false;
     const viewer = view.document.querySelector('#viewer');
-    const syncViewer = () => document.documentElement.toggleAttribute('data-eve-gallery-viewer-open', viewer?.open === true);
     syncViewer();
     if (viewer) {
       fullscreenObserver = new MutationObserver(syncViewer);
@@ -111,6 +116,7 @@
     delete document.documentElement.dataset.eveGalleryViewerOpen;
   }
 
+  document.addEventListener('fullscreenchange', syncViewer);
   window.EveGalleryNavigation = { supports, prepare, show, close, initialUrl,
     get current() { return current; } };
 })();
