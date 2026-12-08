@@ -106,7 +106,6 @@ body:has(#viewer[open]) :is(.gallery-back-to-top, .gallery-home) { display: none
 }
 .gallery-back-to-top:hover,
 .gallery-home:hover,
-.viewer-arrows button:hover:not(:disabled),
 .viewer-bar button:hover:not(:disabled) { color: #fff; border-color: #bbb; }
 .gallery-back-to-top:focus-visible,
 .gallery-home:focus-visible { outline: 2px solid #e18842; outline-offset: 2px; }
@@ -314,14 +313,15 @@ dialog {
   -webkit-user-select: none;
   user-select: none;
 }
-:is(.viewer-bar, .viewer-arrows) button:focus-visible {
+.viewer-arrows button:focus-visible { outline: none; }
+.viewer-bar button:focus-visible {
   outline: 2px solid transparent;
   outline-offset: 2px;
   text-decoration: underline;
   text-underline-offset: .15em;
 }
 @media (forced-colors: active) {
-  :is(.viewer-bar, .viewer-arrows) button:focus-visible { outline-color: ButtonText; }
+  .viewer-bar button:focus-visible { outline-color: ButtonText; }
 }
 .viewer-bar button:disabled, .viewer-arrows button:disabled { opacity: .45; cursor: default; }
 .viewer-arrows button { width: 48px; height: 48px; padding: 0 0 4px; font-size: 1.4rem; }
