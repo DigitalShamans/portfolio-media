@@ -1923,6 +1923,7 @@
     let galleryIconSession;
     let galleryEvents;
     let pendingGallery;
+    let galleryNavigationRequest;
     const crossingInterval = 7;
     const itemIndex = new Map();
     const visible = new Set();
@@ -2001,10 +2002,12 @@
     }
 
     function scheduleGalleryCrossing() {
-      if (!crossingsReady || artworkApproach || crossingInProgress || crossingFrame !== undefined) return;
+      if (!crossingsReady || galleryNavigationRequest !== undefined || artworkApproach ||
+          crossingInProgress || crossingFrame !== undefined) return;
       crossingFrame = requestAnimationFrame(() => {
         crossingFrame = undefined;
-        if (artworkApproach || document.hidden || document.querySelector('dialog[open]')) return;
+        if (galleryNavigationRequest !== undefined || artworkApproach || document.hidden ||
+            document.querySelector('dialog[open]')) return;
         followArtwork();
         const index = currentImage();
         if (index === undefined) return;
@@ -2587,14 +2590,15 @@
     async function showGalleryResult(url, source, request, match, query) {
       const href = location.href;
       const original = canUseOriginalPage(url);
+      galleryNavigationRequest = request;
       searchStatus.textContent = 'Loading gallery…';
-      const [view, landed] = await Promise.all([
+      const [view] = await Promise.all([
         original ? undefined : prepareGallery(url),
         flyDockTo(topLeft),
       ]);
-      if (request !== searchRequest || href !== location.href || !landed) {
+      if (galleryNavigationRequest === request) galleryNavigationRequest = undefined;
+      if (request !== searchRequest || href !== location.href) {
         view?.frame.remove();
-        if (request === searchRequest && href === location.href) searchStatus.textContent = '';
         return;
       }
       if (!original && !view) {
