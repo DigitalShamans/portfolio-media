@@ -1927,7 +1927,9 @@
   }
 
   async function start() {
-    const initialGalleryReady = staticPage ? undefined : window.GalleryViewer?.ready;
+    const rendererReady = staticPage ? undefined : window.GalleryViewer?.ready;
+    const initialArtworkReady = window.EveGalleryNavigation?.initialArtworkReady;
+    const initialGalleryReady = initialArtworkReady ? initialArtworkReady.then(() => rendererReady) : rendererReady;
     let galleryReady = initialGalleryReady;
     const protectedAccess = staticPage ? undefined : window.galleryAccess;
     const filters = globalThis.window?.PortfolioFilters;
@@ -2680,11 +2682,11 @@
       return url.pathname === initialUrl.pathname && url.search === initialUrl.search;
     }
 
-    async function prepareGallery(url) {
+    async function prepareGallery(url, stageArtwork = false) {
       pendingGallery?.abort();
       const pending = new AbortController();
       pendingGallery = pending;
-      const view = await window.EveGalleryNavigation.prepare(url, pending.signal);
+      const view = await window.EveGalleryNavigation.prepare(url, pending.signal, { stageArtwork });
       if (pendingGallery === pending) pendingGallery = undefined;
       return view;
     }
@@ -2696,7 +2698,7 @@
       galleryNavigationRequest = request;
       searchStatus.textContent = 'Loading gallery…';
       const [view] = await Promise.all([
-        original ? undefined : prepareGallery(url),
+        original ? undefined : prepareGallery(url, true),
         fromTile && panel.hidden ? undefined : flyDockTo(galleryLanding),
       ]);
       if (galleryNavigationRequest === request) galleryNavigationRequest = undefined;

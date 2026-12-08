@@ -149,7 +149,7 @@ function getGalleryPositionStorage() {
 const galleryPositionStorage = getGalleryPositionStorage();
 
 function readGalleryPosition() {
-  if (window.location.hash) return;
+  if (window.location.hash || window.frameElement?.hasAttribute('data-eve-artwork-arrival')) return;
   try {
     const position = JSON.parse(galleryPositionStorage?.getItem(galleryPositionKey) ?? 'null');
     if (Number.isFinite(position?.top) && position.top >= 0) return position;
@@ -184,25 +184,45 @@ function scrollTopForGalleryRow(element, offset) {
   return window.scrollY + rect.top + offset * rect.height - document.documentElement.clientHeight / 2;
 }
 
+function scrollTopForArtwork(element) {
+  const top = scrollTopForGalleryRow(element, .5);
+  // Give the artwork its own landing when a tall viewport already shows the preceding row.
+  return top <= 0 && element.previousElementSibling ? window.scrollY + element.getBoundingClientRect().top : top;
+}
+
 let artworkApproach;
 
-function scrollToArtworkFromAbove(index, topForTarget) {
+function scrollGalleryTo(top) {
+  const smoother = window.ScrollSmoother?.get?.();
+  if (smoother?.content().contains(gallery) && !smoother.paused()) smoother.scrollTo(top, false);
+  else window.scrollTo({ top, behavior: 'instant' });
+}
+
+function artworkLeadIn(element) {
+  const rows = [];
+  for (let row = element.previousElementSibling; row && rows.length < 3; row = row.previousElementSibling) {
+    if (row.matches('.shot, .gallery-asset, .gallery-embed')) rows.unshift(row);
+  }
+  return rows;
+}
+
+function prioritizeGalleryRow(row) {
+  const shot = shots.find(candidate => candidate.element === row);
+  if (shot) return prioritizeShot(shot);
+  const player = row.querySelector('iframe');
+  if (player) player.loading = 'eager';
+}
+
+function scrollToArtworkFromAbove(rows, topForTarget) {
   const approach = new AbortController();
   artworkApproach = approach;
   const { signal } = approach;
   const hash = window.location.hash;
-  const leadIndex = Math.max(0, index - 3);
-  const lead = shots[leadIndex];
-  const leadReady = prioritizeShot(lead);
-  for (const shot of shots.slice(leadIndex + 1, index)) prioritizeShot(shot);
+  const [lead, ...passing] = rows;
+  const leadReady = prioritizeGalleryRow(lead);
+  for (const row of passing) prioritizeGalleryRow(row);
 
-  function scroll(top) {
-    const smoother = window.ScrollSmoother?.get?.();
-    if (smoother?.content().contains(gallery) && !smoother.paused()) smoother.scrollTo(top, false);
-    else window.scrollTo({ top, behavior: 'instant' });
-  }
-
-  scroll(scrollTopForGalleryRow(lead.element, .5));
+  scrollGalleryTo(scrollTopForGalleryRow(lead, .5));
   return new Promise(resolve => {
     let frame;
     let timer;
@@ -222,7 +242,7 @@ function scrollToArtworkFromAbove(index, topForTarget) {
       if (signal.aborted) return;
       clearTimeout(timer);
       moving = true;
-      scroll(scrollTopForGalleryRow(lead.element, .5));
+      scrollGalleryTo(scrollTopForGalleryRow(lead, .5));
       const startTop = window.scrollY;
       const started = performance.now();
       const duration = 1000;
@@ -233,7 +253,7 @@ function scrollToArtworkFromAbove(index, topForTarget) {
         }
         const progress = Math.max(0, Math.min(1, (time - started) / duration));
         const eased = progress * progress * (3 - 2 * progress);
-        scroll(startTop + (topForTarget() - startTop) * eased);
+        scrollGalleryTo(startTop + (topForTarget() - startTop) * eased);
         if (progress < 1) frame = requestAnimationFrame(move);
         else {
           completed = true;
@@ -243,9 +263,9 @@ function scrollToArtworkFromAbove(index, topForTarget) {
       frame = requestAnimationFrame(move);
     }
 
-    // Let the first image paint before scrolling, with a bound for slow connections.
+    // Let the starting row paint before scrolling, even if an embedded player is still loading.
     timer = setTimeout(start, 500);
-    void leadReady.then(() => {
+    void leadReady?.then(() => {
       if (signal.aborted || moving) return;
       clearTimeout(timer);
       timer = setTimeout(start, 160);
@@ -377,7 +397,7 @@ function trackGalleryPosition() {
       updatePosition();
     }
   });
-  return updatePosition;
+  return { capturePosition, updatePosition };
 }
 
 function setupClassicGalleryScroll() {
@@ -1774,13 +1794,16 @@ async function loadGallery() {
     const position = !filters?.active || (savedPosition?.filename &&
       entries.some(entry => GalleryData.images(entry).includes(savedPosition.filename))) ? savedPosition : undefined;
     const restoredShot = restoreGalleryPosition(position);
-    const updatePosition = trackGalleryPosition();
+    const { capturePosition, updatePosition } = trackGalleryPosition();
     loadVisibleShotsFirst(updatePosition);
     const mountedEmbeds = renderEmbeds
       ? GalleryEmbeds.mount(gallery, entries, shots.map(shot => shot.element),
         galleryAssetUrl(gallery.dataset.galleryEmbeds), galleryAssetUrl)
       : undefined;
     const embedsReady = joinedAssets && mountedEmbeds ? mountedEmbeds.then(arrangeJoinedAssets) : mountedEmbeds;
+    let embedsMounted = !embedsReady;
+    void embedsReady?.then(() => { embedsMounted = true; });
+    let revealRequest = 0;
     if (restoreFocus) shots[0]?.link.focus({ preventScroll: true });
     galleryStatus.hidden = entries.length > 0;
     if (!entries.length) galleryStatus.textContent = 'This gallery has no artworks with the selected filters.';
@@ -1796,27 +1819,63 @@ async function loadGallery() {
         element: shot.element, link: shot.link, image: shot.image, filenames: shot.filenames,
         get visibleVariant() { return shot.comparison?.visibleVariant ?? 0; }
       })),
+      async stageArtworkArrival(reference, { approach = false, useFirst = false, signal } = {}) {
+        const found = findGalleryImage(reference) ?? (useFirst && shots[0] ? { shot: shots[0], variant: 0 } : null);
+        if (!found || signal?.aborted) return;
+        const { shot, variant } = found;
+        shot.comparison?.select(variant);
+        prioritizeShot(shot);
+        await embedsReady;
+        if (signal?.aborted) return;
+        const rows = approach && !reducedMotion.matches ? artworkLeadIn(shot.element) : [];
+        const lead = rows[0] ?? shot.element;
+        const ready = prioritizeGalleryRow(lead);
+        const place = () => {
+          scrollGalleryTo(rows.length ? scrollTopForGalleryRow(lead, .5) : scrollTopForArtwork(lead));
+          // Showing the frame can resize its viewport before the scroll event is delivered.
+          capturePosition();
+        };
+        place();
+        if (ready) {
+          let timeout;
+          await Promise.race([ready, new Promise(resolve => { timeout = setTimeout(resolve, 600); })]);
+          clearTimeout(timeout);
+        }
+        if (!signal?.aborted) place();
+      },
       revealImage(reference, scrollTop, { approach = false } = {}) {
         artworkApproach?.abort();
+        const request = ++revealRequest;
         const found = findGalleryImage(reference);
         if (!found) return false;
-        const { index, shot, variant } = found;
+        const { shot, variant } = found;
         const hash = window.location.hash;
-        const topForTarget = () => scrollTop ?? scrollTopForGalleryRow(shot.element, .5);
+        const topForTarget = () => scrollTop ?? scrollTopForArtwork(shot.element);
         const center = () => {
           if (window.location.hash !== hash) return;
-          window.scrollTo({ top: topForTarget(), behavior: 'instant' });
+          scrollGalleryTo(topForTarget());
         };
         const ready = prioritizeShot(shot);
         shot.comparison?.select(variant);
-        if (approach && index > 0 && scrollTop === undefined && !reducedMotion.matches) {
-          return scrollToArtworkFromAbove(index, topForTarget).then(completed => {
-            if (completed) void settleGalleryLayout(center, ready, embedsReady);
-          });
+        const animated = approach && scrollTop === undefined && !reducedMotion.matches;
+        function reveal() {
+          const rows = animated ? artworkLeadIn(shot.element) : [];
+          if (rows.length) {
+            return scrollToArtworkFromAbove(rows, topForTarget).then(completed => {
+              if (completed) void settleGalleryLayout(center, ready, embedsReady);
+            });
+          }
+          center();
+          void settleGalleryLayout(center, ready, embedsReady);
+          return true;
         }
-        center();
-        void settleGalleryLayout(center, ready, embedsReady);
-        return true;
+        if (animated && !embedsMounted) {
+          let arrival;
+          return settleGalleryLayout(() => {
+            if (request === revealRequest && window.location.hash === hash) arrival = reveal();
+          }, undefined, embedsReady).then(() => arrival);
+        }
+        return reveal();
       },
       // Uncover the desktop gallery after the landing image and scroll offset
       // are ready, including any JPG retry / WebP fallback.
