@@ -140,7 +140,8 @@
       navigationTimer = undefined;
       if (unavailable()) { cancel(); return; }
       diagnostics?.event('gallery-swipe', 'navigation started', { destination: url.pathname });
-      window.location.assign(url.href);
+      const destinationWindow = window.frameElement?.hasAttribute('data-eve-gallery-frame') ? window.parent : window;
+      destinationWindow.location.assign(url.href);
     }, feedbackDuration);
   }
 

@@ -5,6 +5,7 @@ const galleryDiagnostics = window.PortfolioDiagnostics;
 const galleryContent = document.querySelector('.gallery-content, .gallery-map-page');
 const gallery = document.querySelector('.gallery');
 const galleryRevision = document.body.dataset.galleryRevision;
+const galleryBaseUrl = document.baseURI;
 const galleryAccess = window.galleryAccess;
 const imageResolution = galleryAccess?.resolution ?? GalleryResolution.current();
 const galleryAssetVersions = JSON.parse(document.body.dataset.galleryAssetVersions || '{}');
@@ -57,7 +58,7 @@ function fitGallery() {
 fitGallery();
 window.addEventListener('resize', () => {
   fitGallery();
-  restoreGalleryViewportPosition?.();
+  if (!artworkApproach) restoreGalleryViewportPosition?.();
   if (viewer.open && GalleryResolution.current() === '4k') {
     void loadViewerOriginal(shots[current], comparisonIndex);
   }
@@ -221,6 +222,7 @@ function scrollToArtworkFromAbove(index, topForTarget) {
       if (signal.aborted) return;
       clearTimeout(timer);
       moving = true;
+      scroll(scrollTopForGalleryRow(lead.element, .5));
       const startTop = window.scrollY;
       const started = performance.now();
       const duration = 1000;
@@ -1407,7 +1409,7 @@ function setupGalleryComparison(entry, link, sources, shotIndex, useOriginal) {
 }
 
 function galleryAssetUrl(filename) {
-  const url = new URL(encodeURIComponent(filename), gallery.dataset.galleryRoot || document.baseURI);
+  const url = new URL(encodeURIComponent(filename), gallery.dataset.galleryRoot || galleryBaseUrl);
   const revision = galleryAssetVersions[filename] ?? galleryRevision;
   if (revision) url.searchParams.set('v', revision);
   return url.href;

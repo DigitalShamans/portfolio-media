@@ -33,6 +33,7 @@
 <html lang="en" data-gallery4k-media="{{ site.gallery_4k_media | escape }}" data-gallery-base-url="{{ site.baseurl | escape }}" data-gallery-webp-revision="{{ site.gallery_webp_revision | escape }}"{% if local_gallery_source %} data-gallery-local-images="true"{% endif %}{% if public_mode == 'site-previews' and measured_originals == false %} data-gallery-site-previews="true"{% elsif public_mode != 'site-previews' and site.data.gallery_delivery.revision and local_gallery_source == nil %} data-gallery-originals-origin="{{ site.data.gallery_delivery.service_origin | escape }}" data-gallery-originals-revision="{{ site.data.gallery_delivery.revision | escape }}" data-gallery-originals-gallery-revisions="{{ site.data.gallery_delivery.gallery_revisions | jsonify | escape }}"{% endif %}>
 <head>
   <meta charset="utf-8">
+  <script src="{{ '/assets/eve-gallery-navigation.js' | relative_url }}?v=1" data-eve-gallery-navigation></script>
   {% include portfolio-diagnostics.html section='gallery' %}
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
@@ -43,7 +44,7 @@
   {% include site-favicon.html %}
   <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}?v=15">
   <link rel="stylesheet" href="../gallery.css?v=61">
-  {% if commentary or gallery_metadata %}<link rel="stylesheet" href="{{ '/assets/gallery-commentary.css' | relative_url }}?v=37">{% endif %}
+  {% if commentary or gallery_metadata %}<link rel="stylesheet" href="{{ '/assets/gallery-commentary.css' | relative_url }}?v=38">{% endif %}
   {% if gallery_page.gallery_stylesheet %}<link rel="stylesheet" href="{{ gallery_page.gallery_stylesheet | relative_url }}?v=2">{% endif %}
   <link rel="stylesheet" href="{{ '/galleries/gallery-captions.css' | relative_url }}?v=1">
   <link rel="expect" href="#gallery-edge-ready" blocking="render">
@@ -147,7 +148,7 @@
   <script src="{{ '/assets/portfolio-metadata.js' | relative_url }}?v=11" defer></script>
   <script src="{{ '/galleries/gallery-captions.js' | relative_url }}?v=4" defer></script>
   {% if commentary or gallery_metadata %}
-    <script src="{{ '/assets/gallery-commentary.js' | relative_url }}?v=76" defer></script>
+    <script src="{{ '/assets/gallery-commentary.js' | relative_url }}?v=77" defer></script>
   {% endif %}
   <script src="{{ '/assets/page-scroll-motion.js' | relative_url }}?v=10" defer></script>
   {% include gallery-metadata-inspector-bootstrap.html %}

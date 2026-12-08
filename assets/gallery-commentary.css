@@ -23,6 +23,28 @@
   user-select: none;
 }
 
+:root[data-eve-gallery-open] {
+  overflow: hidden;
+  scrollbar-gutter: auto;
+}
+
+[data-eve-gallery-frame] {
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  border: 0;
+  background: var(--background);
+}
+
+[data-eve-gallery-frame][aria-hidden] {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+:root[data-eve-gallery-viewer-open] .gallery-commentary { display: none; }
+
 .gallery-commentary[data-positioned] {
   inset: max(var(--commentary-top), env(safe-area-inset-top, 0px)) auto auto
     max(var(--commentary-left), env(safe-area-inset-left, 0px));

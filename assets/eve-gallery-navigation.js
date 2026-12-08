@@ -1,0 +1,116 @@
+(() => {
+  'use strict';
+
+  const owner = window.frameElement;
+  if (owner?.hasAttribute('data-eve-gallery-frame')) {
+    window.PortfolioDiagnostics = window.parent.PortfolioDiagnostics;
+    document.addEventListener('DOMContentLoaded', async () => {
+      const base = document.querySelector('base') ?? document.head.appendChild(document.createElement('base'));
+      base.target = '_top';
+      const gallery = await window.GalleryViewer?.ready;
+      owner.dispatchEvent(new CustomEvent('eve-gallery-ready', { detail: gallery }));
+    }, { once: true });
+    return;
+  }
+
+  const initialUrl = new URL(location.href);
+  const base = document.documentElement.dataset.galleryBaseUrl ?? '';
+  const galleryPath = /^\/(?:artur\/)?galleries\/[a-z0-9-]+\/$/;
+  let current;
+  let initialTitle;
+  let background = [];
+  let fullscreenObserver;
+
+  function supports(url) {
+    return url.origin === initialUrl.origin && url.pathname.startsWith(base + '/') &&
+      galleryPath.test(url.pathname.slice(base.length));
+  }
+
+  function prepare(url, signal) {
+    if (!supports(url) || signal.aborted) return Promise.resolve(null);
+    const source = new URL(url.href);
+    source.hash = '';
+    const frame = document.createElement('iframe');
+    frame.dataset.eveGalleryFrame = '';
+    frame.title = 'Portfolio gallery';
+    frame.allowFullscreen = true;
+    frame.inert = true;
+    frame.setAttribute('aria-hidden', 'true');
+    frame.src = source.href;
+
+    return new Promise(resolve => {
+      const timeout = setTimeout(cancel, 15000);
+      function finish(view) {
+        clearTimeout(timeout);
+        signal.removeEventListener('abort', cancel);
+        frame.removeEventListener('eve-gallery-ready', ready);
+        frame.removeEventListener('load', checkDocument);
+        if (!view) frame.remove();
+        resolve(view);
+      }
+
+      function cancel() { finish(null); }
+
+      function ready(event) {
+        const viewDocument = frame.contentDocument;
+        const commentary = viewDocument?.querySelector('.gallery-commentary');
+        const gallery = event.detail;
+        if (!commentary || !gallery || viewDocument.URL !== source.href) {
+          cancel();
+          return;
+        }
+        frame.title = viewDocument.title;
+        finish({ frame, document: viewDocument, window: frame.contentWindow, gallery, commentary, url: source });
+      }
+
+      function checkDocument() {
+        // A missing route or a locked gallery has no embedded public renderer.
+        if (!frame.contentDocument?.querySelector('script[data-eve-gallery-navigation]')) cancel();
+      }
+
+      frame.addEventListener('eve-gallery-ready', ready);
+      frame.addEventListener('load', checkDocument);
+      signal.addEventListener('abort', cancel, { once: true });
+      document.body.append(frame);
+    });
+  }
+
+  function show(view) {
+    fullscreenObserver?.disconnect();
+    if (!current) {
+      initialTitle = document.title;
+      background = [...document.body.children].filter(element => !element.inert && !element.matches(
+        '.gallery-commentary-layer, .portfolio-diagnostics, [data-eve-gallery-frame]'
+      ));
+      for (const element of background) element.inert = true;
+    }
+    current?.frame.remove();
+    current = view;
+    document.title = view.document.title;
+    document.documentElement.dataset.eveGalleryOpen = '';
+    view.frame.removeAttribute('aria-hidden');
+    view.frame.inert = false;
+    const viewer = view.document.querySelector('#viewer');
+    const syncViewer = () => document.documentElement.toggleAttribute('data-eve-gallery-viewer-open', viewer?.open === true);
+    syncViewer();
+    if (viewer) {
+      fullscreenObserver = new MutationObserver(syncViewer);
+      fullscreenObserver.observe(viewer, { attributes: true, attributeFilter: ['open'] });
+    }
+  }
+
+  function close() {
+    if (!current) return;
+    fullscreenObserver?.disconnect();
+    current?.frame.remove();
+    current = undefined;
+    for (const element of background) element.inert = false;
+    background = [];
+    document.title = initialTitle;
+    delete document.documentElement.dataset.eveGalleryOpen;
+    delete document.documentElement.dataset.eveGalleryViewerOpen;
+  }
+
+  window.EveGalleryNavigation = { supports, prepare, show, close, initialUrl,
+    get current() { return current; } };
+})();

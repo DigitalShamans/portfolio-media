@@ -7,7 +7,8 @@ const test = require('node:test');
 const vm = require('node:vm');
 
 const script = fs.readFileSync(path.join(__dirname, '../../assets/gallery-commentary.js'), 'utf8');
-const helpers = script.slice(script.indexOf('  function historyLocation()'), script.indexOf('  function setMode('));
+const readWindow = script.slice(script.indexOf('  function galleryWindow()'), script.indexOf('  function enableDockMovement('));
+const helpers = readWindow + script.slice(script.indexOf('  function historyLocation()'), script.indexOf('  function setMode('));
 const home = 'https://digitalshamans.co.uk/artur/';
 
 function navigation(href, storage = new Map(), position = null, snapshot, readManualPlacement = () => undefined) {
