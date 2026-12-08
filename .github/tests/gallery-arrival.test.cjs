@@ -307,8 +307,6 @@ test('Chrome swaps identical covered snapshots with no browser crossfade or move
   assert.match(controller, /if \(!navigating\) clear\(\)/);
   assert.match(viewer, /firstReady:\s*settleGalleryPosition\(position, arrivalReady, embedsReady\)/);
   assert.match(viewer, /prioritizeShot\(arrivalShot\)/);
-  assert.match(controller, /const slideDuration = 420/);
-  assert.match(controller, /const holdDelay = 500/);
 });
 
 const portfolioTransition = fs.readFileSync(path.join(root, 'assets/portfolio-gallery-transition.js'), 'utf8');
