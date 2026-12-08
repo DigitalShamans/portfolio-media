@@ -2539,7 +2539,11 @@
     restore?.addEventListener('click', reopen);
     logoRestore?.addEventListener('click', reopenFromLogo);
     explore.addEventListener('click', () => openCurrent());
-    searchBack.addEventListener('click', () => openCurrent());
+    searchBack.addEventListener('click', () => {
+      openCurrent(activeProject);
+      // Keep the page note until the visitor settles on another artwork.
+      galleryMatch = {};
+    });
     if (restart) {
       document.addEventListener('click', event => {
         if (!dialogueEnabled || panel.hidden || dock.hasAttribute('data-flying') || !event.detail ||

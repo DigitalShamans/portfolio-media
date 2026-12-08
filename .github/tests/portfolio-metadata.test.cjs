@@ -947,7 +947,7 @@ test('the Assistant honours authored online text and intentional clears while re
   assert.equal(unknown.context.note, local.note);
 });
 
-test('the expanded Assistant follows the next gallery artwork and its displayed comparison', () => {
+test('Page notes restores gallery commentary until the visitor scrolls to the next artwork', () => {
   const { PortfolioMetadata } = initialize();
   let scrollTop = 0;
   let previewTimer;
@@ -959,10 +959,13 @@ test('the expanded Assistant follows the next gallery artwork and its displayed 
     visibleVariant: 0,
   }));
   const elements = items.map(item => item.element);
-  const searchBack = {};
+  let pageNotes;
+  const searchBack = { addEventListener(_type, handler) { pageNotes = handler; } };
   const context = runInNewContext([
     commentaryScript.slice(commentaryScript.indexOf('    function currentImage('), commentaryScript.indexOf('    function collapse(')),
+    commentaryScript.slice(commentaryScript.indexOf('    function showCurrentContext('), commentaryScript.indexOf('    invitation?.querySelector(')),
     commentaryScript.slice(commentaryScript.indexOf('    function showMatch('), commentaryScript.indexOf('    function revealMatch(')),
+    commentaryScript.slice(commentaryScript.indexOf("    searchBack.addEventListener('click'"), commentaryScript.indexOf('    if (restart) {')),
     '({ showMatch, schedulePreview })',
   ].join('\n'), {
     mode: 'questions', staticPage: false, protectedAccess: undefined, shownArtwork: undefined, galleryMatch: undefined, conversation: undefined,
@@ -974,6 +977,7 @@ test('the expanded Assistant follows the next gallery artwork and its displayed 
       second: { title: 'Atrium', description: 'Second description' }, comparison: { caption: 'Comparison caption' } },
     activeProject: { label: 'Gallery', note: 'Gallery notes' }, notesById: new Map(), notesByFilename: new Map(),
     searchForm: { dataset: { artworks: '/artworks.json' } }, searchInput: {}, searchStatus: {}, searchBack, about: undefined,
+    panel: { hidden: false }, searchRequest: 0,
     artworkApproach: undefined,
     timer: undefined, setTimeout: callback => { previewTimer = callback; }, clearTimeout: () => { previewTimer = undefined; },
     showQuestions: (note, _match, moveFocus) => displayed.push({ label: note.label, note: note.note, moveFocus }),
@@ -990,12 +994,18 @@ test('the expanded Assistant follows the next gallery artwork and its displayed 
   assert.deepEqual(displayed, [{ label: 'Vault', note: 'Search result notes', moveFocus: true }]);
   assert.equal(searchBack.hidden, false);
 
+  pageNotes();
+  settlePreview();
+  assert.deepEqual(displayed.at(-1), { label: 'Gallery', note: 'Gallery notes', moveFocus: true });
+  assert.equal(searchBack.hidden, true);
+  assert.equal(displayed.length, 2);
+
   scrollTop = 620;
   settlePreview();
   assert.deepEqual(displayed.at(-1), { label: 'Atrium', note: 'Second description', moveFocus: false });
   assert.equal(searchBack.hidden, true);
   settlePreview();
-  assert.equal(displayed.length, 2);
+  assert.equal(displayed.length, 3);
 
   items[1].visibleVariant = 1;
   settlePreview();
