@@ -8,6 +8,7 @@ import re
 import subprocess
 import sys
 from urllib.parse import unquote, urljoin, urlsplit
+from uuid import UUID
 
 
 HOMEPAGES = (Path('index.html'), Path('artur/index.html'))
@@ -95,6 +96,35 @@ def collect_gallery_listings(site, homepages, resume):
     )
     personal |= galleries(PERSONAL_RESUME, resume.links)
     return {'personal': sorted(personal), 'studio': sorted(studio)}
+
+
+def collect_gallery_catalogue(site):
+    """Include each rendered public gallery with a manifest, even when unlisted."""
+    catalogue = []
+    identities = set()
+    for path in sorted((site / 'galleries').glob('*/gallery.json')):
+        slug = path.parent.name
+        if slug == 'hb-rzstart' or not (path.parent / 'index.html').is_file():
+            continue
+        if not GALLERY_ROUTE.fullmatch(f'/galleries/{slug}/'):
+            raise ValueError(f'Invalid public gallery directory: {slug}')
+        manifest = json.loads(path.read_text(encoding='utf-8-sig'))
+        if isinstance(manifest, list):
+            manifest = {}
+        if not isinstance(manifest, dict) or manifest.get('slug', slug) != slug:
+            raise ValueError(f'The public manifest does not match gallery {slug}.')
+
+        title = manifest.get('title')
+        row = {'slug': slug, 'title': title.strip() if isinstance(title, str) and title.strip()
+               else slug.replace('-', ' ').replace('_', ' ').title()}
+        if (identity := manifest.get('galleryId')) is not None:
+            identity = UUID(identity)
+            if identity.int == 0 or identity in identities:
+                raise ValueError(f'Invalid or duplicate public gallery ID for {slug}: {identity}')
+            identities.add(identity)
+            row['galleryId'] = str(identity)
+        catalogue.append(row)
+    return catalogue
 
 
 def has_gallery_page(site, homepage, href):
@@ -189,7 +219,9 @@ def main():
         resume.close()
         revision = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
         listings = {'schemaVersion': 1, 'source': revision, **collect_gallery_listings(site, homepages, resume)}
+        listings['catalogue'] = collect_gallery_catalogue(site)
         (site / 'gallery-listings.json').write_text(json.dumps(listings, indent=2) + '\n', encoding='utf-8')
+        print(f'Published {len(listings["catalogue"])} public gallery catalogue entries.')
         print(f'Published {len(listings["personal"])} Personal and {len(listings["studio"])} Studio gallery listings.')
     return 0
 
