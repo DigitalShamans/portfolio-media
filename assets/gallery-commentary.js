@@ -1,6 +1,7 @@
 (() => {
   'use strict';
 
+  if (window.frameElement?.hasAttribute('data-eve-gallery-frame')) return;
   const dock = document.querySelector('.gallery-commentary');
   if (!dock) return;
   const trigger = dock.querySelector('.gallery-commentary__trigger');
@@ -24,22 +25,16 @@
   const searchInput = panel.querySelector('.gallery-commentary__search-input');
   const searchStatus = panel.querySelector('.gallery-commentary__search-status');
   const searchBack = panel.querySelector('.gallery-commentary__search-back');
-  const restore = document.querySelector('.gallery-commentary-restore');
-  const galleryTitle = document.querySelector('.gallery-content .intro h1')?.textContent.trim();
+  const initialRestore = document.querySelector('.gallery-commentary-restore');
+  let restore = initialRestore;
   const voice = dock.dataset.voice;
   const restart = panel.querySelector('.gallery-commentary__restart');
-  const dialogueEnabled = Boolean(restart);
-  const data = JSON.parse(dock.dataset.commentary) ?? {};
-  const context = data.context ?? data[voice];
-  const project = context?.note ? context : {
-    label: dock.dataset.galleryTitle,
-    note: dock.dataset.galleryDescription || dock.dataset.galleryTitle,
-  };
+  const initialPage = readPage(dock);
+  let { galleryTitle, staticPage, about, project, dialogueEnabled, pageKey, localArtworks, notesById, notesByFilename } = initialPage;
   if (!project?.note) return;
   enableChristmasIcon(document.currentScript?.src);
-  const logoRestore = attachLogoRestore();
-  const staticPage = dock.hasAttribute('data-commentary-page');
-  const about = dock.dataset.commentaryAbout ? JSON.parse(dock.dataset.commentaryAbout) : null;
+  const initialLogoRestore = attachLogoRestore();
+  let logoRestore = initialLogoRestore;
   const topLeft = { x: 0, y: 0 };
   const navigationType = performance.getEntriesByType('navigation')[0]?.type;
   const reload = navigationType === 'reload';
@@ -53,19 +48,6 @@
   const { place: placeDock, placeAt: placeDockAt, flyTo: flyDockTo, crossGallery, followArtwork, getPosition: dockPosition,
     flyBetweenDockAndLogo, flyToAbout, stopFlight, snapshotFlight: snapshotDockFlight, resumeFlight: resumeDockFlight,
     manualPlacement: manualDockPlacement } = enableDockMovement();
-
-  const notesById = new Map();
-  const notesByFilename = new Map();
-  const localArtworks = [];
-  for (const artwork of data.artworks ?? []) {
-    const artworkContext = artwork.context ?? artwork[voice];
-    if (!artworkContext?.note) continue;
-    const text = { ...artworkContext, label: artwork.label };
-    if (artwork.artworkId) notesById.set(artwork.artworkId, text);
-    else if (artwork.image) notesByFilename.set(artwork.image, text);
-    const reference = artwork.artworkId ?? artwork.image;
-    if (reference && artwork.label) localArtworks.push({ reference, title: artwork.label, context: text });
-  }
 
   const visitKey = 'gallery-commentary:' + voice;
   const dismissalKey = 'gallery-commentary:dismissed';
@@ -82,6 +64,35 @@
   const noArtworks = {};
   const noTopics = [];
   let searchRequest = 0;
+
+  function readPage(element) {
+    const data = JSON.parse(element.dataset.commentary) ?? {};
+    const context = data.context ?? data[voice];
+    const notesById = new Map();
+    const notesByFilename = new Map();
+    const localArtworks = [];
+    for (const artwork of data.artworks ?? []) {
+      const artworkContext = artwork.context ?? artwork[voice];
+      if (!artworkContext?.note) continue;
+      const text = { ...artworkContext, label: artwork.label };
+      if (artwork.artworkId) notesById.set(artwork.artworkId, text);
+      else if (artwork.image) notesByFilename.set(artwork.image, text);
+      const reference = artwork.artworkId ?? artwork.image;
+      if (reference && artwork.label) localArtworks.push({ reference, title: artwork.label, context: text });
+    }
+    return {
+      galleryTitle: element.ownerDocument.querySelector('.gallery-content .intro h1')?.textContent.trim(),
+      staticPage: element.hasAttribute('data-commentary-page'),
+      about: element.dataset.commentaryAbout ? JSON.parse(element.dataset.commentaryAbout) : null,
+      dialogueEnabled: Boolean(restart) && element.hasAttribute('data-dialogue'),
+      pageKey: element.dataset.commentaryPage,
+      project: context?.note ? context : {
+        label: element.dataset.galleryTitle,
+        note: element.dataset.galleryDescription || element.dataset.galleryTitle,
+      },
+      localArtworks, notesById, notesByFilename
+    };
+  }
 
   function enableChristmasIcon(scriptUrl) {
     // Keep the Christmas icon through 12 January in Athens.
@@ -108,9 +119,9 @@
     icon.src = new URL('eve-christmas-2026.webp', scriptUrl).href;
   }
 
-  function attachLogoRestore() {
-    const brand = document.querySelector('.site-brand');
-    const button = document.querySelector('.gallery-commentary-logo-restore');
+  function attachLogoRestore(viewDocument = document, signal) {
+    const brand = viewDocument.querySelector('.site-brand');
+    const button = viewDocument.querySelector('.gallery-commentary-logo-restore');
     if (!brand || !button) return;
     const header = brand.parentElement;
     const navigation = header.querySelector('.site-nav');
@@ -138,7 +149,12 @@
     resize.observe(brand);
     resize.observe(header);
     if (navigation) resize.observe(navigation);
+    signal?.addEventListener('abort', () => resize.disconnect(), { once: true });
     return button;
+  }
+
+  function galleryWindow() {
+    return window.EveGalleryNavigation?.current?.window ?? window;
   }
 
   function enableDockMovement() {
@@ -518,7 +534,7 @@
       watchArtwork(anchor);
       const started = performance.now();
       let lastTime = started;
-      let lastScroll = window.scrollY ?? 0;
+      let lastScroll = galleryWindow().scrollY ?? 0;
       let nextTargetCheck = started;
       const aim = { ...landing };
       return new Promise(resolve => {
@@ -551,7 +567,7 @@
           target = fitDockPoint(target, panel, view);
           target.y = Math.max(upper, Math.min(target.y, lower));
           // Carry the aim with scroll immediately and ease changes of destination.
-          const scroll = window.scrollY ?? 0;
+          const scroll = galleryWindow().scrollY ?? 0;
           const blend = 1 - Math.exp(-(now - lastTime) / 72);
           aim.y -= scroll - lastScroll;
           aim.x += (target.x - aim.x) * blend;
@@ -1018,7 +1034,7 @@
   }
 
   function captureHistorySource() {
-    return { top: Math.max(0, window.scrollY), mode, about: activeProject === about, dockPosition: dockPosition(),
+    return { top: Math.max(0, galleryWindow().scrollY), mode, about: activeProject === about, dockPosition: dockPosition(),
       dockPlacementRevision: manualDockPlacement()?.revision ?? 0 };
   }
 
@@ -1233,7 +1249,7 @@
   }
 
   function showQuestions(context, match, moveFocus = true) {
-    if (fullPortfolio && activeProject === project) exploredPortfolio = true;
+    if (staticPage && fullPortfolio && activeProject === project) exploredPortfolio = true;
     showNote(context);
     const prompts = context.questions ?? activeProject.questions ?? [];
     rememberVisit();
@@ -1885,7 +1901,8 @@
   }
 
   async function start() {
-    const galleryReady = staticPage ? undefined : window.GalleryViewer?.ready;
+    const initialGalleryReady = staticPage ? undefined : window.GalleryViewer?.ready;
+    let galleryReady = initialGalleryReady;
     const protectedAccess = staticPage ? undefined : window.galleryAccess;
     const filters = globalThis.window?.PortfolioFilters;
     const closeFilterOptions = enableFilterControls(filters);
@@ -1904,6 +1921,9 @@
     let crossingInProgress = false;
     let jumpNext = true;
     let galleryIconSession;
+    let galleryEvents;
+    let pendingGallery;
+    let galleryNavigationRequest;
     const crossingInterval = 7;
     const itemIndex = new Map();
     const visible = new Set();
@@ -1968,7 +1988,7 @@
         placeDock();
       }
       const time = performance.now();
-      const top = window.scrollY;
+      const top = galleryWindow().scrollY;
       if (galleryScrollSample) {
         const elapsed = time - galleryScrollSample.time;
         const distance = top - galleryScrollSample.top;
@@ -1982,10 +2002,12 @@
     }
 
     function scheduleGalleryCrossing() {
-      if (!crossingsReady || artworkApproach || crossingInProgress || crossingFrame !== undefined) return;
+      if (!crossingsReady || galleryNavigationRequest !== undefined || artworkApproach ||
+          crossingInProgress || crossingFrame !== undefined) return;
       crossingFrame = requestAnimationFrame(() => {
         crossingFrame = undefined;
-        if (artworkApproach || document.hidden || document.querySelector('dialog[open]')) return;
+        if (galleryNavigationRequest !== undefined || artworkApproach || document.hidden ||
+            document.querySelector('dialog[open]')) return;
         followArtwork();
         const index = currentImage();
         if (index === undefined) return;
@@ -2080,6 +2102,7 @@
     )?.dataset.homeLink;
 
     function selectSection(section) {
+      if (!staticPage) return;
       const context = section === 'about' ? about : project;
       if (!context || activeProject === context) return;
       if (section !== 'about' && aboutFlight && !aboutFlight.pending) stopFlight();
@@ -2132,7 +2155,7 @@
     }
 
     function showCurrentContext(context, moveFocus) {
-      if (fullPortfolio && activeProject === project && !exploredPortfolio) {
+      if (staticPage && fullPortfolio && activeProject === project && !exploredPortfolio) {
         rememberVisit();
         setMode('opening');
         if (moveFocus) panelToggle.focus({ preventScroll: true });
@@ -2189,8 +2212,8 @@
     });
 
     function isCurrent(entry) {
-      const pageKey = about && activeProject === about ? 'about' : dock.dataset.commentaryPage;
-      return pageKey ? entry.key === pageKey : entry.url === location.pathname;
+      const key = about && activeProject === about ? 'about' : pageKey;
+      return key ? entry.key === key : entry.url === location.pathname;
     }
 
     function currentTopic() {
@@ -2246,7 +2269,7 @@
     function revealMatch(entry, scrollTop, approach) {
       if (!entry.reference) {
         lastCrossingArtwork = undefined;
-        window.scrollTo({ top: scrollTop ?? 0, behavior: 'instant' });
+        galleryWindow().scrollTo({ top: scrollTop ?? 0, behavior: 'instant' });
         return;
       }
       const hash = location.hash;
@@ -2418,6 +2441,11 @@
       const galleryJump = Boolean(entry.reference || entry.manifest || (!staticPage && !crossPage));
       const source = captureHistorySource();
       if (crossPage) {
+        const navigation = globalThis.window?.EveGalleryNavigation;
+        if (!protectedAccess && navigation?.supports(url)) {
+          await showGalleryResult(url, source, request, match, result ? query : undefined);
+          return;
+        }
         if (galleryJump) void flyDockTo(topLeft);
         rememberCrossPageArrival(url, source, galleryJump);
         location.assign(url.href);
@@ -2432,12 +2460,13 @@
           return;
         }
       }
-      if (location.hash !== url.hash || (!entry.reference && window.scrollY > 1)) {
+      if (location.hash !== url.hash || (!entry.reference && galleryWindow().scrollY > 1)) {
         pushHistoryLocation(url.href, { destination: 'search', dockPosition: dockPosition() }, source);
       }
       showMatch(match, result ? query : undefined, true);
     });
     searchInput.addEventListener('input', () => {
+      pendingGallery?.abort();
       searchRequest++;
       searchStatus.textContent = '';
     });
@@ -2485,9 +2514,9 @@
     logoRestore?.addEventListener('click', reopenFromLogo);
     explore.addEventListener('click', () => openCurrent());
     searchBack.addEventListener('click', () => openCurrent());
-    if (dialogueEnabled) {
+    if (restart) {
       document.addEventListener('click', event => {
-        if (panel.hidden || dock.hasAttribute('data-flying') || !event.detail ||
+        if (!dialogueEnabled || panel.hidden || dock.hasAttribute('data-flying') || !event.detail ||
             event.defaultPrevented || event.button !== 0 ||
             event.ctrlKey || event.metaKey || event.shiftKey || event.altKey ||
             event.target.closest?.('button, input, select, textarea, summary, a:not(.shot)')) return;
@@ -2544,6 +2573,139 @@
     window.addEventListener('scroll', schedulePreview, { passive: true });
     window.addEventListener('resize', schedulePreview, { passive: true });
 
+    function canUseOriginalPage(url) {
+      const { initialUrl } = window.EveGalleryNavigation;
+      return url.pathname === initialUrl.pathname && url.search === initialUrl.search;
+    }
+
+    async function prepareGallery(url) {
+      pendingGallery?.abort();
+      const pending = new AbortController();
+      pendingGallery = pending;
+      const view = await window.EveGalleryNavigation.prepare(url, pending.signal);
+      if (pendingGallery === pending) pendingGallery = undefined;
+      return view;
+    }
+
+    async function showGalleryResult(url, source, request, match, query) {
+      const href = location.href;
+      const original = canUseOriginalPage(url);
+      galleryNavigationRequest = request;
+      searchStatus.textContent = 'Loading gallery…';
+      const [view] = await Promise.all([
+        original ? undefined : prepareGallery(url),
+        flyDockTo(topLeft),
+      ]);
+      if (galleryNavigationRequest === request) galleryNavigationRequest = undefined;
+      if (request !== searchRequest || href !== location.href) {
+        view?.frame.remove();
+        return;
+      }
+      if (!original && !view) {
+        searchStatus.textContent = 'Could not load this gallery. Try again.';
+        return;
+      }
+      pushHistoryLocation(url.href, { destination: 'search', dockPosition: dockPosition() }, source);
+      mountGallery(view);
+      showMatch(match, query, true);
+    }
+
+    function mountGallery(view) {
+      galleryEvents?.abort();
+      const navigation = window.EveGalleryNavigation;
+      if (view) navigation.show(view);
+      else navigation.close();
+      const page = view ? readPage(view.commentary) : initialPage;
+      ({ galleryTitle, staticPage, about, project, dialogueEnabled, pageKey, localArtworks, notesById, notesByFilename } = page);
+      activeProject = project;
+      displayed = shownArtwork = galleryMatch = conversation = artworkApproach = galleryScrollSample = undefined;
+      galleryScrollSpeed = 0;
+      galleryReady = view ? Promise.resolve(view.gallery) : initialGalleryReady;
+      stopFlight();
+      if (restart) restart.hidden = true;
+      const signal = bindGallery();
+      if (view) {
+        restore = view.document.querySelector('.gallery-commentary-restore');
+        logoRestore = attachLogoRestore(view.document, signal);
+        restore?.addEventListener('click', reopen, { signal });
+        logoRestore?.addEventListener('click', reopenFromLogo, { signal });
+        view.document.documentElement.toggleAttribute('data-eve-christmas',
+          document.documentElement.hasAttribute('data-eve-christmas'));
+      } else {
+        restore = initialRestore;
+        logoRestore = initialLogoRestore;
+      }
+      if (restore) restore.hidden = mode !== 'dismissed';
+      if (logoRestore) logoRestore.hidden = mode !== 'dismissed';
+    }
+
+    function bindGallery() {
+      const events = new AbortController();
+      galleryEvents = events;
+      const { signal } = events;
+      const view = galleryWindow();
+      rendered = undefined;
+      items = [];
+      visible.clear();
+      itemIndex.clear();
+      crossingsReady = false;
+      lastCrossingArtwork = undefined;
+      if (crossingFrame !== undefined) cancelAnimationFrame(crossingFrame);
+      crossingFrame = undefined;
+      void galleryReady?.then(async gallery => {
+        if (signal.aborted || !gallery?.items.length) return;
+        rendered = gallery;
+        items = gallery.items;
+        const observer = new view.IntersectionObserver(records => {
+          if (signal.aborted) return;
+          for (const { target, isIntersecting } of records) {
+            if (isIntersecting) visible.add(target);
+            else visible.delete(target);
+          }
+          schedulePreview();
+          scheduleGalleryCrossing();
+        });
+        signal.addEventListener('abort', () => observer.disconnect(), { once: true });
+        for (const [index, item] of items.entries()) {
+          itemIndex.set(item.element, index);
+          observer.observe(item.element);
+        }
+        view.document.querySelector('.gallery')?.addEventListener('gallery-artworkchange', schedulePreview, { signal });
+        await gallery.firstReady;
+        if (signal.aborted) return;
+        if (items.length >= crossingInterval) {
+          const initialArtwork = (currentImage(itemIndex.keys()) ?? -1) + 1;
+          lastCrossingArtwork = Math.floor(initialArtwork / crossingInterval) * crossingInterval;
+          crossingsReady = true;
+        }
+        view.addEventListener('scroll', trackGalleryScroll, { passive: true, signal });
+      });
+      return signal;
+    }
+
+    if (window.EveGalleryNavigation) window.EveGalleryNavigation.refreshForFilters = async url => {
+      if (!window.EveGalleryNavigation.supports(url)) {
+        if (canUseOriginalPage(url)) {
+          pushHistoryLocation(url.href, { destination: 'filters', dockPosition: dockPosition() }, captureHistorySource());
+          mountGallery();
+          openCurrent(activeProject, false);
+        } else location.assign(url.href);
+        return true;
+      }
+      const href = location.href;
+      const request = ++searchRequest;
+      const view = await prepareGallery(url);
+      if (href !== location.href || request !== searchRequest || !view) {
+        view?.frame.remove();
+        return false;
+      }
+      const entry = historyLocation();
+      history.replaceState({ ...history.state, portfolioAssistant: { ...entry, href: url.href } }, '', url.href);
+      mountGallery(view);
+      if (!openMatchFromUrl() && mode !== 'dismissed') openCurrent(activeProject, false);
+      return true;
+    };
+
     function restoreHistoryLocation() {
       const entry = historyLocation();
       updateLocationBack();
@@ -2567,7 +2729,7 @@
         const scroll = () => window.requestAnimationFrame(() => {
           if (historyLocation() !== entry) return;
           lastCrossingArtwork = undefined;
-          window.scrollTo({ top: entry.top, behavior: 'instant' });
+          galleryWindow().scrollTo({ top: entry.top, behavior: 'instant' });
         });
         if (galleryReady && !rendered) void galleryReady.then(gallery => gallery?.firstReady).then(scroll, scroll);
         else scroll();
@@ -2575,7 +2737,29 @@
       return true;
     }
 
-    window.addEventListener('popstate', restoreHistoryLocation);
+    async function restoreGalleryHistory() {
+      pendingGallery?.abort();
+      const navigation = window.EveGalleryNavigation;
+      const url = new URL(location.href);
+      if (navigation?.current && canUseOriginalPage(url)) mountGallery();
+      else if (navigation?.supports(url) && !canUseOriginalPage(url) &&
+          (navigation.current?.url.pathname !== url.pathname || navigation.current.url.search !== url.search)) {
+        const request = ++searchRequest;
+        const view = await prepareGallery(url);
+        if (request !== searchRequest || url.href !== location.href) {
+          view?.frame.remove();
+          return;
+        }
+        if (!view) {
+          location.reload();
+          return;
+        }
+        mountGallery(view);
+      }
+      restoreHistoryLocation();
+    }
+
+    window.addEventListener('popstate', restoreGalleryHistory);
     window.addEventListener('pageshow', event => {
       if (!event.persisted) return;
       lastCrossingArtwork = undefined;
@@ -2587,7 +2771,10 @@
       if (mode === 'dismissed') setMode('collapsed');
       if (!restoreHistoryLocation() && !openMatchFromUrl(false)) setMode('collapsed');
     });
-    window.addEventListener('pagehide', () => { searchRequest++; });
+    window.addEventListener('pagehide', () => {
+      pendingGallery?.abort();
+      searchRequest++;
+    });
     window.addEventListener('hashchange', () => {
       updateLocationBack();
       if (!historyLocation()) openMatchFromUrl();
@@ -2637,29 +2824,7 @@
       else window.addEventListener('load', prefetch, { once: true });
     }
 
-    rendered = await galleryReady;
-    if (!rendered?.items.length) return;
-    items = rendered.items;
-    const observer = new IntersectionObserver(records => {
-      for (const { target, isIntersecting } of records) {
-        if (isIntersecting) visible.add(target);
-        else visible.delete(target);
-      }
-      schedulePreview();
-      scheduleGalleryCrossing();
-    });
-    for (const [index, item] of items.entries()) {
-      itemIndex.set(item.element, index);
-      observer.observe(item.element);
-    }
-    document.querySelector('.gallery')?.addEventListener('gallery-artworkchange', schedulePreview);
-    await rendered.firstReady;
-    if (items.length >= crossingInterval) {
-      const initialArtwork = (currentImage(itemIndex.keys()) ?? -1) + 1;
-      lastCrossingArtwork = Math.floor(initialArtwork / crossingInterval) * crossingInterval;
-      crossingsReady = true;
-    }
-    window.addEventListener('scroll', trackGalleryScroll, { passive: true });
+    bindGallery();
   }
 
   void start();

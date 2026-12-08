@@ -241,7 +241,8 @@
         headerHeight: siteHeader ? Math.ceil(siteHeader.getBoundingClientRect().height) : 0
       }));
     } catch { /* Page switching must still work without storage. */ }
-    window.location.assign(target.href);
+    const destinationWindow = window.frameElement?.hasAttribute('data-eve-gallery-frame') ? window.parent : window;
+    destinationWindow.location.assign(target.href);
   }
 
   function animate(which) {

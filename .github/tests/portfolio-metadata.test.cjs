@@ -558,6 +558,25 @@ test('GO reveals the curated fallback artwork and preserves searches with suppor
   }
 });
 
+test('a gallery search commits even if EVE’s flight is interrupted', async () => {
+  const url = new URL('https://digitalshamans.co.uk/galleries/example/#show-work=1');
+  const page = {};
+  const match = {};
+  const calls = [];
+  const searchStatus = {};
+  const source = commentaryScript.slice(commentaryScript.indexOf('    async function showGalleryResult('),
+    commentaryScript.indexOf('    function mountGallery('));
+  const showGalleryResult = runInNewContext(source + '\nshowGalleryResult;', {
+    location: new URL('https://digitalshamans.co.uk/'), searchRequest: 1, galleryNavigationRequest: undefined,
+    canUseOriginalPage: () => false, searchStatus, topLeft: {}, dockPosition: () => ({}),
+    prepareGallery: async () => page, flyDockTo: async () => false,
+    pushHistoryLocation: href => calls.push(href), mountGallery: view => calls.push(view),
+    showMatch: result => calls.push(result)
+  });
+  await showGalleryResult(url, {}, 1, match, 'example');
+  assert.deepEqual(calls, [url.href, page, match]);
+});
+
 test('standalone VR requires affirmative gallery evidence for a recorded work platform', async () => {
   const sourceUrl = '/assets/gallery-commentary-topics.json';
   const { GalleryData, PortfolioMetadata } = initialize(async () => response({

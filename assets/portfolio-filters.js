@@ -173,6 +173,9 @@
   }
 
   async function select(facet, value = '') {
+    if (window.frameElement?.hasAttribute('data-eve-gallery-frame')) {
+      return window.parent.PortfolioFilters?.select(facet, value) ?? false;
+    }
     if (facet !== undefined && (!Object.hasOwn(choices, facet) || (value && !choices[facet].includes(value)))) return false;
     const action = ++selection;
     let next = facet ? { ...state, [facet]: value } : { ...emptyState };
@@ -184,9 +187,24 @@
       next = { ...state, [facet]: value };
     }
     if (!saveState(next) && !homepage) return false;
+    const previous = state;
     state = next;
     error = undefined;
-    if (homepage) {
+    const navigation = window.EveGalleryNavigation;
+    if (navigation?.current && navigation.refreshForFilters) {
+      apply();
+      const url = new URL(location.href);
+      const path = route(url.href);
+      const selected = new URLSearchParams(url.hash.slice(1)).get('artwork');
+      if (selected && !matches(artworkLabels(path)?.[selected])) url.hash = '';
+      if (await navigation.refreshForFilters(matchesGallery(path) ? url : home)) return true;
+      if (action === selection) {
+        state = previous;
+        saveState(previous);
+        apply();
+      }
+      return false;
+    } else if (homepage) {
       apply();
       if (location.hash === '#about-us' && active()) location.hash = '#portfolio';
     }

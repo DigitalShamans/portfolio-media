@@ -7,6 +7,7 @@
 {%- endcapture -%}
 <script data-eve-knowledge="{{ eve_knowledge | escape }}">
   (() => {
+    if (window.frameElement?.hasAttribute('data-eve-gallery-frame')) return;
     const flag = new URLSearchParams(location.search).get('diagnostics');
     const enabledKey = 'portfolio-diagnostics-enabled-v1';
     const reportKey = 'portfolio-diagnostics-pages-v1';

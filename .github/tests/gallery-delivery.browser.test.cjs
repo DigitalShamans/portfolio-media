@@ -368,6 +368,58 @@ test('local MP4 uses asset versions, native controls and fullscreen on both gall
   }
 });
 
+test('renderer release: EVE keeps its dock while a gallery loads in place', async t => {
+  const script = '/assets/eve-gallery-navigation.js';
+  const stylesheet = '/assets/gallery-commentary.css';
+  const home = `<!doctype html><title>Portfolio</title><link rel="stylesheet" href="${stylesheet}">
+    <main>Portfolio home</main><div class="gallery-commentary-layer"><aside class="gallery-commentary">EVE</aside></div>
+    <script src="${script}"></script>`;
+  const view = `<!doctype html><title>Gallery</title><script src="${script}" data-eve-gallery-navigation></script>
+    <main>Gallery content</main><aside class="gallery-commentary" hidden></aside>
+    <script>window.GalleryViewer = { ready: new Promise(resolve => { window.finishGallery = resolve; }) };</script>`;
+  const errors = [];
+  const site = await startFixtureServer(t, (reply, url) => {
+    if (url.pathname === script || url.pathname === stylesheet) {
+      return reply.fulfill({
+        path: resolve(builtSite || root, url.pathname.slice(1)),
+        contentType: url.pathname === script ? 'application/javascript' : 'text/css',
+      });
+    }
+    if (url.pathname === '/') return reply.fulfill({ contentType: 'text/html', body: home });
+    if (url.pathname === '/galleries/example/') return reply.fulfill({ contentType: 'text/html', body: view });
+    return reply.fulfill({ status: 404 });
+  }, errors);
+  const page = await browser.newPage();
+  t.after(() => page.close());
+  page.setDefaultTimeout(5000);
+  page.on('pageerror', error => errors.push(error.message));
+  await page.goto(site);
+  await page.evaluate(() => {
+    window.dockBefore = document.querySelector('.gallery-commentary');
+    window.prepared = window.EveGalleryNavigation.prepare(new URL('/galleries/example/', location.href),
+      new AbortController().signal);
+  });
+  const staged = page.locator('[data-eve-gallery-frame]');
+  assert.equal(await staged.isVisible(), false);
+  assert.equal(await page.locator('.gallery-commentary').isVisible(), true);
+  const frame = page.frames().find(frame => frame.url().endsWith('/galleries/example/')) ??
+    await (await staged.elementHandle()).contentFrame();
+  await frame.waitForFunction(() => window.finishGallery);
+  await frame.evaluate(() => window.finishGallery({ items: [] }));
+  assert.equal(await page.evaluate(async () => {
+    const navigation = window.EveGalleryNavigation;
+    navigation.show(await window.prepared);
+    return window.dockBefore === document.querySelector('.gallery-commentary') &&
+      document.querySelector('main').inert && document.title === 'Gallery';
+  }), true);
+  assert.equal(await staged.isVisible(), true);
+  await page.evaluate(() => window.EveGalleryNavigation.close());
+  assert.equal(await page.title(), 'Portfolio');
+  assert.equal(await page.locator('main').evaluate(main => main.inert), false);
+  assert.equal(await staged.count(), 0);
+  assert.deepEqual(errors, []);
+});
+
 test('artwork arrivals scroll through three preceding rows on desktop and touch', async t => {
   const galleryEntries = Array.from({ length: 9 }, (_, index) => ({ image: `Arrival-${index + 1}.jpg` }));
   for (const viewport of [{ width: 1440 }, { width: 412, height: 839, hasTouch: true }]) {
