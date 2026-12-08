@@ -108,6 +108,26 @@
 .portfolio-diagnostics__status { margin-block-start: .45rem; color: #f4ceac; }
 .portfolio-diagnostics textarea { width: 100%; margin-block-start: .5rem; font: 12px/1.35 monospace; }
 
+.portfolio-diagnostics__tooltip {
+  position: fixed;
+  z-index: 91;
+  box-sizing: border-box;
+  padding: .4rem .6rem;
+  border: 1px solid #686868;
+  border-radius: .3rem;
+  background: #232323;
+  color: #f4f4f4;
+  font: 13px/1.4 system-ui, sans-serif;
+  box-shadow: 0 3px 12px #0007;
+  overflow-wrap: anywhere;
+}
+@media (any-pointer: coarse) {
+  .portfolio-diagnostics [aria-description] {
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+}
+
 .portfolio-diagnostics__website, .portfolio-diagnostics__eve { border-bottom: 1px solid #414141; padding: .55rem 0; margin-bottom: .5rem; }
 .portfolio-diagnostics__website > summary, .portfolio-diagnostics__eve > summary { cursor: pointer; font-weight: 700; }
 .portfolio-diagnostics__website[open] > summary, .portfolio-diagnostics__eve[open] > summary { margin-bottom: .55rem; }

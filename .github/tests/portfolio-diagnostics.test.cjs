@@ -160,8 +160,8 @@ test('EVE coverage snapshots appear in the existing diagnostic report without ex
 
 test('website and EVE diagnostics have independent, initially collapsed sections and shared report controls', () => {
   const markup = core.slice(core.indexOf("panel.innerHTML ="), core.indexOf("summary = panel.querySelector('summary')"));
-  const website = markup.match(/<details class="portfolio-diagnostics__website" data-website-diagnostics><summary>Website diagnostics<\/summary>([\s\S]*?)<\/details>/);
-  const eve = markup.match(/<details class="portfolio-diagnostics__eve" data-eve-diagnostics><summary>EVE diagnostics<\/summary>([\s\S]*?)<\/details>/);
+  const website = markup.match(/<details class="portfolio-diagnostics__website" data-website-diagnostics><summary [^>]+>Website diagnostics<\/summary>([\s\S]*?)<\/details>/);
+  const eve = markup.match(/<details class="portfolio-diagnostics__eve" data-eve-diagnostics><summary [^>]+>EVE diagnostics<\/summary>([\s\S]*?)<\/details>/);
   assert.ok(website, 'website diagnostics are independently collapsible and initially closed');
   assert.ok(eve, 'EVE diagnostics remain independently collapsible and initially closed');
   for (const selector of ['data-environment', 'data-libraries', '<dl>', 'data-record']) {
