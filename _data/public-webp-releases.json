@@ -1,5 +1,5 @@
 {
-  "media_revision": "bea33f0abcb56ec16b1e71884d326847abfe024d",
+  "media_revision": "d52b4f743622782d9d2fbc18f33650a5ffcd9062",
   "releases": {
     "battlezone-vr": {
       "digital-shamans-artur-perzyna-battlezone-cg3d-1.jpg": "ab03b25cc342a8346be122253f71fed0fdca41a3",
@@ -38,6 +38,9 @@
       "digital-shamans-noise-maker-01.jpg": "7406f4fe8036ebd13f8b087dd410e70843ee903d",
       "digital-shamans-noise-maker-03.jpg": "7406f4fe8036ebd13f8b087dd410e70843ee903d",
       "digital-shamans-phantom-aksm-unreal4-impr-04.jpg": "138c35d70fbb16f810ae7a0016f992554fa29b0d"
+    },
+    "hb-barchurch": {
+      "BarChurch_Casino_61_4k_Logos.jpg": "d52b4f743622782d9d2fbc18f33650a5ffcd9062"
     },
     "hb-helipad": {
       "HelipadArena_24_4k.jpg": "e023bb3910e87b0daf2932c2c09aa8948ca6dd1d",
