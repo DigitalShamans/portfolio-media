@@ -158,6 +158,7 @@ body:has(dialog[open]) .gallery-commentary {
 .gallery-commentary__robot {
   /* Keep EVE's painted colours when the browser auto-darkens the page. */
   color-scheme: only light;
+  --commentary-robot-cycle: 1.55s;
   position: relative;
   inline-size: var(--commentary-robot-width);
   block-size: 22px;
@@ -805,9 +806,23 @@ body:has(dialog[open]) .gallery-commentary {
 @media (prefers-reduced-motion: no-preference) {
   .gallery-commentary__robot > span,
   [data-eve-christmas] .gallery-commentary__robot::before {
-    animation: gallery-commentary-bob 1.55s ease-in-out infinite;
+    animation: gallery-commentary-bob var(--commentary-robot-cycle) ease-in-out infinite;
   }
-  .gallery-commentary__robot-screen::after { animation: gallery-commentary-cursor 1.55s steps(1, end) infinite; }
+  .gallery-commentary__robot-screen::after {
+    animation: gallery-commentary-cursor var(--commentary-robot-cycle) steps(1, end) infinite;
+  }
+  [data-eve-christmas] .gallery-commentary__robot::after {
+    /* A visor-coloured patch dims the cursor painted into the Christmas image. */
+    --commentary-cursor-bright: 0;
+    --commentary-cursor-dim: .75;
+    content: '';
+    position: absolute;
+    inset: 55% 18% 38.5% 65%;
+    background: #151f40;
+    pointer-events: none;
+    animation: gallery-commentary-bob var(--commentary-robot-cycle) ease-in-out infinite,
+      gallery-commentary-cursor var(--commentary-robot-cycle) steps(1, end) infinite;
+  }
   .gallery-commentary__panel:not([hidden]) { animation: gallery-commentary-in 160ms ease-out; }
   @keyframes gallery-commentary-bob {
     0%, 74%, 100% { transform: translateY(0); }
@@ -815,8 +830,8 @@ body:has(dialog[open]) .gallery-commentary {
   }
 
   @keyframes gallery-commentary-cursor {
-    0%, 78% { opacity: 1; }
-    58%, 100% { opacity: .25; }
+    0%, 78% { opacity: var(--commentary-cursor-bright, 1); }
+    58%, 100% { opacity: var(--commentary-cursor-dim, .25); }
   }
 
   @keyframes gallery-commentary-in {
