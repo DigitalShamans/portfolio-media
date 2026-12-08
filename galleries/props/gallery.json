@@ -4,6 +4,18 @@
   "slug": "props",
   "items": [
     {
+      "image": "digital-shamans-airship-01.jpg",
+      "artworkIds": [
+        "cf7af01e-556b-8594-b03c-a32c773214c8"
+      ]
+    },
+    {
+      "image": "digital-shamans-airship-02.jpg",
+      "artworkIds": [
+        "7c961628-22f8-8948-a3c2-be7b917f61e0"
+      ]
+    },
+    {
       "image": "digital-shamans-radio-02.jpg",
       "artworkIds": [
         "45674515-7afa-8b3f-9cf3-cb55f687846c"
@@ -28,27 +40,9 @@
       ]
     },
     {
-      "image": "digital-shamans-airship-01.jpg",
-      "artworkIds": [
-        "cf7af01e-556b-8594-b03c-a32c773214c8"
-      ]
-    },
-    {
-      "image": "digital-shamans-airship-02.jpg",
-      "artworkIds": [
-        "7c961628-22f8-8948-a3c2-be7b917f61e0"
-      ]
-    },
-    {
       "image": "digital-shamans-artur-perzyna-5-beauty-shot-4k-only-denoised-srgb.jpg",
       "artworkIds": [
         "8cf1ad6a-d6ec-8dd8-9338-fe95484a0940"
-      ]
-    },
-    {
-      "image": "digital-shamans-artur-perzyna-6-beauty-technical-4k-denoised-srgb.jpg",
-      "artworkIds": [
-        "555fbb83-e4b0-80e1-b402-96cb5c219d60"
       ]
     },
     {
@@ -70,18 +64,6 @@
       ]
     },
     {
-      "image": "digital-shamans-digital-shamans-sm-concrete-blocks-and-razowire-fence-and-power-generators.jpg",
-      "artworkIds": [
-        "6da0df12-d4ab-89ce-a938-cf1ecf656863"
-      ]
-    },
-    {
-      "image": "digital-shamans-cargo-nets.jpg",
-      "artworkIds": [
-        "2f33123f-3b69-8f6a-8a63-e93833bb4efa"
-      ]
-    },
-    {
       "image": "digital-shamans-digitalshamans-powder-props-03.jpg",
       "artworkIds": [
         "c5490b4a-3326-87b9-b38b-2752fbcefb68"
@@ -97,6 +79,18 @@
       "image": "digital-shamans-digitalshamans-powder-props-01.jpg",
       "artworkIds": [
         "3816ca7b-66f1-8f2a-9b14-2ef81c8f9130"
+      ]
+    },
+    {
+      "image": "digital-shamans-digital-shamans-digital-shamans-legacy-priloom-spindle-linenroll-unity2560.jpg",
+      "artworkIds": [
+        "d71c9c7f-842a-8d2e-85f0-f24b2921dbd1"
+      ]
+    },
+    {
+      "image": "digital-shamans-digital-shamans-rat-lair2560.jpg",
+      "artworkIds": [
+        "2dfbe939-50b7-8a9f-8ba8-3f85ea8539e0"
       ]
     },
     {
@@ -121,18 +115,6 @@
       "image": "digital-shamans-digitalshamans-powder-cabin-props-04.jpg",
       "artworkIds": [
         "4282e44d-6e4f-8ab0-b755-419e36c04a17"
-      ]
-    },
-    {
-      "image": "digital-shamans-digital-shamans-digital-shamans-legacy-priloom-spindle-linenroll-unity2560.jpg",
-      "artworkIds": [
-        "d71c9c7f-842a-8d2e-85f0-f24b2921dbd1"
-      ]
-    },
-    {
-      "image": "digital-shamans-digital-shamans-rat-lair2560.jpg",
-      "artworkIds": [
-        "2dfbe939-50b7-8a9f-8ba8-3f85ea8539e0"
       ]
     },
     {

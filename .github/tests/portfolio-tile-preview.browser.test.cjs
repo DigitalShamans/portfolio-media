@@ -13,6 +13,7 @@ const cardsSelector = '#full-portfolio .portfolio-card';
 const layerSelector = '.portfolio-tile-preview';
 const specifiedPreviews = {
   hex: { filename: 'C_Hex_Character_Design_E_01.jpg', rendition: 'original' },
+  props: { filename: 'digital-shamans-radio-01.jpg', rendition: 'preview' },
   'strange-brigade-ancient-weapons': { filename: 'digital-shamans-stx-17b.jpg', rendition: 'preview' },
 };
 const image = Buffer.from('UklGRjAAAABXRUJQVlA4ICQAAABQAQCdASoQAAkAAUAmJQBOgCgAAP7nMP6+8odiZDdJ+p/KAAA=', 'base64');
@@ -183,7 +184,7 @@ test('every tile previews and links to the same artwork in its portfolio gallery
   }
 });
 
-test('the specified Hex and Ancient Weapons artworks appear on hover on both portfolios', { timeout: 25_000 }, async t => {
+test('the specified Hex, Props and Ancient Weapons artworks appear on hover on both portfolios', { timeout: 25_000 }, async t => {
   for (const home of ['/', '/artur/']) {
     await t.test(home, async t => {
       const { page, errors, requests } = await openHome(t, { home });
