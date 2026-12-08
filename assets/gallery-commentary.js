@@ -20,7 +20,7 @@
   const questions = panelDialogue.querySelector('.gallery-commentary__questions');
   const explore = panel.querySelector('.gallery-commentary__explore');
   const searchForm = panel.querySelector('.gallery-commentary__search');
-  const fallbackGalleries = JSON.parse(searchForm.dataset.fallbackGalleries ?? '{}');
+  const fallbackGalleries = JSON.parse(searchForm.dataset.fallbackGalleries ?? '[]');
   const locationBack = searchForm.querySelector('.gallery-commentary__location-back');
   const searchInput = panel.querySelector('.gallery-commentary__search-input');
   const searchStatus = panel.querySelector('.gallery-commentary__search-status');
@@ -51,6 +51,7 @@
 
   const visitKey = 'gallery-commentary:' + voice;
   const searchDraftKey = visitKey + ':search-draft';
+  const fallbackKey = visitKey + ':last-fallback';
   const dismissalKey = 'gallery-commentary:dismissed';
   const arrivalKey = 'gallery-commentary:pending-arrival';
   const arrivalFlightKey = arrivalKey + ':flight';
@@ -66,6 +67,9 @@
   const noArtworks = {};
   const noTopics = [];
   let searchRequest = 0;
+  let lastFallback;
+  try { lastFallback = sessionStorage.getItem(fallbackKey); }
+  catch { /* The open page can still remember the last fallback. */ }
 
   function readPage(element) {
     const data = JSON.parse(element.dataset.commentary) ?? {};
@@ -1839,19 +1843,22 @@
       direct && (entry.reference ? `Artwork metadata — ${direct}` : direct)].filter(Boolean).join('\n');
   }
 
-  function chooseFallbackArtwork(topics, selection, currentPath, filters) {
-    const galleries = topics.filter(topic => topic.manifest && Object.hasOwn(selection, topic.key) &&
-      (!filters?.active || filters.matchesTopic({ url: topic.url, reference: selection[topic.key] })));
-    const elsewhere = galleries.filter(topic => topic.url !== currentPath);
-    const available = elsewhere.length ? elsewhere : galleries;
-    const indexed = available.filter(topic =>
-      topic.artworks?.some(artwork => artwork.reference === selection[topic.key]));
-    const choices = indexed.length ? indexed : available;
-    const gallery = choices[Math.floor(Math.random() * choices.length)];
-    if (!gallery) return;
-    const reference = selection[gallery.key];
-    const artwork = gallery.artworks?.find(item => item.reference === reference);
-    return { ...(artwork ?? gallery), url: gallery.url, reference, parent: gallery.context, galleryTitle: gallery.title };
+  function chooseFallbackArtwork(topics, selection, lastReference, filters) {
+    const start = selection.findIndex(pick => pick.artwork === lastReference) + 1;
+    for (let offset = 0; offset < selection.length; offset++) {
+      const { gallery: key, artwork: reference } = selection[(start + offset) % selection.length];
+      const gallery = topics.find(topic => topic.key === key && topic.manifest);
+      if (!gallery || (filters?.active && !filters.matchesTopic({ url: gallery.url, reference }))) continue;
+      const artwork = gallery.artworks?.find(item => item.reference === reference);
+      return { ...(artwork ?? gallery), url: gallery.url, reference, parent: gallery.context, galleryTitle: gallery.title };
+    }
+  }
+
+  function rememberFallback(entry) {
+    if (!entry) return;
+    lastFallback = entry.reference;
+    try { sessionStorage.setItem(fallbackKey, lastFallback); }
+    catch { /* Keep the position in memory when storage is unavailable. */ }
   }
 
   function loadTopics() {
@@ -2419,8 +2426,8 @@
           return;
         }
       }
-      const fallback = result ? undefined : chooseFallbackArtwork(topics, fallbackGalleries, location.pathname, filters) ??
-        (filters?.active ? topics.find(topic => topic.manifest && topic.url !== location.pathname) ??
+      const curated = result ? undefined : chooseFallbackArtwork(topics, fallbackGalleries, lastFallback, filters);
+      const fallback = curated ?? (!result && filters?.active ? topics.find(topic => topic.manifest && topic.url !== location.pathname) ??
           topics.find(topic => topic.manifest) : undefined);
       if (trace) {
         const method = !result ? fallback ? 'Gallery fallback' : 'No result'
@@ -2440,6 +2447,7 @@
         return;
       }
       const match = result ?? searchTopic(fallback);
+      const shownQuery = result || curated ? query : undefined;
       const { entry, reply } = match;
       const url = new URL(entry.url, location.href);
       const selection = new URLSearchParams({ 'show-work': '1' });
@@ -2458,11 +2466,12 @@
       if (crossPage) {
         const navigation = globalThis.window?.EveGalleryNavigation;
         if (!protectedAccess && navigation?.supports(url)) {
-          await showGalleryResult(url, source, request, match, result ? query : undefined);
+          if (await showGalleryResult(url, source, request, match, shownQuery)) rememberFallback(curated);
           return;
         }
         if (galleryJump) void flyDockTo(galleryLanding);
         rememberCrossPageArrival(url, source, galleryJump);
+        rememberFallback(curated);
         location.assign(url.href);
         return;
       }
@@ -2478,7 +2487,8 @@
       if (location.hash !== url.hash || (!entry.reference && galleryWindow().scrollY > 1)) {
         pushHistoryLocation(url.href, { destination: 'search', dockPosition: dockPosition() }, source);
       }
-      showMatch(match, result ? query : undefined, true);
+      showMatch(match, shownQuery, true);
+      rememberFallback(curated);
     });
     searchInput.addEventListener('input', () => {
       if (!protectedAccess) rememberSearchDraft();
@@ -2624,6 +2634,7 @@
       pushHistoryLocation(url.href, { destination: 'search', dockPosition: dockPosition() }, source);
       mountGallery(view);
       showMatch(match, query, true);
+      return true;
     }
 
     function mountGallery(view) {
