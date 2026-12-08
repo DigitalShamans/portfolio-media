@@ -1895,6 +1895,7 @@
     let items = [];
     let shownArtwork;
     let galleryMatch;
+    let artworkApproach;
     let lastCrossingArtwork;
     let crossingFrame;
     let galleryScrollSample;
@@ -1981,10 +1982,10 @@
     }
 
     function scheduleGalleryCrossing() {
-      if (!crossingsReady || crossingInProgress || crossingFrame !== undefined) return;
+      if (!crossingsReady || artworkApproach || crossingInProgress || crossingFrame !== undefined) return;
       crossingFrame = requestAnimationFrame(() => {
         crossingFrame = undefined;
-        if (document.hidden || document.querySelector('dialog[open]')) return;
+        if (artworkApproach || document.hidden || document.querySelector('dialog[open]')) return;
         followArtwork();
         const index = currentImage();
         if (index === undefined) return;
@@ -2041,7 +2042,7 @@
     }
 
     function updatePreview() {
-      if (!followsGallery() || document.hidden || document.querySelector('dialog[open]')) return;
+      if (artworkApproach || !followsGallery() || document.hidden || document.querySelector('dialog[open]')) return;
       const artwork = artworkInView();
       if (mode === 'questions' && !artwork) return;
       const sameView = artwork?.index === shownArtwork?.index && artwork?.variant === shownArtwork?.variant;
@@ -2226,7 +2227,7 @@
       return entries;
     }
 
-    function showMatch(match, query, moveFocus, jump = true, scrollTop) {
+    function showMatch(match, query, moveFocus, jump = true, scrollTop, approach = moveFocus) {
       const { entry, context, reply } = match;
       galleryMatch = { reference: entry.reference };
       shownArtwork = jump && !entry.reference ? undefined : artworkInView();
@@ -2237,12 +2238,12 @@
       if (about) activeProject = project;
       showQuestions(context, match, moveFocus);
       if (jump) {
-        revealMatch(entry, scrollTop);
+        revealMatch(entry, scrollTop, approach);
         schedulePreview();
       }
     }
 
-    function revealMatch(entry, scrollTop) {
+    function revealMatch(entry, scrollTop, approach) {
       if (!entry.reference) {
         lastCrossingArtwork = undefined;
         window.scrollTo({ top: scrollTop ?? 0, behavior: 'instant' });
@@ -2251,15 +2252,25 @@
       const hash = location.hash;
       void Promise.resolve(galleryReady).then(gallery => {
         if (location.hash !== hash) return;
-        if (gallery?.revealImage?.(entry.reference, scrollTop)) {
+        const revealed = gallery?.revealImage?.(entry.reference, scrollTop, { approach });
+        if (revealed) {
           lastCrossingArtwork = undefined;
+          if (revealed.then) {
+            artworkApproach = revealed;
+            void revealed.then(() => {
+              if (artworkApproach !== revealed) return;
+              artworkApproach = undefined;
+              shownArtwork = undefined;
+              schedulePreview();
+            });
+          }
         } else {
           searchStatus.textContent = 'This artwork is unavailable in the gallery.';
         }
       });
     }
 
-    function openMatchFromUrl(jump = true, scrollTop) {
+    function openMatchFromUrl(jump = true, scrollTop, approach = false) {
       const selection = new URLSearchParams(location.hash.slice(1));
       if (selection.get('show-work') !== '1') return false;
       const reference = selection.get('artwork');
@@ -2286,7 +2297,7 @@
         const match = searchTopic(entry, evidence);
         match.corrections = corrections;
         match.reply = match.replies.find(reply => reply.id === selection.get('answer'));
-        showMatch(match, query, false, jumpToImage, scrollTop);
+        showMatch(match, query, false, jumpToImage, scrollTop, approach);
       }
 
       if ((!query && !reference) || !metadata || !galleryReady) {
@@ -2298,7 +2309,7 @@
       const pending = { title: '', context: { note: '', questions: [] }, reference };
       showMatch(searchTopic(pending), query ?? '', false, false);
       searchStatus.textContent = 'Loading artwork information…';
-      if (jump) revealMatch(fallback, scrollTop);
+      if (jump) revealMatch(fallback, scrollTop, approach);
       const hash = location.hash;
       const request = searchRequest;
       const galleryEvidence = words.includes(standaloneVR)
@@ -2595,7 +2606,8 @@
     if (isDismissed()) {
       setMode('dismissed');
       openMatchFromUrl(true, historyLocation()?.top);
-    } else if (!(navigationType === 'back_forward' && restoreHistoryLocation()) && !openMatchFromUrl()) {
+    } else if (!(navigationType === 'back_forward' && restoreHistoryLocation()) &&
+        !openMatchFromUrl(true, undefined, Boolean(arrival))) {
       if (reload || (navigationType !== 'back_forward' && (!sameSite || !state))) {
         if (staticPage) openCurrent(activeProject, false);
         else {
@@ -2605,6 +2617,8 @@
         }
       } else setMode('collapsed');
     }
+    dock.inert = false;
+    delete document.documentElement.dataset.eveGalleryArrival;
     if (arrivalPosition && mode !== 'dismissed') void resumeDockFlight(arrival?.flight);
 
     // Register the on-demand diagnostic on pages with EVE. It uses a separate fresh

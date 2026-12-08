@@ -18,7 +18,7 @@
     {% endcapture %}
   {% endif %}
   <div class="gallery-commentary-layer">
-  <aside class="gallery-commentary" aria-label="Behind the Work" hidden
+  <aside class="gallery-commentary" aria-label="Behind the Work" hidden inert
     data-eve-personality="{{ site.data.eve_personality | jsonify | escape }}"
     data-commentary="{{ commentary_payload | escape }}" data-voice="{{ include.voice | escape }}"
     {% if show_dialogue %}data-dialogue{% endif %}

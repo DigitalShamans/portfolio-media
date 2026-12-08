@@ -368,6 +368,63 @@ test('local MP4 uses asset versions, native controls and fullscreen on both gall
   }
 });
 
+test('artwork arrivals scroll through three preceding rows on desktop and touch', async t => {
+  const galleryEntries = Array.from({ length: 9 }, (_, index) => ({ image: `Arrival-${index + 1}.jpg` }));
+  for (const viewport of [{ width: 1440 }, { width: 412, height: 839, hasTouch: true }]) {
+    await t.test(`viewport ${viewport.width}`, async t => {
+      const { page, errors } = await openPage(t, { ...viewport, galleryEntries });
+      await page.locator('.gallery .shot').nth(8).waitFor();
+      const positions = await page.evaluate(async () => {
+        const gallery = await window.GalleryViewer.ready;
+        const center = item => {
+          const box = item.element.getBoundingClientRect();
+          return box.top + box.height / 2;
+        };
+        const positions = [];
+        const sample = () => {
+          const viewportCenter = document.documentElement.clientHeight / 2;
+          const distances = gallery.items.map(item => Math.abs(center(item) - viewportCenter));
+          positions.push(distances.indexOf(Math.min(...distances)) + 1);
+        };
+        let frame;
+        function track() {
+          sample();
+          frame = requestAnimationFrame(track);
+        }
+        const arrival = gallery.revealImage('Arrival-6.jpg', undefined, { approach: true });
+        track();
+        await arrival;
+        cancelAnimationFrame(frame);
+        sample();
+        return positions;
+      });
+      assert.equal(positions[0], 3);
+      assert.ok(positions.includes(4) && positions.includes(5));
+      assert.equal(positions.at(-1), 6);
+
+      const cancelled = await page.evaluate(async () => {
+        const gallery = await window.GalleryViewer.ready;
+        const arrival = gallery.revealImage('Arrival-6.jpg', undefined, { approach: true });
+        const start = scrollY;
+        window.dispatchEvent(new Event('pointerdown'));
+        await arrival;
+        return { start, after: scrollY };
+      });
+      assert.equal(cancelled.after, cancelled.start);
+
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      const immediate = await page.evaluate(async () => {
+        const gallery = await window.GalleryViewer.ready;
+        const revealed = gallery.revealImage('Arrival-6.jpg', undefined, { approach: true });
+        const rect = gallery.items[5].element.getBoundingClientRect();
+        return revealed === true && rect.top < innerHeight && rect.bottom > 0;
+      });
+      assert.equal(immediate, true);
+      assert.deepEqual(errors, []);
+    });
+  }
+});
+
 test('vertical joins remove only paired artwork gaps on desktop and touch', async t => {
   const galleryEntries = [
     { image: 'First.jpg' },
