@@ -2123,7 +2123,10 @@ test('desktop fullscreen controls fade when idle and a stationary click still ad
       Number(getComputedStyle(document.querySelector(selector)).opacity) === value);
   }, opacity);
   await controlsOpacity(1);
-  await page.locator('#next-side').hover();
+  const nextArrow = page.locator('#next-side');
+  const arrowColor = await nextArrow.evaluate(element => getComputedStyle(element).color);
+  await nextArrow.hover();
+  assert.equal(await nextArrow.evaluate(element => getComputedStyle(element).color), arrowColor);
   await controlsOpacity(0);
   const targets = page.locator('#previous-side, #next-side, #fullscreen');
   assert.deepEqual(await targets.evaluateAll(elements => elements.map(element => {
@@ -2145,10 +2148,10 @@ test('desktop fullscreen controls fade when idle and a stationary click still ad
   await controlsOpacity(1);
   const keyboardControl = page.locator('#previous-side:focus-visible');
   const keyboardStyle = await keyboardControl.evaluate(element => {
-    const { outlineColor, textDecorationLine } = getComputedStyle(element);
-    return { outlineColor, textDecorationLine };
+    const { outlineStyle, textDecorationLine } = getComputedStyle(element);
+    return { outlineStyle, textDecorationLine };
   });
-  assert.deepEqual(keyboardStyle, { outlineColor: 'rgba(0, 0, 0, 0)', textDecorationLine: 'underline' });
+  assert.deepEqual(keyboardStyle, { outlineStyle: 'none', textDecorationLine: 'none' });
   await page.keyboard.press('ArrowRight');
   await displayed(page, '#original', preview('Third'));
   await page.locator('#fullscreen').click();
