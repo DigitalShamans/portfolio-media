@@ -270,7 +270,7 @@ function viewerKeyboard({ overviewMap = false } = {}) {
 
 test('fullscreen viewer leaves modified arrows and already-handled events available to the browser', () => {
   const b = viewerKeyboard();
-  for (const key of ['ArrowLeft', 'ArrowRight']) {
+  for (const key of ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown']) {
     for (const modifier of ['altKey', 'ctrlKey', 'metaKey', 'shiftKey', 'defaultPrevented']) {
       assert.equal(b.key(key, { [modifier]: true }).prevented, 0, key + ' with ' + modifier);
     }
@@ -279,14 +279,16 @@ test('fullscreen viewer leaves modified arrows and already-handled events availa
   assert.deepEqual(b.steps, []);
 });
 
-test('fullscreen viewer plain arrows still navigate screenshots and leave other keys untouched', () => {
+test('fullscreen viewer uses all four plain arrows to navigate screenshots and leaves other keys untouched', () => {
   const b = viewerKeyboard();
   assert.equal(b.key('ArrowLeft').prevented, 1);
   assert.equal(b.key('ArrowRight').prevented, 1);
-  for (const key of ['Escape', 'Tab', 'Home', 'ArrowUp', 'ArrowDown']) {
+  assert.equal(b.key('ArrowUp').prevented, 1);
+  assert.equal(b.key('ArrowDown').prevented, 1);
+  for (const key of ['Escape', 'Tab', 'Home']) {
     assert.equal(b.key(key).prevented, 0, key);
   }
-  assert.deepEqual(b.steps, [-1, 1]);
+  assert.deepEqual(b.steps, [-1, 1, -1, 1]);
 });
 
 test('fullscreen overview uses the same previous and next arrow keys as gallery images', () => {
