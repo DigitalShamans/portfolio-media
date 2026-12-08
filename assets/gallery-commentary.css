@@ -167,6 +167,7 @@ body:has(dialog[open]) .gallery-commentary {
 
 .gallery-commentary__robot > span { pointer-events: none; }
 
+.gallery-commentary__robot-lights,
 [data-eve-christmas] .gallery-commentary__robot > span { display: none; }
 
 [data-eve-christmas] .gallery-commentary__robot::before {
@@ -811,6 +812,51 @@ body:has(dialog[open]) .gallery-commentary {
   .gallery-commentary__robot-screen::after {
     animation: gallery-commentary-cursor var(--commentary-robot-cycle) steps(1, end) infinite;
   }
+  [data-eve-christmas] .gallery-commentary__robot > .gallery-commentary__robot-lights {
+    display: block;
+    position: absolute;
+    inset: 0;
+  }
+  .gallery-commentary__robot-lights > span {
+    position: absolute;
+    inline-size: 9%;
+    block-size: 10%;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(ellipse, currentColor 25%, transparent 76%);
+    opacity: 0;
+    animation: gallery-commentary-twinkle var(--commentary-robot-cycle) ease-in-out infinite;
+  }
+  /* Match the five bulb centres on the Christmas image, from left to right. */
+  .gallery-commentary__robot-lights > :nth-child(1) {
+    left: 25%;
+    top: 34.3%;
+    color: #ffaf93;
+    animation-delay: .09s;
+  }
+  .gallery-commentary__robot-lights > :nth-child(2) {
+    left: 39.8%;
+    top: 30%;
+    color: #fff4bf;
+    animation-delay: .54s;
+  }
+  .gallery-commentary__robot-lights > :nth-child(3) {
+    left: 53.6%;
+    top: 26.8%;
+    color: #b8ffcf;
+    animation-delay: 1.21s;
+  }
+  .gallery-commentary__robot-lights > :nth-child(4) {
+    left: 67.5%;
+    top: 23.7%;
+    color: #fff4bf;
+    animation-delay: .29s;
+  }
+  .gallery-commentary__robot-lights > :nth-child(5) {
+    left: 80.7%;
+    top: 20.7%;
+    color: #ffaf93;
+    animation-delay: .86s;
+  }
   [data-eve-christmas] .gallery-commentary__robot::after {
     /* A visor-coloured patch dims the cursor painted into the Christmas image. */
     --commentary-cursor-bright: 0;
@@ -832,6 +878,11 @@ body:has(dialog[open]) .gallery-commentary {
   @keyframes gallery-commentary-cursor {
     0%, 78% { opacity: var(--commentary-cursor-bright, 1); }
     58%, 100% { opacity: var(--commentary-cursor-dim, .25); }
+  }
+
+  @keyframes gallery-commentary-twinkle {
+    0%, 19%, 100% { opacity: 0; }
+    7% { opacity: 1; }
   }
 
   @keyframes gallery-commentary-in {
