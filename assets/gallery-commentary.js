@@ -1807,14 +1807,19 @@
       direct && (entry.reference ? `Artwork metadata — ${direct}` : direct)].filter(Boolean).join('\n');
   }
 
-  function chooseFallbackGallery(topics, selection, currentPath) {
-    const galleries = topics.filter(topic => topic.manifest && Object.hasOwn(selection, topic.key));
+  function chooseFallbackArtwork(topics, selection, currentPath, filters) {
+    const galleries = topics.filter(topic => topic.manifest && Object.hasOwn(selection, topic.key) &&
+      (!filters?.active || filters.matchesTopic({ url: topic.url, reference: selection[topic.key] })));
     const elsewhere = galleries.filter(topic => topic.url !== currentPath);
     const available = elsewhere.length ? elsewhere : galleries;
     const indexed = available.filter(topic =>
       topic.artworks?.some(artwork => artwork.reference === selection[topic.key]));
     const choices = indexed.length ? indexed : available;
-    return choices[Math.floor(Math.random() * choices.length)];
+    const gallery = choices[Math.floor(Math.random() * choices.length)];
+    if (!gallery) return;
+    const reference = selection[gallery.key];
+    const artwork = gallery.artworks?.find(item => item.reference === reference);
+    return { ...(artwork ?? gallery), url: gallery.url, reference, parent: gallery.context, galleryTitle: gallery.title };
   }
 
   function loadTopics() {
@@ -2365,7 +2370,7 @@
           return;
         }
       }
-      const fallback = result ? undefined : chooseFallbackGallery(topics, fallbackGalleries, location.pathname) ??
+      const fallback = result ? undefined : chooseFallbackArtwork(topics, fallbackGalleries, location.pathname, filters) ??
         (filters?.active ? topics.find(topic => topic.manifest && topic.url !== location.pathname) ??
           topics.find(topic => topic.manifest) : undefined);
       if (trace) {
@@ -2377,7 +2382,7 @@
           method,
           corrections: result?.corrections && [...result.corrections.values()], sources: result?.sources,
           score: result?.score, contributions: result?.contributions, checks: result?.checks,
-          galleryTitle: result?.entry.galleryTitle, competitors: result?.competitors,
+          galleryTitle: (result?.entry ?? fallback)?.galleryTitle, competitors: result?.competitors,
         });
       }
       if (!result && !fallback) {
