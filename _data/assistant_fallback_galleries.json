@@ -1,13 +1,13 @@
-{
-  "hb-barchurch": "5e6f4edb-9597-862f-86b7-1c4d89313d46",
-  "nfs-unbound": "9cc38aff-53fe-865b-959e-593eeba136cc",
-  "hb-harbor": "75140c56-298f-85be-95e9-8e947198fd0e",
-  "hb-helipad": "e8064fb5-5bdd-8a9f-a922-1d970622ff29",
-  "sniper-elite-4": "71135c80-8750-8203-bad8-981e49e96072",
-  "strange-brigade-environment-art": "a5565eb6-8870-812b-a97c-7d9066d12191",
-  "hex": "9b09208f-df91-8d1b-9e49-9fd553ca02bf",
-  "phantom-covert-ops": "9a8e0892-3fd3-8998-b296-31a1a72a1b69",
-  "battlezone-vr": "24299ccf-0938-87fb-b138-9a7e50b72d9d",
-  "couch-heroes": "ac39dd2f-4333-8221-bb24-7c6b8b594ce7",
-  "hb-atrium": "f4109ab8-5408-81d5-ab22-c3d75a93fb07"
-}
+[
+  { "gallery": "hb-harbor", "artwork": "75140c56-298f-85be-95e9-8e947198fd0e" },
+  { "gallery": "nfs-unbound", "artwork": "9cc38aff-53fe-865b-959e-593eeba136cc" },
+  { "gallery": "hb-harbor", "artwork": "766c7b71-48b2-83d3-9e6c-3c67cd1ec054" },
+  { "gallery": "hb-helipad", "artwork": "e8064fb5-5bdd-8a9f-a922-1d970622ff29" },
+  { "gallery": "sniper-elite-4", "artwork": "57abc6af-3494-8f0c-a22d-f31faa0580cb" },
+  { "gallery": "strange-brigade-environment-art", "artwork": "a5565eb6-8870-812b-a97c-7d9066d12191" },
+  { "gallery": "hex", "artwork": "3693bdf1-99bc-8864-bc80-048488bbed36" },
+  { "gallery": "phantom-covert-ops", "artwork": "30450442-7208-8a8a-8eef-17bc0c57371f" },
+  { "gallery": "battlezone-vr", "artwork": "dce86334-6445-8903-9556-5dd8eb625fac" },
+  { "gallery": "couch-heroes", "artwork": "ff8b2c7a-3c2f-8c98-8a67-490fa7ee2de9" },
+  { "gallery": "hb-atrium", "artwork": "f4109ab8-5408-81d5-ab22-c3d75a93fb07" }
+]

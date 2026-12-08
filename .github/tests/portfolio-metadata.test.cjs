@@ -34,6 +34,20 @@ function initializeSearch() {
   );
 }
 
+function initializeSearchSubmit(context) {
+  let submit;
+  runInNewContext([
+    commentaryScript.slice(commentaryScript.indexOf('  function dialogueTurns('), commentaryScript.indexOf('  function showTurn(')),
+    commentaryScript.slice(commentaryScript.indexOf('  const searchStopWords'), commentaryScript.indexOf('  function loadTopics')),
+    commentaryScript.slice(commentaryScript.indexOf("    searchForm.addEventListener('submit'"), commentaryScript.indexOf("    searchInput.addEventListener('input'")),
+  ].join('\n'), {
+    URL, URLSearchParams, searchRequest: 0, isCurrent: () => false, protectedAccess: undefined, filters: undefined,
+    searchForm: { addEventListener(_type, handler) { submit = handler; } },
+    ...context,
+  });
+  return query => { context.searchInput.value = query; return submit({ preventDefault() {} }); };
+}
+
 function initialize(fetch, overrides = {}) {
   const saved = new Map();
   const context = { fetch, location: { origin }, URL, AbortSignal, setTimeout, clearTimeout,
@@ -428,10 +442,15 @@ test('GO reveals the curated fallback artwork and preserves searches with suppor
     const recordedDestinations = [];
     const samePageJumps = [];
     const shown = [];
+    const shownQueries = [];
     const searchInput = {};
     const searchStatus = {};
     const fallbackArtworkId = '24299ccf-0938-87fb-b138-9a7e50b72d9d';
-    const fallbackGalleries = { 'unity-work': fallbackArtworkId };
+    const fallbackGalleries = [{ gallery: 'unity-work', artwork: fallbackArtworkId }];
+    const voice = prefix ? 'personal' : 'studio';
+    const fallbackKey = `gallery-commentary:${voice}:fallback-artwork`;
+    const storage = new Map();
+    const sessionStorage = { getItem: key => storage.get(key), setItem: (key, value) => storage.set(key, value) };
     const filters = { active: false, matchesTopic: entry => entry.reference !== fallbackArtworkId };
     const topLeft = { x: 0, y: 0 };
     const source = { top: 120, dockPosition: { x: .6, y: .5 } };
@@ -440,27 +459,21 @@ test('GO reveals the curated fallback artwork and preserves searches with suppor
     const takeoff = Promise.withResolvers();
     let flight = takeoff.promise;
     let flights = 0;
-    let submit;
     const candidate = (key, engine) => ({ key, title: key, url: `${prefix}/galleries/${key}/`, context: { note: 'Authored work' },
       manifest: `/galleries/${key}/gallery.json`,
       metadataFields: [{ label: 'Engine', value: engine }, { label: 'Platforms', value: 'PC VR' },
         { label: 'Tags', value: 'Dungeon, Corridor' }] });
     const gallery = candidate('asura-work', 'Asura');
     gallery.artworks = [{ title: 'Vault Study', reference: artworkId, context: { note: 'The vault from above.' } }];
-    runInNewContext([
-      commentaryScript.slice(commentaryScript.indexOf('  function dialogueTurns('), commentaryScript.indexOf('  function showTurn(')),
-      commentaryScript.slice(commentaryScript.indexOf('  const searchStopWords'), commentaryScript.indexOf('  function loadTopics')),
-      commentaryScript.slice(commentaryScript.indexOf("    searchForm.addEventListener('submit'"), commentaryScript.indexOf("    searchInput.addEventListener('input'")),
-    ].join('\n'), {
-      searchInput, searchStatus, searchRequest: 0, filters, URL, URLSearchParams, isCurrent: () => false, protectedAccess: undefined,
+    const go = initializeSearchSubmit({
+      searchInput, searchStatus, filters, sessionStorage, fallbackKey, lastFallback: undefined,
       window: { PortfolioDiagnostics: { state(_feature, _mode, _reason, details) { diagnostics.push(details); } } },
-      voice: prefix ? 'personal' : 'studio',
+      voice,
       location, staticPage: true, galleryLanding: topLeft, captureHistorySource: () => source, dockPosition: () => topLeft,
       flyDockTo: destination => { assert.equal(destination, topLeft); flights++; return flight; },
       pushHistoryLocation: (href, destination, originState) => samePageJumps.push({ href, destination, originState }),
-      showMatch: match => shown.push(match.entry.reference),
+      showMatch: (match, query) => { shown.push(match.entry.reference); shownQueries.push(query); },
       fallbackGalleries,
-      searchForm: { addEventListener(_type, handler) { submit = handler; } },
       loadSearchIndex: async () => [candidate('unity-work', 'Unity'), gallery],
       rememberCrossPageArrival: (url, originState, flying) => {
         assert.equal(originState, source);
@@ -468,7 +481,6 @@ test('GO reveals the curated fallback artwork and preserves searches with suppor
         recordedDestinations.push(url.href);
       },
     });
-    const go = query => { searchInput.value = query; return submit({ preventDefault() {} }); };
     const miss = 'Show me VR work using Unity with dinosaurs';
     const fallback = go(miss);
     await new Promise(setImmediate);
@@ -478,6 +490,7 @@ test('GO reveals the curated fallback artwork and preserves searches with suppor
     await fallback;
     assert.equal(navigation[0].pathname, `${prefix}/galleries/unity-work/`);
     assert.equal(navigation[0].hash, `#show-work=1&artwork=${fallbackArtworkId}`);
+    assert.equal(storage.get(fallbackKey), fallbackArtworkId);
     assert.equal(diagnostics.at(-1).method, 'Gallery fallback');
     assert.equal(diagnostics.at(-1).score, undefined);
     assert.equal(diagnostics.at(-1).contributions, undefined);
@@ -542,19 +555,69 @@ test('GO reveals the curated fallback artwork and preserves searches with suppor
     assert.equal(navigation.length, 5);
     assert.equal(new URL(samePageJumps.at(-1).href).hash, `#show-work=1&artwork=${fallbackArtworkId}`);
     assert.deepEqual(shown, [artworkId, fallbackArtworkId]);
+    assert.equal(shownQueries.at(-1), miss, 'the missed query stays ready for the next Go');
 
     location.href = `${origin}${prefix}/`;
     filters.active = true;
     await go(miss);
     assert.equal(navigation.at(-1).pathname, `${prefix}/galleries/unity-work/`);
     assert.equal(navigation.at(-1).hash, '#show-work=1', 'a hidden pick can only fall back to the gallery');
+    assert.equal(storage.get(fallbackKey), fallbackArtworkId, 'a gallery-only result does not advance the artwork sequence');
 
-    fallbackGalleries['asura-work'] = artworkId;
+    fallbackGalleries.push({ gallery: 'asura-work', artwork: artworkId });
     await go(miss);
     assert.equal(navigation.at(-1).pathname, gallery.url);
     assert.equal(navigation.at(-1).hash, `#show-work=1&artwork=${artworkId}`);
     assert.equal(diagnostics.at(-1).title, 'Vault Study');
     assert.equal(diagnostics.at(-1).galleryTitle, gallery.title);
+  }
+});
+
+test('GO cycles through every configured artwork in order and resumes the sequence after navigation', async () => {
+  const fallbackGalleries = JSON.parse(source('_data/assistant_fallback_galleries.json'));
+  const [first, second] = fallbackGalleries;
+  assert.equal(fallbackGalleries.filter(pick => pick.gallery === 'hb-harbor').length, 2);
+  assert.equal(new Set(fallbackGalleries.map(pick => pick.artwork)).size, fallbackGalleries.length);
+  const storage = new Map();
+  const sessionStorage = { getItem: key => storage.get(key), setItem: (key, value) => storage.set(key, value) };
+
+  for (const [voice, prefix] of [['studio', ''], ['personal', '/artur']]) {
+    const fallbackKey = `gallery-commentary:${voice}:fallback-artwork`;
+    const route = gallery => `${prefix}/galleries/${gallery}/`;
+    const topics = [...new Set(fallbackGalleries.map(pick => pick.gallery))].reverse().map(key => ({
+      key, title: key, url: route(key), manifest: `/galleries/${key}/gallery.json`,
+      context: { note: 'Authored work' },
+    }));
+    topics.find(topic => topic.key === second.gallery).artworks = [
+      { title: 'Vault Study', reference: artworkId, context: { note: 'Stone arches from above.' } },
+    ];
+    const location = new URL(`${origin}${prefix}/`);
+    const navigate = href => { location.href = href; };
+    location.assign = navigate;
+    const initializeVisit = () => initializeSearchSubmit({
+      searchInput: {}, searchStatus: {}, window: {}, voice, location, fallbackGalleries, fallbackKey, sessionStorage,
+      lastFallback: sessionStorage.getItem(fallbackKey), staticPage: false, galleryLanding: { x: 0, y: 0 },
+      loadSearchIndex: async () => topics, flyDockTo: async () => true,
+      captureHistorySource() {}, dockPosition() {}, pushHistoryLocation: navigate, showMatch() {}, rememberCrossPageArrival() {},
+    });
+    const assertDestination = ({ gallery, artwork }) => {
+      assert.equal(location.pathname, route(gallery));
+      assert.equal(location.hash, `#show-work=1&artwork=${artwork}`);
+    };
+    const miss = 'qxzvptk wzzfhnq';
+    const go = initializeVisit();
+    await go(miss);
+    assertDestination(first);
+    await go('Vault Study');
+    assertDestination({ gallery: second.gallery, artwork: artworkId });
+    assert.equal(storage.get(fallbackKey), first.artwork, 'a search hit does not advance the fallback');
+
+    const nextGo = initializeVisit();
+    for (const pick of [...fallbackGalleries.slice(1), first]) {
+      await nextGo(miss);
+      assertDestination(pick);
+      assert.equal(storage.get(fallbackKey), pick.artwork);
+    }
   }
 });
 
@@ -573,7 +636,7 @@ test('a gallery search commits even if EVE’s flight is interrupted', async () 
     pushHistoryLocation: href => calls.push(href), mountGallery: view => calls.push(view),
     showMatch: result => calls.push(result)
   });
-  await showGalleryResult(url, {}, 1, match, 'example');
+  assert.equal(await showGalleryResult(url, {}, 1, match, 'example'), true);
   assert.deepEqual(calls, [url.href, page, match]);
 });
 
@@ -1349,6 +1412,7 @@ test('searches started in a protected gallery keep private evidence out of diagn
       protectedAccess: { isActive: () => true }, metadata: undefined, filters: undefined, location,
       showMatch: result => { shown = result; }, URL, URLSearchParams, staticPage: false,
       captureHistorySource: () => ({}), rememberCrossPageArrival: () => {},
+      rememberFallback: entry => assert.equal(entry, undefined),
     });
     await submit({ preventDefault() {} });
     if (url === restricted) assert.equal(shown, match);
