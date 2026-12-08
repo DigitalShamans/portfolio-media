@@ -259,6 +259,63 @@ def portfolio_gallery_preloads(galleries):
     return preloads
 
 
+def public_gallery_page(folder, voice):
+    prefix = 'artur/' if voice == 'personal' else ''
+    path = ROOT / f'{prefix}galleries/{folder}/index.html'
+    if not path.is_file():
+        return None
+    opening, _, rest = path.read_text(encoding='utf-8-sig').partition('\n')
+    front, closing, _ = rest.partition('\n---')
+    if (opening != '---' or not closing or
+            not re.search(r'''^layout:\s+["']?gallery["']?\s*$''', front, re.MULTILINE) or
+            re.search(r'^\s*(seo_noindex:\s*true|sitemap:\s*false|redirect_to:|redirect:)', front, re.MULTILINE)):
+        return None
+    exclusions = re.search(r'^gallery_exclude:[ \t]*(\[[^\n]*\])', front, re.MULTILINE)
+    return f'/{prefix}galleries/{folder}/', set(json.loads(exclusions[1])) if exclusions else set()
+
+
+def portfolio_tile_artworks(galleries):
+    """Use one gallery artwork for both the hover image and the tile's destination."""
+    overrides = json.loads((ROOT / '_data/portfolio_tile_previews.json').read_text(encoding='utf-8'))
+    result = {}
+    for voice, data_file in [('studio', 'portfolio.json'), ('personal', 'personal_portfolio.json')]:
+        portfolio = json.loads((ROOT / '_data' / data_file).read_text(encoding='utf-8'))
+        for tile in portfolio['full']:
+            route = tile.get('url', '')
+            folder = route.rstrip('/').rsplit('/', 1)[-1]
+            versions = galleries.get(folder)
+            page = public_gallery_page(folder, voice) if versions else None
+            if not page or page[0] != route:
+                continue
+            manifest = f'gallery-{voice}.json'
+            if manifest not in versions:
+                manifest = 'gallery.json'
+            file = ROOT / 'galleries' / folder / manifest
+            document = json.loads(file.read_text(encoding='utf-8-sig'))
+            entries = [item for item in manifest_items(document) if item['image'] not in page[1]]
+            if not entries:
+                continue
+
+            first = entries[0]
+            filename = first['image']
+            reference = (first.get('artworkIds') or [None])[0] or filename
+            rendition = 'preview'
+            override = overrides.get(folder, {})
+            if preferred := override.get('artworkId'):
+                for entry in entries:
+                    identities = entry.get('artworkIds') or []
+                    if preferred not in identities:
+                        continue
+                    names = [entry['image'], entry.get('compare'), *(entry.get('additionalImages') or [])]
+                    filename = names[identities.index(preferred)]
+                    reference = preferred
+                    rendition = override.get('rendition', rendition)
+                    break
+            images = versions['images'][filename]
+            result[tile['tileId']] = {'reference': reference, 'preview': images.get(rendition, images['preview'])}
+    return result
+
+
 def portfolio_metadata_versions(galleries):
     """Version each public payload from the content that determines it."""
     topics = hashlib.sha256()
@@ -332,24 +389,10 @@ def portfolio_filter_data(galleries):
             result.append('unity')
         return result
 
-    def gallery_page(folder, voice):
-        prefix = 'artur/' if voice == 'personal' else ''
-        path = ROOT / f'{prefix}galleries/{folder}/index.html'
-        if not path.is_file():
-            return None
-        opening, _, rest = path.read_text(encoding='utf-8-sig').partition('\n')
-        front, closing, _ = rest.partition('\n---')
-        if (opening != '---' or not closing or
-                not re.search(r'''^layout:\s+["']?gallery["']?\s*$''', front, re.MULTILINE) or
-                re.search(r'^\s*(seo_noindex:\s*true|sitemap:\s*false|redirect_to:|redirect:)', front, re.MULTILINE)):
-            return None
-        exclusions = re.search(r'^gallery_exclude:[ \t]*(\[[^\n]*\])', front, re.MULTILINE)
-        return f'/{prefix}galleries/{folder}/', set(json.loads(exclusions[1])) if exclusions else set()
-
     for folder in galleries:
         if folder in locked:
             continue
-        pages = [(voice, page) for voice in ('studio', 'personal') if (page := gallery_page(folder, voice))]
+        pages = [(voice, page) for voice in ('studio', 'personal') if (page := public_gallery_page(folder, voice))]
         if not pages:
             continue
         document = json.loads((ROOT / 'galleries' / folder / 'gallery.json').read_text(encoding='utf-8-sig'))
@@ -395,6 +438,7 @@ if __name__ == '__main__':
         ('portfolio_banner_versions', banners),
         ('portfolio_card_image_urls', card_images),
         ('portfolio_gallery_preloads', portfolio_gallery_preloads(galleries)),
+        ('portfolio_tile_artworks', portfolio_tile_artworks(galleries)),
         ('portfolio_metadata_versions', portfolio_metadata_versions(galleries)),
         ('portfolio_filters', portfolio_filter_data(galleries)),
     ):

@@ -14,6 +14,37 @@ spec.loader.exec_module(versions)
 
 
 class GalleryScriptVersionsTests(unittest.TestCase):
+    def test_tile_preview_and_destination_use_the_same_artwork_in_each_gallery(self):
+        studio_url = '/galleries/example/'
+        personal_url = '/artur/galleries/example/'
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for path, data in {
+                '_data/portfolio.json': {'full': [{'tileId': 'studio', 'url': studio_url}]},
+                '_data/personal_portfolio.json': {'full': [{'tileId': 'personal', 'url': personal_url}]},
+                '_data/portfolio_tile_previews.json': {'example': {'artworkId': 'selected'}},
+                'galleries/example/index.html': '---\nlayout: gallery\n---\n',
+                'artur/galleries/example/index.html': '---\nlayout: gallery\ngallery_exclude: ["Primary.jpg"]\n---\n',
+                'galleries/example/gallery.json': [
+                    {'image': 'Primary.jpg', 'compare': 'Selected.jpg', 'artworkIds': ['primary', 'selected']},
+                    {'image': 'Next.jpg', 'artworkIds': ['next']},
+                ],
+            }.items():
+                file = root / path
+                file.parent.mkdir(parents=True, exist_ok=True)
+                file.write_text(data if isinstance(data, str) else json.dumps(data), encoding='utf-8')
+            galleries = {'example': {'images': {
+                'Primary.jpg': {'preview': '/primary.webp'},
+                'Selected.jpg': {'preview': '/selected.webp', 'original': '/selected.jpg'},
+                'Next.jpg': {'preview': '/next.webp'},
+            }}}
+            with patch.object(versions, 'ROOT', root):
+                result = versions.portfolio_tile_artworks(galleries)
+            self.assertEqual(result, {
+                'studio': {'reference': 'selected', 'preview': '/selected.webp'},
+                'personal': {'reference': 'next', 'preview': '/next.webp'},
+            })
+
     def test_portfolio_filters_keep_artwork_overrides_combinations_and_personal_exclusions(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

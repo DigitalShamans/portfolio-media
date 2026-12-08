@@ -101,24 +101,19 @@
         {% for project in portfolio.full %}
           <li{% if project.filterOnly %} data-filter-only hidden{% endif %}>
             {% assign studio_project_url = 'https://www.artstation.com/artwork/' | append: project.id %}
-            {% assign preview_url = nil %}
-            {% if page.font_preview == nil and project.url %}
-              {% assign preview_folder = project.url | remove_first: gallery_prefix | split: '/' | first %}
-              {% assign preview_gallery_url = gallery_prefix | append: preview_folder | append: '/' %}
-              {% if project.url == preview_gallery_url %}
-                {% assign preview_image = site.data.portfolio_tile_previews[preview_folder] %}
-                {% if preview_image %}
-                  {% assign gallery_images = site.data.gallery_asset_versions[preview_folder].images %}
-                  {% assign preview_url = gallery_images[preview_image].original %}
-                {% endif %}
-                {% unless preview_url %}
-                  {% assign first_image = site.data.portfolio_gallery_preloads[preview_folder] | first %}
-                  {% if first_image %}{% assign preview_url = first_image.preview | relative_url %}{% endif %}
-                {% endunless %}
-              {% endif %}
+            {% assign tile_url = project.url | default: studio_project_url %}
+            {% assign tile_artwork = nil %}
+            {% if page.font_preview == nil %}
+              {% assign tile_artwork = site.data.portfolio_tile_artworks[project.tileId] %}
+            {% endif %}
+            {% if tile_artwork %}
+              {% assign reference = tile_artwork.reference | url_encode %}
+              {% assign tile_url = tile_url | relative_url | append: '#show-work=1&from-tile=1&artwork=' | append: reference %}
+              {% assign preview_url = tile_artwork.preview %}
+              {% unless preview_url contains '://' %}{% assign preview_url = preview_url | relative_url %}{% endunless %}
             {% endif %}
             {% assign cover_url = site.data.portfolio_card_image_urls[project.coverArtworkId] | default: project.cover %}
-            <a class="portfolio-card" data-tile-id="{{ project.tileId | escape }}" href="{{ project.url | default: studio_project_url | escape }}"{% if preview_url %} data-gallery-preview="{{ preview_url | escape }}"{% endif %}>
+            <a class="portfolio-card" data-tile-id="{{ project.tileId | escape }}" href="{{ tile_url | escape }}"{% if tile_artwork %} data-gallery-preview="{{ preview_url | escape }}"{% endif %}>
               <img src="{{ cover_url | escape }}" data-artwork-id="{{ project.coverArtworkId | escape }}" width="400" height="400" loading="lazy" decoding="async" alt="{{ project.title | escape }}">
             </a>
           </li>

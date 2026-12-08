@@ -2330,10 +2330,35 @@
     function openMatchFromUrl(jump = true, scrollTop, approach = false) {
       const selection = new URLSearchParams(location.hash.slice(1));
       if (selection.get('show-work') !== '1') return false;
+      if (selection.get('from-tile') === '1' && galleryReady) {
+        const href = location.href;
+        const request = searchRequest;
+        void Promise.resolve(galleryReady).then(gallery => {
+          if (href !== location.href || request !== searchRequest) return;
+          const first = gallery?.entries[0];
+          const reference = selection.get('artwork');
+          // A filter can hide the tile's usual preview. Use an artwork that is in this view.
+          if (first && !gallery.entries.some(entry =>
+            entry.artworkIds?.includes(reference) || GalleryData.images(entry).includes(reference))) {
+            selection.set('artwork', first.artworkIds?.[0] ?? first.image);
+            const url = new URL(href);
+            url.hash = selection;
+            const entry = historyLocation();
+            const state = entry ? { ...history.state, portfolioAssistant: { ...entry, href: url.href } } : history.state;
+            history.replaceState(state, '', url.href);
+          }
+          showMatchFromSelection(selection, jump, scrollTop, approach);
+        });
+      } else showMatchFromSelection(selection, jump, scrollTop, approach);
+      return true;
+    }
+
+    function showMatchFromSelection(selection, jump, scrollTop, approach) {
       const reference = selection.get('artwork');
-      if (mode === 'dismissed') {
-        if (jump) revealMatch({ reference }, scrollTop);
-        return true;
+      if (mode === 'dismissed' || (mode === 'collapsed' && selection.get('from-tile') === '1' &&
+          historyLocation()?.destination === 'tile')) {
+        if (jump) revealMatch({ reference }, scrollTop, approach);
+        return;
       }
       const artwork = localArtworks.find(item => item.reference === reference);
       const fallback = artwork ? { ...artwork, parent: project } : {
@@ -2359,7 +2384,7 @@
 
       if ((!query && !reference) || !metadata || !galleryReady) {
         showArrival(fallback, jump);
-        return true;
+        return;
       }
 
       // Open the panel without restoring older artwork text that may have been cleared online.
@@ -2380,7 +2405,6 @@
           ? selected.artworks?.find(item => item.reference === reference) : selected;
         showArrival(candidate ? { ...candidate, parent: project } : fallback, false);
       });
-      return true;
     }
 
     searchForm.addEventListener('submit', async event => {
@@ -2507,6 +2531,23 @@
       pendingGallery?.abort();
       searchRequest++;
       searchStatus.textContent = '';
+    });
+
+    document.getElementById('full-portfolio')?.addEventListener('click', event => {
+      if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey ||
+          event.shiftKey || event.altKey) return;
+      const link = event.target.closest?.('a.portfolio-card[data-gallery-preview]');
+      if (!link || (link.target && link.target !== '_self') || link.hasAttribute('download')) return;
+      const url = new URL(link.href);
+      if (!window.EveGalleryNavigation?.supports(url) ||
+          new URLSearchParams(url.hash.slice(1)).get('from-tile') !== '1') return;
+
+      event.preventDefault();
+      const request = ++searchRequest;
+      const href = location.href;
+      void showGalleryResult(url, captureHistorySource(), request).then(opened => {
+        if (!opened && request === searchRequest && href === location.href) location.assign(url.href);
+      });
     });
 
     trigger.addEventListener('click', () => openCurrent());
@@ -2651,11 +2692,12 @@
     async function showGalleryResult(url, source, request, match, query) {
       const href = location.href;
       const original = canUseOriginalPage(url);
+      const fromTile = !match;
       galleryNavigationRequest = request;
       searchStatus.textContent = 'Loading gallery…';
       const [view] = await Promise.all([
         original ? undefined : prepareGallery(url),
-        flyDockTo(galleryLanding),
+        fromTile && panel.hidden ? undefined : flyDockTo(galleryLanding),
       ]);
       if (galleryNavigationRequest === request) galleryNavigationRequest = undefined;
       if (request !== searchRequest || href !== location.href) {
@@ -2666,9 +2708,13 @@
         searchStatus.textContent = 'Could not load this gallery. Try again.';
         return;
       }
-      pushHistoryLocation(url.href, { destination: 'search', dockPosition: dockPosition() }, source);
+      const destination = fromTile ? 'tile' : 'search';
+      pushHistoryLocation(url.href, { destination, dockPosition: dockPosition() }, source);
       mountGallery(view);
-      showMatch(match, query, true);
+      if (fromTile) {
+        view?.frame.focus({ preventScroll: true });
+        openMatchFromUrl(true, undefined, true);
+      } else showMatch(match, query, true);
       return true;
     }
 
@@ -2853,13 +2899,15 @@
       placeDockAt(arrivalPosition);
     }
     const state = visitState();
+    const tileArrival = navigationType === 'navigate' &&
+      new URLSearchParams(location.hash.slice(1)).get('from-tile') === '1';
     if (staticPage && fullPortfolio) searchInput.value = homeSearchDraft();
     if (reload) rememberDismissal(false);
     if (isDismissed()) {
       setMode('dismissed');
-      openMatchFromUrl(true, historyLocation()?.top);
+      openMatchFromUrl(true, historyLocation()?.top, tileArrival);
     } else if (!(navigationType === 'back_forward' && restoreHistoryLocation()) &&
-        !openMatchFromUrl(true, undefined, Boolean(arrival))) {
+        !openMatchFromUrl(true, undefined, Boolean(arrival) || tileArrival)) {
       if (reload || (navigationType !== 'back_forward' && (!sameSite || !state))) {
         if (staticPage) openCurrent(activeProject, false);
         else {
