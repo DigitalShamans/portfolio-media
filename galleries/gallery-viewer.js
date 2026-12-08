@@ -1871,10 +1871,11 @@ frame.addEventListener('keydown', () => {
 
 viewer.addEventListener('keydown', event => {
   if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-  if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
-    event.preventDefault();
-    step(event.key === 'ArrowLeft' ? -1 : 1);
-  }
+  const previous = event.key === 'ArrowLeft' || event.key === 'ArrowUp';
+  const next = event.key === 'ArrowRight' || event.key === 'ArrowDown';
+  if (!previous && !next) return;
+  event.preventDefault();
+  step(previous ? -1 : 1);
 });
 
 function setViewerZoom(scale, x, y) {
