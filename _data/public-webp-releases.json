@@ -1,5 +1,5 @@
 {
-  "media_revision": "122c9e7f9c5fc056f93162fe52714195d88a1093",
+  "media_revision": "bea33f0abcb56ec16b1e71884d326847abfe024d",
   "releases": {
     "battlezone-vr": {
       "digital-shamans-artur-perzyna-battlezone-cg3d-1.jpg": "ab03b25cc342a8346be122253f71fed0fdca41a3",
@@ -40,7 +40,8 @@
       "digital-shamans-phantom-aksm-unreal4-impr-04.jpg": "138c35d70fbb16f810ae7a0016f992554fa29b0d"
     },
     "hb-helipad": {
-      "HelipadArena_24_4k.jpg": "e023bb3910e87b0daf2932c2c09aa8948ca6dd1d"
+      "HelipadArena_24_4k.jpg": "e023bb3910e87b0daf2932c2c09aa8948ca6dd1d",
+      "HelipadArena_28_4k.jpg": "bea33f0abcb56ec16b1e71884d326847abfe024d"
     },
     "high-poly-models": {
       "the-digital-shaman-artur-perzyna-mech-daisy1.jpg": "845cdfa6562024c335697a586c150bfa74d711c1",
