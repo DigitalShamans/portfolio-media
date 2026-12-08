@@ -111,7 +111,6 @@ let viewerOrigin;
 const viewerTouches = new Map();
 const viewerZoom = { scale: 1, x: 0, y: 0 };
 let viewerGesture;
-let viewerWheel;
 let viewerZoomAnimation;
 let mouseGesture;
 let suppressViewerClick = false;
@@ -931,9 +930,8 @@ function preferredViewerImage(preview, variant) {
     ? originalRequest.image : preview;
 }
 
-function showImage(index, variant) {
+function showImage(index, initialVariant = 0) {
   const shot = shots[index];
-  const initialVariant = variant ?? shot.comparison?.visibleVariant ?? 0;
   const { image, sources } = shot;
   const comparing = sources.length > 1;
   const primary = prioritizeShot(shot);
@@ -1077,7 +1075,9 @@ function selectViewerComparison(index) {
   if (!shot.sources[index]) return;
   if (index !== comparisonIndex) viewerOriginalRequest = undefined;
   comparisonIndex = index;
-  shot.comparison.select(index);
+  // Share the image request with the gallery tile without changing its selection.
+  if (index > 0) shot.comparison.getImage(index, 'high');
+  else if (!shot.image.naturalWidth) prioritizeShot(shot);
   updateComparison();
   if (shot.fullscreenOriginal || GalleryResolution.current() === '4k') {
     void loadViewerOriginal(shot, index);
@@ -2157,26 +2157,11 @@ frame.addEventListener('pointerleave', event => {
 
 frame.addEventListener('wheel', event => {
   if (!viewer.open || event.metaKey) return;
-  if (event.ctrlKey || event.shiftKey || event.altKey) {
-    if (!desktopScrolling.matches) return;
-    if (event.cancelable) event.preventDefault();
-    zoomViewerWithWheel(event);
-    return;
-  }
-  if (!event.deltaY || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
-  event.preventDefault();
-  const direction = Math.sign(event.deltaY);
-  const now = event.timeStamp;
-  if (!viewerWheel || viewerWheel.direction !== direction || now - viewerWheel.lastEvent >= 150) {
-    viewerWheel = { direction, accumulated: 0, lastStep: -Infinity };
-  }
-  viewerWheel.lastEvent = now;
-  if (now - viewerWheel.lastStep < 120) return;
-  viewerWheel.accumulated += event.deltaMode ? 24 : Math.abs(event.deltaY);
-  if (viewerWheel.accumulated < 24) return;
-  viewerWheel.accumulated = 0;
-  viewerWheel.lastStep = now;
-  step(direction);
+  const modified = event.ctrlKey || event.shiftKey || event.altKey;
+  if (modified && !desktopScrolling.matches) return;
+  if (!modified && (!event.deltaY || Math.abs(event.deltaX) > Math.abs(event.deltaY))) return;
+  if (event.cancelable) event.preventDefault();
+  zoomViewerWithWheel(event);
 }, { passive: false });
 
 async function setFullscreen(enabled) {
@@ -2269,7 +2254,7 @@ viewer.addEventListener('close', async () => {
   const request = ++viewerRequest;
   viewerOriginalRequest = undefined;
   viewerTouches.clear();
-  viewerGesture = viewerWheel = mouseGesture = undefined;
+  viewerGesture = mouseGesture = undefined;
   lastViewerPointer = undefined;
   viewerAspect = 0;
   suppressViewerClick = false;
@@ -2309,6 +2294,7 @@ viewer.addEventListener('close', async () => {
 function openViewer(index, { variant, source, event } = {}) {
   if (typeof viewer.showModal !== 'function') return false;
   if (!viewer.open) {
+    variant ??= shots[index].comparison?.visibleVariant;
     viewerOrigin = {
       index, link: source || shots[index].link, pointerOpened: event?.detail > 0,
       width: window.innerWidth, height: window.innerHeight

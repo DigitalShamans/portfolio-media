@@ -1701,16 +1701,19 @@ test('Atrium ScrollSmoother pauses for fullscreen wheel input and resumes at the
   assert.ok(Math.abs(pausedAfterRefresh.rendered - pausedBeforeRefresh.rendered) < 2);
   const stage = await page.locator('#stage').boundingBox();
   await page.mouse.move(stage.x + stage.width / 2, stage.y + stage.height / 2);
-  await modifiedWheel(page, 'Control', 0, -120);
+  await page.mouse.wheel(0, -120);
   await page.locator('#stage.zoomed').waitFor();
   assert.equal(await page.locator('#counter').textContent(), '1 / 3');
   assert.ok(Math.abs((await galleryScrollPosition(page)).rendered - before.rendered) < 2,
     'fullscreen wheel zoom holds the page position');
-  await page.mouse.wheel(0, 160);
+  await page.mouse.wheel(0, 240);
+  await waitForViewerScale(page, 1);
+  assert.equal(await page.locator('#counter').textContent(), '1 / 3');
+  await page.keyboard.press('ArrowRight');
   await displayed(page, '#original', preview('Second'));
   assert.equal(await page.locator('#counter').textContent(), '2 / 3');
   const paused = await galleryScrollPosition(page);
-  assert.ok(Math.abs(paused.rendered - before.rendered) < 2, 'fullscreen wheel navigation holds the page position');
+  assert.ok(Math.abs(paused.rendered - before.rendered) < 2, 'fullscreen navigation holds the page position');
   await page.locator('#fullscreen').click();
   await page.locator('#viewer').waitFor({ state: 'hidden' });
   await page.waitForFunction(() => document.fullscreenElement === null);
@@ -2024,7 +2027,8 @@ test('fullscreen touch swipes navigate on both axes while pinch and pan stay on 
   await page.locator('#next-side').tap();
   await displayed(page, '#original', preview('Second'));
   await page.locator('#previous-side').tap();
-  await displayed(page, '#original', preview('First_Wireframe'));
+  await displayed(page, '#original', preview('First'));
+  await activeSegment(page, 0);
 
   await segment(page, 1).tap();
   await displayed(page, '#original', preview('First_Checker'));
@@ -2035,9 +2039,9 @@ test('fullscreen touch swipes navigate on both axes while pinch and pan stay on 
   const y = stage.y + stage.height / 2;
   for (const [start, end, image] of [
     [[x, y + 50], [x, y - 55], 'Second'],
-    [[x - 70, y], [x + 70, y], 'First_Checker'],
+    [[x - 70, y], [x + 70, y], 'First'],
     [[x + 70, y], [x - 70, y], 'Second'],
-    [[x, y - 55], [x, y + 50], 'First_Checker'],
+    [[x, y - 55], [x, y + 50], 'First'],
   ]) {
     await swipeInViewer(session, start, end);
     await displayed(page, '#original', preview(image));
@@ -2061,8 +2065,8 @@ test('fullscreen touch swipes navigate on both axes while pinch and pan stay on 
   assert.equal(await page.locator('#counter').textContent(), '1 / 3');
   await page.locator('#fullscreen').tap();
   await page.locator('#viewer').waitFor({ state: 'hidden' });
-  await displayed(page, '.shot-comparison.is-visible', preview('First_Checker'));
-  assert.equal(await tileSegments.nth(1).getAttribute('aria-pressed'), 'true');
+  await displayed(page, '.shot-comparison.is-visible', preview('First_Wireframe'));
+  assert.equal(await tileSegments.nth(2).getAttribute('aria-pressed'), 'true');
   assert.deepEqual(errors, []);
 });
 
@@ -2122,8 +2126,10 @@ test('desktop fullscreen controls fade when idle and a stationary click still ad
   await page.locator('#next-side').hover();
   await controlsOpacity(0);
   const targets = page.locator('#previous-side, #next-side, #fullscreen');
-  assert.deepEqual(await targets.evaluateAll(elements => elements.map(element => getComputedStyle(element).pointerEvents)),
-    ['auto', 'auto', 'auto']);
+  assert.deepEqual(await targets.evaluateAll(elements => elements.map(element => {
+    const { pointerEvents, userSelect } = getComputedStyle(element);
+    return [pointerEvents, userSelect];
+  })), [['auto', 'none'], ['auto', 'none'], ['auto', 'none']]);
   assert.equal(await page.locator('#counter').evaluate(element => getComputedStyle(element).pointerEvents), 'none');
 
   await page.mouse.down();
@@ -2137,7 +2143,12 @@ test('desktop fullscreen controls fade when idle and a stationary click still ad
   await controlsOpacity(0);
   await page.keyboard.press('Shift+Tab');
   await controlsOpacity(1);
-  assert.equal(await page.evaluate(() => document.querySelector('#viewer').contains(document.activeElement)), true);
+  const keyboardControl = page.locator('#previous-side:focus-visible');
+  const keyboardStyle = await keyboardControl.evaluate(element => {
+    const { outlineColor, textDecorationLine } = getComputedStyle(element);
+    return { outlineColor, textDecorationLine };
+  });
+  assert.deepEqual(keyboardStyle, { outlineColor: 'rgba(0, 0, 0, 0)', textDecorationLine: 'underline' });
   await page.keyboard.press('ArrowRight');
   await displayed(page, '#original', preview('Third'));
   await page.locator('#fullscreen').click();
@@ -2303,7 +2314,7 @@ test('fullscreen desktop left click toggles zoom, middle and right drag pan, and
     const beforePan = await viewerTransform(page);
     await page.mouse.down({ button });
     await page.locator('#stage.dragging').waitFor();
-    assert.equal(await page.locator('#original').evaluate(image => getComputedStyle(image).cursor), 'grabbing');
+    assert.equal(await page.locator('#original').evaluate(image => getComputedStyle(image).cursor), 'default');
     await page.mouse.move(x + offset, y - offset / 2, { steps: 3 });
     await page.mouse.up({ button });
     await page.locator('#stage.dragging').waitFor({ state: 'detached' });
@@ -2335,9 +2346,7 @@ test('fullscreen desktop left click toggles zoom, middle and right drag pan, and
   await page.mouse.click(x, y);
   await waitForViewerScale(page, 2);
 
-  const wheelPoint = await page.locator('#stage').boundingBox();
-  await page.mouse.move(wheelPoint.x + wheelPoint.width / 2, wheelPoint.y + wheelPoint.height / 2);
-  await page.mouse.wheel(0, 160);
+  await page.keyboard.press('ArrowRight');
   await displayed(page, '#original', preview('Second'));
   assert.equal(await page.locator('#counter').textContent(), '2 / 3');
   assert.equal((await viewerTransform(page)).scale, 1);
@@ -2394,7 +2403,7 @@ test('fullscreen exit resumes at the last gallery image and reopening starts at 
 
       const stage = await page.locator('#stage').boundingBox();
       await page.mouse.move(stage.x + stage.width / 2, stage.y + stage.height / 2);
-      await page.mouse.wheel(0, 160);
+      await page.keyboard.press('ArrowRight');
       await displayed(page, '#original', preview('Second'));
       await page.keyboard.press('ArrowRight');
       await displayed(page, '#original', preview('Third'));
@@ -2440,7 +2449,7 @@ test('fullscreen exit resumes at the last gallery image and reopening starts at 
   }
 });
 
-test('fullscreen desktop modifier-wheel zoom eases toward the cursor without zooming the page', async t => {
+test('fullscreen desktop wheel zoom eases toward the cursor and keeps the image and page position', async t => {
   const { page, errors } = await openPage(t, { width: 1440 });
   await page.locator('.shot').first().click();
   await displayed(page, '#original', preview('First'));
@@ -2464,35 +2473,39 @@ test('fullscreen desktop modifier-wheel zoom eases toward the cursor without zoo
   });
 
   const combinations = [
+    [null, null, 0, -2500],
     ['Control', 'ctrlKey', 0, -2500],
     ['Shift', 'shiftKey', -2500, 0],
     ['Alt', 'altKey', 0, -2500],
   ];
   for (const [modifier, eventKey, dx, dy] of combinations) {
+    const input = modifier ? `${modifier} wheel` : 'Plain wheel';
+    const wheel = direction => modifier
+      ? modifiedWheel(page, modifier, dx * direction, dy * direction)
+      : page.mouse.wheel(dx * direction, dy * direction);
     await page.evaluate(() => window.viewerWheelTest.scales.length = 0);
-    await modifiedWheel(page, modifier, dx, dy);
+    await wheel(1);
     await page.waitForFunction(() => window.viewerWheelTest.scales.at(-1) === 4);
     const { scales } = await page.evaluate(() => window.viewerWheelTest);
     const inMotion = scales.filter(scale => scale > 1 && scale < 4);
-    assert.ok(inMotion.length >= 2, modifier + ' eased through intermediate scales');
-    assert.ok((inMotion[0] - 1) / 3 < 0.05, modifier + ' started gently on the first frame');
+    assert.ok(inMotion.length >= 2, input + ' eased through intermediate scales');
+    assert.ok((inMotion[0] - 1) / 3 < 0.05, input + ' started gently on the first frame');
     const transform = await viewerTransform(page);
-    assert.ok(Math.abs(transform.x + (x - centerX) * 3) < 1, modifier + ' kept the point under the cursor');
+    assert.ok(Math.abs(transform.x + (x - centerX) * 3) < 1, input + ' kept the point under the cursor');
 
-    await modifiedWheel(page, modifier, -dx, -dy);
+    await wheel(-1);
     await page.waitForFunction(() => window.viewerWheelTest.scales.at(-1) === 1);
     assert.deepEqual(await viewerTransform(page), { scale: 1, x: 0, y: 0 });
     const pair = await page.evaluate(() => window.viewerWheelTest.wheels.slice(-2));
     assert.equal(pair.length, 2);
-    assert.ok(pair.every(event => event[eventKey] && event.isTrusted && event.defaultPrevented), modifier + ' stayed inside the viewer');
+    assert.ok(pair.every(event => event.isTrusted && event.defaultPrevented &&
+      (eventKey ? event[eventKey] : !event.ctrlKey && !event.shiftKey && !event.altKey)), input + ' stayed inside the viewer');
     assert.equal(await page.locator('#counter').textContent(), '1 / 3');
     assert.deepEqual(await pageZoom(), originalPageZoom);
   }
 
   // Three small ticks accumulate before the animation catches up.
-  await page.keyboard.down('Control');
   for (let tick = 0; tick < 3; tick++) await page.mouse.wheel(0, -120);
-  await page.keyboard.up('Control');
   await page.waitForFunction(() => window.viewerWheelTest.scales.at(-1) > 1.7);
 
   // Reverse between two frames so residual zoom-in velocity cannot slip past the assertion.
@@ -2500,15 +2513,15 @@ test('fullscreen desktop modifier-wheel zoom eases toward the cursor without zoo
     const scales = window.viewerWheelTest.scales;
     const before = scales.at(-1);
     document.querySelector('#viewer-frame').dispatchEvent(new WheelEvent('wheel', {
-      deltaY: 120, ctrlKey: true, bubbles: true, cancelable: true,
+      deltaY: 120, bubbles: true, cancelable: true,
     }));
     return new Promise(resolve => requestAnimationFrame(() => resolve({ before, after: scales.at(-1) })));
   });
   assert.ok(reversal.after < reversal.before, 'a wheel reversal starts moving out on the next frame');
 
-  // Plain wheel navigation cancels an in-progress zoom and fits the new image.
-  await modifiedWheel(page, 'Control', 0, -2500);
-  await page.mouse.wheel(0, 160);
+  // Keyboard navigation cancels an in-progress zoom and fits the new image.
+  await page.mouse.wheel(0, -2500);
+  await page.keyboard.press('ArrowRight');
   await displayed(page, '#original', preview('Second'));
   await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
   assert.deepEqual(await viewerTransform(page), { scale: 1, x: 0, y: 0 });
@@ -2925,7 +2938,7 @@ test('fullscreen wheel zoom starts with the elapsed time at 240 Hz', async t => 
 
     try {
       performance.now = () => started;
-      const wheel = new WheelEvent('wheel', { ctrlKey: true, deltaY: -2500, bubbles: true, cancelable: true });
+      const wheel = new WheelEvent('wheel', { deltaY: -2500, bubbles: true, cancelable: true });
       frame.dispatchEvent(wheel);
       render(started - 1);
       const beforeAdvance = scales.length;
@@ -2943,7 +2956,7 @@ test('fullscreen wheel zoom starts with the elapsed time at 240 Hz', async t => 
     }
   });
 
-  assert.ok(prevented, 'modifier-wheel zoom stays inside the viewer');
+  assert.ok(prevented, 'wheel zoom stays inside the viewer');
   assert.equal(beforeAdvance, 0, 'a frame timestamp before input cannot advance zoom');
   assert.ok(scales[0] > 1 && scales[0] < 1.01, 'the first 240 Hz frame changes zoom by less than one percentage point');
   assert.ok(scales[1] - scales[0] > scales[0] - 1, 'zoom accelerates smoothly from the first frame');
@@ -3051,6 +3064,41 @@ test('comparison hover selects only in the bottom 6% and keeps the variant after
     await activeSegment(page, 0);
     assert.deepEqual(errors, []);
   });
+});
+
+test('fullscreen navigation starts at the primary image and preserves each gallery comparison', async t => {
+  const galleryEntries = [manifest[0], { image: 'Second.jpg', compare: 'Second_Checker.jpg' }];
+  for (const route of [gallery, '/artur' + gallery]) {
+    await t.test(route, async t => {
+      const { page, errors } = await openPage(t, { route, width: 1440, galleryEntries });
+      const entries = page.locator('.gallery .shot-entry');
+      const selected = index => entries.nth(index).locator('.comparison-indicator button').nth(1);
+      await selected(0).press('Enter');
+      await displayed(page, '.shot-entry:nth-child(1) .shot-comparison.is-visible', preview('First_Checker'));
+      await selected(1).press('Enter');
+      await displayed(page, '.shot-entry:nth-child(2) .shot-comparison.is-visible', preview('Second_Checker'));
+
+      await entries.first().locator('.shot').press('Enter');
+      await displayed(page, '#original', preview('First_Checker'));
+      await segment(page, 2).press('Enter');
+      await displayed(page, '#original', preview('First_Wireframe'));
+
+      await page.locator('#next-side').click();
+      await displayed(page, '#original', preview('Second'));
+      await activeSegment(page, 0);
+      await page.keyboard.press('ArrowLeft');
+      await displayed(page, '#original', preview('First'));
+      await activeSegment(page, 0);
+
+      await page.locator('#fullscreen').press('Enter');
+      await page.locator('#viewer').waitFor({ state: 'hidden' });
+      assert.equal(await selected(0).getAttribute('aria-pressed'), 'true');
+      assert.equal(await selected(1).getAttribute('aria-pressed'), 'true');
+      await displayed(page, '.shot-entry:nth-child(1) .shot-comparison.is-visible', preview('First_Checker'));
+      await displayed(page, '.shot-entry:nth-child(2) .shot-comparison.is-visible', preview('Second_Checker'));
+      assert.deepEqual(errors, []);
+    });
+  }
 });
 
 
@@ -3455,7 +3503,7 @@ test('Atrium previews stay at 80 percent without navigating and share fullscreen
   });
   const mapBounds = await page.locator('#stage').boundingBox();
   await page.mouse.move(mapBounds.x + mapBounds.width / 2, mapBounds.y + mapBounds.height / 2);
-  await modifiedWheel(page, 'Alt', 0, -120);
+  await page.mouse.wheel(0, -120);
   await page.locator('#stage.zoomed').waitFor();
   const mapWheelScales = await page.evaluate(() => window.mapWheelScales);
   assert.equal(mapWheelScales.length, 1, 'reduced motion applies the wheel zoom in one update');
@@ -3467,11 +3515,7 @@ test('Atrium previews stay at 80 percent without navigating and share fullscreen
   assert.equal(await page.locator('#fullscreen-map').isVisible(), false);
   await page.keyboard.press('ArrowLeft');
   await page.locator('#fullscreen-map').waitFor({ state: 'visible' });
-  const wheelPoint = await page.locator('#stage').boundingBox();
-  await page.mouse.move(wheelPoint.x + wheelPoint.width / 2, wheelPoint.y + wheelPoint.height / 2);
-  await page.mouse.wheel(0, 160);
-  await displayed(page, '#original', preview('Second'));
-  assert.equal(await page.locator('#counter').textContent(), '2 / 3');
+  assert.equal(await page.locator('#counter').textContent(), '1 / 3');
   await page.keyboard.press('Escape');
   await page.locator('#viewer').waitFor({ state: 'hidden' });
   assert.deepEqual(errors, []);
