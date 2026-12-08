@@ -146,15 +146,11 @@
       ]
     },
     {
-      "image": "HelipadArena_24_4k.jpg",
-      "artworkIds": [
-        "bae6c05b-9857-8e12-89dc-f8db312f6fd4"
-      ]
-    },
-    {
       "image": "HelipadArena_25_4k.jpg",
+      "compare": "HelipadArena_24_4k.jpg",
       "artworkIds": [
-        "d480399e-2181-83e6-8ff2-938efd6d44ad"
+        "d480399e-2181-83e6-8ff2-938efd6d44ad",
+        "bae6c05b-9857-8e12-89dc-f8db312f6fd4"
       ]
     },
     {
@@ -242,12 +238,6 @@
       ]
     },
     {
-      "image": "HelipadArena_42_4k.jpg",
-      "artworkIds": [
-        "7d5013ca-8b59-8373-9ae3-801363ce1909"
-      ]
-    },
-    {
       "image": "HelipadArena_39w_4k.jpg",
       "compare": "HelipadArena_39_4k.jpg",
       "artworkIds": [
@@ -328,7 +318,7 @@
       "reference": "/galleries/hb-helipad/"
     }
   },
-  "description": "Digital Shamans created the environment art for this Hard Bullet arena, working from GexagonVR’s level design and greybox. Our work covered set dressing, asset creation and integration, baked lighting, and optimisation. The 4K gallery in Artur Perzyna's portfolio includes views of a marble-lined corridor and its lighting.",
+  "description": "Digital Shamans created the environment art for this Hard Bullet arena, working from GexagonVR\u2019s level design and greybox. Our work covered set dressing, asset creation and integration, baked lighting, and optimisation. The 4K gallery in Artur Perzyna\u0027s portfolio includes views of a marble-lined corridor and its lighting.",
   "themes": [
     "Industrial",
     "Architecture",
