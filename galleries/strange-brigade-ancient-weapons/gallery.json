@@ -10,27 +10,15 @@
       ]
     },
     {
-      "image": "digital-shamans-melee-spear-01.jpg",
-      "artworkIds": [
-        "c096f492-3949-8962-a116-9525763538f9"
-      ]
-    },
-    {
       "image": "digital-shamans-melee-spear-03.jpg",
       "artworkIds": [
         "1b037a54-3821-88ed-974a-d7d537f16d4e"
       ]
     },
     {
-      "image": "digital-shamans-long-sword-03.jpg",
+      "image": "digital-shamans-melee-spear-01.jpg",
       "artworkIds": [
-        "583c389b-40df-8732-9e66-ae6bd6d1c7f0"
-      ]
-    },
-    {
-      "image": "digital-shamans-long-sword-04.jpg",
-      "artworkIds": [
-        "8dddc739-8951-829e-9ebe-74d5124d249d"
+        "c096f492-3949-8962-a116-9525763538f9"
       ]
     },
     {
@@ -46,6 +34,12 @@
       ]
     },
     {
+      "image": "digital-shamans-stx-17b.jpg",
+      "artworkIds": [
+        "e31c7469-9484-8a2b-9e50-61db9089e36b"
+      ]
+    },
+    {
       "image": "digital-shamans-stx-10.jpg",
       "artworkIds": [
         "808b8fd2-f59a-8cb5-a443-3f690080d13e"
@@ -58,9 +52,15 @@
       ]
     },
     {
-      "image": "digital-shamans-stx-17b.jpg",
+      "image": "digital-shamans-long-sword-03.jpg",
       "artworkIds": [
-        "e31c7469-9484-8a2b-9e50-61db9089e36b"
+        "583c389b-40df-8732-9e66-ae6bd6d1c7f0"
+      ]
+    },
+    {
+      "image": "digital-shamans-long-sword-04.jpg",
+      "artworkIds": [
+        "8dddc739-8951-829e-9ebe-74d5124d249d"
       ]
     },
     {
