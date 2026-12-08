@@ -45,6 +45,7 @@ async function mount(entries, embeds, { ok = true, body = JSON.stringify(embeds)
   const errors = [];
   const api = runInNewContext(data + '\n' + source + '\nGalleryEmbeds', {
     document: { createElement: element },
+    AbortSignal,
     fetch: async () => ({ ok, text: async () => body }),
     console: { error: (...args) => errors.push(args) },
   });

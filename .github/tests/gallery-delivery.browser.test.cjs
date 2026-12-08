@@ -396,8 +396,8 @@ test('renderer release: EVE keeps its dock while a gallery loads in place', asyn
   await page.goto(site);
   await page.evaluate(() => {
     window.dockBefore = document.querySelector('.gallery-commentary');
-    window.prepared = window.EveGalleryNavigation.prepare(new URL('/galleries/example/', location.href),
-      new AbortController().signal);
+    const url = new URL('/galleries/example/#show-work=1&from-tile=1&artwork=First.jpg', location.href);
+    window.prepared = window.EveGalleryNavigation.prepare(url, new AbortController().signal, { stageArtwork: true });
   });
   const staged = page.locator('[data-eve-gallery-frame]');
   assert.equal(await staged.isVisible(), false);
@@ -405,7 +405,20 @@ test('renderer release: EVE keeps its dock while a gallery loads in place', asyn
   const frame = page.frames().find(frame => frame.url().endsWith('/galleries/example/')) ??
     await (await staged.elementHandle()).contentFrame();
   await frame.waitForFunction(() => window.finishGallery);
-  await frame.evaluate(() => window.finishGallery({ items: [] }));
+  await frame.evaluate(() => window.finishGallery({
+    items: [],
+    stageArtworkArrival(reference, { approach, useFirst }) {
+      window.artworkStage = { reference, approach, useFirst };
+      return new Promise(resolve => { window.finishArtwork = resolve; });
+    },
+  }));
+  await frame.waitForFunction(() => window.finishArtwork);
+  assert.deepEqual(await frame.evaluate(() => window.artworkStage), {
+    reference: 'First.jpg', approach: true, useFirst: true,
+  });
+  assert.equal(await staged.isVisible(), false);
+  assert.equal(await page.locator('.gallery-commentary').isVisible(), true);
+  await frame.evaluate(() => window.finishArtwork());
   assert.equal(await page.evaluate(async () => {
     const navigation = window.EveGalleryNavigation;
     navigation.show(await window.prepared);
@@ -426,6 +439,13 @@ test('artwork arrivals scroll through three preceding rows on desktop and touch'
     await t.test(`viewport ${viewport.width}`, async t => {
       const { page, errors } = await openPage(t, { ...viewport, galleryEntries });
       await page.locator('.gallery .shot').nth(8).waitFor();
+      const opensOnFirstArtwork = await page.evaluate(async () => {
+        const gallery = await window.GalleryViewer.ready;
+        const revealed = gallery.revealImage('Arrival-1.jpg', undefined, { approach: true });
+        const rect = gallery.items[0].element.getBoundingClientRect();
+        return revealed === true && rect.top < innerHeight && rect.bottom > 0;
+      });
+      assert.equal(opensOnFirstArtwork, true);
       const positions = await page.evaluate(async () => {
         const gallery = await window.GalleryViewer.ready;
         const center = item => {
@@ -472,6 +492,55 @@ test('artwork arrivals scroll through three preceding rows on desktop and touch'
         return revealed === true && rect.top < innerHeight && rect.bottom > 0;
       });
       assert.equal(immediate, true);
+      assert.deepEqual(errors, []);
+    });
+  }
+});
+
+test('renderer release: artwork arrivals include YouTube and Sketchfab rows', async t => {
+  const galleryEntries = Array.from({ length: 6 }, (_, index) => ({ image: `Arrival-${index + 1}.jpg` }));
+  const embeds = [
+    { type: 'youtube', id: 'eWHDcWZnTMY', title: 'Trailer', before: 'Arrival-1.jpg' },
+    { type: 'sketchfab', id: '5db8dc613bc2456da7a0a84d908396b0', title: 'Model', after: 'Arrival-1.jpg' },
+  ];
+  for (const viewport of [{ width: 1440 }, { width: 412, height: 839, hasTouch: true }]) {
+    await t.test(`viewport ${viewport.width}`, async t => {
+      const { page, errors } = await openPage(t, {
+        ...viewport, galleryEntries, embeds,
+        async intercept(request, url) {
+          if (!['sketchfab.com', 'www.youtube-nocookie.com'].includes(url.hostname)) return false;
+          await request.fulfill({ contentType: 'text/html', body: '<!doctype html><title>Player preview</title>' });
+          return true;
+        },
+      });
+      const result = await page.evaluate(async () => {
+        const gallery = await window.GalleryViewer.ready;
+        const centered = row => {
+          const box = row.getBoundingClientRect();
+          const center = document.documentElement.clientHeight / 2;
+          const top = Math.max(0, scrollY + box.top + box.height / 2 - center);
+          return Math.abs(scrollY - top) <= 2 && box.top < innerHeight && box.bottom > 0;
+        };
+        async function arrive(target, title) {
+          await gallery.stageArtworkArrival(target, { approach: true });
+          const headings = [...document.querySelectorAll('.gallery-embed > h2')];
+          const lead = headings.find(heading => heading.textContent === title).parentElement;
+          const start = { centered: centered(lead), top: scrollY };
+          await gallery.revealImage(target, undefined, { approach: true });
+          const destination = gallery.items.find(item => item.filenames.includes(target)).element;
+          const offset = destination.getBoundingClientRect().top;
+          return start.centered && scrollY > start.top && (centered(destination) || Math.abs(offset) <= 2);
+        }
+        return {
+          first: await arrive('Arrival-1.jpg', 'Trailer'),
+          later: await arrive('Arrival-4.jpg', 'Model'),
+          previews: [...document.querySelectorAll('.gallery-embed iframe')].every(frame => {
+            const params = new URL(frame.src).searchParams;
+            return frame.inert && !params.has('autoplay') && !params.has('autostart');
+          }),
+        };
+      });
+      assert.deepEqual(result, { first: true, later: true, previews: true });
       assert.deepEqual(errors, []);
     });
   }

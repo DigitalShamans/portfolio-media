@@ -32,12 +32,55 @@
       galleryPath.test(url.pathname.slice(base.length));
   }
 
-  function prepare(url, signal) {
+  function artworkSelection(url) {
+    const selection = new URLSearchParams(url.hash.slice(1));
+    const reference = selection.get('artwork');
+    if (selection.get('show-work') === '1' && reference) {
+      return { reference, useFirst: selection.get('from-tile') === '1' };
+    }
+  }
+
+  function prepareInitialArtwork() {
+    const selection = artworkSelection(initialUrl);
+    const navigationType = performance.getEntriesByType('navigation')[0]?.type;
+    if (!document.currentScript?.hasAttribute('data-eve-gallery-navigation') || !supports(initialUrl) ||
+        !selection || navigationType === 'back_forward') return;
+    let fromSearch = false;
+    try { fromSearch = sessionStorage.getItem('gallery-commentary:pending-arrival') === initialUrl.href; }
+    catch { /* A shared artwork link can open without session storage. */ }
+    const approach = navigationType === 'navigate' && (selection.useFirst || fromSearch);
+    const pending = new AbortController();
+    const root = document.documentElement;
+    root.dataset.galleryArtworkPending = '';
+    return new Promise(resolve => {
+      const deadline = setTimeout(finish, 7500);
+      function finish() {
+        clearTimeout(deadline);
+        pending.abort();
+        delete root.dataset.galleryArtworkPending;
+        resolve();
+      }
+      document.addEventListener('DOMContentLoaded', () => {
+        void Promise.resolve(window.GalleryViewer?.ready).then(gallery => {
+          if (initialUrl.href !== location.href) return;
+          return gallery?.stageArtworkArrival?.(selection.reference, {
+            approach, useFirst: selection.useFirst, signal: pending.signal,
+          });
+        }).then(finish, finish);
+      }, { once: true, signal: pending.signal });
+    });
+  }
+
+  const initialArtworkReady = prepareInitialArtwork();
+
+  function prepare(url, signal, { stageArtwork = false } = {}) {
     if (!supports(url) || signal.aborted) return Promise.resolve(null);
+    const selection = stageArtwork ? artworkSelection(url) : undefined;
     const source = new URL(url.href);
     source.hash = '';
     const frame = document.createElement('iframe');
     frame.dataset.eveGalleryFrame = '';
+    if (selection) frame.dataset.eveArtworkArrival = '';
     frame.title = 'Portfolio gallery';
     frame.allowFullscreen = true;
     frame.inert = true;
@@ -57,13 +100,19 @@
 
       function cancel() { finish(null); }
 
-      function ready(event) {
+      async function ready(event) {
         const viewDocument = frame.contentDocument;
         const commentary = viewDocument?.querySelector('.gallery-commentary');
         const gallery = event.detail;
         if (!commentary || !gallery || viewDocument.URL !== source.href) {
           cancel();
           return;
+        }
+        if (selection) {
+          try {
+            await gallery.stageArtworkArrival?.(selection.reference, { approach: true, useFirst: selection.useFirst, signal });
+          } catch { /* The gallery can still open and scroll to the artwork. */ }
+          if (signal.aborted || !frame.isConnected) return;
         }
         frame.title = viewDocument.title;
         finish({ frame, document: viewDocument, window: frame.contentWindow, gallery, commentary, url: source });
@@ -117,6 +166,6 @@
   }
 
   document.addEventListener('fullscreenchange', syncViewer);
-  window.EveGalleryNavigation = { supports, prepare, show, close, initialUrl,
+  window.EveGalleryNavigation = { supports, prepare, show, close, initialUrl, initialArtworkReady,
     get current() { return current; } };
 })();

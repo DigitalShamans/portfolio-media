@@ -75,7 +75,7 @@ const GalleryEmbeds = (() => {
 
   async function mount(gallery, entries, elements, url, assetUrl) {
     try {
-      const response = await fetch(url);
+      const response = await fetch(url, { signal: AbortSignal.timeout?.(6000) });
       if (!response.ok) throw new Error('Embedded viewer list unavailable.');
       const embeds = parse(await response.text());
       const tails = new Map();
