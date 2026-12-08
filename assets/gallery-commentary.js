@@ -1268,7 +1268,7 @@
     if (moveFocus) note.focus({ preventScroll: true });
   }
 
-  function showQuestions(context, match, moveFocus = true) {
+  function showQuestions(context, match, moveFocus = true, savedView) {
     if (staticPage && fullPortfolio && activeProject === project) exploredPortfolio = true;
     showNote(context);
     const prompts = context.questions ?? activeProject.questions ?? [];
@@ -1276,20 +1276,23 @@
     setMode('questions');
     let focusTarget = match ? note : panelToggle ?? heading;
     if (dialogueEnabled) {
-      const turns = match?.turns ?? dialogueTurns(context, prompts, activeProject);
-      const history = match?.reply ? ['start', match.reply.id] : ['start'];
-      conversation = { turns, history, opening: context.note };
+      conversation = savedView?.conversation ?? {
+        turns: match?.turns ?? dialogueTurns(context, prompts, activeProject),
+        history: match?.reply ? ['start', match.reply.id] : ['start'],
+        opening: context.note,
+      };
       questions.setAttribute('role', 'group');
       questions.setAttribute('aria-label', 'Dialogue choices');
       showTurn(false);
     } else {
       conversation = undefined;
       panelBody.scrollTop = panelDialogue.offsetTop;
-      const answer = showQuestionList(match?.replies ?? prompts, match?.reply);
+      const entries = match?.replies ?? prompts;
+      const answer = showQuestionList(entries, savedView ? entries[savedView.openQuestion] : match?.reply);
       if (answer) focusTarget = answer;
     }
     if (moveFocus) focusTarget.focus({ preventScroll: true });
-    if (match && focusTarget !== note) focusTarget.scrollIntoView({ block: 'nearest' });
+    if (match && !savedView && focusTarget !== note) focusTarget.scrollIntoView({ block: 'nearest' });
   }
 
   const searchStopWords = new Set(('a about an and are as at can did do does find for how i in is it me of on or our ' +
@@ -1935,6 +1938,7 @@
     let items = [];
     let shownArtwork;
     let galleryMatch;
+    let pageNotesResult;
     let artworkApproach;
     let lastCrossingArtwork;
     let crossingFrame;
@@ -2103,7 +2107,7 @@
       const context = commentaryFor(artwork);
       if (mode === 'preview') showNote(context);
       else {
-        searchBack.hidden = true;
+        setPageNotesResult();
         showQuestions(context, undefined, false);
       }
     }
@@ -2131,7 +2135,7 @@
       if (section !== 'about' && aboutFlight && !aboutFlight.pending) stopFlight();
       activeProject = context;
       if (panel.hidden) return;
-      searchBack.hidden = true;
+      setPageNotesResult();
       galleryMatch = undefined;
       showCurrentContext(context, false);
     }
@@ -2192,7 +2196,7 @@
       searchRequest++;
       searchInput.value = staticPage && fullPortfolio ? homeSearchDraft() : '';
       searchStatus.textContent = '';
-      searchBack.hidden = true;
+      setPageNotesResult();
       galleryMatch = undefined;
       shownArtwork = artworkInView();
       showCurrentContext(context, moveFocus);
@@ -2272,6 +2276,14 @@
       return entries;
     }
 
+    function setPageNotesResult(result) {
+      pageNotesResult = result;
+      searchBack.hidden = !result;
+      if (!result) return;
+      searchBack.textContent = result.view ? '>>' : 'Page notes';
+      searchBack.setAttribute('aria-label', result.view ? 'Return to search result' : 'Back to page notes');
+    }
+
     function showMatch(match, query, moveFocus, jump = true, scrollTop, approach = moveFocus) {
       const { entry, context, reply } = match;
       galleryMatch = { reference: entry.reference };
@@ -2279,7 +2291,7 @@
       searchInput.value = query ?? reply?.question ?? entry.title;
       searchStatus.textContent = match.corrections?.size
         ? `Matched “${[...match.corrections.values()].join('” and “')}”.` : '';
-      searchBack.hidden = !reply && !entry.reference;
+      setPageNotesResult(entry.title && (reply || entry.reference) ? { match, status: searchStatus.textContent } : undefined);
       if (about) activeProject = project;
       showQuestions(context, match, moveFocus);
       if (jump) {
@@ -2540,9 +2552,28 @@
     logoRestore?.addEventListener('click', reopenFromLogo);
     explore.addEventListener('click', () => openCurrent());
     searchBack.addEventListener('click', () => {
-      openCurrent(activeProject);
-      // Keep the page note until the visitor settles on another artwork.
-      galleryMatch = {};
+      if (!pageNotesResult) return;
+      const { match, status, view } = pageNotesResult;
+      searchRequest++;
+      shownArtwork = artworkInView();
+      if (view) {
+        setPageNotesResult({ match, status });
+        searchStatus.textContent = status;
+        galleryMatch = { reference: match.entry.reference };
+        showQuestions(match.context, match, false, view);
+        panelBody.scrollTop = view.scrollTop;
+      } else {
+        setPageNotesResult({ match, status, view: {
+          conversation,
+          openQuestion: Array.from(questions.children).findIndex(question => question.open),
+          scrollTop: panelBody.scrollTop,
+        } });
+        searchStatus.textContent = '';
+        // Keep the overview until the visitor settles on another artwork.
+        galleryMatch = {};
+        showCurrentContext(activeProject, false);
+      }
+      searchBack.focus({ preventScroll: true });
     });
     if (restart) {
       document.addEventListener('click', event => {
@@ -2650,6 +2681,7 @@
       ({ galleryTitle, staticPage, about, project, dialogueEnabled, pageKey, localArtworks, notesById, notesByFilename } = page);
       activeProject = project;
       displayed = shownArtwork = galleryMatch = conversation = artworkApproach = galleryScrollSample = undefined;
+      setPageNotesResult();
       galleryScrollSpeed = 0;
       galleryReady = view ? Promise.resolve(view.gallery) : initialGalleryReady;
       stopFlight();

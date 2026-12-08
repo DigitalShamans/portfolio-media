@@ -316,6 +316,7 @@
       const item = document.createElement('details');
       const heading = document.createElement('summary');
       heading.textContent = current ? label + ' - v' + current.version : label + ' - unavailable';
+      heading.setAttribute('aria-description', 'See the version date and what changed in this knowledge file.');
       item.append(heading);
       if (current) {
         const description = document.createElement('p');
@@ -325,6 +326,7 @@
       const history = document.createElement('a');
       history.href = 'https://github.com/DigitalShamans/portfolio-media/commits/main/_data/' + file;
       history.textContent = 'Source history';
+      history.setAttribute('aria-description', 'Open this knowledge file’s revision history on GitHub.');
       history.target = '_blank';
       history.rel = 'noopener noreferrer';
       item.append(history);
@@ -333,6 +335,7 @@
     const changelog = document.createElement('a');
     changelog.href = 'https://github.com/DigitalShamans/portfolio-media/blob/main/EVE_CHANGELOG.md';
     changelog.textContent = 'Full knowledge changelog';
+    changelog.setAttribute('aria-description', 'Open the change history for all of EVE’s versioned knowledge.');
     changelog.target = '_blank';
     changelog.rel = 'noopener noreferrer';
     body.append(changelog);
@@ -461,6 +464,7 @@
     const sources = document.createElement('details');
     const label = document.createElement('summary');
     label.textContent = 'Information sources';
+    label.setAttribute('aria-description', 'See which sources supply searchable information across the portfolio.');
     const note = document.createElement('p');
     note.textContent = 'An artwork can draw on more than one source.';
     sources.append(label, note);
@@ -515,6 +519,7 @@
     const detailPanel = document.createElement('details');
     const detailTitle = document.createElement('summary');
     detailTitle.textContent = 'Technical details';
+    detailTitle.setAttribute('aria-description', 'Compare the files and records loaded by the last search and the latest full validation.');
     detailPanel.append(detailTitle);
     coverage.append(detailPanel);
     const row = coverageRow;
@@ -557,6 +562,7 @@
       const details = document.createElement('details');
       const summary = document.createElement('summary');
       summary.textContent = 'Field coverage and gallery details';
+      summary.setAttribute('aria-description', 'Inspect which metadata fields are indexed and see the results for individual galleries.');
       details.append(summary);
       const fieldList = document.createElement('dl');
       for (const [kind, counts] of Object.entries(fields)) {
@@ -570,6 +576,7 @@
         name.textContent = gallery.title + ' - ' + (gallery.retrieved
           ? ratio(gallery.indexedArtworks, gallery.expected) + ' artwork placements indexed'
           : gallery.request.state);
+        name.setAttribute('aria-description', 'See this gallery’s request status, artwork counts and unresolved IDs.');
         item.append(name);
         const info = document.createElement('pre');
         info.textContent = JSON.stringify(gallery, null, 2);
@@ -726,7 +733,6 @@
       place();
     }
 
-    summary.title = 'Click to expand or collapse. Drag to move. Use Shift + arrow keys to resize.';
     summary.setAttribute('aria-keyshortcuts', 'ArrowLeft ArrowRight ArrowUp ArrowDown Shift+ArrowLeft Shift+ArrowRight Shift+ArrowUp Shift+ArrowDown');
     function start(event) {
       if (event.button !== 0 || event.isPrimary === false || gesture) return;
@@ -811,6 +817,119 @@
     place();
   }
 
+  function installOptionTooltips() {
+    const tooltip = document.createElement('span');
+    tooltip.className = 'portfolio-diagnostics__tooltip';
+    tooltip.setAttribute('role', 'tooltip');
+    let anchor, leaveTimer, press, heldControl;
+    const controlFor = event => event.target.closest?.('[aria-description]');
+
+    function hide() {
+      clearTimeout(leaveTimer);
+      tooltip.remove();
+      anchor = undefined;
+    }
+
+    function placeTooltip() {
+      if (!anchor) return;
+      const rect = anchor.getBoundingClientRect();
+      const clip = anchor.closest('.portfolio-diagnostics__body')?.getBoundingClientRect();
+      if (!rect.width || !rect.height || (clip && (rect.bottom <= clip.top || rect.top >= clip.bottom))) {
+        hide();
+        return;
+      }
+      const viewport = window.visualViewport;
+      const left = viewport?.offsetLeft ?? 0;
+      const top = viewport?.offsetTop ?? 0;
+      const width = viewport?.width ?? window.innerWidth;
+      const bottom = top + (viewport?.height ?? window.innerHeight);
+      const margin = 8;
+      tooltip.style.maxWidth = `min(19rem, ${width - 2 * margin}px)`;
+      if (!tooltip.isConnected) document.body.append(tooltip);
+      const size = tooltip.getBoundingClientRect();
+      const x = Math.max(left + margin, Math.min(rect.left, left + width - size.width - margin));
+      const above = rect.top - size.height - margin;
+      const y = above >= top + margin ? above : Math.min(rect.bottom + margin, bottom - size.height - margin);
+      tooltip.style.left = x + 'px';
+      tooltip.style.top = Math.max(top + margin, y) + 'px';
+    }
+
+    function show(control) {
+      clearTimeout(leaveTimer);
+      if (anchor === control) return;
+      anchor = control;
+      tooltip.textContent = control.getAttribute('aria-description');
+      placeTooltip();
+    }
+
+    function cancelPress() {
+      clearTimeout(press?.timer);
+      press = undefined;
+    }
+
+    panel.addEventListener('pointerover', event => {
+      const control = controlFor(event);
+      if (control && event.pointerType !== 'touch' && !event.buttons) show(control);
+    }, { signal });
+    panel.addEventListener('pointerout', event => {
+      if (event.pointerType === 'touch' || !anchor?.contains(event.target) ||
+          anchor.contains(event.relatedTarget) || tooltip.contains(event.relatedTarget)) return;
+      leaveTimer = setTimeout(hide, 180);
+    }, { signal });
+    tooltip.addEventListener('pointerenter', () => clearTimeout(leaveTimer), { signal });
+    tooltip.addEventListener('pointerleave', hide, { signal });
+    panel.addEventListener('focusin', event => {
+      const control = controlFor(event);
+      if (control?.matches(':focus-visible')) show(control);
+    }, { signal });
+    panel.addEventListener('focusout', event => {
+      if (anchor === event.target) hide();
+    }, { signal });
+    document.addEventListener('pointerdown', event => {
+      cancelPress();
+      hide();
+      heldControl = undefined;
+      if (event.pointerType !== 'touch' || !event.isPrimary || !panel.contains(event.target)) return;
+      const control = controlFor(event);
+      if (!control) return;
+      const { pointerId, clientX, clientY } = event;
+      press = { pointerId, clientX, clientY, control, timer: setTimeout(() => {
+        heldControl = control;
+        show(control);
+      }, 500) };
+    }, { capture: true, signal });
+    window.addEventListener('pointermove', event => {
+      if (press?.pointerId !== event.pointerId ||
+          Math.hypot(event.clientX - press.clientX, event.clientY - press.clientY) < 10) return;
+      cancelPress();
+      hide();
+    }, { passive: true, signal });
+    for (const type of ['pointerup', 'pointercancel']) {
+      window.addEventListener(type, event => {
+        if (press?.pointerId === event.pointerId) cancelPress();
+      }, { capture: true, signal });
+    }
+    panel.addEventListener('contextmenu', event => {
+      if (press?.control && press.control === controlFor(event)) event.preventDefault();
+    }, { signal });
+    panel.addEventListener('click', event => {
+      if (heldControl && event.detail && heldControl === controlFor(event)) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        heldControl = undefined;
+        return;
+      }
+      hide();
+    }, { capture: true, signal });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') hide();
+    }, { signal });
+    window.addEventListener('scroll', placeTooltip, { capture: true, passive: true, signal });
+    window.addEventListener('resize', placeTooltip, { passive: true, signal });
+    panel.addEventListener('toggle', hide, { capture: true, signal });
+    signal.addEventListener('abort', () => { cancelPress(); hide(); }, { once: true });
+  }
+
   function mount() {
     if (section === 'gallery') {
       if (!document.querySelector('.gallery-navigation')) {
@@ -828,21 +947,22 @@
     document.head.append(stylesheet);
     panel = document.createElement('details');
     panel.className = 'portfolio-diagnostics';
-    panel.innerHTML = '<summary>Diagnostics</summary>' +
+    panel.innerHTML = '<summary aria-description="Expand or collapse diagnostics. Drag the title to move it. Drag an edge or hold Shift with the arrow keys to resize.">Diagnostics</summary>' +
       '<div class="portfolio-diagnostics__body">' +
-      '<details class="portfolio-diagnostics__website" data-website-diagnostics><summary>Website diagnostics</summary>' +
+      '<details class="portfolio-diagnostics__website" data-website-diagnostics><summary aria-description="See browser input, motion libraries, scroll behavior and script errors on this page.">Website diagnostics</summary>' +
       '<p data-environment></p><p data-libraries></p><dl></dl>' +
-      '<div class="portfolio-diagnostics__actions"><button type="button" data-record>Record 10 seconds</button></div></details>' +
-      '<details class="portfolio-diagnostics__eve" data-eve-diagnostics><summary>EVE diagnostics</summary>' +
+      '<div class="portfolio-diagnostics__actions"><button type="button" data-record aria-description="Measure input and frame timing for up to 10 seconds while you scroll or interact. Press again to stop early.">Record 10 seconds</button></div></details>' +
+      '<details class="portfolio-diagnostics__eve" data-eve-diagnostics><summary aria-description="See EVE’s last search, her published knowledge versions and how much of each portfolio she can search.">EVE diagnostics</summary>' +
       '<div class="portfolio-diagnostics__portfolios" role="group" aria-label="Portfolio coverage">' +
-      '<button type="button" data-eve-voice="studio" aria-pressed="false">Studio portfolio</button>' +
-      '<button type="button" data-eve-voice="personal" aria-pressed="false">Personal portfolio</button></div>' +
+      '<button type="button" data-eve-voice="studio" aria-pressed="false" aria-description="Show search evidence and knowledge coverage for Digital Shamans.">Studio portfolio</button>' +
+      '<button type="button" data-eve-voice="personal" aria-pressed="false" aria-description="Show search evidence and knowledge coverage for Artur’s personal portfolio.">Personal portfolio</button></div>' +
       '<h4>Knowledge Versions</h4><p>Content versions in this page build.</p><div data-eve-knowledge-versions></div>' +
       '<div data-eve-results></div><h4>Knowledge coverage</h4>' +
       '<p data-eve-status role="status">Not measured.</p><div class="portfolio-diagnostics__actions">' +
-      '<button type="button" data-eve-run disabled>Run full validation</button></div>' +
+      '<button type="button" data-eve-run disabled aria-description="Request the published catalogues, sitemap and gallery manifests again for the selected portfolio. See what EVE can load and index.">Run full validation</button></div>' +
       '<div data-eve-coverage></div></details>' +
-      '<div class="portfolio-diagnostics__actions"><button type="button" data-copy>Copy report</button><button type="button" data-exit>Exit diagnostics</button></div>' +
+      '<div class="portfolio-diagnostics__actions"><button type="button" data-copy aria-description="Copy a JSON report for this page and recent pages visited in this tab.">Copy report</button>' +
+      '<button type="button" data-exit aria-description="Close diagnostics and clear this tab’s saved report and panel position.">Exit diagnostics</button></div>' +
       '<div class="portfolio-diagnostics__status" role="status"></div>' +
       '<textarea aria-label="Diagnostic report" rows="7" readonly hidden></textarea></div>' +
       resizeEdges.map(edge => `<span class="portfolio-diagnostics__resize" data-resize-edge="${edge}" aria-hidden="true"></span>`).join('');
@@ -869,6 +989,7 @@
     restoreView(expandOnLoad);
     document.body.append(panel);
     installWindowMovement();
+    installOptionTooltips();
     render();
   }
 

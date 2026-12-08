@@ -947,7 +947,7 @@ test('the Assistant honours authored online text and intentional clears while re
   assert.equal(unknown.context.note, local.note);
 });
 
-test('Page notes restores gallery commentary until the visitor scrolls to the next artwork', () => {
+test('Page notes and its return control switch between the result and gallery overview', () => {
   const { PortfolioMetadata } = initialize();
   let scrollTop = 0;
   let previewTimer;
@@ -960,15 +960,24 @@ test('Page notes restores gallery commentary until the visitor scrolls to the ne
   }));
   const elements = items.map(item => item.element);
   let pageNotes;
-  const searchBack = { addEventListener(_type, handler) { pageNotes = handler; } };
+  const searchBack = {
+    addEventListener(_type, handler) { pageNotes = handler; },
+    setAttribute(_name, value) { this.label = value; },
+    focus() {},
+  };
+  const searchInput = {};
+  const panelBody = { scrollTop: 12 };
+  const conversation = { history: ['start', 'detail'] };
+  let restoredView;
   const context = runInNewContext([
     commentaryScript.slice(commentaryScript.indexOf('    function currentImage('), commentaryScript.indexOf('    function collapse(')),
     commentaryScript.slice(commentaryScript.indexOf('    function showCurrentContext('), commentaryScript.indexOf('    invitation?.querySelector(')),
-    commentaryScript.slice(commentaryScript.indexOf('    function showMatch('), commentaryScript.indexOf('    function revealMatch(')),
+    commentaryScript.slice(commentaryScript.indexOf('    function setPageNotesResult('), commentaryScript.indexOf('    function revealMatch(')),
     commentaryScript.slice(commentaryScript.indexOf("    searchBack.addEventListener('click'"), commentaryScript.indexOf('    if (restart) {')),
     '({ showMatch, schedulePreview })',
   ].join('\n'), {
-    mode: 'questions', staticPage: false, protectedAccess: undefined, shownArtwork: undefined, galleryMatch: undefined, conversation: undefined,
+    mode: 'questions', staticPage: false, protectedAccess: undefined, shownArtwork: undefined, galleryMatch: undefined, pageNotesResult: undefined,
+    conversation, panelBody, questions: { children: [{ open: false }, { open: true }] },
     metadata: PortfolioMetadata,
     document: { documentElement: { clientHeight: 600 }, querySelector: () => null },
     items, visible: new Set(elements), itemIndex: new Map(elements.map((element, index) => [element, index])),
@@ -976,11 +985,14 @@ test('Page notes restores gallery commentary until the visitor scrolls to the ne
     catalogue: { first: { title: 'Vault', description: 'First description' },
       second: { title: 'Atrium', description: 'Second description' }, comparison: { caption: 'Comparison caption' } },
     activeProject: { label: 'Gallery', note: 'Gallery notes' }, notesById: new Map(), notesByFilename: new Map(),
-    searchForm: { dataset: { artworks: '/artworks.json' } }, searchInput: {}, searchStatus: {}, searchBack, about: undefined,
-    panel: { hidden: false }, searchRequest: 0,
+    searchForm: { dataset: { artworks: '/artworks.json' } }, searchInput, searchStatus: {}, searchBack, about: undefined,
+    searchRequest: 0,
     artworkApproach: undefined,
     timer: undefined, setTimeout: callback => { previewTimer = callback; }, clearTimeout: () => { previewTimer = undefined; },
-    showQuestions: (note, _match, moveFocus) => displayed.push({ label: note.label, note: note.note, moveFocus }),
+    showQuestions: (note, _match, moveFocus, view) => {
+      restoredView = view;
+      displayed.push({ label: note.label, note: note.note, moveFocus });
+    },
   });
   function settlePreview() {
     context.schedulePreview();
@@ -993,19 +1005,32 @@ test('Page notes restores gallery commentary until the visitor scrolls to the ne
   settlePreview();
   assert.deepEqual(displayed, [{ label: 'Vault', note: 'Search result notes', moveFocus: true }]);
   assert.equal(searchBack.hidden, false);
+  assert.equal(searchBack.textContent, 'Page notes');
 
   pageNotes();
   settlePreview();
-  assert.deepEqual(displayed.at(-1), { label: 'Gallery', note: 'Gallery notes', moveFocus: true });
-  assert.equal(searchBack.hidden, true);
+  assert.deepEqual(displayed.at(-1), { label: 'Gallery', note: 'Gallery notes', moveFocus: false });
+  assert.equal(searchBack.hidden, false);
+  assert.equal(searchBack.textContent, '>>');
+  assert.equal(searchBack.label, 'Return to search result');
   assert.equal(displayed.length, 2);
+  assert.equal(searchInput.value, 'vault');
+
+  panelBody.scrollTop = 0;
+  pageNotes();
+  settlePreview();
+  assert.deepEqual(displayed.at(-1), { label: 'Vault', note: 'Search result notes', moveFocus: false });
+  assert.equal(restoredView.conversation, conversation);
+  assert.equal(restoredView.openQuestion, 1);
+  assert.equal(panelBody.scrollTop, 12);
+  assert.equal(searchBack.textContent, 'Page notes');
 
   scrollTop = 620;
   settlePreview();
   assert.deepEqual(displayed.at(-1), { label: 'Atrium', note: 'Second description', moveFocus: false });
   assert.equal(searchBack.hidden, true);
   settlePreview();
-  assert.equal(displayed.length, 3);
+  assert.equal(displayed.length, 4);
 
   items[1].visibleVariant = 1;
   settlePreview();
