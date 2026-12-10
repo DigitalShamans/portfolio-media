@@ -201,7 +201,7 @@ function scrollGalleryTo(top) {
 function artworkLeadIn(element) {
   const rows = [];
   for (let row = element.previousElementSibling; row && rows.length < 3; row = row.previousElementSibling) {
-    if (row.matches('.shot, .gallery-asset, .gallery-embed')) rows.unshift(row);
+    if (row.matches('.shot, .shot-entry, .gallery-asset, .gallery-embed')) rows.unshift(row);
   }
   return rows;
 }

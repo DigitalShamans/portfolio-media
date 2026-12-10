@@ -452,8 +452,11 @@ test('renderer release: the first artwork keeps its staged position when the fra
   assert.deepEqual(errors, []);
 });
 
-test('artwork arrivals scroll through three preceding rows on desktop and touch', async t => {
-  const galleryEntries = Array.from({ length: 9 }, (_, index) => ({ image: `Arrival-${index + 1}.jpg` }));
+test('renderer release: artwork arrivals count comparison rows on desktop and touch', async t => {
+  const galleryEntries = Array.from({ length: 9 }, (_, index) => ({
+    image: `Arrival-${index + 1}.jpg`,
+    ...(index >= 2 && index <= 5 && { compare: `Arrival-${index + 1}-Comparison.jpg` }),
+  }));
   for (const viewport of [{ width: 1440 }, { width: 412, height: 839, hasTouch: true }]) {
     await t.test(`viewport ${viewport.width}`, async t => {
       const { page, errors } = await openPage(t, { ...viewport, galleryEntries });
@@ -482,6 +485,8 @@ test('artwork arrivals scroll through three preceding rows on desktop and touch'
           sample();
           frame = requestAnimationFrame(track);
         }
+        await gallery.stageArtworkArrival('Arrival-6.jpg', { approach: true });
+        sample();
         const arrival = gallery.revealImage('Arrival-6.jpg', undefined, { approach: true });
         track();
         await arrival;
@@ -490,6 +495,7 @@ test('artwork arrivals scroll through three preceding rows on desktop and touch'
         return positions;
       });
       assert.equal(positions[0], 3);
+      assert.equal(positions[1], 3);
       assert.ok(positions.includes(4) && positions.includes(5));
       assert.equal(positions.at(-1), 6);
 
