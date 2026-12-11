@@ -9,11 +9,11 @@
 {% if commentary_page %}
   {% if include.part == 'head' %}
     <script src="{{ '/assets/eve-gallery-navigation.js' | relative_url }}?v=2" defer></script>
-    <link rel="stylesheet" href="{{ '/assets/gallery-commentary.css' | relative_url }}?v=38">
+    <link rel="stylesheet" href="{{ '/assets/gallery-commentary.css' | relative_url }}?v=39">
     <script src="{{ '/galleries/gallery-data.js' | relative_url }}?v=5" defer></script>
     {% include portfolio-filters.html defer=true %}
     <script src="{{ '/assets/portfolio-metadata.js' | relative_url }}?v=11" defer></script>
-    <script src="{{ '/assets/gallery-commentary.js' | relative_url }}?v=83" defer></script>
+    <script src="{{ '/assets/gallery-commentary.js' | relative_url }}?v=84" defer></script>
   {% elsif include.part == 'restore' %}
     {% include gallery-commentary.html restore=true %}
   {% else %}
