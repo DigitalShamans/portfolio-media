@@ -1,3 +1,11 @@
+@font-face {
+  font-family: "Digital Shamans Sans";
+  src: url("fonts/digital-shamans-sans-v1.01.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
 :root {
   color-scheme: dark;
   --background: #191919;
@@ -17,6 +25,15 @@ a { color: inherit; }
 a:focus-visible, button:focus-visible, [tabindex="0"]:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
+}
+
+/* Opt in to the display face without changing the portfolio defaults. */
+.ds-display {
+  font-family: "Digital Shamans Sans", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  font-kerning: normal;
+  font-synthesis: none;
 }
 
 .site-shell {
