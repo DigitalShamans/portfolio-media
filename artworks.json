@@ -11379,6 +11379,26 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
+        },
+        "engine": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
+        },
+        "responsibilities": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
         }
       },
       "tags": [
@@ -11387,7 +11407,24 @@
       ],
       "width": 2000,
       "height": 1500,
-      "description": "An aerial site study lays out a football pitch, two blue basketball courts and rows of smaller fenced courts beside parking."
+      "description": "An aerial site study lays out a football pitch, two blue basketball courts and rows of smaller fenced courts beside parking.",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ],
+      "artStyle": "Realistic",
+      "engine": "VRay",
+      "genre": [
+        "Arch-Viz"
+      ],
+      "responsibilities": [
+        "Modelling",
+        "uv mapping",
+        "texturing",
+        "rendering."
+      ]
     },
     "1fbafaf4-6ee7-89d0-95df-8d4f6a02d4d4": {
       "media": [
@@ -13167,6 +13204,26 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
+        },
+        "engine": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
+        },
+        "responsibilities": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
         }
       },
       "tags": [
@@ -13176,7 +13233,24 @@
       ],
       "width": 2000,
       "height": 1500,
-      "description": "A sprawling retail box and its broad car park are shown from above, with colored bays picked out in the exterior view."
+      "description": "A sprawling retail box and its broad car park are shown from above, with colored bays picked out in the exterior view.",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ],
+      "artStyle": "Realistic",
+      "engine": "VRay",
+      "genre": [
+        "Arch-Viz"
+      ],
+      "responsibilities": [
+        "Modelling",
+        "uv mapping",
+        "texturing",
+        "rendering."
+      ]
     },
     "2414ec7f-e9c9-8f36-b293-4619e633445a": {
       "media": [
@@ -13683,6 +13757,26 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
+        },
+        "engine": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
+        },
+        "responsibilities": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
         }
       },
       "tags": [
@@ -13692,7 +13786,24 @@
       ],
       "width": 2000,
       "height": 1500,
-      "description": "A pale-roofed commercial building faces several long rows of parking edged with trees."
+      "description": "A pale-roofed commercial building faces several long rows of parking edged with trees.",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ],
+      "artStyle": "Realistic",
+      "engine": "VRay",
+      "genre": [
+        "Arch-Viz"
+      ],
+      "responsibilities": [
+        "Modelling",
+        "uv mapping",
+        "texturing",
+        "rendering."
+      ]
     },
     "2550ac3b-0a48-8e8c-9216-67375092d989": {
       "media": [
@@ -16199,6 +16310,26 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
+        },
+        "engine": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
+        },
+        "responsibilities": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
         }
       },
       "tags": [
@@ -16208,7 +16339,24 @@
       ],
       "width": 2000,
       "height": 1500,
-      "description": "A service station with a striped canopy and red supports stands in a wooded lot beside parked trailers."
+      "description": "A service station with a striped canopy and red supports stands in a wooded lot beside parked trailers.",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ],
+      "artStyle": "Realistic",
+      "engine": "VRay",
+      "genre": [
+        "Arch-Viz"
+      ],
+      "responsibilities": [
+        "Modelling",
+        "uv mapping",
+        "texturing",
+        "rendering."
+      ]
     },
     "2c08b093-29d4-8aa1-a4ee-dec04661880f": {
       "media": [
@@ -17559,6 +17707,26 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
+        },
+        "engine": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
+        },
+        "responsibilities": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
         }
       },
       "tags": [
@@ -17568,7 +17736,24 @@
       ],
       "width": 2000,
       "height": 1500,
-      "description": "A drive-through restaurant occupies a curved corner lot, with the tall golden-arches signs shown in the ground-level views."
+      "description": "A drive-through restaurant occupies a curved corner lot, with the tall golden-arches signs shown in the ground-level views.",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ],
+      "artStyle": "Realistic",
+      "engine": "VRay",
+      "genre": [
+        "Arch-Viz"
+      ],
+      "responsibilities": [
+        "Modelling",
+        "uv mapping",
+        "texturing",
+        "rendering."
+      ]
     },
     "2e1a414b-22c6-801a-baab-2f429864d391": {
       "media": [
@@ -24130,6 +24315,26 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
+        },
+        "engine": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
+        },
+        "responsibilities": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
         }
       },
       "tags": [
@@ -24139,7 +24344,24 @@
       ],
       "width": 2000,
       "height": 1500,
-      "description": "A brick apartment block wraps around a paved courtyard, with close views showing its dormer windows and entrances."
+      "description": "A brick apartment block wraps around a paved courtyard, with close views showing its dormer windows and entrances.",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ],
+      "artStyle": "Realistic",
+      "engine": "VRay",
+      "genre": [
+        "Arch-Viz"
+      ],
+      "responsibilities": [
+        "Modelling",
+        "uv mapping",
+        "texturing",
+        "rendering."
+      ]
     },
     "4048bda7-2fb1-8a8a-ac88-702f082fea35": {
       "media": [
@@ -28978,6 +29200,26 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
+        },
+        "engine": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
+        },
+        "responsibilities": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
         }
       },
       "tags": [
@@ -28987,7 +29229,24 @@
       ],
       "width": 2000,
       "height": 1500,
-      "description": "Tall white wind turbines stand across yellow and green field parcels, with a low-angle inset at the bottom."
+      "description": "Tall white wind turbines stand across yellow and green field parcels, with a low-angle inset at the bottom.",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ],
+      "artStyle": "Realistic",
+      "engine": "VRay",
+      "genre": [
+        "Arch-Viz"
+      ],
+      "responsibilities": [
+        "Modelling",
+        "uv mapping",
+        "texturing",
+        "rendering."
+      ]
     },
     "4d1d3e1b-7300-84dc-a9d7-b684ed155a6b": {
       "media": [
@@ -37717,6 +37976,26 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
+        },
+        "engine": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
+        },
+        "responsibilities": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
         }
       },
       "tags": [
@@ -37726,7 +38005,24 @@
       ],
       "width": 2000,
       "height": 1500,
-      "description": "White stands enclose three sides of a football pitch, with a large parking apron beyond the open corner."
+      "description": "White stands enclose three sides of a football pitch, with a large parking apron beyond the open corner.",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ],
+      "artStyle": "Realistic",
+      "engine": "VRay",
+      "genre": [
+        "Arch-Viz"
+      ],
+      "responsibilities": [
+        "Modelling",
+        "uv mapping",
+        "texturing",
+        "rendering."
+      ]
     },
     "63b5671b-f704-8ba7-9f45-718523c2c54d": {
       "media": [
@@ -37756,6 +38052,26 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
+        },
+        "engine": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
+        },
+        "responsibilities": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
         }
       },
       "tags": [
@@ -37765,7 +38081,24 @@
       ],
       "width": 2000,
       "height": 1500,
-      "description": "A large blue-and-gray retail building stands beside a broad parking area with a loop road and landscaped edges."
+      "description": "A large blue-and-gray retail building stands beside a broad parking area with a loop road and landscaped edges.",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ],
+      "artStyle": "Realistic",
+      "engine": "VRay",
+      "genre": [
+        "Arch-Viz"
+      ],
+      "responsibilities": [
+        "Modelling",
+        "uv mapping",
+        "texturing",
+        "rendering."
+      ]
     },
     "63d134dd-8d74-80eb-b7ab-9fb22d3163f1": {
       "media": [
@@ -39388,6 +39721,26 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
+        },
+        "engine": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
+        },
+        "responsibilities": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
         }
       },
       "tags": [
@@ -39397,7 +39750,24 @@
       ],
       "width": 2000,
       "height": 1500,
-      "description": "An aerial study shows a low retail building with terracotta entrance roofs in a tree-lined parking area."
+      "description": "An aerial study shows a low retail building with terracotta entrance roofs in a tree-lined parking area.",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ],
+      "artStyle": "Realistic",
+      "engine": "VRay",
+      "genre": [
+        "Arch-Viz"
+      ],
+      "responsibilities": [
+        "Modelling",
+        "uv mapping",
+        "texturing",
+        "rendering."
+      ]
     },
     "681e5b01-9758-826d-a917-cd02c09d697a": {
       "media": [
@@ -44665,6 +45035,26 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
+        },
+        "engine": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
+        },
+        "responsibilities": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
         }
       },
       "tags": [
@@ -44676,7 +45066,24 @@
       ],
       "width": 2000,
       "height": 1500,
-      "description": "Two cylindrical tanks sit beside angular blue industrial buildings and a tall stack."
+      "description": "Two cylindrical tanks sit beside angular blue industrial buildings and a tall stack.",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ],
+      "artStyle": "Realistic",
+      "engine": "VRay",
+      "genre": [
+        "Arch-Viz"
+      ],
+      "responsibilities": [
+        "Modelling",
+        "uv mapping",
+        "texturing",
+        "rendering."
+      ]
     },
     "76c7ad4c-bdfa-8dfc-a1c8-c7aa901b14cc": {
       "media": [
@@ -61841,6 +62248,26 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
+        },
+        "engine": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
+        },
+        "responsibilities": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
         }
       },
       "tags": [
@@ -61850,7 +62277,24 @@
       ],
       "width": 2000,
       "height": 1500,
-      "description": "A green-edged fuel canopy shelters pumps on a large pale forecourt beside a long service building."
+      "description": "A green-edged fuel canopy shelters pumps on a large pale forecourt beside a long service building.",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ],
+      "artStyle": "Realistic",
+      "engine": "VRay",
+      "genre": [
+        "Arch-Viz"
+      ],
+      "responsibilities": [
+        "Modelling",
+        "uv mapping",
+        "texturing",
+        "rendering."
+      ]
     },
     "a2b15d67-7f53-8721-b4dc-38bf8cf271f3": {
       "media": [
@@ -64879,6 +65323,26 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
+        },
+        "engine": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
+        },
+        "responsibilities": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
         }
       },
       "tags": [
@@ -64890,7 +65354,24 @@
       ],
       "width": 2000,
       "height": 1500,
-      "description": "Circular settling tanks and long treatment basins occupy an enclosed utility site with compact service buildings."
+      "description": "Circular settling tanks and long treatment basins occupy an enclosed utility site with compact service buildings.",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ],
+      "artStyle": "Realistic",
+      "engine": "VRay",
+      "genre": [
+        "Arch-Viz"
+      ],
+      "responsibilities": [
+        "Modelling",
+        "uv mapping",
+        "texturing",
+        "rendering."
+      ]
     },
     "ad07ac29-426d-8514-a787-d8058fd289b7": {
       "media": [
@@ -67146,6 +67627,26 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
+        },
+        "engine": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
+        },
+        "responsibilities": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
         }
       },
       "tags": [
@@ -67155,7 +67656,24 @@
       ],
       "width": 2000,
       "height": 1500,
-      "description": "Terracotta-roofed houses with fenced gardens and a swimming pool form a suburban block, with street-level details along the bottom."
+      "description": "Terracotta-roofed houses with fenced gardens and a swimming pool form a suburban block, with street-level details along the bottom.",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ],
+      "artStyle": "Realistic",
+      "engine": "VRay",
+      "genre": [
+        "Arch-Viz"
+      ],
+      "responsibilities": [
+        "Modelling",
+        "uv mapping",
+        "texturing",
+        "rendering."
+      ]
     },
     "b2cb7ae5-19c3-81a4-9d54-3780020c793a": {
       "media": [
@@ -78453,6 +78971,26 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
+        },
+        "engine": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
+        },
+        "responsibilities": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
         }
       },
       "tags": [
@@ -78462,7 +79000,24 @@
       ],
       "width": 2000,
       "height": 1500,
-      "description": "Detached houses with dark pitched roofs sit on deep lawns, shown from above and in close views of the front gardens."
+      "description": "Detached houses with dark pitched roofs sit on deep lawns, shown from above and in close views of the front gardens.",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ],
+      "artStyle": "Realistic",
+      "engine": "VRay",
+      "genre": [
+        "Arch-Viz"
+      ],
+      "responsibilities": [
+        "Modelling",
+        "uv mapping",
+        "texturing",
+        "rendering."
+      ]
     },
     "cfdd2724-4342-8df0-8392-4b58a8d38897": {
       "media": [
@@ -79499,6 +80054,26 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
+        },
+        "engine": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
+        },
+        "responsibilities": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
         }
       },
       "tags": [
@@ -79508,7 +80083,24 @@
       ],
       "width": 2000,
       "height": 1500,
-      "description": "A patchwork of tilled fields and green plots is divided by hedgerows and dirt tracks."
+      "description": "A patchwork of tilled fields and green plots is divided by hedgerows and dirt tracks.",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ],
+      "artStyle": "Realistic",
+      "engine": "VRay",
+      "genre": [
+        "Arch-Viz"
+      ],
+      "responsibilities": [
+        "Modelling",
+        "uv mapping",
+        "texturing",
+        "rendering."
+      ]
     },
     "d2c2aec9-4cb6-89ca-a820-d9d537910d09": {
       "media": [
@@ -80522,6 +81114,26 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
+        },
+        "engine": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
+        },
+        "responsibilities": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
         }
       },
       "tags": [
@@ -80531,7 +81143,24 @@
       ],
       "width": 2000,
       "height": 1500,
-      "description": "A long, dark-roofed supermarket anchors the site, with forecourt and storefront close-ups arranged around the plan."
+      "description": "A long, dark-roofed supermarket anchors the site, with forecourt and storefront close-ups arranged around the plan.",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ],
+      "artStyle": "Realistic",
+      "engine": "VRay",
+      "genre": [
+        "Arch-Viz"
+      ],
+      "responsibilities": [
+        "Modelling",
+        "uv mapping",
+        "texturing",
+        "rendering."
+      ]
     },
     "d5323a4d-1172-840b-b201-ac41bd8875c3": {
       "media": [
@@ -83240,6 +83869,26 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
+        },
+        "engine": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
+        },
+        "responsibilities": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
         }
       },
       "tags": [
@@ -83249,7 +83898,24 @@
       ],
       "width": 2000,
       "height": 1500,
-      "description": "A roadside filling station groups a pale rectangular canopy, two low buildings and a tall blue-and-yellow sign."
+      "description": "A roadside filling station groups a pale rectangular canopy, two low buildings and a tall blue-and-yellow sign.",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ],
+      "artStyle": "Realistic",
+      "engine": "VRay",
+      "genre": [
+        "Arch-Viz"
+      ],
+      "responsibilities": [
+        "Modelling",
+        "uv mapping",
+        "texturing",
+        "rendering."
+      ]
     },
     "da1c17d7-109c-80e0-af69-256e604536b6": {
       "media": [
@@ -92284,6 +92950,26 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
+        },
+        "engine": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
+        },
+        "responsibilities": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
         }
       },
       "tags": [
@@ -92293,7 +92979,24 @@
       ],
       "width": 2000,
       "height": 1500,
-      "description": "A low red-roofed roadside restaurant sits beside marked parking bays and a planted perimeter."
+      "description": "A low red-roofed roadside restaurant sits beside marked parking bays and a planted perimeter.",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ],
+      "artStyle": "Realistic",
+      "engine": "VRay",
+      "genre": [
+        "Arch-Viz"
+      ],
+      "responsibilities": [
+        "Modelling",
+        "uv mapping",
+        "texturing",
+        "rendering."
+      ]
     },
     "f8cb6484-1712-84fc-9a7d-1c9d880ed6e7": {
       "media": [
