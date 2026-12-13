@@ -305,6 +305,14 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T07:32:46.7348997+00:00"
+        },
+        "engine": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T07:32:46.7348997+00:00"
         }
       },
       "tags": [
@@ -324,7 +332,9 @@
       "platforms": [
         "PC"
       ],
-      "description": "Two characters climb pale stone stairs beneath a banner reading “Explore with friends.”"
+      "description": "Two characters climb pale stone stairs beneath a banner reading “Explore with friends.”",
+      "artStyle": "Stylised",
+      "engine": "Unreal Engine 5"
     },
     "0097af9b-d31b-8107-aeeb-9e5746eace5e": {
       "media": [
@@ -758,6 +768,14 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T07:32:46.7348997+00:00"
+        },
+        "engine": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T07:32:46.7348997+00:00"
         }
       },
       "tags": [
@@ -773,7 +791,9 @@
       "platforms": [
         "PC"
       ],
-      "description": "Four characters gather around an outdoor counter stocked with glowing blue bottles."
+      "description": "Four characters gather around an outdoor counter stocked with glowing blue bottles.",
+      "artStyle": "Stylised",
+      "engine": "Unreal Engine 5"
     },
     "025f1f3a-c410-8852-86d2-9dd2acd25ca9": {
       "media": [
@@ -9975,6 +9995,14 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T07:32:46.7348997+00:00"
+        },
+        "engine": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T07:32:46.7348997+00:00"
         }
       },
       "tags": [
@@ -9994,7 +10022,9 @@
       "platforms": [
         "PC"
       ],
-      "description": "A fenced path overlooks blue-roofed houses, grassy slopes and tall rock formations under a peach sky."
+      "description": "A fenced path overlooks blue-roofed houses, grassy slopes and tall rock formations under a peach sky.",
+      "artStyle": "Stylised",
+      "engine": "Unreal Engine 5"
     },
     "1b514c0f-fe89-8eb6-aab5-e8aad6858a0b": {
       "media": [
@@ -11540,6 +11570,14 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T07:32:46.7348997+00:00"
+        },
+        "engine": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T07:32:46.7348997+00:00"
         }
       },
       "tags": [
@@ -11555,7 +11593,9 @@
       "platforms": [
         "PC"
       ],
-      "description": "The Couch Heroes logo glows in gold and cyan against a magenta perspective grid."
+      "description": "The Couch Heroes logo glows in gold and cyan against a magenta perspective grid.",
+      "artStyle": "Stylised",
+      "engine": "Unreal Engine 5"
     },
     "1fcfbced-0989-868f-bb74-d971d5157969": {
       "media": [
@@ -11603,6 +11643,14 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T07:32:46.7348997+00:00"
+        },
+        "engine": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T07:32:46.7348997+00:00"
         }
       },
       "tags": [
@@ -11622,7 +11670,9 @@
       "platforms": [
         "PC"
       ],
-      "description": "A character leans toward a brass-rimmed cannon on a raised wooden platform beside barrels and a low stone wall."
+      "description": "A character leans toward a brass-rimmed cannon on a raised wooden platform beside barrels and a low stone wall.",
+      "artStyle": "Stylised",
+      "engine": "Unreal Engine 5"
     },
     "1feaae56-4a4a-8ecd-ad12-d0fd5ce22af1": {
       "media": [
@@ -15144,6 +15194,14 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T07:32:46.7348997+00:00"
+        },
+        "engine": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T07:32:46.7348997+00:00"
         }
       },
       "tags": [
@@ -15159,7 +15217,9 @@
       "platforms": [
         "PC"
       ],
-      "description": "An alternate character selection view shows the cream-and-red fighter without a hood, revealing short dark hair."
+      "description": "An alternate character selection view shows the cream-and-red fighter without a hood, revealing short dark hair.",
+      "artStyle": "Stylised",
+      "engine": "Unreal Engine 5"
     },
     "28eb2353-df43-8880-8107-693dc37b6346": {
       "media": [
@@ -22740,6 +22800,14 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T07:32:46.7348997+00:00"
+        },
+        "engine": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T07:32:46.7348997+00:00"
         }
       },
       "tags": [
@@ -22759,7 +22827,9 @@
       "platforms": [
         "PC"
       ],
-      "description": "A wide view of the village follows a lantern-lit path past a giant tree with a glowing hollow and a waterfall over the right-hand cliff."
+      "description": "A wide view of the village follows a lantern-lit path past a giant tree with a glowing hollow and a waterfall over the right-hand cliff.",
+      "artStyle": "Stylised",
+      "engine": "Unreal Engine 5"
     },
     "3bfb0cc8-153b-83c4-9cb0-ffaac436e52f": {
       "media": [
@@ -24884,6 +24954,14 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T07:32:46.7348997+00:00"
+        },
+        "engine": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T07:32:46.7348997+00:00"
         }
       },
       "tags": [
@@ -24900,7 +24978,9 @@
       "platforms": [
         "PC"
       ],
-      "description": "Blue crystals illuminate broken stone platforms and an arch above a ravine filled with violet mist."
+      "description": "Blue crystals illuminate broken stone platforms and an arch above a ravine filled with violet mist.",
+      "artStyle": "Stylised",
+      "engine": "Unreal Engine 5"
     },
     "41ca9d99-9aca-8e7a-b505-3be00a144270": {
       "media": [
@@ -28573,6 +28653,14 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T07:32:46.7348997+00:00"
+        },
+        "engine": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T07:32:46.7348997+00:00"
         }
       },
       "tags": [
@@ -28592,7 +28680,9 @@
       "platforms": [
         "PC"
       ],
-      "description": "Three blue-armored characters run down a sandy lane between raised timber huts and orange canyon walls."
+      "description": "Three blue-armored characters run down a sandy lane between raised timber huts and orange canyon walls.",
+      "artStyle": "Stylised",
+      "engine": "Unreal Engine 5"
     },
     "4b5ddbf5-5108-8512-98ae-460615888434": {
       "media": [
@@ -36692,6 +36782,14 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T07:32:46.7348997+00:00"
+        },
+        "engine": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T07:32:46.7348997+00:00"
         }
       },
       "tags": [
@@ -36707,7 +36805,9 @@
       "platforms": [
         "PC"
       ],
-      "description": "A hooded fighter in purple trousers and gold-trimmed armor stands beside a grid of equipment icons."
+      "description": "A hooded fighter in purple trousers and gold-trimmed armor stands beside a grid of equipment icons.",
+      "artStyle": "Stylised",
+      "engine": "Unreal Engine 5"
     },
     "5f43d140-49bd-8a9a-8b86-6c453c123fdb": {
       "media": [
@@ -45237,6 +45337,14 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T07:32:46.7348997+00:00"
+        },
+        "engine": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T07:32:46.7348997+00:00"
         }
       },
       "tags": [
@@ -45253,7 +45361,9 @@
       "platforms": [
         "PC"
       ],
-      "description": "A running character passes barrels and rigging on a wooden dock beneath a shelter lit by the sunset."
+      "description": "A running character passes barrels and rigging on a wooden dock beneath a shelter lit by the sunset.",
+      "artStyle": "Stylised",
+      "engine": "Unreal Engine 5"
     },
     "77539abe-15f9-8efd-b4df-0b5af0c07b17": {
       "media": [
@@ -51168,6 +51278,14 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T07:32:46.7348997+00:00"
+        },
+        "engine": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T07:32:46.7348997+00:00"
         }
       },
       "tags": [
@@ -51183,7 +51301,9 @@
       "platforms": [
         "PC"
       ],
-      "description": "The character selection screen shows a hooded fighter in cream and red armor with a sword on their back."
+      "description": "The character selection screen shows a hooded fighter in cream and red armor with a sword on their back.",
+      "artStyle": "Stylised",
+      "engine": "Unreal Engine 5"
     },
     "885de195-b005-8823-a674-2114a8a98d22": {
       "media": [
@@ -51930,6 +52050,14 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T07:32:46.7348997+00:00"
+        },
+        "engine": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T07:32:46.7348997+00:00"
         }
       },
       "tags": [
@@ -51945,7 +52073,9 @@
       "platforms": [
         "PC"
       ],
-      "description": "A green placement preview hovers inside a timber-framed room furnished with simple tables, benches and chairs."
+      "description": "A green placement preview hovers inside a timber-framed room furnished with simple tables, benches and chairs.",
+      "artStyle": "Stylised",
+      "engine": "Unreal Engine 5"
     },
     "8ab300f3-312d-8405-b7a3-7ba885f50de1": {
       "media": [
@@ -64763,6 +64893,14 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T07:32:46.7348997+00:00"
+        },
+        "engine": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T07:32:46.7348997+00:00"
         }
       },
       "tags": [
@@ -64782,7 +64920,9 @@
       "platforms": [
         "PC"
       ],
-      "description": "A blue-coated character watches a line of targets and figures across a hazy training yard."
+      "description": "A blue-coated character watches a line of targets and figures across a hazy training yard.",
+      "artStyle": "Stylised",
+      "engine": "Unreal Engine 5"
     },
     "ab4e0efb-a9d7-8913-9ccb-5572f7ec6ea2": {
       "media": [
@@ -64990,6 +65130,14 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T07:32:46.7348997+00:00"
+        },
+        "engine": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T07:32:46.7348997+00:00"
         }
       },
       "tags": [
@@ -65009,7 +65157,9 @@
       "platforms": [
         "PC"
       ],
-      "description": "Lanterns light a winding path at the bottom of a rocky ravine below a wooden lookout and barrel."
+      "description": "Lanterns light a winding path at the bottom of a rocky ravine below a wooden lookout and barrel.",
+      "artStyle": "Stylised",
+      "engine": "Unreal Engine 5"
     },
     "ac38ff04-9ab0-89ca-9353-d3f9fd1f75f8": {
       "media": [
@@ -65173,6 +65323,14 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T07:32:46.7348997+00:00"
+        },
+        "engine": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T07:32:46.7348997+00:00"
         }
       },
       "tags": [
@@ -65192,7 +65350,9 @@
       "platforms": [
         "PC"
       ],
-      "description": "A low sun washes a mountain village in gold, catching timber towers and purple treetops above the misty valley."
+      "description": "A low sun washes a mountain village in gold, catching timber towers and purple treetops above the misty valley.",
+      "artStyle": "Stylised",
+      "engine": "Unreal Engine 5"
     },
     "acbf6b14-979b-8de5-80b2-c512300a5e30": {
       "media": [
@@ -81941,6 +82101,14 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T07:32:46.7348997+00:00"
+        },
+        "engine": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T07:32:46.7348997+00:00"
         }
       },
       "tags": [
@@ -81960,7 +82128,9 @@
       "platforms": [
         "PC"
       ],
-      "description": "Stone steps wind through a garden of broadleaf trees, sunflowers and lanterns toward a timber house."
+      "description": "Stone steps wind through a garden of broadleaf trees, sunflowers and lanterns toward a timber house.",
+      "artStyle": "Stylised",
+      "engine": "Unreal Engine 5"
     },
     "d6f5ea4a-1d3c-818a-8449-9ae48a0c5965": {
       "media": [
@@ -83540,6 +83710,14 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T07:32:46.7348997+00:00"
+        },
+        "engine": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T07:32:46.7348997+00:00"
         }
       },
       "tags": [
@@ -83559,7 +83737,9 @@
       "platforms": [
         "PC"
       ],
-      "description": "Two characters run across a broad courtyard toward a tall arched gateway set into pale stone walls."
+      "description": "Two characters run across a broad courtyard toward a tall arched gateway set into pale stone walls.",
+      "artStyle": "Stylised",
+      "engine": "Unreal Engine 5"
     },
     "d9984b60-7243-8241-a160-8c9b70312a47": {
       "media": [
@@ -88135,6 +88315,14 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T07:32:46.7348997+00:00"
+        },
+        "engine": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T07:32:46.7348997+00:00"
         }
       },
       "tags": [
@@ -88154,7 +88342,9 @@
       "platforms": [
         "PC"
       ],
-      "description": "A blue-clad character stands on a patterned stone plaza beside tall columns, crates and wooden stalls."
+      "description": "A blue-clad character stands on a patterned stone plaza beside tall columns, crates and wooden stalls.",
+      "artStyle": "Stylised",
+      "engine": "Unreal Engine 5"
     },
     "e8f1086e-1a02-86e3-8683-5d3f6137981a": {
       "media": [
@@ -96068,6 +96258,14 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T07:32:46.7348997+00:00"
+        },
+        "engine": {
+          "source": "manual",
+          "modifiedAt": "2026-12-13T07:32:46.7348997+00:00"
         }
       },
       "tags": [
@@ -96087,7 +96285,9 @@
       "platforms": [
         "PC"
       ],
-      "description": "A player crosses an open terrace toward other characters beneath a huge red-leaf tree backlit by the setting sun."
+      "description": "A player crosses an open terrace toward other characters beneath a huge red-leaf tree backlit by the setting sun.",
+      "artStyle": "Stylised",
+      "engine": "Unreal Engine 5"
     },
     "ffbbcf26-1a79-8b82-a582-90b80c78d43f": {
       "media": [
