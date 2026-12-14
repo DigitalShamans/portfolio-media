@@ -32,7 +32,8 @@
   const initialPage = readPage(dock);
   let { galleryTitle, staticPage, about, project, dialogueEnabled, pageKey, localArtworks, notesById, notesByFilename } = initialPage;
   if (!project?.note) return;
-  enableChristmasIcon(document.currentScript?.src);
+  const commentaryScript = document.currentScript?.src;
+  enableChristmasIcon(commentaryScript);
   const initialLogoRestore = attachLogoRestore();
   let logoRestore = initialLogoRestore;
   const galleryLanding = { x: 0, y: 0, belowGalleryHome: true };
@@ -47,7 +48,8 @@
   });
   const { place: placeDock, placeAt: placeDockAt, flyTo: flyDockTo, crossGallery, followArtwork, getPosition: dockPosition,
     flyBetweenDockAndLogo, flyToAbout, stopFlight, snapshotFlight: snapshotDockFlight, resumeFlight: resumeDockFlight,
-    manualPlacement: manualDockPlacement } = enableDockMovement();
+    manualPlacement: manualDockPlacement, isMoving: dockIsMoving } = enableDockMovement();
+  const watchMagneticHover = enableMagneticHover(commentaryScript);
 
   const visitKey = 'gallery-commentary:' + voice;
   const searchDraftKey = visitKey + ':search-draft';
@@ -123,6 +125,98 @@
       document.addEventListener('visibilitychange', updateIcon);
     }, { once: true });
     icon.src = new URL('eve-christmas-2026.webp', scriptUrl).href;
+  }
+
+  function enableMagneticHover(scriptUrl) {
+    if (!scriptUrl || new URLSearchParams(location.search).get('eve-magnet') !== '1') return;
+    const hover = window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+    if (!hover.matches) return;
+    const radius = 62;
+    const icons = [trigger, panelToggle].map(button => button?.querySelector('.gallery-commentary__robot'));
+    let visual;
+    let pulling = false;
+    let frame;
+    let pointer;
+
+    if (!window.gsap) {
+      const src = new URL('vendor/gsap/3.15.1/gsap.min.js', scriptUrl).href;
+      if (![...document.scripts].some(script => script.src === src)) {
+        const script = document.createElement('script');
+        script.src = src;
+        document.head.append(script);
+      }
+    }
+
+    function release() {
+      if (!pulling) return;
+      pulling = false;
+      window.gsap.to(visual, {
+        x: 0, y: 0, rotation: 0, duration: .68, ease: 'elastic.out(1, .48)',
+        overwrite: 'auto', clearProps: 'transform'
+      });
+    }
+
+    function reset() {
+      cancelAnimationFrame(frame);
+      frame = undefined;
+      if (!visual) return;
+      window.gsap.killTweensOf(visual);
+      window.gsap.set(visual, { clearProps: 'transform' });
+      visual = undefined;
+      pulling = false;
+    }
+
+    function move() {
+      frame = undefined;
+      if (!hover.matches || dock.hidden || dock.inert || dockIsMoving()) {
+        reset();
+        return;
+      }
+      const icon = icons[panel.hidden ? 0 : 1];
+      const rect = icon?.getBoundingClientRect();
+      if (!rect?.width || !rect.height) return reset();
+      const dx = pointer.x - rect.left - rect.width / 2;
+      const dy = pointer.y - rect.top - rect.height / 2;
+      const distance = Math.hypot(dx, dy);
+      if (distance >= radius) return release();
+
+      const target = icon.querySelector('.gallery-commentary__robot-visual');
+      if (!target) return;
+      if (visual && visual !== target) reset();
+      visual = target;
+      pulling = true;
+      const pull = .34 * (1 - (distance / radius) ** 2);
+      window.gsap.to(visual, {
+        x: dx * pull, y: dy * pull, rotation: dx * pull * .8, duration: .26,
+        ease: 'power3.out', overwrite: 'auto'
+      });
+    }
+
+    function watch(view, signal) {
+      const options = { passive: true, signal };
+      view.addEventListener('pointermove', event => {
+        if (event.pointerType !== 'mouse' || event.buttons || !window.gsap) return;
+        const bounds = view.frameElement?.getBoundingClientRect();
+        pointer = { x: event.clientX + (bounds?.left ?? 0), y: event.clientY + (bounds?.top ?? 0) };
+        frame ??= requestAnimationFrame(move);
+      }, options);
+      view.addEventListener('pointerout', event => {
+        if (event.relatedTarget) return;
+        cancelAnimationFrame(frame);
+        frame = undefined;
+        release();
+      }, options);
+      view.addEventListener('pointerdown', reset, { ...options, capture: true });
+    }
+
+    watch(window);
+    window.addEventListener('blur', reset);
+    window.addEventListener('pagehide', reset);
+    hover.addEventListener('change', reset);
+    new MutationObserver(reset).observe(dock, {
+      attributeFilter: ['hidden', 'data-mode', 'data-flying', 'data-dragging', 'data-logo-flight']
+    });
+    return watch;
   }
 
   function attachLogoRestore(viewDocument = document, signal) {
@@ -864,6 +958,7 @@
       });
     }
     return { place, placeAt, flyTo, flyBetweenDockAndLogo, flyToAbout, stopFlight, crossGallery, followArtwork, snapshotFlight, resumeFlight, manualPlacement,
+      isMoving: () => Boolean(gesture || glideFrame !== undefined || flight || galleryFlight),
       getPosition: () => (galleryAnchor ? place() : position) ?? null };
   }
 
@@ -2755,6 +2850,7 @@
       galleryEvents = events;
       const { signal } = events;
       const view = galleryWindow();
+      if (view !== window) watchMagneticHover?.(view, signal);
       rendered = undefined;
       items = [];
       visible.clear();

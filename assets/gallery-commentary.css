@@ -187,12 +187,16 @@ body:has(dialog[open]) .gallery-commentary {
   flex: none;
 }
 
-.gallery-commentary__robot > span { pointer-events: none; }
+.gallery-commentary__robot-visual {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
 
 .gallery-commentary__robot-lights,
-[data-eve-christmas] .gallery-commentary__robot > span { display: none; }
+[data-eve-christmas] .gallery-commentary__robot-visual > span { display: none; }
 
-[data-eve-christmas] .gallery-commentary__robot::before {
+[data-eve-christmas] .gallery-commentary__robot-visual::before {
   content: '';
   position: absolute;
   inset: 0;
@@ -827,14 +831,14 @@ body:has(dialog[open]) .gallery-commentary {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .gallery-commentary__robot > span,
-  [data-eve-christmas] .gallery-commentary__robot::before {
+  .gallery-commentary__robot-visual > span,
+  [data-eve-christmas] .gallery-commentary__robot-visual::before {
     animation: gallery-commentary-bob var(--commentary-robot-cycle) ease-in-out infinite;
   }
   .gallery-commentary__robot-screen::after {
     animation: gallery-commentary-cursor var(--commentary-robot-cycle) steps(1, end) infinite;
   }
-  [data-eve-christmas] .gallery-commentary__robot > .gallery-commentary__robot-lights {
+  [data-eve-christmas] .gallery-commentary__robot-visual > .gallery-commentary__robot-lights {
     display: block;
     position: absolute;
     inset: 0;
@@ -879,7 +883,7 @@ body:has(dialog[open]) .gallery-commentary {
     color: #ffaf93;
     animation-delay: .86s;
   }
-  [data-eve-christmas] .gallery-commentary__robot::after {
+  [data-eve-christmas] .gallery-commentary__robot-visual::after {
     /* A visor-coloured patch dims the cursor painted into the Christmas image. */
     --commentary-cursor-bright: 0;
     --commentary-cursor-dim: .75;
