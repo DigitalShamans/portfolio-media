@@ -79,6 +79,7 @@ class PublicationCleanupTests(unittest.TestCase):
     def test_gateway_delivery_keeps_avif_and_webp_and_removes_pages_originals(self):
         gateway = 'https://images.example'
         revision = 'a' * 40
+        artwork_id = '86121fab-6cbf-8aaf-949e-b70432e760ce'
         self.media_config.write_text(json.dumps({
             'revision': revision, 'public_mode': 'site-previews', 'public_originals_origin': gateway,
         }), encoding='utf-8')
@@ -89,12 +90,14 @@ class PublicationCleanupTests(unittest.TestCase):
             encoding='utf-8')
         (self.site / 'artworks.json').write_text('{"artworks": {}}', encoding='utf-8')
         (self.gallery / 'gallery.json').write_text(json.dumps({
-            'schemaVersion': 1, 'items': [{'image': 'Final.jpg'}],
+            'schemaVersion': 1, 'items': [{'image': 'Final.jpg', 'artworkIds': [artwork_id]}],
         }), encoding='utf-8')
         selected = self.image('1440p/Final.avif')
         comparison_jpg = self.image('1440p/Final.jpg')
         original = self.image('4k/Final.jpg')
         extra_original = self.image('4k/Omitted.jpg')
+        selected_full_avif = self.image(f'4k/{artwork_id}.avif')
+        omitted_full_avif = self.image('4k/aaaaaaaa-aaaa-8aaa-aaaa-aaaaaaaaaaaa.avif')
         omitted = self.image('1440p/Omitted.avif')
         omitted_jpg = self.image('1440p/Omitted.jpg')
         result = self.run_cleanup()
@@ -103,6 +106,8 @@ class PublicationCleanupTests(unittest.TestCase):
         self.assertFalse(comparison_jpg.exists())
         self.assertFalse(original.exists())
         self.assertFalse(extra_original.exists())
+        self.assertTrue(selected_full_avif.exists())
+        self.assertFalse(omitted_full_avif.exists())
         self.assertTrue((self.gallery / '1440p' / 'Final.webp').exists())
         self.assertFalse(omitted.exists())
         self.assertFalse(omitted_jpg.exists())
@@ -232,13 +237,42 @@ class PublicationCleanupTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertFalse((self.gallery / 'Omitted.jpg').exists())
 
-    def test_missing_selected_asset_aborts_before_deletion(self):
+    def test_missing_selected_original_keeps_the_preview(self):
         (self.gallery / 'Checker.jpg').unlink()
-        self.assert_safe_failure()
+        result = self.run_cleanup()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertTrue((self.gallery / '1440p/Checker.webp').exists())
 
-    def test_missing_selected_preview_aborts_before_deletion(self):
+    def test_missing_selected_webp_keeps_the_original(self):
+        (self.gallery / '1440p/Checker.webp').unlink()
+        result = self.run_cleanup()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertTrue((self.gallery / 'Checker.jpg').exists())
+
+    def test_no_rendition_aborts_before_deletion(self):
+        (self.gallery / 'Checker.jpg').unlink()
         (self.gallery / '1440p/Checker.webp').unlink()
         self.assert_safe_failure()
+
+    def test_gateway_build_can_keep_an_avif_only_preview_or_an_original_only_artwork(self):
+        self.media_config.write_text(json.dumps({
+            'revision': 'a' * 40, 'public_mode': 'site-previews',
+            'public_originals_origin': 'https://images.example',
+        }), encoding='utf-8')
+        (self.gallery / '1440p/Final.webp').unlink()
+        (self.gallery / '1440p/Checker.webp').unlink()
+        avif = self.image('1440p/Final.avif')
+        catalogue_path = self.site / 'artworks.json'
+        catalogue_path.write_text(json.dumps({'artworks': {
+            'first': {'media': [{'role': 'preview', 'url': '/galleries/example/1440p/Final.webp'}]},
+            'checker': {'media': [{'role': 'preview', 'url': '/galleries/example/1440p/Checker.webp'}]},
+        }}), encoding='utf-8')
+        result = self.run_cleanup()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertTrue(avif.exists())
+        catalogue = json.loads(catalogue_path.read_text(encoding='utf-8'))['artworks']
+        self.assertEqual(catalogue['first']['media'][0]['url'], '/galleries/example/1440p/Final.avif')
+        self.assertEqual(catalogue['checker']['media'], [])
 
     def test_invalid_manifests_abort_before_deletion(self):
         for value in ('{', '[]', '{}', '[{"image":"../outside.jpg"}]'):

@@ -1,6 +1,8 @@
 'use strict';
 
 const GalleryData = (() => {
+  const maximumComparisonImages = 10;
+
   function isArtworkId(value) {
     return typeof value === 'string' && value.length === 36 &&
       /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(value) &&
@@ -49,6 +51,9 @@ const GalleryData = (() => {
         throw new Error('List additional images in order after the primary and comparison images.');
       }
       const names = images(entry);
+      if (names.length > maximumComparisonImages) {
+        throw new Error('A gallery comparison supports up to ' + maximumComparisonImages + ' images.');
+      }
       for (const name of names) {
         if (!isImageName(name)) throw new Error('Use image filenames from this gallery folder.');
         if (used.has(name)) throw new Error('Image appears more than once: ' + name);

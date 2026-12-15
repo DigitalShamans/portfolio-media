@@ -43,6 +43,15 @@ def manifest_items(document):
     return document['items'] if isinstance(document, dict) else document
 
 
+def preview_path(folder, name):
+    return PurePosixPath('galleries', folder, '1440p', PurePosixPath(name).with_suffix('.webp').name)
+
+
+def preferred_image(images, rendition='preview'):
+    return next((images[key] for key in (rendition, 'preview', 'avif', 'original', 'originalAvif')
+                 if key in images), None)
+
+
 def gallery_versions(tracked, webps, releases):
     delivery = json.loads((ROOT / '_data/gallery_delivery.json').read_text(encoding='utf-8'))
     local_galleries = delivery.get('local_galleries', {})
@@ -90,7 +99,12 @@ def gallery_versions(tracked, webps, releases):
                 if asset.suffix.lower() in IMAGE_SUFFIXES:
                     local_assets.setdefault(asset.name.lower(), []).append((asset, digest))
         for entry in entries:
-            for name in (entry['image'], entry.get('compare'), *(entry.get('additionalImages') or [])):
+            names = [entry['image']]
+            if entry.get('compare'):
+                names.append(entry['compare'])
+            names.extend(entry.get('additionalImages') or [])
+            artwork_ids = entry.get('artworkIds') or []
+            for index, name in enumerate(names):
                 if name is None:
                     continue
                 if source_directory:
@@ -102,11 +116,14 @@ def gallery_versions(tracked, webps, releases):
                     copyfile(ROOT / source, destination)
                     images[name] = {'preview': asset_url(path.parent / name, digest)}
                     continue
-                preview = path.parent / '1440p' / PurePosixPath(name).with_suffix('.webp').name
-                images[name] = {'preview': asset_url(preview, webps[f'/{preview}'])}
+                preview = preview_path(folder, name)
+                files_for_image = images[name] = {}
+                if f'/{preview}' in webps:
+                    files_for_image['preview'] = asset_url(preview, webps[f'/{preview}'])
                 if folder in site_original_galleries:
                     original = path.parent / '4k' / name
-                    images[name]['original'] = asset_url(original, tracked[original])
+                    if original in tracked:
+                        files_for_image['original'] = asset_url(original, tracked[original])
                 elif public_originals_origin or not site_previews:
                     original_folder = sources.get(name, folder)
                     replacements = releases.get(original_folder, {})
@@ -114,15 +131,23 @@ def gallery_versions(tracked, webps, releases):
                                 delivery.get('gallery_revisions', {}).get(original_folder, delivery['revision']))
                     name_url = quote(name, safe="~!*'()")
                     if not delivery['revision'] and not public_originals_origin:
-                        original = asset_url(path.parent / name, tracked[path.parent / name])
+                        asset = path.parent / name
+                        original = asset_url(asset, tracked[asset]) if asset in tracked else None
                     elif name in replacements:
                         original = f'{original_origin}/public-replacements/{original_folder}/{replacements[name]}/{name_url}'
                     else:
                         original = f'{original_origin}/public-media/{revision}/{original_folder}/{name_url}'
-                    images[name]['original'] = original
+                    if original:
+                        files_for_image['original'] = original
+                artwork_id = artwork_ids[index] if index < len(artwork_ids) else None
+                allows_full_size = folder in site_original_galleries or public_originals_origin or not site_previews
+                if allows_full_size and UUID_PATTERN.fullmatch(artwork_id or ''):
+                    full_avif = path.parent / '4k' / (artwork_id + '.avif')
+                    if full_avif in tracked:
+                        files_for_image['originalAvif'] = asset_url(full_avif, tracked[full_avif])
                 avif = preview.with_suffix('.avif')
                 if avif in tracked:
-                    images[name]['avif'] = asset_url(avif, tracked[avif])
+                    files_for_image['avif'] = asset_url(avif, tracked[avif])
         versions[folder] = files
     return versions
 
@@ -196,24 +221,36 @@ def banner_versions():
     }
 
 
-def portfolio_card_image_urls(project_versions, gallery_preview_versions=None):
+def gallery_preview_alternates(galleries, webps):
+    """Provide on-site substitutes for missing catalogue WebPs without changing artwork IDs."""
+    alternates = {}
+    for folder, versions in galleries.items():
+        for name, files in versions['images'].items():
+            path = f'/{preview_path(folder, name)}'
+            if path not in webps:
+                alternates[path] = next((files[key] for key in ('avif', 'original', 'originalAvif')
+                                         if files.get(key, '').startswith('/galleries/')), None)
+    return alternates
+
+
+def portfolio_card_image_urls(project_versions, gallery_preview_versions=None, gallery_alternates=None):
     catalogue = json.loads((ROOT / 'artworks.json').read_text(encoding='utf-8'))['artworks']
     seen_tiles = set()
     image_urls = {}
     artwork_by_path = {}
     tile_versions = project_versions | (gallery_preview_versions or {})
-
-    def resolve_preview(artwork_id, label, versions, source):
+    def resolve_preview(artwork_id, label, versions, source, alternates=None):
         if not isinstance(artwork_id, str) or artwork_id not in catalogue:
             raise ValueError(f'{label} needs a registered artwork UUID.')
         preview = next((media for media in catalogue[artwork_id].get('media', [])
                         if media.get('role') == 'preview'), None)
         path = unquote(preview['url']) if preview else ''
-        if path not in versions:
+        url = asset_url(PurePosixPath(path.lstrip('/')), versions[path]) if path in versions else (alternates or {}).get(path)
+        if not url:
             raise ValueError(f'{label} needs a {source} for artwork {artwork_id}.')
         if artwork_by_path.setdefault(path, artwork_id) != artwork_id:
             raise ValueError(f'{label} must reuse artwork UUID {artwork_by_path[path]} for {path}.')
-        image_urls[artwork_id] = asset_url(PurePosixPath(path.lstrip('/')), versions[path])
+        image_urls[artwork_id] = url
 
     for name in ('portfolio.json', 'personal_portfolio.json'):
         portfolio = json.loads((ROOT / '_data' / name).read_text(encoding='utf-8'))
@@ -229,7 +266,8 @@ def portfolio_card_image_urls(project_versions, gallery_preview_versions=None):
             if tile_id in seen_tiles or tile_id in catalogue:
                 raise ValueError(f'{label} repeats UUID {tile_id}.')
             seen_tiles.add(tile_id)
-            resolve_preview(tile.get('coverArtworkId'), label, tile_versions, 'tracked project image or published gallery preview')
+            resolve_preview(tile.get('coverArtworkId'), label, tile_versions,
+                            'tracked project image or published gallery preview', gallery_alternates)
     return image_urls
 
 
@@ -253,7 +291,7 @@ def portfolio_gallery_preloads(galleries):
         previews = []
         for entry in entries[:3]:
             image = entry.get('image') if isinstance(entry, dict) else None
-            if isinstance(image, str) and image in images:
+            if isinstance(image, str) and images.get(image):
                 previews.append({'name': image, **images[image]})
         preloads[folder] = previews
     return preloads
@@ -311,12 +349,13 @@ def portfolio_tile_artworks(galleries):
                     reference = preferred
                     rendition = override.get('rendition', rendition)
                     break
-            images = versions['images'][filename]
-            result[tile['tileId']] = {'reference': reference, 'preview': images.get(rendition, images['preview'])}
+            url = preferred_image(versions['images'].get(filename, {}), rendition)
+            if url:
+                result[tile['tileId']] = {'reference': reference, 'preview': url}
     return result
 
 
-def portfolio_metadata_versions(galleries):
+def portfolio_metadata_versions(galleries, preview_alternates=None):
     """Version each public payload from the content that determines it."""
     topics = hashlib.sha256()
     sources = (
@@ -351,7 +390,10 @@ def portfolio_metadata_versions(galleries):
     result = {'topics': topics.hexdigest()}
     catalogue = ROOT / 'artworks.json'
     if catalogue.is_file():
-        result['artworks'] = hashlib.sha256(catalogue.read_bytes()).hexdigest()
+        catalogue_hash = hashlib.sha256(catalogue.read_bytes())
+        if preview_alternates:
+            catalogue_hash.update(json.dumps(preview_alternates, sort_keys=True).encode('utf-8'))
+        result['artworks'] = catalogue_hash.hexdigest()
     return result
 
 
@@ -425,21 +467,25 @@ def portfolio_filter_data(galleries):
 if __name__ == '__main__':
     state = ROOT / 'gallery-webp-state.json'
     release = json.loads(state.read_text(encoding='utf-8')) if state.is_file() else {}
-    tracked = dict(tracked_versions('galleries'))
+    tracked = {path: digest for path, digest in tracked_versions('galleries')
+               if path.suffix.lower() not in IMAGE_SUFFIXES or (ROOT / path).is_file()}
     webps = gallery_webp_versions(tracked, release)
+    webps = {url: digest for url, digest in webps.items() if (ROOT / url.lstrip('/')).is_file()}
     galleries = gallery_versions(tracked, webps, release.get('releases', {}))
+    preview_alternates = gallery_preview_alternates(galleries, webps)
     banners = banner_versions()
-    card_images = portfolio_card_image_urls(banners, webps)
+    card_images = portfolio_card_image_urls(banners, webps, preview_alternates)
     generate_portfolio_manifests(galleries)
     for name, versions in (
         ('gallery_asset_versions', galleries),
         ('gallery_webp_asset_versions', webps),
+        ('gallery_preview_alternates', preview_alternates),
         ('gallery_script_versions', gallery_script_versions()),
         ('portfolio_banner_versions', banners),
         ('portfolio_card_image_urls', card_images),
         ('portfolio_gallery_preloads', portfolio_gallery_preloads(galleries)),
         ('portfolio_tile_artworks', portfolio_tile_artworks(galleries)),
-        ('portfolio_metadata_versions', portfolio_metadata_versions(galleries)),
+        ('portfolio_metadata_versions', portfolio_metadata_versions(galleries, preview_alternates)),
         ('portfolio_filters', portfolio_filter_data(galleries)),
     ):
         destination = ROOT / '_data' / f'{name}.json'

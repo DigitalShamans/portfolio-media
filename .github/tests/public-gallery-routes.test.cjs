@@ -103,8 +103,7 @@ test('unlisted galleries are validated once and remain covered by a personal rou
   rmSync(join(cwd, preview));
   commit();
   const missingPreview = validate();
-  assert.equal(missingPreview.status, 1, missingPreview.stderr);
-  assert.match(missingPreview.stderr, /Add and commit the matching WebP/);
+  assert.equal(missingPreview.status, 0, missingPreview.stderr);
   write(preview, '');
 
   write(manifest, '{broken');
@@ -179,7 +178,17 @@ test('gallery editor selections use approved originals without rewriting the app
   assert.match(unknown.stderr, /outside the approved originals/);
   rmSync(join(cwd, `galleries/nfs-unbound/1440p/${names[0].replace(/\.jpg$/, '.webp')}`));
   const missingPreview = select([{ image: names[0] }]);
-  assert.equal(missingPreview.status, 1);
-  assert.match(missingPreview.stderr, /Add and commit the matching WebP/);
+  assert.equal(missingPreview.status, 0, missingPreview.stderr);
+
+  write('_data/gallery_delivery.json', JSON.stringify({
+    public_mode: 'site-previews', revision: 'a'.repeat(40),
+  }));
+  const noRendition = select([{ image: names[0] }]);
+  assert.equal(noRendition.status, 1);
+  assert.match(noRendition.stderr, /Add an available rendition/);
+
+  write(`galleries/nfs-unbound/1440p/${names[0].replace(/\.jpg$/, '.avif')}`, '');
+  const avifOnly = select([{ image: names[0] }]);
+  assert.equal(avifOnly.status, 0, avifOnly.stderr);
 });
 

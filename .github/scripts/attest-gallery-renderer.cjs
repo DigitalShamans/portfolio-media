@@ -12,10 +12,13 @@ const standardAssets = [
 ];
 const scenarios = {
   'vertical-join-bottom-caption': ['stylised-artworks', standardAssets],
+  'ten-image-comparison': ['stylised-artworks', standardAssets],
   'branding-vertical-join': ['branding', [...standardAssets, '/galleries/branding/branding.css']],
   'studio-gallery-metadata': ['vegetation', standardAssets, 'studio'],
   'personal-gallery-metadata': ['vegetation', standardAssets, 'personal'],
   'gallery-classification-lists': ['vegetation', [...standardAssets, '/assets/portfolio-filters.js'], 'studio'],
+  'full-resolution-avif': ['sniper-elite-4', ['/assets/gallery-resolution.js', '/galleries/gallery-data.js', '/galleries/gallery-viewer.js']],
+  'resilient-renditions': ['sniper-elite-4', ['/assets/gallery-resolution.js', '/galleries/gallery-data.js', '/galleries/gallery-viewer.js']],
 };
 const origin = 'https://digitalshamans.co.uk';
 const sha256 = content => createHash('sha256').update(content).digest('hex');

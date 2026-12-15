@@ -67,11 +67,14 @@ function readArtworkCatalogue() {
       }
       const target = new URL(url, 'https://digitalshamans.co.uk');
       const parts = target.pathname.split('/');
+      const filename = decodeURIComponent(parts.at(-1));
       const local = parts.length === 4 && localImages.get(parts[2])?.names.has(decodeURIComponent(parts[3]));
       const publicPreview = url.startsWith('/galleries/') && target.origin === 'https://digitalshamans.co.uk' &&
         publicFolders.includes(parts[2]) && (local || (
           (!sitePreviews || (source.role === 'preview' && parts.length === 5 && parts[3] === '1440p')) &&
-          trackedPaths.includes(decodeURIComponent(target.pathname.slice(1)))));
+          (trackedPaths.includes(decodeURIComponent(target.pathname.slice(1))) ||
+           (source.role === 'preview' && parts.length === 5 && parts[3] === '1440p' &&
+            GalleryData.isImageName(filename) && filename.endsWith('.webp')))));
       const publicProjectPreview = source.role === 'preview' && url.startsWith('/projects/') &&
         target.origin === 'https://digitalshamans.co.uk' && target.pathname.startsWith('/projects/') &&
         GalleryData.isImageName(decodeURIComponent(parts.at(-1))) &&
@@ -132,6 +135,7 @@ if (delivery.gallery_revisions !== undefined) {
 }
 const filesByFolder = new Map(publicFolders.map(folder => [folder, new Set()]));
 const previewsByFolder = new Map(publicFolders.map(folder => [folder, new Set()]));
+const fullAvifsByFolder = new Map(publicFolders.map(folder => [folder, new Set()]));
 const siteOriginalGalleries = delivery.site_original_galleries ?? [];
 if (!Array.isArray(siteOriginalGalleries) || siteOriginalGalleries.some(folder =>
     !publicFolders.includes(folder) || localImages.has(folder))) {
@@ -140,12 +144,18 @@ if (!Array.isArray(siteOriginalGalleries) || siteOriginalGalleries.some(folder =
 const siteOriginalsByFolder = new Map(siteOriginalGalleries.map(folder => [folder, new Set()]));
 for (const path of trackedPaths) {
   const parts = path.split('/');
-  if (parts.length === 3 && parts[0] === 'galleries') filesByFolder.get(parts[1])?.add(parts[2]);
-  if (parts.length === 4 && parts[0] === 'galleries' && parts[2] === '1440p') {
+  if (parts[0] !== 'galleries' || !existsSync(resolve(root, path))) continue;
+  if (parts.length === 3) filesByFolder.get(parts[1])?.add(parts[2]);
+  if (parts.length === 4 && parts[2] === '1440p') {
     previewsByFolder.get(parts[1])?.add(parts[3]);
   }
-  if (parts.length === 4 && parts[0] === 'galleries' && parts[2] === '4k') {
-    siteOriginalsByFolder.get(parts[1])?.add(parts[3]);
+  if (parts.length === 4 && parts[2] === '4k') {
+    if (!parts[3].endsWith('.avif')) siteOriginalsByFolder.get(parts[1])?.add(parts[3]);
+    else {
+      const artworkId = parts[3].slice(0, -5);
+      if (!GalleryData.isArtworkId(artworkId)) throw new Error(`Name the 4K AVIF after its gallery artwork ID: ${path}`);
+      fullAvifsByFolder.get(parts[1])?.add(artworkId);
+    }
   }
 }
 
@@ -198,7 +208,7 @@ function validateManifest(folder, files, text) {
     if (conflict) throw new Error(`Ambiguous image filename in ${localGalleries[folder]}: ${conflict}.`);
     return entries;
   }
-  const entries = GalleryData.parse(text, remoteOriginals ? undefined : files);
+  const entries = parsed.entries;
   const filenames = entries.flatMap(GalleryData.images);
   // Approval describes the available inventory while the manifest selects what to show.
   if (remoteOriginals) {
@@ -210,20 +220,24 @@ function validateManifest(folder, files, text) {
     }
   }
   const previewNames = new Set();
+  const previews = previewsByFolder.get(folder);
   const siteOriginals = siteOriginalsByFolder.get(folder);
-  for (const filename of filenames) {
-    if (remoteOriginals && (!/^[a-z0-9-]+$/.test(folder) || !/^[A-Za-z0-9_.-]+\.jpe?g$/i.test(filename))) {
-      throw new Error(`Use a delivery-compatible gallery and JPG filename: ${folder}/${filename}`);
+  const gatewayOriginals = !siteOriginals && (delivery.public_originals_origin || (remoteOriginals && !sitePreviews));
+  const allowsFullSize = siteOriginals || delivery.public_originals_origin || !sitePreviews;
+  for (const entry of entries) {
+    for (const [index, filename] of GalleryData.images(entry).entries()) {
+      if (remoteOriginals && (!/^[a-z0-9-]+$/.test(folder) || !/^[A-Za-z0-9_.-]+\.jpe?g$/i.test(filename))) {
+        throw new Error(`Use a delivery-compatible gallery and JPG filename: ${folder}/${filename}`);
+      }
+      const stem = filename.replace(/\.[^.]+$/, '');
+      if (previewNames.has(stem)) throw new Error(`More than one original maps to ${stem}.webp.`);
+      previewNames.add(stem);
+      const original = gatewayOriginals || (siteOriginals ? siteOriginals.has(filename) : !sitePreviews && files.has(filename));
+      const fullAvif = allowsFullSize && fullAvifsByFolder.get(folder).has(entry.artworkIds?.[index]);
+      if (!original && !fullAvif && !previews.has(stem + '.webp') && !previews.has(stem + '.avif')) {
+        throw new Error(`Add an available rendition for ${folder}/${filename}.`);
+      }
     }
-    const preview = filename.replace(/\.[^.]+$/, '.webp');
-    if (previewNames.has(preview)) throw new Error(`More than one original maps to ${preview}.`);
-    if (!previewsByFolder.get(folder).has(preview)) {
-      throw new Error(`Add and commit the matching WebP at galleries/${folder}/1440p/${preview}.`);
-    }
-    if (siteOriginals && !siteOriginals.has(filename)) {
-      throw new Error(`Add and commit the approved original at galleries/${folder}/4k/${filename}.`);
-    }
-    previewNames.add(preview);
   }
   return entries;
 }

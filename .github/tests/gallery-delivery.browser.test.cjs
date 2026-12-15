@@ -103,6 +103,7 @@ function pageHtml(path, { embeds, assetVersions = {}, map = false, diagnostics =
   const { media, originals, preview } = urls;
   const firstName = Object.keys(assetVersions.images ?? {})[0] ?? 'First.jpg';
   const first = assetVersions.images?.[firstName] ?? { preview: preview('First'), original: originals('First') };
+  const firstUrl = first.preview || first.original || first.avif || first.originalAvif || '';
   const isLocked = path.endsWith(locked);
   const settings = isLocked ? '' : `data-gallery-webp-revision="q92-m6"
     data-gallery-originals-origin="${media}" data-gallery-originals-revision="${revision}"`;
@@ -119,7 +120,7 @@ function pageHtml(path, { embeds, assetVersions = {}, map = false, diagnostics =
           .replace(/{% if first_image\.(original|avif) %}([\s\S]*?){% endif %}/g, (_, field, markup) => first[field] ? markup : '')
           .replace('{{ first_image.name | escape }}', firstName)
           .replace('{{ first_image.avif | relative_url | escape }}', first.avif ?? '')
-          .replaceAll('{{ preview }}', first.preview.replaceAll('&', '&amp;'))
+          .replaceAll('{{ preview }}', firstUrl.replaceAll('&', '&amp;'))
           .replace('{{ site.gallery_4k_media | escape }}', desktopQuery)
           .replace('{{ original | escape }}', first.original)
           .replaceAll('{{ label }}', 'Hard Bullet - Egypt screenshot 1')
@@ -183,7 +184,7 @@ async function startFixtureServer(t, serve, errors) {
 async function openPage(t, {
   route = gallery, width = 2800, height = 900, deviceScaleFactor = 1, hasTouch = false, intercept, embeds, assetVersions,
   map = false, diagnostics = false, reducedMotion, cacheImages = false, galleryEntries = manifest, pageHeaders, artworkRecords,
-  responsive, rendererCheck = false, branding = false,
+  responsive, rendererCheck = false, branding = false, shortenImageDeadline = false,
 } = {}) {
   if (map) route = mapRoute;
   // hasTouch alone also represents a desktop with a touchscreen. WebKit needs
@@ -192,6 +193,10 @@ async function openPage(t, {
   const page = await browser.newPage({ hasTouch, isMobile: hasTouch, viewport: { width, height }, deviceScaleFactor });
   t.after(() => page.close());
   page.setDefaultTimeout(5000);
+  if (shortenImageDeadline) await page.addInitScript(() => {
+    const schedule = window.setTimeout;
+    window.setTimeout = (handler, delay, ...args) => schedule(handler, delay === 12_000 ? 200 : delay, ...args);
+  });
   if (reducedMotion) await page.emulateMedia({ reducedMotion });
   const requests = [];
   const errors = [];
@@ -705,6 +710,37 @@ test('renderer release: vertical-join-bottom-caption', async t => {
   }
 });
 
+test('renderer release: ten-image-comparison', async t => {
+  const names = Array.from({ length: 10 }, (_, index) => 'Comparison-' + (index + 1) + '.jpg');
+  const galleryEntries = [{ image: names[0], compare: names[1], additionalImages: names.slice(2) }];
+  const { page, errors } = await openPage(t, {
+    width: 1440, route: '/galleries/stylised-artworks/', rendererCheck: true, galleryEntries,
+  });
+
+  async function displays(selector, name) {
+    await page.waitForFunction(({ selector, stem }) => {
+      const image = document.querySelector(selector);
+      return image?.complete && image.naturalWidth > 0 &&
+        new URL(image.currentSrc).pathname.split('/').pop().split('.')[0] === stem;
+    }, { selector, stem: name.replace(/\.jpg$/, '') });
+  }
+
+  const tileButtons = page.locator('.shot-entry .comparison-indicator button');
+  await tileButtons.nth(9).press('Enter');
+  await displays('.shot-comparison.is-visible', names[9]);
+  assert.equal(await tileButtons.count(), 10);
+  assert.equal(await tileButtons.nth(9).getAttribute('aria-pressed'), 'true');
+
+  await page.locator('.shot').first().press('Enter');
+  await displays('#original', names[9]);
+  await activeSegment(page, 9);
+  assert.equal(await page.locator('#viewer .comparison-indicator button').count(), 10);
+  await segment(page, 0).press('Enter');
+  await displays('#original', names[0]);
+  await activeSegment(page, 0);
+  assert.deepEqual(errors, []);
+});
+
 test('renderer release: branding-vertical-join', async t => {
   const galleryEntries = [
     { image: 'First.jpg', label: 'First', width: 1200, height: 320 },
@@ -898,7 +934,7 @@ for (const { label, width, height = 900, dpr = 1, personal = false, chosen, reje
   { label: 'narrow desktop', width: 1400, chosen: 'avif' },
   { label: 'AVIF unavailable', width: 1400, chosen: 'preview', reject: 'decoder' },
   { label: 'AVIF damaged', width: 1400, chosen: 'preview', reject: 'avif' },
-  { label: '4K JPG unavailable', width: 3840, height: 2160, chosen: 'preview', reject: 'original' },
+  { label: '4K JPG unavailable', width: 3840, height: 2160, chosen: 'avif', reject: 'original' },
 ]) {
   test('Sniper Elite 4 uses one rendition on ' + label, async t => {
     const [id] = sniperEntry.artworkIds;
@@ -936,12 +972,125 @@ for (const { label, width, height = 900, dpr = 1, personal = false, chosen, reje
     await shot.press('Enter');
     await displayed(page, '#original', expected);
     assert.equal(await page.locator('.comparison-indicator').count(), 0);
-    if (displayedPixels > 2560) assert.ok(!requests.includes(sniperFormats.avif));
-    else assert.ok(!requests.includes(sniperFormats.original));
+    if (displayedPixels > 2560 && !reject) assert.ok(!requests.includes(sniperFormats.avif));
+    if (displayedPixels <= 2560) assert.ok(!requests.includes(sniperFormats.original));
     if (!reject && expected !== sniperFormats.preview) assert.ok(!requests.includes(sniperFormats.preview));
     assert.deepEqual(errors, []);
   });
 }
+
+test('renderer release: full-resolution-avif', async t => {
+  const [id] = sniperEntry.artworkIds;
+  const originalAvif = portfolio + sniperGallery + '4k/' + id + '.avif?v=fixture';
+  // Synthetic 10-bit 4:4:4 SDR base plus 10-bit ISO gain map, encoded with libavif 1.4.2.
+  const adaptiveAvif = Buffer.from('AAAAJGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZk1BMUF0bWFwAAABwG1ldGEAAAAAAAAAIWhkbHIAAAAAAAAAAHBpY3QAAAAAAAAAAAAAAAAAAAAADnBpdG0AAAAAAAEAAAA6aWxvYwAAAABEAAADAAEAAAABAAADcwAAAEMAAgAAAAEAAAHsAAAAjgADAAAAAQAAAnoAAAD5AAAAWmlpbmYAAAAAAAMAAAAaaW5mZQIAAAAAAQAAYXYwMUNvbG9yAAAAABlpbmZlAgAAAAACAAB0bWFwR01hcAAAAAAZaW5mZQIAAAEAAwAAYXYwMUdNYXAAAAAAHGlyZWYAAAAAAAAAEGRpbWcAAgACAAEAAwAAALFpcHJwAAAAhWlwY28AAAAUaXNwZQAAAAAAAABBAAAAIQAAABBwaXhpAAAAAAMKCgoAAAAMYXYxQ4EgQAAAAAATY29scm5jbHgAAQANAAGAAAAAE2NvbHJuY2x4AAkAEAAJgAAAABRpc3BlAAAAAAAAACEAAAARAAAAE2NvbHJuY2x4AAIAAgACgAAAACRpcG1hAAAAAAAAAAMAAQQBAoMEAAIDAQIFAAMEBgKDBwAAACRncnBsAAAAHGFsdHIAAAAAAAAABAAAAAIAAAACAAAAAQAAAdJtZGF0AAAAAACAAAAAAAAAAAEAKl5XABAAAAC71skAQAAAANOPOwBAAAAAAAABAAAAAQAAAAEAAABAAAAAAQAAAEAAnvc/AEAAAAAp7ekAEAAAAAAAAQAAAAEAAAABAAAAQAAAAAEAAABAAIeNQwBAAAAAit9TAEAAAAAAAAEAAAABAAAAAQAAAEAAAAABAAAAQBIACgY4FSCDVIAy7AEXgmMEwwwwwygAAADrsiYRL7aPFTnYuhQmrbqKCg86O1LH5YSOE0Z276kcaNzlR7bHtuBLZirZSvGUJVaEpkFh+4Zj4z8ytF3HYqdcEceX/n9Q9uAXhgkAmWenQWTbSispMlTv8Kqq5/gfLfgufnBNjuERkJDJ9C7KfQ2s93P8MoDP7u1/Ozy9I2wRADdoE1UAoBBSRaEV7vj/7SLR+HIaBoK9v5iWq18Va+o+2DE/SbyOzOTUD2ay0rGP4Q9+ZXI6/Y7PbDGo1KfQsav5olstmqPuj54m7Vf/jdo/bSHexbSEJs3gUlilNu7zsBIACgk4GWBA1gIaAyAyNERISWkQGGGH4QAAAADCECm+w8Z+qgcpz67B87s1wrlR5p/rU76kYLCOoQmrCPtuHQfN/lA=', 'base64');
+  for (const [label, badAvif, badJpg] of [
+    ['decode the adaptive AVIF', false, false],
+    ['use the JPG after an AVIF decode failure', true, false],
+    ['show the preview tier if both 4K files fail', true, true],
+  ]) {
+    await t.test(label, async t => {
+      const { page, requests, errors } = await openPage(t, {
+        route: sniperGallery, width: 3840, height: 2160, rendererCheck: Boolean(builtSite),
+        galleryEntries: [sniperEntry],
+        assetVersions: { images: { [sniperEntry.image]: { ...sniperFormats, originalAvif } } },
+        intercept(request, url) {
+          if (url.href === originalAvif) {
+            request.fulfill({ contentType: 'image/avif', body: badAvif ? Buffer.from('broken AVIF') : adaptiveAvif });
+            return true;
+          }
+          if (badJpg && url.href === sniperFormats.original) {
+            request.fulfill({ status: 503 });
+            return true;
+          }
+          return false;
+        },
+      });
+      const expected = badJpg ? sniperFormats.avif : badAvif ? sniperFormats.original : originalAvif;
+      await displayed(page, '.shot-primary', expected);
+      await page.locator('.gallery .shot').press('Enter');
+      await displayed(page, '#original', expected);
+      const renditions = requests.filter(url => [originalAvif, ...Object.values(sniperFormats)].includes(url));
+      const tried = badAvif ? [originalAvif, sniperFormats.original] : [originalAvif];
+      if (badJpg) tried.push(sniperFormats.avif);
+      assert.deepEqual(renditions, tried);
+      assert.deepEqual(errors, []);
+    });
+  }
+  await t.test('preload candidates in the same order and stop after the first success', async () => {
+    const { runInNewContext } = require('node:vm');
+    const preloader = read('assets/gallery-resolution.js') + '\n' + read('assets/portfolio-preload.js');
+    const galleryPreloads = JSON.stringify([{ ...sniperFormats, originalAvif }]);
+    for (const failed of [[], [originalAvif], [originalAvif, sniperFormats.original]]) {
+      const requested = [];
+      const region = {
+        getBoundingClientRect: () => ({ top: 0, bottom: 0, left: 0, right: 0 }),
+        querySelectorAll: () => [{ dataset: { galleryPreloads } }],
+      };
+      runInNewContext(preloader, {
+        URL, window: { innerWidth: 3840, innerHeight: 2160, matchMedia: () => ({ matches: true }) },
+        document: { baseURI: portfolio, documentElement: { dataset: {} }, querySelector: () => region },
+        Image: class {
+          complete = true;
+          set src(url) { this.url = url; requested.push(url); }
+          get naturalWidth() { return failed.includes(this.url) ? 0 : 65; }
+        },
+      });
+      await new Promise(resolve => setImmediate(resolve));
+      assert.deepEqual(requested, [...failed, [originalAvif, sniperFormats.original, sniperFormats.avif][failed.length]]);
+    }
+  });
+});
+
+test('renderer release: resilient-renditions', async t => {
+  const fullAvif = portfolio + sniperGallery + '4k/' + sniperEntry.artworkIds[0] + '.avif?v=resilient';
+  for (const [label, files, unavailable, expected] of [
+    ['AVIF-only preview', { avif: sniperFormats.avif }, [], sniperFormats.avif],
+    ['WebP response fails', { preview: sniperFormats.preview, originalAvif: fullAvif },
+      [sniperFormats.preview], fullAvif],
+    ['no preview rendition listed', { original: sniperFormats.original }, [], sniperFormats.original],
+    ['both preview responses fail', sniperFormats,
+      [sniperFormats.avif, sniperFormats.preview], sniperFormats.original],
+  ]) {
+    await t.test(label, async t => {
+      const { page, requests, errors } = await openPage(t, {
+        route: sniperGallery, width: 1400, galleryEntries: [sniperEntry], rendererCheck: Boolean(builtSite),
+        assetVersions: { images: { [sniperEntry.image]: files } },
+        intercept(request, url) {
+          if (!unavailable.includes(url.href)) return false;
+          request.fulfill({ status: 404 });
+          return true;
+        },
+      });
+      await displayed(page, '.shot-primary', expected);
+      const renditions = [fullAvif, ...Object.values(sniperFormats)];
+      assert.deepEqual(requests.filter(url => renditions.includes(url)), [...unavailable, expected]);
+      await page.locator('.gallery .shot').press('Enter');
+      await displayed(page, '#original', expected);
+      assert.deepEqual(errors, []);
+    });
+  }
+});
+
+test('a stalled WebP gives way to another rendition and the gallery keeps loading', async t => {
+  const next = { image: 'Second.jpg' };
+  const secondPreview = portfolio + sniperGallery + '1440p/Second.webp';
+  const { page, requests, errors } = await openPage(t, {
+    route: sniperGallery, width: 1400, galleryEntries: [sniperEntry, next], shortenImageDeadline: true,
+    assetVersions: { images: {
+      [sniperEntry.image]: { preview: sniperFormats.preview, original: sniperFormats.original },
+      [next.image]: { preview: secondPreview },
+    } },
+    intercept(request, url) {
+      // Leaving this route pending simulates a stalled CDN response.
+      return url.href === sniperFormats.preview;
+    },
+  });
+  await displayed(page, '.gallery .shot:nth-child(1) .shot-primary', sniperFormats.original);
+  await displayed(page, '.gallery .shot:nth-child(2) .shot-primary', secondPreview);
+  assert.equal(requests.filter(url => url === sniperFormats.preview).length, 1);
+  assert.deepEqual(errors, []);
+});
 
 test('Sniper Elite 4 uses the preview at exactly 2560 device pixels and switches on a width change', async t => {
   const { page, errors } = await openPage(t, {

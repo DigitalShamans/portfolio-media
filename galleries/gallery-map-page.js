@@ -44,9 +44,13 @@
       const image = new URL(encodeURIComponent(name), root);
       if (versions[name]) image.searchParams.set('v', versions[name]);
       const files = versions.images?.[name];
-      const src = GalleryResolution.publicImageUrl(image.href, '1440p', files);
-      const original = GalleryResolution.publicImageUrl(image.href, '4k', files);
-      return src === original ? { src } : { src, original, media: options.media };
+      const preview = GalleryResolution.publicImageSource(image.href, '1440p', files);
+      const full = GalleryResolution.publicImageSource(image.href, '4k', files);
+      const preferred = matchMedia(options.media).matches ? full : preview;
+      return {
+        src: preview.url, original: full.url === preview.url ? undefined : full.url, media: options.media,
+        fallbacks: preferred.candidates?.map(candidate => candidate.url) ?? [preferred.fallbackUrl],
+      };
     };
     document.querySelector('#map-title').textContent = gallery.title;
     const link = document.querySelector('#map-gallery-link');

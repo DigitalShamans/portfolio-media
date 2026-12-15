@@ -6,6 +6,15 @@
 {%- endif -%}
 {%- assign seo_image_key = page.seo_image | default: include.image | default: site.seo_image -%}
 {%- assign seo_image = site.data.seo_images[seo_image_key] -%}
+{%- assign seo_image_version = site.data.gallery_webp_asset_versions[seo_image.path] -%}
+{%- if seo_image.path contains '/1440p/' and site.data.gallery_webp_asset_versions and seo_image_version == nil -%}
+  {%- assign seo_alternate = site.data.gallery_preview_alternates[seo_image.path] -%}
+  {%- unless seo_alternate -%}
+    {%- assign seo_image = site.data.seo_images[site.seo_image] -%}
+    {%- assign seo_image_version = site.data.gallery_webp_asset_versions[seo_image.path] -%}
+    {%- if seo_image.path contains '/1440p/' and seo_image_version == nil -%}{%- assign seo_image = nil -%}{%- endif -%}
+  {%- endunless -%}
+{%- endif -%}
 {%- capture seo_url -%}{% include canonical-url.html path=page.url %}{%- endcapture -%}
 <title>{{ seo_title | escape }}</title>
 <meta name="description" content="{{ seo_description | escape }}">
@@ -21,18 +30,17 @@
   <meta name="twitter:title" content="{{ seo_title | escape }}">
   <meta name="twitter:description" content="{{ seo_description | escape }}">
   {% if seo_image %}
-    {% assign seo_image_url = seo_image.path | absolute_url %}
-    {% assign seo_image_version = site.data.gallery_webp_asset_versions[seo_image.path] %}
+    {% assign seo_image_url = seo_alternate | default: seo_image.path | absolute_url %}
     {% if seo_image_version %}
       {% assign seo_image_url = seo_image_url | append: '?v=' | append: seo_image_version %}
     {% endif %}
     <meta property="og:image" content="{{ seo_image_url | escape }}">
     <meta property="og:image:alt" content="{{ seo_image.alt | escape }}">
-    {% if seo_image.width and seo_image.height %}
+    {% if seo_alternate == nil and seo_image.width and seo_image.height %}
       <meta property="og:image:width" content="{{ seo_image.width }}">
       <meta property="og:image:height" content="{{ seo_image.height }}">
     {% endif %}
-    {% if seo_image.type %}<meta property="og:image:type" content="{{ seo_image.type | escape }}">{% endif %}
+    {% if seo_alternate == nil and seo_image.type %}<meta property="og:image:type" content="{{ seo_image.type | escape }}">{% endif %}
     <meta name="twitter:image" content="{{ seo_image_url | escape }}">
     <meta name="twitter:image:alt" content="{{ seo_image.alt | escape }}">
   {% endif %}

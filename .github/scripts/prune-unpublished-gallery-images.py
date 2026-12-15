@@ -5,11 +5,13 @@ from html.parser import HTMLParser
 import json
 from pathlib import Path
 import re
+import sys
 from urllib.parse import unquote, urljoin, urlsplit
 
 IMAGE_SUFFIXES = {'.jpg', '.jpeg', '.png', '.webp', '.avif', '.gif'}
 ORIGIN = 'https://digitalshamans.co.uk/'
 ORIGINAL_ROUTE = re.compile(r'/public-(?:media|replacements)/')
+ARTWORK_ID = re.compile(r'[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}')
 
 
 def unapproved_original_url(markup, gateway):
@@ -93,6 +95,7 @@ def main():
         raise ValueError('Store 4K gallery JPGs in the private media repository.')
     required = set()
     migrated = set()
+    optional_renditions = set()
     manifests = sorted((site / 'galleries').glob('*/gallery.json'))
     if not manifests:
         raise ValueError('No public gallery manifests found; refusing to prune.')
@@ -112,9 +115,12 @@ def main():
         if not isinstance(entries, list) or not entries:
             raise ValueError(f'Invalid gallery manifest: {manifest}')
         for entry in entries:
-            names = [entry['image'], entry.get('compare'),
-                     *(entry.get('additionalImages') or [])]
-            for name in names:
+            names = [entry['image']]
+            if entry.get('compare'):
+                names.append(entry['compare'])
+            names.extend(entry.get('additionalImages') or [])
+            artwork_ids = entry.get('artworkIds') or []
+            for index, name in enumerate(names):
                 if name is None:
                     continue
                 if not isinstance(name, str) or Path(name).name != name or \
@@ -133,13 +139,22 @@ def main():
                     paths = (original, preview)
                 if not local_images:
                     avif = preview.with_suffix('.avif')
-                    if avif.is_file():
-                        paths += (avif,)
+                    paths += (avif,)
+                    artwork_id = artwork_ids[index] if index < len(artwork_ids) else None
+                    if (gateway or not site_previews) and ARTWORK_ID.fullmatch(artwork_id or ''):
+                        full_avif = manifest.parent / '4k' / (artwork_id + '.avif')
+                        paths += (full_avif,)
+                    optional_renditions.update(path.resolve() for path in paths)
+                    paths = tuple(path for path in paths if path.is_file())
+                    if not paths and not (gateway or (remote_originals and not site_previews)):
+                        raise ValueError(f'No public rendition available for {manifest.parent.name}/{name}.')
                 for path in paths:
                     path = path.resolve(strict=True)
                     if not path.is_relative_to(site) or not path.is_file():
                         raise ValueError(f'Invalid public image: {path}')
                     required.add(path)
+
+    unavailable = set()
 
     def retain_url(value, base):
         url = urlsplit(urljoin(base, value))
@@ -149,18 +164,47 @@ def main():
         if path in migrated:
             raise ValueError(f'Public markup still points to migrated original: {url.path}')
         if path.suffix.lower() in IMAGE_SUFFIXES and not path.is_file():
+            if path in optional_renditions:
+                unavailable.add(url.path)
+                return
             raise ValueError(f'Public markup points to an image missing from the build: {url.path}')
         if path.is_relative_to(site) and path.is_file():
             required.add(path)
 
+    catalogue_changed = False
     if site_previews:
-        catalogue = json.loads((site / 'artworks.json').read_text(encoding='utf-8'))['artworks']
-        for artwork in catalogue.values():
+        catalogue_path = site / 'artworks.json'
+        catalogue = json.loads(catalogue_path.read_text(encoding='utf-8'))
+        alternates_path = options.media_config.with_name('gallery_preview_alternates.json')
+        alternates = json.loads(alternates_path.read_text(encoding='utf-8')) if alternates_path.is_file() else {}
+        for artwork in catalogue['artworks'].values():
+            media = []
             for rendition in artwork.get('media', []):
                 url = rendition['url']
                 if not url.startswith(('/galleries/', '/projects/')):
                     raise ValueError(f'Public artwork catalogue points outside the published artwork: {url}')
+                path = unquote(urlsplit(url).path)
+                file = site / path.lstrip('/')
+                if rendition.get('role') == 'preview' and not file.is_file() and (
+                    re.fullmatch(r'/galleries/[a-z0-9-]+/1440p/[^/\\]+\.webp', path)
+                ):
+                    alternate = alternates.get(path)
+                    if alternate and not alternate.startswith('/galleries/'):
+                        raise ValueError(f'Invalid public preview substitute: {alternate}')
+                    if alternate and not (site / unquote(urlsplit(alternate).path).lstrip('/')).is_file():
+                        alternate = None
+                    if not alternate and file.with_suffix('.avif').is_file():
+                        alternate = urlsplit(url).path.rsplit('.', 1)[0] + '.avif'
+                    catalogue_changed = True
+                    if not alternate:
+                        unavailable.add(path)
+                        continue
+                    rendition = {**rendition, 'url': alternate}
+                    url = alternate
                 retain_url(url, ORIGIN)
+                media.append(rendition)
+            if 'media' in artwork:
+                artwork['media'] = media
 
     # Preserve SEO images, fallback pictures, and any explicit page/CSS image links.
     # Asset-version data attributes are metadata, not image references.
@@ -189,11 +233,15 @@ def main():
     plan = sorted(candidates - required)
     if any(not path.is_relative_to(site / 'galleries') for path in plan):
         raise ValueError('Removal outside public galleries; refusing to prune.')
+    if unavailable:
+        print(f'{len(unavailable)} optional gallery media references are unavailable.', file=sys.stderr)
     removed_bytes = sum(path.stat().st_size for path in plan)
     print(json.dumps({'apply': options.apply, 'remove_count': len(plan),
                       'remove_bytes': removed_bytes,
                       'paths': [path.relative_to(site).as_posix() for path in plan]}, indent=2))
     if options.apply:
+        if catalogue_changed:
+            catalogue_path.write_text(json.dumps(catalogue, ensure_ascii=False) + '\n', encoding='utf-8')
         for path in plan:
             path.unlink()
         if any(path.exists() for path in migrated):

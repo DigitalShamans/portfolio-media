@@ -250,7 +250,12 @@ class GalleryScriptVersionsTests(unittest.TestCase):
             root = Path(directory)
             manifest = PurePosixPath('galleries/example/gallery.json')
             (root / manifest.parent).mkdir(parents=True)
-            (root / manifest).write_text('[{"image":"First.jpg","compare":"Compare.jpg"}]')
+            first_id = '86121fab-6cbf-8aaf-949e-b70432e760ce'
+            avif = manifest.parent / '4k' / (first_id + '.avif')
+            (root / manifest).write_text(json.dumps([{
+                'image': 'First.jpg', 'compare': 'Compare.jpg', 'artworkIds': [first_id, None],
+            }]))
+            tracked = {manifest: 'manifest', avif: '4k-bytes'}
             (root / '_data').mkdir()
             config = root / '_data/gallery_delivery.json'
             settings = {
@@ -260,7 +265,7 @@ class GalleryScriptVersionsTests(unittest.TestCase):
             webps = {f'/galleries/example/1440p/{name}.webp': name for name in ('First', 'Compare')}
             with patch.object(versions, 'ROOT', root):
                 config.write_text(json.dumps(settings))
-                no_gateway = versions.gallery_versions({manifest: 'manifest'}, webps, {})
+                no_gateway = versions.gallery_versions(tracked, webps, {})
                 self.assertEqual(no_gateway['example']['images']['First.jpg'], {
                     'preview': '/galleries/example/1440p/First.webp?v=First',
                 })
@@ -268,11 +273,12 @@ class GalleryScriptVersionsTests(unittest.TestCase):
                 config.write_text(json.dumps({
                     **settings, 'public_originals_origin': origin + '/', 'public_originals_revision': 'd' * 40,
                 }))
-                delivery = versions.gallery_versions({manifest: 'manifest'}, webps, {'example': {'First.jpg': 'c' * 40}})
+                delivery = versions.gallery_versions(tracked, webps, {'example': {'First.jpg': 'c' * 40}})
                 images = delivery['example']['images']
                 self.assertEqual(images['First.jpg'], {
                     'preview': '/galleries/example/1440p/First.webp?v=First',
                     'original': f'{origin}/public-replacements/example/{"c" * 40}/First.jpg',
+                    'originalAvif': f'/{avif}?v=4k-bytes',
                 })
                 self.assertEqual(images['Compare.jpg']['original'], f'{origin}/public-media/{"d" * 40}/example/Compare.jpg')
                 config.write_text(json.dumps({
@@ -286,6 +292,42 @@ class GalleryScriptVersionsTests(unittest.TestCase):
                     'original': f'{origin}/public-replacements/source/{"c" * 40}/First.jpg',
                 })
                 self.assertEqual(images['Compare.jpg']['original'], f'{origin}/public-media/{"d" * 40}/source/Compare.jpg')
+
+    def test_any_available_rendition_can_produce_a_gallery_manifest(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            manifest = PurePosixPath('galleries/example/gallery.json')
+            (root / manifest.parent).mkdir(parents=True)
+            artwork_id = '86121fab-6cbf-8aaf-949e-b70432e760ce'
+            (root / manifest).write_text(json.dumps([{'image': 'First.jpg', 'artworkIds': [artwork_id]}]))
+            data = root / '_data'
+            data.mkdir()
+            configuration = data / 'gallery_delivery.json'
+            configuration.write_text(json.dumps({'revision': None}))
+            paths = {
+                'original': manifest.parent / 'First.jpg',
+                'originalAvif': manifest.parent / '4k' / (artwork_id + '.avif'),
+                'avif': manifest.parent / '1440p/First.avif',
+                'preview': manifest.parent / '1440p/First.webp',
+            }
+            with patch.object(versions, 'ROOT', root):
+                for kind, asset in paths.items():
+                    with self.subTest(kind=kind):
+                        tracked = {manifest: 'manifest', asset: 'image'}
+                        webps = versions.gallery_webp_versions(tracked, {})
+                        result = versions.gallery_versions(tracked, webps, {})
+                        self.assertEqual(result['example']['images']['First.jpg'], {
+                            kind: f'/{asset}?v=image',
+                        })
+                        alternate = versions.gallery_preview_alternates(result, webps)
+                        self.assertEqual(alternate, {} if kind == 'preview' else {
+                            f'/{paths["preview"]}': f'/{asset}?v=image',
+                        })
+                configuration.write_text(json.dumps({'revision': None, 'public_mode': 'site-previews'}))
+                result = versions.gallery_versions({manifest: 'manifest', paths['avif']: 'preview'}, {}, {})
+                self.assertEqual(result['example']['images']['First.jpg'], {
+                    'avif': f'/{paths["avif"]}?v=preview',
+                })
 
     def test_artwork_catalogue_and_gallery_revisions_change_independently_of_style_and_images(self):
         with tempfile.TemporaryDirectory() as directory:
