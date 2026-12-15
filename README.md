@@ -17,9 +17,11 @@ Original PNG sources are maintained in the private media repository. GitHub Page
 
 Pull both local checkouts in Fork, then open `portfolio-media/galleries/<gallery>/` in DS Gallery Editor v0.10 or later. The editor resolves originals in a sibling `portfolio-media-private/public/<gallery>/`; **Image folder…** remembers another location for that gallery. Save, then commit and push the website's changed `gallery.json` in Fork.
 
-Reordering, comparison groups, and excluding or restoring already-approved images only change `gallery.json`. A gallery may use any selection of its approved originals. The approval inventory and original files stay intact when an image is excluded. Exclusion controls gallery visibility and does not revoke public approval. Every included primary and comparison still needs its committed matching WebP, and unapproved images remain blocked.
+Comparison groups support up to ten images. Reordering, comparison groups, and excluding or restoring already-approved images only change `gallery.json`. A gallery may use any selection of its approved originals. The approval inventory and original files stay intact when an image is excluded. Exclusion controls gallery visibility and does not revoke public approval. Every included artwork needs at least one approved, available file version.
 
 Adding new originals or replacing image bytes uses the media publication workflow below. The desktop editor does not generate WebPs or publish the image service.
+
+The public asset manifest records each available preview AVIF, preview WebP, 4K AVIF and approved original separately. The viewer tries the supported formats at the requested size before using another size of the same artwork. Each gallery entry needs at least one approved, available rendition for publication.
 
 `gallery.json` can carry `artworkIds` in the same order as the primary, comparison and additional images. Each ID is a unique, nonzero lowercase UUID within the gallery. Use `null` for an image without an ID. In `gallery-embeds.json`, `beforeArtworkId` and `afterArtworkId` follow those artwork IDs through renames and comparison edits. Filename anchors still work for existing galleries. If an ID is present for one side, that side uses the ID. An excluded artwork can still be referenced as an anchor.
 

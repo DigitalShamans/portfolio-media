@@ -8,6 +8,7 @@ const galleryRevision = document.body.dataset.galleryRevision;
 const galleryBaseUrl = document.baseURI;
 const galleryAccess = window.galleryAccess;
 const imageResolution = galleryAccess?.resolution ?? GalleryResolution.current();
+let avifSupported = false;
 const galleryAssetVersions = JSON.parse(document.body.dataset.galleryAssetVersions || '{}');
 const responsiveImages = gallery.hasAttribute('data-gallery-responsive');
 const localImages = document.documentElement.dataset.galleryLocalImages === 'true';
@@ -875,9 +876,11 @@ function imageUrl(image) {
   return image.currentSrc || image.src;
 }
 
-function loadImageSource(image, url, adopt = false) {
+function loadImageSource(image, url, adopt = false, timeout = 0) {
   return new Promise(resolve => {
+    const timer = timeout ? setTimeout(() => finish(false), timeout) : undefined;
     function finish(loaded) {
+      clearTimeout(timer);
       image.removeEventListener('load', onLoad);
       image.removeEventListener('error', onError);
       resolve(loaded);
@@ -916,7 +919,9 @@ function canDecodeAvif() {
 async function retryPublicOriginal(url, priority) {
   try {
     // The delivery route requires an exact URL. Force a fresh request to that URL.
-    const response = await fetch(url, { cache: 'reload', credentials: 'omit', priority });
+    const response = await fetch(url, {
+      cache: 'reload', credentials: 'omit', priority, signal: AbortSignal.timeout(GalleryResolution.imageTimeout),
+    });
     if (response.ok) return URL.createObjectURL(await response.blob());
     await response.body?.cancel();
   } catch {
@@ -925,51 +930,52 @@ async function retryPublicOriginal(url, priority) {
 }
 
 async function loadImage(image, source, { link, picture } = {}) {
-  let url = source.url;
+  if (!source.url) return false;
+  let candidates = source.candidates ?? [{ url: source.url }];
   if (galleryAccess) {
     try {
-      url = galleryAccess.resolved(url) ?? await galleryAccess.image(url, image.fetchPriority);
+      const url = galleryAccess.resolved(source.url) ?? await galleryAccess.image(source.url, image.fetchPriority);
+      candidates = [{ url }];
     } catch {
       return false;
     }
   }
-  if (link) link.href = url;
 
   const removeSources = () => picture?.querySelectorAll('source').forEach(node => node.remove());
-  const adopt = Boolean(picture && (image.currentSrc === url || (!image.currentSrc && source.fallbackUrl)));
+  const firstUrl = candidates[0].url;
+  const linkToOriginal = candidates[0].kind === 'original';
+  if (link) link.href = firstUrl;
+  const adopt = Boolean(picture && (image.currentSrc === firstUrl || (!image.currentSrc && source.fallbackUrl)));
   if (!adopt) removeSources();
-  const loaded = await loadImageSource(image, url, adopt);
-  if (loaded) {
-    if (adopt) {
-      // Keep the chosen resolution stable after adopting the server-rendered picture.
+  const tried = new Set();
+  for (const { url, kind } of candidates) {
+    if (tried.has(url)) continue;
+    const adoptFirst = adopt && tried.size === 0;
+    tried.add(url);
+    const loaded = await loadImageSource(image, url, adoptFirst, galleryAccess ? 0 : GalleryResolution.imageTimeout);
+    if (adoptFirst) {
       const chosen = imageUrl(image);
-      if (image.src !== chosen) image.src = chosen;
+      tried.add(chosen);
+      if (!loaded) image.removeAttribute('src');
+      else if (image.src !== chosen) image.src = chosen;
       removeSources();
-      if (link) link.href = chosen;
     }
-    return true;
+    if (loaded) {
+      if (link && (!linkToOriginal || adoptFirst)) link.href = imageUrl(image);
+      return true;
+    }
+    if (kind === 'original' && url === firstUrl && source.fallbackUrl) {
+      // Preserve the single fresh retry for a preferred delivery-gateway original.
+      await new Promise(resolve => setTimeout(resolve, imageRetryDelay));
+      const retry = await retryPublicOriginal(url, image.fetchPriority);
+      if (retry) {
+        if (await loadImageSource(image, retry, false, GalleryResolution.imageTimeout)) return true;
+        URL.revokeObjectURL(retry);
+      }
+    }
   }
-  if (!source.fallbackUrl || image.currentSrc === source.fallbackUrl) {
-    galleryAccess?.discard?.(source.url, imageUrl(image));
-    return false;
-  }
-
-  if (adopt) {
-    // Suppress the picture's automatic WebP selection until the original retry settles.
-    image.removeAttribute('src');
-    removeSources();
-  }
-  if (source.avifPreview) {
-    if (link) link.href = source.fallbackUrl;
-    return loadImageSource(image, source.fallbackUrl);
-  }
-  await new Promise(resolve => setTimeout(resolve, imageRetryDelay));
-  const retry = await retryPublicOriginal(url, image.fetchPriority);
-  if (retry) {
-    if (await loadImageSource(image, retry)) return true;
-    URL.revokeObjectURL(retry);
-  }
-  return loadImageSource(image, source.fallbackUrl);
+  galleryAccess?.discard?.(source.url, imageUrl(image));
+  return false;
 }
 
 let viewerOriginalRequest;
@@ -977,8 +983,8 @@ let viewerOriginalRequest;
 async function loadViewerOriginal(shot, variant) {
   if (shot.sources[variant].original || viewerOriginalRequest?.variant === variant) return;
   const filename = shot.filenames[variant];
-  const source = galleryAccess ? filename : galleryImageSource(filename, '4k').url;
-  if (galleryAccess ? galleryAccess.resolution === '4k' : source === shot.sources[variant].url) return;
+  const source = galleryAccess ? { url: filename } : galleryImageSource(filename, '4k', avifSupported);
+  if (galleryAccess ? galleryAccess.resolution === '4k' : !source.url || source.url === shot.sources[variant].url) return;
   const image = new Image();
   image.decoding = 'async';
   image.fetchPriority = 'high';
@@ -986,9 +992,10 @@ async function loadViewerOriginal(shot, variant) {
   viewerOriginalRequest = request;
 
   try {
-    const url = galleryAccess ? await galleryAccess.image(filename, image.fetchPriority, '4k') : source;
+    const url = galleryAccess ? await galleryAccess.image(filename, image.fetchPriority, '4k') : source.url;
     if (viewerOriginalRequest !== request) return;
-    if (await loadImageSource(image, url)) {
+    const loaded = galleryAccess ? await loadImageSource(image, url) : await loadImage(image, source);
+    if (loaded) {
       if (viewer.open && viewerOriginalRequest === request) displayOriginal(image);
       return;
     }
@@ -1452,21 +1459,20 @@ function galleryAssetUrl(filename) {
 
 function galleryImageSource(filename, resolution, avifSupported = false) {
   const versions = galleryAssetVersions.images?.[filename];
-  const source = GalleryResolution.publicImageSource(galleryAssetUrl(filename), resolution, versions);
-  if (resolution === '1440p' && avifSupported && versions?.avif) {
-    const { url } = GalleryResolution.select({ preview: versions.avif }, '1440p');
-    return { url, fallbackUrl: source.url, avifPreview: true };
-  }
-  return source;
+  return GalleryResolution.publicImageSource(galleryAssetUrl(filename), resolution, versions, avifSupported);
 }
 
 function galleryShotSource(filename, resolution, avifSupported, useOriginal) {
-  if (!responsiveImages || useOriginal || !galleryAssetVersions.images?.[filename]?.original) {
+  const versions = galleryAssetVersions.images?.[filename];
+  if (!responsiveImages || useOriginal || !(versions?.original || versions?.originalAvif)) {
     return galleryImageSource(filename, resolution, avifSupported);
   }
+  const preview = galleryImageSource(filename, '1440p', avifSupported);
+  const original = galleryImageSource(filename, '4k', avifSupported);
+  if (preview.url === original.url) return preview;
   return {
-    ...galleryImageSource(filename, '1440p', avifSupported),
-    original: galleryImageSource(filename, '4k'),
+    ...preview,
+    original,
     requests: new Map(),
   };
 }
@@ -1641,7 +1647,7 @@ function createShot(entry, index, firstImage, avifSupported) {
   const sources = filenames.map(filename => galleryAccess
     ? { url: filename }
     : galleryShotSource(filename, resolution, avifSupported, useOriginal));
-  const existing = index === 0 && firstImage?.source?.url === sources[0].url &&
+  const existing = index === 0 && firstImage?.filename === filenames[0] && firstImage.source.url === sources[0].url &&
     firstImage.source.fallbackUrl === sources[0].fallbackUrl &&
     firstImage.source.original?.url === sources[0].original?.url ? firstImage : undefined;
   if (existing) sources[0] = existing.source;
@@ -1653,7 +1659,7 @@ function createShot(entry, index, firstImage, avifSupported) {
   link.setAttribute('aria-label', 'Open ' + label + ' in fullscreen');
   const image = existing?.image ?? document.createElement('img');
   if (!existing) {
-    link.href = galleryAccess ? '#viewer' : sources[0].url;
+    link.href = galleryAccess || !sources[0].url ? '#viewer' : sources[0].url;
     image.className = 'shot-primary';
     image.alt = label;
     image.width = useOriginal && hasDimensions ? entry.width : resolution === '4k' ? 3840 : 2560;
@@ -1752,8 +1758,9 @@ async function loadGallery() {
   galleryStatus.textContent = 'Loading gallery…';
   galleryStatus.hidden = false;
   try {
-    const avifSupported = !galleryAccess && (responsiveImages || imageResolution === '1440p') &&
-      Object.values(galleryAssetVersions.images ?? {}).some(files => files.avif) && await canDecodeAvif();
+    avifSupported = !galleryAccess &&
+      Object.values(galleryAssetVersions.images ?? {}).some(files => files.avif || files.originalAvif) &&
+      await canDecodeAvif();
     let firstImage;
     if (fallback && !filters?.active) {
       fallback.hidden = false;
@@ -1763,7 +1770,7 @@ async function loadGallery() {
       const filename = fallback.dataset.galleryImage;
       const source = galleryShotSource(filename, imageResolution, avifSupported);
       if (placeholder) fallback.replaceChildren(image);
-      firstImage = { image, link: fallback, source };
+      firstImage = { image, link: fallback, source, filename };
       if (source.original) {
         const selected = renditionSource(source, image.getBoundingClientRect().width);
         const rendition = requestRendition(source, selected, 'high');

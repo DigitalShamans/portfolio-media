@@ -127,7 +127,7 @@ test('both portfolios use the immutable delivery route for all wide-desktop vari
   }
 });
 
-test('only offloaded 4K gallery images have a same-variant WebP fallback', () => {
+test('offloaded gallery images can fall back to the same artwork at either size', () => {
   const delivery = { galleryOriginalsOrigin: serviceOrigin, galleryOriginalsRevision: commit };
   const base = 'https://digitalshamans.co.uk/artur/galleries/hb-egypt/';
   const desktop = resolution(base, true, delivery);
@@ -139,11 +139,37 @@ test('only offloaded 4K gallery images have a same-variant WebP fallback', () =>
     assert.equal(source.url, desktop.publicImageUrl(original, '4k'));
     assert.equal(source.fallbackUrl, mobile.publicImageUrl(original, '1440p'));
     assert.equal(new URL(source.fallbackUrl).search, '?v=content-hash&webp=q92-m6');
-    assert.equal(mobile.publicImageSource(original, '1440p').fallbackUrl, undefined);
+    assert.equal(mobile.publicImageSource(original, '1440p').fallbackUrl, source.url);
     assert.equal(legacy.publicImageSource(original, '4k').fallbackUrl, undefined);
   }
   assert.equal(desktop.publicImageSource(`${serviceOrigin}/outside.jpg`, '4k').fallbackUrl, undefined);
   assert.equal(desktop.publicImageSource('/projects/image.jpg', '4k').fallbackUrl, undefined);
+});
+
+test('each published rendition can stand alone and both sizes prefer their own fallback', () => {
+  const mapper = resolution('https://digitalshamans.co.uk/galleries/example/');
+  const files = {
+    originalAvif: '/galleries/example/4k/id.avif?v=full',
+    original: `${serviceOrigin}/public-media/${commit}/example/Shot.jpg`,
+    avif: '/galleries/example/1440p/Shot.avif?v=preview',
+    preview: '/galleries/example/1440p/Shot.webp?v=webp',
+  };
+  for (const [resolution, expected] of [
+    ['4k', ['originalAvif', 'original', 'avif', 'preview']],
+    ['1440p', ['avif', 'preview', 'originalAvif', 'original']],
+  ]) {
+    const source = mapper.select(files, resolution);
+    assert.deepEqual(Array.from(source.candidates, candidate => candidate.kind), expected);
+    for (const [key, url] of Object.entries(files)) {
+      const single = mapper.select({ [key]: url }, resolution);
+      assert.equal(single.url, new URL(url, 'https://digitalshamans.co.uk').href);
+      assert.equal(single.fallbackUrl, undefined);
+    }
+  }
+  assert.deepEqual(Array.from(mapper.select(files, '1440p', false).candidates, candidate => candidate.kind),
+    ['preview', 'original']);
+  assert.equal(mapper.select({}, '4k').candidates.length, 0);
+  assert.equal(mapper.select({ original: files.preview, preview: files.preview }, '4k').candidates.length, 1);
 });
 
 test('a new gallery uses its own revision without invalidating existing image URLs', () => {

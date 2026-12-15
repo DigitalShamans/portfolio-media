@@ -27,8 +27,11 @@
 {% assign site_originals = false %}
 {% if site.data.gallery_delivery.site_original_galleries contains gallery_folder %}{% assign site_originals = true %}{% endif %}
 {% assign first_image = site.data.portfolio_gallery_preloads[gallery_folder] | first %}
+{% assign first_source = first_image.preview | default: first_image.original | default: first_image.avif | default: first_image.originalAvif %}
+{% unless first_source contains '://' %}{% assign first_source = first_source | relative_url %}{% endunless %}
+{% assign preview = first_source | escape %}
 {% assign measured_originals = site_originals %}
-{% if site.data.gallery_delivery.public_originals_origin and first_image.original %}{% assign measured_originals = true %}{% endif %}
+{% if site.data.gallery_delivery.public_originals_origin and local_gallery_source == nil %}{% assign measured_originals = true %}{% endif %}
 <!doctype html>
 <html lang="en" data-gallery4k-media="{{ site.gallery_4k_media | escape }}" data-gallery-base-url="{{ site.baseurl | escape }}" data-gallery-webp-revision="{{ site.gallery_webp_revision | escape }}"{% if local_gallery_source %} data-gallery-local-images="true"{% endif %}{% if public_mode == 'site-previews' and measured_originals == false %} data-gallery-site-previews="true"{% elsif public_mode != 'site-previews' and site.data.gallery_delivery.revision and local_gallery_source == nil %} data-gallery-originals-origin="{{ site.data.gallery_delivery.service_origin | escape }}" data-gallery-originals-revision="{{ site.data.gallery_delivery.revision | escape }}" data-gallery-originals-gallery-revisions="{{ site.data.gallery_delivery.gallery_revisions | jsonify | escape }}"{% endif %}>
 <head>
@@ -84,12 +87,10 @@
         {% if gallery_page.gallery_embeds %}data-gallery-embeds="gallery-embeds.json"{% endif %}
         aria-label="{{ gallery_title | escape }}">
         {% if first_image and local_gallery_source %}
-          {% assign preview = first_image.preview | relative_url | escape %}
           <a class="shot" data-gallery-fallback data-gallery-image="{{ first_image.name | escape }}" href="{{ preview }}">
             <img class="shot-primary" src="{{ preview }}" alt="{{ gallery_title | escape }}" decoding="async" fetchpriority="high" draggable="false">
           </a>
         {% elsif measured_originals and first_image %}
-          {% assign preview = first_image.preview | relative_url | escape %}
           {% assign label = gallery_title | append: ' screenshot 1' | escape %}
           <a class="shot" data-gallery-fallback data-gallery-image="{{ first_image.name | escape }}" href="{{ preview }}" aria-label="Open {{ label }}">
             <template><img class="shot-primary" width="2560" height="1440" alt="{{ label }}" decoding="async" draggable="false"></template>
@@ -101,7 +102,6 @@
             </noscript>
           </a>
         {% elsif first_image.original or first_image.avif %}
-          {% assign preview = first_image.preview | relative_url | escape %}
           {% assign original = first_image.original %}
           {% if site_originals or site.data.gallery_delivery.revision == nil %}{% assign original = original | relative_url %}{% endif %}
           <a class="shot" data-gallery-fallback data-gallery-image="{{ first_image.name | escape }}" href="{{ preview }}" aria-label="Open {{ gallery_title | escape }} screenshot 1">
@@ -112,7 +112,6 @@
             </picture>
           </a>
         {% elsif first_image %}
-          {% assign preview = first_image.preview | relative_url | escape %}
           <a class="shot" data-gallery-fallback data-gallery-image="{{ first_image.name | escape }}" href="{{ preview }}" aria-label="Open {{ gallery_title | escape }} screenshot 1">
             <img class="shot-primary" src="{{ preview }}" width="2560" height="1440" alt="{{ gallery_title | escape }} screenshot 1" decoding="async" fetchpriority="high" draggable="false">
           </a>
@@ -140,8 +139,8 @@
   {% if commentary or gallery_metadata %}{% include gallery-commentary.html data=commentary voice=commentary_voice gallery_title=gallery_title gallery_description=gallery_description %}{% endif %}
   <span id="eve-gallery-shell-ready" hidden></span>
 
-  <script src="{{ '/assets/gallery-resolution.js' | relative_url }}?v=11"></script>
-  <script src="../gallery-data.js?v=5"></script>
+  <script src="{{ '/assets/gallery-resolution.js' | relative_url }}?v=12"></script>
+  <script src="../gallery-data.js?v=6"></script>
   {% include portfolio-filters.html %}
   {% if gallery_page.gallery_embeds %}<script src="../gallery-embeds.js?v=6"></script>{% endif %}
   <script src="../gallery-viewer.js?v={{ gallery_viewer_version | escape }}"></script>

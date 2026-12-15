@@ -21,10 +21,17 @@
   }
 
   function waitForImage(image) {
-    if (image.complete) return Promise.resolve();
+    if (image.complete) return Promise.resolve(Boolean(image.naturalWidth));
     return new Promise(resolve => {
-      image.addEventListener('load', resolve, { once: true });
-      image.addEventListener('error', resolve, { once: true });
+      const timer = setTimeout(finish, GalleryResolution.imageTimeout);
+      function finish() {
+        clearTimeout(timer);
+        image.removeEventListener('load', finish);
+        image.removeEventListener('error', finish);
+        resolve(Boolean(image.naturalWidth));
+      }
+      image.addEventListener('load', finish);
+      image.addEventListener('error', finish);
     });
   }
 
@@ -38,18 +45,16 @@
         const files = images[index];
         if (!files) continue;
         const source = GalleryResolution.select(files, resolution);
-        queue.set(source.url, source);
+        if (source.url) queue.set(source.url, source.candidates);
       }
     }
 
-    for (const { url, fallbackUrl } of queue.values()) {
+    for (const candidates of queue.values()) {
       const image = new Image();
       image.fetchPriority = 'low';
-      image.src = url;
-      await waitForImage(image);
-      if (!image.naturalWidth && fallbackUrl) {
-        image.src = fallbackUrl;
-        await waitForImage(image);
+      for (const { url } of candidates) {
+        image.src = url;
+        if (await waitForImage(image)) break;
       }
     }
   }

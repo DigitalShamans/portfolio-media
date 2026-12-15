@@ -15,16 +15,22 @@ const GalleryMap = (() => {
         picture.append(wide);
       }
       const image = document.createElement('img');
-      image.alt = alt; image.src = source.src; image.width = 2560; image.height = 1440;
+      image.alt = alt; image.width = 2560; image.height = 1440;
       image.draggable = false; image.decoding = 'async';
       if (primary) image.fetchPriority = 'high';
       if (lazy) image.loading = 'lazy';
-      image.addEventListener('error', () => {
-        if (picture.querySelector('source')) {
+      const candidates = [...(source.fallbacks ?? []), source.src, source.original].filter(Boolean);
+      const tried = new Set();
+      listen(image, 'error', () => {
+        tried.add(image.currentSrc || image.src);
+        const next = candidates.map(url => new URL(url, document.baseURI).href).find(url => !tried.has(url));
+        if (next) {
+          tried.add(next);
           picture.querySelectorAll('source').forEach(item => item.remove());
-          image.src = source.src;
+          image.src = next;
         }
       });
+      if (source.src) image.src = source.src;
       picture.append(image);
       return picture;
     }

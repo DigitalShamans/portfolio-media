@@ -72,6 +72,15 @@ test('keeps the placement metadata when an editor excludes its anchor', () => {
   assert.equal(GalleryEmbeds.anchorIndex(entries, embed.before), 0);
 });
 
+test('keeps all ten comparison images in order and rejects an eleventh', () => {
+  const names = Array.from({ length: 10 }, (_, index) => 'compare-' + index + '.jpg');
+  const group = { image: names[0], compare: names[1], additionalImages: names.slice(2) };
+  const [entry] = GalleryData.parse(JSON.stringify([group]), new Set(names));
+  assert.deepEqual(Array.from(GalleryData.images(entry)), names);
+  group.additionalImages.push('extra.jpg');
+  assert.throws(() => GalleryData.parse(JSON.stringify([group])), /up to 10 images/);
+});
+
 test('validates optional artwork IDs in primary, comparison and additional image order', () => {
   const parseGallery = entries => GalleryData.parse(JSON.stringify(entries));
   assert.doesNotThrow(() => parseGallery([
