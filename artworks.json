@@ -19,9 +19,8 @@
           "reference": "/galleries/hb-spybase/1440p/SpyBase_114a_WIP.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/hb-spybase/1440p/SpyBase_114a_WIP.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-20T10:51:02.1465063+00:00"
         },
         "width": {
           "source": "derived",
@@ -53,6 +52,14 @@
         "contributors": {
           "source": "manual",
           "modifiedAt": "2026-12-08T18:47:32.8295859+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-20T10:51:02.1465063+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-20T10:51:02.1465063+00:00"
         }
       },
       "tags": [
@@ -61,7 +68,8 @@
         "Low Lighting"
       ],
       "themes": [
-        "Industrial"
+        "Industrial",
+        "Brutalist"
       ],
       "width": 3840,
       "height": 2160,
@@ -101,7 +109,9 @@
           "name": "Eleni Skritzovali",
           "role": "Project Manager"
         }
-      ]
+      ],
+      "artStyle": "Realistic",
+      "title": "SpyBase"
     },
     "004e094d-d254-807a-9302-d1d8826f18f1": {
       "media": [
@@ -6580,9 +6590,8 @@
           "reference": "/galleries/hb-spybase/1440p/SpyBase_107a_WIP.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/hb-spybase/1440p/SpyBase_107a_WIP.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-20T10:51:02.1465063+00:00"
         },
         "width": {
           "source": "derived",
@@ -6614,6 +6623,14 @@
         "contributors": {
           "source": "manual",
           "modifiedAt": "2026-12-08T18:47:32.8295859+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-20T10:51:02.1465063+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-20T10:51:02.1465063+00:00"
         }
       },
       "tags": [
@@ -6622,7 +6639,8 @@
         "Low Lighting"
       ],
       "themes": [
-        "Industrial"
+        "Industrial",
+        "Brutalist"
       ],
       "width": 3840,
       "height": 2160,
@@ -6662,7 +6680,9 @@
           "name": "Eleni Skritzovali",
           "role": "Project Manager"
         }
-      ]
+      ],
+      "artStyle": "Realistic",
+      "title": "SpyBase"
     },
     "1440a0b5-7218-8776-99e0-85bb2bf2f7b2": {
       "media": [
@@ -6796,9 +6816,8 @@
           "reference": "/galleries/hb-spybase/1440p/SpyBase_104a_WIP.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/hb-spybase/1440p/SpyBase_104a_WIP.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-20T10:51:02.1465063+00:00"
         },
         "width": {
           "source": "derived",
@@ -6830,6 +6849,14 @@
         "contributors": {
           "source": "manual",
           "modifiedAt": "2026-12-08T18:47:32.8295859+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-20T10:51:02.1465063+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-20T10:51:02.1465063+00:00"
         }
       },
       "tags": [
@@ -6838,7 +6865,8 @@
         "Low Lighting"
       ],
       "themes": [
-        "Industrial"
+        "Industrial",
+        "Brutalist"
       ],
       "width": 3840,
       "height": 2160,
@@ -6878,7 +6906,9 @@
           "name": "Eleni Skritzovali",
           "role": "Project Manager"
         }
-      ]
+      ],
+      "artStyle": "Realistic",
+      "title": "SpyBase"
     },
     "157f6f58-6464-8211-a122-657e46b88470": {
       "media": [
@@ -15273,6 +15303,14 @@
         "contributors": {
           "source": "manual",
           "modifiedAt": "2026-12-08T18:47:32.8295859+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-20T10:51:02.1465063+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-20T10:51:02.1465063+00:00"
         }
       },
       "tags": [
@@ -15319,7 +15357,11 @@
           "name": "Eleni Skritzovali",
           "role": "Project Manager"
         }
-      ]
+      ],
+      "themes": [
+        "Industrial"
+      ],
+      "title": "Wind Tunnel - Horizontal"
     },
     "2905813d-557a-840b-bf3a-daf43c743315": {
       "media": [
@@ -16258,9 +16300,8 @@
           "reference": "/galleries/hb-spybase/1440p/SpyBase_105a_WIP.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/hb-spybase/1440p/SpyBase_105a_WIP.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-20T10:51:02.1465063+00:00"
         },
         "width": {
           "source": "derived",
@@ -16292,6 +16333,14 @@
         "contributors": {
           "source": "manual",
           "modifiedAt": "2026-12-08T18:47:32.8295859+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-20T10:51:02.1465063+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-20T10:51:02.1465063+00:00"
         }
       },
       "tags": [
@@ -16300,7 +16349,8 @@
         "Low Lighting"
       ],
       "themes": [
-        "Industrial"
+        "Industrial",
+        "Brutalist"
       ],
       "width": 3840,
       "height": 2160,
@@ -16340,7 +16390,9 @@
           "name": "Eleni Skritzovali",
           "role": "Project Manager"
         }
-      ]
+      ],
+      "artStyle": "Realistic",
+      "title": "SpyBase"
     },
     "2b40c5d2-c6de-84ac-a331-077a081b4ca0": {
       "media": [
@@ -21318,6 +21370,18 @@
         "contributors": {
           "source": "manual",
           "modifiedAt": "2026-12-08T18:47:32.8295859+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-20T10:51:02.1465063+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-20T10:51:02.1465063+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-20T10:51:02.1465063+00:00"
         }
       },
       "tags": [
@@ -21364,7 +21428,12 @@
           "name": "Eleni Skritzovali",
           "role": "Project Manager"
         }
-      ]
+      ],
+      "artStyle": "Realistic",
+      "themes": [
+        "Industrial"
+      ],
+      "title": "Wind Tunnel - Horizontal - Colliders"
     },
     "37f9b4ee-b485-81fc-9cab-16e7c1e87465": {
       "media": [
@@ -23727,6 +23796,14 @@
         "contributors": {
           "source": "manual",
           "modifiedAt": "2026-12-08T18:47:32.8295859+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-20T10:51:02.1465063+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-20T10:51:02.1465063+00:00"
         }
       },
       "tags": [
@@ -23773,7 +23850,11 @@
           "name": "Eleni Skritzovali",
           "role": "Project Manager"
         }
-      ]
+      ],
+      "themes": [
+        "Industrial"
+      ],
+      "title": "Wind Tunnel - Horizontal"
     },
     "3e4a9339-262c-8615-b1ca-bba9f2824fb6": {
       "media": [
@@ -25000,9 +25081,8 @@
           "reference": "/galleries/hb-spybase/1440p/SpyBase_102a_WIP.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/hb-spybase/1440p/SpyBase_102a_WIP.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-20T10:51:02.1465063+00:00"
         },
         "width": {
           "source": "derived",
@@ -25034,6 +25114,14 @@
         "contributors": {
           "source": "manual",
           "modifiedAt": "2026-12-08T18:47:32.8295859+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-20T10:51:02.1465063+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-20T10:51:02.1465063+00:00"
         }
       },
       "tags": [
@@ -25042,7 +25130,8 @@
         "Low Lighting"
       ],
       "themes": [
-        "Industrial"
+        "Industrial",
+        "Brutalist"
       ],
       "width": 3840,
       "height": 2160,
@@ -25082,7 +25171,9 @@
           "name": "Eleni Skritzovali",
           "role": "Project Manager"
         }
-      ]
+      ],
+      "artStyle": "Realistic",
+      "title": "SpyBase"
     },
     "41cecf37-2fe0-8402-8456-ba4b0122bb13": {
       "media": [
@@ -25568,9 +25659,8 @@
           "reference": "/galleries/hb-spybase/1440p/SpyBase_108a_WIP.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/hb-spybase/1440p/SpyBase_108a_WIP.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-20T10:51:02.1465063+00:00"
         },
         "width": {
           "source": "derived",
@@ -25602,6 +25692,14 @@
         "contributors": {
           "source": "manual",
           "modifiedAt": "2026-12-08T18:47:32.8295859+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-20T10:51:02.1465063+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-20T10:51:02.1465063+00:00"
         }
       },
       "tags": [
@@ -25610,7 +25708,8 @@
         "Low Lighting"
       ],
       "themes": [
-        "Industrial"
+        "Industrial",
+        "Brutalist"
       ],
       "width": 3840,
       "height": 2160,
@@ -25650,7 +25749,9 @@
           "name": "Eleni Skritzovali",
           "role": "Project Manager"
         }
-      ]
+      ],
+      "artStyle": "Realistic",
+      "title": "SpyBase"
     },
     "42fe5cc1-a218-892b-ba3c-a75566447f1d": {
       "media": [
@@ -27228,9 +27329,8 @@
           "reference": "/galleries/hb-spybase/1440p/SpyBase_103a_WIP.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/hb-spybase/1440p/SpyBase_103a_WIP.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-20T10:51:02.1465063+00:00"
         },
         "width": {
           "source": "derived",
@@ -27262,6 +27362,14 @@
         "contributors": {
           "source": "manual",
           "modifiedAt": "2026-12-08T18:47:32.8295859+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-20T10:51:02.1465063+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-20T10:51:02.1465063+00:00"
         }
       },
       "tags": [
@@ -27270,7 +27378,8 @@
         "Low Lighting"
       ],
       "themes": [
-        "Industrial"
+        "Industrial",
+        "Brutalist"
       ],
       "width": 3840,
       "height": 2160,
@@ -27310,7 +27419,9 @@
           "name": "Eleni Skritzovali",
           "role": "Project Manager"
         }
-      ]
+      ],
+      "artStyle": "Realistic",
+      "title": "SpyBase"
     },
     "46224cc6-e185-8017-bb3f-be1b0ad66281": {
       "media": [
@@ -29653,9 +29764,8 @@
           "reference": "/galleries/hb-spybase/1440p/SpyBase_106a_WIP.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/hb-spybase/1440p/SpyBase_106a_WIP.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-20T10:51:02.1465063+00:00"
         },
         "width": {
           "source": "derived",
@@ -29687,6 +29797,14 @@
         "contributors": {
           "source": "manual",
           "modifiedAt": "2026-12-08T18:47:32.8295859+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-20T10:51:02.1465063+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-20T10:51:02.1465063+00:00"
         }
       },
       "tags": [
@@ -29695,7 +29813,8 @@
         "Low Lighting"
       ],
       "themes": [
-        "Industrial"
+        "Industrial",
+        "Brutalist"
       ],
       "width": 3840,
       "height": 2160,
@@ -29735,7 +29854,9 @@
           "name": "Eleni Skritzovali",
           "role": "Project Manager"
         }
-      ]
+      ],
+      "artStyle": "Realistic",
+      "title": "SpyBase"
     },
     "4dcfcc21-19e7-80d3-9bef-593e782bb0dd": {
       "media": [
@@ -35130,6 +35251,18 @@
         "contributors": {
           "source": "manual",
           "modifiedAt": "2026-12-08T18:47:32.8295859+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-20T10:51:02.1465063+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-20T10:51:02.1465063+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-20T10:51:02.1465063+00:00"
         }
       },
       "tags": [
@@ -35175,7 +35308,12 @@
           "name": "Eleni Skritzovali",
           "role": "Project Manager"
         }
-      ]
+      ],
+      "artStyle": "Realistic",
+      "themes": [
+        "Industrial"
+      ],
+      "title": "Wind Tunnel - Horizontal - Wireframe"
     },
     "5ce31f3e-b4cf-840b-a3f4-f0bb12824031": {
       "media": [
@@ -39167,6 +39305,14 @@
         "contributors": {
           "source": "manual",
           "modifiedAt": "2026-12-08T18:47:32.8295859+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-20T10:51:02.1465063+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-20T10:51:02.1465063+00:00"
         }
       },
       "tags": [
@@ -39213,7 +39359,11 @@
           "name": "Eleni Skritzovali",
           "role": "Project Manager"
         }
-      ]
+      ],
+      "themes": [
+        "Industrial"
+      ],
+      "title": "Wind Tunnel - Vertical"
     },
     "66cf1d92-b3d7-833f-bf8a-984ad3d037d3": {
       "media": [
@@ -41667,6 +41817,14 @@
         "contributors": {
           "source": "manual",
           "modifiedAt": "2026-12-08T18:47:32.8295859+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-20T10:51:02.1465063+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-20T10:51:02.1465063+00:00"
         }
       },
       "tags": [
@@ -41713,7 +41871,11 @@
           "name": "Eleni Skritzovali",
           "role": "Project Manager"
         }
-      ]
+      ],
+      "themes": [
+        "Industrial"
+      ],
+      "title": "Wind Tunnel - Horizontal"
     },
     "6cf00cf2-2b24-8045-8629-79a69e231c95": {
       "media": [
@@ -42369,6 +42531,18 @@
         "contributors": {
           "source": "manual",
           "modifiedAt": "2026-12-08T18:47:32.8295859+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-20T10:51:02.1465063+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-20T10:51:02.1465063+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-20T10:51:02.1465063+00:00"
         }
       },
       "tags": [
@@ -42414,7 +42588,12 @@
           "name": "Eleni Skritzovali",
           "role": "Project Manager"
         }
-      ]
+      ],
+      "artStyle": "Realistic",
+      "themes": [
+        "Industrial"
+      ],
+      "title": "Wind Tunnel - Horizontal - Wireframe"
     },
     "702ee0ce-4675-8241-b860-01299e2c42fc": {
       "media": [
@@ -47844,9 +48023,8 @@
           "reference": "/galleries/hb-spybase/1440p/SpyBase_106b_WIP.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/hb-spybase/1440p/SpyBase_106b_WIP.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-20T10:51:02.1465063+00:00"
         },
         "width": {
           "source": "derived",
@@ -47878,6 +48056,14 @@
         "contributors": {
           "source": "manual",
           "modifiedAt": "2026-12-08T18:47:32.8295859+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-20T10:51:02.1465063+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-20T10:51:02.1465063+00:00"
         }
       },
       "tags": [
@@ -47886,7 +48072,8 @@
         "Low Lighting"
       ],
       "themes": [
-        "Industrial"
+        "Industrial",
+        "Brutalist"
       ],
       "width": 3840,
       "height": 2160,
@@ -47926,7 +48113,9 @@
           "name": "Eleni Skritzovali",
           "role": "Project Manager"
         }
-      ]
+      ],
+      "artStyle": "Realistic",
+      "title": "SpyBase"
     },
     "7f0e2233-4d12-80c9-8f04-56f2712db294": {
       "media": [
@@ -55728,9 +55917,8 @@
           "reference": "/galleries/hb-spybase/1440p/SpyBase_111a_WIP.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/hb-spybase/1440p/SpyBase_111a_WIP.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-20T10:51:02.1465063+00:00"
         },
         "width": {
           "source": "derived",
@@ -55762,6 +55950,14 @@
         "contributors": {
           "source": "manual",
           "modifiedAt": "2026-12-08T18:47:32.8295859+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-20T10:51:02.1465063+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-20T10:51:02.1465063+00:00"
         }
       },
       "tags": [
@@ -55770,7 +55966,8 @@
         "Low Lighting"
       ],
       "themes": [
-        "Industrial"
+        "Industrial",
+        "Brutalist"
       ],
       "width": 3840,
       "height": 2160,
@@ -55810,7 +56007,9 @@
           "name": "Eleni Skritzovali",
           "role": "Project Manager"
         }
-      ]
+      ],
+      "artStyle": "Realistic",
+      "title": "SpyBase"
     },
     "940da9cf-9013-8515-8d01-b4491f4133f6": {
       "media": [
@@ -58208,6 +58407,18 @@
         "contributors": {
           "source": "manual",
           "modifiedAt": "2026-12-08T18:47:32.8295859+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-20T10:51:02.1465063+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-20T10:51:02.1465063+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-20T10:51:02.1465063+00:00"
         }
       },
       "tags": [
@@ -58253,7 +58464,12 @@
           "name": "Eleni Skritzovali",
           "role": "Project Manager"
         }
-      ]
+      ],
+      "artStyle": "Realistic",
+      "themes": [
+        "Industrial"
+      ],
+      "title": "Wind Tunnel - Horizontal - Wireframe"
     },
     "9901717d-48f1-88a9-8878-0a76a6ab7f82": {
       "media": [
@@ -59512,6 +59728,14 @@
         "contributors": {
           "source": "manual",
           "modifiedAt": "2026-12-08T18:47:32.8295859+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-20T10:51:02.1465063+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-20T10:51:02.1465063+00:00"
         }
       },
       "tags": [
@@ -59558,7 +59782,11 @@
           "name": "Eleni Skritzovali",
           "role": "Project Manager"
         }
-      ]
+      ],
+      "themes": [
+        "Industrial"
+      ],
+      "title": "Wind Tunnel - Vertical"
     },
     "9b09208f-df91-8d1b-9e49-9fd553ca02bf": {
       "media": [
@@ -61727,6 +61955,14 @@
         "contributors": {
           "source": "manual",
           "modifiedAt": "2026-12-08T18:47:32.8295859+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-20T10:51:02.1465063+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-20T10:51:02.1465063+00:00"
         }
       },
       "tags": [
@@ -61773,7 +62009,11 @@
           "name": "Eleni Skritzovali",
           "role": "Project Manager"
         }
-      ]
+      ],
+      "themes": [
+        "Industrial"
+      ],
+      "title": "Wind Tunnel - Vertical"
     },
     "9ff23d91-a723-8663-9d18-7a873f4a99e0": {
       "media": [
@@ -63810,9 +64050,8 @@
           "reference": "/galleries/hb-spybase/1440p/SpyBase_115a_WIP.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/hb-spybase/1440p/SpyBase_115a_WIP.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-20T10:51:02.1465063+00:00"
         },
         "width": {
           "source": "derived",
@@ -63844,6 +64083,14 @@
         "contributors": {
           "source": "manual",
           "modifiedAt": "2026-12-08T18:47:32.8295859+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-20T10:51:02.1465063+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-20T10:51:02.1465063+00:00"
         }
       },
       "tags": [
@@ -63852,7 +64099,8 @@
         "Low Lighting"
       ],
       "themes": [
-        "Industrial"
+        "Industrial",
+        "Brutalist"
       ],
       "width": 3840,
       "height": 2160,
@@ -63892,7 +64140,9 @@
           "name": "Eleni Skritzovali",
           "role": "Project Manager"
         }
-      ]
+      ],
+      "artStyle": "Realistic",
+      "title": "SpyBase"
     },
     "a81fd1c1-bc91-84aa-a0cc-35e877f4d9e8": {
       "media": [
@@ -64580,9 +64830,8 @@
           "reference": "/galleries/hb-spybase/1440p/SpyBase_112a_WIP.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/hb-spybase/1440p/SpyBase_112a_WIP.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-20T10:51:02.1465063+00:00"
         },
         "width": {
           "source": "derived",
@@ -64614,6 +64863,14 @@
         "contributors": {
           "source": "manual",
           "modifiedAt": "2026-12-08T18:47:32.8295859+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-20T10:51:02.1465063+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-20T10:51:02.1465063+00:00"
         }
       },
       "tags": [
@@ -64622,7 +64879,8 @@
         "Low Lighting"
       ],
       "themes": [
-        "Industrial"
+        "Industrial",
+        "Brutalist"
       ],
       "width": 3840,
       "height": 2160,
@@ -64662,7 +64920,9 @@
           "name": "Eleni Skritzovali",
           "role": "Project Manager"
         }
-      ]
+      ],
+      "artStyle": "Realistic",
+      "title": "SpyBase"
     },
     "a96d4525-5b69-8f81-8bf5-d8ac5d11ba98": {
       "media": [
@@ -65867,6 +66127,18 @@
         "contributors": {
           "source": "manual",
           "modifiedAt": "2026-12-08T18:47:32.8295859+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-20T10:51:02.1465063+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-20T10:51:02.1465063+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-20T10:51:02.1465063+00:00"
         }
       },
       "tags": [
@@ -65912,7 +66184,12 @@
           "name": "Eleni Skritzovali",
           "role": "Project Manager"
         }
-      ]
+      ],
+      "artStyle": "Realistic",
+      "themes": [
+        "Industrial"
+      ],
+      "title": "Wind Tunnel - Horizontal - Wireframe"
     },
     "ae450bce-3df4-85cd-ab9a-298d460b2bb0": {
       "media": [
@@ -69433,6 +69710,14 @@
         "contributors": {
           "source": "manual",
           "modifiedAt": "2026-12-08T18:47:32.8295859+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-20T10:51:02.1465063+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-20T10:51:02.1465063+00:00"
         }
       },
       "tags": [
@@ -69479,7 +69764,11 @@
           "name": "Eleni Skritzovali",
           "role": "Project Manager"
         }
-      ]
+      ],
+      "themes": [
+        "Industrial"
+      ],
+      "title": "Wind Tunnel - Horizontal"
     },
     "b5a3ad4b-b7fc-849e-aa8f-1fefd7b149f6": {
       "media": [
@@ -77552,6 +77841,14 @@
         "contributors": {
           "source": "manual",
           "modifiedAt": "2026-12-08T18:47:32.8295859+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-20T10:51:02.1465063+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-20T10:51:02.1465063+00:00"
         }
       },
       "tags": [
@@ -77598,7 +77895,11 @@
           "name": "Eleni Skritzovali",
           "role": "Project Manager"
         }
-      ]
+      ],
+      "themes": [
+        "Industrial"
+      ],
+      "title": "Wind Tunnel - Horizontal"
     },
     "cc320272-ee3e-803f-bc52-922838d40c95": {
       "media": [
@@ -91657,6 +91958,18 @@
         "contributors": {
           "source": "manual",
           "modifiedAt": "2026-12-08T18:47:32.8295859+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-20T10:51:02.1465063+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-20T10:51:02.1465063+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-20T10:51:02.1465063+00:00"
         }
       },
       "tags": [
@@ -91702,7 +92015,12 @@
           "name": "Eleni Skritzovali",
           "role": "Project Manager"
         }
-      ]
+      ],
+      "artStyle": "Realistic",
+      "themes": [
+        "Industrial"
+      ],
+      "title": "Wind Tunnel - Horizontal - Wireframe"
     },
     "f47895b4-8d53-847b-956e-931fcce59c47": {
       "media": [
@@ -92704,9 +93022,8 @@
           "reference": "/galleries/hb-spybase/1440p/SpyBase_101a_WIP.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/hb-spybase/1440p/SpyBase_101a_WIP.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-20T10:51:02.1465063+00:00"
         },
         "width": {
           "source": "derived",
@@ -92738,6 +93055,14 @@
         "contributors": {
           "source": "manual",
           "modifiedAt": "2026-12-08T18:47:32.8295859+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-20T10:51:02.1465063+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-20T10:51:02.1465063+00:00"
         }
       },
       "tags": [
@@ -92746,7 +93071,8 @@
         "Low Lighting"
       ],
       "themes": [
-        "Industrial"
+        "Industrial",
+        "Brutalist"
       ],
       "width": 3840,
       "height": 2160,
@@ -92786,7 +93112,9 @@
           "name": "Eleni Skritzovali",
           "role": "Project Manager"
         }
-      ]
+      ],
+      "artStyle": "Realistic",
+      "title": "SpyBase"
     },
     "f8155333-a68e-8a25-acfb-5b2ba4741428": {
       "media": [
@@ -94888,9 +95216,8 @@
           "reference": "/galleries/hb-spybase/1440p/SpyBase_100a_WIP.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/hb-spybase/1440p/SpyBase_100a_WIP.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-20T10:51:02.1465063+00:00"
         },
         "width": {
           "source": "derived",
@@ -94922,6 +95249,14 @@
         "contributors": {
           "source": "manual",
           "modifiedAt": "2026-12-08T18:47:32.8295859+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-20T10:51:02.1465063+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-20T10:51:02.1465063+00:00"
         }
       },
       "tags": [
@@ -94930,7 +95265,8 @@
         "Low Lighting"
       ],
       "themes": [
-        "Industrial"
+        "Industrial",
+        "Brutalist"
       ],
       "width": 3840,
       "height": 2160,
@@ -94970,7 +95306,9 @@
           "name": "Eleni Skritzovali",
           "role": "Project Manager"
         }
-      ]
+      ],
+      "artStyle": "Realistic",
+      "title": "SpyBase"
     },
     "fd2d0b8d-ec46-889f-8803-4caac1ed2e2c": {
       "media": [
