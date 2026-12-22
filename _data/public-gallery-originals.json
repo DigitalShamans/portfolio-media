@@ -2905,6 +2905,22 @@
       }
     },
     "high-poly-models": {
+      "Chinook_10_4K.jpg": {
+        "blob": "bf53b7fe60844d80bda8d7a7b71cc9ac6ea700ec",
+        "size": 373102
+      },
+      "Chinook_11_4K.jpg": {
+        "blob": "6aae7fe045b5697de07c0af3bf4f4c2d7e6807f4",
+        "size": 497338
+      },
+      "Chinook_12_4K.jpg": {
+        "blob": "0df9f1189b00159b745ddc091fd36508d87c7fa8",
+        "size": 537035
+      },
+      "Chinook_13_4K.jpg": {
+        "blob": "a1b3aca45c50f3227c2284b5e21e9438eaf88ff9",
+        "size": 407621
+      },
       "the-digital-shaman-009-64719152.jpg": {
         "blob": "c92cf7580e5d14a7920b6f803f5611493802a32c",
         "size": 299146
@@ -4326,6 +4342,18 @@
       "digital-shamans-sketchfab-cessna340-landed-01.jpg": {
         "blob": "230779201d44d362374a09fd4ae9200bfdd57c09",
         "size": 243430
+      },
+      "vehicles_cargo_wagon_01.jpg": {
+        "blob": "7ab14c418d23ed2892ec8dd9d9238b0688dc1bf2",
+        "size": 702867
+      },
+      "vehicles_cargo_wagon_02.jpg": {
+        "blob": "a5185e73a8b16c5f4c135941ca25188ef2534491",
+        "size": 560213
+      },
+      "vehicles_cargo_wagon_03.jpg": {
+        "blob": "6ceb56ba95db257d3799d64458b8b3025ff8dde6",
+        "size": 756910
       }
     }
   }

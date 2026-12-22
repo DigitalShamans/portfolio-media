@@ -1,5 +1,5 @@
 {
-  "media_revision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+  "media_revision": "267bde66ddd8b9d7f03bac4ab2dfccc81fb2749c",
   "releases": {
     "battlezone-vr": {
       "digital-shamans-artur-perzyna-battlezone-cg3d-1.jpg": "09af76bd2812302ae196797e77f74ac1e66356d8",
@@ -727,6 +727,10 @@
       "UI_HEX_A_1-8.jpg": "09af76bd2812302ae196797e77f74ac1e66356d8"
     },
     "high-poly-models": {
+      "Chinook_10_4K.jpg": "267bde66ddd8b9d7f03bac4ab2dfccc81fb2749c",
+      "Chinook_11_4K.jpg": "267bde66ddd8b9d7f03bac4ab2dfccc81fb2749c",
+      "Chinook_12_4K.jpg": "267bde66ddd8b9d7f03bac4ab2dfccc81fb2749c",
+      "Chinook_13_4K.jpg": "267bde66ddd8b9d7f03bac4ab2dfccc81fb2749c",
       "the-digital-shaman-009-64719152.jpg": "09af76bd2812302ae196797e77f74ac1e66356d8",
       "the-digital-shaman-009.jpg": "09af76bd2812302ae196797e77f74ac1e66356d8",
       "the-digital-shaman-22-set-noui.jpg": "09af76bd2812302ae196797e77f74ac1e66356d8",
@@ -1098,7 +1102,10 @@
       "digital-shamans-chinook-vfx-07-impr04.jpg": "09af76bd2812302ae196797e77f74ac1e66356d8",
       "digital-shamans-sketchfab-cessna340-01.jpg": "09af76bd2812302ae196797e77f74ac1e66356d8",
       "digital-shamans-sketchfab-cessna340-02c.jpg": "09af76bd2812302ae196797e77f74ac1e66356d8",
-      "digital-shamans-sketchfab-cessna340-landed-01.jpg": "09af76bd2812302ae196797e77f74ac1e66356d8"
+      "digital-shamans-sketchfab-cessna340-landed-01.jpg": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "vehicles_cargo_wagon_01.jpg": "267bde66ddd8b9d7f03bac4ab2dfccc81fb2749c",
+      "vehicles_cargo_wagon_02.jpg": "267bde66ddd8b9d7f03bac4ab2dfccc81fb2749c",
+      "vehicles_cargo_wagon_03.jpg": "267bde66ddd8b9d7f03bac4ab2dfccc81fb2749c"
     }
   }
 }
