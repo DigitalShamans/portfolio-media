@@ -60,7 +60,7 @@ The full eye marks Title and Captions as website presentation fields. The half e
 
 Metadata Sources, Publication History and Online Change History follow the artwork fields. Local artwork details include Local Change History, Publication Permission, Notes, Spaces, Sets and Relationships. Files and URLs appear below them. The workstation catalogue also stores editable values for artwork indexed outside the portfolio repositories.
 
-`width` and `height` hold image dimensions. `media` holds `{ "role": "original" | "preview", "url": "…" }` references to approved public image versions. Technical `platformEvidence` retains documented release and work roles for specific EVE queries. Readers also accept older artwork `workPlatforms`.
+Image dimensions, aspect ratio, encoded bit depth, file type and color information are read-only file specifications. The website inspector measures them from the exact selected image bytes, independently of the artwork UUID and authored metadata. If the file cannot be inspected, the specification is unavailable. The legacy catalogue `width` and `height` are derived compatibility values refreshed from verified original JPGs during publication. They must never be manually authored or override measured image specifications. `media` holds `{ "role": "original" | "preview", "url": "…" }` references to approved public image versions. `platformEvidence` retains documented release and work roles for specific EVE queries. Readers also accept older artwork `workPlatforms`.
 
 Archive paths and protected-only identities belong behind their existing access controls. Existing artwork-specific text for a particular portfolio voice can remain in its authored commentary. A gallery has separate metadata and context that can support a gallery search result.
 
@@ -103,6 +103,6 @@ Search requires the meaningful conditions to be supported by the same artwork or
 
 Hold **Ctrl + Shift** and hover over an artwork to open its catalogue record. While holding the keys, left-click the artwork or choose **Keep open** to pin the card. The inspector follows the visible comparison image and works in fullscreen. **Close** dismisses the card.
 
-The inspector displays Title, Project, Engine, Genre, Platforms, Art style, Description, Caption, Themes, Tags, Responsibilities, Contributors and Project links, followed by Width, Height and Image Versions. Image file and Artwork ID appear separately. Empty artwork fields show **Not set**. Expand **Image Versions** for artwork URLs and **Technical metadata** for sources, proposed changes and available platform evidence.
+The inspector displays **Image specifications** for the currently displayed file and, when available, the original file. Each shows its actual file type, stored pixel resolution, aspect ratio, bit depth, color space and ICC profile. The artwork fields below include Title, Project, Engine, Genre, Platforms, Art style, Description, Caption, Themes, Tags, Responsibilities, Contributors and Project links. Image file and Artwork ID appear separately. Empty authored fields show **Not set**. Expand **Image Versions** for artwork URLs and **Catalogue provenance** for sources, proposed changes and available platform evidence.
 
 The [public metadata migration command](scripts/metadata/README.md) previews additions and reviewed enrichment before applying them to a checkout.

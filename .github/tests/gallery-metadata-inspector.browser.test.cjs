@@ -5,6 +5,7 @@ const { readFileSync } = require('node:fs');
 const { resolve } = require('node:path');
 const { after, before, test } = require('node:test');
 const { chromium } = require('playwright');
+const images = require('./fixtures/gallery-image-specifications.cjs');
 
 const root = resolve(__dirname, '../..');
 const read = path => readFileSync(resolve(root, path), 'utf8');
@@ -15,6 +16,7 @@ const protectedPath = '/galleries/locked-fixture/';
 const protectedCataloguePath = '/media/artworks.json';
 const metadataScript = '/assets/portfolio-metadata.js';
 const inspectorPath = '/assets/gallery-metadata-inspector.js';
+const specificationsPath = '/assets/gallery-image-specifications.js';
 const stylesheetPath = '/assets/gallery-metadata-inspector.css';
 const galleryStylesheet = '/galleries/gallery.css';
 const cataloguePath = '/artworks.json';
@@ -23,7 +25,7 @@ const comparisonId = 'baf32eab-f45f-4052-9192-511c31896099';
 const previewUrl = 'https://assets.example.test/gallery/originals/preview-with-a-long-filename-used-by-the-artwork-metadata-card.webp?variant=01&revision=abc123#image';
 const artworkFieldLabels = [
   'Title', 'Project', 'Engine', 'Genre', 'Platforms', 'Art style',
-  'Description', 'Caption', 'Themes', 'Tags', 'Responsibilities', 'Contributors', 'Project links', 'Width', 'Height', 'Image Versions',
+  'Description', 'Caption', 'Themes', 'Tags', 'Responsibilities', 'Contributors', 'Project links', 'Image Versions',
 ];
 const emptyArtworkFields = Object.fromEntries(artworkFieldLabels.map(label => [label, 'Not set']));
 const catalogue = {
@@ -43,8 +45,11 @@ const catalogue = {
       description: '<b>Read as text</b>',
       caption: 'An annotated colour study.',
       notes: 'Retired note text.',
-      width: 96,
-      height: 64,
+      width: 9999,
+      height: 8888,
+      bitDepth: 32,
+      colorSpace: 'Incorrect catalogue color',
+      fileType: 'Incorrect catalogue type',
       artStyle: 'Painterly',
       themes: ['Winter', 'Coastal settlement'],
       tags: ['Snow', 'Cabin'],
@@ -89,6 +94,14 @@ ${locked ? `<div id="gallery-access"><button id="unlock">Unlock fixture</button>
   document.querySelector('#unlock').addEventListener('click', () => {
     window.galleryAccess = {
       isActive: () => true,
+      resolution: '1440p',
+      image: async (name, priority, size) => {
+        const response = await fetch('/media/' + encodeURIComponent(name), {
+          headers: { Authorization: 'Bearer fixture-gallery-session' }, cache: 'no-store',
+        });
+        if (!response.ok || size !== '4k') throw Error('Fixture original unavailable');
+        return URL.createObjectURL(await response.blob());
+      },
       artworkCatalogue: () => fetch('${protectedCataloguePath}', {
         headers: { Authorization: 'Bearer fixture-gallery-session' }, cache: 'no-store',
       }),
@@ -114,6 +127,11 @@ ${locked ? `<div id="gallery-access"><button id="unlock">Unlock fixture</button>
 <script>
   const comparison = document.querySelector('#comparison');
   const unlisted = document.querySelector('#unlisted');
+  document.body.dataset.galleryAssetVersions = JSON.stringify({ images: {
+    'main.jpg': { original: '/main-original.jpg?v=' + 'a'.repeat(40) },
+    'detail.jpg': { original: '/detail-original.jpg?v=' + 'b'.repeat(40) },
+    'unlisted.jpg': { original: '/missing-original.jpg' },
+  } });
   const entries = [{ artworkIds: ${JSON.stringify([primaryId, comparisonId])} }, {}];
   const items = [comparison, unlisted].map((link, index) => ({
     link,
@@ -166,14 +184,19 @@ async function openGallery(t, path = galleryPath) {
       assert.equal(route.request().headers().authorization, 'Bearer fixture-gallery-session');
       return route.fulfill({ json: catalogue });
     }
-    if (pathname === inspectorPath) return route.fulfill({ contentType: 'text/javascript', body: read(pathname.slice(1)) });
+    if (pathname === '/media/main.jpg' || pathname === '/media/detail.jpg') {
+      assert.equal(route.request().headers().authorization, 'Bearer fixture-gallery-session');
+      return route.fulfill({ contentType: 'image/jpeg', body: images.original });
+    }
+    if (pathname === inspectorPath || pathname === specificationsPath) return route.fulfill({ contentType: 'text/javascript', body: read(pathname.slice(1)) });
     if (pathname === stylesheetPath || pathname === galleryStylesheet) {
       return route.fulfill({ contentType: 'text/css', body: read(pathname.slice(1)) });
     }
     if (pathname === cataloguePath) return route.fulfill({ json: catalogue });
-    if (pathname.endsWith('.svg')) return route.fulfill({ contentType: 'image/svg+xml', body:
-      '<svg xmlns="http://www.w3.org/2000/svg" width="96" height="64"><path fill="navy" d="M0 0h96v64H0z"/></svg>',
-    });
+    if (pathname.endsWith('.svg')) return route.fulfill({ contentType: 'image/webp', body: images.preview });
+    if (pathname === '/main-original.jpg' || pathname === '/detail-original.jpg') {
+      return route.fulfill({ contentType: 'image/jpeg', body: images.original });
+    }
     return route.fulfill({ status: 404 });
   });
   await page.goto(`${origin}${path}`);
@@ -212,12 +235,10 @@ async function assertRecord(panel, id, filename) {
     assert.equal(metadata.Tags, 'Snow, Cabin');
     assert.equal(metadata.Responsibilities, 'Concept art, Colour studies');
     assert.match(metadata.Contributors, /Mara Voss.+Concept artist.+Quinn Shore/s);
-    assert.equal(metadata.Width, '96 px');
-    assert.equal(metadata.Height, '64 px');
     assert.equal(metadata['Project links'], '1 link');
     assert.equal(metadata['Image Versions'], 'Preview, Original');
   } else {
-    assert.deepEqual(metadata, { ...emptyArtworkFields, Title: expected.title, Width: '96 px', Tags: 'Landscape' });
+    assert.deepEqual(metadata, { ...emptyArtworkFields, Title: expected.title, Tags: 'Landscape' });
   }
 
   assert.equal(await panel.locator('pre').count(), 0, 'there is no raw JSON view');
@@ -239,6 +260,9 @@ test('the locked inspector requests metadata after unlock and follows the curren
   await page.keyboard.down('Control');
   await page.keyboard.down('Shift');
   await assertRecord(panel, comparisonId, 'detail.jpg');
+  await panel.locator('[data-inspector-file-specifications]').getByText('128 × 72 px', { exact: true }).waitFor();
+  assert.ok(requests.includes('/media/detail.jpg'));
+  assert.ok(!requests.includes('/detail-original.jpg'));
   await image.evaluate(link => {
     link.dataset.fixtureVariant = '0';
     link.dispatchEvent(new Event('gallery-artworkchange', { bubbles: true }));
@@ -268,10 +292,42 @@ test('ordinary gallery hover and single modifiers leave the inspector unloaded',
   await image.click();
   await image.click({ modifiers: ['Control'] });
   await image.click({ modifiers: ['Shift'] });
-  assert.ok(!requests.some(path => [inspectorPath, stylesheetPath, cataloguePath].includes(path)),
+  assert.ok(!requests.some(path => [inspectorPath, specificationsPath, stylesheetPath, cataloguePath].includes(path)),
     'ordinary and single-modifier input leave the inspector resources unloaded');
   assert.equal(await page.evaluate(() => window.fixtureGalleryClicks), 3);
   await panel.waitFor({ state: 'hidden' });
+  assert.deepEqual(errors, []);
+});
+
+test('technical facts describe the actual preview and original even when the catalogue is wrong', async t => {
+  const { page, panel, requests, errors } = await openGallery(t);
+  await page.locator('#comparison img').hover();
+  await page.keyboard.down('Control');
+  await page.keyboard.down('Shift');
+  await assertRecord(panel, comparisonId, 'detail.jpg');
+  const specs = panel.locator('[data-inspector-file-specifications]');
+  const shown = specs.locator('section').filter({ has: page.getByRole('heading', { name: 'Displayed image' }) });
+  const original = specs.locator('section').filter({ has: page.getByRole('heading', { name: 'Original file' }) });
+  await shown.getByText('96 × 64 px', { exact: true }).waitFor();
+  await original.getByText('128 × 72 px', { exact: true }).waitFor();
+  const fields = async section => Object.fromEntries(await section.locator('dt').evaluateAll(terms =>
+    terms.map(term => [term.textContent, term.nextElementSibling.textContent])));
+  assert.deepEqual(await fields(shown), {
+    'File type': 'WebP', Resolution: '96 × 64 px', 'Aspect ratio': '3:2',
+    'Bit depth': '8 bits per sample', 'Color space': 'sRGB built-in', 'ICC profile': 'sRGB built-in',
+  });
+  assert.equal((await fields(original)).Resolution, '128 × 72 px');
+  assert.equal((await fields(original))['File type'], 'JPEG');
+  assert.equal((await fields(original))['Aspect ratio'], '16:9');
+  assert.doesNotMatch(await panel.innerText(), /9999|8888|Incorrect catalogue/);
+  assert.ok(requests.includes('/detail-original.jpg'));
+  assert.ok(!requests.includes('/main-original.jpg'));
+  await page.locator('#unlisted img').hover();
+  await specs.getByText('Image specifications unavailable.', { exact: true }).waitFor();
+  await specs.getByText('96 × 64 px', { exact: true }).waitFor();
+  assert.doesNotMatch(await specs.innerText(), /128 × 72/);
+  await page.keyboard.up('Shift');
+  await page.keyboard.up('Control');
   assert.deepEqual(errors, []);
 });
 
@@ -380,7 +436,7 @@ test('technical groups can be expanded while Ctrl and Shift are held', async t =
   }
   const technical = panel.locator('[data-inspector-technical]');
   assert.equal(await technical.getAttribute('open'), null);
-  await technical.getByText('Technical metadata', { exact: true }).click();
+  await technical.getByText('Catalogue provenance', { exact: true }).click();
   const bookkeeping = technical.locator('[data-inspector-bookkeeping]');
   const groups = await bookkeeping.locator(':scope > dt').allTextContents();
   assert.deepEqual(groups, ['Metadata sources', 'Proposed changes', 'Platform evidence']);

@@ -16,11 +16,11 @@
     function loadInspector() {
       const revision = "{{ site.data.portfolio_metadata_versions.artworks }}";
       const catalogueUrl = access ? undefined : "{{ '/artworks.json' | relative_url }}" + (revision ? `?v=${revision}` : '');
-      loading ??= import("{{ '/assets/gallery-metadata-inspector.js?v=10' | relative_url }}")
+      loading ??= import("{{ '/assets/gallery-metadata-inspector.js?v=11' | relative_url }}")
         .then(({ enableGalleryMetadataInspector }) => {
           inspector = enableGalleryMetadataInspector({
             catalogueUrl, access,
-            stylesheetUrl: "{{ '/assets/gallery-metadata-inspector.css?v=5' | relative_url }}",
+            stylesheetUrl: "{{ '/assets/gallery-metadata-inspector.css?v=6' | relative_url }}",
             onClose() {
               closedForGesture = held;
               cancelHide();
@@ -101,6 +101,9 @@
     document.addEventListener('pointerout', event => { if (!event.relatedTarget) release(); });
     window.addEventListener('blur', release);
     document.addEventListener('gallery-artworkchange', () => { if (held) refresh(true); });
+    document.addEventListener('load', event => {
+      if (held && event.target instanceof HTMLImageElement && event.target.closest('.gallery .shot, #viewer')) refresh();
+    }, true);
     viewer?.addEventListener('gallery-imagechange', event => {
       fullscreenImage = event.detail;
       if (viewer.open) inspector?.followViewer(true);

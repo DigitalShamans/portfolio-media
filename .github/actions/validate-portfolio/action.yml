@@ -57,4 +57,5 @@ runs:
         export CHROMIUM_PATH="$(command -v google-chrome)"
         test -x "$CHROMIUM_PATH"
         npm install --prefix "$RUNNER_TEMP/gallery-playwright" --no-audit --no-fund --save-exact playwright@1.56.1
+        NODE_PATH="$RUNNER_TEMP/gallery-playwright/node_modules" node --test .github/tests/gallery-metadata-inspector.browser.test.cjs
         NODE_PATH="$RUNNER_TEMP/gallery-playwright/node_modules" node .github/scripts/attest-gallery-renderer.cjs _site
