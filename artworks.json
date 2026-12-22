@@ -297,11 +297,11 @@
         },
         "width": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-22T19:43:16Z"
         },
         "height": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-22T19:43:16Z"
         },
         "project": {
           "source": "record",
@@ -333,8 +333,8 @@
       "themes": [
         "Architecture"
       ],
-      "width": 2560,
-      "height": 1440,
+      "width": 3840,
+      "height": 2160,
       "project": "Couch Heroes",
       "platformEvidence": {
         "roles": {}
@@ -760,11 +760,11 @@
         },
         "width": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-22T19:43:16Z"
         },
         "height": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-22T19:43:16Z"
         },
         "project": {
           "source": "record",
@@ -792,8 +792,8 @@
         "Interior",
         "Characters"
       ],
-      "width": 2560,
-      "height": 1440,
+      "width": 3840,
+      "height": 2160,
       "project": "Couch Heroes",
       "platformEvidence": {
         "roles": {}
@@ -8314,11 +8314,11 @@
         },
         "width": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-22T19:43:16Z"
         },
         "height": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-22T19:43:16Z"
         },
         "engine": {
           "source": "record",
@@ -8352,8 +8352,8 @@
         "Environment Prop",
         "Asset Presentation"
       ],
-      "width": 2560,
-      "height": 1440,
+      "width": 3840,
+      "height": 2160,
       "engine": "Asura",
       "platforms": [
         "PC",
@@ -11430,11 +11430,11 @@
         },
         "width": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-22T19:43:16Z"
         },
         "height": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-22T19:43:16Z"
         },
         "description": {
           "source": "manual",
@@ -11465,8 +11465,8 @@
         "Sports Facility",
         "Aerial View"
       ],
-      "width": 2000,
-      "height": 1500,
+      "width": 7680,
+      "height": 5760,
       "description": "An aerial site study lays out a football pitch, two blue basketball courts and rows of smaller fenced courts beside parking.",
       "platformEvidence": {
         "roles": {}
@@ -13275,11 +13275,11 @@
         },
         "width": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-22T19:43:16Z"
         },
         "height": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-22T19:43:16Z"
         },
         "description": {
           "source": "manual",
@@ -13311,8 +13311,8 @@
         "Parking",
         "Aerial View"
       ],
-      "width": 2000,
-      "height": 1500,
+      "width": 7680,
+      "height": 5760,
       "description": "A sprawling retail box and its broad car park are shown from above, with colored bays picked out in the exterior view.",
       "platformEvidence": {
         "roles": {}
@@ -13828,11 +13828,11 @@
         },
         "width": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-22T19:43:16Z"
         },
         "height": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-22T19:43:16Z"
         },
         "description": {
           "source": "manual",
@@ -13864,8 +13864,8 @@
         "Parking",
         "Aerial View"
       ],
-      "width": 2000,
-      "height": 1500,
+      "width": 7680,
+      "height": 5760,
       "description": "A pale-roofed commercial building faces several long rows of parking edged with trees.",
       "platformEvidence": {
         "roles": {}
@@ -16058,11 +16058,11 @@
         },
         "width": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-22T19:43:16Z"
         },
         "height": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-22T19:43:16Z"
         },
         "engine": {
           "source": "record",
@@ -16096,8 +16096,8 @@
         "Environment Prop",
         "Asset Presentation"
       ],
-      "width": 2560,
-      "height": 1440,
+      "width": 3840,
+      "height": 2160,
       "engine": "Asura",
       "platforms": [
         "PC",
@@ -16413,11 +16413,11 @@
         },
         "width": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-22T19:43:16Z"
         },
         "height": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-22T19:43:16Z"
         },
         "description": {
           "source": "manual",
@@ -16449,8 +16449,8 @@
         "Parking",
         "Aerial View"
       ],
-      "width": 2000,
-      "height": 1500,
+      "width": 7680,
+      "height": 5760,
       "description": "A service station with a striped canopy and red supports stands in a wooded lot beside parked trailers.",
       "platformEvidence": {
         "roles": {}
@@ -17502,11 +17502,11 @@
         },
         "width": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-22T19:43:16Z"
         },
         "height": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-22T19:43:16Z"
         },
         "engine": {
           "source": "record",
@@ -17544,8 +17544,8 @@
         "Environment Prop",
         "Terrain"
       ],
-      "width": 2560,
-      "height": 1440,
+      "width": 3840,
+      "height": 2160,
       "engine": "Unity",
       "platforms": [
         "PC"
@@ -17810,11 +17810,11 @@
         },
         "width": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-22T19:43:16Z"
         },
         "height": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-22T19:43:16Z"
         },
         "description": {
           "source": "manual",
@@ -17846,8 +17846,8 @@
         "Parking",
         "Aerial View"
       ],
-      "width": 2000,
-      "height": 1500,
+      "width": 7680,
+      "height": 5760,
       "description": "A drive-through restaurant occupies a curved corner lot, with the tall golden-arches signs shown in the ground-level views.",
       "platformEvidence": {
         "roles": {}
@@ -24457,11 +24457,11 @@
         },
         "width": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-22T19:43:16Z"
         },
         "height": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-22T19:43:16Z"
         },
         "description": {
           "source": "manual",
@@ -24493,8 +24493,8 @@
         "Aerial View",
         "Site Plan"
       ],
-      "width": 2000,
-      "height": 1500,
+      "width": 7680,
+      "height": 5760,
       "description": "A brick apartment block wraps around a paved courtyard, with close views showing its dormer windows and entrances.",
       "platformEvidence": {
         "roles": {}
@@ -25017,11 +25017,11 @@
         },
         "width": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-22T19:43:16Z"
         },
         "height": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-22T19:43:16Z"
         },
         "project": {
           "source": "record",
@@ -25050,8 +25050,8 @@
         "Blue Lighting",
         "Vegetation"
       ],
-      "width": 2560,
-      "height": 1440,
+      "width": 3840,
+      "height": 2160,
       "project": "Couch Heroes",
       "platformEvidence": {
         "roles": {}
@@ -27126,11 +27126,11 @@
         },
         "width": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-22T19:43:16Z"
         },
         "height": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-22T19:43:16Z"
         },
         "engine": {
           "source": "record",
@@ -27164,8 +27164,8 @@
         "Environment Prop",
         "Asset Presentation"
       ],
-      "width": 2560,
-      "height": 1440,
+      "width": 3840,
+      "height": 2160,
       "engine": "Asura",
       "platforms": [
         "PC",
@@ -29392,11 +29392,11 @@
         },
         "width": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-22T19:43:16Z"
         },
         "height": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-22T19:43:16Z"
         },
         "description": {
           "source": "manual",
@@ -29428,8 +29428,8 @@
         "Terrain",
         "Aerial View"
       ],
-      "width": 2000,
-      "height": 1500,
+      "width": 7680,
+      "height": 5760,
       "description": "Tall white wind turbines stand across yellow and green field parcels, with a low-angle inset at the bottom.",
       "platformEvidence": {
         "roles": {}
@@ -33050,11 +33050,11 @@
         },
         "width": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-22T19:43:16Z"
         },
         "height": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-22T19:43:16Z"
         },
         "engine": {
           "source": "record",
@@ -33095,8 +33095,8 @@
         "Rifle",
         "Prop Model"
       ],
-      "width": 2560,
-      "height": 1301,
+      "width": 3840,
+      "height": 2049,
       "engine": "Unreal Engine 4",
       "platforms": [
         "Oculus Quest VR"
@@ -38205,11 +38205,11 @@
         },
         "width": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-22T19:43:16Z"
         },
         "height": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-22T19:43:16Z"
         },
         "description": {
           "source": "manual",
@@ -38241,8 +38241,8 @@
         "Parking",
         "Aerial View"
       ],
-      "width": 2000,
-      "height": 1500,
+      "width": 7680,
+      "height": 5760,
       "description": "White stands enclose three sides of a football pitch, with a large parking apron beyond the open corner.",
       "platformEvidence": {
         "roles": {}
@@ -38281,11 +38281,11 @@
         },
         "width": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-22T19:43:16Z"
         },
         "height": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-22T19:43:16Z"
         },
         "description": {
           "source": "manual",
@@ -38317,8 +38317,8 @@
         "Parking",
         "Aerial View"
       ],
-      "width": 2000,
-      "height": 1500,
+      "width": 7680,
+      "height": 5760,
       "description": "A large blue-and-gray retail building stands beside a broad parking area with a loop road and landscaped edges.",
       "platformEvidence": {
         "roles": {}
@@ -39962,11 +39962,11 @@
         },
         "width": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-22T19:43:16Z"
         },
         "height": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-22T19:43:16Z"
         },
         "description": {
           "source": "manual",
@@ -39998,8 +39998,8 @@
         "Parking",
         "Aerial View"
       ],
-      "width": 2000,
-      "height": 1500,
+      "width": 7680,
+      "height": 5760,
       "description": "An aerial study shows a low retail building with terracotta entrance roofs in a tree-lined parking area.",
       "platformEvidence": {
         "roles": {}
@@ -42692,11 +42692,11 @@
         },
         "width": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-22T19:43:16Z"
         },
         "height": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-22T19:43:16Z"
         },
         "engine": {
           "source": "record",
@@ -42737,8 +42737,8 @@
         "Rifle",
         "Prop Model"
       ],
-      "width": 2560,
-      "height": 1366,
+      "width": 3840,
+      "height": 2049,
       "engine": "Unreal Engine 4",
       "platforms": [
         "Oculus Quest VR"
@@ -45305,11 +45305,11 @@
         },
         "width": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-22T19:43:16Z"
         },
         "height": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-22T19:43:16Z"
         },
         "description": {
           "source": "manual",
@@ -45343,8 +45343,8 @@
       "themes": [
         "Industrial"
       ],
-      "width": 2000,
-      "height": 1500,
+      "width": 7680,
+      "height": 5760,
       "description": "Two cylindrical tanks sit beside angular blue industrial buildings and a tall stack.",
       "platformEvidence": {
         "roles": {}
@@ -47202,11 +47202,11 @@
         },
         "width": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-22T19:43:16Z"
         },
         "height": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-22T19:43:16Z"
         },
         "engine": {
           "source": "record",
@@ -47243,8 +47243,8 @@
       "themes": [
         "Aviation"
       ],
-      "width": 2560,
-      "height": 1440,
+      "width": 3840,
+      "height": 2160,
       "engine": "Asura",
       "platforms": [
         "PC",
@@ -48136,11 +48136,11 @@
         },
         "width": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-22T19:43:16Z"
         },
         "height": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-22T19:43:16Z"
         },
         "engine": {
           "source": "record",
@@ -48181,8 +48181,8 @@
         "Rifle",
         "Prop Model"
       ],
-      "width": 2560,
-      "height": 1366,
+      "width": 3840,
+      "height": 2049,
       "engine": "Unreal Engine 4",
       "platforms": [
         "Oculus Quest VR"
@@ -52221,11 +52221,11 @@
         },
         "width": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-22T19:43:16Z"
         },
         "height": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-22T19:43:16Z"
         },
         "project": {
           "source": "record",
@@ -52253,8 +52253,8 @@
         "Interior",
         "Characters"
       ],
-      "width": 2560,
-      "height": 1440,
+      "width": 3840,
+      "height": 2160,
       "project": "Couch Heroes",
       "platformEvidence": {
         "roles": {}
@@ -53836,11 +53836,11 @@
         },
         "width": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-22T19:43:16Z"
         },
         "height": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-22T19:43:16Z"
         },
         "description": {
           "source": "manual",
@@ -53851,8 +53851,8 @@
         "Equipment",
         "Prop Model"
       ],
-      "width": 2560,
-      "height": 1440,
+      "width": 3840,
+      "height": 2160,
       "description": "Front and rear renders show a green, three-legged console with an angled screen, keypad and weathered metal casing."
     },
     "8d02831c-79e4-863e-8b4b-7631f8bf97d2": {
@@ -58121,11 +58121,11 @@
         },
         "width": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-22T19:43:16Z"
         },
         "height": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-22T19:43:16Z"
         },
         "description": {
           "source": "manual",
@@ -58137,8 +58137,8 @@
         "Prop Model",
         "Firearm"
       ],
-      "width": 1920,
-      "height": 1080,
+      "width": 3840,
+      "height": 2160,
       "description": "Texture maps, gray model views and white renders break down the same compact pistol design on a single board."
     },
     "97fba5aa-3fac-8e21-9d04-bbe7c2ee352b": {
@@ -62609,11 +62609,11 @@
         },
         "width": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-22T19:43:16Z"
         },
         "height": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-22T19:43:16Z"
         },
         "description": {
           "source": "manual",
@@ -62645,8 +62645,8 @@
         "Parking",
         "Aerial View"
       ],
-      "width": 2000,
-      "height": 1500,
+      "width": 7680,
+      "height": 5760,
       "description": "A green-edged fuel canopy shelters pumps on a large pale forecourt beside a long service building.",
       "platformEvidence": {
         "roles": {}
@@ -65092,11 +65092,11 @@
         },
         "width": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-22T19:43:16Z"
         },
         "height": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-22T19:43:16Z"
         },
         "description": {
           "source": "manual",
@@ -65107,8 +65107,8 @@
         "Section Divider",
         "Typography"
       ],
-      "width": 2560,
-      "height": 1366,
+      "width": 3840,
+      "height": 2049,
       "description": "A hand-lettered divider marks the transition to the gallery’s non-PBR work with a descending arrow."
     },
     "aaea30d8-f1e6-83fc-812b-fe33cb541628": {
@@ -65734,11 +65734,11 @@
         },
         "width": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-22T19:43:16Z"
         },
         "height": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-22T19:43:16Z"
         },
         "description": {
           "source": "manual",
@@ -65772,8 +65772,8 @@
       "themes": [
         "Industrial"
       ],
-      "width": 2000,
-      "height": 1500,
+      "width": 7680,
+      "height": 5760,
       "description": "Circular settling tanks and long treatment basins occupy an enclosed utility site with compact service buildings.",
       "platformEvidence": {
         "roles": {}
@@ -68055,11 +68055,11 @@
         },
         "width": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-22T19:43:16Z"
         },
         "height": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-22T19:43:16Z"
         },
         "description": {
           "source": "manual",
@@ -68091,8 +68091,8 @@
         "Aerial View",
         "Site Plan"
       ],
-      "width": 2000,
-      "height": 1500,
+      "width": 7680,
+      "height": 5760,
       "description": "Terracotta-roofed houses with fenced gardens and a swimming pool form a suburban block, with street-level details along the bottom.",
       "platformEvidence": {
         "roles": {}
@@ -79332,11 +79332,11 @@
         },
         "width": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-22T19:43:16Z"
         },
         "height": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-22T19:43:16Z"
         },
         "engine": {
           "source": "record",
@@ -79373,8 +79373,8 @@
       "themes": [
         "Aviation"
       ],
-      "width": 2560,
-      "height": 1440,
+      "width": 3840,
+      "height": 2160,
       "engine": "Asura",
       "platforms": [
         "PC",
@@ -79423,11 +79423,11 @@
         },
         "width": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-22T19:43:16Z"
         },
         "height": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-22T19:43:16Z"
         },
         "description": {
           "source": "manual",
@@ -79459,8 +79459,8 @@
         "Aerial View",
         "Site Plan"
       ],
-      "width": 2000,
-      "height": 1500,
+      "width": 7680,
+      "height": 5760,
       "description": "Detached houses with dark pitched roofs sit on deep lawns, shown from above and in close views of the front gardens.",
       "platformEvidence": {
         "roles": {}
@@ -80506,11 +80506,11 @@
         },
         "width": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-22T19:43:16Z"
         },
         "height": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-22T19:43:16Z"
         },
         "description": {
           "source": "manual",
@@ -80542,8 +80542,8 @@
         "Terrain",
         "Aerial View"
       ],
-      "width": 2000,
-      "height": 1500,
+      "width": 7680,
+      "height": 5760,
       "description": "A patchwork of tilled fields and green plots is divided by hedgerows and dirt tracks.",
       "platformEvidence": {
         "roles": {}
@@ -81566,11 +81566,11 @@
         },
         "width": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-22T19:43:16Z"
         },
         "height": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-22T19:43:16Z"
         },
         "description": {
           "source": "manual",
@@ -81602,8 +81602,8 @@
         "Parking",
         "Aerial View"
       ],
-      "width": 2000,
-      "height": 1500,
+      "width": 7680,
+      "height": 5760,
       "description": "A long, dark-roofed supermarket anchors the site, with forecourt and storefront close-ups arranged around the plan.",
       "platformEvidence": {
         "roles": {}
@@ -82567,11 +82567,11 @@
         },
         "width": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-22T19:43:16Z"
         },
         "height": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-22T19:43:16Z"
         },
         "engine": {
           "source": "record",
@@ -82609,8 +82609,8 @@
         "Environment Prop",
         "Terrain"
       ],
-      "width": 2560,
-      "height": 1440,
+      "width": 3840,
+      "height": 2160,
       "engine": "Unity",
       "platforms": [
         "PC"
@@ -83201,11 +83201,11 @@
         },
         "width": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-22T19:43:16Z"
         },
         "height": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-22T19:43:16Z"
         },
         "engine": {
           "source": "record",
@@ -83239,8 +83239,8 @@
         "Environment Prop",
         "Asset Presentation"
       ],
-      "width": 2560,
-      "height": 1440,
+      "width": 3840,
+      "height": 2160,
       "engine": "Asura",
       "platforms": [
         "PC",
@@ -84341,11 +84341,11 @@
         },
         "width": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-22T19:43:16Z"
         },
         "height": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-22T19:43:16Z"
         },
         "description": {
           "source": "manual",
@@ -84377,8 +84377,8 @@
         "Parking",
         "Aerial View"
       ],
-      "width": 2000,
-      "height": 1500,
+      "width": 7680,
+      "height": 5760,
       "description": "A roadside filling station groups a pale rectangular canopy, two low buildings and a tall blue-and-yellow sign.",
       "platformEvidence": {
         "roles": {}
@@ -87287,11 +87287,11 @@
         },
         "width": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-22T19:43:16Z"
         },
         "height": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-22T19:43:16Z"
         },
         "description": {
           "source": "manual",
@@ -87302,8 +87302,8 @@
         "Rifle",
         "Prop Model"
       ],
-      "width": 2560,
-      "height": 1366,
+      "width": 3840,
+      "height": 2049,
       "description": "The textured rifle render isolates its dark receiver, triangular stock and worn wooden furniture against black."
     },
     "e45b5187-0e65-8143-bedb-0a62714c3005": {
@@ -90492,11 +90492,11 @@
         },
         "width": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-22T19:43:16Z"
         },
         "height": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-22T19:43:16Z"
         },
         "description": {
           "source": "manual",
@@ -90508,8 +90508,8 @@
         "Prop Model",
         "Firearm"
       ],
-      "width": 1920,
-      "height": 1080,
+      "width": 3840,
+      "height": 2160,
       "description": "A blue-accented white sci-fi pistol is shown in profile beside close-ups of the light, grip and angular casing."
     },
     "efd4e361-9f4a-8fb6-84fd-3a82c9f76998": {
@@ -91173,11 +91173,11 @@
         },
         "width": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-22T19:43:16Z"
         },
         "height": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-22T19:43:16Z"
         },
         "description": {
           "source": "manual",
@@ -91188,8 +91188,8 @@
         "Rifle",
         "Prop Model"
       ],
-      "width": 2560,
-      "height": 1366,
+      "width": 3840,
+      "height": 2049,
       "description": "A red wireframe follows the rifle’s barrel, folding stock and wooden grip in a matching presentation angle."
     },
     "f17d0023-c4e1-8263-8ccc-b48fe1b68346": {
@@ -93459,11 +93459,11 @@
         },
         "width": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-22T19:43:16Z"
         },
         "height": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-22T19:43:16Z"
         },
         "description": {
           "source": "manual",
@@ -93495,8 +93495,8 @@
         "Parking",
         "Aerial View"
       ],
-      "width": 2000,
-      "height": 1500,
+      "width": 7680,
+      "height": 5760,
       "description": "A low red-roofed roadside restaurant sits beside marked parking bays and a planted perimeter.",
       "platformEvidence": {
         "roles": {}
@@ -99517,9 +99517,19 @@
         "description": {
           "source": "visual",
           "modifiedAt": "2026-12-07T09:06:49Z"
+        },
+        "width": {
+          "source": "derived",
+          "modifiedAt": "2026-12-22T19:43:16Z"
+        },
+        "height": {
+          "source": "derived",
+          "modifiedAt": "2026-12-22T19:43:16Z"
         }
       },
-      "description": "A Survisland prop sheet pairs a colour sketch of a tree and hillside with renders of a pale branch and its hanging cord."
+      "description": "A Survisland prop sheet pairs a colour sketch of a tree and hillside with renders of a pale branch and its hanging cord.",
+      "width": 3840,
+      "height": 2160
     },
     "1b43d91b-430f-8adc-9663-38595121cc39": {
       "media": [
@@ -99536,9 +99546,19 @@
         "description": {
           "source": "visual",
           "modifiedAt": "2026-12-07T09:06:49Z"
+        },
+        "width": {
+          "source": "derived",
+          "modifiedAt": "2026-12-22T19:43:16Z"
+        },
+        "height": {
+          "source": "derived",
+          "modifiedAt": "2026-12-22T19:43:16Z"
         }
       },
-      "description": "Open and covered views of a narrow wooden tray show a red detail through the opening, with wireframes and a painted concept on the left."
+      "description": "Open and covered views of a narrow wooden tray show a red detail through the opening, with wireframes and a painted concept on the left.",
+      "width": 3840,
+      "height": 2160
     },
     "1bf29474-a1f5-86b4-bb6c-e83af30a735f": {
       "media": [
@@ -99555,9 +99575,19 @@
         "description": {
           "source": "visual",
           "modifiedAt": "2026-12-07T09:06:49Z"
+        },
+        "width": {
+          "source": "derived",
+          "modifiedAt": "2026-12-22T19:43:16Z"
+        },
+        "height": {
+          "source": "derived",
+          "modifiedAt": "2026-12-22T19:43:16Z"
         }
       },
-      "description": "A warm concept sketch shows a red detail in a carved tray, beside separate 3D studies of a shallow dish and an inset wooden trough."
+      "description": "A warm concept sketch shows a red detail in a carved tray, beside separate 3D studies of a shallow dish and an inset wooden trough.",
+      "width": 3840,
+      "height": 2160
     },
     "1ee3317e-ccf6-8bc1-af78-b72b3c8d213e": {
       "media": [
@@ -99574,9 +99604,19 @@
         "description": {
           "source": "visual",
           "modifiedAt": "2026-12-07T09:06:49Z"
+        },
+        "width": {
+          "source": "derived",
+          "modifiedAt": "2026-12-22T19:43:16Z"
+        },
+        "height": {
+          "source": "derived",
+          "modifiedAt": "2026-12-22T19:43:16Z"
         }
       },
-      "description": "A line sketch introduces a suspended net, followed by two 3D views that show the mesh hanging from posts and laid flat."
+      "description": "A line sketch introduces a suspended net, followed by two 3D views that show the mesh hanging from posts and laid flat.",
+      "width": 3840,
+      "height": 2160
     },
     "2aff1c02-9a0a-8324-ae2b-bbe1332217ee": {
       "media": [
@@ -99593,9 +99633,19 @@
         "description": {
           "source": "visual",
           "modifiedAt": "2026-12-07T09:06:49Z"
+        },
+        "width": {
+          "source": "derived",
+          "modifiedAt": "2026-12-22T19:43:16Z"
+        },
+        "height": {
+          "source": "derived",
+          "modifiedAt": "2026-12-22T19:43:16Z"
         }
       },
-      "description": "A curved branch frame stands over a flat test surface, matching the arc and upright supports in the sketch above."
+      "description": "A curved branch frame stands over a flat test surface, matching the arc and upright supports in the sketch above.",
+      "width": 3840,
+      "height": 2160
     },
     "3aed03e2-bd21-8b30-bb13-8eb47e307702": {
       "media": [
@@ -99612,9 +99662,19 @@
         "description": {
           "source": "visual",
           "modifiedAt": "2026-12-07T09:06:49Z"
+        },
+        "width": {
+          "source": "derived",
+          "modifiedAt": "2026-12-22T19:43:16Z"
+        },
+        "height": {
+          "source": "derived",
+          "modifiedAt": "2026-12-22T19:43:16Z"
         }
       },
-      "description": "A dark-tipped stick and a round bowl are presented as game props in line, textured and shaded views."
+      "description": "A dark-tipped stick and a round bowl are presented as game props in line, textured and shaded views.",
+      "width": 3840,
+      "height": 2160
     },
     "3ff74345-3ed1-89cc-9fe3-56d742a3f35a": {
       "media": [
@@ -99631,9 +99691,19 @@
         "description": {
           "source": "visual",
           "modifiedAt": "2026-12-07T09:06:49Z"
+        },
+        "width": {
+          "source": "derived",
+          "modifiedAt": "2026-12-22T19:43:16Z"
+        },
+        "height": {
+          "source": "derived",
+          "modifiedAt": "2026-12-22T19:43:16Z"
         }
       },
-      "description": "Three sizes of bent branches are shown in pale wood, with a line drawing and a wireframe showing their curved silhouettes."
+      "description": "Three sizes of bent branches are shown in pale wood, with a line drawing and a wireframe showing their curved silhouettes.",
+      "width": 3840,
+      "height": 2160
     },
     "4919712b-e3b5-86ef-b102-b01722c6a26c": {
       "media": [
@@ -99650,9 +99720,19 @@
         "description": {
           "source": "visual",
           "modifiedAt": "2026-12-07T09:06:49Z"
+        },
+        "width": {
+          "source": "derived",
+          "modifiedAt": "2026-12-22T19:43:16Z"
+        },
+        "height": {
+          "source": "derived",
+          "modifiedAt": "2026-12-22T19:43:16Z"
         }
       },
-      "description": "Slender cords curve into different hooked ends, with a close-up of one loop and a group render comparing three shapes."
+      "description": "Slender cords curve into different hooked ends, with a close-up of one loop and a group render comparing three shapes.",
+      "width": 3840,
+      "height": 2160
     },
     "4e3e5c01-d68f-85d7-9c00-73f1dcaa82c8": {
       "media": [
@@ -99669,9 +99749,19 @@
         "description": {
           "source": "visual",
           "modifiedAt": "2026-12-07T09:06:49Z"
+        },
+        "width": {
+          "source": "derived",
+          "modifiedAt": "2026-12-22T19:43:16Z"
+        },
+        "height": {
+          "source": "derived",
+          "modifiedAt": "2026-12-22T19:43:16Z"
         }
       },
-      "description": "A set of pale stakes is shown with different cord knots and loops in a combination of diagrams, grouped renders and a close-up."
+      "description": "A set of pale stakes is shown with different cord knots and loops in a combination of diagrams, grouped renders and a close-up.",
+      "width": 3840,
+      "height": 2160
     },
     "4f6e4953-61ad-8b26-9d64-1d1ac9d4fa2f": {
       "media": [
@@ -99688,9 +99778,19 @@
         "description": {
           "source": "visual",
           "modifiedAt": "2026-12-07T09:06:49Z"
+        },
+        "width": {
+          "source": "derived",
+          "modifiedAt": "2026-12-22T19:43:16Z"
+        },
+        "height": {
+          "source": "derived",
+          "modifiedAt": "2026-12-22T19:43:16Z"
         }
       },
-      "description": "A round turf-and-soil concept sits alongside clean and textured renders of shallow, dished ground depressions."
+      "description": "A round turf-and-soil concept sits alongside clean and textured renders of shallow, dished ground depressions.",
+      "width": 3840,
+      "height": 2160
     },
     "60f302a9-a23b-847e-9080-0c06038d703d": {
       "media": [
@@ -99707,9 +99807,19 @@
         "description": {
           "source": "visual",
           "modifiedAt": "2026-12-07T09:06:49Z"
+        },
+        "width": {
+          "source": "derived",
+          "modifiedAt": "2026-12-22T19:43:16Z"
+        },
+        "height": {
+          "source": "derived",
+          "modifiedAt": "2026-12-22T19:43:16Z"
         }
       },
-      "description": "Short logs appear as individual cut pieces and as a joined game prop, with a loose sketch above the textured renders."
+      "description": "Short logs appear as individual cut pieces and as a joined game prop, with a loose sketch above the textured renders.",
+      "width": 3840,
+      "height": 2160
     },
     "6b99a088-64b0-8754-b937-b05e41a5170d": {
       "media": [
@@ -99726,9 +99836,19 @@
         "description": {
           "source": "visual",
           "modifiedAt": "2026-12-07T09:06:49Z"
+        },
+        "width": {
+          "source": "derived",
+          "modifiedAt": "2026-12-22T19:43:16Z"
+        },
+        "height": {
+          "source": "derived",
+          "modifiedAt": "2026-12-22T19:43:16Z"
         }
       },
-      "description": "Two irregular stones and a propped rock are shown next to line studies of a rock-based game prop."
+      "description": "Two irregular stones and a propped rock are shown next to line studies of a rock-based game prop.",
+      "width": 3840,
+      "height": 2160
     },
     "87fe91f1-f7c0-8b42-bd57-7fb2c7bc2f1b": {
       "media": [
@@ -99745,9 +99865,19 @@
         "description": {
           "source": "visual",
           "modifiedAt": "2026-12-07T09:06:49Z"
+        },
+        "width": {
+          "source": "derived",
+          "modifiedAt": "2026-12-22T19:43:16Z"
+        },
+        "height": {
+          "source": "derived",
+          "modifiedAt": "2026-12-22T19:43:16Z"
         }
       },
-      "description": "An overhead concept sketch and a turquoise water reference sit beside a render of a looping stone outline with short upright sticks."
+      "description": "An overhead concept sketch and a turquoise water reference sit beside a render of a looping stone outline with short upright sticks.",
+      "width": 3840,
+      "height": 2160
     },
     "8e93d06b-3709-8a56-a28f-7a94400508b2": {
       "media": [
@@ -99764,9 +99894,19 @@
         "description": {
           "source": "visual",
           "modifiedAt": "2026-12-07T09:06:49Z"
+        },
+        "width": {
+          "source": "derived",
+          "modifiedAt": "2026-12-22T19:43:16Z"
+        },
+        "height": {
+          "source": "derived",
+          "modifiedAt": "2026-12-22T19:43:16Z"
         }
       },
-      "description": "A tunnel and panel study includes a framed structure in pencil, a top-down sketch of a slatted panel and bundles of loose wooden pieces."
+      "description": "A tunnel and panel study includes a framed structure in pencil, a top-down sketch of a slatted panel and bundles of loose wooden pieces.",
+      "width": 3840,
+      "height": 2160
     },
     "8fe8e1ea-633d-84e6-8b3c-4de4e86d91b9": {
       "media": [
@@ -99783,9 +99923,19 @@
         "description": {
           "source": "visual",
           "modifiedAt": "2026-12-07T09:06:49Z"
+        },
+        "width": {
+          "source": "derived",
+          "modifiedAt": "2026-12-22T19:43:16Z"
+        },
+        "height": {
+          "source": "derived",
+          "modifiedAt": "2026-12-22T19:43:16Z"
         }
       },
-      "description": "Forked wooden supports are presented in pairs, with bark texture and distinct branching silhouettes visible in the renders."
+      "description": "Forked wooden supports are presented in pairs, with bark texture and distinct branching silhouettes visible in the renders.",
+      "width": 3840,
+      "height": 2160
     },
     "96de6eaf-5a23-84f4-bca2-633234dd9943": {
       "media": [
@@ -99802,9 +99952,19 @@
         "description": {
           "source": "visual",
           "modifiedAt": "2026-12-07T09:06:49Z"
+        },
+        "width": {
+          "source": "derived",
+          "modifiedAt": "2026-12-22T19:43:16Z"
+        },
+        "height": {
+          "source": "derived",
+          "modifiedAt": "2026-12-22T19:43:16Z"
         }
       },
-      "description": "Paired renders compare the lengths and rough surfaces of slender poles shown next to loose studies of their tied details."
+      "description": "Paired renders compare the lengths and rough surfaces of slender poles shown next to loose studies of their tied details.",
+      "width": 3840,
+      "height": 2160
     },
     "a099b6dc-dd21-88af-b2d4-06ab6d94c89b": {
       "media": [
@@ -99821,9 +99981,19 @@
         "description": {
           "source": "visual",
           "modifiedAt": "2026-12-07T09:06:49Z"
+        },
+        "width": {
+          "source": "derived",
+          "modifiedAt": "2026-12-22T19:43:16Z"
+        },
+        "height": {
+          "source": "derived",
+          "modifiedAt": "2026-12-22T19:43:16Z"
         }
       },
-      "description": "A compact cork-like piece is shown on its own and in a render beside two thin wooden pieces and a cord loop."
+      "description": "A compact cork-like piece is shown on its own and in a render beside two thin wooden pieces and a cord loop.",
+      "width": 3840,
+      "height": 2160
     },
     "b80a52a4-ef95-8e6e-9b99-bdfa0a34b408": {
       "media": [
@@ -99840,9 +100010,19 @@
         "description": {
           "source": "visual",
           "modifiedAt": "2026-12-07T09:06:49Z"
+        },
+        "width": {
+          "source": "derived",
+          "modifiedAt": "2026-12-22T19:43:16Z"
+        },
+        "height": {
+          "source": "derived",
+          "modifiedAt": "2026-12-22T19:43:16Z"
         }
       },
-      "description": "Straight wooden pieces progress from short pointed stakes to taller rods across two renders, with three shapes sketched beside them."
+      "description": "Straight wooden pieces progress from short pointed stakes to taller rods across two renders, with three shapes sketched beside them.",
+      "width": 3840,
+      "height": 2160
     },
     "d05facab-6e40-80b7-b6b2-8ef4125486f2": {
       "media": [
@@ -99859,9 +100039,19 @@
         "description": {
           "source": "visual",
           "modifiedAt": "2026-12-07T09:06:49Z"
+        },
+        "width": {
+          "source": "derived",
+          "modifiedAt": "2026-12-22T19:43:16Z"
+        },
+        "height": {
+          "source": "derived",
+          "modifiedAt": "2026-12-22T19:43:16Z"
         }
       },
-      "description": "Small bait props are shown as a pale mound, a rounded pellet and a thin curled piece on brown backdrops."
+      "description": "Small bait props are shown as a pale mound, a rounded pellet and a thin curled piece on brown backdrops.",
+      "width": 3840,
+      "height": 2160
     },
     "e3044b2b-5046-82d4-a18a-9ed4ff990373": {
       "media": [
@@ -99878,9 +100068,19 @@
         "description": {
           "source": "visual",
           "modifiedAt": "2026-12-07T09:06:49Z"
+        },
+        "width": {
+          "source": "derived",
+          "modifiedAt": "2026-12-22T19:43:16Z"
+        },
+        "height": {
+          "source": "derived",
+          "modifiedAt": "2026-12-22T19:43:16Z"
         }
       },
-      "description": "Open-ended wicker tunnel baskets appear in short and long variations, with the ribbed weave visible from the front and sides."
+      "description": "Open-ended wicker tunnel baskets appear in short and long variations, with the ribbed weave visible from the front and sides.",
+      "width": 3840,
+      "height": 2160
     },
     "e6ddb795-06df-8509-9e28-918ff5ab5e80": {
       "media": [
@@ -99897,9 +100097,19 @@
         "description": {
           "source": "visual",
           "modifiedAt": "2026-12-07T09:06:49Z"
+        },
+        "width": {
+          "source": "derived",
+          "modifiedAt": "2026-12-22T19:43:16Z"
+        },
+        "height": {
+          "source": "derived",
+          "modifiedAt": "2026-12-22T19:43:16Z"
         }
       },
-      "description": "Small wooden triggers are laid out in sketches and model renders, including separate pieces and a view of the thin line between upright pegs."
+      "description": "Small wooden triggers are laid out in sketches and model renders, including separate pieces and a view of the thin line between upright pegs.",
+      "width": 3840,
+      "height": 2160
     },
     "eacb3514-fbd1-8eeb-86c8-f3bb9fca01f9": {
       "media": [
@@ -99916,9 +100126,187 @@
         "description": {
           "source": "visual",
           "modifiedAt": "2026-12-07T09:06:49Z"
+        },
+        "width": {
+          "source": "derived",
+          "modifiedAt": "2026-12-22T19:43:16Z"
+        },
+        "height": {
+          "source": "derived",
+          "modifiedAt": "2026-12-22T19:43:16Z"
         }
       },
-      "description": "Line drawings show a net rig in silhouette, while close-ups focus on the cord bindings around two rough stone weights."
+      "description": "Line drawings show a net rig in silhouette, while close-ups focus on the cord bindings around two rough stone weights.",
+      "width": 3840,
+      "height": 2160
+    },
+    "e72815a9-addc-8c41-9364-9d226afddc7e": {
+      "width": 3840,
+      "fieldOrigins": {
+        "width": {
+          "source": "derived",
+          "modifiedAt": "2026-12-22T19:43:16Z"
+        },
+        "height": {
+          "source": "derived",
+          "modifiedAt": "2026-12-22T19:43:16Z"
+        },
+        "media": {
+          "source": "derived",
+          "modifiedAt": "2026-12-22T19:43:16Z"
+        }
+      },
+      "height": 1810,
+      "media": [
+        {
+          "role": "preview",
+          "url": "/galleries/high-poly-models/1440p/Chinook_12_4K.webp"
+        }
+      ]
+    },
+    "ae8bb56c-956f-82fe-bfa0-7235875b810f": {
+      "width": 3840,
+      "fieldOrigins": {
+        "width": {
+          "source": "derived",
+          "modifiedAt": "2026-12-22T19:43:16Z"
+        },
+        "height": {
+          "source": "derived",
+          "modifiedAt": "2026-12-22T19:43:16Z"
+        },
+        "media": {
+          "source": "derived",
+          "modifiedAt": "2026-12-22T19:43:16Z"
+        }
+      },
+      "height": 1810,
+      "media": [
+        {
+          "role": "preview",
+          "url": "/galleries/high-poly-models/1440p/Chinook_10_4K.webp"
+        }
+      ]
+    },
+    "60b63bcd-aec4-89b2-81fe-bf24b3016c39": {
+      "width": 3840,
+      "fieldOrigins": {
+        "width": {
+          "source": "derived",
+          "modifiedAt": "2026-12-22T19:43:16Z"
+        },
+        "height": {
+          "source": "derived",
+          "modifiedAt": "2026-12-22T19:43:16Z"
+        },
+        "media": {
+          "source": "derived",
+          "modifiedAt": "2026-12-22T19:43:16Z"
+        }
+      },
+      "height": 1810,
+      "media": [
+        {
+          "role": "preview",
+          "url": "/galleries/high-poly-models/1440p/Chinook_11_4K.webp"
+        }
+      ]
+    },
+    "a331934b-97ca-8f8e-885a-12f3c7fae58d": {
+      "width": 3840,
+      "fieldOrigins": {
+        "width": {
+          "source": "derived",
+          "modifiedAt": "2026-12-22T19:43:16Z"
+        },
+        "height": {
+          "source": "derived",
+          "modifiedAt": "2026-12-22T19:43:16Z"
+        },
+        "media": {
+          "source": "derived",
+          "modifiedAt": "2026-12-22T19:43:16Z"
+        }
+      },
+      "height": 1810,
+      "media": [
+        {
+          "role": "preview",
+          "url": "/galleries/high-poly-models/1440p/Chinook_13_4K.webp"
+        }
+      ]
+    },
+    "49dd36d9-75d4-84a8-a7ad-91d900dca0d2": {
+      "width": 3840,
+      "fieldOrigins": {
+        "width": {
+          "source": "derived",
+          "modifiedAt": "2026-12-22T19:43:16Z"
+        },
+        "height": {
+          "source": "derived",
+          "modifiedAt": "2026-12-22T19:43:16Z"
+        },
+        "media": {
+          "source": "derived",
+          "modifiedAt": "2026-12-22T19:43:16Z"
+        }
+      },
+      "height": 2160,
+      "media": [
+        {
+          "role": "preview",
+          "url": "/galleries/vehicles-aircrafts/1440p/vehicles_cargo_wagon_01.webp"
+        }
+      ]
+    },
+    "4b35c6e6-e75c-8974-abc4-164347a7365b": {
+      "width": 3840,
+      "fieldOrigins": {
+        "width": {
+          "source": "derived",
+          "modifiedAt": "2026-12-22T19:43:16Z"
+        },
+        "height": {
+          "source": "derived",
+          "modifiedAt": "2026-12-22T19:43:16Z"
+        },
+        "media": {
+          "source": "derived",
+          "modifiedAt": "2026-12-22T19:43:16Z"
+        }
+      },
+      "height": 2160,
+      "media": [
+        {
+          "role": "preview",
+          "url": "/galleries/vehicles-aircrafts/1440p/vehicles_cargo_wagon_02.webp"
+        }
+      ]
+    },
+    "1edd050a-ac20-8762-8fa1-ec18428776ea": {
+      "width": 3840,
+      "fieldOrigins": {
+        "width": {
+          "source": "derived",
+          "modifiedAt": "2026-12-22T19:43:16Z"
+        },
+        "height": {
+          "source": "derived",
+          "modifiedAt": "2026-12-22T19:43:16Z"
+        },
+        "media": {
+          "source": "derived",
+          "modifiedAt": "2026-12-22T19:43:16Z"
+        }
+      },
+      "height": 2160,
+      "media": [
+        {
+          "role": "preview",
+          "url": "/galleries/vehicles-aircrafts/1440p/vehicles_cargo_wagon_03.webp"
+        }
+      ]
     }
   }
 }
