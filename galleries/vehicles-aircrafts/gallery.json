@@ -140,6 +140,18 @@
       "artworkIds": [
         "93e79c9b-5042-8eb8-b616-9a76bbb02e10"
       ]
+    },
+    {
+      "image": "vehicles_cargo_wagon_01.jpg",
+      "compare": "vehicles_cargo_wagon_02.jpg",
+      "additionalImages": [
+        "vehicles_cargo_wagon_03.jpg"
+      ],
+      "artworkIds": [
+        "49dd36d9-75d4-84a8-a7ad-91d900dca0d2",
+        "4b35c6e6-e75c-8974-abc4-164347a7365b",
+        "1edd050a-ac20-8762-8fa1-ec18428776ea"
+      ]
     }
   ],
   "title": "Vehicles - Aircrafts",
@@ -154,7 +166,7 @@
     },
     "themes": {
       "source": "manual",
-      "modifiedAt": "2026-12-07T04:15:51.0468505+00:00"
+      "modifiedAt": "2026-12-07T04:15:51.0468505\u002B00:00"
     },
     "artStyle": {
       "source": "visual",
@@ -163,39 +175,39 @@
     },
     "tags": {
       "source": "manual",
-      "modifiedAt": "2026-12-07T04:15:51.0468505+00:00"
+      "modifiedAt": "2026-12-07T04:15:51.0468505\u002B00:00"
     },
     "platforms": {
       "source": "manual",
-      "modifiedAt": "2026-12-07T04:15:51.0468505+00:00"
+      "modifiedAt": "2026-12-07T04:15:51.0468505\u002B00:00"
     },
     "developer": {
       "source": "manual",
-      "modifiedAt": "2026-12-07T04:15:51.0468505+00:00"
+      "modifiedAt": "2026-12-07T04:15:51.0468505\u002B00:00"
     },
     "client": {
       "source": "manual",
-      "modifiedAt": "2026-12-07T04:15:51.0468505+00:00"
+      "modifiedAt": "2026-12-07T04:15:51.0468505\u002B00:00"
     },
     "engine": {
       "source": "manual",
-      "modifiedAt": "2026-12-07T04:15:51.0468505+00:00"
+      "modifiedAt": "2026-12-07T04:15:51.0468505\u002B00:00"
     },
     "genre": {
       "source": "manual",
-      "modifiedAt": "2026-12-07T04:15:51.0468505+00:00"
+      "modifiedAt": "2026-12-07T04:15:51.0468505\u002B00:00"
     },
     "productionPeriod": {
       "source": "manual",
-      "modifiedAt": "2026-12-07T04:15:51.0468505+00:00"
+      "modifiedAt": "2026-12-07T04:15:51.0468505\u002B00:00"
     },
     "services": {
       "source": "manual",
-      "modifiedAt": "2026-12-07T04:15:51.0468505+00:00"
+      "modifiedAt": "2026-12-07T04:15:51.0468505\u002B00:00"
     },
     "contributors": {
       "source": "manual",
-      "modifiedAt": "2026-12-07T04:15:51.0468505+00:00"
+      "modifiedAt": "2026-12-07T04:15:51.0468505\u002B00:00"
     }
   },
   "description": "Aircraft models and interiors for Take Off and Phantom: Covert Ops, including the Cessna 206 and 340, Boeing 747-800, and Chinook interior. The gallery includes four interactive 3D models.",
