@@ -164,6 +164,24 @@
       "artworkIds": [
         "cea4fb70-4274-84b4-a21b-567415d384ce"
       ]
+    },
+    {
+      "image": "Chinook_12_4K.jpg",
+      "compare": "Chinook_10_4K.jpg",
+      "additionalImages": [
+        "Chinook_11_4K.jpg"
+      ],
+      "artworkIds": [
+        "e72815a9-addc-8c41-9364-9d226afddc7e",
+        "ae8bb56c-956f-82fe-bfa0-7235875b810f",
+        "60b63bcd-aec4-89b2-81fe-bf24b3016c39"
+      ]
+    },
+    {
+      "image": "Chinook_13_4K.jpg",
+      "artworkIds": [
+        "a331934b-97ca-8f8e-885a-12f3c7fae58d"
+      ]
     }
   ],
   "title": "High-Poly Models",
@@ -174,31 +192,31 @@
     },
     "description": {
       "source": "manual",
-      "modifiedAt": "2026-12-07T04:15:12.7295206+00:00"
+      "modifiedAt": "2026-12-07T04:15:12.7295206\u002B00:00"
     },
     "themes": {
       "source": "manual",
-      "modifiedAt": "2026-12-07T04:15:12.7295206+00:00"
+      "modifiedAt": "2026-12-07T04:15:12.7295206\u002B00:00"
     },
     "tags": {
       "source": "manual",
-      "modifiedAt": "2026-12-07T04:15:12.7295206+00:00"
+      "modifiedAt": "2026-12-07T04:15:12.7295206\u002B00:00"
     },
     "platforms": {
       "source": "manual",
-      "modifiedAt": "2026-12-07T04:15:12.7295206+00:00"
+      "modifiedAt": "2026-12-07T04:15:12.7295206\u002B00:00"
     },
     "artStyle": {
       "source": "manual",
-      "modifiedAt": "2026-12-07T04:15:12.7295206+00:00"
+      "modifiedAt": "2026-12-07T04:15:12.7295206\u002B00:00"
     },
     "engine": {
       "source": "manual",
-      "modifiedAt": "2026-12-07T04:15:12.7295206+00:00"
+      "modifiedAt": "2026-12-07T04:15:12.7295206\u002B00:00"
     },
     "services": {
       "source": "manual",
-      "modifiedAt": "2026-12-07T04:15:12.7295206+00:00"
+      "modifiedAt": "2026-12-07T04:15:12.7295206\u002B00:00"
     }
   },
   "description": "Selection of high poly models demonstrating modelling skills.",
