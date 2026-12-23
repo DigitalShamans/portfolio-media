@@ -128,7 +128,7 @@
   }
 
   function enableMagneticHover(scriptUrl) {
-    if (!scriptUrl || new URLSearchParams(location.search).get('eve-magnet') !== '1') return;
+    if (!scriptUrl) return;
     const hover = window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
     if (!hover.matches) return;
     const radius = 62;
