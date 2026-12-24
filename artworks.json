@@ -4652,9 +4652,8 @@
           "reference": "/galleries/slag/1440p/artur-perzyna-artur-perzyna-2014-compose4-abstract-denoised.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/slag/1440p/artur-perzyna-artur-perzyna-2014-compose4-abstract-denoised.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-24T22:08:40.4929688+00:00"
         },
         "width": {
           "source": "derived",
@@ -4680,7 +4679,7 @@
         },
         "title": {
           "source": "manual",
-          "modifiedAt": "2026-12-07T07:27:31.5041796+00:00"
+          "modifiedAt": "2026-12-24T22:08:40.4929688+00:00"
         },
         "contributors": {
           "source": "manual",
@@ -4709,7 +4708,7 @@
       "platforms": [
         "PC"
       ],
-      "title": "Slag",
+      "title": "Slag - Triple - Dup",
       "contributors": [
         {
           "name": "Artur Perzyna",
@@ -35618,9 +35617,8 @@
           "reference": "/galleries/slag/1440p/artur-perzyna-2014-compose4-canyon.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/slag/1440p/artur-perzyna-2014-compose4-canyon.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-24T22:08:40.4929688+00:00"
         },
         "width": {
           "source": "derived",
@@ -35646,7 +35644,7 @@
         },
         "title": {
           "source": "manual",
-          "modifiedAt": "2026-12-07T07:27:31.5041796+00:00"
+          "modifiedAt": "2026-12-24T22:08:40.4929688+00:00"
         },
         "contributors": {
           "source": "manual",
@@ -35675,7 +35673,7 @@
       "platforms": [
         "PC"
       ],
-      "title": "Slag",
+      "title": "Slag - Canyon",
       "contributors": [
         {
           "name": "Artur Perzyna",
@@ -39093,9 +39091,8 @@
           "reference": "/galleries/stylised-artworks/1440p/the-digital-shaman-artur-perzyna-2014-compose4-abstract-denoised.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/stylised-artworks/1440p/the-digital-shaman-artur-perzyna-2014-compose4-abstract-denoised.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-24T22:08:40.4929688+00:00"
         },
         "width": {
           "source": "derived",
@@ -39119,7 +39116,7 @@
         },
         "title": {
           "source": "manual",
-          "modifiedAt": "2026-12-07T07:27:31.5041796+00:00"
+          "modifiedAt": "2026-12-24T22:08:40.4929688+00:00"
         },
         "contributors": {
           "source": "manual",
@@ -39148,7 +39145,7 @@
       ],
       "project": "Slag",
       "artStyle": "Stylised",
-      "title": "Slag",
+      "title": "Slag - Triple",
       "contributors": [
         {
           "name": "Artur Perzyna",
@@ -39764,9 +39761,8 @@
           "reference": "/galleries/slag/1440p/artur-perzyna-2014-compose6.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/slag/1440p/artur-perzyna-2014-compose6.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-24T22:08:40.4929688+00:00"
         },
         "width": {
           "source": "derived",
@@ -39792,7 +39788,7 @@
         },
         "title": {
           "source": "manual",
-          "modifiedAt": "2026-12-07T07:27:31.5041796+00:00"
+          "modifiedAt": "2026-12-24T22:08:40.4929688+00:00"
         },
         "contributors": {
           "source": "manual",
@@ -39823,7 +39819,7 @@
       "platforms": [
         "PC"
       ],
-      "title": "Slag",
+      "title": "Slag - Technical",
       "contributors": [
         {
           "name": "Artur Perzyna",
@@ -44355,7 +44351,7 @@
         },
         "title": {
           "source": "manual",
-          "modifiedAt": "2026-12-07T07:27:31.5041796+00:00"
+          "modifiedAt": "2026-12-24T22:08:40.4929688+00:00"
         },
         "contributors": {
           "source": "manual",
@@ -44383,7 +44379,7 @@
       "themes": [
         "Fantasy"
       ],
-      "title": "Slag",
+      "title": "Slag - Maps",
       "contributors": [
         {
           "name": "Artur Perzyna",
@@ -60430,9 +60426,8 @@
           "reference": "/galleries/slag/1440p/artur-perzyna-2014-compose7.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/slag/1440p/artur-perzyna-2014-compose7.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-24T22:08:40.4929688+00:00"
         },
         "width": {
           "source": "derived",
@@ -60458,7 +60453,7 @@
         },
         "title": {
           "source": "manual",
-          "modifiedAt": "2026-12-07T07:27:31.5041796+00:00"
+          "modifiedAt": "2026-12-24T22:08:40.4929688+00:00"
         },
         "contributors": {
           "source": "manual",
@@ -60489,7 +60484,7 @@
       "platforms": [
         "PC"
       ],
-      "title": "Slag",
+      "title": "Slag - Technical",
       "contributors": [
         {
           "name": "Artur Perzyna",
@@ -62912,9 +62907,8 @@
           "reference": "/galleries/slag/1440p/artur-perzyna-artur-perzyna-2014-compose1-denoised.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/slag/1440p/artur-perzyna-artur-perzyna-2014-compose1-denoised.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-24T22:08:40.4929688+00:00"
         },
         "width": {
           "source": "derived",
@@ -62940,7 +62934,7 @@
         },
         "title": {
           "source": "manual",
-          "modifiedAt": "2026-12-07T07:27:31.5041796+00:00"
+          "modifiedAt": "2026-12-24T22:08:40.4929688+00:00"
         },
         "contributors": {
           "source": "manual",
@@ -62971,7 +62965,7 @@
       "platforms": [
         "PC"
       ],
-      "title": "Slag",
+      "title": "Slag - Ice",
       "contributors": [
         {
           "name": "Artur Perzyna",
@@ -75560,9 +75554,8 @@
           "reference": "/galleries/slag/1440p/artur-perzyna-artur-perzyna-2014-compose8-night-denoised.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/slag/1440p/artur-perzyna-artur-perzyna-2014-compose8-night-denoised.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-24T22:08:40.4929688+00:00"
         },
         "width": {
           "source": "derived",
@@ -75588,7 +75581,7 @@
         },
         "title": {
           "source": "manual",
-          "modifiedAt": "2026-12-07T07:27:31.5041796+00:00"
+          "modifiedAt": "2026-12-24T22:08:40.4929688+00:00"
         },
         "contributors": {
           "source": "manual",
@@ -75617,7 +75610,7 @@
       "platforms": [
         "PC"
       ],
-      "title": "Slag",
+      "title": "Slag - Night",
       "contributors": [
         {
           "name": "Artur Perzyna",
@@ -81062,9 +81055,8 @@
           "reference": "/galleries/slag/1440p/artur-perzyna-2014-compose9-day.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/slag/1440p/artur-perzyna-2014-compose9-day.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-24T22:08:40.4929688+00:00"
         },
         "width": {
           "source": "derived",
@@ -81090,7 +81082,7 @@
         },
         "title": {
           "source": "manual",
-          "modifiedAt": "2026-12-07T07:27:31.5041796+00:00"
+          "modifiedAt": "2026-12-24T22:08:40.4929688+00:00"
         },
         "contributors": {
           "source": "manual",
@@ -81119,7 +81111,7 @@
       "platforms": [
         "PC"
       ],
-      "title": "Slag",
+      "title": "Slag - Meadow",
       "contributors": [
         {
           "name": "Artur Perzyna",
@@ -85495,9 +85487,8 @@
           "reference": "/galleries/slag/1440p/artur-perzyna-artur-perzyna-2014-compose3-denoised.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/slag/1440p/artur-perzyna-artur-perzyna-2014-compose3-denoised.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-24T22:08:40.4929688+00:00"
         },
         "width": {
           "source": "derived",
@@ -85523,7 +85514,7 @@
         },
         "title": {
           "source": "manual",
-          "modifiedAt": "2026-12-07T07:27:31.5041796+00:00"
+          "modifiedAt": "2026-12-24T22:08:40.4929688+00:00"
         },
         "contributors": {
           "source": "manual",
@@ -85552,7 +85543,7 @@
       "platforms": [
         "PC"
       ],
-      "title": "Slag",
+      "title": "Slag - B&W 01",
       "contributors": [
         {
           "name": "Artur Perzyna",
@@ -88388,9 +88379,8 @@
           "reference": "/galleries/slag/1440p/artur-perzyna-artur-perzyna-2014-compose5-bw-new-denoised.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/slag/1440p/artur-perzyna-artur-perzyna-2014-compose5-bw-new-denoised.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-24T22:08:40.4929688+00:00"
         },
         "width": {
           "source": "derived",
@@ -88416,7 +88406,7 @@
         },
         "title": {
           "source": "manual",
-          "modifiedAt": "2026-12-07T07:27:31.5041796+00:00"
+          "modifiedAt": "2026-12-24T22:08:40.4929688+00:00"
         },
         "contributors": {
           "source": "manual",
@@ -88445,7 +88435,7 @@
       "platforms": [
         "PC"
       ],
-      "title": "Slag",
+      "title": "Slag - B&W 02",
       "contributors": [
         {
           "name": "Artur Perzyna",
@@ -88665,9 +88655,8 @@
           "reference": "/galleries/stylised-artworks/1440p/the-digital-shaman-artur-perzyna-2014-compose2-blue-denoised.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/stylised-artworks/1440p/the-digital-shaman-artur-perzyna-2014-compose2-blue-denoised.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-24T22:08:40.4929688+00:00"
         },
         "width": {
           "source": "derived",
@@ -88691,7 +88680,7 @@
         },
         "title": {
           "source": "manual",
-          "modifiedAt": "2026-12-07T07:27:31.5041796+00:00"
+          "modifiedAt": "2026-12-24T22:08:40.4929688+00:00"
         },
         "contributors": {
           "source": "manual",
@@ -88720,7 +88709,7 @@
       ],
       "project": "Slag",
       "artStyle": "Stylised",
-      "title": "Slag",
+      "title": "Slag - Front n Back",
       "contributors": [
         {
           "name": "Artur Perzyna",
@@ -95653,9 +95642,8 @@
           "reference": "/galleries/slag/1440p/artur-perzyna-artur-perzyna-2014-compose2-blue-denoised.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/slag/1440p/artur-perzyna-artur-perzyna-2014-compose2-blue-denoised.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-24T22:08:40.4929688+00:00"
         },
         "width": {
           "source": "derived",
@@ -95681,7 +95669,7 @@
         },
         "title": {
           "source": "manual",
-          "modifiedAt": "2026-12-07T07:27:31.5041796+00:00"
+          "modifiedAt": "2026-12-24T22:08:40.4929688+00:00"
         },
         "contributors": {
           "source": "manual",
@@ -95710,7 +95698,7 @@
       "platforms": [
         "PC"
       ],
-      "title": "Slag",
+      "title": "Slag - Front n Back - Dup",
       "contributors": [
         {
           "name": "Artur Perzyna",
