@@ -2342,6 +2342,10 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:34:57.8182852+00:00"
         }
       },
       "tags": [
@@ -2386,7 +2390,11 @@
           "role": "Art Director"
         }
       ],
-      "description": "A slatted fish trap sits across turquoise shallows within curved stone barriers, with a timber piece lying nearby."
+      "description": "A slatted fish trap sits across turquoise shallows within curved stone barriers, with a timber piece lying nearby.",
+      "themes": [
+        "Crafting",
+        "Survival"
+      ]
     },
     "080cb49e-fd4e-82e8-8b68-fa84f0102398": {
       "media": [
@@ -2675,9 +2683,8 @@
           "reference": "/galleries/survisland/1440p/digital-shamans-digital-shamans-color-animal-traps-02.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/survisland/1440p/digital-shamans-digital-shamans-color-animal-traps-02.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:34:57.8182852+00:00"
         },
         "width": {
           "source": "derived",
@@ -2724,7 +2731,8 @@
         "Concept Sheet"
       ],
       "themes": [
-        "Crafting"
+        "Crafting",
+        "Survival"
       ],
       "width": 3840,
       "height": 2160,
@@ -6356,7 +6364,7 @@
         },
         "artStyle": {
           "source": "manual",
-          "modifiedAt": "2026-12-07T07:27:31.5041796+00:00"
+          "modifiedAt": "2026-12-25T15:34:57.8182852+00:00"
         },
         "genre": {
           "source": "manual",
@@ -6398,7 +6406,7 @@
           "modifiedAt": "2026-12-03T03:20:59Z"
         }
       },
-      "artStyle": "Hand Painted",
+      "artStyle": "Realistic",
       "genre": [
         "Sandbox Survival"
       ],
@@ -8419,9 +8427,8 @@
           "reference": "/galleries/survisland/1440p/digital-shamans-ds-supertrampers-survisland-prototype-d-12.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/survisland/1440p/digital-shamans-ds-supertrampers-survisland-prototype-d-12.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:34:57.8182852+00:00"
         },
         "width": {
           "source": "derived",
@@ -8468,7 +8475,8 @@
         "Concept Art"
       ],
       "themes": [
-        "Crafting"
+        "Crafting",
+        "Survival"
       ],
       "width": 3840,
       "height": 2160,
@@ -10841,9 +10849,8 @@
           "reference": "/galleries/survisland/1440p/digital-shamans-trap-element-seines.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/survisland/1440p/digital-shamans-trap-element-seines.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:34:57.8182852+00:00"
         },
         "width": {
           "source": "derived",
@@ -10890,7 +10897,8 @@
         "Concept Sheet"
       ],
       "themes": [
-        "Crafting"
+        "Crafting",
+        "Survival"
       ],
       "width": 3840,
       "height": 2160,
@@ -11476,9 +11484,8 @@
           "reference": "/galleries/survisland/1440p/digital-shamans-digital-shamans-sketches-fishing-traps-05b-4k.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/survisland/1440p/digital-shamans-digital-shamans-sketches-fishing-traps-05b-4k.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:34:57.8182852+00:00"
         },
         "width": {
           "source": "derived",
@@ -11525,7 +11532,8 @@
         "Concept Sheet"
       ],
       "themes": [
-        "Crafting"
+        "Crafting",
+        "Survival"
       ],
       "width": 3840,
       "height": 2160,
@@ -11618,7 +11626,7 @@
         },
         "artStyle": {
           "source": "manual",
-          "modifiedAt": "2026-12-07T07:27:31.5041796+00:00"
+          "modifiedAt": "2026-12-25T15:34:57.8182852+00:00"
         },
         "genre": {
           "source": "manual",
@@ -11660,7 +11668,7 @@
           "modifiedAt": "2026-12-03T03:20:59Z"
         }
       },
-      "artStyle": "Hand Painted",
+      "artStyle": "Realistic",
       "genre": [
         "Sandbox Survival"
       ],
@@ -14409,9 +14417,8 @@
           "reference": "/galleries/survisland/1440p/digital-shamans-digital-shamans-color-animal-traps.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/survisland/1440p/digital-shamans-digital-shamans-color-animal-traps.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:34:57.8182852+00:00"
         },
         "width": {
           "source": "derived",
@@ -14458,7 +14465,8 @@
         "Concept Sheet"
       ],
       "themes": [
-        "Crafting"
+        "Crafting",
+        "Survival"
       ],
       "width": 3840,
       "height": 2160,
@@ -17630,6 +17638,10 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:34:57.8182852+00:00"
         }
       },
       "tags": [
@@ -17673,7 +17685,11 @@
           "role": "Art Director"
         }
       ],
-      "description": "A single broad-canopied tree is painted in bright layered greens, with a dark branching trunk and a patch of sunlit ground."
+      "description": "A single broad-canopied tree is painted in bright layered greens, with a dark branching trunk and a patch of sunlit ground.",
+      "themes": [
+        "Crafting",
+        "Survival"
+      ]
     },
     "2d8afea0-16f0-85e9-a4d4-0885183b66f6": {
       "media": [
@@ -17933,7 +17949,7 @@
         },
         "artStyle": {
           "source": "manual",
-          "modifiedAt": "2026-12-07T07:27:31.5041796+00:00"
+          "modifiedAt": "2026-12-25T15:34:57.8182852+00:00"
         },
         "genre": {
           "source": "manual",
@@ -17979,7 +17995,7 @@
           "modifiedAt": "2026-12-03T03:20:59Z"
         }
       },
-      "artStyle": "Hand Painted",
+      "artStyle": "Realistic",
       "genre": [
         "Sandbox Survival"
       ],
@@ -20140,7 +20156,7 @@
         },
         "artStyle": {
           "source": "manual",
-          "modifiedAt": "2026-12-07T07:27:31.5041796+00:00"
+          "modifiedAt": "2026-12-25T15:34:57.8182852+00:00"
         },
         "genre": {
           "source": "manual",
@@ -20182,7 +20198,7 @@
           "modifiedAt": "2026-12-03T03:20:59Z"
         }
       },
-      "artStyle": "Hand Painted",
+      "artStyle": "Realistic",
       "genre": [
         "Sandbox Survival"
       ],
@@ -21148,9 +21164,8 @@
           "reference": "/galleries/survisland/1440p/digital-shamans-trap-element-seines-2.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/survisland/1440p/digital-shamans-trap-element-seines-2.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:34:57.8182852+00:00"
         },
         "width": {
           "source": "derived",
@@ -21197,7 +21212,8 @@
         "Concept Sheet"
       ],
       "themes": [
-        "Crafting"
+        "Crafting",
+        "Survival"
       ],
       "width": 3840,
       "height": 2160,
@@ -22573,6 +22589,10 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:34:57.8182852+00:00"
         }
       },
       "tags": [
@@ -22616,7 +22636,11 @@
           "role": "Art Director"
         }
       ],
-      "description": "Fishing hook studies compare curved wood and bone forms, point bindings and plant-fiber lure treatments."
+      "description": "Fishing hook studies compare curved wood and bone forms, point bindings and plant-fiber lure treatments.",
+      "themes": [
+        "Crafting",
+        "Survival"
+      ]
     },
     "39eb96b4-9635-86b1-9568-aba39dbb78e2": {
       "media": [
@@ -23645,9 +23669,8 @@
           "reference": "/galleries/survisland/1440p/digital-shamans-trap-element-environmental-funnels-color-02b.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/survisland/1440p/digital-shamans-trap-element-environmental-funnels-color-02b.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:34:57.8182852+00:00"
         },
         "width": {
           "source": "derived",
@@ -23694,7 +23717,8 @@
         "Concept Sheet"
       ],
       "themes": [
-        "Crafting"
+        "Crafting",
+        "Survival"
       ],
       "width": 3840,
       "height": 2160,
@@ -24549,7 +24573,7 @@
         },
         "artStyle": {
           "source": "manual",
-          "modifiedAt": "2026-12-07T07:27:31.5041796+00:00"
+          "modifiedAt": "2026-12-25T15:34:57.8182852+00:00"
         },
         "genre": {
           "source": "manual",
@@ -24591,7 +24615,7 @@
           "modifiedAt": "2026-12-03T03:20:59Z"
         }
       },
-      "artStyle": "Hand Painted",
+      "artStyle": "Realistic",
       "genre": [
         "Sandbox Survival"
       ],
@@ -26531,7 +26555,7 @@
         },
         "artStyle": {
           "source": "manual",
-          "modifiedAt": "2026-12-07T07:27:31.5041796+00:00"
+          "modifiedAt": "2026-12-25T15:34:57.8182852+00:00"
         },
         "engine": {
           "source": "manual",
@@ -26577,7 +26601,7 @@
           "modifiedAt": "2026-12-03T03:20:59Z"
         }
       },
-      "artStyle": "Hand Painted",
+      "artStyle": "Realistic",
       "engine": "Unity",
       "genre": [
         "Sandbox Survival"
@@ -27570,6 +27594,10 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:34:57.8182852+00:00"
         }
       },
       "tags": [
@@ -27613,7 +27641,11 @@
           "role": "Art Director"
         }
       ],
-      "description": "A crafting breakdown uses framed pictograms to show how basic pieces combine into modular trap components."
+      "description": "A crafting breakdown uses framed pictograms to show how basic pieces combine into modular trap components.",
+      "themes": [
+        "Crafting",
+        "Survival"
+      ]
     },
     "456122ae-b038-8073-afc7-0080c4c9b86c": {
       "media": [
@@ -30221,9 +30253,8 @@
           "reference": "/galleries/survisland/1440p/digital-shamans-trap-element-an-arrow-and-a-spear-b.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/survisland/1440p/digital-shamans-trap-element-an-arrow-and-a-spear-b.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:34:57.8182852+00:00"
         },
         "width": {
           "source": "derived",
@@ -30270,7 +30301,8 @@
         "Concept Sheet"
       ],
       "themes": [
-        "Crafting"
+        "Crafting",
+        "Survival"
       ],
       "width": 3840,
       "height": 2160,
@@ -32110,9 +32142,8 @@
           "reference": "/galleries/survisland/1440p/digital-shamans-digital-shamans-sketches-animal-traps-03b-v4-comment-breakdown-4k.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/survisland/1440p/digital-shamans-digital-shamans-sketches-animal-traps-03b-v4-comment-breakdown-4k.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:34:57.8182852+00:00"
         },
         "width": {
           "source": "derived",
@@ -32159,7 +32190,8 @@
         "Concept Sheet"
       ],
       "themes": [
-        "Crafting"
+        "Crafting",
+        "Survival"
       ],
       "width": 3840,
       "height": 2160,
@@ -33118,9 +33150,8 @@
           "reference": "/galleries/survisland/1440p/digital-shamans-ds-supertrampers-survisland-prototype-d-06.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/survisland/1440p/digital-shamans-ds-supertrampers-survisland-prototype-d-06.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:34:57.8182852+00:00"
         },
         "width": {
           "source": "derived",
@@ -33167,7 +33198,8 @@
         "Concept Sheet"
       ],
       "themes": [
-        "Crafting"
+        "Crafting",
+        "Survival"
       ],
       "width": 3840,
       "height": 2160,
@@ -33226,9 +33258,8 @@
           "reference": "/galleries/survisland/1440p/digital-shamans-trap-element-nets-02.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/survisland/1440p/digital-shamans-trap-element-nets-02.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:34:57.8182852+00:00"
         },
         "width": {
           "source": "derived",
@@ -33275,7 +33306,8 @@
         "Concept Sheet"
       ],
       "themes": [
-        "Crafting"
+        "Crafting",
+        "Survival"
       ],
       "width": 3840,
       "height": 2160,
@@ -33878,9 +33910,8 @@
           "reference": "/galleries/survisland/1440p/digital-shamans-digital-shamans-sketches-fishing-traps-08b-4k.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/survisland/1440p/digital-shamans-digital-shamans-sketches-fishing-traps-08b-4k.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:34:57.8182852+00:00"
         },
         "width": {
           "source": "derived",
@@ -33927,7 +33958,8 @@
         "Concept Sheet"
       ],
       "themes": [
-        "Crafting"
+        "Crafting",
+        "Survival"
       ],
       "width": 3840,
       "height": 2160,
@@ -35114,9 +35146,8 @@
           "reference": "/galleries/survisland/1440p/digital-shamans-fishtraps-color-01-portfolio.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/survisland/1440p/digital-shamans-fishtraps-color-01-portfolio.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:34:57.8182852+00:00"
         },
         "width": {
           "source": "derived",
@@ -35163,7 +35194,8 @@
         "Concept Sheet"
       ],
       "themes": [
-        "Crafting"
+        "Crafting",
+        "Survival"
       ],
       "width": 3840,
       "height": 2160,
@@ -35752,9 +35784,8 @@
           "reference": "/galleries/survisland/1440p/digital-shamans-trap-element-modular-funnel-basket.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/survisland/1440p/digital-shamans-trap-element-modular-funnel-basket.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:34:57.8182852+00:00"
         },
         "width": {
           "source": "derived",
@@ -35801,7 +35832,8 @@
         "Concept Sheet"
       ],
       "themes": [
-        "Crafting"
+        "Crafting",
+        "Survival"
       ],
       "width": 3840,
       "height": 2160,
@@ -37450,9 +37482,8 @@
           "reference": "/galleries/survisland/1440p/digital-shamans-digital-shamans-sketches-fishing-traps-07b-4k-portfolio.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/survisland/1440p/digital-shamans-digital-shamans-sketches-fishing-traps-07b-4k-portfolio.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:34:57.8182852+00:00"
         },
         "width": {
           "source": "derived",
@@ -37499,7 +37530,8 @@
         "Concept Sheet"
       ],
       "themes": [
-        "Crafting"
+        "Crafting",
+        "Survival"
       ],
       "width": 3840,
       "height": 2160,
@@ -39778,6 +39810,10 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:34:57.8182852+00:00"
         }
       },
       "tags": [
@@ -39821,7 +39857,11 @@
           "role": "Art Director"
         }
       ],
-      "description": "A sugar cane study shows a tall leafy stem alone and beside a drawing that places it next to a simple trap."
+      "description": "A sugar cane study shows a tall leafy stem alone and beside a drawing that places it next to a simple trap.",
+      "themes": [
+        "Crafting",
+        "Survival"
+      ]
     },
     "65e2aebb-8a8a-8471-aad0-be9ae02b7d91": {
       "media": [
@@ -44636,9 +44676,8 @@
           "reference": "/galleries/survisland/1440p/digital-shamans-digital-shamans-color-animal-traps-03.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/survisland/1440p/digital-shamans-digital-shamans-color-animal-traps-03.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:34:57.8182852+00:00"
         },
         "width": {
           "source": "derived",
@@ -44685,7 +44724,8 @@
         "Concept Sheet"
       ],
       "themes": [
-        "Crafting"
+        "Crafting",
+        "Survival"
       ],
       "width": 3840,
       "height": 2160,
@@ -47992,9 +48032,8 @@
           "reference": "/galleries/survisland/1440p/digital-shamans-digital-shamans-sketches-fishing-traps-c02-4k.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/survisland/1440p/digital-shamans-digital-shamans-sketches-fishing-traps-c02-4k.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:34:57.8182852+00:00"
         },
         "width": {
           "source": "derived",
@@ -48041,7 +48080,8 @@
         "Concept Sheet"
       ],
       "themes": [
-        "Crafting"
+        "Crafting",
+        "Survival"
       ],
       "width": 3840,
       "height": 2160,
@@ -49722,9 +49762,8 @@
           "reference": "/galleries/survisland/1440p/digital-shamans-trap-element-rodnet-non-foldable.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/survisland/1440p/digital-shamans-trap-element-rodnet-non-foldable.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:34:57.8182852+00:00"
         },
         "width": {
           "source": "derived",
@@ -49771,7 +49810,8 @@
         "Concept Sheet"
       ],
       "themes": [
-        "Crafting"
+        "Crafting",
+        "Survival"
       ],
       "width": 3840,
       "height": 2160,
@@ -50108,9 +50148,8 @@
           "reference": "/galleries/survisland/1440p/digital-shamans-trap-element-trawls.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/survisland/1440p/digital-shamans-trap-element-trawls.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:34:57.8182852+00:00"
         },
         "width": {
           "source": "derived",
@@ -50157,7 +50196,8 @@
         "Concept Sheet"
       ],
       "themes": [
-        "Crafting"
+        "Crafting",
+        "Survival"
       ],
       "width": 3840,
       "height": 2160,
@@ -50216,9 +50256,8 @@
           "reference": "/galleries/survisland/1440p/digital-shamans-digital-shamans-sketches-fishing-traps-09b-4k.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/survisland/1440p/digital-shamans-digital-shamans-sketches-fishing-traps-09b-4k.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:34:57.8182852+00:00"
         },
         "width": {
           "source": "derived",
@@ -50265,7 +50304,8 @@
         "Concept Sheet"
       ],
       "themes": [
-        "Crafting"
+        "Crafting",
+        "Survival"
       ],
       "width": 3840,
       "height": 2160,
@@ -50360,6 +50400,10 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:34:57.8182852+00:00"
         }
       },
       "tags": [
@@ -50404,7 +50448,11 @@
           "role": "Art Director"
         }
       ],
-      "description": "A row of wooden posts and curved lines of pale stones guide water through an open channel in this painted river trap."
+      "description": "A row of wooden posts and curved lines of pale stones guide water through an open channel in this painted river trap.",
+      "themes": [
+        "Crafting",
+        "Survival"
+      ]
     },
     "82450cd5-af13-81d0-a59d-3ae28bfb57f8": {
       "media": [
@@ -50424,9 +50472,8 @@
           "reference": "/galleries/survisland/1440p/digital-shamans-trap-element-mooring.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/survisland/1440p/digital-shamans-trap-element-mooring.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:34:57.8182852+00:00"
         },
         "width": {
           "source": "derived",
@@ -50473,7 +50520,8 @@
         "Concept Sheet"
       ],
       "themes": [
-        "Crafting"
+        "Crafting",
+        "Survival"
       ],
       "width": 3840,
       "height": 2160,
@@ -51398,6 +51446,10 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:34:57.8182852+00:00"
         }
       },
       "tags": [
@@ -51441,7 +51493,11 @@
           "role": "Art Director"
         }
       ],
-      "description": "A production overview brings together rows of trap thumbnails, component variations and crafting diagrams on a single sheet."
+      "description": "A production overview brings together rows of trap thumbnails, component variations and crafting diagrams on a single sheet.",
+      "themes": [
+        "Crafting",
+        "Survival"
+      ]
     },
     "847f3e1b-9f6b-82b1-8c5e-e049ad9942ab": {
       "media": [
@@ -54597,9 +54653,8 @@
           "reference": "/galleries/survisland/1440p/digital-shamans-trap-element-modular-funnel-basket-02.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/survisland/1440p/digital-shamans-trap-element-modular-funnel-basket-02.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:34:57.8182852+00:00"
         },
         "width": {
           "source": "derived",
@@ -54646,7 +54701,8 @@
         "Concept Sheet"
       ],
       "themes": [
-        "Crafting"
+        "Crafting",
+        "Survival"
       ],
       "width": 3840,
       "height": 2160,
@@ -57499,9 +57555,8 @@
           "reference": "/galleries/survisland/1440p/digital-shamans-ds-supertrampers-survisland-prototype-d-04.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/survisland/1440p/digital-shamans-ds-supertrampers-survisland-prototype-d-04.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:34:57.8182852+00:00"
         },
         "width": {
           "source": "derived",
@@ -57548,7 +57603,8 @@
         "Concept Sheet"
       ],
       "themes": [
-        "Crafting"
+        "Crafting",
+        "Survival"
       ],
       "width": 3840,
       "height": 2160,
@@ -62546,9 +62602,8 @@
           "reference": "/galleries/survisland/1440p/digital-shamans-digital-shamans-sketches-animal-traps-02-v3-comment-breakdown-4k.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/survisland/1440p/digital-shamans-digital-shamans-sketches-animal-traps-02-v3-comment-breakdown-4k.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:34:57.8182852+00:00"
         },
         "width": {
           "source": "derived",
@@ -62595,7 +62650,8 @@
         "Concept Sheet"
       ],
       "themes": [
-        "Crafting"
+        "Crafting",
+        "Survival"
       ],
       "width": 3840,
       "height": 2160,
@@ -62731,9 +62787,8 @@
           "reference": "/galleries/survisland/1440p/digital-shamans-digital-shamans-sketches-animal-traps-09-v4-breakdown-4k.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/survisland/1440p/digital-shamans-digital-shamans-sketches-animal-traps-09-v4-breakdown-4k.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:34:57.8182852+00:00"
         },
         "width": {
           "source": "derived",
@@ -62780,7 +62835,8 @@
         "Concept Sheet"
       ],
       "themes": [
-        "Crafting"
+        "Crafting",
+        "Survival"
       ],
       "width": 3840,
       "height": 2160,
@@ -70343,9 +70399,8 @@
           "reference": "/galleries/survisland/1440p/digital-shamans-trap-element-tunnel-fishtraps.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/survisland/1440p/digital-shamans-trap-element-tunnel-fishtraps.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:34:57.8182852+00:00"
         },
         "width": {
           "source": "derived",
@@ -70392,7 +70447,8 @@
         "Concept Sheet"
       ],
       "themes": [
-        "Crafting"
+        "Crafting",
+        "Survival"
       ],
       "width": 3840,
       "height": 2160,
@@ -73262,9 +73318,8 @@
           "reference": "/galleries/survisland/1440p/digital-shamans-ds-supertrampers-survisland-prototype-d-07b.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/survisland/1440p/digital-shamans-ds-supertrampers-survisland-prototype-d-07b.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:34:57.8182852+00:00"
         },
         "width": {
           "source": "derived",
@@ -73311,7 +73366,8 @@
         "Concept Sheet"
       ],
       "themes": [
-        "Crafting"
+        "Crafting",
+        "Survival"
       ],
       "width": 3840,
       "height": 2160,
@@ -74429,6 +74485,10 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:34:57.8182852+00:00"
         }
       },
       "tags": [
@@ -74472,7 +74532,11 @@
           "role": "Art Director"
         }
       ],
-      "description": "A blue Survisland presentation frames three fishing tools, including a wrapped hook and two leafy makeshift lures."
+      "description": "A blue Survisland presentation frames three fishing tools, including a wrapped hook and two leafy makeshift lures.",
+      "themes": [
+        "Crafting",
+        "Survival"
+      ]
     },
     "be6b6b36-9545-8899-a4e5-c6c940072a93": {
       "media": [
@@ -77393,9 +77457,8 @@
           "reference": "/galleries/survisland/1440p/digital-shamans-digital-shamans-sketches-fishing-traps-b07-4k.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/survisland/1440p/digital-shamans-digital-shamans-sketches-fishing-traps-b07-4k.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:34:57.8182852+00:00"
         },
         "width": {
           "source": "derived",
@@ -77442,7 +77505,8 @@
         "Concept Sheet"
       ],
       "themes": [
-        "Crafting"
+        "Crafting",
+        "Survival"
       ],
       "width": 3840,
       "height": 2160,
@@ -77820,9 +77884,8 @@
           "reference": "/galleries/survisland/1440p/digital-shamans-trap-element-trawls-02.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/survisland/1440p/digital-shamans-trap-element-trawls-02.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:34:57.8182852+00:00"
         },
         "width": {
           "source": "derived",
@@ -77869,7 +77932,8 @@
         "Concept Sheet"
       ],
       "themes": [
-        "Crafting"
+        "Crafting",
+        "Survival"
       ],
       "width": 3840,
       "height": 2160,
@@ -79197,9 +79261,8 @@
           "reference": "/galleries/survisland/1440p/digital-shamans-trap-element-tunnel-fish-trap.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/survisland/1440p/digital-shamans-trap-element-tunnel-fish-trap.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:34:57.8182852+00:00"
         },
         "width": {
           "source": "derived",
@@ -79246,7 +79309,8 @@
         "Concept Sheet"
       ],
       "themes": [
-        "Crafting"
+        "Crafting",
+        "Survival"
       ],
       "width": 3840,
       "height": 2160,
@@ -81744,9 +81808,8 @@
           "reference": "/galleries/survisland/1440p/digital-shamans-digital-shamans-sketches-animal-traps-05-v4-comment-breakdown-4k.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/survisland/1440p/digital-shamans-digital-shamans-sketches-animal-traps-05-v4-comment-breakdown-4k.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:34:57.8182852+00:00"
         },
         "width": {
           "source": "derived",
@@ -81793,7 +81856,8 @@
         "Concept Sheet"
       ],
       "themes": [
-        "Crafting"
+        "Crafting",
+        "Survival"
       ],
       "width": 3840,
       "height": 2160,
@@ -82378,9 +82442,8 @@
           "reference": "/galleries/survisland/1440p/digital-shamans-digital-shamans-sketches-fishing-traps-07c-4k.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/survisland/1440p/digital-shamans-digital-shamans-sketches-fishing-traps-07c-4k.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:34:57.8182852+00:00"
         },
         "width": {
           "source": "derived",
@@ -82427,7 +82490,8 @@
         "Concept Sheet"
       ],
       "themes": [
-        "Crafting"
+        "Crafting",
+        "Survival"
       ],
       "width": 3840,
       "height": 2160,
@@ -83650,9 +83714,8 @@
           "reference": "/galleries/survisland/1440p/digital-shamans-trap-element-nets-03b-color.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/survisland/1440p/digital-shamans-trap-element-nets-03b-color.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:34:57.8182852+00:00"
         },
         "width": {
           "source": "derived",
@@ -83699,7 +83762,8 @@
         "Concept Sheet"
       ],
       "themes": [
-        "Crafting"
+        "Crafting",
+        "Survival"
       ],
       "width": 3840,
       "height": 2160,
@@ -84391,7 +84455,7 @@
         },
         "artStyle": {
           "source": "manual",
-          "modifiedAt": "2026-12-07T07:27:31.5041796+00:00"
+          "modifiedAt": "2026-12-25T15:34:57.8182852+00:00"
         },
         "genre": {
           "source": "manual",
@@ -84407,7 +84471,7 @@
         },
         "themes": {
           "source": "manual",
-          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+          "modifiedAt": "2026-12-25T15:34:57.8182852+00:00"
         },
         "title": {
           "source": "manual",
@@ -84437,7 +84501,7 @@
           "modifiedAt": "2026-12-03T03:20:59Z"
         }
       },
-      "artStyle": "Hand Painted",
+      "artStyle": "Realistic",
       "genre": [
         "Sandbox Survival"
       ],
@@ -84458,7 +84522,8 @@
       "description": "An elevated woven platform and fence sections are shown alongside the rope-bound logs and lashings used in their construction.",
       "themes": [
         "Survival",
-        "Primitive"
+        "Primitive",
+        "Crafting"
       ],
       "title": "SurvIsland - Priloom, Spindle and Linen Roll"
     },
@@ -85890,9 +85955,8 @@
           "reference": "/galleries/survisland/1440p/digital-shamans-trap-element-funnels-02.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/survisland/1440p/digital-shamans-trap-element-funnels-02.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:34:57.8182852+00:00"
         },
         "width": {
           "source": "derived",
@@ -85939,7 +86003,8 @@
         "Concept Sheet"
       ],
       "themes": [
-        "Crafting"
+        "Crafting",
+        "Survival"
       ],
       "width": 3840,
       "height": 2160,
@@ -92294,9 +92359,8 @@
           "reference": "/galleries/survisland/1440p/digital-shamans-digital-shamans-sketches-fishing-traps-02-4k.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/survisland/1440p/digital-shamans-digital-shamans-sketches-fishing-traps-02-4k.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:34:57.8182852+00:00"
         },
         "width": {
           "source": "derived",
@@ -92343,7 +92407,8 @@
         "Concept Sheet"
       ],
       "themes": [
-        "Crafting"
+        "Crafting",
+        "Survival"
       ],
       "width": 3840,
       "height": 2160,
@@ -92987,6 +93052,10 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:34:57.8182852+00:00"
         }
       },
       "tags": [
@@ -93030,7 +93099,11 @@
           "role": "Art Director"
         }
       ],
-      "description": "Annotated diagrams develop coconut and watermelon trap components at several sizes and show how they hang from larger mechanisms."
+      "description": "Annotated diagrams develop coconut and watermelon trap components at several sizes and show how they hang from larger mechanisms.",
+      "themes": [
+        "Crafting",
+        "Survival"
+      ]
     },
     "f0c9bccd-600a-8b53-87ce-0327aef6490e": {
       "media": [
@@ -93209,9 +93282,8 @@
           "reference": "/galleries/survisland/1440p/digital-shamans-ds-supertrampers-survisland-prototype-d-08.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/survisland/1440p/digital-shamans-ds-supertrampers-survisland-prototype-d-08.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:34:57.8182852+00:00"
         },
         "width": {
           "source": "derived",
@@ -93258,7 +93330,8 @@
         "Concept Sheet"
       ],
       "themes": [
-        "Crafting"
+        "Crafting",
+        "Survival"
       ],
       "width": 3840,
       "height": 2160,
@@ -95356,9 +95429,8 @@
           "reference": "/galleries/survisland/1440p/digital-shamans-digital-shamans-sketches-fishing-traps-04c-4k.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/survisland/1440p/digital-shamans-digital-shamans-sketches-fishing-traps-04c-4k.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:34:57.8182852+00:00"
         },
         "width": {
           "source": "derived",
@@ -95405,7 +95477,8 @@
         "Concept Sheet"
       ],
       "themes": [
-        "Crafting"
+        "Crafting",
+        "Survival"
       ],
       "width": 3840,
       "height": 2160,
@@ -98090,6 +98163,10 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:34:57.8182852+00:00"
         }
       },
       "tags": [
@@ -98133,7 +98210,11 @@
           "role": "Art Director"
         }
       ],
-      "description": "A coconut and watermelon sketch sheet explores cutouts, hanging loops and hanging arrangements, with a painted three-coconut cluster at left."
+      "description": "A coconut and watermelon sketch sheet explores cutouts, hanging loops and hanging arrangements, with a painted three-coconut cluster at left.",
+      "themes": [
+        "Crafting",
+        "Survival"
+      ]
     },
     "febd5d78-d128-8dbb-93a4-56631b96e2ba": {
       "media": [
@@ -98469,9 +98550,8 @@
           "reference": "/galleries/survisland/1440p/digital-shamans-trap-element-funnel-type-a.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/survisland/1440p/digital-shamans-trap-element-funnel-type-a.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:34:57.8182852+00:00"
         },
         "width": {
           "source": "derived",
@@ -98518,7 +98598,8 @@
         "Concept Sheet"
       ],
       "themes": [
-        "Crafting"
+        "Crafting",
+        "Survival"
       ],
       "width": 3840,
       "height": 2160,
