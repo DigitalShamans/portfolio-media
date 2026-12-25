@@ -1620,9 +1620,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/strange-brigade-ancient-weapons/1440p/digital-shamans-pirate-scimitar-02ab.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:13:25.6560019+00:00"
         },
         "width": {
           "source": "derived",
@@ -1654,7 +1653,7 @@
         },
         "title": {
           "source": "manual",
-          "modifiedAt": "2026-12-07T07:27:31.5041796+00:00"
+          "modifiedAt": "2026-12-25T21:13:25.6560019+00:00"
         },
         "artStyle": {
           "source": "manual",
@@ -1667,11 +1666,15 @@
         "genre": {
           "source": "manual",
           "modifiedAt": "2026-12-25T16:36:02.9758719+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:13:25.6560019+00:00"
         }
       },
       "tags": [
-        "Weapon Prop",
-        "Asset Presentation"
+        "Weapons",
+        "Sword"
       ],
       "width": 2560,
       "height": 1440,
@@ -1701,11 +1704,16 @@
           "modifiedAt": "2026-12-03T03:20:59Z"
         }
       },
-      "title": "Strange Brigade",
+      "title": "Strange Brigade - Sword",
       "artStyle": "Stylised",
       "description": "A pirate scimitar appears beside a skeletal figure, propped against interior props, and held upright on a bright shoreline.",
       "genre": [
         "TPP Co-Op Adventure Roleplay Game"
+      ],
+      "themes": [
+        "Ancient",
+        "Military",
+        "Pirate"
       ]
     },
     "054d007b-d4e8-84e4-b721-ed9dc6193dd7": {
@@ -1726,9 +1734,8 @@
           "reference": "/galleries/vegetation/1440p/the-digital-shaman-palms-004-4k.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/vegetation/1440p/the-digital-shaman-palms-004-4k.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:13:25.6560019+00:00"
         },
         "width": {
           "source": "derived",
@@ -1771,7 +1778,8 @@
         "Plant Study"
       ],
       "themes": [
-        "Nature"
+        "Nature",
+        "Tropic"
       ],
       "width": 3840,
       "height": 2160,
@@ -6443,9 +6451,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/phantom-covert-ops/1440p/digital-shamans-promo-screen-09-impr.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:13:25.6560019+00:00"
         },
         "themes": {
           "source": "visual",
@@ -6498,7 +6505,7 @@
       "tags": [
         "Wetlands",
         "Foliage",
-        "Low Lighting"
+        "Stealth"
       ],
       "themes": [
         "Nature"
@@ -8851,9 +8858,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/props/1440p/digital-shamans-mine-cart-01.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:13:25.6560019+00:00"
         },
         "width": {
           "source": "derived",
@@ -8901,7 +8907,10 @@
       },
       "tags": [
         "Environment Prop",
-        "Asset Presentation"
+        "Asset Presentation",
+        "Mine",
+        "Tunnel",
+        "Cart"
       ],
       "width": 3840,
       "height": 2160,
@@ -10578,9 +10587,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/strange-brigade-ancient-weapons/1440p/digital-shamans-melee-spear-03.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:13:25.6560019+00:00"
         },
         "width": {
           "source": "derived",
@@ -10612,7 +10620,7 @@
         },
         "title": {
           "source": "manual",
-          "modifiedAt": "2026-12-07T07:27:31.5041796+00:00"
+          "modifiedAt": "2026-12-25T21:13:25.6560019+00:00"
         },
         "artStyle": {
           "source": "manual",
@@ -10625,11 +10633,15 @@
         "genre": {
           "source": "manual",
           "modifiedAt": "2026-12-25T16:36:02.9758719+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:13:25.6560019+00:00"
         }
       },
       "tags": [
-        "Weapon Prop",
-        "Asset Presentation"
+        "Weapons",
+        "Spears"
       ],
       "width": 2560,
       "height": 1440,
@@ -10659,11 +10671,15 @@
           "modifiedAt": "2026-12-03T03:20:59Z"
         }
       },
-      "title": "Strange Brigade",
+      "title": "Strange Brigade - Spear",
       "artStyle": "Stylised",
       "description": "Three views show leaf-bladed spears standing among stone ruins and dry grass, including a view of one held by an armored figure.",
       "genre": [
         "TPP Co-Op Adventure Roleplay Game"
+      ],
+      "themes": [
+        "Ancient",
+        "Military"
       ]
     },
     "1b08792f-9933-8dcd-9d1a-233a98848303": {
@@ -14042,9 +14058,8 @@
           "reference": "/galleries/vegetation/1440p/the-digital-shaman-palms-019b-4k.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/vegetation/1440p/the-digital-shaman-palms-019b-4k.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:13:25.6560019+00:00"
         },
         "width": {
           "source": "derived",
@@ -14087,7 +14102,8 @@
         "Plant Study"
       ],
       "themes": [
-        "Nature"
+        "Nature",
+        "Tropic"
       ],
       "width": 3840,
       "height": 2160,
@@ -17087,9 +17103,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/props/1440p/digital-shamans-mine-cart-04.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:13:25.6560019+00:00"
         },
         "width": {
           "source": "derived",
@@ -17137,7 +17152,9 @@
       },
       "tags": [
         "Environment Prop",
-        "Asset Presentation"
+        "Asset Presentation",
+        "Mine",
+        "Cart"
       ],
       "width": 3840,
       "height": 2160,
@@ -20951,9 +20968,8 @@
           "reference": "/galleries/vegetation/1440p/the-digital-shaman-palms-006-4k.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/vegetation/1440p/the-digital-shaman-palms-006-4k.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:13:25.6560019+00:00"
         },
         "width": {
           "source": "derived",
@@ -20996,7 +21012,8 @@
         "Plant Study"
       ],
       "themes": [
-        "Nature"
+        "Nature",
+        "Tropic"
       ],
       "width": 3840,
       "height": 2160,
@@ -27730,9 +27747,8 @@
           "reference": "/galleries/vegetation/1440p/digital-shamans-ds-vegetation-survisland-papaya-4k.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/vegetation/1440p/digital-shamans-ds-vegetation-survisland-papaya-4k.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:13:25.6560019+00:00"
         },
         "width": {
           "source": "derived",
@@ -27788,7 +27804,8 @@
         "Plant Study"
       ],
       "themes": [
-        "Nature"
+        "Nature",
+        "Tropic"
       ],
       "width": 3840,
       "height": 2160,
@@ -30021,9 +30038,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/props/1440p/digital-shamans-digitalshamans-powder-cabin-props-03.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:13:25.6560019+00:00"
         },
         "width": {
           "source": "derived",
@@ -30069,7 +30085,8 @@
       "tags": [
         "Furniture",
         "Interior Props",
-        "Asset Breakdown"
+        "Asset Breakdown",
+        "Kitchen"
       ],
       "width": 3840,
       "height": 2160,
@@ -34533,9 +34550,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/props/1440p/digital-shamans-artur-perzyna-6-beauty-technical-4k-denoised-srgb.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:13:25.6560019+00:00"
         },
         "width": {
           "source": "derived",
@@ -34556,7 +34572,9 @@
       },
       "tags": [
         "Equipment",
-        "Prop Model"
+        "Prop Model",
+        "Computer",
+        "Console"
       ],
       "width": 2560,
       "height": 1440,
@@ -34810,9 +34828,8 @@
           "reference": "/galleries/phantom-covert-ops/1440p/digital-shamans-unreal4-phantom-environments-16-srgb.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/phantom-covert-ops/1440p/digital-shamans-unreal4-phantom-environments-16-srgb.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:13:25.6560019+00:00"
         },
         "width": {
           "source": "derived",
@@ -34863,7 +34880,8 @@
         "Low Lighting"
       ],
       "themes": [
-        "Nature"
+        "Nature",
+        "Swampland"
       ],
       "width": 3840,
       "height": 1950,
@@ -35706,9 +35724,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/strange-brigade-ancient-weapons/1440p/digital-shamans-long-sword-03.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:13:25.6560019+00:00"
         },
         "width": {
           "source": "derived",
@@ -35740,7 +35757,7 @@
         },
         "title": {
           "source": "manual",
-          "modifiedAt": "2026-12-07T07:27:31.5041796+00:00"
+          "modifiedAt": "2026-12-25T21:13:25.6560019+00:00"
         },
         "artStyle": {
           "source": "manual",
@@ -35753,11 +35770,16 @@
         "genre": {
           "source": "manual",
           "modifiedAt": "2026-12-25T16:36:02.9758719+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:13:25.6560019+00:00"
         }
       },
       "tags": [
-        "Weapon Prop",
-        "Asset Presentation"
+        "Weapons",
+        "Sword",
+        "Shield"
       ],
       "width": 2560,
       "height": 1440,
@@ -35787,11 +35809,15 @@
           "modifiedAt": "2026-12-03T03:20:59Z"
         }
       },
-      "title": "Strange Brigade",
+      "title": "Strange Brigade - Sword",
       "artStyle": "Stylised",
       "description": "Three panels show a long curved sword carried by armored figures in sunlit ruins, including a close view of the broad blade and one beside a shield.",
       "genre": [
         "TPP Co-Op Adventure Roleplay Game"
+      ],
+      "themes": [
+        "Ancient",
+        "Military"
       ]
     },
     "585f0db7-5d76-8a77-85d0-de5a2ccc70d3": {
@@ -37829,9 +37855,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/strange-brigade-ancient-weapons/1440p/digital-shamans-shield-03.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:13:25.6560019+00:00"
         },
         "width": {
           "source": "derived",
@@ -37863,7 +37888,7 @@
         },
         "title": {
           "source": "manual",
-          "modifiedAt": "2026-12-07T07:27:31.5041796+00:00"
+          "modifiedAt": "2026-12-25T21:13:25.6560019+00:00"
         },
         "artStyle": {
           "source": "manual",
@@ -37876,11 +37901,15 @@
         "genre": {
           "source": "manual",
           "modifiedAt": "2026-12-25T16:36:02.9758719+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:13:25.6560019+00:00"
         }
       },
       "tags": [
-        "Props",
-        "Asset Presentation"
+        "Shield",
+        "Spear"
       ],
       "width": 2560,
       "height": 1440,
@@ -37910,11 +37939,15 @@
           "modifiedAt": "2026-12-03T03:20:59Z"
         }
       },
-      "title": "Strange Brigade",
+      "title": "Strange Brigade - Shield",
       "artStyle": "Stylised",
       "description": "Rounded and circular shields lean together against a sandstone wall, displaying weathered surfaces, metal bands, and engraved decoration.",
       "genre": [
         "TPP Co-Op Adventure Roleplay Game"
+      ],
+      "themes": [
+        "Ancient",
+        "Military"
       ]
     },
     "5d72be02-e36c-845a-b5b1-3a8529a701f4": {
@@ -49217,9 +49250,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/strange-brigade-ancient-weapons/1440p/digital-shamans-stx-14.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:13:25.6560019+00:00"
         },
         "width": {
           "source": "derived",
@@ -49251,7 +49283,7 @@
         },
         "title": {
           "source": "manual",
-          "modifiedAt": "2026-12-07T07:27:31.5041796+00:00"
+          "modifiedAt": "2026-12-25T21:13:25.6560019+00:00"
         },
         "artStyle": {
           "source": "manual",
@@ -49264,11 +49296,15 @@
         "genre": {
           "source": "manual",
           "modifiedAt": "2026-12-25T16:36:02.9758719+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:13:25.6560019+00:00"
         }
       },
       "tags": [
-        "Weapon Prop",
-        "Asset Presentation"
+        "Weapons",
+        "Staff"
       ],
       "width": 2560,
       "height": 1440,
@@ -49298,11 +49334,15 @@
           "modifiedAt": "2026-12-03T03:20:59Z"
         }
       },
-      "title": "Strange Brigade",
+      "title": "Strange Brigade - Boss Spear",
       "artStyle": "Stylised",
       "description": "An ornate staff with a crescent-shaped head and glowing blue accents is raised between carved temple columns.",
       "genre": [
         "TPP Co-Op Adventure Roleplay Game"
+      ],
+      "themes": [
+        "Ancient",
+        "Military"
       ]
     },
     "79f50621-717d-8b04-bfe9-1736e9b824f9": {
@@ -51628,9 +51668,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/strange-brigade-ancient-weapons/1440p/digital-shamans-stx-10.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:13:25.6560019+00:00"
         },
         "width": {
           "source": "derived",
@@ -51662,7 +51701,7 @@
         },
         "title": {
           "source": "manual",
-          "modifiedAt": "2026-12-07T07:27:31.5041796+00:00"
+          "modifiedAt": "2026-12-25T21:13:25.6560019+00:00"
         },
         "artStyle": {
           "source": "manual",
@@ -51675,11 +51714,15 @@
         "genre": {
           "source": "manual",
           "modifiedAt": "2026-12-25T16:36:02.9758719+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:13:25.6560019+00:00"
         }
       },
       "tags": [
-        "Weapon Prop",
-        "Asset Presentation"
+        "Weapons",
+        "Staff"
       ],
       "width": 2560,
       "height": 1440,
@@ -51709,11 +51752,15 @@
           "modifiedAt": "2026-12-03T03:20:59Z"
         }
       },
-      "title": "Strange Brigade",
+      "title": "Strange Brigade - Spear",
       "artStyle": "Stylised",
       "description": "A crescent-shaped gold blade fills the foreground against a clear sky, with sunlit ruins and a crouching figure behind it.",
       "genre": [
         "TPP Co-Op Adventure Roleplay Game"
+      ],
+      "themes": [
+        "Ancient",
+        "Military"
       ]
     },
     "80c6ffdf-5075-8f9d-beb7-1905617af1ed": {
@@ -52189,9 +52236,8 @@
           "reference": "/galleries/vegetation/1440p/the-digital-shaman-palms-002-4k.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/vegetation/1440p/the-digital-shaman-palms-002-4k.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:13:25.6560019+00:00"
         },
         "width": {
           "source": "derived",
@@ -52234,7 +52280,8 @@
         "Plant Study"
       ],
       "themes": [
-        "Nature"
+        "Nature",
+        "Tropic"
       ],
       "width": 3840,
       "height": 2160,
@@ -54525,9 +54572,8 @@
           "reference": "/galleries/vegetation/1440p/the-digital-shaman-palms-008-4k.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/vegetation/1440p/the-digital-shaman-palms-008-4k.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:13:25.6560019+00:00"
         },
         "width": {
           "source": "derived",
@@ -54570,7 +54616,8 @@
         "Plant Study"
       ],
       "themes": [
-        "Nature"
+        "Nature",
+        "Tropic"
       ],
       "width": 3840,
       "height": 2160,
@@ -55392,7 +55439,7 @@
         },
         "themes": {
           "source": "manual",
-          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+          "modifiedAt": "2026-12-25T21:13:25.6560019+00:00"
         },
         "title": {
           "source": "manual",
@@ -55414,7 +55461,8 @@
       ],
       "project": "Phantom: Covert Ops",
       "themes": [
-        "Military"
+        "Military",
+        "Brutalist"
       ],
       "title": "Phantom: Covert Ops - Watch Tower"
     },
@@ -57449,9 +57497,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/props/1440p/digital-shamans-artur-perzyna-5-beauty-shot-4k-only-denoised-srgb.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:13:25.6560019+00:00"
         },
         "width": {
           "source": "derived",
@@ -57472,7 +57519,9 @@
       },
       "tags": [
         "Equipment",
-        "Prop Model"
+        "Prop Model",
+        "Computer",
+        "Consol"
       ],
       "width": 3840,
       "height": 2160,
@@ -57775,9 +57824,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/strange-brigade-ancient-weapons/1440p/digital-shamans-long-sword-04.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:13:25.6560019+00:00"
         },
         "width": {
           "source": "derived",
@@ -57809,7 +57857,7 @@
         },
         "title": {
           "source": "manual",
-          "modifiedAt": "2026-12-07T07:27:31.5041796+00:00"
+          "modifiedAt": "2026-12-25T21:13:25.6560019+00:00"
         },
         "artStyle": {
           "source": "manual",
@@ -57822,11 +57870,15 @@
         "genre": {
           "source": "manual",
           "modifiedAt": "2026-12-25T16:36:02.9758719+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:13:25.6560019+00:00"
         }
       },
       "tags": [
-        "Weapon Prop",
-        "Asset Presentation"
+        "Weapons",
+        "Sword"
       ],
       "width": 2560,
       "height": 1440,
@@ -57856,11 +57908,15 @@
           "modifiedAt": "2026-12-03T03:20:59Z"
         }
       },
-      "title": "Strange Brigade",
+      "title": "Strange Brigade - Sword",
       "artStyle": "Stylised",
       "description": "A three-panel study shows a curved sword beside a tall shield, resting against firelit stone, and held upright by an armored figure.",
       "genre": [
         "TPP Co-Op Adventure Roleplay Game"
+      ],
+      "themes": [
+        "Ancient",
+        "Military"
       ]
     },
     "8e7839a2-23f3-86f5-999e-84e7beaac1e8": {
@@ -62369,9 +62425,8 @@
           "reference": "/galleries/vegetation/1440p/the-digital-shaman-palms-014-4k.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/vegetation/1440p/the-digital-shaman-palms-014-4k.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:13:25.6560019+00:00"
         },
         "width": {
           "source": "derived",
@@ -62414,7 +62469,8 @@
         "Plant Study"
       ],
       "themes": [
-        "Nature"
+        "Nature",
+        "Tropic"
       ],
       "width": 3840,
       "height": 2160,
@@ -62443,9 +62499,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/strange-brigade-ancient-weapons/1440p/digital-shamans-souls-gathering-amulet-05.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:13:25.6560019+00:00"
         },
         "width": {
           "source": "derived",
@@ -62477,7 +62532,7 @@
         },
         "title": {
           "source": "manual",
-          "modifiedAt": "2026-12-07T07:27:31.5041796+00:00"
+          "modifiedAt": "2026-12-25T21:13:25.6560019+00:00"
         },
         "artStyle": {
           "source": "manual",
@@ -62490,11 +62545,15 @@
         "genre": {
           "source": "manual",
           "modifiedAt": "2026-12-25T16:36:02.9758719+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:13:25.6560019+00:00"
         }
       },
       "tags": [
-        "Props",
-        "Asset Presentation"
+        "Summoner",
+        "Amulet"
       ],
       "width": 2560,
       "height": 1440,
@@ -62524,11 +62583,16 @@
           "modifiedAt": "2026-12-03T03:20:59Z"
         }
       },
-      "title": "Strange Brigade",
+      "title": "Strange Brigade - Amulet",
       "artStyle": "Stylised",
       "description": "A brass-colored amulet with a luminous cyan center appears on a character's wrist and in two close views among the sunlit ruins.",
       "genre": [
         "TPP Co-Op Adventure Roleplay Game"
+      ],
+      "themes": [
+        "Ancient",
+        "Military",
+        "Magic"
       ]
     },
     "9980a349-9c67-837c-b027-d728a09deeed": {
@@ -63437,9 +63501,8 @@
           "reference": "/galleries/phantom-covert-ops/1440p/digital-shamans-unreal4-phantom-environments-10-srgb.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/phantom-covert-ops/1440p/digital-shamans-unreal4-phantom-environments-10-srgb.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:13:25.6560019+00:00"
         },
         "width": {
           "source": "derived",
@@ -63495,7 +63558,8 @@
         "Low Lighting"
       ],
       "themes": [
-        "Nature"
+        "Nature",
+        "Swampland"
       ],
       "width": 3840,
       "height": 1950,
@@ -70665,9 +70729,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/strange-brigade-ancient-weapons/1440p/digital-shamans-shield-02.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:13:25.6560019+00:00"
         },
         "width": {
           "source": "derived",
@@ -70699,7 +70762,7 @@
         },
         "title": {
           "source": "manual",
-          "modifiedAt": "2026-12-07T07:27:31.5041796+00:00"
+          "modifiedAt": "2026-12-25T21:13:25.6560019+00:00"
         },
         "artStyle": {
           "source": "manual",
@@ -70712,11 +70775,14 @@
         "genre": {
           "source": "manual",
           "modifiedAt": "2026-12-25T16:36:02.9758719+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:13:25.6560019+00:00"
         }
       },
       "tags": [
-        "Props",
-        "Asset Presentation"
+        "Shield"
       ],
       "width": 2560,
       "height": 1440,
@@ -70746,11 +70812,15 @@
           "modifiedAt": "2026-12-03T03:20:59Z"
         }
       },
-      "title": "Strange Brigade",
+      "title": "Strange Brigade - Shield",
       "artStyle": "Stylised",
       "description": "A tall, rounded shield with metal edging and cross-bracing fills the foreground of a sunlit courtyard.",
       "genre": [
         "TPP Co-Op Adventure Roleplay Game"
+      ],
+      "themes": [
+        "Ancient",
+        "Military"
       ]
     },
     "aed2d729-2e52-8efa-a1f3-d117836ff9ec": {
@@ -70766,9 +70836,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/strange-brigade-ancient-weapons/1440p/digital-shamans-crossbow-03.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:13:25.6560019+00:00"
         },
         "width": {
           "source": "derived",
@@ -70813,11 +70882,15 @@
         "genre": {
           "source": "manual",
           "modifiedAt": "2026-12-25T16:36:02.9758719+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:13:25.6560019+00:00"
         }
       },
       "tags": [
-        "Weapon Prop",
-        "Asset Presentation"
+        "Weapons",
+        "Crossbow"
       ],
       "width": 2560,
       "height": 1440,
@@ -70852,6 +70925,10 @@
       "description": "A first-person view places an ornate gold-toned crossbow over a sunlit stone courtyard, with its wide carved limbs filling the foreground.",
       "genre": [
         "TPP Co-Op Adventure Roleplay Game"
+      ],
+      "themes": [
+        "Ancient",
+        "Military"
       ]
     },
     "aeda3ae2-32b8-8a3a-b22e-739c7e38d7ad": {
@@ -71621,14 +71698,12 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/vegetation/1440p/the-digital-shaman-palms-001b-4k.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:13:25.6560019+00:00"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/vegetation/1440p/the-digital-shaman-palms-001b-4k.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:13:25.6560019+00:00"
         },
         "width": {
           "source": "derived",
@@ -71668,10 +71743,12 @@
       "tags": [
         "Palm Tree",
         "Foliage",
-        "Plant Study"
+        "Vegetation",
+        "Palm Tree"
       ],
       "themes": [
-        "Nature"
+        "Nature",
+        "Tropic"
       ],
       "width": 3840,
       "height": 2160,
@@ -72547,9 +72624,8 @@
           "reference": "/galleries/phantom-covert-ops/1440p/digital-shamans-unreal4-phantom-environments-11-srgb.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/phantom-covert-ops/1440p/digital-shamans-unreal4-phantom-environments-11-srgb.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:13:25.6560019+00:00"
         },
         "width": {
           "source": "derived",
@@ -72605,7 +72681,8 @@
         "Low Lighting"
       ],
       "themes": [
-        "Nature"
+        "Nature",
+        "Swampland"
       ],
       "width": 3840,
       "height": 1950,
@@ -73046,9 +73123,8 @@
           "reference": "/galleries/vegetation/1440p/the-digital-shaman-papaya-series-v1-unreal5.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/vegetation/1440p/the-digital-shaman-papaya-series-v1-unreal5.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:13:25.6560019+00:00"
         },
         "width": {
           "source": "derived",
@@ -73104,7 +73180,8 @@
         "Plant Study"
       ],
       "themes": [
-        "Nature"
+        "Nature",
+        "Tropic"
       ],
       "width": 3840,
       "height": 2160,
@@ -76787,9 +76864,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/strange-brigade-ancient-weapons/1440p/digital-shamans-shield-04-impr03.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:13:25.6560019+00:00"
         },
         "width": {
           "source": "derived",
@@ -76821,7 +76897,7 @@
         },
         "title": {
           "source": "manual",
-          "modifiedAt": "2026-12-07T07:27:31.5041796+00:00"
+          "modifiedAt": "2026-12-25T21:13:25.6560019+00:00"
         },
         "artStyle": {
           "source": "manual",
@@ -76834,11 +76910,15 @@
         "genre": {
           "source": "manual",
           "modifiedAt": "2026-12-25T16:36:02.9758719+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:13:25.6560019+00:00"
         }
       },
       "tags": [
-        "Props",
-        "Asset Presentation"
+        "Shield",
+        "Sword"
       ],
       "width": 2560,
       "height": 1440,
@@ -76868,11 +76948,15 @@
           "modifiedAt": "2026-12-03T03:20:59Z"
         }
       },
-      "title": "Strange Brigade",
+      "title": "Strange Brigade - Shield",
       "artStyle": "Stylised",
       "description": "Two tall, rounded shields stand beside an armored figure on stone steps, with weathered masonry and dense foliage behind them.",
       "genre": [
         "TPP Co-Op Adventure Roleplay Game"
+      ],
+      "themes": [
+        "Ancient",
+        "Military"
       ]
     },
     "bc95af28-b6ac-8b7a-87e3-3694c7fca8b2": {
@@ -78666,9 +78750,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/strange-brigade-ancient-weapons/1440p/digital-shamans-melee-spear-01.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:13:25.6560019+00:00"
         },
         "width": {
           "source": "derived",
@@ -78700,7 +78783,7 @@
         },
         "title": {
           "source": "manual",
-          "modifiedAt": "2026-12-07T07:27:31.5041796+00:00"
+          "modifiedAt": "2026-12-25T21:13:25.6560019+00:00"
         },
         "artStyle": {
           "source": "manual",
@@ -78713,11 +78796,15 @@
         "genre": {
           "source": "manual",
           "modifiedAt": "2026-12-25T16:36:02.9758719+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:13:25.6560019+00:00"
         }
       },
       "tags": [
-        "Weapon Prop",
-        "Asset Presentation"
+        "Weapons",
+        "Spear"
       ],
       "width": 2560,
       "height": 1440,
@@ -78747,11 +78834,15 @@
           "modifiedAt": "2026-12-03T03:20:59Z"
         }
       },
-      "title": "Strange Brigade",
+      "title": "Strange Brigade - Spear",
       "artStyle": "Stylised",
       "description": "A spear presentation shows two crossed shafts against a black background, with a separate detail view of the leaf-shaped metal point.",
       "genre": [
         "TPP Co-Op Adventure Roleplay Game"
+      ],
+      "themes": [
+        "Ancient",
+        "Military"
       ]
     },
     "c125b7b7-f12a-8c0d-8a38-070ae47e45c2": {
@@ -82645,9 +82736,8 @@
           "reference": "/galleries/vegetation/1440p/the-digital-shaman-palms-009-4k.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/vegetation/1440p/the-digital-shaman-palms-009-4k.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:13:25.6560019+00:00"
         },
         "width": {
           "source": "derived",
@@ -82690,7 +82780,8 @@
         "Plant Study"
       ],
       "themes": [
-        "Nature"
+        "Nature",
+        "Tropic"
       ],
       "width": 3840,
       "height": 2160,
@@ -88041,9 +88132,8 @@
           "reference": "/galleries/phantom-covert-ops/1440p/digital-shamans-unreal4-phantom-environments-14-srgb.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/phantom-covert-ops/1440p/digital-shamans-unreal4-phantom-environments-14-srgb.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:13:25.6560019+00:00"
         },
         "width": {
           "source": "derived",
@@ -88099,7 +88189,8 @@
         "Low Lighting"
       ],
       "themes": [
-        "Nature"
+        "Nature",
+        "Swampland"
       ],
       "width": 3840,
       "height": 1950,
@@ -92561,9 +92652,8 @@
           "reference": "/galleries/phantom-covert-ops/1440p/digital-shamans-unreal4-phantom-environments-05-srgb.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/phantom-covert-ops/1440p/digital-shamans-unreal4-phantom-environments-05-srgb.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:13:25.6560019+00:00"
         },
         "width": {
           "source": "derived",
@@ -92614,7 +92704,8 @@
         "Low Lighting"
       ],
       "themes": [
-        "Nature"
+        "Nature",
+        "Swampland"
       ],
       "width": 3840,
       "height": 1950,
@@ -92880,9 +92971,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/strange-brigade-ancient-weapons/1440p/digital-shamans-stx-17b.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:13:25.6560019+00:00"
         },
         "width": {
           "source": "derived",
@@ -92914,7 +93004,7 @@
         },
         "title": {
           "source": "manual",
-          "modifiedAt": "2026-12-07T07:27:31.5041796+00:00"
+          "modifiedAt": "2026-12-25T21:13:25.6560019+00:00"
         },
         "artStyle": {
           "source": "manual",
@@ -92927,11 +93017,15 @@
         "genre": {
           "source": "manual",
           "modifiedAt": "2026-12-25T16:36:02.9758719+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:13:25.6560019+00:00"
         }
       },
       "tags": [
-        "Weapon Prop",
-        "Asset Presentation"
+        "Weapons",
+        "Staff"
       ],
       "width": 2560,
       "height": 1440,
@@ -92961,11 +93055,15 @@
           "modifiedAt": "2026-12-03T03:20:59Z"
         }
       },
-      "title": "Strange Brigade",
+      "title": "Strange Brigade - Spear",
       "artStyle": "Stylised",
       "description": "Three close views of the ornate staff highlight its curved blade, textured metal edges, and cyan-lit details.",
       "genre": [
         "TPP Co-Op Adventure Roleplay Game"
+      ],
+      "themes": [
+        "Ancient",
+        "Military"
       ]
     },
     "e3549761-2d5d-8a3c-8ff4-f01360e822c2": {
@@ -93257,9 +93355,8 @@
           "reference": "/galleries/vegetation/1440p/the-digital-shaman-palms-005-4k.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/vegetation/1440p/the-digital-shaman-palms-005-4k.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:13:25.6560019+00:00"
         },
         "width": {
           "source": "derived",
@@ -93302,7 +93399,8 @@
         "Plant Study"
       ],
       "themes": [
-        "Nature"
+        "Nature",
+        "Tropic"
       ],
       "width": 3840,
       "height": 2160,
@@ -93909,9 +94007,8 @@
           "reference": "/galleries/vegetation/1440p/digital-shamans-unreal4-phantom-environments-13-srgb.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/vegetation/1440p/digital-shamans-unreal4-phantom-environments-13-srgb.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:13:25.6560019+00:00"
         },
         "width": {
           "source": "derived",
@@ -93967,7 +94064,8 @@
         "Low Lighting"
       ],
       "themes": [
-        "Nature"
+        "Nature",
+        "Swampland"
       ],
       "width": 3840,
       "height": 1950,
@@ -99825,9 +99923,8 @@
           "reference": "/galleries/phantom-covert-ops/1440p/digital-shamans-unreal4-phantom-environments-08b-srgb.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/phantom-covert-ops/1440p/digital-shamans-unreal4-phantom-environments-08b-srgb.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:13:25.6560019+00:00"
         },
         "width": {
           "source": "derived",
@@ -99883,7 +99980,8 @@
         "Low Lighting"
       ],
       "themes": [
-        "Nature"
+        "Nature",
+        "Swampland"
       ],
       "width": 3840,
       "height": 1950,
