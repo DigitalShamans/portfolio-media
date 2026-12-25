@@ -911,6 +911,34 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "engine": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "project": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
         }
       },
       "tags": [
@@ -919,7 +947,24 @@
       ],
       "width": 1920,
       "height": 1080,
-      "description": "A six-panel sheet shows racks of metal cylinders, water treatment equipment and a canvas shelter from two angles."
+      "description": "A six-panel sheet shows racks of metal cylinders, water treatment equipment and a canvas shelter from two angles.",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ],
+      "artStyle": "Realistic",
+      "engine": "CryEngine",
+      "genre": [
+        "First Person Shooter"
+      ],
+      "project": "Sniper Ghost Warrior 2",
+      "themes": [
+        "Industrial",
+        "Military"
+      ],
+      "title": "Sniper Ghost Warrior 2 - Generic Props"
     },
     "0302fbdb-d169-8d79-bf47-dff587a00ace": {
       "media": [
@@ -2748,6 +2793,22 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "engine": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
         }
       },
       "tags": [
@@ -2757,7 +2818,20 @@
       ],
       "width": 1920,
       "height": 1080,
-      "description": "A tan precision rifle with a box magazine and pale bipod appears in profile and close-ups of the handguard and optic."
+      "description": "A tan precision rifle with a box magazine and pale bipod appears in profile and close-ups of the handguard and optic.",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ],
+      "engine": "CryEngine",
+      "genre": [
+        "First Person Shooter"
+      ],
+      "themes": [
+        "Military"
+      ]
     },
     "09ca8f89-8aee-83e1-a052-640089b1949e": {
       "media": [
@@ -3236,6 +3310,22 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "engine": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
         }
       },
       "tags": [
@@ -3245,7 +3335,20 @@
       ],
       "width": 1920,
       "height": 1080,
-      "description": "Three close angles show a scoped rifle’s barrel end, weathered receiver and barrel hardware."
+      "description": "Three close angles show a scoped rifle’s barrel end, weathered receiver and barrel hardware.",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ],
+      "engine": "CryEngine",
+      "genre": [
+        "First Person Shooter"
+      ],
+      "themes": [
+        "Military"
+      ]
     },
     "0a74e9c5-6de8-846b-9613-cf6d7555aa7f": {
       "media": [
@@ -4320,6 +4423,30 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "engine": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "project": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
         }
       },
       "tags": [
@@ -4328,7 +4455,20 @@
       ],
       "width": 1920,
       "height": 1080,
-      "description": "A lineup of control consoles, ventilation units, a wire-caged tank and a metal equipment cabinet shows the range of industrial props."
+      "description": "A lineup of control consoles, ventilation units, a wire-caged tank and a metal equipment cabinet shows the range of industrial props.",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ],
+      "artStyle": "Realistic",
+      "engine": "CryEngine",
+      "genre": [
+        "First Person Shooter"
+      ],
+      "project": "Sniper Ghost Warrior 2",
+      "title": "Sniper Ghost Warrior 2 - Generic Props"
     },
     "0d6447a4-212d-865f-a5ff-e5232083a897": {
       "media": [
@@ -5000,6 +5140,22 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "engine": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
         }
       },
       "tags": [
@@ -5008,7 +5164,20 @@
       ],
       "width": 1920,
       "height": 1080,
-      "description": "Cool blue lighting picks out the long suppressor and wood thumbhole stock in this dark rifle presentation."
+      "description": "Cool blue lighting picks out the long suppressor and wood thumbhole stock in this dark rifle presentation.",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ],
+      "engine": "CryEngine",
+      "genre": [
+        "First Person Shooter"
+      ],
+      "themes": [
+        "Military"
+      ]
     },
     "0f60804e-4d29-8e98-8ed6-ae62896725ec": {
       "media": [
@@ -5753,6 +5922,34 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "engine": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "project": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
         }
       },
       "tags": [
@@ -5762,7 +5959,23 @@
       ],
       "width": 1920,
       "height": 1080,
-      "description": "White-wrapped cartons on a pallet are shown alongside bundled parcels and a worn wooden shipping crate."
+      "description": "White-wrapped cartons on a pallet are shown alongside bundled parcels and a worn wooden shipping crate.",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ],
+      "artStyle": "Realistic",
+      "engine": "CryEngine",
+      "genre": [
+        "First Person Shooter"
+      ],
+      "project": "Sniper Ghost Warrior 2",
+      "themes": [
+        "Industrial"
+      ],
+      "title": "Sniper Ghost Warrior 2 - Generic Props"
     },
     "11335e29-12e8-8603-a5e6-54b3a2bf9838": {
       "media": [
@@ -7485,6 +7698,34 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "engine": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "project": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
         }
       },
       "tags": [
@@ -7493,7 +7734,24 @@
       ],
       "width": 1920,
       "height": 1080,
-      "description": "An industrial equipment lineup groups a cylinder rack and access steps with green machinery, a tall tank and a bank of canisters."
+      "description": "An industrial equipment lineup groups a cylinder rack and access steps with green machinery, a tall tank and a bank of canisters.",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ],
+      "artStyle": "Realistic",
+      "engine": "CryEngine",
+      "genre": [
+        "First Person Shooter"
+      ],
+      "project": "Sniper Ghost Warrior 2",
+      "themes": [
+        "Industrial",
+        "Military"
+      ],
+      "title": "Sniper Ghost Warrior 2 - Generic Props"
     },
     "16a7a069-3adc-876b-8406-e737c4032a87": {
       "media": [
@@ -8336,7 +8594,7 @@
         },
         "title": {
           "source": "manual",
-          "modifiedAt": "2026-12-07T07:27:31.5041796+00:00"
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
         },
         "artStyle": {
           "source": "manual",
@@ -8345,6 +8603,10 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
         }
       },
       "tags": [
@@ -8378,9 +8640,12 @@
           "modifiedAt": "2026-12-03T03:20:59Z"
         }
       },
-      "title": "Strange Brigade",
+      "title": "Strange Brigade - Mine - Cart",
       "artStyle": "Stylised",
-      "description": "An in-game view shows a figure beside a wooden crate among rail tracks and stone walls in a dim underground chamber."
+      "description": "An in-game view shows a figure beside a wooden crate among rail tracks and stone walls in a dim underground chamber.",
+      "themes": [
+        "Nature"
+      ]
     },
     "19157778-8d6e-86df-a558-6d4c7cd6aee5": {
       "media": [
@@ -11458,6 +11723,10 @@
         "responsibilities": {
           "source": "manual",
           "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
+        },
+        "project": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
         }
       },
       "tags": [
@@ -11483,7 +11752,8 @@
         "uv mapping",
         "texturing",
         "rendering."
-      ]
+      ],
+      "project": "External Visualisations"
     },
     "1fbafaf4-6ee7-89d0-95df-8d4f6a02d4d4": {
       "media": [
@@ -13304,6 +13574,10 @@
         "responsibilities": {
           "source": "manual",
           "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
+        },
+        "project": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
         }
       },
       "tags": [
@@ -13330,7 +13604,8 @@
         "uv mapping",
         "texturing",
         "rendering."
-      ]
+      ],
+      "project": "External Visualisations"
     },
     "2414ec7f-e9c9-8f36-b293-4619e633445a": {
       "media": [
@@ -13800,6 +14075,34 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "engine": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "project": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
         }
       },
       "tags": [
@@ -13808,7 +14111,23 @@
       ],
       "width": 1920,
       "height": 1080,
-      "description": "An open canvas field shelter reveals folding cots and bedrolls, with guy ropes and equipment arranged around the entrance."
+      "description": "An open canvas field shelter reveals folding cots and bedrolls, with guy ropes and equipment arranged around the entrance.",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ],
+      "artStyle": "Realistic",
+      "engine": "CryEngine",
+      "genre": [
+        "First Person Shooter"
+      ],
+      "project": "Sniper Ghost Warrior 2",
+      "themes": [
+        "Military"
+      ],
+      "title": "Sniper Ghost Warrior 2 - Generic Props"
     },
     "2542cc77-28d2-8ace-a901-673c0d7e39d1": {
       "media": [
@@ -13858,6 +14177,10 @@
         "responsibilities": {
           "source": "manual",
           "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
+        },
+        "project": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
         }
       },
       "tags": [
@@ -13884,7 +14207,8 @@
         "uv mapping",
         "texturing",
         "rendering."
-      ]
+      ],
+      "project": "External Visualisations"
     },
     "2550ac3b-0a48-8e8c-9216-67375092d989": {
       "media": [
@@ -14196,6 +14520,22 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "engine": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
         }
       },
       "tags": [
@@ -14205,7 +14545,20 @@
       ],
       "width": 1920,
       "height": 1080,
-      "description": "A black scoped rifle with a long rectangular barrel shroud is shown in profile above two views looking along its rail."
+      "description": "A black scoped rifle with a long rectangular barrel shroud is shown in profile above two views looking along its rail.",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ],
+      "engine": "CryEngine",
+      "genre": [
+        "First Person Shooter"
+      ],
+      "themes": [
+        "Military"
+      ]
     },
     "25dff007-c899-813c-bac0-d4acebb48ecd": {
       "media": [
@@ -16089,7 +16442,7 @@
         },
         "title": {
           "source": "manual",
-          "modifiedAt": "2026-12-07T07:27:31.5041796+00:00"
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
         },
         "artStyle": {
           "source": "manual",
@@ -16098,6 +16451,10 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
         }
       },
       "tags": [
@@ -16131,9 +16488,12 @@
           "modifiedAt": "2026-12-03T03:20:59Z"
         }
       },
-      "title": "Strange Brigade",
+      "title": "Strange Brigade - Mine - Cart",
       "artStyle": "Stylised",
-      "description": "Three views show a low wooden chest tucked into a dark, rocky setting, including a close-up of its metal fittings."
+      "description": "Three views show a low wooden chest tucked into a dark, rocky setting, including a close-up of its metal fittings.",
+      "themes": [
+        "Nature"
+      ]
     },
     "2af60757-da77-8165-8478-b7dbcf2ef801": {
       "media": [
@@ -16163,6 +16523,22 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "engine": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
         }
       },
       "tags": [
@@ -16172,7 +16548,20 @@
       ],
       "width": 1920,
       "height": 1080,
-      "description": "An olive rifle with a padded stock and large scope is shown in side view and close-ups from both ends."
+      "description": "An olive rifle with a padded stock and large scope is shown in side view and close-ups from both ends.",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ],
+      "engine": "CryEngine",
+      "genre": [
+        "First Person Shooter"
+      ],
+      "themes": [
+        "Military"
+      ]
     },
     "2b2292e5-88fb-8cfa-8557-5da83075700b": {
       "media": [
@@ -16450,6 +16839,10 @@
         "responsibilities": {
           "source": "manual",
           "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
+        },
+        "project": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
         }
       },
       "tags": [
@@ -16476,7 +16869,8 @@
         "uv mapping",
         "texturing",
         "rendering."
-      ]
+      ],
+      "project": "External Visualisations"
     },
     "2c08b093-29d4-8aa1-a4ee-dec04661880f": {
       "media": [
@@ -17546,6 +17940,14 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
         }
       },
       "tags": [
@@ -17589,7 +17991,11 @@
           "role": "Art Director"
         }
       ],
-      "description": "Two grassy terrain tiles show a recessed burrow entrance and a matching stretch of unbroken ground."
+      "description": "Two grassy terrain tiles show a recessed burrow entrance and a matching stretch of unbroken ground.",
+      "themes": [
+        "Nature"
+      ],
+      "title": "Survisland - Rat Lair"
     },
     "2e01c649-6a9d-88af-b36b-934055611cc6": {
       "media": [
@@ -17847,6 +18253,10 @@
         "responsibilities": {
           "source": "manual",
           "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
+        },
+        "project": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
         }
       },
       "tags": [
@@ -17873,7 +18283,8 @@
         "uv mapping",
         "texturing",
         "rendering."
-      ]
+      ],
+      "project": "External Visualisations"
     },
     "2e1a414b-22c6-801a-baab-2f429864d391": {
       "media": [
@@ -18130,6 +18541,22 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "project": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
         }
       },
       "tags": [
@@ -18138,7 +18565,18 @@
       ],
       "width": 2560,
       "height": 1366,
-      "description": "Rectangular and torn net panels are laid out beside dark triangular mesh sections to show their different shapes."
+      "description": "Rectangular and torn net panels are laid out beside dark triangular mesh sections to show their different shapes.",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "Oculus Quest VR"
+      ],
+      "project": "Phantom: Covert Ops",
+      "themes": [
+        "Pirate"
+      ],
+      "title": "Phantom: Covert Ops - Net"
     },
     "2f5a73bc-fcb5-8857-8372-4d96050565fa": {
       "media": [
@@ -21588,6 +22026,34 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "engine": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "project": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
         }
       },
       "tags": [
@@ -21596,7 +22062,23 @@
       ],
       "width": 3840,
       "height": 2160,
-      "description": "Two elongated icicle pairs and five squat, spiralling ice formations are presented side by side on a dark background."
+      "description": "Two elongated icicle pairs and five squat, spiralling ice formations are presented side by side on a dark background.",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "Meta Quest 2 VR"
+      ],
+      "artStyle": "Stylised",
+      "engine": "Unreal Engine 4",
+      "genre": [
+        "VR Arcade Snowboarding Simulation"
+      ],
+      "project": "Carve Snowboarding",
+      "themes": [
+        "Nature"
+      ],
+      "title": "Carve Snowboarding - Environmental Assets"
     },
     "38866513-8af8-89ea-b40e-eab9eb842d17": {
       "media": [
@@ -22809,11 +23291,15 @@
         },
         "title": {
           "source": "manual",
-          "modifiedAt": "2026-12-07T07:27:31.5041796+00:00"
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
         },
         "contributors": {
           "source": "manual",
           "modifiedAt": "2026-12-07T07:27:31.5041796+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
         }
       },
       "tags": [
@@ -22845,12 +23331,16 @@
       "genre": [
         "FPP Stealth Shooter"
       ],
-      "title": "Phantom: Covert Ops - Assets",
+      "title": "Phantom: Covert Ops - Boat Hoist",
       "contributors": [
         {
           "name": "Artur Perzyna",
           "role": "Environment Artist"
         }
+      ],
+      "themes": [
+        "Military",
+        "Industrial"
       ]
     },
     "3be51dd3-6e75-877a-b345-e1d1924e0c02": {
@@ -23494,6 +23984,34 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "engine": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "project": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
         }
       },
       "tags": [
@@ -23503,7 +24021,23 @@
       ],
       "width": 3840,
       "height": 2160,
-      "description": "Cabin furnishing renders show a wall rail with a hanging towel, a vintage radio, a bench with a blue blanket and a red plaid sofa."
+      "description": "Cabin furnishing renders show a wall rail with a hanging towel, a vintage radio, a bench with a blue blanket and a red plaid sofa.",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "Meta Quest 2 VR"
+      ],
+      "artStyle": "Stylised",
+      "engine": "Unreal Engine 4",
+      "genre": [
+        "VR Arcade Snowboarding Simulation"
+      ],
+      "project": "Carve Snowboarding",
+      "themes": [
+        "Cozy Winter House"
+      ],
+      "title": "Carve Snowboarding - Winter House - Furniture"
     },
     "3d6b7c70-3bd0-8b20-b7ce-6daa052378bb": {
       "media": [
@@ -24512,6 +25046,10 @@
         "responsibilities": {
           "source": "manual",
           "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
+        },
+        "project": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
         }
       },
       "tags": [
@@ -24538,7 +25076,8 @@
         "uv mapping",
         "texturing",
         "rendering."
-      ]
+      ],
+      "project": "External Visualisations"
     },
     "4048bda7-2fb1-8a8a-ac88-702f082fea35": {
       "media": [
@@ -25263,6 +25802,10 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
         }
       },
       "tags": [
@@ -25299,7 +25842,10 @@
           "role": "Environment Artist"
         }
       ],
-      "description": "Two yellow-and-black views of the circular noise maker flank an untextured render and a small material inset."
+      "description": "Two yellow-and-black views of the circular noise maker flank an untextured render and a small material inset.",
+      "themes": [
+        "Military"
+      ]
     },
     "41d37f39-d3a2-8571-aa66-d1641ddbb71b": {
       "media": [
@@ -25656,6 +26202,34 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "engine": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "project": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
         }
       },
       "tags": [
@@ -25665,7 +26239,23 @@
       ],
       "width": 3840,
       "height": 2160,
-      "description": "A multi-pane wooden window is paired with hanging hardware and three grey curtain arrangements, from loose to tied back."
+      "description": "A multi-pane wooden window is paired with hanging hardware and three grey curtain arrangements, from loose to tied back.",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "Meta Quest 2 VR"
+      ],
+      "artStyle": "Stylised",
+      "engine": "Unreal Engine 4",
+      "genre": [
+        "VR Arcade Snowboarding Simulation"
+      ],
+      "project": "Carve Snowboarding",
+      "themes": [
+        "Cozy Winter House"
+      ],
+      "title": "Carve Snowboarding - Winter House Props"
     },
     "42f11d84-37c2-82e3-92eb-25845c405ea1": {
       "media": [
@@ -27175,7 +27765,7 @@
         },
         "title": {
           "source": "manual",
-          "modifiedAt": "2026-12-07T07:27:31.5041796+00:00"
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
         },
         "artStyle": {
           "source": "manual",
@@ -27184,6 +27774,10 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
         }
       },
       "tags": [
@@ -27217,9 +27811,13 @@
           "modifiedAt": "2026-12-03T03:20:59Z"
         }
       },
-      "title": "Strange Brigade",
+      "title": "Strange Brigade - Radio 02",
       "artStyle": "Stylised",
-      "description": "A wooden tabletop radio sits on a crate among desert ruins, with palm trees and a pyramid visible beyond the sandstone."
+      "description": "A wooden tabletop radio sits on a crate among desert ruins, with palm trees and a pyramid visible beyond the sandstone.",
+      "themes": [
+        "Ancient",
+        "Victorian"
+      ]
     },
     "457d3349-7149-828a-b941-b0eab35a7206": {
       "media": [
@@ -28111,6 +28709,34 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "engine": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "project": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
         }
       },
       "tags": [
@@ -28120,7 +28746,23 @@
       ],
       "width": 3840,
       "height": 2160,
-      "description": "A compact cabin kitchen features a white refrigerator, sea-green cupboards and a wood counter beneath a loft with a rough plank railing."
+      "description": "A compact cabin kitchen features a white refrigerator, sea-green cupboards and a wood counter beneath a loft with a rough plank railing.",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "Meta Quest 2 VR"
+      ],
+      "artStyle": "Stylised",
+      "engine": "Unreal Engine 4",
+      "genre": [
+        "VR Arcade Snowboarding Simulation"
+      ],
+      "project": "Carve Snowboarding",
+      "themes": [
+        "Cozy Winter House"
+      ],
+      "title": "Carve Snowboarding - Winter House Kitchen"
     },
     "4739d585-e9eb-84a5-a3ba-59fb4aa976e7": {
       "media": [
@@ -29449,6 +30091,10 @@
         "responsibilities": {
           "source": "manual",
           "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
+        },
+        "project": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
         }
       },
       "tags": [
@@ -29475,7 +30121,8 @@
         "uv mapping",
         "texturing",
         "rendering."
-      ]
+      ],
+      "project": "External Visualisations"
     },
     "4d1d3e1b-7300-84dc-a9d7-b684ed155a6b": {
       "media": [
@@ -30450,9 +31097,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/props/1440p/digital-shamans-artur-perzyna-barriers-compose6-srgb.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
         },
         "width": {
           "source": "derived",
@@ -30465,15 +31111,58 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "engine": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "project": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
         }
       },
       "tags": [
         "Barricades",
-        "Environment Props"
+        "Environment Props",
+        "Generic Props",
+        "Barriers",
+        "Street"
       ],
       "width": 1920,
       "height": 1080,
-      "description": "A crowd-control rail, solid concrete blocks and freestanding mesh barricades are displayed as distinct barrier types."
+      "description": "A crowd-control rail, solid concrete blocks and freestanding mesh barricades are displayed as distinct barrier types.",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ],
+      "artStyle": "Realistic",
+      "engine": "CryEngine",
+      "genre": [
+        "FPP Stealth Shooter"
+      ],
+      "project": "Sniper Ghost Warrior 2",
+      "themes": [
+        "Industrial",
+        "Street"
+      ]
     },
     "4f343838-95eb-8e50-94f4-5135f43791a3": {
       "media": [
@@ -32391,6 +33080,10 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
         }
       },
       "tags": [
@@ -32399,7 +33092,11 @@
       ],
       "width": 2560,
       "height": 1440,
-      "description": "Four renders compare clay, untextured and finished treatments of a compact sci-fi terminal with a fold-up display and three splayed legs."
+      "description": "Four renders compare clay, untextured and finished treatments of a compact sci-fi terminal with a fold-up display and three splayed legs.",
+      "themes": [
+        "Military",
+        "Technology"
+      ]
     },
     "55eaa407-a736-828e-89bc-cc5a3eccf3e3": {
       "media": [
@@ -33072,9 +33769,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/firearms/1440p/digital-shamans-phantom-aksm-unreal4-impr-04.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
         },
         "width": {
           "source": "derived",
@@ -33117,11 +33813,15 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
         }
       },
       "tags": [
         "Rifle",
-        "Prop Model"
+        "Weapon"
       ],
       "width": 3840,
       "height": 2049,
@@ -33153,7 +33853,10 @@
           "role": "Environment Artist"
         }
       ],
-      "description": "A wood-trimmed rifle with a folding metal stock is shown in profile and from the player’s viewpoint."
+      "description": "A wood-trimmed rifle with a folding metal stock is shown in profile and from the player’s viewpoint.",
+      "themes": [
+        "Military"
+      ]
     },
     "579a103b-f5d5-8af7-8a5d-a4a344638c5b": {
       "media": [
@@ -38267,6 +38970,10 @@
         "responsibilities": {
           "source": "manual",
           "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
+        },
+        "project": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
         }
       },
       "tags": [
@@ -38293,7 +39000,8 @@
         "uv mapping",
         "texturing",
         "rendering."
-      ]
+      ],
+      "project": "External Visualisations"
     },
     "63b5671b-f704-8ba7-9f45-718523c2c54d": {
       "media": [
@@ -38343,6 +39051,10 @@
         "responsibilities": {
           "source": "manual",
           "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
+        },
+        "project": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
         }
       },
       "tags": [
@@ -38369,7 +39081,8 @@
         "uv mapping",
         "texturing",
         "rendering."
-      ]
+      ],
+      "project": "External Visualisations"
     },
     "63d134dd-8d74-80eb-b7ab-9fb22d3163f1": {
       "media": [
@@ -40022,6 +40735,10 @@
         "responsibilities": {
           "source": "manual",
           "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
+        },
+        "project": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
         }
       },
       "tags": [
@@ -40048,7 +40765,8 @@
         "uv mapping",
         "texturing",
         "rendering."
-      ]
+      ],
+      "project": "External Visualisations"
     },
     "681e5b01-9758-826d-a917-cd02c09d697a": {
       "media": [
@@ -41679,6 +42397,22 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "engine": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
         }
       },
       "tags": [
@@ -41688,7 +42422,20 @@
       ],
       "width": 1920,
       "height": 1080,
-      "description": "A tan rifle presentation focuses on its scope, including the green-tinted sight picture and separated optic components."
+      "description": "A tan rifle presentation focuses on its scope, including the green-tinted sight picture and separated optic components.",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ],
+      "engine": "CryEngine",
+      "genre": [
+        "First Person Shooter"
+      ],
+      "themes": [
+        "Military"
+      ]
     },
     "6c0c5492-feec-8047-b8d2-34a23907c0c2": {
       "media": [
@@ -42039,6 +42786,22 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "project": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
         }
       },
       "tags": [
@@ -42047,7 +42810,19 @@
       ],
       "width": 3840,
       "height": 2049,
-      "description": "Two red portable generators flank concrete barrier modules topped with coiled wire."
+      "description": "Two red portable generators flank concrete barrier modules topped with coiled wire.",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "Oculus Quest VR"
+      ],
+      "project": "Phantom: Covert Ops",
+      "themes": [
+        "Military",
+        "Industrial"
+      ],
+      "title": "Phantom: Covert Ops - Props"
     },
     "6dc2972d-e1f7-848f-b23a-9cd537612904": {
       "media": [
@@ -42700,6 +43475,34 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "engine": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "project": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
         }
       },
       "tags": [
@@ -42709,7 +43512,23 @@
       ],
       "width": 3840,
       "height": 2160,
-      "description": "An assortment of cabin decor places potted plants, lamps and scattered cushions around a round, dark red rug."
+      "description": "An assortment of cabin decor places potted plants, lamps and scattered cushions around a round, dark red rug.",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "Meta Quest 2 VR"
+      ],
+      "artStyle": "Stylised",
+      "engine": "Unreal Engine 4",
+      "genre": [
+        "VR Arcade Snowboarding Simulation"
+      ],
+      "project": "Carve Snowboarding",
+      "themes": [
+        "Cozy Winter House"
+      ],
+      "title": "Carve Snowboarding - Winter House - Props"
     },
     "707d51b6-0070-8c50-af36-033e77d76de1": {
       "media": [
@@ -43997,9 +44816,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/props/1440p/digital-shamans-artur-perzyna-barriers-compose1-srgb.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
         },
         "width": {
           "source": "derived",
@@ -44012,15 +44830,58 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "engine": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "project": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
         }
       },
       "tags": [
         "Barricades",
-        "Environment Props"
+        "Environment Props",
+        "Generic Props",
+        "Barriers",
+        "Street"
       ],
       "width": 1920,
       "height": 1080,
-      "description": "An orange traffic drum, stacked tyres, striped road barricades and a blue trestle form a set of roadside obstructions."
+      "description": "An orange traffic drum, stacked tyres, striped road barricades and a blue trestle form a set of roadside obstructions.",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ],
+      "artStyle": "Realistic",
+      "engine": "CryEngine",
+      "genre": [
+        "FPP Stealth Shooter"
+      ],
+      "project": "Sniper Ghost Warrior 2",
+      "themes": [
+        "Industrial",
+        "Street"
+      ]
     },
     "7391bcb2-371a-8557-a5ec-839f7d424519": {
       "media": [
@@ -45372,6 +46233,10 @@
         "responsibilities": {
           "source": "manual",
           "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
+        },
+        "project": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
         }
       },
       "tags": [
@@ -45400,7 +46265,8 @@
         "uv mapping",
         "texturing",
         "rendering."
-      ]
+      ],
+      "project": "External Visualisations"
     },
     "76c7ad4c-bdfa-8dfc-a1c8-c7aa901b14cc": {
       "media": [
@@ -47235,9 +48101,8 @@
           "reference": "/galleries/props/1440p/digital-shamans-airship-02.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/props/1440p/digital-shamans-airship-02.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
         },
         "width": {
           "source": "derived",
@@ -47280,7 +48145,9 @@
         "Asset Presentation"
       ],
       "themes": [
-        "Aviation"
+        "Aviation",
+        "Ancient",
+        "Victorian"
       ],
       "width": 3840,
       "height": 2160,
@@ -48377,9 +49244,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/props/1440p/digital-shamans-artur-perzyna-barriers-compose5-srgb.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
         },
         "width": {
           "source": "derived",
@@ -48392,15 +49258,58 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "engine": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "project": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
         }
       },
       "tags": [
         "Barricades",
-        "Environment Props"
+        "Environment Props",
+        "Generic Props",
+        "Barriers",
+        "Street"
       ],
       "width": 1920,
       "height": 1080,
-      "description": "A roll-up shutter, concrete wall panels and two curved runs of weathered corrugated metal are shown in separate views."
+      "description": "A roll-up shutter, concrete wall panels and two curved runs of weathered corrugated metal are shown in separate views.",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ],
+      "artStyle": "Realistic",
+      "engine": "CryEngine",
+      "genre": [
+        "FPP Stealth Shooter"
+      ],
+      "project": "Sniper Ghost Warrior 2",
+      "themes": [
+        "Industrial",
+        "Street"
+      ]
     },
     "7f716d9c-1ccf-8c5c-af9f-3d56543c65a6": {
       "media": [
@@ -50336,6 +51245,34 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "engine": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "project": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
         }
       },
       "tags": [
@@ -50345,7 +51282,23 @@
       ],
       "width": 1920,
       "height": 1080,
-      "description": "A cluster of warehouse props combines a yellow forklift, a red hand truck, wrapped stock, crates and wooden pallets."
+      "description": "A cluster of warehouse props combines a yellow forklift, a red hand truck, wrapped stock, crates and wooden pallets.",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ],
+      "artStyle": "Realistic",
+      "engine": "CryEngine",
+      "genre": [
+        "First Person Shooter"
+      ],
+      "project": "Sniper Ghost Warrior 2",
+      "themes": [
+        "Industrial"
+      ],
+      "title": "Sniper Ghost Warrior 2 - Generic Props"
     },
     "83f87360-295e-8c19-b6e7-b3676a77228f": {
       "media": [
@@ -51949,9 +52902,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/props/1440p/digital-shamans-artur-perzyna-barriers-compose3-srgb.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
         },
         "width": {
           "source": "derived",
@@ -51964,15 +52916,58 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "engine": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "project": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
         }
       },
       "tags": [
         "Barricades",
-        "Environment Props"
+        "Environment Props",
+        "Generic Props",
+        "Barriers",
+        "Street"
       ],
       "width": 1920,
       "height": 1080,
-      "description": "Weathered concrete dividers are shown beside corrugated metal guardrail pieces, with chipped edges and rust visible."
+      "description": "Weathered concrete dividers are shown beside corrugated metal guardrail pieces, with chipped edges and rust visible.",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ],
+      "artStyle": "Realistic",
+      "engine": "CryEngine",
+      "genre": [
+        "FPP Stealth Shooter"
+      ],
+      "project": "Sniper Ghost Warrior 2",
+      "themes": [
+        "Industrial",
+        "Street"
+      ]
     },
     "8a432b5c-bccd-85de-bec9-888fd16641be": {
       "media": [
@@ -52002,6 +52997,22 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "project": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
         }
       },
       "tags": [
@@ -52010,7 +53021,18 @@
       ],
       "width": 3840,
       "height": 2049,
-      "description": "Three views show a concrete watchtower with a windowed observation room, sloping roof and weathered panels."
+      "description": "Three views show a concrete watchtower with a windowed observation room, sloping roof and weathered panels.",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "Oculus Quest VR"
+      ],
+      "project": "Phantom: Covert Ops",
+      "themes": [
+        "Military"
+      ],
+      "title": "Phantom: Covert Ops - Watch Tower"
     },
     "8a9808ff-cbc6-8f98-9f99-1b73565be770": {
       "media": [
@@ -52752,6 +53774,34 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "engine": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "project": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
         }
       },
       "tags": [
@@ -52760,7 +53810,23 @@
       ],
       "width": 1920,
       "height": 1080,
-      "description": "Separate views show a wall-mounted ventilation unit, a tall cylindrical tank, a framed bank of canisters and several electrical boxes."
+      "description": "Separate views show a wall-mounted ventilation unit, a tall cylindrical tank, a framed bank of canisters and several electrical boxes.",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ],
+      "artStyle": "Realistic",
+      "engine": "CryEngine",
+      "genre": [
+        "First Person Shooter"
+      ],
+      "project": "Sniper Ghost Warrior 2",
+      "themes": [
+        "Industrial"
+      ],
+      "title": "Sniper Ghost Warrior 2 - Generic Props"
     },
     "8b135e49-d1ff-8944-a8a8-0c00ce4c1225": {
       "media": [
@@ -53848,6 +54914,34 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "engine": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "project": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
         }
       },
       "tags": [
@@ -53856,7 +54950,24 @@
       ],
       "width": 1920,
       "height": 1080,
-      "description": "Front and rear views reveal the controls, fans and grilles of several portable generators and electrical units."
+      "description": "Front and rear views reveal the controls, fans and grilles of several portable generators and electrical units.",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ],
+      "artStyle": "Realistic",
+      "engine": "CryEngine",
+      "genre": [
+        "First Person Shooter"
+      ],
+      "project": "Sniper Ghost Warrior 2",
+      "themes": [
+        "Military",
+        "Industrial"
+      ],
+      "title": "Sniper Ghost Warrior 2 - Generic Props"
     },
     "8cf1ad6a-d6ec-8dd8-9338-fe95484a0940": {
       "media": [
@@ -53886,6 +54997,10 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
         }
       },
       "tags": [
@@ -53894,7 +55009,11 @@
       ],
       "width": 3840,
       "height": 2160,
-      "description": "Front and rear renders show a green, three-legged console with an angled screen, keypad and weathered metal casing."
+      "description": "Front and rear renders show a green, three-legged console with an angled screen, keypad and weathered metal casing.",
+      "themes": [
+        "Military",
+        "Technology"
+      ]
     },
     "8d02831c-79e4-863e-8b4b-7631f8bf97d2": {
       "media": [
@@ -57738,6 +58857,22 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "engine": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
         }
       },
       "tags": [
@@ -57747,7 +58882,20 @@
       ],
       "width": 1920,
       "height": 1080,
-      "description": "Side and rear views emphasize the tan rifle’s open stock, thick recoil pad and dark scope mounts."
+      "description": "Side and rear views emphasize the tan rifle’s open stock, thick recoil pad and dark scope mounts.",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ],
+      "engine": "CryEngine",
+      "genre": [
+        "First Person Shooter"
+      ],
+      "themes": [
+        "Military"
+      ]
     },
     "976aaa82-b61b-8381-803e-702a772c8565": {
       "media": [
@@ -58188,6 +59336,30 @@
         "themes": {
           "source": "manual",
           "modifiedAt": "2026-12-25T08:35:53.2647598+00:00"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "engine": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "project": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
         }
       },
       "tags": [
@@ -58202,7 +59374,20 @@
       "description": "Texture maps, gray model views and white renders break down the same compact pistol design on a single board.",
       "themes": [
         "Futuristic"
-      ]
+      ],
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ],
+      "artStyle": "Realistic",
+      "engine": "CryEngine",
+      "genre": [
+        "First Person Shooter"
+      ],
+      "project": "Fan Art",
+      "title": "Phalanx - Daylight"
     },
     "97fba5aa-3fac-8e21-9d04-bbe7c2ee352b": {
       "media": [
@@ -60589,6 +61774,22 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "engine": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
         }
       },
       "tags": [
@@ -60598,7 +61799,20 @@
       ],
       "width": 1920,
       "height": 1080,
-      "description": "A metal rifle with an open-frame stock and folding bipod is presented from both sides with an inset of the scope."
+      "description": "A metal rifle with an open-frame stock and folding bipod is presented from both sides with an inset of the scope.",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ],
+      "engine": "CryEngine",
+      "genre": [
+        "First Person Shooter"
+      ],
+      "themes": [
+        "Military"
+      ]
     },
     "9c4f866d-71bf-8a29-bec4-50b9789d8ec5": {
       "media": [
@@ -61152,6 +62366,34 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "engine": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "project": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
         }
       },
       "tags": [
@@ -61160,7 +62402,24 @@
       ],
       "width": 1920,
       "height": 1080,
-      "description": "Two green field desks hold electrical units and paperwork, with a freestanding map, bags and canisters arranged around them."
+      "description": "Two green field desks hold electrical units and paperwork, with a freestanding map, bags and canisters arranged around them.",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ],
+      "artStyle": "Realistic",
+      "engine": "CryEngine",
+      "genre": [
+        "First Person Shooter"
+      ],
+      "project": "Sniper Ghost Warrior 2",
+      "themes": [
+        "Industrial",
+        "Military"
+      ],
+      "title": "Sniper Ghost Warrior 2 - Generic Props"
     },
     "9cdf7804-8c12-80b8-b9e9-c93188a00d58": {
       "media": [
@@ -61586,6 +62845,34 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "engine": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "project": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
         }
       },
       "tags": [
@@ -61594,7 +62881,23 @@
       ],
       "width": 1920,
       "height": 1080,
-      "description": "Camp props include a folding table, a stone-ringed fire, a lamp, headphones, wire frames and several soft canvas packs."
+      "description": "Camp props include a folding table, a stone-ringed fire, a lamp, headphones, wire frames and several soft canvas packs.",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ],
+      "artStyle": "Realistic",
+      "engine": "CryEngine",
+      "genre": [
+        "First Person Shooter"
+      ],
+      "project": "Sniper Ghost Warrior 2",
+      "themes": [
+        "Military"
+      ],
+      "title": "Sniper Ghost Warrior 2 - Generic Props"
     },
     "9e9270ab-a5f7-8572-8b24-e05dd5d5a6a1": {
       "media": [
@@ -61859,6 +63162,34 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "engine": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "project": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
         }
       },
       "tags": [
@@ -61867,7 +63198,23 @@
       ],
       "width": 3840,
       "height": 2160,
-      "description": "Rows of frosted, layered spires and smaller ice formations accompany a snow wall pierced by irregular openings."
+      "description": "Rows of frosted, layered spires and smaller ice formations accompany a snow wall pierced by irregular openings.",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "Meta Quest 2 VR"
+      ],
+      "artStyle": "Stylised",
+      "engine": "Unreal Engine 4",
+      "genre": [
+        "VR Arcade Snowboarding Simulation"
+      ],
+      "project": "Carve Snowboarding",
+      "themes": [
+        "Nature"
+      ],
+      "title": "Carve Snowboarding - Environmental Assets"
     },
     "9f1bd7ee-4dcb-8cf7-b0c4-de75bb501a3d": {
       "media": [
@@ -62701,6 +64048,10 @@
         "responsibilities": {
           "source": "manual",
           "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
+        },
+        "project": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
         }
       },
       "tags": [
@@ -62727,7 +64078,8 @@
         "uv mapping",
         "texturing",
         "rendering."
-      ]
+      ],
+      "project": "External Visualisations"
     },
     "a2b15d67-7f53-8721-b4dc-38bf8cf271f3": {
       "media": [
@@ -65825,6 +67177,10 @@
         "responsibilities": {
           "source": "manual",
           "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
+        },
+        "project": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
         }
       },
       "tags": [
@@ -65853,7 +67209,8 @@
         "uv mapping",
         "texturing",
         "rendering."
-      ]
+      ],
+      "project": "External Visualisations"
     },
     "ad07ac29-426d-8514-a787-d8058fd289b7": {
       "media": [
@@ -67282,6 +68639,22 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "engine": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
         }
       },
       "tags": [
@@ -67290,7 +68663,20 @@
       ],
       "width": 1920,
       "height": 1080,
-      "description": "Tripod-mounted optical units are shown at three angles, with cables and small control boxes clustered around their legs."
+      "description": "Tripod-mounted optical units are shown at three angles, with cables and small control boxes clustered around their legs.",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ],
+      "engine": "CryEngine",
+      "genre": [
+        "First Person Shooter"
+      ],
+      "themes": [
+        "Military"
+      ]
     },
     "b0afddeb-6b9b-81c9-ba52-43fb396729a8": {
       "media": [
@@ -68146,6 +69532,10 @@
         "responsibilities": {
           "source": "manual",
           "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
+        },
+        "project": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
         }
       },
       "tags": [
@@ -68172,7 +69562,8 @@
         "uv mapping",
         "texturing",
         "rendering."
-      ]
+      ],
+      "project": "External Visualisations"
     },
     "b2cb7ae5-19c3-81a4-9d54-3780020c793a": {
       "media": [
@@ -69284,6 +70675,34 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "engine": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "project": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
         }
       },
       "tags": [
@@ -69293,7 +70712,23 @@
       ],
       "width": 1920,
       "height": 1080,
-      "description": "A stack of shrink-wrapped boards is shown with a metal-caged liquid container and a blue pallet jack."
+      "description": "A stack of shrink-wrapped boards is shown with a metal-caged liquid container and a blue pallet jack.",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ],
+      "artStyle": "Realistic",
+      "engine": "CryEngine",
+      "genre": [
+        "First Person Shooter"
+      ],
+      "project": "Sniper Ghost Warrior 2",
+      "themes": [
+        "Industrial"
+      ],
+      "title": "Sniper Ghost Warrior 2 - Generic Props"
     },
     "b41ff4ca-2ff9-8c68-b358-ff654f6fb7ad": {
       "media": [
@@ -70428,6 +71863,34 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "engine": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "project": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
         }
       },
       "tags": [
@@ -70437,7 +71900,23 @@
       ],
       "width": 1920,
       "height": 1080,
-      "description": "Caged loads, chemical canisters, a red hand truck and a bare pallet are laid out in separate panels."
+      "description": "Caged loads, chemical canisters, a red hand truck and a bare pallet are laid out in separate panels.",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ],
+      "artStyle": "Realistic",
+      "engine": "CryEngine",
+      "genre": [
+        "First Person Shooter"
+      ],
+      "project": "Sniper Ghost Warrior 2",
+      "themes": [
+        "Industrial"
+      ],
+      "title": "Sniper Ghost Warrior 2 - Generic Props"
     },
     "b7c5889d-7d50-83a7-86f0-9e0654c77322": {
       "media": [
@@ -70845,6 +72324,22 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "engine": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
         }
       },
       "tags": [
@@ -70854,7 +72349,20 @@
       ],
       "width": 1920,
       "height": 1080,
-      "description": "A long green scoped rifle is presented in profile alongside a vertical scope detail and a view looking along the receiver."
+      "description": "A long green scoped rifle is presented in profile alongside a vertical scope detail and a view looking along the receiver.",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ],
+      "engine": "CryEngine",
+      "genre": [
+        "First Person Shooter"
+      ],
+      "themes": [
+        "Military"
+      ]
     },
     "b9b753db-3e47-8ea7-a62b-b7dc0da69e11": {
       "media": [
@@ -71075,6 +72583,34 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "engine": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "project": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
         }
       },
       "tags": [
@@ -71083,7 +72619,23 @@
       ],
       "width": 1920,
       "height": 1080,
-      "description": "A folded stack of bedding, a canvas carry bag and two angles of a folding field cot are presented as individual props."
+      "description": "A folded stack of bedding, a canvas carry bag and two angles of a folding field cot are presented as individual props.",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ],
+      "artStyle": "Realistic",
+      "engine": "CryEngine",
+      "genre": [
+        "First Person Shooter"
+      ],
+      "project": "Sniper Ghost Warrior 2",
+      "themes": [
+        "Military"
+      ],
+      "title": "Sniper Ghost Warrior 2 - Generic Props"
     },
     "ba28731f-61e8-8f9a-8011-0df7364dffd8": {
       "media": [
@@ -73952,6 +75504,34 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "engine": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "project": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
         }
       },
       "tags": [
@@ -73960,7 +75540,25 @@
       ],
       "width": 1920,
       "height": 1080,
-      "description": "Three workstation designs pair a white standing terminal, a small console on a wheeled pedestal and a green field station."
+      "description": "Three workstation designs pair a white standing terminal, a small console on a wheeled pedestal and a green field station.",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ],
+      "artStyle": "Realistic",
+      "engine": "CryEngine",
+      "genre": [
+        "First Person Shooter"
+      ],
+      "project": "Sniper Ghost Warrior 2",
+      "themes": [
+        "Industrial",
+        "Military",
+        "Technology"
+      ],
+      "title": "Sniper Ghost Warrior 2 - Generic Props"
     },
     "c1ed0bba-8d11-8345-96c5-70528b457df6": {
       "media": [
@@ -74591,6 +76189,34 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "engine": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "project": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
         }
       },
       "tags": [
@@ -74599,7 +76225,23 @@
       ],
       "width": 1920,
       "height": 1080,
-      "description": "Two folding canvas cots with green bedding sit beside bundled sleeping gear and a small stone-ringed campfire."
+      "description": "Two folding canvas cots with green bedding sit beside bundled sleeping gear and a small stone-ringed campfire.",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ],
+      "artStyle": "Realistic",
+      "engine": "CryEngine",
+      "genre": [
+        "First Person Shooter"
+      ],
+      "project": "Sniper Ghost Warrior 2",
+      "themes": [
+        "Military"
+      ],
+      "title": "Sniper Ghost Warrior 2 - Generic Props"
     },
     "c3f6495a-47c5-8db5-b95d-49fb08891c76": {
       "media": [
@@ -75123,6 +76765,34 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "engine": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "project": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
         }
       },
       "tags": [
@@ -75131,7 +76801,20 @@
       ],
       "width": 3840,
       "height": 2160,
-      "description": "A rounded blue-grey mirror housing carries a Vitei Backroom logo, with a second view faintly visible behind it."
+      "description": "A rounded blue-grey mirror housing carries a Vitei Backroom logo, with a second view faintly visible behind it.",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "Meta Quest 2 VR"
+      ],
+      "artStyle": "Stylised",
+      "engine": "Unreal Engine 4",
+      "genre": [
+        "VR Arcade Snowboarding Simulation"
+      ],
+      "project": "Carve Snowboarding",
+      "title": "Carve Snowboarding - Billboard"
     },
     "c5955d64-65ac-8122-9548-f07589d65ad1": {
       "media": [
@@ -76570,6 +78253,10 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
         }
       },
       "tags": [
@@ -76606,7 +78293,10 @@
           "role": "Environment Artist"
         }
       ],
-      "description": "The compact distraction device is shown in yellow and green finishes beside an untextured version with a loose cable."
+      "description": "The compact distraction device is shown in yellow and green finishes beside an untextured version with a loose cable.",
+      "themes": [
+        "Military"
+      ]
     },
     "c8d10d3f-88ed-8d1d-86e1-46e11bd6f397": {
       "media": [
@@ -78453,6 +80143,22 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "engine": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
         }
       },
       "tags": [
@@ -78462,7 +80168,20 @@
       ],
       "width": 1920,
       "height": 1080,
-      "description": "A suppressed rifle with a brown thumbhole stock is shown in profile and two close views along the barrel and optic."
+      "description": "A suppressed rifle with a brown thumbhole stock is shown in profile and two close views along the barrel and optic.",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ],
+      "engine": "CryEngine",
+      "genre": [
+        "First Person Shooter"
+      ],
+      "themes": [
+        "Military"
+      ]
     },
     "cd53df29-90a9-8922-9f31-dbd4d0431ff8": {
       "media": [
@@ -79394,9 +81113,8 @@
           "reference": "/galleries/props/1440p/digital-shamans-airship-01.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/props/1440p/digital-shamans-airship-01.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
         },
         "width": {
           "source": "derived",
@@ -79439,7 +81157,9 @@
         "Asset Presentation"
       ],
       "themes": [
-        "Aviation"
+        "Aviation",
+        "Ancient",
+        "Victorian"
       ],
       "width": 3840,
       "height": 2160,
@@ -79520,6 +81240,10 @@
         "responsibilities": {
           "source": "manual",
           "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
+        },
+        "project": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
         }
       },
       "tags": [
@@ -79546,7 +81270,8 @@
         "uv mapping",
         "texturing",
         "rendering."
-      ]
+      ],
+      "project": "External Visualisations"
     },
     "cfdd2724-4342-8df0-8392-4b58a8d38897": {
       "media": [
@@ -80603,6 +82328,10 @@
         "responsibilities": {
           "source": "manual",
           "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
+        },
+        "project": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
         }
       },
       "tags": [
@@ -80629,7 +82358,8 @@
         "uv mapping",
         "texturing",
         "rendering."
-      ]
+      ],
+      "project": "External Visualisations"
     },
     "d2c2aec9-4cb6-89ca-a820-d9d537910d09": {
       "media": [
@@ -81662,6 +83392,10 @@
         "responsibilities": {
           "source": "manual",
           "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
+        },
+        "project": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
         }
       },
       "tags": [
@@ -81688,7 +83422,8 @@
         "uv mapping",
         "texturing",
         "rendering."
-      ]
+      ],
+      "project": "External Visualisations"
     },
     "d5323a4d-1172-840b-b201-ac41bd8875c3": {
       "media": [
@@ -82670,6 +84405,14 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
         }
       },
       "tags": [
@@ -82713,7 +84456,12 @@
           "role": "Art Director"
         }
       ],
-      "description": "An elevated woven platform and fence sections are shown alongside the rope-bound logs and lashings used in their construction."
+      "description": "An elevated woven platform and fence sections are shown alongside the rope-bound logs and lashings used in their construction.",
+      "themes": [
+        "Survival",
+        "Primitive"
+      ],
+      "title": "SurvIsland - Priloom, Spindle and Linen Roll"
     },
     "d73c1102-5c0d-8826-bbf9-bb77b5860b26": {
       "media": [
@@ -83291,7 +85039,7 @@
         },
         "title": {
           "source": "manual",
-          "modifiedAt": "2026-12-07T07:27:31.5041796+00:00"
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
         },
         "artStyle": {
           "source": "manual",
@@ -83300,6 +85048,10 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
         }
       },
       "tags": [
@@ -83333,9 +85085,13 @@
           "modifiedAt": "2026-12-03T03:20:59Z"
         }
       },
-      "title": "Strange Brigade",
+      "title": "Strange Brigade - Radio 01",
       "artStyle": "Stylised",
-      "description": "A close-up looks down on a vintage radio, with its twin tuning knobs and gold grille emerging through smoke and foliage."
+      "description": "A close-up looks down on a vintage radio, with its twin tuning knobs and gold grille emerging through smoke and foliage.",
+      "themes": [
+        "Ancient",
+        "Victorian"
+      ]
     },
     "d7bf950f-a9ff-8996-a9c7-cfd04246afa6": {
       "media": [
@@ -84446,6 +86202,10 @@
         "responsibilities": {
           "source": "manual",
           "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
+        },
+        "project": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
         }
       },
       "tags": [
@@ -84472,7 +86232,8 @@
         "uv mapping",
         "texturing",
         "rendering."
-      ]
+      ],
+      "project": "External Visualisations"
     },
     "da1c17d7-109c-80e0-af69-256e604536b6": {
       "media": [
@@ -84502,6 +86263,22 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "engine": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
         }
       },
       "tags": [
@@ -84511,7 +86288,20 @@
       ],
       "width": 1920,
       "height": 1080,
-      "description": "The weathered green rifle presentation highlights its curved sling, mottled finish and green-tinted scope lens."
+      "description": "The weathered green rifle presentation highlights its curved sling, mottled finish and green-tinted scope lens.",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ],
+      "engine": "CryEngine",
+      "genre": [
+        "First Person Shooter"
+      ],
+      "themes": [
+        "Military"
+      ]
     },
     "da9345ad-4c77-8da4-b08f-7ac355ab87a8": {
       "media": [
@@ -84699,11 +86489,15 @@
         },
         "title": {
           "source": "manual",
-          "modifiedAt": "2026-12-07T07:27:31.5041796+00:00"
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
         },
         "contributors": {
           "source": "manual",
           "modifiedAt": "2026-12-07T07:27:31.5041796+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
         }
       },
       "tags": [
@@ -84735,12 +86529,16 @@
       "genre": [
         "FPP Stealth Shooter"
       ],
-      "title": "Phantom: Covert Ops - Assets",
+      "title": "Phantom: Covert Ops - Pontoon Jack",
       "contributors": [
         {
           "name": "Artur Perzyna",
           "role": "Environment Artist"
         }
+      ],
+      "themes": [
+        "Military",
+        "Industrial"
       ]
     },
     "db541aa7-cad4-8c0d-aa5f-a14d639d8e40": {
@@ -87356,9 +89154,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/firearms/1440p/digital-shamans-phantom-aksm-01-impr-denoised-srgb-02.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
         },
         "width": {
           "source": "derived",
@@ -87371,15 +89168,59 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "engine": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "project": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
         }
       },
       "tags": [
         "Rifle",
-        "Prop Model"
+        "Weapon"
       ],
       "width": 3840,
       "height": 2049,
-      "description": "The textured rifle render isolates its dark receiver, triangular stock and worn wooden furniture against black."
+      "description": "The textured rifle render isolates its dark receiver, triangular stock and worn wooden furniture against black.",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "Oculus Quest VR"
+      ],
+      "artStyle": "Realistic",
+      "engine": "Unreal Engine 4",
+      "genre": [
+        "FPP Stealth Shooter"
+      ],
+      "project": "Phantom: Covert Ops",
+      "themes": [
+        "Military"
+      ],
+      "title": "Phantom: Covert Ops - AK 47"
     },
     "e45b5187-0e65-8143-bedb-0a62714c3005": {
       "media": [
@@ -90577,6 +92418,30 @@
         "themes": {
           "source": "manual",
           "modifiedAt": "2026-12-25T08:35:53.2647598+00:00"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "engine": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "project": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
         }
       },
       "tags": [
@@ -90591,7 +92456,20 @@
       "description": "A blue-accented white sci-fi pistol is shown in profile beside close-ups of the light, grip and angular casing.",
       "themes": [
         "Futuristic"
-      ]
+      ],
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ],
+      "artStyle": "Realistic",
+      "engine": "CryEngine",
+      "genre": [
+        "First Person Shooter"
+      ],
+      "project": "Fan Art",
+      "title": "Phalanx - Nightlight"
     },
     "efd4e361-9f4a-8fb6-84fd-3a82c9f76998": {
       "media": [
@@ -91248,9 +93126,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/firearms/1440p/digital-shamans-phantom-aksm-02-impr-denoised-srgb.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
         },
         "width": {
           "source": "derived",
@@ -91263,15 +93140,59 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "engine": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "project": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
         }
       },
       "tags": [
         "Rifle",
-        "Prop Model"
+        "Weapon"
       ],
       "width": 3840,
       "height": 2049,
-      "description": "A red wireframe follows the rifle’s barrel, folding stock and wooden grip in a matching presentation angle."
+      "description": "A red wireframe follows the rifle’s barrel, folding stock and wooden grip in a matching presentation angle.",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "Oculus Quest VR"
+      ],
+      "artStyle": "Realistic",
+      "engine": "Unreal Engine 4",
+      "genre": [
+        "FPP Stealth Shooter"
+      ],
+      "project": "Phantom: Covert Ops",
+      "themes": [
+        "Military"
+      ],
+      "title": "Phantom: Covert Ops - AK 47 - Wireframe"
     },
     "f17d0023-c4e1-8263-8ccc-b48fe1b68346": {
       "media": [
@@ -93577,6 +95498,10 @@
         "responsibilities": {
           "source": "manual",
           "modifiedAt": "2026-12-13T06:34:12.3964695+00:00"
+        },
+        "project": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
         }
       },
       "tags": [
@@ -93603,7 +95528,8 @@
         "uv mapping",
         "texturing",
         "rendering."
-      ]
+      ],
+      "project": "External Visualisations"
     },
     "f8cb6484-1712-84fc-9a7d-1c9d880ed6e7": {
       "media": [
