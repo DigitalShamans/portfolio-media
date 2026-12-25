@@ -1104,9 +1104,8 @@
           "modifiedAt": "2026-12-25T21:20:14.7764503+00:00"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/hb-helipad/1440p/HelipadArena_09_4k.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:32:08.9633305+00:00"
         },
         "width": {
           "source": "derived",
@@ -1154,7 +1153,8 @@
         "Interior"
       ],
       "themes": [
-        "Architecture"
+        "Architecture",
+        "Destructible"
       ],
       "width": 3840,
       "height": 2160,
@@ -2915,9 +2915,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/firearms/1440p/digital-shamans-artur-perzyna-weapon-cheytac-compose.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:32:08.9633305+00:00"
         },
         "width": {
           "source": "derived",
@@ -2950,8 +2949,10 @@
       },
       "tags": [
         "Rifle",
+        "Cheytac",
+        "Weapons",
         "Scope",
-        "Prop Model"
+        "Sniper"
       ],
       "width": 1920,
       "height": 1080,
@@ -3106,9 +3107,8 @@
           "reference": "/galleries/hb-atrium/1440p/Hall_Elevator_02_4k_Logos.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/hb-atrium/1440p/Hall_Elevator_02_4k_Logos.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:32:08.9633305+00:00"
         },
         "width": {
           "source": "derived",
@@ -3156,7 +3156,9 @@
         "Lighting"
       ],
       "themes": [
-        "Industrial"
+        "Industrial",
+        "Destructible",
+        "Office Tower"
       ],
       "width": 3840,
       "height": 2160,
@@ -3446,9 +3448,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/firearms/1440p/digital-shamans-artur-perzyna-weapon-dsr50-compose1.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:32:08.9633305+00:00"
         },
         "width": {
           "source": "derived",
@@ -3481,8 +3482,10 @@
       },
       "tags": [
         "Rifle",
+        "DSR50",
+        "Weapons",
         "Scope",
-        "Prop Model"
+        "Sniper"
       ],
       "width": 1920,
       "height": 1080,
@@ -5334,9 +5337,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/firearms/1440p/digital-shamans-artur-perzyna-weapon-vintorez-night-compose1.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:32:08.9633305+00:00"
         },
         "width": {
           "source": "derived",
@@ -5368,8 +5370,11 @@
         }
       },
       "tags": [
-        "Mounted Weapon",
-        "Prop Model"
+        "Rifle",
+        "Vintorez",
+        "Weapons",
+        "Scope",
+        "Sniper"
       ],
       "width": 1920,
       "height": 1080,
@@ -5761,9 +5766,8 @@
           "modifiedAt": "2026-12-25T21:02:17.6173159+00:00"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/hb-atrium/1440p/Hall_Atrium_1st_04_4k_Logos.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:32:08.9633305+00:00"
         },
         "width": {
           "source": "derived",
@@ -5812,7 +5816,9 @@
         "Destructible"
       ],
       "themes": [
-        "Architecture"
+        "Architecture",
+        "Destructible",
+        "Office Tower"
       ],
       "width": 3840,
       "height": 2160,
@@ -6223,9 +6229,8 @@
           "modifiedAt": "2026-12-25T21:20:14.7764503+00:00"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/hb-helipad/1440p/HelipadArena_03_4k.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:32:08.9633305+00:00"
         },
         "width": {
           "source": "derived",
@@ -6274,7 +6279,8 @@
         "Technical View"
       ],
       "themes": [
-        "Architecture"
+        "Architecture",
+        "Destructible"
       ],
       "width": 3840,
       "height": 2160,
@@ -9084,7 +9090,7 @@
         },
         "themes": {
           "source": "manual",
-          "modifiedAt": "2026-12-25T21:02:17.6173159+00:00"
+          "modifiedAt": "2026-12-25T21:32:08.9633305+00:00"
         }
       },
       "tags": [
@@ -9135,7 +9141,8 @@
         "VR First Person Physics-Based Shooter"
       ],
       "themes": [
-        "Construction"
+        "Construction",
+        "Destructible"
       ]
     },
     "1962dd2a-eb44-8f90-a492-1226c4983187": {
@@ -9504,9 +9511,8 @@
           "reference": "/galleries/hb-helipad/1440p/HelipadArena_04_4k.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/hb-helipad/1440p/HelipadArena_04_4k.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:32:08.9633305+00:00"
         },
         "width": {
           "source": "derived",
@@ -9554,7 +9560,8 @@
         "Interior"
       ],
       "themes": [
-        "Architecture"
+        "Architecture",
+        "Destructible"
       ],
       "width": 3840,
       "height": 2160,
@@ -11196,9 +11203,8 @@
           "reference": "/galleries/hb-atrium/1440p/Hall_Elevator_01_4k_Logos.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/hb-atrium/1440p/Hall_Elevator_01_4k_Logos.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:32:08.9633305+00:00"
         },
         "width": {
           "source": "derived",
@@ -11246,7 +11252,9 @@
         "Lighting"
       ],
       "themes": [
-        "Industrial"
+        "Industrial",
+        "Destructible",
+        "Office Tower"
       ],
       "width": 3840,
       "height": 2160,
@@ -13745,9 +13753,8 @@
           "reference": "/galleries/hb-helipad/1440p/HelipadArena_06w_4k.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/hb-helipad/1440p/HelipadArena_06w_4k.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:32:08.9633305+00:00"
         },
         "width": {
           "source": "derived",
@@ -13795,7 +13802,8 @@
         "Interior"
       ],
       "themes": [
-        "Architecture"
+        "Architecture",
+        "Destructible"
       ],
       "width": 3840,
       "height": 2160,
@@ -15118,9 +15126,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/firearms/1440p/digital-shamans-artur-perzyna-weapon-barrett-compose1.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:32:08.9633305+00:00"
         },
         "width": {
           "source": "derived",
@@ -15153,8 +15160,10 @@
       },
       "tags": [
         "Rifle",
+        "Barrett",
+        "Weapons",
         "Scope",
-        "Prop Model"
+        "Sniper"
       ],
       "width": 1920,
       "height": 1080,
@@ -15735,9 +15744,8 @@
           "modifiedAt": "2026-12-25T21:02:17.6173159+00:00"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/hb-atrium/1440p/Hall_Atrium_1st_02_4k_Logos.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:32:08.9633305+00:00"
         },
         "width": {
           "source": "derived",
@@ -15786,7 +15794,9 @@
         "Destructible"
       ],
       "themes": [
-        "Architecture"
+        "Architecture",
+        "Destructible",
+        "Office Tower"
       ],
       "width": 3840,
       "height": 2160,
@@ -16403,7 +16413,7 @@
         },
         "themes": {
           "source": "manual",
-          "modifiedAt": "2026-12-25T21:20:14.7764503+00:00"
+          "modifiedAt": "2026-12-25T21:32:08.9633305+00:00"
         },
         "width": {
           "source": "derived",
@@ -16451,7 +16461,8 @@
       ],
       "themes": [
         "Architecture",
-        "Construction"
+        "Construction",
+        "Destructible"
       ],
       "width": 3840,
       "height": 2160,
@@ -17206,9 +17217,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/firearms/1440p/digital-shamans-artur-perzyna-weapon-aw50-compose2.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:32:08.9633305+00:00"
         },
         "width": {
           "source": "derived",
@@ -17241,8 +17251,10 @@
       },
       "tags": [
         "Rifle",
+        "AW50",
+        "Weapons",
         "Scope",
-        "Prop Model"
+        "Sniper"
       ],
       "width": 1920,
       "height": 1080,
@@ -19104,9 +19116,8 @@
           "modifiedAt": "2026-12-25T21:02:17.6173159+00:00"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/hb-atrium/1440p/Hall_Atrium_Ground_01_4k_Logos.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:32:08.9633305+00:00"
         },
         "width": {
           "source": "derived",
@@ -19156,7 +19167,9 @@
         "Destructible"
       ],
       "themes": [
-        "Architecture"
+        "Architecture",
+        "Destructible",
+        "Office Tower"
       ],
       "width": 3840,
       "height": 2160,
@@ -19599,7 +19612,7 @@
         },
         "themes": {
           "source": "manual",
-          "modifiedAt": "2026-12-25T21:02:17.6173159+00:00"
+          "modifiedAt": "2026-12-25T21:32:08.9633305+00:00"
         },
         "width": {
           "source": "derived",
@@ -19648,7 +19661,8 @@
       ],
       "themes": [
         "Industrial",
-        "Technology"
+        "Technology",
+        "Destructible"
       ],
       "width": 3840,
       "height": 2160,
@@ -21292,6 +21306,10 @@
         "genre": {
           "source": "manual",
           "modifiedAt": "2026-12-25T16:36:02.9758719+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:32:08.9633305+00:00"
         }
       },
       "tags": [
@@ -21341,6 +21359,9 @@
       "artStyle": "Realistic",
       "genre": [
         "VR First Person Physics-Based Shooter"
+      ],
+      "themes": [
+        "Office Tower"
       ]
     },
     "341a2729-1f6d-8392-a2c4-45ecb68ab7f1": {
@@ -21859,9 +21880,8 @@
           "reference": "/galleries/hb-helipad/1440p/HelipadArena_41w_4k.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/hb-helipad/1440p/HelipadArena_41w_4k.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:32:08.9633305+00:00"
         },
         "width": {
           "source": "derived",
@@ -21909,7 +21929,8 @@
         "Interior"
       ],
       "themes": [
-        "Architecture"
+        "Architecture",
+        "Destructible"
       ],
       "width": 3840,
       "height": 2160,
@@ -21974,7 +21995,7 @@
         },
         "themes": {
           "source": "manual",
-          "modifiedAt": "2026-12-25T21:20:14.7764503+00:00"
+          "modifiedAt": "2026-12-25T21:32:08.9633305+00:00"
         },
         "width": {
           "source": "derived",
@@ -22022,7 +22043,8 @@
       ],
       "themes": [
         "Architecture",
-        "Construction"
+        "Construction",
+        "Destructible"
       ],
       "width": 3840,
       "height": 2160,
@@ -24094,9 +24116,8 @@
           "modifiedAt": "2026-12-25T21:02:17.6173159+00:00"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/hb-atrium/1440p/Hall_Atrium_Ground_04_4k_Logos.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:32:08.9633305+00:00"
         },
         "width": {
           "source": "derived",
@@ -24145,7 +24166,9 @@
         "Destructible"
       ],
       "themes": [
-        "Architecture"
+        "Architecture",
+        "Destructible",
+        "Office Tower"
       ],
       "width": 3840,
       "height": 2160,
@@ -24574,9 +24597,8 @@
           "modifiedAt": "2026-12-25T21:02:17.6173159+00:00"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/hb-atrium/1440p/Hall_Final_StaircaseB_01_4k_Logos.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:32:08.9633305+00:00"
         },
         "width": {
           "source": "derived",
@@ -24625,7 +24647,9 @@
         "Lighting"
       ],
       "themes": [
-        "Industrial"
+        "Industrial",
+        "Destructible",
+        "Office Tower"
       ],
       "width": 3840,
       "height": 2160,
@@ -24909,9 +24933,8 @@
           "modifiedAt": "2026-12-25T21:02:17.6173159+00:00"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/hb-atrium/1440p/Hall_Atrium_1st_01_4k_Logos.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:32:08.9633305+00:00"
         },
         "width": {
           "source": "derived",
@@ -24960,7 +24983,9 @@
         "Destructible"
       ],
       "themes": [
-        "Architecture"
+        "Architecture",
+        "Destructible",
+        "Office Tower"
       ],
       "width": 3840,
       "height": 2160,
@@ -25024,9 +25049,8 @@
           "reference": "/galleries/hb-atrium/1440p/Hall_StartingRoom_02_4k_Logos.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/hb-atrium/1440p/Hall_StartingRoom_02_4k_Logos.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:32:08.9633305+00:00"
         },
         "width": {
           "source": "derived",
@@ -25074,7 +25098,8 @@
         "Interior"
       ],
       "themes": [
-        "Architecture"
+        "Architecture",
+        "Office Tower"
       ],
       "width": 3840,
       "height": 2160,
@@ -25799,7 +25824,7 @@
         },
         "themes": {
           "source": "manual",
-          "modifiedAt": "2026-12-25T21:02:17.6173159+00:00"
+          "modifiedAt": "2026-12-25T21:32:08.9633305+00:00"
         },
         "width": {
           "source": "derived",
@@ -25849,7 +25874,8 @@
       ],
       "themes": [
         "Industrial",
-        "Technology"
+        "Technology",
+        "Destructible"
       ],
       "width": 3840,
       "height": 2160,
@@ -26140,7 +26166,7 @@
         },
         "themes": {
           "source": "manual",
-          "modifiedAt": "2026-12-25T21:02:17.6173159+00:00"
+          "modifiedAt": "2026-12-25T21:32:08.9633305+00:00"
         }
       },
       "tags": [
@@ -26191,7 +26217,8 @@
         "VR First Person Physics-Based Shooter"
       ],
       "themes": [
-        "Construction"
+        "Construction",
+        "Destructible"
       ]
     },
     "401b29c0-0c90-8c68-9647-911fe7dc42db": {
@@ -26978,9 +27005,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/firearms/1440p/digital-shamans-noise-maker-03.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:32:08.9633305+00:00"
         },
         "width": {
           "source": "derived",
@@ -27031,7 +27057,7 @@
       },
       "tags": [
         "Equipment",
-        "Prop Model"
+        "Explosive"
       ],
       "width": 3840,
       "height": 2049,
@@ -32865,7 +32891,7 @@
         },
         "themes": {
           "source": "manual",
-          "modifiedAt": "2026-12-25T21:02:17.6173159+00:00"
+          "modifiedAt": "2026-12-25T21:32:08.9633305+00:00"
         }
       },
       "tags": [
@@ -32916,7 +32942,8 @@
         "VR First Person Physics-Based Shooter"
       ],
       "themes": [
-        "Construction"
+        "Construction",
+        "Destructible"
       ]
     },
     "51d8edb7-52a3-8e1c-8eb4-7c275ec8ff48": {
@@ -32937,9 +32964,8 @@
           "reference": "/galleries/hb-helipad/1440p/HelipadArena_05_4k.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/hb-helipad/1440p/HelipadArena_05_4k.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:32:08.9633305+00:00"
         },
         "width": {
           "source": "derived",
@@ -32987,7 +33013,8 @@
         "Interior"
       ],
       "themes": [
-        "Architecture"
+        "Architecture",
+        "Destructible"
       ],
       "width": 3840,
       "height": 2160,
@@ -33962,9 +33989,8 @@
           "reference": "/galleries/hb-helipad/1440p/HelipadArena_39w_4k.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/hb-helipad/1440p/HelipadArena_39w_4k.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:32:08.9633305+00:00"
         },
         "width": {
           "source": "derived",
@@ -34012,7 +34038,8 @@
         "Interior"
       ],
       "themes": [
-        "Architecture"
+        "Architecture",
+        "Destructible"
       ],
       "width": 3840,
       "height": 2160,
@@ -35118,9 +35145,8 @@
           "modifiedAt": "2026-12-25T21:02:17.6173159+00:00"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/hb-atrium/1440p/Hall_Atrium_Ground_00_4k_Logos.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:32:08.9633305+00:00"
         },
         "width": {
           "source": "derived",
@@ -35169,7 +35195,9 @@
         "Destructible"
       ],
       "themes": [
-        "Architecture"
+        "Architecture",
+        "Destructible",
+        "Office Tower"
       ],
       "width": 3840,
       "height": 2160,
@@ -35280,7 +35308,7 @@
         },
         "tags": {
           "source": "manual",
-          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+          "modifiedAt": "2026-12-25T21:32:08.9633305+00:00"
         },
         "width": {
           "source": "derived",
@@ -35331,7 +35359,8 @@
       },
       "tags": [
         "Rifle",
-        "Weapon"
+        "Weapons",
+        "AK"
       ],
       "width": 3840,
       "height": 2049,
@@ -35616,7 +35645,7 @@
         },
         "themes": {
           "source": "manual",
-          "modifiedAt": "2026-12-25T21:02:17.6173159+00:00"
+          "modifiedAt": "2026-12-25T21:32:08.9633305+00:00"
         },
         "width": {
           "source": "derived",
@@ -35665,7 +35694,8 @@
       ],
       "themes": [
         "Industrial",
-        "Technology"
+        "Technology",
+        "Destructible"
       ],
       "width": 3840,
       "height": 2160,
@@ -38873,9 +38903,8 @@
           "reference": "/galleries/hb-helipad/1440p/HelipadArena_06_4k.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/hb-helipad/1440p/HelipadArena_06_4k.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:32:08.9633305+00:00"
         },
         "width": {
           "source": "derived",
@@ -38923,7 +38952,8 @@
         "Interior"
       ],
       "themes": [
-        "Architecture"
+        "Architecture",
+        "Destructible"
       ],
       "width": 3840,
       "height": 2160,
@@ -40036,9 +40066,8 @@
           "reference": "/galleries/hb-atrium/1440p/Hall_StartingRoom_01_4k_Logos.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/hb-atrium/1440p/Hall_StartingRoom_01_4k_Logos.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:32:08.9633305+00:00"
         },
         "width": {
           "source": "derived",
@@ -40086,7 +40115,8 @@
         "Interior"
       ],
       "themes": [
-        "Architecture"
+        "Architecture",
+        "Office Tower"
       ],
       "width": 3840,
       "height": 2160,
@@ -40269,9 +40299,8 @@
           "reference": "/galleries/hb-helipad/1440p/HelipadArena_39_4k.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/hb-helipad/1440p/HelipadArena_39_4k.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:32:08.9633305+00:00"
         },
         "width": {
           "source": "derived",
@@ -40319,7 +40348,8 @@
         "Technical View"
       ],
       "themes": [
-        "Architecture"
+        "Architecture",
+        "Destructible"
       ],
       "width": 3840,
       "height": 2160,
@@ -42088,9 +42118,8 @@
           "reference": "/galleries/hb-helipad/1440p/HelipadArena_08w_4k.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/hb-helipad/1440p/HelipadArena_08w_4k.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:32:08.9633305+00:00"
         },
         "width": {
           "source": "derived",
@@ -42137,7 +42166,8 @@
         "Interior"
       ],
       "themes": [
-        "Architecture"
+        "Architecture",
+        "Destructible"
       ],
       "width": 3840,
       "height": 2160,
@@ -43519,9 +43549,8 @@
           "reference": "/galleries/hb-atrium/1440p/Hall_Elevator_Ground_01_4k_Logos.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/hb-atrium/1440p/Hall_Elevator_Ground_01_4k_Logos.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:32:08.9633305+00:00"
         },
         "width": {
           "source": "derived",
@@ -43569,7 +43598,9 @@
         "Lighting"
       ],
       "themes": [
-        "Industrial"
+        "Industrial",
+        "Destructible",
+        "Office Tower"
       ],
       "width": 3840,
       "height": 2160,
@@ -43926,9 +43957,8 @@
           "reference": "/galleries/hb-helipad/1440p/HelipadArena_41_4k.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/hb-helipad/1440p/HelipadArena_41_4k.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:32:08.9633305+00:00"
         },
         "width": {
           "source": "derived",
@@ -43977,7 +44007,8 @@
         "Technical View"
       ],
       "themes": [
-        "Architecture"
+        "Architecture",
+        "Destructible"
       ],
       "width": 3840,
       "height": 2160,
@@ -44220,9 +44251,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/firearms/1440p/digital-shamans-artur-perzyna-weapon-remington-compose1.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:32:08.9633305+00:00"
         },
         "width": {
           "source": "derived",
@@ -44255,8 +44285,10 @@
       },
       "tags": [
         "Rifle",
+        "Remington",
+        "Weapons",
         "Scope",
-        "Prop Model"
+        "Sniper"
       ],
       "width": 1920,
       "height": 1080,
@@ -46087,7 +46119,7 @@
         },
         "themes": {
           "source": "manual",
-          "modifiedAt": "2026-12-25T21:02:17.6173159+00:00"
+          "modifiedAt": "2026-12-25T21:32:08.9633305+00:00"
         },
         "width": {
           "source": "derived",
@@ -46137,7 +46169,8 @@
       ],
       "themes": [
         "Industrial",
-        "Technology"
+        "Technology",
+        "Destructible"
       ],
       "width": 3840,
       "height": 2160,
@@ -48644,9 +48677,8 @@
           "modifiedAt": "2026-12-25T21:02:17.6173159+00:00"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/hb-atrium/1440p/Hall_Technical_Wireframe_02_4k_Logos.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:32:08.9633305+00:00"
         },
         "width": {
           "source": "derived",
@@ -48695,7 +48727,9 @@
         "Technical View"
       ],
       "themes": [
-        "Architecture"
+        "Architecture",
+        "Destructible",
+        "Office Tower"
       ],
       "width": 3840,
       "height": 2160,
@@ -49739,9 +49773,8 @@
           "reference": "/galleries/hb-helipad/1440p/HelipadArena_34_4k.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/hb-helipad/1440p/HelipadArena_34_4k.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:32:08.9633305+00:00"
         },
         "width": {
           "source": "derived",
@@ -49789,7 +49822,8 @@
         "Technical View"
       ],
       "themes": [
-        "Architecture"
+        "Architecture",
+        "Destructible"
       ],
       "width": 3840,
       "height": 2160,
@@ -49853,7 +49887,7 @@
         },
         "themes": {
           "source": "manual",
-          "modifiedAt": "2026-12-25T21:02:17.6173159+00:00"
+          "modifiedAt": "2026-12-25T21:32:08.9633305+00:00"
         },
         "width": {
           "source": "derived",
@@ -49903,7 +49937,8 @@
       ],
       "themes": [
         "Industrial",
-        "Technology"
+        "Technology",
+        "Destructible"
       ],
       "width": 3840,
       "height": 2160,
@@ -50458,6 +50493,10 @@
         "genre": {
           "source": "manual",
           "modifiedAt": "2026-12-25T16:36:02.9758719+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:32:08.9633305+00:00"
         }
       },
       "tags": [
@@ -50507,6 +50546,9 @@
       "artStyle": "Realistic",
       "genre": [
         "VR First Person Physics-Based Shooter"
+      ],
+      "themes": [
+        "Office Tower"
       ]
     },
     "7d5013ca-8b59-8373-9ae3-801363ce1909": {
@@ -50527,9 +50569,8 @@
           "reference": "/galleries/hb-helipad/1440p/HelipadArena_42_4k.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/hb-helipad/1440p/HelipadArena_42_4k.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:32:08.9633305+00:00"
         },
         "width": {
           "source": "derived",
@@ -50577,7 +50618,8 @@
         "Interior"
       ],
       "themes": [
-        "Architecture"
+        "Architecture",
+        "Destructible"
       ],
       "width": 3840,
       "height": 2160,
@@ -51483,9 +51525,8 @@
           "modifiedAt": "2026-12-25T21:20:14.7764503+00:00"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/hb-helipad/1440p/HelipadArena_24c_4k.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:32:08.9633305+00:00"
         },
         "width": {
           "source": "derived",
@@ -51533,7 +51574,9 @@
         "Interior"
       ],
       "themes": [
-        "Architecture"
+        "Architecture",
+        "Construction",
+        "Destructible"
       ],
       "width": 3840,
       "height": 2160,
@@ -51780,9 +51823,8 @@
           "modifiedAt": "2026-12-25T21:02:17.6173159+00:00"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/hb-atrium/1440p/Hall_Atrium_Ground_05_4k_Logos.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:32:08.9633305+00:00"
         },
         "width": {
           "source": "derived",
@@ -51831,7 +51873,9 @@
         "Destructible"
       ],
       "themes": [
-        "Architecture"
+        "Architecture",
+        "Destructible",
+        "Office Tower"
       ],
       "width": 3840,
       "height": 2160,
@@ -57628,7 +57672,7 @@
         },
         "themes": {
           "source": "manual",
-          "modifiedAt": "2026-12-25T21:02:17.6173159+00:00"
+          "modifiedAt": "2026-12-25T21:32:08.9633305+00:00"
         }
       },
       "tags": [
@@ -57679,7 +57723,8 @@
         "VR First Person Physics-Based Shooter"
       ],
       "themes": [
-        "Construction"
+        "Construction",
+        "Destructible"
       ]
     },
     "8d54239e-ed13-82cb-9d81-0bd77b138482": {
@@ -57963,9 +58008,8 @@
           "modifiedAt": "2026-12-25T21:02:17.6173159+00:00"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/hb-atrium/1440p/Hall_Technical_Wireframe_03_4k_Logos.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:32:08.9633305+00:00"
         },
         "width": {
           "source": "derived",
@@ -58015,7 +58059,9 @@
         "Technical View"
       ],
       "themes": [
-        "Architecture"
+        "Architecture",
+        "Destructible",
+        "Office Tower"
       ],
       "width": 3840,
       "height": 2160,
@@ -58349,9 +58395,8 @@
           "modifiedAt": "2026-12-25T21:20:14.7764503+00:00"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/hb-helipad/1440p/HelipadArena_11_4k.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:32:08.9633305+00:00"
         },
         "width": {
           "source": "derived",
@@ -58400,7 +58445,8 @@
         "Technical View"
       ],
       "themes": [
-        "Architecture"
+        "Architecture",
+        "Destructible"
       ],
       "width": 3840,
       "height": 2160,
@@ -58921,6 +58967,10 @@
         "genre": {
           "source": "manual",
           "modifiedAt": "2026-12-25T16:36:02.9758719+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:32:08.9633305+00:00"
         }
       },
       "tags": [
@@ -58970,6 +59020,9 @@
       "artStyle": "Realistic",
       "genre": [
         "VR First Person Physics-Based Shooter"
+      ],
+      "themes": [
+        "Office Tower"
       ]
     },
     "92cf5296-2a46-84cb-bbc5-38642c6167a1": {
@@ -60451,9 +60504,8 @@
           "reference": "/galleries/hb-helipad/1440p/HelipadArena_40_4k.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/hb-helipad/1440p/HelipadArena_40_4k.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:32:08.9633305+00:00"
         },
         "width": {
           "source": "derived",
@@ -60501,7 +60553,8 @@
         "Interior"
       ],
       "themes": [
-        "Architecture"
+        "Architecture",
+        "Destructible"
       ],
       "width": 3840,
       "height": 2160,
@@ -60565,9 +60618,8 @@
           "reference": "/galleries/hb-helipad/1440p/HelipadArena_40w_4k.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/hb-helipad/1440p/HelipadArena_40w_4k.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:32:08.9633305+00:00"
         },
         "width": {
           "source": "derived",
@@ -60615,7 +60667,8 @@
         "Interior"
       ],
       "themes": [
-        "Architecture"
+        "Architecture",
+        "Destructible"
       ],
       "width": 3840,
       "height": 2160,
@@ -61480,9 +61533,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/firearms/1440p/digital-shamans-artur-perzyna-weapon-remington-compose2.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:32:08.9633305+00:00"
         },
         "width": {
           "source": "derived",
@@ -61515,8 +61567,10 @@
       },
       "tags": [
         "Rifle",
+        "Remington",
+        "Weapons",
         "Scope",
-        "Prop Model"
+        "Sniper"
       ],
       "width": 1920,
       "height": 1080,
@@ -61993,7 +62047,7 @@
         },
         "tags": {
           "source": "manual",
-          "modifiedAt": "2026-12-25T08:35:53.2647598+00:00"
+          "modifiedAt": "2026-12-25T21:32:08.9633305+00:00"
         },
         "width": {
           "source": "derived",
@@ -62038,7 +62092,7 @@
       },
       "tags": [
         "Science Fiction",
-        "Prop Model",
+        "Weapons",
         "Firearm",
         "Pistol",
         "Weapon"
@@ -63273,9 +63327,8 @@
           "reference": "/galleries/hb-helipad/1440p/HelipadArena_02_4k.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/hb-helipad/1440p/HelipadArena_02_4k.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:32:08.9633305+00:00"
         },
         "width": {
           "source": "derived",
@@ -63323,7 +63376,8 @@
         "Interior"
       ],
       "themes": [
-        "Architecture"
+        "Architecture",
+        "Destructible"
       ],
       "width": 3840,
       "height": 2160,
@@ -63608,9 +63662,8 @@
           "modifiedAt": "2026-12-25T21:02:17.6173159+00:00"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/hb-atrium/1440p/Hall_Atrium_Ground_02_4k_Logos.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:32:08.9633305+00:00"
         },
         "width": {
           "source": "derived",
@@ -63659,7 +63712,9 @@
         "Destructible"
       ],
       "themes": [
-        "Architecture"
+        "Architecture",
+        "Destructible",
+        "Office Tower"
       ],
       "width": 3840,
       "height": 2160,
@@ -64569,9 +64624,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/firearms/1440p/digital-shamans-artur-perzyna-weapon-dsr50-compose2.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:32:08.9633305+00:00"
         },
         "width": {
           "source": "derived",
@@ -64604,8 +64658,10 @@
       },
       "tags": [
         "Rifle",
+        "DSR50",
+        "Weapons",
         "Scope",
-        "Prop Model"
+        "Sniper"
       ],
       "width": 1920,
       "height": 1080,
@@ -65302,7 +65358,7 @@
         },
         "themes": {
           "source": "manual",
-          "modifiedAt": "2026-12-25T21:02:17.6173159+00:00"
+          "modifiedAt": "2026-12-25T21:32:08.9633305+00:00"
         }
       },
       "tags": [
@@ -65353,7 +65409,8 @@
         "VR First Person Physics-Based Shooter"
       ],
       "themes": [
-        "Construction"
+        "Construction",
+        "Destructible"
       ]
     },
     "9d8cb4f6-2eba-8269-90f5-691591fe2884": {
@@ -69471,6 +69528,10 @@
         "genre": {
           "source": "manual",
           "modifiedAt": "2026-12-25T16:36:02.9758719+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:32:08.9633305+00:00"
         }
       },
       "tags": [
@@ -69520,6 +69581,10 @@
       "artStyle": "Realistic",
       "genre": [
         "VR First Person Physics-Based Shooter"
+      ],
+      "themes": [
+        "Destructible",
+        "Office Tower"
       ]
     },
     "aa7291eb-8e92-8de7-858e-62c37732ea80": {
@@ -69925,7 +69990,7 @@
         },
         "themes": {
           "source": "manual",
-          "modifiedAt": "2026-12-25T21:20:14.7764503+00:00"
+          "modifiedAt": "2026-12-25T21:32:08.9633305+00:00"
         },
         "width": {
           "source": "derived",
@@ -69973,7 +70038,8 @@
       ],
       "themes": [
         "Architecture",
-        "Construction"
+        "Construction",
+        "Destructible"
       ],
       "width": 3840,
       "height": 2160,
@@ -71054,9 +71120,8 @@
           "reference": "/galleries/hb-atrium/1440p/Hall_Final_IntermediaryA_01_4k_Logos.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/hb-atrium/1440p/Hall_Final_IntermediaryA_01_4k_Logos.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:32:08.9633305+00:00"
         },
         "width": {
           "source": "derived",
@@ -71104,7 +71169,8 @@
         "Lighting"
       ],
       "themes": [
-        "Industrial"
+        "Industrial",
+        "Destructible"
       ],
       "width": 3840,
       "height": 2160,
@@ -71820,9 +71886,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/firearms/1440p/digital-shamans-artur-perzyna-weapon-xm312-compose.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:32:08.9633305+00:00"
         },
         "width": {
           "source": "derived",
@@ -71854,8 +71919,8 @@
         }
       },
       "tags": [
-        "Mounted Weapon",
-        "Prop Model"
+        "Weapons",
+        "XM312"
       ],
       "width": 1920,
       "height": 1080,
@@ -75601,9 +75666,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/firearms/1440p/digital-shamans-artur-perzyna-weapon-aw50-compose1.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:32:08.9633305+00:00"
         },
         "width": {
           "source": "derived",
@@ -75636,8 +75700,10 @@
       },
       "tags": [
         "Rifle",
+        "AW50",
+        "Weapons",
         "Scope",
-        "Prop Model"
+        "Sniper"
       ],
       "width": 1920,
       "height": 1080,
@@ -76060,7 +76126,7 @@
         },
         "themes": {
           "source": "manual",
-          "modifiedAt": "2026-12-25T21:20:14.7764503+00:00"
+          "modifiedAt": "2026-12-25T21:32:08.9633305+00:00"
         },
         "width": {
           "source": "derived",
@@ -76109,7 +76175,8 @@
       ],
       "themes": [
         "Architecture",
-        "Construction"
+        "Construction",
+        "Destructible"
       ],
       "width": 3840,
       "height": 2160,
@@ -76480,7 +76547,7 @@
         },
         "themes": {
           "source": "manual",
-          "modifiedAt": "2026-12-25T21:20:14.7764503+00:00"
+          "modifiedAt": "2026-12-25T21:32:08.9633305+00:00"
         },
         "width": {
           "source": "derived",
@@ -76528,7 +76595,8 @@
       ],
       "themes": [
         "Architecture",
-        "Construction"
+        "Construction",
+        "Destructible"
       ],
       "width": 3840,
       "height": 2160,
@@ -76748,7 +76816,7 @@
         },
         "themes": {
           "source": "manual",
-          "modifiedAt": "2026-12-25T21:02:17.6173159+00:00"
+          "modifiedAt": "2026-12-25T21:32:08.9633305+00:00"
         },
         "width": {
           "source": "derived",
@@ -76798,7 +76866,8 @@
       ],
       "themes": [
         "Industrial",
-        "Technology"
+        "Technology",
+        "Destructible"
       ],
       "width": 3840,
       "height": 2160,
@@ -77665,9 +77734,8 @@
           "reference": "/galleries/hb-helipad/1440p/HelipadArena_34w_4k.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/hb-helipad/1440p/HelipadArena_34w_4k.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:32:08.9633305+00:00"
         },
         "width": {
           "source": "derived",
@@ -77715,7 +77783,8 @@
         "Interior"
       ],
       "themes": [
-        "Architecture"
+        "Architecture",
+        "Destructible"
       ],
       "width": 3840,
       "height": 2160,
@@ -78226,9 +78295,8 @@
           "modifiedAt": "2026-12-25T21:02:17.6173159+00:00"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/hb-atrium/1440p/Hall_Atrium_Ground_03_4k_Logos.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:32:08.9633305+00:00"
         },
         "width": {
           "source": "derived",
@@ -78277,7 +78345,9 @@
         "Destructible"
       ],
       "themes": [
-        "Architecture"
+        "Architecture",
+        "Destructible",
+        "Office Tower"
       ],
       "width": 3840,
       "height": 2160,
@@ -80603,9 +80673,8 @@
           "modifiedAt": "2026-12-25T21:02:17.6173159+00:00"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/hb-atrium/1440p/Hall_Final_StaircaseA_02_4k_Logos.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:32:08.9633305+00:00"
         },
         "width": {
           "source": "derived",
@@ -80654,7 +80723,9 @@
         "Lighting"
       ],
       "themes": [
-        "Industrial"
+        "Industrial",
+        "Destructible",
+        "Office Tower"
       ],
       "width": 3840,
       "height": 2160,
@@ -81034,7 +81105,7 @@
         },
         "themes": {
           "source": "manual",
-          "modifiedAt": "2026-12-25T21:02:17.6173159+00:00"
+          "modifiedAt": "2026-12-25T21:32:08.9633305+00:00"
         },
         "width": {
           "source": "derived",
@@ -81083,7 +81154,8 @@
       ],
       "themes": [
         "Industrial",
-        "Technology"
+        "Technology",
+        "Destructible"
       ],
       "width": 3840,
       "height": 2160,
@@ -81258,7 +81330,7 @@
         },
         "themes": {
           "source": "manual",
-          "modifiedAt": "2026-12-25T21:20:14.7764503+00:00"
+          "modifiedAt": "2026-12-25T21:32:08.9633305+00:00"
         },
         "width": {
           "source": "derived",
@@ -81307,7 +81379,8 @@
       ],
       "themes": [
         "Architecture",
-        "Construction"
+        "Construction",
+        "Destructible"
       ],
       "width": 3840,
       "height": 2160,
@@ -81765,9 +81838,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/firearms/1440p/digital-shamans-noise-maker-01.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:32:08.9633305+00:00"
         },
         "width": {
           "source": "derived",
@@ -81818,7 +81890,7 @@
       },
       "tags": [
         "Equipment",
-        "Prop Model"
+        "Explosive"
       ],
       "width": 3840,
       "height": 2049,
@@ -83764,9 +83836,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/firearms/1440p/digital-shamans-artur-perzyna-weapon-vintorez-compose.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:32:08.9633305+00:00"
         },
         "width": {
           "source": "derived",
@@ -83799,8 +83870,10 @@
       },
       "tags": [
         "Rifle",
+        "Vintorez",
+        "Weapons",
         "Scope",
-        "Prop Model"
+        "Sniper"
       ],
       "width": 1920,
       "height": 1080,
@@ -84759,6 +84832,10 @@
         "genre": {
           "source": "manual",
           "modifiedAt": "2026-12-25T16:36:02.9758719+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:32:08.9633305+00:00"
         }
       },
       "tags": [
@@ -84808,6 +84885,10 @@
       "artStyle": "Realistic",
       "genre": [
         "VR First Person Physics-Based Shooter"
+      ],
+      "themes": [
+        "Destructible",
+        "Office Tower"
       ]
     },
     "cf7af01e-556b-8594-b03c-a32c773214c8": {
@@ -85386,7 +85467,7 @@
         },
         "themes": {
           "source": "manual",
-          "modifiedAt": "2026-12-25T21:20:14.7764503+00:00"
+          "modifiedAt": "2026-12-25T21:32:08.9633305+00:00"
         },
         "width": {
           "source": "derived",
@@ -85434,7 +85515,8 @@
       ],
       "themes": [
         "Architecture",
-        "Construction"
+        "Construction",
+        "Destructible"
       ],
       "width": 3840,
       "height": 2160,
@@ -85725,9 +85807,8 @@
           "reference": "/galleries/hb-helipad/1440p/HelipadArena_10_4k.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/hb-helipad/1440p/HelipadArena_10_4k.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:32:08.9633305+00:00"
         },
         "width": {
           "source": "derived",
@@ -85775,7 +85856,8 @@
         "Interior"
       ],
       "themes": [
-        "Architecture"
+        "Architecture",
+        "Destructible"
       ],
       "width": 3840,
       "height": 2160,
@@ -85953,9 +86035,8 @@
           "reference": "/galleries/hb-helipad/1440p/HelipadArena_08_4k.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/hb-helipad/1440p/HelipadArena_08_4k.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:32:08.9633305+00:00"
         },
         "width": {
           "source": "derived",
@@ -86003,7 +86084,8 @@
         "Interior"
       ],
       "themes": [
-        "Architecture"
+        "Architecture",
+        "Destructible"
       ],
       "width": 3840,
       "height": 2160,
@@ -86923,7 +87005,7 @@
         },
         "themes": {
           "source": "manual",
-          "modifiedAt": "2026-12-25T21:20:14.7764503+00:00"
+          "modifiedAt": "2026-12-25T21:32:08.9633305+00:00"
         },
         "width": {
           "source": "derived",
@@ -86972,7 +87054,8 @@
       ],
       "themes": [
         "Architecture",
-        "Construction"
+        "Construction",
+        "Destructible"
       ],
       "width": 3840,
       "height": 2160,
@@ -90225,9 +90308,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/firearms/1440p/digital-shamans-artur-perzyna-weapon-m24-compose.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:32:08.9633305+00:00"
         },
         "width": {
           "source": "derived",
@@ -90260,8 +90342,10 @@
       },
       "tags": [
         "Rifle",
+        "m24",
+        "Weapons",
         "Scope",
-        "Prop Model"
+        "Sniper"
       ],
       "width": 1920,
       "height": 1080,
@@ -92785,6 +92869,10 @@
         "genre": {
           "source": "manual",
           "modifiedAt": "2026-12-25T16:36:02.9758719+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:32:08.9633305+00:00"
         }
       },
       "tags": [
@@ -92833,6 +92921,10 @@
       "artStyle": "Realistic",
       "genre": [
         "VR First Person Physics-Based Shooter"
+      ],
+      "themes": [
+        "Destructible",
+        "Office Tower"
       ]
     },
     "e2e5b134-1e21-8fd5-acb7-d8f51b24bea9": {
@@ -93262,7 +93354,7 @@
         },
         "tags": {
           "source": "manual",
-          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+          "modifiedAt": "2026-12-25T21:32:08.9633305+00:00"
         },
         "width": {
           "source": "derived",
@@ -93307,7 +93399,8 @@
       },
       "tags": [
         "Rifle",
-        "Weapon"
+        "Weapons",
+        "AK"
       ],
       "width": 3840,
       "height": 2049,
@@ -93883,9 +93976,8 @@
           "modifiedAt": "2026-12-25T21:02:17.6173159+00:00"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/hb-atrium/1440p/Hall_Technical_Wireframe_01_4k_Logos.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:32:08.9633305+00:00"
         },
         "width": {
           "source": "derived",
@@ -93935,7 +94027,9 @@
         "Technical View"
       ],
       "themes": [
-        "Architecture"
+        "Architecture",
+        "Destructible",
+        "Office Tower"
       ],
       "width": 3840,
       "height": 2160,
@@ -94335,7 +94429,7 @@
         },
         "themes": {
           "source": "manual",
-          "modifiedAt": "2026-12-25T21:20:14.7764503+00:00"
+          "modifiedAt": "2026-12-25T21:32:08.9633305+00:00"
         },
         "width": {
           "source": "derived",
@@ -94384,7 +94478,8 @@
       ],
       "themes": [
         "Architecture",
-        "Construction"
+        "Construction",
+        "Destructible"
       ],
       "width": 3840,
       "height": 2160,
@@ -94813,7 +94908,7 @@
         },
         "themes": {
           "source": "manual",
-          "modifiedAt": "2026-12-25T21:02:17.6173159+00:00"
+          "modifiedAt": "2026-12-25T21:32:08.9633305+00:00"
         },
         "width": {
           "source": "derived",
@@ -94862,7 +94957,8 @@
       ],
       "themes": [
         "Industrial",
-        "Technology"
+        "Technology",
+        "Destructible"
       ],
       "width": 3840,
       "height": 2160,
@@ -95811,9 +95907,8 @@
           "reference": "/galleries/hb-helipad/1440p/HelipadArena_12_4k.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/hb-helipad/1440p/HelipadArena_12_4k.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:32:08.9633305+00:00"
         },
         "width": {
           "source": "derived",
@@ -95861,7 +95956,8 @@
         "Interior"
       ],
       "themes": [
-        "Architecture"
+        "Architecture",
+        "Destructible"
       ],
       "width": 3840,
       "height": 2160,
@@ -96637,7 +96733,7 @@
         },
         "tags": {
           "source": "manual",
-          "modifiedAt": "2026-12-25T08:35:53.2647598+00:00"
+          "modifiedAt": "2026-12-25T21:32:08.9633305+00:00"
         },
         "width": {
           "source": "derived",
@@ -96682,7 +96778,7 @@
       },
       "tags": [
         "Science Fiction",
-        "Prop Model",
+        "Weapons",
         "Firearm",
         "Pistol",
         "Weapon"
@@ -96993,7 +97089,7 @@
         },
         "themes": {
           "source": "manual",
-          "modifiedAt": "2026-12-25T21:02:17.6173159+00:00"
+          "modifiedAt": "2026-12-25T21:32:08.9633305+00:00"
         },
         "width": {
           "source": "derived",
@@ -97041,7 +97137,8 @@
       ],
       "themes": [
         "Industrial",
-        "Technology"
+        "Technology",
+        "Destructible"
       ],
       "width": 3840,
       "height": 2160,
@@ -97409,7 +97506,7 @@
         },
         "tags": {
           "source": "manual",
-          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+          "modifiedAt": "2026-12-25T21:32:08.9633305+00:00"
         },
         "width": {
           "source": "derived",
@@ -97454,7 +97551,8 @@
       },
       "tags": [
         "Rifle",
-        "Weapon"
+        "Weapons",
+        "AK"
       ],
       "width": 3840,
       "height": 2049,
@@ -98119,9 +98217,8 @@
           "modifiedAt": "2026-12-25T21:02:17.6173159+00:00"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/hb-atrium/1440p/Hall_Atrium_1st_03_4k_Logos.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:32:08.9633305+00:00"
         },
         "width": {
           "source": "derived",
@@ -98170,7 +98267,9 @@
         "Destructible"
       ],
       "themes": [
-        "Architecture"
+        "Architecture",
+        "Destructible",
+        "Office Tower"
       ],
       "width": 3840,
       "height": 2160,
@@ -99644,7 +99743,7 @@
         },
         "themes": {
           "source": "manual",
-          "modifiedAt": "2026-12-25T21:02:17.6173159+00:00"
+          "modifiedAt": "2026-12-25T21:32:08.9633305+00:00"
         }
       },
       "tags": [
@@ -99695,7 +99794,8 @@
         "VR First Person Physics-Based Shooter"
       ],
       "themes": [
-        "Construction"
+        "Construction",
+        "Destructible"
       ]
     },
     "f88390d6-195d-823b-9e96-1592cc5c6ead": {
@@ -101077,7 +101177,7 @@
         },
         "themes": {
           "source": "manual",
-          "modifiedAt": "2026-12-25T21:02:17.6173159+00:00"
+          "modifiedAt": "2026-12-25T21:32:08.9633305+00:00"
         }
       },
       "tags": [
@@ -101128,7 +101228,8 @@
         "VR First Person Physics-Based Shooter"
       ],
       "themes": [
-        "Construction"
+        "Construction",
+        "Destructible"
       ]
     },
     "faf4c601-51c9-8ac5-b5df-5baab40b64b6": {
@@ -101226,9 +101327,8 @@
           "reference": "/galleries/hb-helipad/1440p/HelipadArena_12w_4k.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/hb-helipad/1440p/HelipadArena_12w_4k.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:32:08.9633305+00:00"
         },
         "width": {
           "source": "derived",
@@ -101275,7 +101375,8 @@
         "Interior"
       ],
       "themes": [
-        "Architecture"
+        "Architecture",
+        "Destructible"
       ],
       "width": 3840,
       "height": 2160,
@@ -101338,9 +101439,8 @@
           "modifiedAt": "2026-12-25T21:02:17.6173159+00:00"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/hb-atrium/1440p/Hall_Atrium_1st_00_4k_Logos.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:32:08.9633305+00:00"
         },
         "width": {
           "source": "derived",
@@ -101389,7 +101489,9 @@
         "Destructible"
       ],
       "themes": [
-        "Architecture"
+        "Architecture",
+        "Destructible",
+        "Office Tower"
       ],
       "width": 3840,
       "height": 2160,
@@ -101764,9 +101866,8 @@
           "modifiedAt": "2026-12-25T21:02:17.6173159+00:00"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/hb-atrium/1440p/Hall_Final_StaircaseA_01_4k_Logos.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:32:08.9633305+00:00"
         },
         "width": {
           "source": "derived",
@@ -101815,7 +101916,9 @@
         "Lighting"
       ],
       "themes": [
-        "Industrial"
+        "Industrial",
+        "Destructible",
+        "Office Tower"
       ],
       "width": 3840,
       "height": 2160,
