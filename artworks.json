@@ -3536,9 +3536,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/vehicles-aircrafts/1440p/digital-shamans-artur-perzyna-unity-scr21-impr02-4k.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:30:58.7710519+00:00"
         },
         "themes": {
           "source": "visual",
@@ -3593,8 +3592,7 @@
       },
       "tags": [
         "Passenger Jet",
-        "Exterior",
-        "3D Model"
+        "Vehicles"
       ],
       "themes": [
         "Aviation"
@@ -4408,9 +4406,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/props/1440p/digital-shamans-nonpbr-props-compose-14.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:30:58.7710519+00:00"
         },
         "width": {
           "source": "derived",
@@ -4447,6 +4444,10 @@
         "title": {
           "source": "manual",
           "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:30:58.7710519+00:00"
         }
       },
       "tags": [
@@ -4468,7 +4469,11 @@
         "First Person Shooter"
       ],
       "project": "Sniper Ghost Warrior 2",
-      "title": "Sniper Ghost Warrior 2 - Generic Props"
+      "title": "Sniper Ghost Warrior 2 - Generic Props",
+      "themes": [
+        "Industrial",
+        "Military"
+      ]
     },
     "0d6447a4-212d-865f-a5ff-e5232083a897": {
       "media": [
@@ -5907,9 +5912,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/props/1440p/digital-shamans-nonpbr-props-compose-04.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:30:58.7710519+00:00"
         },
         "width": {
           "source": "derived",
@@ -5954,8 +5958,8 @@
       },
       "tags": [
         "Cargo Crates",
-        "Barrels",
-        "Environment Props"
+        "Cardboard",
+        "Props"
       ],
       "width": 1920,
       "height": 1080,
@@ -7683,9 +7687,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/props/1440p/digital-shamans-nonpbr-props-compose-12.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:30:58.7710519+00:00"
         },
         "width": {
           "source": "derived",
@@ -7730,7 +7733,9 @@
       },
       "tags": [
         "Equipment",
-        "Asset Breakdown"
+        "Bottles",
+        "Generators",
+        "Props"
       ],
       "width": 1920,
       "height": 1080,
@@ -12270,9 +12275,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/vehicles-aircrafts/1440p/digital-shamans-artur-perzyna-final-interior2-wire-impr.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:30:58.7710519+00:00"
         },
         "themes": {
           "source": "visual",
@@ -12326,7 +12330,9 @@
       "tags": [
         "Cockpit",
         "Instrument Panel",
-        "Aircraft Interior"
+        "Aircraft Interior",
+        "Vehicles",
+        "Cabin"
       ],
       "themes": [
         "Aviation"
@@ -14060,9 +14066,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/props/1440p/digital-shamans-nonpbr-props-compose-17.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:30:58.7710519+00:00"
         },
         "width": {
           "source": "derived",
@@ -14098,7 +14103,7 @@
         },
         "themes": {
           "source": "manual",
-          "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+          "modifiedAt": "2026-12-25T15:30:58.7710519+00:00"
         },
         "title": {
           "source": "manual",
@@ -14107,7 +14112,8 @@
       },
       "tags": [
         "Tent",
-        "Environment Prop"
+        "Environmental Asset",
+        "Props"
       ],
       "width": 1920,
       "height": 1080,
@@ -14125,7 +14131,8 @@
       ],
       "project": "Sniper Ghost Warrior 2",
       "themes": [
-        "Military"
+        "Military",
+        "Survival"
       ],
       "title": "Sniper Ghost Warrior 2 - Generic Props"
     },
@@ -17194,9 +17201,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/vehicles-aircrafts/1440p/digital-shamans-artur-perzyna-final-interior-whole2.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:30:58.7710519+00:00"
         },
         "themes": {
           "source": "visual",
@@ -17250,8 +17256,8 @@
       },
       "tags": [
         "Aircraft Interior",
-        "Seating",
-        "3D Model"
+        "Vehicles",
+        "Cabin"
       ],
       "themes": [
         "Aviation"
@@ -21323,9 +21329,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/vehicles-aircrafts/1440p/digital-shamans-sketchfab-cessna340-02c.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:30:58.7710519+00:00"
         },
         "themes": {
           "source": "visual",
@@ -21379,8 +21384,9 @@
       },
       "tags": [
         "Aircraft",
-        "Exterior",
-        "3D Model"
+        "Aircraft",
+        "Vehicles",
+        "Flight"
       ],
       "themes": [
         "Aviation"
@@ -21519,9 +21525,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/vehicles-aircrafts/1440p/digital-shamans-cessna206-painter08-impr02-4k.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:30:58.7710519+00:00"
         },
         "themes": {
           "source": "visual",
@@ -21575,8 +21580,8 @@
       },
       "tags": [
         "Aircraft",
-        "Exterior",
-        "3D Model"
+        "Vehicles",
+        "Flight"
       ],
       "themes": [
         "Aviation"
@@ -22219,9 +22224,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/vehicles-aircrafts/1440p/digital-shamans-artur-perzyna-unity-scr20-impr02-4k.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:30:58.7710519+00:00"
         },
         "themes": {
           "source": "visual",
@@ -22276,8 +22280,7 @@
       },
       "tags": [
         "Passenger Jet",
-        "Exterior",
-        "3D Model"
+        "Vehicles"
       ],
       "themes": [
         "Aviation"
@@ -27736,9 +27739,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/props/1440p/digital-shamans-radio-02.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:30:58.7710519+00:00"
         },
         "width": {
           "source": "derived",
@@ -27781,8 +27783,8 @@
         }
       },
       "tags": [
-        "Environment Prop",
-        "Asset Presentation"
+        "Props",
+        "Radio"
       ],
       "width": 3840,
       "height": 2160,
@@ -28923,9 +28925,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/vehicles-aircrafts/1440p/digital-shamans-artur-perzyna-final4-impr2.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:30:58.7710519+00:00"
         },
         "themes": {
           "source": "visual",
@@ -28980,7 +28981,7 @@
       },
       "tags": [
         "Aircraft",
-        "Exterior",
+        "Vehicles",
         "Flight"
       ],
       "themes": [
@@ -30882,9 +30883,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/vehicles-aircrafts/1440p/digital-shamans-cessna206-final-interior1-impr03-4k.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:30:58.7710519+00:00"
         },
         "themes": {
           "source": "visual",
@@ -30939,7 +30939,9 @@
       "tags": [
         "Cockpit",
         "Instrument Panel",
-        "Aircraft Interior"
+        "Aircraft Interior",
+        "Vehicles",
+        "Cabin"
       ],
       "themes": [
         "Aviation"
@@ -40123,9 +40125,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/vehicles-aircrafts/1440p/digital-shamans-sketchfab-cessna340-01.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:30:58.7710519+00:00"
         },
         "themes": {
           "source": "visual",
@@ -40179,8 +40180,9 @@
       },
       "tags": [
         "Aircraft",
-        "Exterior",
-        "3D Model"
+        "Aircraft",
+        "Vehicles",
+        "Flight"
       ],
       "themes": [
         "Aviation"
@@ -42842,9 +42844,8 @@
           "reference": "/galleries/vehicles-aircrafts/1440p/digital-shamans-chinook-vfx-06-impr04.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/vehicles-aircrafts/1440p/digital-shamans-chinook-vfx-06-impr04.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:30:58.7710519+00:00"
         },
         "width": {
           "source": "derived",
@@ -42898,7 +42899,8 @@
       ],
       "themes": [
         "Industrial",
-        "Aviation"
+        "Aviation",
+        "Military"
       ],
       "width": 1920,
       "height": 905,
@@ -42945,9 +42947,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/vehicles-aircrafts/1440p/digital-shamans-artur-perzyna-unity-scr23m-impr.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:30:58.7710519+00:00"
         },
         "themes": {
           "source": "visual",
@@ -43002,8 +43003,7 @@
       },
       "tags": [
         "Passenger Jet",
-        "Exterior",
-        "3D Model"
+        "Vehicles"
       ],
       "themes": [
         "Aviation"
@@ -43192,9 +43192,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/vehicles-aircrafts/1440p/digital-shamans-artur-perzyna-final-interior-whole1-wire.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:30:58.7710519+00:00"
         },
         "themes": {
           "source": "visual",
@@ -43247,8 +43246,8 @@
       },
       "tags": [
         "Aircraft Interior",
-        "Seating",
-        "3D Model"
+        "Vehicles",
+        "Cabin"
       ],
       "themes": [
         "Aviation"
@@ -48609,9 +48608,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/vehicles-aircrafts/1440p/digital-shamans-sketchfab-cessna340-landed-01.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:30:58.7710519+00:00"
         },
         "themes": {
           "source": "visual",
@@ -48665,8 +48663,9 @@
       },
       "tags": [
         "Aircraft",
-        "Exterior",
-        "3D Model"
+        "Aircraft",
+        "Vehicles",
+        "Flight"
       ],
       "themes": [
         "Aviation"
@@ -51230,9 +51229,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/props/1440p/digital-shamans-nonpbr-props-compose-02.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:30:58.7710519+00:00"
         },
         "width": {
           "source": "derived",
@@ -51277,8 +51275,9 @@
       },
       "tags": [
         "Cargo Crates",
-        "Barrels",
-        "Environment Props"
+        "Props",
+        "Cardboard",
+        "Lift"
       ],
       "width": 1920,
       "height": 1080,
@@ -52499,9 +52498,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/vehicles-aircrafts/1440p/digital-shamans-artur-perzyna-cockpit-01-impr-02-4k.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:30:58.7710519+00:00"
         },
         "themes": {
           "source": "visual",
@@ -52519,19 +52517,24 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:30:58.7710519+00:00"
         }
       },
       "tags": [
         "Aircraft Interior",
-        "Seating",
-        "3D Model"
+        "Vehicles",
+        "Cabin"
       ],
       "themes": [
         "Aviation"
       ],
       "width": 3840,
       "height": 2160,
-      "description": "Two cutaway views show an aircraft cockpit with paired dark seats, instrument panels and portions of the surrounding cabin shell."
+      "description": "Two cutaway views show an aircraft cockpit with paired dark seats, instrument panels and portions of the surrounding cabin shell.",
+      "artStyle": "Realistic"
     },
     "88ac8484-09da-87d6-af30-150165e0423c": {
       "media": [
@@ -53759,9 +53762,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/props/1440p/digital-shamans-nonpbr-props-compose-07.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:30:58.7710519+00:00"
         },
         "width": {
           "source": "derived",
@@ -53806,7 +53808,8 @@
       },
       "tags": [
         "Equipment",
-        "Asset Breakdown"
+        "Props",
+        "Canisters"
       ],
       "width": 1920,
       "height": 1080,
@@ -54899,9 +54902,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/props/1440p/digital-shamans-nonpbr-props-compose-11.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:30:58.7710519+00:00"
         },
         "width": {
           "source": "derived",
@@ -54946,7 +54948,8 @@
       },
       "tags": [
         "Equipment",
-        "Asset Breakdown"
+        "Props",
+        "Generators"
       ],
       "width": 1920,
       "height": 1080,
@@ -55909,9 +55912,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/vehicles-aircrafts/1440p/digital-shamans-cessna206-painter07m-impr05m-4k.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:30:58.7710519+00:00"
         },
         "themes": {
           "source": "visual",
@@ -55965,8 +55967,8 @@
       },
       "tags": [
         "Aircraft",
-        "Exterior",
-        "3D Model"
+        "Vehicles",
+        "Flight"
       ],
       "themes": [
         "Aviation"
@@ -56969,9 +56971,8 @@
           "reference": "/galleries/vehicles-aircrafts/1440p/digital-shamans-chinook-vfx-07-impr04.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/vehicles-aircrafts/1440p/digital-shamans-chinook-vfx-07-impr04.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:30:58.7710519+00:00"
         },
         "width": {
           "source": "derived",
@@ -57025,7 +57026,8 @@
       ],
       "themes": [
         "Industrial",
-        "Aviation"
+        "Aviation",
+        "Military"
       ],
       "width": 1920,
       "height": 905,
@@ -62351,9 +62353,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/props/1440p/digital-shamans-nonpbr-props-compose-01.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:30:58.7710519+00:00"
         },
         "width": {
           "source": "derived",
@@ -62398,7 +62399,10 @@
       },
       "tags": [
         "Equipment",
-        "Asset Breakdown"
+        "Asset Breakdown",
+        "Props",
+        "Desks",
+        "Fusebox"
       ],
       "width": 1920,
       "height": 1080,
@@ -62912,9 +62916,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/vehicles-aircrafts/1440p/digital-shamans-cessna206-painter03-impr06-4k.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:30:58.7710519+00:00"
         },
         "themes": {
           "source": "visual",
@@ -62968,8 +62971,7 @@
       },
       "tags": [
         "Aircraft",
-        "Exterior",
-        "3D Model"
+        "Vehicles"
       ],
       "themes": [
         "Aviation"
@@ -66611,9 +66613,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/vehicles-aircrafts/1440p/digital-shamans-artur-perzyna-final-interior8-impr.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:30:58.7710519+00:00"
         },
         "themes": {
           "source": "visual",
@@ -66667,8 +66668,8 @@
       },
       "tags": [
         "Aircraft Interior",
-        "Seating",
-        "3D Model"
+        "Vehicles",
+        "Cabin"
       ],
       "themes": [
         "Aviation"
@@ -70660,9 +70661,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/props/1440p/digital-shamans-nonpbr-props-compose-03b.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:30:58.7710519+00:00"
         },
         "width": {
           "source": "derived",
@@ -70707,8 +70707,9 @@
       },
       "tags": [
         "Cargo Crates",
-        "Barrels",
-        "Environment Props"
+        "Props",
+        "Cardboard",
+        "IBC"
       ],
       "width": 1920,
       "height": 1080,
@@ -71848,9 +71849,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/props/1440p/digital-shamans-nonpbr-props-compose-03.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:30:58.7710519+00:00"
         },
         "width": {
           "source": "derived",
@@ -71895,8 +71895,8 @@
       },
       "tags": [
         "Cargo Crates",
-        "Barrels",
-        "Environment Props"
+        "Bottles",
+        "Props"
       ],
       "width": 1920,
       "height": 1080,
@@ -75489,9 +75489,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/props/1440p/digital-shamans-nonpbr-props-compose-15.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:30:58.7710519+00:00"
         },
         "width": {
           "source": "derived",
@@ -75536,7 +75535,8 @@
       },
       "tags": [
         "Equipment",
-        "Prop Model"
+        "Props",
+        "Computer"
       ],
       "width": 1920,
       "height": 1080,
@@ -75826,9 +75826,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/vehicles-aircrafts/1440p/digital-shamans-artur-perzyna-final-interior9-impr.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:30:58.7710519+00:00"
         },
         "themes": {
           "source": "visual",
@@ -75882,8 +75881,8 @@
       },
       "tags": [
         "Aircraft Interior",
-        "Seating",
-        "3D Model"
+        "Vehicles",
+        "Cabin"
       ],
       "themes": [
         "Aviation"
@@ -76174,9 +76173,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/props/1440p/digital-shamans-nonpbr-props-compose-08.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:30:58.7710519+00:00"
         },
         "width": {
           "source": "derived",
@@ -76221,7 +76219,7 @@
       },
       "tags": [
         "Camping Equipment",
-        "Asset Breakdown"
+        "Props"
       ],
       "width": 1920,
       "height": 1080,
@@ -78085,9 +78083,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/vehicles-aircrafts/1440p/digital-shamans-artur-perzyna-final-interior6-impr.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:30:58.7710519+00:00"
         },
         "themes": {
           "source": "visual",
@@ -78142,7 +78139,9 @@
       "tags": [
         "Cockpit",
         "Instrument Panel",
-        "Aircraft Interior"
+        "Aircraft Interior",
+        "Vehicles",
+        "Cabin"
       ],
       "themes": [
         "Aviation"
@@ -85010,9 +85009,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/props/1440p/digital-shamans-radio-01.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:30:58.7710519+00:00"
         },
         "width": {
           "source": "derived",
@@ -85055,8 +85053,8 @@
         }
       },
       "tags": [
-        "Environment Prop",
-        "Asset Presentation"
+        "Props",
+        "Radio"
       ],
       "width": 3840,
       "height": 2160,
@@ -85392,9 +85390,8 @@
           "reference": "/galleries/vehicles-aircrafts/1440p/digital-shamans-chinook-vfx-01-impr04.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/vehicles-aircrafts/1440p/digital-shamans-chinook-vfx-01-impr04.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:30:58.7710519+00:00"
         },
         "width": {
           "source": "derived",
@@ -85448,7 +85445,8 @@
       ],
       "themes": [
         "Industrial",
-        "Aviation"
+        "Aviation",
+        "Military"
       ],
       "width": 1920,
       "height": 905,
@@ -91174,9 +91172,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/vehicles-aircrafts/1440p/digital-shamans-cessna206-painter10b-impr01.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:30:58.7710519+00:00"
         },
         "themes": {
           "source": "visual",
@@ -91230,8 +91227,8 @@
       },
       "tags": [
         "Aircraft",
-        "Exterior",
-        "3D Model"
+        "Vehicles",
+        "Flight"
       ],
       "themes": [
         "Aviation"
@@ -93576,9 +93573,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/vehicles-aircrafts/1440p/digital-shamans-artur-perzyna-final5-impr.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:30:58.7710519+00:00"
         },
         "themes": {
           "source": "visual",
@@ -93633,7 +93629,7 @@
       },
       "tags": [
         "Aircraft",
-        "Exterior",
+        "Vehicles",
         "Flight"
       ],
       "themes": [
@@ -102267,6 +102263,26 @@
         "media": {
           "source": "derived",
           "modifiedAt": "2026-12-22T19:43:16Z"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:30:58.7710519+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:30:58.7710519+00:00"
+        },
+        "tags": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:30:58.7710519+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:30:58.7710519+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:30:58.7710519+00:00"
         }
       },
       "height": 2160,
@@ -102275,7 +102291,24 @@
           "role": "preview",
           "url": "/galleries/vehicles-aircrafts/1440p/vehicles_cargo_wagon_01.webp"
         }
-      ]
+      ],
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ],
+      "artStyle": "Realistic",
+      "tags": [
+        "Freight",
+        "Wagon",
+        "Train",
+        "Cargo"
+      ],
+      "themes": [
+        "Industrial"
+      ],
+      "title": "Freight Wagon 01"
     },
     "4b35c6e6-e75c-8974-abc4-164347a7365b": {
       "width": 3840,
@@ -102291,6 +102324,26 @@
         "media": {
           "source": "derived",
           "modifiedAt": "2026-12-22T19:43:16Z"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:30:58.7710519+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:30:58.7710519+00:00"
+        },
+        "tags": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:30:58.7710519+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:30:58.7710519+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:30:58.7710519+00:00"
         }
       },
       "height": 2160,
@@ -102299,7 +102352,24 @@
           "role": "preview",
           "url": "/galleries/vehicles-aircrafts/1440p/vehicles_cargo_wagon_02.webp"
         }
-      ]
+      ],
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ],
+      "artStyle": "Realistic",
+      "tags": [
+        "Freight",
+        "Wagon",
+        "Train",
+        "Cargo"
+      ],
+      "themes": [
+        "Industrial"
+      ],
+      "title": "Freight Wagon 012"
     },
     "1edd050a-ac20-8762-8fa1-ec18428776ea": {
       "width": 3840,
@@ -102315,6 +102385,26 @@
         "media": {
           "source": "derived",
           "modifiedAt": "2026-12-22T19:43:16Z"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:30:58.7710519+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:30:58.7710519+00:00"
+        },
+        "tags": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:30:58.7710519+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:30:58.7710519+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:30:58.7710519+00:00"
         }
       },
       "height": 2160,
@@ -102323,7 +102413,24 @@
           "role": "preview",
           "url": "/galleries/vehicles-aircrafts/1440p/vehicles_cargo_wagon_03.webp"
         }
-      ]
+      ],
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ],
+      "artStyle": "Realistic",
+      "tags": [
+        "Freight",
+        "Wagon",
+        "Train",
+        "Cargo"
+      ],
+      "themes": [
+        "Industrial"
+      ],
+      "title": "Freight Wagon Wireframe"
     }
   }
 }
