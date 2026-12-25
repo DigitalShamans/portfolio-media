@@ -10,45 +10,31 @@
       ]
     },
     {
-      "image": "digital-shamans-ds-vegetation-survisland-wheat01-4k.jpg",
-      "artworkIds": [
-        "127350dc-1349-87e1-99c7-383c80d34ef8"
-      ]
-    },
-    {
       "image": "digital-shamans-ds-vegetation-survisland-wheat02-4k.jpg",
       "artworkIds": [
         "33c93608-5784-86c6-b92e-51082daccbc5"
       ]
     },
     {
-      "image": "digital-shamans-ds-vegetation-survisland-papaya-4k.jpg",
+      "image": "digital-shamans-ds-vegetation-survisland-wheat01-4k.jpg",
       "artworkIds": [
-        "431f84f2-3e1f-8a00-a0ce-447a3b2e415f"
+        "127350dc-1349-87e1-99c7-383c80d34ef8"
       ]
     },
     {
-      "image": "digital-shamans-ds-vegetation-survisland-pineapple-4k.jpg",
+      "image": "the-digital-shaman-digital-shamans-digital-shamans-pineapple-series-v4more-srgb.jpg",
+      "compare": "digital-shamans-ds-vegetation-survisland-pineapple-4k.jpg",
       "artworkIds": [
+        "5da1d403-ae0a-8c54-9acb-5f5f4912b6e1",
         "1f922e43-2798-83d3-bb72-0f21068c00fb"
       ]
     },
     {
-      "image": "digital-shamans-digital-shamans-sniper-elite4-environment02.jpg",
+      "image": "digital-shamans-ds-vegetation-survisland-papaya-4k.jpg",
+      "compare": "the-digital-shaman-papaya-series-v1-unreal5.jpg",
       "artworkIds": [
-        "b3e002eb-5796-8fac-92c6-28133f764150"
-      ]
-    },
-    {
-      "image": "digital-shamans-digital-shamans-sniper-elite4-environment01.jpg",
-      "artworkIds": [
-        "967c23b8-d6ff-89d9-8c28-6c7a5381f6e3"
-      ]
-    },
-    {
-      "image": "digital-shamans-digital-shamans-sniper-elite4-environment03.jpg",
-      "artworkIds": [
-        "9567a676-c630-8b10-a54a-b4d1309b973b"
+        "431f84f2-3e1f-8a00-a0ce-447a3b2e415f",
+        "b362606e-2978-8a6d-9e35-6bc6de20548d"
       ]
     },
     {
@@ -67,18 +53,6 @@
       "image": "the-digital-shaman-palms-005-4k.jpg",
       "artworkIds": [
         "e45b5187-0e65-8143-bedb-0a62714c3005"
-      ]
-    },
-    {
-      "image": "the-digital-shaman-papaya-series-v1-unreal5.jpg",
-      "artworkIds": [
-        "b362606e-2978-8a6d-9e35-6bc6de20548d"
-      ]
-    },
-    {
-      "image": "the-digital-shaman-digital-shamans-digital-shamans-pineapple-series-v4more-srgb.jpg",
-      "artworkIds": [
-        "5da1d403-ae0a-8c54-9acb-5f5f4912b6e1"
       ]
     },
     {
@@ -118,6 +92,24 @@
       ]
     },
     {
+      "image": "digital-shamans-digital-shamans-sniper-elite4-environment01.jpg",
+      "artworkIds": [
+        "967c23b8-d6ff-89d9-8c28-6c7a5381f6e3"
+      ]
+    },
+    {
+      "image": "digital-shamans-digital-shamans-sniper-elite4-environment02.jpg",
+      "artworkIds": [
+        "b3e002eb-5796-8fac-92c6-28133f764150"
+      ]
+    },
+    {
+      "image": "digital-shamans-digital-shamans-sniper-elite4-environment03.jpg",
+      "artworkIds": [
+        "9567a676-c630-8b10-a54a-b4d1309b973b"
+      ]
+    },
+    {
       "image": "the-digital-shaman-mobile.jpg",
       "artworkIds": [
         "4be5a8c2-caba-8cd1-b39f-4d28e06fddf5"
@@ -130,12 +122,6 @@
       ]
     },
     {
-      "image": "digital-shamans-digitalshamans-vegetation-phantom-speedtree.jpg",
-      "artworkIds": [
-        "96025916-1c3b-881c-b6b0-51430d1d4b95"
-      ]
-    },
-    {
       "image": "digital-shamans-unreal4-phantom-environments-11-srgb.jpg",
       "artworkIds": [
         "b2736f60-207c-837a-b306-f8e01dad4d02"
@@ -145,6 +131,12 @@
       "image": "digital-shamans-unreal4-phantom-environments-10-srgb.jpg",
       "artworkIds": [
         "9a8e0892-3fd3-8998-b296-31a1a72a1b69"
+      ]
+    },
+    {
+      "image": "digital-shamans-digitalshamans-vegetation-phantom-speedtree.jpg",
+      "artworkIds": [
+        "96025916-1c3b-881c-b6b0-51430d1d4b95"
       ]
     },
     {
