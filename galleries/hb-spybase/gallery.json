@@ -53,18 +53,8 @@
     },
     {
       "image": "SpyBase_103a_WIP.jpg",
-      "compare": "SpyBase_102a_WIP.jpg",
       "artworkIds": [
-        "462041a0-aa7e-817d-9ce4-473a2d3ba8e3",
-        "41ca9d99-9aca-8e7a-b505-3be00a144270"
-      ]
-    },
-    {
-      "image": "SpyBase_101a_WIP.jpg",
-      "compare": "SpyBase_104a_WIP.jpg",
-      "artworkIds": [
-        "f756c071-1249-817e-bc4c-0fb1b4cccdcb",
-        "1458db14-b90f-8ed1-9616-15d3c9a6ba19"
+        "462041a0-aa7e-817d-9ce4-473a2d3ba8e3"
       ]
     },
     {
@@ -89,14 +79,6 @@
       "artworkIds": [
         "b533f151-6ab5-8134-93a7-252f5b1be43d",
         "6f43eefc-3c46-8dfb-a0f4-75a2ab98202b"
-      ]
-    },
-    {
-      "image": "SpyBase_05.jpg",
-      "compare": "SpyBase_05_Wireframe.jpg",
-      "artworkIds": [
-        "3e325859-b0f8-86c3-8c8f-89b28d5acfdb",
-        "ae210a27-2f35-87a9-9dfd-55f22fee39f3"
       ]
     },
     {
