@@ -19775,9 +19775,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/high-poly-models/1440p/the-digital-shaman-numinatic-castle-gear-1-2ab34797-f0hs.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T08:35:53.2647598+00:00"
         },
         "width": {
           "source": "derived",
@@ -19814,12 +19813,17 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T08:35:53.2647598+00:00"
         }
       },
       "tags": [
         "Mech",
         "Robot",
-        "3D Model"
+        "3D Model",
+        "Castle Gear"
       ],
       "width": 3840,
       "height": 2880,
@@ -19839,7 +19843,12 @@
           "role": "3D Artist"
         }
       ],
-      "description": "The rear robot view reveals the vented housing, round arm joints and thick segmented legs."
+      "description": "The rear robot view reveals the vented housing, round arm joints and thick segmented legs.",
+      "themes": [
+        "Fantasy",
+        "Steam Punk",
+        "Technology"
+      ]
     },
     "33f5103a-89b7-825b-b959-4ab91cf5c404": {
       "media": [
@@ -58161,9 +58170,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/firearms/1440p/digital-shamans-m5-phalanx-compose1.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T08:35:53.2647598+00:00"
         },
         "width": {
           "source": "derived",
@@ -58176,16 +58184,25 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T08:35:53.2647598+00:00"
         }
       },
       "tags": [
         "Science Fiction",
         "Prop Model",
-        "Firearm"
+        "Firearm",
+        "Pistol",
+        "Weapon"
       ],
       "width": 3840,
       "height": 2160,
-      "description": "Texture maps, gray model views and white renders break down the same compact pistol design on a single board."
+      "description": "Texture maps, gray model views and white renders break down the same compact pistol design on a single board.",
+      "themes": [
+        "Futuristic"
+      ]
     },
     "97fba5aa-3fac-8e21-9d04-bbe7c2ee352b": {
       "media": [
@@ -83337,9 +83354,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/high-poly-models/1440p/the-digital-shaman-numinatic-castle-gear-1-e435cc2b-61ym.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T08:35:53.2647598+00:00"
         },
         "width": {
           "source": "derived",
@@ -83376,12 +83392,17 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T08:35:53.2647598+00:00"
         }
       },
       "tags": [
         "Mech",
         "Robot",
-        "3D Model"
+        "3D Model",
+        "Castle Gear"
       ],
       "width": 3840,
       "height": 2880,
@@ -83401,7 +83422,12 @@
           "role": "3D Artist"
         }
       ],
-      "description": "A stocky robot with a jagged faceplate stands in front view beside a large shield marked with small symbols."
+      "description": "A stocky robot with a jagged faceplate stands in front view beside a large shield marked with small symbols.",
+      "themes": [
+        "Fantasy",
+        "Steam Punk",
+        "Technology"
+      ]
     },
     "d7f07cf8-32fb-8b23-a528-97cbf4e40af6": {
       "media": [
@@ -90533,9 +90559,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/firearms/1440p/digital-shamans-m5-phalanx-compose2.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T08:35:53.2647598+00:00"
         },
         "width": {
           "source": "derived",
@@ -90548,16 +90573,25 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T08:35:53.2647598+00:00"
         }
       },
       "tags": [
         "Science Fiction",
         "Prop Model",
-        "Firearm"
+        "Firearm",
+        "Pistol",
+        "Weapon"
       ],
       "width": 3840,
       "height": 2160,
-      "description": "A blue-accented white sci-fi pistol is shown in profile beside close-ups of the light, grip and angular casing."
+      "description": "A blue-accented white sci-fi pistol is shown in profile beside close-ups of the light, grip and angular casing.",
+      "themes": [
+        "Futuristic"
+      ]
     },
     "efd4e361-9f4a-8fb6-84fd-3a82c9f76998": {
       "media": [
