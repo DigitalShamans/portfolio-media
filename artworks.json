@@ -1100,9 +1100,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/hb-helipad/1440p/HelipadArena_09_4k.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:20:14.7764503+00:00"
         },
         "themes": {
           "source": "visual",
@@ -1150,6 +1149,7 @@
       },
       "tags": [
         "Corridor",
+        "Wireframe",
         "Architecture",
         "Interior"
       ],
@@ -6219,9 +6219,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/hb-helipad/1440p/HelipadArena_03_4k.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:20:14.7764503+00:00"
         },
         "themes": {
           "source": "visual",
@@ -6269,6 +6268,7 @@
       },
       "tags": [
         "Corridor",
+        "Light Probes",
         "Architecture",
         "Interior",
         "Technical View"
@@ -11077,9 +11077,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/hb-helipad/1440p/HelipadArena_46_4k.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:20:14.7764503+00:00"
         },
         "themes": {
           "source": "visual",
@@ -11128,6 +11127,7 @@
       },
       "tags": [
         "Aircraft",
+        "Skybox",
         "Rooftop",
         "Helipad"
       ],
@@ -16402,9 +16402,8 @@
           "reference": "/galleries/hb-helipad/1440p/HelipadArena_53_4k.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/hb-helipad/1440p/HelipadArena_53_4k.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:20:14.7764503+00:00"
         },
         "width": {
           "source": "derived",
@@ -16451,7 +16450,8 @@
         "Interior"
       ],
       "themes": [
-        "Architecture"
+        "Architecture",
+        "Construction"
       ],
       "width": 3840,
       "height": 2160,
@@ -21973,9 +21973,8 @@
           "reference": "/galleries/hb-helipad/1440p/HelipadArena_21_4k.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/hb-helipad/1440p/HelipadArena_21_4k.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:20:14.7764503+00:00"
         },
         "width": {
           "source": "derived",
@@ -22022,7 +22021,8 @@
         "Interior"
       ],
       "themes": [
-        "Architecture"
+        "Architecture",
+        "Construction"
       ],
       "width": 3840,
       "height": 2160,
@@ -23976,9 +23976,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/hb-helipad/1440p/HelipadArena_18_4k.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:20:14.7764503+00:00"
         },
         "themes": {
           "source": "visual",
@@ -24027,6 +24026,7 @@
       },
       "tags": [
         "Aircraft",
+        "Skybox",
         "Rooftop",
         "Helipad"
       ],
@@ -25794,9 +25794,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/hb-helipad/1440p/HelipadArena_35b_4k.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:20:14.7764503+00:00"
         },
         "themes": {
           "source": "manual",
@@ -25843,6 +25842,7 @@
       },
       "tags": [
         "Server Room",
+        "Light Probes",
         "Industrial Interior",
         "Lighting",
         "Technical View"
@@ -29578,9 +29578,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/hb-helipad/1440p/HelipadArena_14_4k.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:20:14.7764503+00:00"
         },
         "themes": {
           "source": "visual",
@@ -29629,6 +29628,7 @@
       },
       "tags": [
         "Aircraft",
+        "Skybox",
         "Rooftop",
         "Helipad"
       ],
@@ -37445,9 +37445,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/hb-helipad/1440p/HelipadArena_43b_4k.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:20:14.7764503+00:00"
         },
         "width": {
           "source": "derived",
@@ -37489,6 +37488,8 @@
         }
       },
       "tags": [
+        "Lightmaps",
+        "Bakery",
         "Texture Atlas",
         "Technical View"
       ],
@@ -46081,9 +46082,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/hb-helipad/1440p/HelipadArena_31b_4k.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:20:14.7764503+00:00"
         },
         "themes": {
           "source": "manual",
@@ -46130,6 +46130,7 @@
       },
       "tags": [
         "Server Room",
+        "Wireframe",
         "Industrial Interior",
         "Lighting",
         "Technical View"
@@ -49847,9 +49848,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/hb-helipad/1440p/HelipadArena_31_4k.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:20:14.7764503+00:00"
         },
         "themes": {
           "source": "manual",
@@ -49896,6 +49896,7 @@
       },
       "tags": [
         "Server Room",
+        "Wireframe",
         "Industrial Interior",
         "Lighting",
         "Technical View"
@@ -51478,9 +51479,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/hb-helipad/1440p/HelipadArena_24c_4k.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:20:14.7764503+00:00"
         },
         "themes": {
           "source": "visual",
@@ -51528,8 +51528,8 @@
         }
       },
       "tags": [
-        "Corridor",
         "Architecture",
+        "Wireframe",
         "Interior"
       ],
       "themes": [
@@ -56280,9 +56280,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/hb-helipad/1440p/HelipadArena_20_4k.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:20:14.7764503+00:00"
         },
         "themes": {
           "source": "visual",
@@ -56330,9 +56329,9 @@
         }
       },
       "tags": [
+        "Skybox",
         "Rooftop",
-        "Helipad",
-        "Sunset"
+        "Helipad"
       ],
       "themes": [
         "Aviation"
@@ -56586,9 +56585,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/hb-helipad/1440p/HelipadArena_19_4k.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:20:14.7764503+00:00"
         },
         "themes": {
           "source": "visual",
@@ -56636,9 +56634,9 @@
         }
       },
       "tags": [
+        "Skybox",
         "Rooftop",
-        "Helipad",
-        "Sunset"
+        "Helipad"
       ],
       "themes": [
         "Aviation"
@@ -58347,9 +58345,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/hb-helipad/1440p/HelipadArena_11_4k.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:20:14.7764503+00:00"
         },
         "themes": {
           "source": "visual",
@@ -58397,6 +58394,7 @@
       },
       "tags": [
         "Corridor",
+        "Colliders",
         "Architecture",
         "Interior",
         "Technical View"
@@ -59330,9 +59328,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/hb-helipad/1440p/HelipadArena_44_4k.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:20:14.7764503+00:00"
         },
         "themes": {
           "source": "visual",
@@ -59380,8 +59377,8 @@
       },
       "tags": [
         "Rooftop",
+        "Colliders",
         "Helipad",
-        "Sunset",
         "Technical View"
       ],
       "themes": [
@@ -63166,9 +63163,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/hb-helipad/1440p/HelipadArena_43_4k.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:20:14.7764503+00:00"
         },
         "width": {
           "source": "derived",
@@ -63210,6 +63206,8 @@
         }
       },
       "tags": [
+        "Lightmaps",
+        "Bakery",
         "Texture Atlas",
         "Technical View"
       ],
@@ -67118,14 +67116,12 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/hb-helipad/1440p/HelipadArena_22w_4k.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:20:14.7764503+00:00"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/hb-helipad/1440p/HelipadArena_22w_4k.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:20:14.7764503+00:00"
         },
         "width": {
           "source": "derived",
@@ -67168,12 +67164,13 @@
         }
       },
       "tags": [
-        "Corridor",
+        "Skybox",
         "Architecture",
         "Interior"
       ],
       "themes": [
-        "Architecture"
+        "Architecture",
+        "Construction"
       ],
       "width": 3840,
       "height": 2160,
@@ -69923,14 +69920,12 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/hb-helipad/1440p/HelipadArena_23_4k.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:20:14.7764503+00:00"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/hb-helipad/1440p/HelipadArena_23_4k.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:20:14.7764503+00:00"
         },
         "width": {
           "source": "derived",
@@ -69973,12 +69968,12 @@
         }
       },
       "tags": [
-        "Corridor",
         "Architecture",
         "Interior"
       ],
       "themes": [
-        "Architecture"
+        "Architecture",
+        "Construction"
       ],
       "width": 3840,
       "height": 2160,
@@ -76064,9 +76059,8 @@
           "reference": "/galleries/hb-helipad/1440p/HelipadArena_21w_4k.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/hb-helipad/1440p/HelipadArena_21w_4k.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:20:14.7764503+00:00"
         },
         "width": {
           "source": "derived",
@@ -76114,7 +76108,8 @@
         "Interior"
       ],
       "themes": [
-        "Architecture"
+        "Architecture",
+        "Construction"
       ],
       "width": 3840,
       "height": 2160,
@@ -76480,14 +76475,12 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/hb-helipad/1440p/HelipadArena_24_4k.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:20:14.7764503+00:00"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/hb-helipad/1440p/HelipadArena_24_4k.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:20:14.7764503+00:00"
         },
         "width": {
           "source": "derived",
@@ -76530,12 +76523,12 @@
         }
       },
       "tags": [
-        "Corridor",
         "Architecture",
         "Interior"
       ],
       "themes": [
-        "Architecture"
+        "Architecture",
+        "Construction"
       ],
       "width": 3840,
       "height": 2160,
@@ -76750,9 +76743,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/hb-helipad/1440p/HelipadArena_29_4k.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:20:14.7764503+00:00"
         },
         "themes": {
           "source": "manual",
@@ -76799,6 +76791,7 @@
       },
       "tags": [
         "Server Room",
+        "Light Probes",
         "Industrial Interior",
         "Lighting",
         "Technical View"
@@ -81264,9 +81257,8 @@
           "reference": "/galleries/hb-helipad/1440p/HelipadArena_27w_4k.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/hb-helipad/1440p/HelipadArena_27w_4k.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:20:14.7764503+00:00"
         },
         "width": {
           "source": "derived",
@@ -81314,7 +81306,8 @@
         "Interior"
       ],
       "themes": [
-        "Architecture"
+        "Architecture",
+        "Construction"
       ],
       "width": 3840,
       "height": 2160,
@@ -81491,9 +81484,8 @@
           "reference": "/galleries/hb-helipad/1440p/HelipadArena_38_4k.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/hb-helipad/1440p/HelipadArena_38_4k.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:20:14.7764503+00:00"
         },
         "width": {
           "source": "derived",
@@ -81541,7 +81533,8 @@
         "Interior"
       ],
       "themes": [
-        "Architecture"
+        "Architecture",
+        "Industrial"
       ],
       "width": 3840,
       "height": 2160,
@@ -81875,14 +81868,12 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/hb-helipad/1440p/HelipadArena_38b_4k.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:20:14.7764503+00:00"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/hb-helipad/1440p/HelipadArena_38b_4k.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:20:14.7764503+00:00"
         },
         "width": {
           "source": "derived",
@@ -81925,12 +81916,14 @@
       },
       "tags": [
         "Corridor",
+        "Wireframe",
         "Architecture",
         "Interior",
         "Technical View"
       ],
       "themes": [
-        "Architecture"
+        "Architecture",
+        "Industrial"
       ],
       "width": 3840,
       "height": 2160,
@@ -85392,9 +85385,8 @@
           "reference": "/galleries/hb-helipad/1440p/HelipadArena_27_4k.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/hb-helipad/1440p/HelipadArena_27_4k.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:20:14.7764503+00:00"
         },
         "width": {
           "source": "derived",
@@ -85441,7 +85433,8 @@
         "Interior"
       ],
       "themes": [
-        "Architecture"
+        "Architecture",
+        "Construction"
       ],
       "width": 3840,
       "height": 2160,
@@ -85841,9 +85834,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/hb-helipad/1440p/HelipadArena_45_4k.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:20:14.7764503+00:00"
         },
         "themes": {
           "source": "visual",
@@ -85891,8 +85883,9 @@
       },
       "tags": [
         "Server Room",
+        "Colliders",
         "Industrial Interior",
-        "Lighting",
+        "Server Room",
         "Technical View"
       ],
       "themes": [
@@ -86925,14 +86918,12 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/hb-helipad/1440p/HelipadArena_25_4k.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:20:14.7764503+00:00"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/hb-helipad/1440p/HelipadArena_25_4k.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:20:14.7764503+00:00"
         },
         "width": {
           "source": "derived",
@@ -86974,13 +86965,14 @@
         }
       },
       "tags": [
-        "Corridor",
         "Architecture",
+        "Light Probes",
         "Interior",
         "Technical View"
       ],
       "themes": [
-        "Architecture"
+        "Architecture",
+        "Construction"
       ],
       "width": 3840,
       "height": 2160,
@@ -92455,9 +92447,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/hb-helipad/1440p/HelipadArena_15_4k.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:20:14.7764503+00:00"
         },
         "themes": {
           "source": "visual",
@@ -92505,6 +92496,7 @@
       },
       "tags": [
         "Aircraft",
+        "Colliders",
         "Rooftop",
         "Helipad",
         "Technical View"
@@ -94342,9 +94334,8 @@
           "reference": "/galleries/hb-helipad/1440p/HelipadArena_53w_4k.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/hb-helipad/1440p/HelipadArena_53w_4k.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:20:14.7764503+00:00"
         },
         "width": {
           "source": "derived",
@@ -94392,7 +94383,8 @@
         "Interior"
       ],
       "themes": [
-        "Architecture"
+        "Architecture",
+        "Construction"
       ],
       "width": 3840,
       "height": 2160,
@@ -96146,9 +96138,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/hb-helipad/1440p/HelipadArena_16_4k.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:20:14.7764503+00:00"
         },
         "themes": {
           "source": "visual",
@@ -96196,6 +96187,7 @@
       },
       "tags": [
         "Aircraft",
+        "Light Probes",
         "Rooftop",
         "Helipad",
         "Technical View"
@@ -96260,14 +96252,12 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/hb-helipad/1440p/HelipadArena_22_4k.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:20:14.7764503+00:00"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/hb-helipad/1440p/HelipadArena_22_4k.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T21:20:14.7764503+00:00"
         },
         "width": {
           "source": "derived",
@@ -96309,12 +96299,13 @@
         }
       },
       "tags": [
-        "Corridor",
+        "Skybox",
         "Architecture",
         "Interior"
       ],
       "themes": [
-        "Architecture"
+        "Architecture",
+        "Construction"
       ],
       "width": 3840,
       "height": 2160,
