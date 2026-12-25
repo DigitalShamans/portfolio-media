@@ -1706,6 +1706,18 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
         }
       },
       "tags": [
@@ -1720,7 +1732,15 @@
       "height": 2160,
       "caption": "High Fidelity Foliage - Speed Tree 9 - Unreal 5",
       "engine": "Unreal Engine 5",
-      "description": "An upright palm stands against a cloudy sky, with drooping green fronds framing a bright red fruit cluster."
+      "description": "An upright palm stands against a cloudy sky, with drooping green fronds framing a bright red fruit cluster.",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ],
+      "artStyle": "Realistic",
+      "title": "Palm Tree"
     },
     "054ffa06-4ddb-83af-8912-e447bf3f96c7": {
       "media": [
@@ -1965,6 +1985,22 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
         }
       },
       "tags": [
@@ -1975,7 +2011,20 @@
       "width": 2207,
       "height": 1328,
       "caption": "Subdiv polymodeling, nCloth, UV Mapping",
-      "description": "A decorative bench with a fan-shaped wire back sits beside two mesh-backed circular table variations."
+      "description": "A decorative bench with a fan-shaped wire back sits beside two mesh-backed circular table variations.",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ],
+      "artStyle": "Realistic",
+      "genre": [
+        "Arch-Viz"
+      ],
+      "themes": [
+        "Arch-Viz"
+      ]
     },
     "05a3c30c-00c5-87cc-b309-697dfa645da0": {
       "media": [
@@ -2346,6 +2395,10 @@
         "themes": {
           "source": "manual",
           "modifiedAt": "2026-12-25T15:34:57.8182852+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
         }
       },
       "tags": [
@@ -2394,7 +2447,8 @@
       "themes": [
         "Crafting",
         "Survival"
-      ]
+      ],
+      "title": "SurvIsland - Modular Traps - Concept Art"
     },
     "080cb49e-fd4e-82e8-8b68-fa84f0102398": {
       "media": [
@@ -2723,6 +2777,10 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
         }
       },
       "tags": [
@@ -2771,7 +2829,8 @@
           "role": "Art Director"
         }
       ],
-      "description": "Painted snare designs use springy branches, loops and cord stretched between stakes, with variations on the trigger arrangement."
+      "description": "Painted snare designs use springy branches, loops and cord stretched between stakes, with variations on the trigger arrangement.",
+      "title": "SurvIsland - Modular Traps - Concept Art"
     },
     "09c19b5f-1d32-8341-b718-687ccac65ed6": {
       "media": [
@@ -6377,6 +6436,10 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
         }
       },
       "tags": [
@@ -6424,7 +6487,8 @@
           "role": "Art Director"
         }
       ],
-      "description": "Slender wheat stems and drooping heads are shown in close-up, contrasting dry gold leaves with darker grain."
+      "description": "Slender wheat stems and drooping heads are shown in close-up, contrasting dry gold leaves with darker grain.",
+      "title": "Wheat Set - Close Up"
     },
     "127a7883-be17-894e-8455-860f4f8c5b2b": {
       "media": [
@@ -8467,6 +8531,10 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
         }
       },
       "tags": [
@@ -8515,7 +8583,8 @@
           "role": "Art Director"
         }
       ],
-      "description": "A faint illustration of a bent branch and hanging line is centered on a blue presentation slide with other trap sketches in the corners."
+      "description": "A faint illustration of a bent branch and hanging line is centered on a blue presentation slide with other trap sketches in the corners.",
+      "title": "SurvIsland - Modular Traps - Concept Art"
     },
     "17f8ce53-d70a-814c-85d5-7baa559c6e34": {
       "media": [
@@ -9849,6 +9918,26 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "engine": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
         }
       },
       "tags": [
@@ -9857,7 +9946,21 @@
       ],
       "width": 1920,
       "height": 1080,
-      "description": "Three chandelier models are shown together, with curled arms, candle holders and hanging decorative details."
+      "description": "Three chandelier models are shown together, with curled arms, candle holders and hanging decorative details.",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ],
+      "artStyle": "Realistic",
+      "engine": "VRay",
+      "genre": [
+        "Arch-Viz"
+      ],
+      "themes": [
+        "Arch-Viz"
+      ]
     },
     "1a9296d6-fc81-83eb-a915-1ed505b92b5f": {
       "media": [
@@ -10479,6 +10582,22 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
         }
       },
       "tags": [
@@ -10489,7 +10608,20 @@
       "width": 2560,
       "height": 1440,
       "caption": "Subdiv polymodeling, nCloth, UV Mapping",
-      "description": "A gray living-room set groups a sofa and loop-framed armchair with a slatted coffee table and ribbed vase."
+      "description": "A gray living-room set groups a sofa and loop-framed armchair with a slatted coffee table and ribbed vase.",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ],
+      "artStyle": "Realistic",
+      "genre": [
+        "Arch-Viz"
+      ],
+      "themes": [
+        "Arch-Viz"
+      ]
     },
     "1bcb72ba-9f37-85db-ba7b-04442cc1950e": {
       "media": [
@@ -10889,6 +11021,10 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
         }
       },
       "tags": [
@@ -10937,7 +11073,8 @@
           "role": "Art Director"
         }
       ],
-      "description": "Small, medium and large snare diagrams compare lines hung from single branches, a long branch span and a round frame."
+      "description": "Small, medium and large snare diagrams compare lines hung from single branches, a long branch span and a round frame.",
+      "title": "SurvIsland - Modular Traps - Concept Art"
     },
     "1cf06d89-e9da-86d8-8047-f39bd8cd56c2": {
       "media": [
@@ -11524,6 +11661,10 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
         }
       },
       "tags": [
@@ -11572,7 +11713,8 @@
           "role": "Art Director"
         }
       ],
-      "description": "A grid of sketches explores post, brace and support arrangements for fish traps suspended above the waterline."
+      "description": "A grid of sketches explores post, brace and support arrangements for fish traps suspended above the waterline.",
+      "title": "SurvIsland - Modular Traps - Concept Art"
     },
     "1f922e43-2798-83d3-bb72-0f21068c00fb": {
       "media": [
@@ -11639,6 +11781,10 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
         }
       },
       "tags": [
@@ -11686,7 +11832,8 @@
           "role": "Art Director"
         }
       ],
-      "description": "A row of pineapple plants shows growth from a small rosette to wide-spreading leaves and a mature orange fruit."
+      "description": "A row of pineapple plants shows growth from a small rosette to wide-spreading leaves and a mature orange fruit.",
+      "title": "Pineapple Set"
     },
     "1f9367ba-1782-800b-8c8c-cb41ffafec65": {
       "media": [
@@ -13524,6 +13671,18 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
         }
       },
       "tags": [
@@ -13538,7 +13697,15 @@
       "height": 2160,
       "caption": "High Fidelity Foliage - Speed Tree 9 - Unreal 5",
       "engine": "Unreal Engine 5",
-      "description": "Seen from below, a slender curved palm trunk rises diagonally into a green crown against a streaked blue sky."
+      "description": "Seen from below, a slender curved palm trunk rises diagonally into a green crown against a streaked blue sky.",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ],
+      "artStyle": "Realistic",
+      "title": "Palm Tree"
     },
     "23bec463-653a-8b91-8bae-befaffa274f4": {
       "media": [
@@ -14457,6 +14624,10 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
         }
       },
       "tags": [
@@ -14505,7 +14676,8 @@
           "role": "Art Director"
         }
       ],
-      "description": "Color sketches show loop snares attached to trees, stakes and springy branches, with the trigger parts labeled alongside."
+      "description": "Color sketches show loop snares attached to trees, stakes and springy branches, with the trigger parts labeled alongside.",
+      "title": "SurvIsland - Modular Traps - Concept Art"
     },
     "25c72b7c-8c6e-861a-b7cf-e0205919539a": {
       "media": [
@@ -17642,6 +17814,10 @@
         "themes": {
           "source": "manual",
           "modifiedAt": "2026-12-25T15:34:57.8182852+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
         }
       },
       "tags": [
@@ -17689,7 +17865,8 @@
       "themes": [
         "Crafting",
         "Survival"
-      ]
+      ],
+      "title": "SurvIsland - Modular Traps - Concept Art"
     },
     "2d8afea0-16f0-85e9-a4d4-0885183b66f6": {
       "media": [
@@ -18934,6 +19111,22 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "engine": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
         }
       },
       "tags": [
@@ -18943,7 +19136,18 @@
       ],
       "width": 3840,
       "height": 2160,
-      "description": "An untextured open-frame vehicle model shows the exposed suspension, armored wheel arches and looping front tubing."
+      "description": "An untextured open-frame vehicle model shows the exposed suspension, armored wheel arches and looping front tubing.",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ],
+      "artStyle": "Realistic",
+      "engine": "VRay",
+      "themes": [
+        "Cars"
+      ]
     },
     "2fee7c42-4fe5-8bd4-b2aa-c264adb2a0b2": {
       "media": [
@@ -20088,6 +20292,18 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
         }
       },
       "tags": [
@@ -20102,7 +20318,15 @@
       "height": 2160,
       "caption": "High Fidelity Foliage - Speed Tree 9 - Unreal 5",
       "engine": "Unreal Engine 5",
-      "description": "A compact palm stands on open sand under warm evening light, casting a long shadow to the left."
+      "description": "A compact palm stands on open sand under warm evening light, casting a long shadow to the left.",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ],
+      "artStyle": "Realistic",
+      "title": "Palm Tree"
     },
     "33c93608-5784-86c6-b92e-51082daccbc5": {
       "media": [
@@ -20169,6 +20393,10 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
         }
       },
       "tags": [
@@ -20216,7 +20444,8 @@
           "role": "Art Director"
         }
       ],
-      "description": "A wheat development lineup follows a seed and short green shoots through taller branching stalks and ripe seed heads."
+      "description": "A wheat development lineup follows a seed and short green shoots through taller branching stalks and ripe seed heads.",
+      "title": "Whaet Set"
     },
     "33dc1b9b-f503-8911-a741-1d132ae832df": {
       "media": [
@@ -20260,7 +20489,7 @@
         },
         "artStyle": {
           "source": "manual",
-          "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
         },
         "engine": {
           "source": "manual",
@@ -20295,7 +20524,7 @@
         "PC"
       ],
       "title": "Castle Gear",
-      "artStyle": "Stylised",
+      "artStyle": "Realistic",
       "engine": "VRay",
       "contributors": [
         {
@@ -20648,6 +20877,22 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
         }
       },
       "tags": [
@@ -20658,7 +20903,20 @@
       "width": 2560,
       "height": 1440,
       "caption": "Subdiv polymodeling, nCloth, UV Mapping",
-      "description": "Three matching seats show how a curved shell can become a low armchair, loveseat or wider sofa."
+      "description": "Three matching seats show how a curved shell can become a low armchair, loveseat or wider sofa.",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ],
+      "artStyle": "Realistic",
+      "genre": [
+        "Arch-Viz"
+      ],
+      "themes": [
+        "Arch-Viz"
+      ]
     },
     "35003984-09dc-8f56-b335-a5dfd6964fcc": {
       "media": [
@@ -21204,6 +21462,10 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
         }
       },
       "tags": [
@@ -21252,7 +21514,8 @@
           "role": "Art Director"
         }
       ],
-      "description": "Branching snare diagrams show weighted lines strung along horizontal and vertical supports, with extra attachments around the base."
+      "description": "Branching snare diagrams show weighted lines strung along horizontal and vertical supports, with extra attachments around the base.",
+      "title": "SurvIsland - Modular Traps - Concept Art"
     },
     "36251194-8e1c-87bf-af7a-a97ecefce257": {
       "media": [
@@ -22593,6 +22856,10 @@
         "themes": {
           "source": "manual",
           "modifiedAt": "2026-12-25T15:34:57.8182852+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
         }
       },
       "tags": [
@@ -22640,7 +22907,8 @@
       "themes": [
         "Crafting",
         "Survival"
-      ]
+      ],
+      "title": "SurvIsland - Modular Traps - Concept Art"
     },
     "39eb96b4-9635-86b1-9568-aba39dbb78e2": {
       "media": [
@@ -22675,6 +22943,22 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
         }
       },
       "tags": [
@@ -22685,7 +22969,20 @@
       "width": 2509,
       "height": 1354,
       "caption": "Subdiv polymodeling, nCloth, UV Mapping",
-      "description": "A modeling viewport shows three gray modular seating arrangements with exposed platform grids and loose cushions."
+      "description": "A modeling viewport shows three gray modular seating arrangements with exposed platform grids and loose cushions.",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ],
+      "artStyle": "Realistic",
+      "genre": [
+        "Arch-Viz"
+      ],
+      "themes": [
+        "Arch-Viz"
+      ]
     },
     "3a6fc249-2bde-833e-bafd-9bdc851f37ab": {
       "media": [
@@ -23247,6 +23544,22 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
         }
       },
       "tags": [
@@ -23257,7 +23570,20 @@
       "width": 2560,
       "height": 1440,
       "caption": "Subdiv polymodeling, nCloth, UV Mapping",
-      "description": "A spread of separate furniture meshes lays out rugs, tabletops, seats and small room props on a neutral background."
+      "description": "A spread of separate furniture meshes lays out rugs, tabletops, seats and small room props on a neutral background.",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ],
+      "artStyle": "Realistic",
+      "genre": [
+        "Arch-Viz"
+      ],
+      "themes": [
+        "Arch-Viz"
+      ]
     },
     "3be3aaab-1072-8f5d-9ce2-a4a53ce2c20a": {
       "media": [
@@ -23709,6 +24035,10 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
         }
       },
       "tags": [
@@ -23757,7 +24087,8 @@
           "role": "Art Director"
         }
       ],
-      "description": "Rendered nest-shaped traps and a row of smaller studies compare grassy rims, deeper depressions and projecting stakes."
+      "description": "Rendered nest-shaped traps and a row of smaller studies compare grassy rims, deeper depressions and projecting stakes.",
+      "title": "SurvIsland - Modular Traps - Concept Art"
     },
     "3c7899ab-1611-80d5-a2fc-1ebda0600296": {
       "media": [
@@ -24586,6 +24917,10 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
         }
       },
       "tags": [
@@ -24633,7 +24968,8 @@
           "role": "Art Director"
         }
       ],
-      "description": "Three branching seaweed specimens show translucent gold and lime-green fronds against blue water."
+      "description": "Three branching seaweed specimens show translucent gold and lime-green fronds against blue water.",
+      "title": "Sea Weed"
     },
     "3eb75877-d737-8e98-8e8c-0862cfa8512e": {
       "media": [
@@ -26572,6 +26908,10 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
         }
       },
       "tags": [
@@ -26620,7 +26960,8 @@
           "role": "Art Director"
         }
       ],
-      "description": "A papaya growth study progresses from a pale flower and dark seed cluster to green fruit and a long red-orange mature fruit."
+      "description": "A papaya growth study progresses from a pale flower and dark seed cluster to green fruit and a long red-orange mature fruit.",
+      "title": "Papaya Set"
     },
     "4345561e-6589-8a6e-a0ef-1c13e4ecf97a": {
       "media": [
@@ -27598,6 +27939,10 @@
         "themes": {
           "source": "manual",
           "modifiedAt": "2026-12-25T15:34:57.8182852+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
         }
       },
       "tags": [
@@ -27645,7 +27990,8 @@
       "themes": [
         "Crafting",
         "Survival"
-      ]
+      ],
+      "title": "SurvIsland - Modular Traps - Concept Art"
     },
     "456122ae-b038-8073-afc7-0080c4c9b86c": {
       "media": [
@@ -30293,6 +30639,10 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
         }
       },
       "tags": [
@@ -30341,7 +30691,8 @@
           "role": "Art Director"
         }
       ],
-      "description": "Small and large arrow and spear designs compare point shapes and shaft lengths, with a bow trap sketched below."
+      "description": "Small and large arrow and spear designs compare point shapes and shaft lengths, with a bow trap sketched below.",
+      "title": "SurvIsland - Modular Traps - Concept Art"
     },
     "4d74c1ce-9c5f-8ef0-8c17-45a4463dc199": {
       "media": [
@@ -32182,6 +32533,10 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
         }
       },
       "tags": [
@@ -32230,7 +32585,8 @@
           "role": "Art Director"
         }
       ],
-      "description": "A bow trap concept uses wooden supports, a bent bow and a trigger line, with sketches showing its position in grass."
+      "description": "A bow trap concept uses wooden supports, a bent bow and a trigger line, with sketches showing its position in grass.",
+      "title": "SurvIsland - Modular Traps - Concept Art"
     },
     "53f2ede4-156d-889b-b271-85d15f76b287": {
       "media": [
@@ -33190,6 +33546,10 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
         }
       },
       "tags": [
@@ -33238,7 +33598,8 @@
           "role": "Art Director"
         }
       ],
-      "description": "Two geometric wicker traps stand out against a blue backdrop, one with an angular frame and one with a rounded woven body."
+      "description": "Two geometric wicker traps stand out against a blue backdrop, one with an angular frame and one with a rounded woven body.",
+      "title": "SurvIsland - Modular Traps - Concept Art"
     },
     "563744e0-b067-8a45-968d-b8b8aeb0392b": {
       "media": [
@@ -33298,6 +33659,10 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
         }
       },
       "tags": [
@@ -33346,7 +33711,8 @@
           "role": "Art Director"
         }
       ],
-      "description": "Silhouettes show how different sizes of net hang or drape when carried, including a close-up of attachment designs."
+      "description": "Silhouettes show how different sizes of net hang or drape when carried, including a close-up of attachment designs.",
+      "title": "SurvIsland - Modular Traps - Concept Art"
     },
     "564cb9ee-6efc-8797-a865-d8fd3574e8b6": {
       "media": [
@@ -33950,6 +34316,10 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
         }
       },
       "tags": [
@@ -33998,7 +34368,8 @@
           "role": "Art Director"
         }
       ],
-      "description": "Environmental funnel sketches place rope mesh and slender posts across a stream, with several configurations drawn in perspective."
+      "description": "Environmental funnel sketches place rope mesh and slender posts across a stream, with several configurations drawn in perspective.",
+      "title": "SurvIsland - Modular Traps - Concept Art"
     },
     "57abc6af-3494-8f0c-a22d-f31faa0580cb": {
       "media": [
@@ -35186,6 +35557,10 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
         }
       },
       "tags": [
@@ -35234,7 +35609,8 @@
           "role": "Art Director"
         }
       ],
-      "description": "A painted sheet brings together a slatted fish trap, a bundled hand net and a stack of coconut containers topped with greenery."
+      "description": "A painted sheet brings together a slatted fish trap, a bundled hand net and a stack of coconut containers topped with greenery.",
+      "title": "SurvIsland - Modular Traps - Concept Art"
     },
     "5b5de54a-2ed8-84f0-b019-5fe5630645a6": {
       "media": [
@@ -35824,6 +36200,10 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
         }
       },
       "tags": [
@@ -35872,7 +36252,8 @@
           "role": "Art Director"
         }
       ],
-      "description": "Small, medium and large framed tunnel baskets are developed in line drawings and two rendered wicker variants."
+      "description": "Small, medium and large framed tunnel baskets are developed in line drawings and two rendered wicker variants.",
+      "title": "SurvIsland - Modular Traps - Concept Art"
     },
     "5bff1383-ae2e-8aa1-a23f-ec8033ff5327": {
       "media": [
@@ -36614,7 +36995,7 @@
         },
         "title": {
           "source": "manual",
-          "modifiedAt": "2026-12-07T07:27:31.5041796+00:00"
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
         },
         "artStyle": {
           "source": "manual",
@@ -36660,7 +37041,7 @@
           "modifiedAt": "2026-12-03T03:20:59Z"
         }
       },
-      "title": "Pineapple",
+      "title": "Pineapple Set",
       "artStyle": "Realistic",
       "genre": [
         "Sandbox Survival"
@@ -37522,6 +37903,10 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
         }
       },
       "tags": [
@@ -37570,7 +37955,8 @@
           "role": "Art Director"
         }
       ],
-      "description": "Four loose sketches compare stakes laid across the shallows with nets deployed between upright posts."
+      "description": "Four loose sketches compare stakes laid across the shallows with nets deployed between upright posts.",
+      "title": "SurvIsland - Modular Traps - Concept Art"
     },
     "5edc09c9-ffdb-8923-805b-1e7981677bc7": {
       "media": [
@@ -37732,9 +38118,8 @@
           "reference": "/galleries/high-poly-models/1440p/the-digital-shaman-009-64719152.webp"
         },
         "themes": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/high-poly-models/1440p/the-digital-shaman-009-64719152.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
         },
         "width": {
           "source": "derived",
@@ -37752,6 +38137,18 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
         }
       },
       "tags": [
@@ -37759,12 +38156,22 @@
         "3D Model"
       ],
       "themes": [
-        "Nature"
+        "Arch-Viz"
       ],
       "width": 2511,
       "height": 1338,
       "caption": "Subdiv polymodeling, nCloth, UV Mapping",
-      "description": "Tall wireframe palm shapes arch over a soft seat set within a square raised frame."
+      "description": "Tall wireframe palm shapes arch over a soft seat set within a square raised frame.",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ],
+      "artStyle": "Realistic",
+      "genre": [
+        "Arch-Viz"
+      ]
     },
     "5f70ee1e-e6fd-8ffb-86c5-71f6b93b5b98": {
       "media": [
@@ -39814,6 +40221,10 @@
         "themes": {
           "source": "manual",
           "modifiedAt": "2026-12-25T15:34:57.8182852+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
         }
       },
       "tags": [
@@ -39861,7 +40272,8 @@
       "themes": [
         "Crafting",
         "Survival"
-      ]
+      ],
+      "title": "SurvIsland - Modular Traps - Concept Art"
     },
     "65e2aebb-8a8a-8471-aad0-be9ae02b7d91": {
       "media": [
@@ -43475,6 +43887,26 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "engine": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
         }
       },
       "tags": [
@@ -43484,7 +43916,21 @@
       ],
       "width": 3840,
       "height": 2160,
-      "description": "A clay render pairs a carved square table with curved upholstered chairs, emphasizing their raised ornament and shaped legs."
+      "description": "A clay render pairs a carved square table with curved upholstered chairs, emphasizing their raised ornament and shaped legs.",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ],
+      "artStyle": "Realistic",
+      "engine": "VRay",
+      "genre": [
+        "Arch-Viz"
+      ],
+      "themes": [
+        "Arch-Viz"
+      ]
     },
     "70444015-f09e-88b6-8783-9dc346558f61": {
       "media": [
@@ -44716,6 +45162,10 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
         }
       },
       "tags": [
@@ -44764,7 +45214,8 @@
           "role": "Art Director"
         }
       ],
-      "description": "Four painted views compare a slab-covered pit, a vegetation-camouflaged cover and an uncovered cross-section revealing the sharpened stakes."
+      "description": "Four painted views compare a slab-covered pit, a vegetation-camouflaged cover and an uncovered cross-section revealing the sharpened stakes.",
+      "title": "SurvIsland - Modular Traps - Concept Art"
     },
     "73778fb8-f960-8881-8d53-9644da882f61": {
       "media": [
@@ -46826,6 +47277,22 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
         }
       },
       "tags": [
@@ -46837,7 +47304,20 @@
       "height": 2160,
       "caption": "Furniture meshes in Unreal with raytracing on.",
       "engine": "Unreal Engine",
-      "description": "White sofas and woven chairs surround a low round table over a charcoal rug beneath a large window."
+      "description": "White sofas and woven chairs surround a low round table over a charcoal rug beneath a large window.",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ],
+      "artStyle": "Realistic",
+      "genre": [
+        "Arch-Viz"
+      ],
+      "themes": [
+        "Arch-Viz"
+      ]
     },
     "77f16355-a46e-8d72-845f-fb857a075ddb": {
       "media": [
@@ -48072,6 +48552,10 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
         }
       },
       "tags": [
@@ -48120,7 +48604,8 @@
           "role": "Art Director"
         }
       ],
-      "description": "A grid of sketches explores how netting can stretch across frames, lie flat or integrate into other trap components."
+      "description": "A grid of sketches explores how netting can stretch across frames, lie flat or integrate into other trap components.",
+      "title": "SurvIsland - Modular Traps - Concept Art"
     },
     "7c961628-22f8-8948-a3c2-be7b917f61e0": {
       "media": [
@@ -49802,6 +50287,10 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
         }
       },
       "tags": [
@@ -49850,7 +50339,8 @@
           "role": "Art Director"
         }
       ],
-      "description": "Small, medium and large lift-net sketches explore triangular suspension frames, poles and weights around the mesh."
+      "description": "Small, medium and large lift-net sketches explore triangular suspension frames, poles and weights around the mesh.",
+      "title": "SurvIsland - Modular Traps - Concept Art"
     },
     "81002c9c-dfb0-8448-a29c-596e7a02daf9": {
       "media": [
@@ -50114,6 +50604,18 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
         }
       },
       "tags": [
@@ -50128,7 +50630,15 @@
       "height": 2160,
       "caption": "High Fidelity Foliage - Speed Tree 9 - Unreal 5",
       "engine": "Unreal Engine 5",
-      "description": "A fruiting palm fans across a pale sky, with several heavy orange date clusters hanging beneath the green crown."
+      "description": "A fruiting palm fans across a pale sky, with several heavy orange date clusters hanging beneath the green crown.",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ],
+      "artStyle": "Realistic",
+      "title": "Palm Tree"
     },
     "81cd8710-6da7-859b-ac6a-9c51b7c65bef": {
       "media": [
@@ -50188,6 +50698,10 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
         }
       },
       "tags": [
@@ -50236,7 +50750,8 @@
           "role": "Art Director"
         }
       ],
-      "description": "Bottom trawl and dredge sketches show two elongated mesh bags with different frames and tow lines."
+      "description": "Bottom trawl and dredge sketches show two elongated mesh bags with different frames and tow lines.",
+      "title": "SurvIsland - Modular Traps - Concept Art"
     },
     "81e999ed-2e7c-846d-a448-8d3aed41322f": {
       "media": [
@@ -50296,6 +50811,10 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
         }
       },
       "tags": [
@@ -50344,7 +50863,8 @@
           "role": "Art Director"
         }
       ],
-      "description": "Four pencil thumbnails compare changes to the shape and placement of river barriers around a stream funnel."
+      "description": "Four pencil thumbnails compare changes to the shape and placement of river barriers around a stream funnel.",
+      "title": "SurvIsland - Modular Traps - Concept Art"
     },
     "81f3f534-0af2-818f-8859-3fedd99e8100": {
       "media": [
@@ -50404,6 +50924,10 @@
         "themes": {
           "source": "manual",
           "modifiedAt": "2026-12-25T15:34:57.8182852+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
         }
       },
       "tags": [
@@ -50452,7 +50976,8 @@
       "themes": [
         "Crafting",
         "Survival"
-      ]
+      ],
+      "title": "SurvIsland - Modular Traps - Concept Art"
     },
     "82450cd5-af13-81d0-a59d-3ae28bfb57f8": {
       "media": [
@@ -50512,6 +51037,10 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
         }
       },
       "tags": [
@@ -50560,7 +51089,8 @@
           "role": "Art Director"
         }
       ],
-      "description": "A mooring sketch shows lines stretched from several upright supports, with a smaller undeployed bundle drawn below."
+      "description": "A mooring sketch shows lines stretched from several upright supports, with a smaller undeployed bundle drawn below.",
+      "title": "SurvIsland - Modular Traps - Concept Art"
     },
     "82560141-9906-8a0b-b704-b2461105fe50": {
       "media": [
@@ -51380,6 +51910,22 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
         }
       },
       "tags": [
@@ -51390,7 +51936,20 @@
       "width": 2560,
       "height": 1440,
       "caption": "Subdiv polymodeling, nCloth, UV Mapping",
-      "description": "Three complementary lounge pieces are seen from behind to show the continuous curve of their upholstered shells."
+      "description": "Three complementary lounge pieces are seen from behind to show the continuous curve of their upholstered shells.",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ],
+      "artStyle": "Realistic",
+      "genre": [
+        "Arch-Viz"
+      ],
+      "themes": [
+        "Arch-Viz"
+      ]
     },
     "84408425-f384-8a82-9609-bd4935ff122f": {
       "media": [
@@ -51450,6 +52009,10 @@
         "themes": {
           "source": "manual",
           "modifiedAt": "2026-12-25T15:34:57.8182852+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
         }
       },
       "tags": [
@@ -51497,7 +52060,8 @@
       "themes": [
         "Crafting",
         "Survival"
-      ]
+      ],
+      "title": "SurvIsland - Modular Traps - Concept Art"
     },
     "847f3e1b-9f6b-82b1-8c5e-e049ad9942ab": {
       "media": [
@@ -51537,6 +52101,22 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
         }
       },
       "tags": [
@@ -51548,7 +52128,20 @@
       "height": 2160,
       "caption": "Furniture meshes in Unreal with raytracing on.",
       "engine": "Unreal Engine",
-      "description": "The wide interior view connects a framed gallery wall and lounge seating with a bright dining area beyond."
+      "description": "The wide interior view connects a framed gallery wall and lounge seating with a bright dining area beyond.",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ],
+      "artStyle": "Realistic",
+      "genre": [
+        "Arch-Viz"
+      ],
+      "themes": [
+        "Arch-Viz"
+      ]
     },
     "86084dff-1f2d-8c7a-89ca-c21657db07a3": {
       "media": [
@@ -51660,6 +52253,18 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
         }
       },
       "tags": [
@@ -51668,7 +52273,17 @@
       ],
       "width": 3840,
       "height": 2400,
-      "description": "A second angle on the mechanical figure reveals the faceted back and the cables feeding into its base."
+      "description": "A second angle on the mechanical figure reveals the faceted back and the cables feeding into its base.",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ],
+      "artStyle": "Stylised",
+      "themes": [
+        "Fantasy"
+      ]
     },
     "86121fab-6cbf-8aaf-949e-b70432e760ce": {
       "media": [
@@ -52270,6 +52885,18 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
         }
       },
       "tags": [
@@ -52284,7 +52911,15 @@
       "height": 2160,
       "caption": "High Fidelity Foliage - Speed Tree 9 - Unreal 5",
       "engine": "Unreal Engine 5",
-      "description": "A tall, slender palm shows layers of green and dry brown fronds against a blue sky with scattered clouds."
+      "description": "A tall, slender palm shows layers of green and dry brown fronds against a blue sky with scattered clouds.",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ],
+      "artStyle": "Realistic",
+      "title": "Palm Tree"
     },
     "87680991-1975-8cf4-9707-cd5b1ef6df7a": {
       "media": [
@@ -54447,6 +55082,22 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
         }
       },
       "tags": [
@@ -54457,7 +55108,20 @@
       "width": 2560,
       "height": 1440,
       "caption": "Subdiv polymodeling, nCloth, UV Mapping",
-      "description": "An untextured furniture lineup compares a round chair, modular sofa sections and their loose cushions and base pieces."
+      "description": "An untextured furniture lineup compares a round chair, modular sofa sections and their loose cushions and base pieces.",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ],
+      "artStyle": "Realistic",
+      "genre": [
+        "Arch-Viz"
+      ],
+      "themes": [
+        "Arch-Viz"
+      ]
     },
     "8c2067af-586f-8349-967e-40bd9884b389": {
       "media": [
@@ -54693,6 +55357,10 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
         }
       },
       "tags": [
@@ -54741,7 +55409,8 @@
           "role": "Art Director"
         }
       ],
-      "description": "A grid of pencil variations compares broad ribbed funnels, raised rectangular frames and angular funnel covers."
+      "description": "A grid of pencil variations compares broad ribbed funnels, raised rectangular frames and angular funnel covers.",
+      "title": "SurvIsland - Modular Traps - Concept Art"
     },
     "8cdc14d7-9e4e-8339-8dda-41bdf9ae3abc": {
       "media": [
@@ -57595,6 +58264,10 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
         }
       },
       "tags": [
@@ -57643,7 +58316,8 @@
           "role": "Art Director"
         }
       ],
-      "description": "Three rendered crocodile-nest fish traps are shown against blue, from a low straw depression to a pit with projecting sticks."
+      "description": "Three rendered crocodile-nest fish traps are shown against blue, from a low straw depression to a pit with projecting sticks.",
+      "title": "SurvIsland - Modular Traps - Concept Art"
     },
     "952a7767-d85e-8f4e-b2e8-eaec07fa6b2c": {
       "media": [
@@ -58983,6 +59657,18 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "engine": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
         }
       },
       "tags": [
@@ -58992,7 +59678,15 @@
       ],
       "width": 3840,
       "height": 2880,
-      "description": "An isolated robotic fist render exposes the overlapping knuckles, finger plates and cuff."
+      "description": "An isolated robotic fist render exposes the overlapping knuckles, finger plates and cuff.",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ],
+      "artStyle": "Realistic",
+      "engine": "VRay"
     },
     "97b46165-9ac4-8a2c-8884-b39216fa7285": {
       "media": [
@@ -59820,6 +60514,18 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
         }
       },
       "tags": [
@@ -59834,7 +60540,15 @@
       "height": 2160,
       "caption": "High Fidelity Foliage - Unreal 5",
       "engine": "Unreal Engine 5",
-      "description": "Bright green fronds spread in a wide fan atop a thick trunk with a repeating diamond-shaped bark pattern."
+      "description": "Bright green fronds spread in a wide fan atop a thick trunk with a repeating diamond-shaped bark pattern.",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ],
+      "artStyle": "Realistic",
+      "title": "Palm Tree"
     },
     "99745d30-ea24-82c4-87c5-89c9ad361295": {
       "media": [
@@ -62642,6 +63356,10 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
         }
       },
       "tags": [
@@ -62690,7 +63408,8 @@
           "role": "Art Director"
         }
       ],
-      "description": "A hand-drawn tension trap sheet follows spring arms, cords and trigger positions through several forest setups."
+      "description": "A hand-drawn tension trap sheet follows spring arms, cords and trigger positions through several forest setups.",
+      "title": "SurvIsland - Modular Traps - Concept Art"
     },
     "9d9a54a5-476f-83bc-a1f0-bf05eda59323": {
       "media": [
@@ -62827,6 +63546,10 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
         }
       },
       "tags": [
@@ -62875,7 +63598,8 @@
           "role": "Art Director"
         }
       ],
-      "description": "Deadfall trap studies use a hinged slab or a disguised pit cover above earthen cuts filled with stakes."
+      "description": "Deadfall trap studies use a hinged slab or a disguised pit cover above earthen cuts filled with stakes.",
+      "title": "SurvIsland - Modular Traps - Concept Art"
     },
     "9e8d8f09-5b1e-8c13-9542-97a7ce446dd8": {
       "media": [
@@ -63889,6 +64613,22 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
         }
       },
       "tags": [
@@ -63900,7 +64640,20 @@
       "height": 2160,
       "caption": "Furniture meshes in Unreal with materials and raytracing.",
       "engine": "Unreal Engine",
-      "description": "A pale dining table and chairs sit on a white rug between a gray sofa and a curved sectional."
+      "description": "A pale dining table and chairs sit on a white rug between a gray sofa and a curved sectional.",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ],
+      "artStyle": "Realistic",
+      "genre": [
+        "Arch-Viz"
+      ],
+      "themes": [
+        "Arch-Viz"
+      ]
     },
     "a1abf4b9-8a81-8700-b5e3-8e485107096f": {
       "media": [
@@ -65071,6 +65824,18 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "engine": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
         }
       },
       "tags": [
@@ -65080,7 +65845,15 @@
       ],
       "width": 3840,
       "height": 2880,
-      "description": "A close render of the engine assembly shows silver cylinders, dark ribbed hoses and a small red fitting."
+      "description": "A close render of the engine assembly shows silver cylinders, dark ribbed hoses and a small red fitting.",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ],
+      "artStyle": "Realistic",
+      "engine": "VRay"
     },
     "a5a27b2a-1551-833b-9980-a76753315542": {
       "media": [
@@ -66807,6 +67580,22 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
         }
       },
       "tags": [
@@ -66817,7 +67606,20 @@
       "width": 2560,
       "height": 1440,
       "caption": "Subdiv polymodeling, nCloth, UV Mapping",
-      "description": "The wire back of a round-seat chair fans out into a series of leaf-shaped panels above slender legs."
+      "description": "The wire back of a round-seat chair fans out into a series of leaf-shaped panels above slender legs.",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ],
+      "artStyle": "Realistic",
+      "genre": [
+        "Arch-Viz"
+      ],
+      "themes": [
+        "Arch-Viz"
+      ]
     },
     "ab8a8353-aa6c-87fd-9d63-0d2a0c708ac2": {
       "media": [
@@ -68323,6 +69125,18 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
         }
       },
       "tags": [
@@ -68331,7 +69145,17 @@
       ],
       "width": 1920,
       "height": 1200,
-      "description": "The modeling viewport isolates the figure and detailed structural pedestal against a black work area."
+      "description": "The modeling viewport isolates the figure and detailed structural pedestal against a black work area.",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ],
+      "artStyle": "Stylised",
+      "themes": [
+        "Fantasy"
+      ]
     },
     "af808787-cf8b-8855-ac6f-8856f305a08e": {
       "media": [
@@ -68604,6 +69428,18 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
         }
       },
       "tags": [
@@ -68618,7 +69454,15 @@
       "height": 2160,
       "caption": "High Fidelity Foliage - Unreal 5",
       "engine": "Unreal Engine 5",
-      "description": "A close upward view places dense hanging orange fruit bunches among crossing fronds, revealing individual fruits and stems."
+      "description": "A close upward view places dense hanging orange fruit bunches among crossing fronds, revealing individual fruits and stems.",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ],
+      "artStyle": "Realistic",
+      "title": "Palm Tree"
     },
     "b03c6138-c864-8f73-ae98-ae678eed3d45": {
       "media": [
@@ -69970,7 +70814,7 @@
         },
         "title": {
           "source": "manual",
-          "modifiedAt": "2026-12-07T07:27:31.5041796+00:00"
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
         },
         "artStyle": {
           "source": "manual",
@@ -70017,7 +70861,7 @@
           "modifiedAt": "2026-12-03T03:20:59Z"
         }
       },
-      "title": "Papaya",
+      "title": "Papaya Set",
       "artStyle": "Realistic",
       "genre": [
         "Sandbox Survival"
@@ -70439,6 +71283,10 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
         }
       },
       "tags": [
@@ -70487,7 +71335,8 @@
           "role": "Art Director"
         }
       ],
-      "description": "A mud-and-straw funnel trap starts with small, medium and large nests, with thumbnails exploring covers, stakes and anti-jump barriers."
+      "description": "A mud-and-straw funnel trap starts with small, medium and large nests, with thumbnails exploring covers, stakes and anti-jump barriers.",
+      "title": "SurvIsland - Modular Traps - Concept Art"
     },
     "b3e002eb-5796-8fac-92c6-28133f764150": {
       "media": [
@@ -73358,6 +74207,10 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
         }
       },
       "tags": [
@@ -73406,7 +74259,8 @@
           "role": "Art Director"
         }
       ],
-      "description": "The Survisland net presentation compares a square mesh hung open from wooden bars with its compact rolled form."
+      "description": "The Survisland net presentation compares a square mesh hung open from wooden bars with its compact rolled form.",
+      "title": "SurvIsland - Modular Traps - Concept Art"
     },
     "bc251745-f251-829b-b3bc-7c5457e434ba": {
       "media": [
@@ -74489,6 +75343,10 @@
         "themes": {
           "source": "manual",
           "modifiedAt": "2026-12-25T15:34:57.8182852+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
         }
       },
       "tags": [
@@ -74536,7 +75394,8 @@
       "themes": [
         "Crafting",
         "Survival"
-      ]
+      ],
+      "title": "SurvIsland - Modular Traps - Concept Art"
     },
     "be6b6b36-9545-8899-a4e5-c6c940072a93": {
       "media": [
@@ -77497,6 +78356,10 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
         }
       },
       "tags": [
@@ -77545,7 +78408,8 @@
           "role": "Art Director"
         }
       ],
-      "description": "A crafting diagram links materials, modular components and several funnel fish trap assemblies in a series of recipe steps."
+      "description": "A crafting diagram links materials, modular components and several funnel fish trap assemblies in a series of recipe steps.",
+      "title": "SurvIsland - Modular Traps - Concept Art"
     },
     "c726b27d-3a6b-8d39-b6e9-577515048204": {
       "media": [
@@ -77924,6 +78788,10 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
         }
       },
       "tags": [
@@ -77972,7 +78840,8 @@
           "role": "Art Director"
         }
       ],
-      "description": "Rows of trawl silhouettes compare tapered and wide-mouthed mesh shapes, with several ways to attach their towing lines."
+      "description": "Rows of trawl silhouettes compare tapered and wide-mouthed mesh shapes, with several ways to attach their towing lines.",
+      "title": "SurvIsland - Modular Traps - Concept Art"
     },
     "c809a678-d9cd-89f0-87f5-b4e46c24ffad": {
       "media": [
@@ -79227,6 +80096,18 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
         }
       },
       "tags": [
@@ -79241,7 +80122,15 @@
       "height": 2160,
       "caption": "High Fidelity Foliage - Speed Tree 9 - Unreal 5",
       "engine": "Unreal Engine 5",
-      "description": "A close view of the palm trunk catches warm light on textured bark and brown frond undersides amid dense overlapping leaves."
+      "description": "A close view of the palm trunk catches warm light on textured bark and brown frond undersides amid dense overlapping leaves.",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ],
+      "artStyle": "Realistic",
+      "title": "Palm Tree"
     },
     "cb13c5b9-47ab-89f2-b7ab-f66dd7933fa3": {
       "media": [
@@ -79301,6 +80190,10 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
         }
       },
       "tags": [
@@ -79349,7 +80242,8 @@
           "role": "Art Director"
         }
       ],
-      "description": "A modular funnel fish trap sheet breaks down wrappings and wooden components above several detailed trap door or frame sketches."
+      "description": "A modular funnel fish trap sheet breaks down wrappings and wooden components above several detailed trap door or frame sketches.",
+      "title": "SurvIsland - Modular Traps - Concept Art"
     },
     "cb9001c2-0d90-8a90-b689-a412c770822e": {
       "media": [
@@ -80951,6 +81845,22 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
         }
       },
       "tags": [
@@ -80961,7 +81871,20 @@
       "width": 2560,
       "height": 1440,
       "caption": "Subdiv polymodeling, nCloth, UV Mapping",
-      "description": "A modeling study lines up small figure and ornament sculpts at different sizes against a gray viewport."
+      "description": "A modeling study lines up small figure and ornament sculpts at different sizes against a gray viewport.",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ],
+      "artStyle": "Realistic",
+      "genre": [
+        "Arch-Viz"
+      ],
+      "themes": [
+        "Arch-Viz"
+      ]
     },
     "ced4733d-dddf-8552-9f7c-5ee71e81eb3b": {
       "media": [
@@ -81848,6 +82771,10 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
         }
       },
       "tags": [
@@ -81896,7 +82823,8 @@
           "role": "Art Director"
         }
       ],
-      "description": "A glue trap concept sheet compares coated boards and lure arrangements, with small illustrations showing component recipes."
+      "description": "A glue trap concept sheet compares coated boards and lure arrangements, with small illustrations showing component recipes.",
+      "title": "SurvIsland - Modular Traps - Concept Art"
     },
     "d1bab9b0-5b8d-8b7d-a159-acc22e1a4fc0": {
       "media": [
@@ -82482,6 +83410,10 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
         }
       },
       "tags": [
@@ -82530,7 +83462,8 @@
           "role": "Art Director"
         }
       ],
-      "description": "A larger set of multi-item fish trap sketches compares single and linked spans, with several ways to hang the nets."
+      "description": "A larger set of multi-item fish trap sketches compares single and linked spans, with several ways to hang the nets.",
+      "title": "SurvIsland - Modular Traps - Concept Art"
     },
     "d2c960c1-dc72-88c2-abff-b2489de544ea": {
       "media": [
@@ -83021,6 +83954,22 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
         }
       },
       "tags": [
@@ -83031,7 +83980,20 @@
       "width": 2560,
       "height": 1440,
       "caption": "Subdiv polymodeling, nCloth, UV Mapping",
-      "description": "An exploded gray model lays out a sectional sofa beside its individual platform panels and cushions."
+      "description": "An exploded gray model lays out a sectional sofa beside its individual platform panels and cushions.",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ],
+      "artStyle": "Realistic",
+      "genre": [
+        "Arch-Viz"
+      ],
+      "themes": [
+        "Arch-Viz"
+      ]
     },
     "d4259150-b66b-89d5-99eb-b5b2b381c1f3": {
       "media": [
@@ -83754,6 +84716,10 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
         }
       },
       "tags": [
@@ -83802,7 +84768,8 @@
           "role": "Art Director"
         }
       ],
-      "description": "Two net designs pair line sketches with painted views of a compact wrapped frame and a rectangular mesh panel."
+      "description": "Two net designs pair line sketches with painted views of a compact wrapped frame and a rectangular mesh panel.",
+      "title": "SurvIsland - Modular Traps - Concept Art"
     },
     "d592a7ac-1c2a-868c-8345-df2e3e3280d9": {
       "media": [
@@ -85198,7 +86165,7 @@
         },
         "artStyle": {
           "source": "manual",
-          "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
         },
         "engine": {
           "source": "manual",
@@ -85233,7 +86200,7 @@
         "PC"
       ],
       "title": "Castle Gear",
-      "artStyle": "Stylised",
+      "artStyle": "Realistic",
       "engine": "VRay",
       "contributors": [
         {
@@ -85578,6 +86545,22 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
         }
       },
       "tags": [
@@ -85588,7 +86571,20 @@
       "width": 2560,
       "height": 1440,
       "caption": "Subdiv polymodeling, nCloth, UV Mapping",
-      "description": "A clay presentation lines up a slatted daybed with cushions, two round tables and a small spherical prop."
+      "description": "A clay presentation lines up a slatted daybed with cushions, two round tables and a small spherical prop.",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ],
+      "artStyle": "Realistic",
+      "genre": [
+        "Arch-Viz"
+      ],
+      "themes": [
+        "Arch-Viz"
+      ]
     },
     "d8a0fa75-2f7c-8ae5-a98c-077941051119": {
       "media": [
@@ -85995,6 +86991,10 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
         }
       },
       "tags": [
@@ -86043,7 +87043,8 @@
           "role": "Art Director"
         }
       ],
-      "description": "An angular braced trap and a spherical woven trap are rendered above a strip of thumbnail silhouette experiments."
+      "description": "An angular braced trap and a spherical woven trap are rendered above a strip of thumbnail silhouette experiments.",
+      "title": "SurvIsland - Modular Traps - Concept Art"
     },
     "d9a1a4ad-b390-86c0-8d8b-374047730588": {
       "media": [
@@ -86078,6 +87079,22 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
         }
       },
       "tags": [
@@ -86088,7 +87105,20 @@
       "width": 2560,
       "height": 1440,
       "caption": "Subdiv polymodeling, nCloth, UV Mapping",
-      "description": "A modular living-room set shows two loop-framed chairs and a sofa arranged around a low table and geometric rugs."
+      "description": "A modular living-room set shows two loop-framed chairs and a sofa arranged around a low table and geometric rugs.",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ],
+      "artStyle": "Realistic",
+      "genre": [
+        "Arch-Viz"
+      ],
+      "themes": [
+        "Arch-Viz"
+      ]
     },
     "d9a7e671-8b5a-8a7d-9153-34d6b76dfdfa": {
       "media": [
@@ -86791,6 +87821,18 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
         }
       },
       "tags": [
@@ -86799,7 +87841,17 @@
       ],
       "width": 3840,
       "height": 2400,
-      "description": "A gray sculpt of an angular mechanical figure stands on a pedestal amid curling cables in a shadowed setting."
+      "description": "A gray sculpt of an angular mechanical figure stands on a pedestal amid curling cables in a shadowed setting.",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ],
+      "artStyle": "Stylised",
+      "themes": [
+        "Fantasy"
+      ]
     },
     "dbd7e4dd-2ed7-840a-90af-41aba04d9e8e": {
       "media": [
@@ -88093,6 +89145,22 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
         }
       },
       "tags": [
@@ -88104,7 +89172,20 @@
       "height": 2160,
       "caption": "Furniture meshes in Unreal with materials and raytracing.",
       "engine": "Unreal Engine",
-      "description": "Daylight falls on a patterned armchair, gray sofa and round coffee table in a compact modern living room."
+      "description": "Daylight falls on a patterned armchair, gray sofa and round coffee table in a compact modern living room.",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ],
+      "artStyle": "Realistic",
+      "genre": [
+        "Arch-Viz"
+      ],
+      "themes": [
+        "Arch-Viz"
+      ]
     },
     "df7b1847-9f63-828e-8c6a-116e2d2871f7": {
       "media": [
@@ -89326,13 +90407,20 @@
           "modifiedAt": "2026-12-03T01:28:09Z"
         },
         "artStyle": {
-          "source": "record",
-          "reference": "https://digitalshamans.co.uk/galleries/vegetation/",
-          "modifiedAt": "2026-12-03T01:28:09Z"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
         },
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
         }
       },
       "tags": [
@@ -89347,8 +90435,15 @@
       "height": 2160,
       "caption": "High Fidelity Foliage - Speed Tree 9 - Unreal 5 - Stylised",
       "engine": "Unreal Engine 5",
-      "artStyle": "Stylised",
-      "description": "A close upward view beneath the palm canopy emphasizes the long narrow leaflets and a glimpse of red fruit under the fronds."
+      "artStyle": "Realistic",
+      "description": "A close upward view beneath the palm canopy emphasizes the long narrow leaflets and a glimpse of red fruit under the fronds.",
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "PC"
+      ],
+      "title": "Palm Tree"
     },
     "e489f5b3-816f-8710-8f48-d366e200405a": {
       "media": [
@@ -92399,6 +93494,10 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
         }
       },
       "tags": [
@@ -92447,7 +93546,8 @@
           "role": "Art Director"
         }
       ],
-      "description": "A sketch triptych places a sugar cane plant beside a front-facing trap opening and a raised slatted structure viewed at an angle."
+      "description": "A sketch triptych places a sugar cane plant beside a front-facing trap opening and a raised slatted structure viewed at an angle.",
+      "title": "SurvIsland - Modular Traps - Concept Art"
     },
     "efca1bce-8804-8801-86fe-656c98c69388": {
       "media": [
@@ -93056,6 +94156,10 @@
         "themes": {
           "source": "manual",
           "modifiedAt": "2026-12-25T15:34:57.8182852+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
         }
       },
       "tags": [
@@ -93103,7 +94207,8 @@
       "themes": [
         "Crafting",
         "Survival"
-      ]
+      ],
+      "title": "SurvIsland - Modular Traps - Concept Art"
     },
     "f0c9bccd-600a-8b53-87ce-0327aef6490e": {
       "media": [
@@ -93322,6 +94427,10 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
         }
       },
       "tags": [
@@ -93370,7 +94479,8 @@
           "role": "Art Director"
         }
       ],
-      "description": "A rolled hand net is rendered in the center against blue, surrounded by faint diagrams of other carrying and deployment options."
+      "description": "A rolled hand net is rendered in the center against blue, surrounded by faint diagrams of other carrying and deployment options.",
+      "title": "SurvIsland - Modular Traps - Concept Art"
     },
     "f19cf1e6-8a57-8cc2-be9d-d621a6d12e5a": {
       "media": [
@@ -95469,6 +96579,10 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
         }
       },
       "tags": [
@@ -95517,7 +96631,8 @@
           "role": "Art Director"
         }
       ],
-      "description": "Annotated funnel plans separate the tapered entrance, woven tube, bindings and weights, with several completed assemblies below."
+      "description": "Annotated funnel plans separate the tapered entrance, woven tube, bindings and weights, with several completed assemblies below.",
+      "title": "SurvIsland - Modular Traps - Concept Art"
     },
     "f8ae2f8f-379e-8e04-ad0c-2dc8c48b4a06": {
       "media": [
@@ -98167,6 +99282,10 @@
         "themes": {
           "source": "manual",
           "modifiedAt": "2026-12-25T15:34:57.8182852+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
         }
       },
       "tags": [
@@ -98214,7 +99333,8 @@
       "themes": [
         "Crafting",
         "Survival"
-      ]
+      ],
+      "title": "SurvIsland - Modular Traps - Concept Art"
     },
     "febd5d78-d128-8dbb-93a4-56631b96e2ba": {
       "media": [
@@ -98590,6 +99710,10 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
         }
       },
       "tags": [
@@ -98638,7 +99762,8 @@
           "role": "Art Director"
         }
       ],
-      "description": "A modular funnel diagram shows the entrance separated from the ribbed basket, followed by complete fish traps of different sizes."
+      "description": "A modular funnel diagram shows the entrance separated from the ribbed basket, followed by complete fish traps of different sizes.",
+      "title": "SurvIsland - Modular Traps - Concept Art"
     },
     "ff8b2c7a-3c2f-8c98-8a67-490fa7ee2de9": {
       "media": [
@@ -102248,6 +103373,14 @@
         "media": {
           "source": "derived",
           "modifiedAt": "2026-12-22T19:43:16Z"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
         }
       },
       "height": 1810,
@@ -102256,7 +103389,14 @@
           "role": "preview",
           "url": "/galleries/high-poly-models/1440p/Chinook_12_4K.webp"
         }
-      ]
+      ],
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "Oculus Quest VR"
+      ],
+      "artStyle": "Realistic"
     },
     "ae8bb56c-956f-82fe-bfa0-7235875b810f": {
       "width": 3840,
@@ -102272,6 +103412,14 @@
         "media": {
           "source": "derived",
           "modifiedAt": "2026-12-22T19:43:16Z"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
         }
       },
       "height": 1810,
@@ -102280,7 +103428,14 @@
           "role": "preview",
           "url": "/galleries/high-poly-models/1440p/Chinook_10_4K.webp"
         }
-      ]
+      ],
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "Oculus Quest VR"
+      ],
+      "artStyle": "Realistic"
     },
     "60b63bcd-aec4-89b2-81fe-bf24b3016c39": {
       "width": 3840,
@@ -102296,6 +103451,14 @@
         "media": {
           "source": "derived",
           "modifiedAt": "2026-12-22T19:43:16Z"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
         }
       },
       "height": 1810,
@@ -102304,7 +103467,14 @@
           "role": "preview",
           "url": "/galleries/high-poly-models/1440p/Chinook_11_4K.webp"
         }
-      ]
+      ],
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "Oculus Quest VR"
+      ],
+      "artStyle": "Realistic"
     },
     "a331934b-97ca-8f8e-885a-12f3c7fae58d": {
       "width": 3840,
@@ -102320,6 +103490,14 @@
         "media": {
           "source": "derived",
           "modifiedAt": "2026-12-22T19:43:16Z"
+        },
+        "platforms": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
         }
       },
       "height": 1810,
@@ -102328,7 +103506,14 @@
           "role": "preview",
           "url": "/galleries/high-poly-models/1440p/Chinook_13_4K.webp"
         }
-      ]
+      ],
+      "platformEvidence": {
+        "roles": {}
+      },
+      "platforms": [
+        "Oculus Quest VR"
+      ],
+      "artStyle": "Realistic"
     },
     "49dd36d9-75d4-84a8-a7ad-91d900dca0d2": {
       "width": 3840,
