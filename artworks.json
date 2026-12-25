@@ -12790,9 +12790,8 @@
           "modifiedAt": "2026-12-02T19:57:36Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/sniper-elite-4/1440p/digital-shamans-sniper-elite4-dockyard-environment-art-034_4K.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T08:18:23.3056156+00:00"
         },
         "themes": {
           "source": "manual",
@@ -12843,7 +12842,9 @@
         }
       },
       "tags": [
+        "Indoor",
         "Industrial Interior",
+        "Repair Room",
         "Lighting"
       ],
       "themes": [
@@ -13670,7 +13671,7 @@
         },
         "tags": {
           "source": "manual",
-          "modifiedAt": "2026-12-25T08:14:28.2738490+00:00"
+          "modifiedAt": "2026-12-25T08:18:23.3056156+00:00"
         },
         "themes": {
           "source": "manual",
@@ -13723,6 +13724,7 @@
       "tags": [
         "Outdoor",
         "Dockyard",
+        "Warehouse",
         "Night",
         "Industrial Architecture"
       ],
@@ -18795,7 +18797,7 @@
         },
         "tags": {
           "source": "manual",
-          "modifiedAt": "2026-12-25T08:14:28.2738490+00:00"
+          "modifiedAt": "2026-12-25T08:18:23.3056156+00:00"
         },
         "themes": {
           "source": "manual",
@@ -18850,6 +18852,7 @@
         "Dockyard",
         "Night",
         "Industrial Architecture",
+        "Explosion",
         "Fire"
       ],
       "themes": [
@@ -27871,7 +27874,7 @@
         },
         "tags": {
           "source": "manual",
-          "modifiedAt": "2026-12-25T08:14:28.2738490+00:00"
+          "modifiedAt": "2026-12-25T08:18:23.3056156+00:00"
         },
         "themes": {
           "source": "manual",
@@ -27924,8 +27927,10 @@
       "tags": [
         "Outdoor",
         "Dockyard",
+        "Train Station",
         "Night",
         "Industrial Architecture",
+        "Explosion",
         "Fire"
       ],
       "themes": [
@@ -33263,7 +33268,7 @@
         },
         "tags": {
           "source": "manual",
-          "modifiedAt": "2026-12-25T08:14:28.2738490+00:00"
+          "modifiedAt": "2026-12-25T08:18:23.3056156+00:00"
         },
         "themes": {
           "source": "manual",
@@ -33316,7 +33321,9 @@
       "tags": [
         "Outdoor",
         "Dockyard",
+        "Warehouse",
         "Night",
+        "Stealth",
         "Industrial Architecture"
       ],
       "themes": [
@@ -33582,9 +33589,8 @@
           "modifiedAt": "2026-12-02T19:57:36Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "https://github.com/DigitalShamans/portfolio-media/blob/3df017ef0a083e48d0c048188b1a9be369cc7d67/galleries/sniper-elite-4/1440p/digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-053-impr-srgb.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T08:18:23.3056156+00:00"
         },
         "themes": {
           "source": "manual",
@@ -33635,6 +33641,7 @@
         }
       },
       "tags": [
+        "Indoor",
         "Industrial Interior",
         "Lighting"
       ],
@@ -36048,7 +36055,7 @@
         },
         "tags": {
           "source": "manual",
-          "modifiedAt": "2026-12-25T08:14:28.2738490+00:00"
+          "modifiedAt": "2026-12-25T08:18:23.3056156+00:00"
         },
         "themes": {
           "source": "manual",
@@ -36103,6 +36110,7 @@
         "Dockyard",
         "Night",
         "Industrial Architecture",
+        "Explosion",
         "Fire"
       ],
       "themes": [
@@ -37181,7 +37189,7 @@
         },
         "tags": {
           "source": "manual",
-          "modifiedAt": "2026-12-25T08:14:28.2738490+00:00"
+          "modifiedAt": "2026-12-25T08:18:23.3056156+00:00"
         },
         "themes": {
           "source": "manual",
@@ -37236,6 +37244,7 @@
         "Dockyard",
         "Night",
         "Industrial Architecture",
+        "Explosion",
         "Fire"
       ],
       "themes": [
@@ -37394,7 +37403,7 @@
         },
         "tags": {
           "source": "manual",
-          "modifiedAt": "2026-12-25T08:14:28.2738490+00:00"
+          "modifiedAt": "2026-12-25T08:18:23.3056156+00:00"
         },
         "themes": {
           "source": "manual",
@@ -37449,6 +37458,7 @@
         "Dockyard",
         "Night",
         "Industrial Architecture",
+        "Explosion",
         "Fire"
       ],
       "themes": [
@@ -37508,9 +37518,8 @@
           "modifiedAt": "2026-12-02T19:57:36Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "https://github.com/DigitalShamans/portfolio-media/blob/3df017ef0a083e48d0c048188b1a9be369cc7d67/galleries/sniper-elite-4/1440p/digital-shamans-sniper-elite4-dockyard-environment-art-017_4K.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T08:18:23.3056156+00:00"
         },
         "themes": {
           "source": "manual",
@@ -37561,7 +37570,9 @@
         }
       },
       "tags": [
+        "Indoor",
         "Industrial Interior",
+        "Train Station",
         "Lighting"
       ],
       "themes": [
@@ -45575,9 +45586,8 @@
           "modifiedAt": "2026-12-02T19:57:36Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "https://github.com/DigitalShamans/portfolio-media/blob/3df017ef0a083e48d0c048188b1a9be369cc7d67/galleries/sniper-elite-4/1440p/digital-shamans-sniper-elite4-dockyard-environment-art-015_4K.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T08:18:23.3056156+00:00"
         },
         "themes": {
           "source": "manual",
@@ -45628,7 +45638,9 @@
         }
       },
       "tags": [
+        "Indoor",
         "Dockyard",
+        "Train Station",
         "Night",
         "Industrial Architecture"
       ],
@@ -50654,9 +50666,8 @@
           "modifiedAt": "2026-12-02T19:57:36Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "https://github.com/DigitalShamans/portfolio-media/blob/3df017ef0a083e48d0c048188b1a9be369cc7d67/galleries/sniper-elite-4/1440p/digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-050-impr-srgb.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T08:18:23.3056156+00:00"
         },
         "themes": {
           "source": "manual",
@@ -50707,6 +50718,7 @@
         }
       },
       "tags": [
+        "Indoor",
         "Industrial Interior",
         "Lighting"
       ],
@@ -52411,9 +52423,8 @@
           "modifiedAt": "2026-12-02T19:57:36Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "https://github.com/DigitalShamans/portfolio-media/blob/3df017ef0a083e48d0c048188b1a9be369cc7d67/galleries/sniper-elite-4/1440p/digital-shamans-sniper-elite4-dockyard-environment-art-013_4K.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T08:18:23.3056156+00:00"
         },
         "themes": {
           "source": "manual",
@@ -52464,7 +52475,9 @@
         }
       },
       "tags": [
+        "Indoor",
         "Industrial Interior",
+        "Train Station",
         "Lighting"
       ],
       "themes": [
@@ -52865,9 +52878,8 @@
           "modifiedAt": "2026-12-02T19:57:36Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "https://github.com/DigitalShamans/portfolio-media/blob/3df017ef0a083e48d0c048188b1a9be369cc7d67/galleries/sniper-elite-4/1440p/digital-shamans-sniper-elite4-dockyard-environment-art-016_4K.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T08:18:23.3056156+00:00"
         },
         "themes": {
           "source": "manual",
@@ -52918,7 +52930,9 @@
         }
       },
       "tags": [
+        "Indoor",
         "Industrial Interior",
+        "Train Station",
         "Lighting"
       ],
       "themes": [
@@ -58960,9 +58974,8 @@
           "modifiedAt": "2026-12-02T19:57:36Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/sniper-elite-4/1440p/digital-shamans-sniper-elite4-dockyard-environment-art-033_4K.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T08:18:23.3056156+00:00"
         },
         "themes": {
           "source": "manual",
@@ -59013,7 +59026,9 @@
         }
       },
       "tags": [
+        "Indoor",
         "Industrial Interior",
+        "Repair Shop",
         "Lighting"
       ],
       "themes": [
@@ -73792,9 +73807,8 @@
           "modifiedAt": "2026-12-02T19:57:36Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "https://github.com/DigitalShamans/portfolio-media/blob/3df017ef0a083e48d0c048188b1a9be369cc7d67/galleries/sniper-elite-4/1440p/digital-shamans-sniper-elite4-dockyard-environment-art-021_4K.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T08:18:23.3056156+00:00"
         },
         "themes": {
           "source": "manual",
@@ -73845,6 +73859,7 @@
         }
       },
       "tags": [
+        "Indoor",
         "Industrial Interior",
         "Lighting"
       ],
@@ -78781,9 +78796,8 @@
           "modifiedAt": "2026-12-02T19:57:36Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "https://github.com/DigitalShamans/portfolio-media/blob/3df017ef0a083e48d0c048188b1a9be369cc7d67/galleries/sniper-elite-4/1440p/digital-shamans-sniper-elite4-dockyard-environment-art-019_4K.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T08:18:23.3056156+00:00"
         },
         "themes": {
           "source": "manual",
@@ -78834,6 +78848,7 @@
         }
       },
       "tags": [
+        "Indoor",
         "Industrial Interior",
         "Lighting"
       ],
@@ -92165,9 +92180,8 @@
           "modifiedAt": "2026-12-02T19:57:36Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "https://github.com/DigitalShamans/portfolio-media/blob/3df017ef0a083e48d0c048188b1a9be369cc7d67/galleries/sniper-elite-4/1440p/digital-shamans-artur-perzyna-sniper-elite4-dockyard-environment-art-083-impr-srgb.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-25T08:18:23.3056156+00:00"
         },
         "width": {
           "source": "derived",
@@ -92218,6 +92232,7 @@
         }
       },
       "tags": [
+        "Indoor",
         "Interior",
         "Furniture",
         "Wall Art"
@@ -93685,7 +93700,7 @@
         },
         "tags": {
           "source": "manual",
-          "modifiedAt": "2026-12-25T08:14:28.2738490+00:00"
+          "modifiedAt": "2026-12-25T08:18:23.3056156+00:00"
         },
         "themes": {
           "source": "manual",
@@ -93738,6 +93753,7 @@
       "tags": [
         "Outdoor",
         "Dockyard",
+        "Train Station",
         "Night",
         "Industrial Architecture"
       ],
@@ -95850,7 +95866,7 @@
         },
         "tags": {
           "source": "manual",
-          "modifiedAt": "2026-12-25T08:14:28.2738490+00:00"
+          "modifiedAt": "2026-12-25T08:18:23.3056156+00:00"
         },
         "themes": {
           "source": "manual",
@@ -95903,6 +95919,7 @@
       "tags": [
         "Outdoor",
         "Dockyard",
+        "Train Station",
         "Night",
         "Industrial Architecture"
       ],
@@ -96377,7 +96394,7 @@
         },
         "tags": {
           "source": "manual",
-          "modifiedAt": "2026-12-25T08:14:28.2738490+00:00"
+          "modifiedAt": "2026-12-25T08:18:23.3056156+00:00"
         },
         "themes": {
           "source": "manual",
@@ -96430,6 +96447,7 @@
       "tags": [
         "Outdoor",
         "Dockyard",
+        "Train Station",
         "Night",
         "Industrial Architecture"
       ],
