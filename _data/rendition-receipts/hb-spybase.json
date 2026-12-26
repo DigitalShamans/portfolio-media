@@ -1,0 +1,2263 @@
+{
+  "specification": "ds-portfolio-adaptive-avif-2026-12-26-v2",
+  "gradeApproval": "Owner approved deriving the Spy Base adaptive HDR grade from the approved SDR originals with a 1000-nit highlight target and authorised publication on 2026-12-26.",
+  "files": {
+    "1440p/SpyBase_106b_WIP.avif": {
+      "artworkId": "7ee46b33-3821-8ac5-98c4-1a206cb92121",
+      "sourceBlob": "f7519a0198b31a4cc5ee4c05c7809d2cd9a4be90",
+      "sourceRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 198541,
+      "sha256": "10f5965cee60a1f4b7a801fc5e345a4111179360c791a6b16cb653eada69d749",
+      "recipe": {
+        "encoderVersion": "1.4.2",
+        "speed": 0,
+        "baseQuality": 89,
+        "gainMapQuality": 60,
+        "baseDepth": 10,
+        "baseChroma": "444",
+        "baseRange": "Full",
+        "baseCicp": [
+          1,
+          13,
+          1
+        ],
+        "gainMapDepth": 10,
+        "gainMapChroma": "444",
+        "gainMapDownscaling": 2,
+        "derivedHdrHighlightNits": 1000,
+        "sourceGrade": "approved SDR JPG",
+        "resize": "Lanczos"
+      },
+      "qualityApproval": "Owner approved Spy Base Q89/Q60 and the SDR-derived HDR grade for publication on 2026-12-26.",
+      "warnings": [
+        "The HDR gain map was derived from the SDR image."
+      ]
+    },
+    "1440p/SpyBase_106b_WIP.webp": {
+      "artworkId": "7ee46b33-3821-8ac5-98c4-1a206cb92121",
+      "sourceBlob": "f7519a0198b31a4cc5ee4c05c7809d2cd9a4be90",
+      "sourceRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 102964,
+      "sha256": "3ef54dd4983596daf5074cbc13eabd8ac88e1f2565f97b760b4c44a1e374403f",
+      "recipe": {
+        "quality": 92,
+        "method": 6,
+        "resize": "Lanczos",
+        "icc": "sRGB",
+        "encoder": "Pillow WebP"
+      },
+      "reuse": {
+        "publishedBlob": "482849414d57a7c2f6f1619fc916a512c0ec9773",
+        "publisherRecipeSha256": "079937c4f37880af7c0ac7cb91130d4986b96258b18d145515e5e0241a23aa56",
+        "source": "Verified prior publisher record, unchanged bytes"
+      }
+    },
+    "4k/7ee46b33-3821-8ac5-98c4-1a206cb92121.avif": {
+      "artworkId": "7ee46b33-3821-8ac5-98c4-1a206cb92121",
+      "sourceBlob": "f7519a0198b31a4cc5ee4c05c7809d2cd9a4be90",
+      "sourceRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 3840,
+      "height": 2160,
+      "bytes": 425497,
+      "sha256": "2a9194123701001109be5679cf6728bae25588010f6d4971058171f16969478c",
+      "recipe": {
+        "encoderVersion": "1.4.2",
+        "speed": 0,
+        "baseQuality": 89,
+        "gainMapQuality": 60,
+        "baseDepth": 10,
+        "baseChroma": "444",
+        "baseRange": "Full",
+        "baseCicp": [
+          1,
+          13,
+          1
+        ],
+        "gainMapDepth": 10,
+        "gainMapChroma": "444",
+        "gainMapDownscaling": 2,
+        "derivedHdrHighlightNits": 1000,
+        "sourceGrade": "approved SDR JPG",
+        "resize": "native"
+      },
+      "qualityApproval": "Owner approved Spy Base Q89/Q60 and the SDR-derived HDR grade for publication on 2026-12-26.",
+      "warnings": [
+        "The HDR gain map was derived from the SDR image."
+      ]
+    },
+    "1440p/SpyBase_105a_WIP.avif": {
+      "artworkId": "2b235938-2fb8-863a-9dfb-e469ab152069",
+      "sourceBlob": "52744b15ece3f10c7f47554ce0151416d2344f4a",
+      "sourceRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 196778,
+      "sha256": "92bff07967b06cfd5b2e2e9f570a44d7daa4146ddf17d98f7f15b2e351941416",
+      "recipe": {
+        "encoderVersion": "1.4.2",
+        "speed": 0,
+        "baseQuality": 89,
+        "gainMapQuality": 60,
+        "baseDepth": 10,
+        "baseChroma": "444",
+        "baseRange": "Full",
+        "baseCicp": [
+          1,
+          13,
+          1
+        ],
+        "gainMapDepth": 10,
+        "gainMapChroma": "444",
+        "gainMapDownscaling": 2,
+        "derivedHdrHighlightNits": 1000,
+        "sourceGrade": "approved SDR JPG",
+        "resize": "Lanczos"
+      },
+      "qualityApproval": "Owner approved Spy Base Q89/Q60 and the SDR-derived HDR grade for publication on 2026-12-26.",
+      "warnings": [
+        "The HDR gain map was derived from the SDR image."
+      ]
+    },
+    "1440p/SpyBase_105a_WIP.webp": {
+      "artworkId": "2b235938-2fb8-863a-9dfb-e469ab152069",
+      "sourceBlob": "52744b15ece3f10c7f47554ce0151416d2344f4a",
+      "sourceRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 101122,
+      "sha256": "194754519a77fcbd94a9894a7165d45a669382286dbc862a18027f15df927502",
+      "recipe": {
+        "quality": 92,
+        "method": 6,
+        "resize": "Lanczos",
+        "icc": "sRGB",
+        "encoder": "Pillow WebP"
+      },
+      "reuse": {
+        "publishedBlob": "5c5ec4ed0b3910f1ec8ad99c93b8afab2cef7351",
+        "publisherRecipeSha256": "079937c4f37880af7c0ac7cb91130d4986b96258b18d145515e5e0241a23aa56",
+        "source": "Verified prior publisher record, unchanged bytes"
+      }
+    },
+    "4k/2b235938-2fb8-863a-9dfb-e469ab152069.avif": {
+      "artworkId": "2b235938-2fb8-863a-9dfb-e469ab152069",
+      "sourceBlob": "52744b15ece3f10c7f47554ce0151416d2344f4a",
+      "sourceRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 3840,
+      "height": 2160,
+      "bytes": 426624,
+      "sha256": "9083a4d244c3b41a38d9ece71f9008be2c2105197095661effe468e9267a81f8",
+      "recipe": {
+        "encoderVersion": "1.4.2",
+        "speed": 0,
+        "baseQuality": 89,
+        "gainMapQuality": 60,
+        "baseDepth": 10,
+        "baseChroma": "444",
+        "baseRange": "Full",
+        "baseCicp": [
+          1,
+          13,
+          1
+        ],
+        "gainMapDepth": 10,
+        "gainMapChroma": "444",
+        "gainMapDownscaling": 2,
+        "derivedHdrHighlightNits": 1000,
+        "sourceGrade": "approved SDR JPG",
+        "resize": "native"
+      },
+      "qualityApproval": "Owner approved Spy Base Q89/Q60 and the SDR-derived HDR grade for publication on 2026-12-26.",
+      "warnings": [
+        "The HDR gain map was derived from the SDR image."
+      ]
+    },
+    "1440p/SpyBase_107a_WIP.avif": {
+      "artworkId": "142dc868-8818-8a6f-a682-b68213db0613",
+      "sourceBlob": "ad466d186f2d1b4e9e77d27b3b869791afa3917e",
+      "sourceRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 178958,
+      "sha256": "7ccfec29af90e725e573b39032479274a010776a58be736a10032b4af6364b53",
+      "recipe": {
+        "encoderVersion": "1.4.2",
+        "speed": 0,
+        "baseQuality": 89,
+        "gainMapQuality": 60,
+        "baseDepth": 10,
+        "baseChroma": "444",
+        "baseRange": "Full",
+        "baseCicp": [
+          1,
+          13,
+          1
+        ],
+        "gainMapDepth": 10,
+        "gainMapChroma": "444",
+        "gainMapDownscaling": 2,
+        "derivedHdrHighlightNits": 1000,
+        "sourceGrade": "approved SDR JPG",
+        "resize": "Lanczos"
+      },
+      "qualityApproval": "Owner approved Spy Base Q89/Q60 and the SDR-derived HDR grade for publication on 2026-12-26.",
+      "warnings": [
+        "The HDR gain map was derived from the SDR image."
+      ]
+    },
+    "1440p/SpyBase_107a_WIP.webp": {
+      "artworkId": "142dc868-8818-8a6f-a682-b68213db0613",
+      "sourceBlob": "ad466d186f2d1b4e9e77d27b3b869791afa3917e",
+      "sourceRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 96640,
+      "sha256": "042a5ba39d1abf912b5ae15fc7185cba75e96f19b0547a46f32370d6fc2b4ba7",
+      "recipe": {
+        "quality": 92,
+        "method": 6,
+        "resize": "Lanczos",
+        "icc": "sRGB",
+        "encoder": "Pillow WebP"
+      },
+      "reuse": {
+        "publishedBlob": "84aa41f3d1582d6f8a8c149818ff0b9f74d754b3",
+        "publisherRecipeSha256": "079937c4f37880af7c0ac7cb91130d4986b96258b18d145515e5e0241a23aa56",
+        "source": "Verified prior publisher record, unchanged bytes"
+      }
+    },
+    "4k/142dc868-8818-8a6f-a682-b68213db0613.avif": {
+      "artworkId": "142dc868-8818-8a6f-a682-b68213db0613",
+      "sourceBlob": "ad466d186f2d1b4e9e77d27b3b869791afa3917e",
+      "sourceRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 3840,
+      "height": 2160,
+      "bytes": 407827,
+      "sha256": "eae5736a48f31a7d5e4cc7cfff6e2da83e95d6d7bdf90bbdf06889df2ab03ec6",
+      "recipe": {
+        "encoderVersion": "1.4.2",
+        "speed": 0,
+        "baseQuality": 89,
+        "gainMapQuality": 60,
+        "baseDepth": 10,
+        "baseChroma": "444",
+        "baseRange": "Full",
+        "baseCicp": [
+          1,
+          13,
+          1
+        ],
+        "gainMapDepth": 10,
+        "gainMapChroma": "444",
+        "gainMapDownscaling": 2,
+        "derivedHdrHighlightNits": 1000,
+        "sourceGrade": "approved SDR JPG",
+        "resize": "native"
+      },
+      "qualityApproval": "Owner approved Spy Base Q89/Q60 and the SDR-derived HDR grade for publication on 2026-12-26.",
+      "warnings": [
+        "The HDR gain map was derived from the SDR image."
+      ]
+    },
+    "1440p/SpyBase_106a_WIP.avif": {
+      "artworkId": "4db4ea57-91ec-8ddb-a9ce-79c6e600a75f",
+      "sourceBlob": "d9f3a099c0264e94ebfde0366e3f6df8bd029bb7",
+      "sourceRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 147675,
+      "sha256": "98d17585e5836845410946c89883d33c8088ce3ef53c9b83fae6f60680275c21",
+      "recipe": {
+        "encoderVersion": "1.4.2",
+        "speed": 0,
+        "baseQuality": 89,
+        "gainMapQuality": 60,
+        "baseDepth": 10,
+        "baseChroma": "444",
+        "baseRange": "Full",
+        "baseCicp": [
+          1,
+          13,
+          1
+        ],
+        "gainMapDepth": 10,
+        "gainMapChroma": "444",
+        "gainMapDownscaling": 2,
+        "derivedHdrHighlightNits": 1000,
+        "sourceGrade": "approved SDR JPG",
+        "resize": "Lanczos"
+      },
+      "qualityApproval": "Owner approved Spy Base Q89/Q60 and the SDR-derived HDR grade for publication on 2026-12-26.",
+      "warnings": [
+        "The HDR gain map was derived from the SDR image."
+      ]
+    },
+    "1440p/SpyBase_106a_WIP.webp": {
+      "artworkId": "4db4ea57-91ec-8ddb-a9ce-79c6e600a75f",
+      "sourceBlob": "d9f3a099c0264e94ebfde0366e3f6df8bd029bb7",
+      "sourceRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 76420,
+      "sha256": "040a5c241947e62e9999fc1bfd3b44df61bc7eaf29e092d0717020525634d442",
+      "recipe": {
+        "quality": 92,
+        "method": 6,
+        "resize": "Lanczos",
+        "icc": "sRGB",
+        "encoder": "Pillow WebP"
+      },
+      "reuse": {
+        "publishedBlob": "b7e1f0496c7a83bd83a06ed86be45df72a38a5e8",
+        "publisherRecipeSha256": "079937c4f37880af7c0ac7cb91130d4986b96258b18d145515e5e0241a23aa56",
+        "source": "Verified prior publisher record, unchanged bytes"
+      }
+    },
+    "4k/4db4ea57-91ec-8ddb-a9ce-79c6e600a75f.avif": {
+      "artworkId": "4db4ea57-91ec-8ddb-a9ce-79c6e600a75f",
+      "sourceBlob": "d9f3a099c0264e94ebfde0366e3f6df8bd029bb7",
+      "sourceRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 3840,
+      "height": 2160,
+      "bytes": 327286,
+      "sha256": "f24d9d0bb2ea1834964927cda5012af4c7631d33c82c51b2c4f432e6d853e136",
+      "recipe": {
+        "encoderVersion": "1.4.2",
+        "speed": 0,
+        "baseQuality": 89,
+        "gainMapQuality": 60,
+        "baseDepth": 10,
+        "baseChroma": "444",
+        "baseRange": "Full",
+        "baseCicp": [
+          1,
+          13,
+          1
+        ],
+        "gainMapDepth": 10,
+        "gainMapChroma": "444",
+        "gainMapDownscaling": 2,
+        "derivedHdrHighlightNits": 1000,
+        "sourceGrade": "approved SDR JPG",
+        "resize": "native"
+      },
+      "qualityApproval": "Owner approved Spy Base Q89/Q60 and the SDR-derived HDR grade for publication on 2026-12-26.",
+      "warnings": [
+        "The HDR gain map was derived from the SDR image."
+      ]
+    },
+    "1440p/SpyBase_100a_WIP.avif": {
+      "artworkId": "fd1f57d0-6cc8-8a33-9181-09200266658d",
+      "sourceBlob": "6498f6ee749b7dd96f9dbc365a3ccfa5d735bd55",
+      "sourceRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 167749,
+      "sha256": "c77ef03824f6c303e9d5be8a58a0aff71b81dd9acf5b1709063c1fd50c216887",
+      "recipe": {
+        "encoderVersion": "1.4.2",
+        "speed": 0,
+        "baseQuality": 89,
+        "gainMapQuality": 60,
+        "baseDepth": 10,
+        "baseChroma": "444",
+        "baseRange": "Full",
+        "baseCicp": [
+          1,
+          13,
+          1
+        ],
+        "gainMapDepth": 10,
+        "gainMapChroma": "444",
+        "gainMapDownscaling": 2,
+        "derivedHdrHighlightNits": 1000,
+        "sourceGrade": "approved SDR JPG",
+        "resize": "Lanczos"
+      },
+      "qualityApproval": "Owner approved Spy Base Q89/Q60 and the SDR-derived HDR grade for publication on 2026-12-26.",
+      "warnings": [
+        "The HDR gain map was derived from the SDR image."
+      ]
+    },
+    "1440p/SpyBase_100a_WIP.webp": {
+      "artworkId": "fd1f57d0-6cc8-8a33-9181-09200266658d",
+      "sourceBlob": "6498f6ee749b7dd96f9dbc365a3ccfa5d735bd55",
+      "sourceRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 88928,
+      "sha256": "3599ebb9644ce3e000f5205fc4629fb1fa3ef0e1df806b7dfab57e5565298d60",
+      "recipe": {
+        "quality": 92,
+        "method": 6,
+        "resize": "Lanczos",
+        "icc": "sRGB",
+        "encoder": "Pillow WebP"
+      },
+      "reuse": {
+        "publishedBlob": "5e0b9e6282cf3a85c0c28806ddde397348d4cc50",
+        "publisherRecipeSha256": "079937c4f37880af7c0ac7cb91130d4986b96258b18d145515e5e0241a23aa56",
+        "source": "Verified prior publisher record, unchanged bytes"
+      }
+    },
+    "4k/fd1f57d0-6cc8-8a33-9181-09200266658d.avif": {
+      "artworkId": "fd1f57d0-6cc8-8a33-9181-09200266658d",
+      "sourceBlob": "6498f6ee749b7dd96f9dbc365a3ccfa5d735bd55",
+      "sourceRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 3840,
+      "height": 2160,
+      "bytes": 368963,
+      "sha256": "a068a6df39224d877c0d9be078784ca2e1e059fdb5d3826fda7e01630d915ffe",
+      "recipe": {
+        "encoderVersion": "1.4.2",
+        "speed": 0,
+        "baseQuality": 89,
+        "gainMapQuality": 60,
+        "baseDepth": 10,
+        "baseChroma": "444",
+        "baseRange": "Full",
+        "baseCicp": [
+          1,
+          13,
+          1
+        ],
+        "gainMapDepth": 10,
+        "gainMapChroma": "444",
+        "gainMapDownscaling": 2,
+        "derivedHdrHighlightNits": 1000,
+        "sourceGrade": "approved SDR JPG",
+        "resize": "native"
+      },
+      "qualityApproval": "Owner approved Spy Base Q89/Q60 and the SDR-derived HDR grade for publication on 2026-12-26.",
+      "warnings": [
+        "The HDR gain map was derived from the SDR image."
+      ]
+    },
+    "1440p/SpyBase_111a_WIP.avif": {
+      "artworkId": "93ff04e7-5e9d-8af2-b70a-7f17e7688fd9",
+      "sourceBlob": "5fc6c8d5b590679c9ffba6795cc0cb90e3ea29ad",
+      "sourceRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 267720,
+      "sha256": "51cd54ee730fde05da27741561cd845c7888d626420e10f29323cae49d0dcd39",
+      "recipe": {
+        "encoderVersion": "1.4.2",
+        "speed": 0,
+        "baseQuality": 89,
+        "gainMapQuality": 60,
+        "baseDepth": 10,
+        "baseChroma": "444",
+        "baseRange": "Full",
+        "baseCicp": [
+          1,
+          13,
+          1
+        ],
+        "gainMapDepth": 10,
+        "gainMapChroma": "444",
+        "gainMapDownscaling": 2,
+        "derivedHdrHighlightNits": 1000,
+        "sourceGrade": "approved SDR JPG",
+        "resize": "Lanczos"
+      },
+      "qualityApproval": "Owner approved Spy Base Q89/Q60 and the SDR-derived HDR grade for publication on 2026-12-26.",
+      "warnings": [
+        "The HDR gain map was derived from the SDR image."
+      ]
+    },
+    "1440p/SpyBase_111a_WIP.webp": {
+      "artworkId": "93ff04e7-5e9d-8af2-b70a-7f17e7688fd9",
+      "sourceBlob": "5fc6c8d5b590679c9ffba6795cc0cb90e3ea29ad",
+      "sourceRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 125122,
+      "sha256": "168b4a1ebe54d0d30c5ef2ed0d75757e61a72410a600f3986986ee54dead7428",
+      "recipe": {
+        "quality": 92,
+        "method": 6,
+        "resize": "Lanczos",
+        "icc": "sRGB",
+        "encoder": "Pillow WebP"
+      },
+      "reuse": {
+        "publishedBlob": "564843cae6ef693d7ec1949214a522157355607d",
+        "publisherRecipeSha256": "079937c4f37880af7c0ac7cb91130d4986b96258b18d145515e5e0241a23aa56",
+        "source": "Verified prior publisher record, unchanged bytes"
+      }
+    },
+    "4k/93ff04e7-5e9d-8af2-b70a-7f17e7688fd9.avif": {
+      "artworkId": "93ff04e7-5e9d-8af2-b70a-7f17e7688fd9",
+      "sourceBlob": "5fc6c8d5b590679c9ffba6795cc0cb90e3ea29ad",
+      "sourceRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 3840,
+      "height": 2160,
+      "bytes": 563801,
+      "sha256": "6f478c653b56557add775ac94018c4d7e09430a044a2e5f4711a3c4066751e81",
+      "recipe": {
+        "encoderVersion": "1.4.2",
+        "speed": 0,
+        "baseQuality": 89,
+        "gainMapQuality": 60,
+        "baseDepth": 10,
+        "baseChroma": "444",
+        "baseRange": "Full",
+        "baseCicp": [
+          1,
+          13,
+          1
+        ],
+        "gainMapDepth": 10,
+        "gainMapChroma": "444",
+        "gainMapDownscaling": 2,
+        "derivedHdrHighlightNits": 1000,
+        "sourceGrade": "approved SDR JPG",
+        "resize": "native"
+      },
+      "qualityApproval": "Owner approved Spy Base Q89/Q60 and the SDR-derived HDR grade for publication on 2026-12-26.",
+      "warnings": [
+        "The HDR gain map was derived from the SDR image."
+      ]
+    },
+    "1440p/SpyBase_108a_WIP.avif": {
+      "artworkId": "42f11d84-37c2-82e3-92eb-25845c405ea1",
+      "sourceBlob": "39d6bec0c032da6d80297191b4bb1e6cdd43ae72",
+      "sourceRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 188804,
+      "sha256": "30aa7364ad8ddf1b53af6f6a343a101bc594a782e317cc44b2a111c47b0632d6",
+      "recipe": {
+        "encoderVersion": "1.4.2",
+        "speed": 0,
+        "baseQuality": 89,
+        "gainMapQuality": 60,
+        "baseDepth": 10,
+        "baseChroma": "444",
+        "baseRange": "Full",
+        "baseCicp": [
+          1,
+          13,
+          1
+        ],
+        "gainMapDepth": 10,
+        "gainMapChroma": "444",
+        "gainMapDownscaling": 2,
+        "derivedHdrHighlightNits": 1000,
+        "sourceGrade": "approved SDR JPG",
+        "resize": "Lanczos"
+      },
+      "qualityApproval": "Owner approved Spy Base Q89/Q60 and the SDR-derived HDR grade for publication on 2026-12-26.",
+      "warnings": [
+        "The HDR gain map was derived from the SDR image."
+      ]
+    },
+    "1440p/SpyBase_108a_WIP.webp": {
+      "artworkId": "42f11d84-37c2-82e3-92eb-25845c405ea1",
+      "sourceBlob": "39d6bec0c032da6d80297191b4bb1e6cdd43ae72",
+      "sourceRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 100426,
+      "sha256": "f26f4990fad1796d376b772abfb8b692140d85485cad962ee2362b2286a7bc1e",
+      "recipe": {
+        "quality": 92,
+        "method": 6,
+        "resize": "Lanczos",
+        "icc": "sRGB",
+        "encoder": "Pillow WebP"
+      },
+      "reuse": {
+        "publishedBlob": "05a55337d4184a2182fc46f2b72e90b95d6b07ff",
+        "publisherRecipeSha256": "079937c4f37880af7c0ac7cb91130d4986b96258b18d145515e5e0241a23aa56",
+        "source": "Verified prior publisher record, unchanged bytes"
+      }
+    },
+    "4k/42f11d84-37c2-82e3-92eb-25845c405ea1.avif": {
+      "artworkId": "42f11d84-37c2-82e3-92eb-25845c405ea1",
+      "sourceBlob": "39d6bec0c032da6d80297191b4bb1e6cdd43ae72",
+      "sourceRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 3840,
+      "height": 2160,
+      "bytes": 414443,
+      "sha256": "a2ff9a74205a2fdf8440b453b9938721203e597774f655aea7d6abe7157c2384",
+      "recipe": {
+        "encoderVersion": "1.4.2",
+        "speed": 0,
+        "baseQuality": 89,
+        "gainMapQuality": 60,
+        "baseDepth": 10,
+        "baseChroma": "444",
+        "baseRange": "Full",
+        "baseCicp": [
+          1,
+          13,
+          1
+        ],
+        "gainMapDepth": 10,
+        "gainMapChroma": "444",
+        "gainMapDownscaling": 2,
+        "derivedHdrHighlightNits": 1000,
+        "sourceGrade": "approved SDR JPG",
+        "resize": "native"
+      },
+      "qualityApproval": "Owner approved Spy Base Q89/Q60 and the SDR-derived HDR grade for publication on 2026-12-26.",
+      "warnings": [
+        "The HDR gain map was derived from the SDR image."
+      ]
+    },
+    "1440p/SpyBase_112a_WIP.avif": {
+      "artworkId": "a933d3a4-e36e-85c9-8377-55fa37d4ba47",
+      "sourceBlob": "779d3b3b29248401462293d7ca292d86c95c648a",
+      "sourceRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 187723,
+      "sha256": "af84be01351b27b2bbd1bfa5802d4e7f8fe6d8160269ee03fc67b84384f22973",
+      "recipe": {
+        "encoderVersion": "1.4.2",
+        "speed": 0,
+        "baseQuality": 89,
+        "gainMapQuality": 60,
+        "baseDepth": 10,
+        "baseChroma": "444",
+        "baseRange": "Full",
+        "baseCicp": [
+          1,
+          13,
+          1
+        ],
+        "gainMapDepth": 10,
+        "gainMapChroma": "444",
+        "gainMapDownscaling": 2,
+        "derivedHdrHighlightNits": 1000,
+        "sourceGrade": "approved SDR JPG",
+        "resize": "Lanczos"
+      },
+      "qualityApproval": "Owner approved Spy Base Q89/Q60 and the SDR-derived HDR grade for publication on 2026-12-26.",
+      "warnings": [
+        "The HDR gain map was derived from the SDR image."
+      ]
+    },
+    "1440p/SpyBase_112a_WIP.webp": {
+      "artworkId": "a933d3a4-e36e-85c9-8377-55fa37d4ba47",
+      "sourceBlob": "779d3b3b29248401462293d7ca292d86c95c648a",
+      "sourceRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 87860,
+      "sha256": "4c6a22901d5f3ebf5cff95b518d7e4b1f1c5a28704ea0a3a9a2cdf1f3d901848",
+      "recipe": {
+        "quality": 92,
+        "method": 6,
+        "resize": "Lanczos",
+        "icc": "sRGB",
+        "encoder": "Pillow WebP"
+      },
+      "reuse": {
+        "publishedBlob": "582583d2177bcc0eb90e65de48c42d6fe0ad4320",
+        "publisherRecipeSha256": "079937c4f37880af7c0ac7cb91130d4986b96258b18d145515e5e0241a23aa56",
+        "source": "Verified prior publisher record, unchanged bytes"
+      }
+    },
+    "4k/a933d3a4-e36e-85c9-8377-55fa37d4ba47.avif": {
+      "artworkId": "a933d3a4-e36e-85c9-8377-55fa37d4ba47",
+      "sourceBlob": "779d3b3b29248401462293d7ca292d86c95c648a",
+      "sourceRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 3840,
+      "height": 2160,
+      "bytes": 400805,
+      "sha256": "e29240a325cb57a85777a4cfe8da77ee08fd1109263fddf9acb836cc0cd6d7f8",
+      "recipe": {
+        "encoderVersion": "1.4.2",
+        "speed": 0,
+        "baseQuality": 89,
+        "gainMapQuality": 60,
+        "baseDepth": 10,
+        "baseChroma": "444",
+        "baseRange": "Full",
+        "baseCicp": [
+          1,
+          13,
+          1
+        ],
+        "gainMapDepth": 10,
+        "gainMapChroma": "444",
+        "gainMapDownscaling": 2,
+        "derivedHdrHighlightNits": 1000,
+        "sourceGrade": "approved SDR JPG",
+        "resize": "native"
+      },
+      "qualityApproval": "Owner approved Spy Base Q89/Q60 and the SDR-derived HDR grade for publication on 2026-12-26.",
+      "warnings": [
+        "The HDR gain map was derived from the SDR image."
+      ]
+    },
+    "1440p/SpyBase_115a_WIP.avif": {
+      "artworkId": "a80ae950-71f2-8fc2-b449-8cd3afc5a9f4",
+      "sourceBlob": "b9a41221a29acbcdc4bcaf83670a2272a3fd7477",
+      "sourceRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 164013,
+      "sha256": "d1a34f10085f7006d860913d82abbd7c41b8cfa5848d75c523d0e44af14b3dc7",
+      "recipe": {
+        "encoderVersion": "1.4.2",
+        "speed": 0,
+        "baseQuality": 89,
+        "gainMapQuality": 60,
+        "baseDepth": 10,
+        "baseChroma": "444",
+        "baseRange": "Full",
+        "baseCicp": [
+          1,
+          13,
+          1
+        ],
+        "gainMapDepth": 10,
+        "gainMapChroma": "444",
+        "gainMapDownscaling": 2,
+        "derivedHdrHighlightNits": 1000,
+        "sourceGrade": "approved SDR JPG",
+        "resize": "Lanczos"
+      },
+      "qualityApproval": "Owner approved Spy Base Q89/Q60 and the SDR-derived HDR grade for publication on 2026-12-26.",
+      "warnings": [
+        "The HDR gain map was derived from the SDR image."
+      ]
+    },
+    "1440p/SpyBase_115a_WIP.webp": {
+      "artworkId": "a80ae950-71f2-8fc2-b449-8cd3afc5a9f4",
+      "sourceBlob": "b9a41221a29acbcdc4bcaf83670a2272a3fd7477",
+      "sourceRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 84696,
+      "sha256": "7d70cc576547ba6f97ac884ea15d9513d82dc449e4266db7120ecc2aaae44ff9",
+      "recipe": {
+        "quality": 92,
+        "method": 6,
+        "resize": "Lanczos",
+        "icc": "sRGB",
+        "encoder": "Pillow WebP"
+      },
+      "reuse": {
+        "publishedBlob": "72d6a40fca7314f8bd8f9fae843edb3811e1f6dc",
+        "publisherRecipeSha256": "079937c4f37880af7c0ac7cb91130d4986b96258b18d145515e5e0241a23aa56",
+        "source": "Verified prior publisher record, unchanged bytes"
+      }
+    },
+    "4k/a80ae950-71f2-8fc2-b449-8cd3afc5a9f4.avif": {
+      "artworkId": "a80ae950-71f2-8fc2-b449-8cd3afc5a9f4",
+      "sourceBlob": "b9a41221a29acbcdc4bcaf83670a2272a3fd7477",
+      "sourceRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 3840,
+      "height": 2160,
+      "bytes": 347422,
+      "sha256": "7b76dc2e4d216a27a388373f4036e8cfac0b20b1c9011857221d3f863467d68f",
+      "recipe": {
+        "encoderVersion": "1.4.2",
+        "speed": 0,
+        "baseQuality": 89,
+        "gainMapQuality": 60,
+        "baseDepth": 10,
+        "baseChroma": "444",
+        "baseRange": "Full",
+        "baseCicp": [
+          1,
+          13,
+          1
+        ],
+        "gainMapDepth": 10,
+        "gainMapChroma": "444",
+        "gainMapDownscaling": 2,
+        "derivedHdrHighlightNits": 1000,
+        "sourceGrade": "approved SDR JPG",
+        "resize": "native"
+      },
+      "qualityApproval": "Owner approved Spy Base Q89/Q60 and the SDR-derived HDR grade for publication on 2026-12-26.",
+      "warnings": [
+        "The HDR gain map was derived from the SDR image."
+      ]
+    },
+    "1440p/SpyBase_114a_WIP.avif": {
+      "artworkId": "0039db68-7a0e-8d74-96c1-349c998b04ed",
+      "sourceBlob": "3366fedf72f29a5671a751135785e59ba7e31071",
+      "sourceRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 186169,
+      "sha256": "5c3227018f90d9bd51b855db5d333b4e9bea28cce52c424124eae512ecea741f",
+      "recipe": {
+        "encoderVersion": "1.4.2",
+        "speed": 0,
+        "baseQuality": 89,
+        "gainMapQuality": 60,
+        "baseDepth": 10,
+        "baseChroma": "444",
+        "baseRange": "Full",
+        "baseCicp": [
+          1,
+          13,
+          1
+        ],
+        "gainMapDepth": 10,
+        "gainMapChroma": "444",
+        "gainMapDownscaling": 2,
+        "derivedHdrHighlightNits": 1000,
+        "sourceGrade": "approved SDR JPG",
+        "resize": "Lanczos"
+      },
+      "qualityApproval": "Owner approved Spy Base Q89/Q60 and the SDR-derived HDR grade for publication on 2026-12-26.",
+      "warnings": [
+        "The HDR gain map was derived from the SDR image."
+      ]
+    },
+    "1440p/SpyBase_114a_WIP.webp": {
+      "artworkId": "0039db68-7a0e-8d74-96c1-349c998b04ed",
+      "sourceBlob": "3366fedf72f29a5671a751135785e59ba7e31071",
+      "sourceRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 90238,
+      "sha256": "8e45fedd40fbec079b7c750a46296c63f6303569510e19c52e31a8935722da5e",
+      "recipe": {
+        "quality": 92,
+        "method": 6,
+        "resize": "Lanczos",
+        "icc": "sRGB",
+        "encoder": "Pillow WebP"
+      },
+      "reuse": {
+        "publishedBlob": "d9b6be17c273939900235140b392f5df2f699c6f",
+        "publisherRecipeSha256": "079937c4f37880af7c0ac7cb91130d4986b96258b18d145515e5e0241a23aa56",
+        "source": "Verified prior publisher record, unchanged bytes"
+      }
+    },
+    "4k/0039db68-7a0e-8d74-96c1-349c998b04ed.avif": {
+      "artworkId": "0039db68-7a0e-8d74-96c1-349c998b04ed",
+      "sourceBlob": "3366fedf72f29a5671a751135785e59ba7e31071",
+      "sourceRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 3840,
+      "height": 2160,
+      "bytes": 398120,
+      "sha256": "76927ba86c33c21059a5422b7c9d6487e61fb8b264853ded22e4408c883d6ad5",
+      "recipe": {
+        "encoderVersion": "1.4.2",
+        "speed": 0,
+        "baseQuality": 89,
+        "gainMapQuality": 60,
+        "baseDepth": 10,
+        "baseChroma": "444",
+        "baseRange": "Full",
+        "baseCicp": [
+          1,
+          13,
+          1
+        ],
+        "gainMapDepth": 10,
+        "gainMapChroma": "444",
+        "gainMapDownscaling": 2,
+        "derivedHdrHighlightNits": 1000,
+        "sourceGrade": "approved SDR JPG",
+        "resize": "native"
+      },
+      "qualityApproval": "Owner approved Spy Base Q89/Q60 and the SDR-derived HDR grade for publication on 2026-12-26.",
+      "warnings": [
+        "The HDR gain map was derived from the SDR image."
+      ]
+    },
+    "1440p/SpyBase_103a_WIP.avif": {
+      "artworkId": "462041a0-aa7e-817d-9ce4-473a2d3ba8e3",
+      "sourceBlob": "7ca1384cb4844847a65d95322e90225c3cf77b46",
+      "sourceRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 357076,
+      "sha256": "4a661d922bac72ae2d146294d9b1a708510ff4c11d2eabeca013826c96fe5705",
+      "recipe": {
+        "encoderVersion": "1.4.2",
+        "speed": 0,
+        "baseQuality": 89,
+        "gainMapQuality": 60,
+        "baseDepth": 10,
+        "baseChroma": "444",
+        "baseRange": "Full",
+        "baseCicp": [
+          1,
+          13,
+          1
+        ],
+        "gainMapDepth": 10,
+        "gainMapChroma": "444",
+        "gainMapDownscaling": 2,
+        "derivedHdrHighlightNits": 1000,
+        "sourceGrade": "approved SDR JPG",
+        "resize": "Lanczos"
+      },
+      "qualityApproval": "Owner approved Spy Base Q89/Q60 and the SDR-derived HDR grade for publication on 2026-12-26.",
+      "warnings": [
+        "The HDR gain map was derived from the SDR image."
+      ]
+    },
+    "1440p/SpyBase_103a_WIP.webp": {
+      "artworkId": "462041a0-aa7e-817d-9ce4-473a2d3ba8e3",
+      "sourceBlob": "7ca1384cb4844847a65d95322e90225c3cf77b46",
+      "sourceRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 241950,
+      "sha256": "9124aa56c34a16a267099005f93d4eb48906005479effe1f1595e6a84bcd4203",
+      "recipe": {
+        "quality": 92,
+        "method": 6,
+        "resize": "Lanczos",
+        "icc": "sRGB",
+        "encoder": "Pillow WebP"
+      },
+      "reuse": {
+        "publishedBlob": "ed5ff5d6dab5292b9d30caade2f89970511ab0ec",
+        "publisherRecipeSha256": "079937c4f37880af7c0ac7cb91130d4986b96258b18d145515e5e0241a23aa56",
+        "source": "Verified prior publisher record, unchanged bytes"
+      }
+    },
+    "4k/462041a0-aa7e-817d-9ce4-473a2d3ba8e3.avif": {
+      "artworkId": "462041a0-aa7e-817d-9ce4-473a2d3ba8e3",
+      "sourceBlob": "7ca1384cb4844847a65d95322e90225c3cf77b46",
+      "sourceRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 3840,
+      "height": 2160,
+      "bytes": 807424,
+      "sha256": "eedeb13993a7001e81d5ba6b47044fa14ab05b4f64d91aa48565cec1185f5e17",
+      "recipe": {
+        "encoderVersion": "1.4.2",
+        "speed": 0,
+        "baseQuality": 89,
+        "gainMapQuality": 60,
+        "baseDepth": 10,
+        "baseChroma": "444",
+        "baseRange": "Full",
+        "baseCicp": [
+          1,
+          13,
+          1
+        ],
+        "gainMapDepth": 10,
+        "gainMapChroma": "444",
+        "gainMapDownscaling": 2,
+        "derivedHdrHighlightNits": 1000,
+        "sourceGrade": "approved SDR JPG",
+        "resize": "native"
+      },
+      "qualityApproval": "Owner approved Spy Base Q89/Q60 and the SDR-derived HDR grade for publication on 2026-12-26.",
+      "warnings": [
+        "The HDR gain map was derived from the SDR image."
+      ]
+    },
+    "1440p/SpyBase_01.avif": {
+      "artworkId": "cbe65117-6697-8d9f-8f10-0eedc6f80690",
+      "sourceBlob": "d86a1cfc3250f40c71da33d41e8c0ec961be3ccb",
+      "sourceRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 449748,
+      "sha256": "a8c238fc8c45b2793d9d4ef6563f2e5acc5f6aacc08cb48ed2e4cde88be6dede",
+      "recipe": {
+        "encoderVersion": "1.4.2",
+        "speed": 0,
+        "baseQuality": 83,
+        "gainMapQuality": 60,
+        "baseDepth": 10,
+        "baseChroma": "444",
+        "baseRange": "Full",
+        "baseCicp": [
+          1,
+          13,
+          1
+        ],
+        "gainMapDepth": 10,
+        "gainMapChroma": "444",
+        "gainMapDownscaling": 2,
+        "derivedHdrHighlightNits": 1000,
+        "sourceGrade": "approved SDR JPG",
+        "resize": "Lanczos"
+      },
+      "tuning": {
+        "reason": "Owner mandated 450000-byte per-image cap; routine base quality tuning permitted",
+        "previousBytes": 659474,
+        "attempts": {
+          "81": 395372,
+          "83": 449748,
+          "89": 659474
+        }
+      }
+    },
+    "1440p/SpyBase_01.webp": {
+      "artworkId": "cbe65117-6697-8d9f-8f10-0eedc6f80690",
+      "sourceBlob": "d86a1cfc3250f40c71da33d41e8c0ec961be3ccb",
+      "sourceRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 427106,
+      "sha256": "50f5e91ec7cd6ed661660f3ce81a4b64b24e24476899214d2b77da0058474b40",
+      "recipe": {
+        "quality": 88,
+        "method": 6,
+        "resize": "Lanczos",
+        "encoder": "Magick.NET WebP",
+        "icc": "sRGB"
+      },
+      "tuning": {
+        "reason": "Owner mandated 450000-byte per-image cap; routine base quality tuning permitted",
+        "previousBytes": 551022,
+        "attempts": {
+          "87": 396028,
+          "88": 427106,
+          "89": 454292,
+          "92": 550046
+        }
+      }
+    },
+    "4k/cbe65117-6697-8d9f-8f10-0eedc6f80690.avif": {
+      "artworkId": "cbe65117-6697-8d9f-8f10-0eedc6f80690",
+      "sourceBlob": "d86a1cfc3250f40c71da33d41e8c0ec961be3ccb",
+      "sourceRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 3840,
+      "height": 2160,
+      "bytes": 1522836,
+      "sha256": "6b58fc102948b126c5c95694b8972ce5685ca81c06583ef3f4aad2eac430549f",
+      "recipe": {
+        "encoderVersion": "1.4.2",
+        "speed": 0,
+        "baseQuality": 89,
+        "gainMapQuality": 60,
+        "baseDepth": 10,
+        "baseChroma": "444",
+        "baseRange": "Full",
+        "baseCicp": [
+          1,
+          13,
+          1
+        ],
+        "gainMapDepth": 10,
+        "gainMapChroma": "444",
+        "gainMapDownscaling": 2,
+        "derivedHdrHighlightNits": 1000,
+        "sourceGrade": "approved SDR JPG",
+        "resize": "native"
+      },
+      "qualityApproval": "Owner approved Spy Base Q89/Q60 and the SDR-derived HDR grade for publication on 2026-12-26.",
+      "warnings": [
+        "The HDR gain map was derived from the SDR image."
+      ]
+    },
+    "1440p/SpyBase_01_Wireframe.avif": {
+      "artworkId": "5c38cd7c-b2c3-8bd1-9b9b-0c244b3465c1",
+      "sourceBlob": "36bb82ec987ad315876387c6213e5f4a9e07ba54",
+      "sourceRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 438234,
+      "sha256": "de6521007ed5859b20548b41806859b8765f2def1ce5cca7d9d8b374fd1c0492",
+      "recipe": {
+        "encoderVersion": "1.4.2",
+        "speed": 0,
+        "baseQuality": 63,
+        "gainMapQuality": 60,
+        "baseDepth": 10,
+        "baseChroma": "444",
+        "baseRange": "Full",
+        "baseCicp": [
+          1,
+          13,
+          1
+        ],
+        "gainMapDepth": 10,
+        "gainMapChroma": "444",
+        "gainMapDownscaling": 2,
+        "derivedHdrHighlightNits": 1000,
+        "sourceGrade": "approved SDR JPG",
+        "resize": "Lanczos"
+      },
+      "tuning": {
+        "reason": "Owner mandated 450000-byte per-image cap; routine base quality tuning permitted",
+        "previousBytes": 1117561,
+        "attempts": {
+          "63": 438234,
+          "64": 456957,
+          "66": 476614,
+          "72": 591194,
+          "89": 1117561
+        }
+      }
+    },
+    "1440p/SpyBase_01_Wireframe.webp": {
+      "artworkId": "5c38cd7c-b2c3-8bd1-9b9b-0c244b3465c1",
+      "sourceBlob": "36bb82ec987ad315876387c6213e5f4a9e07ba54",
+      "sourceRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 449772,
+      "sha256": "66024110e3b9aac62e1fa258f03bbcdb15997fa43063f73aa3511de1ec7e2ae7",
+      "recipe": {
+        "quality": 71,
+        "method": 6,
+        "resize": "Lanczos",
+        "encoder": "Magick.NET WebP",
+        "icc": "sRGB"
+      },
+      "tuning": {
+        "reason": "Owner mandated 450000-byte per-image cap; routine base quality tuning permitted",
+        "previousBytes": 1064614,
+        "attempts": {
+          "71": 449772,
+          "72": 462900,
+          "92": 1066696
+        }
+      }
+    },
+    "4k/5c38cd7c-b2c3-8bd1-9b9b-0c244b3465c1.avif": {
+      "artworkId": "5c38cd7c-b2c3-8bd1-9b9b-0c244b3465c1",
+      "sourceBlob": "36bb82ec987ad315876387c6213e5f4a9e07ba54",
+      "sourceRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 3840,
+      "height": 2160,
+      "bytes": 2431958,
+      "sha256": "3d28f29bf886c66f57dbcd672526f0059ac4c8557356313b9a8d791e81289de3",
+      "recipe": {
+        "encoderVersion": "1.4.2",
+        "speed": 0,
+        "baseQuality": 89,
+        "gainMapQuality": 60,
+        "baseDepth": 10,
+        "baseChroma": "444",
+        "baseRange": "Full",
+        "baseCicp": [
+          1,
+          13,
+          1
+        ],
+        "gainMapDepth": 10,
+        "gainMapChroma": "444",
+        "gainMapDownscaling": 2,
+        "derivedHdrHighlightNits": 1000,
+        "sourceGrade": "approved SDR JPG",
+        "resize": "native"
+      },
+      "qualityApproval": "Owner approved Spy Base Q89/Q60 and the SDR-derived HDR grade for publication on 2026-12-26.",
+      "warnings": [
+        "The HDR gain map was derived from the SDR image."
+      ]
+    },
+    "1440p/SpyBase_03.avif": {
+      "artworkId": "28eb2353-df43-8880-8107-693dc37b6346",
+      "sourceBlob": "84a57530f993ba8580536ddad964bb9032dbcfcc",
+      "sourceRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 414737,
+      "sha256": "b15db4618a7b1de7dd09ea2713530e47b278cc490bb36387d8bc904a198f6ad8",
+      "recipe": {
+        "encoderVersion": "1.4.2",
+        "speed": 0,
+        "baseQuality": 85,
+        "gainMapQuality": 60,
+        "baseDepth": 10,
+        "baseChroma": "444",
+        "baseRange": "Full",
+        "baseCicp": [
+          1,
+          13,
+          1
+        ],
+        "gainMapDepth": 10,
+        "gainMapChroma": "444",
+        "gainMapDownscaling": 2,
+        "derivedHdrHighlightNits": 1000,
+        "sourceGrade": "approved SDR JPG",
+        "resize": "Lanczos"
+      },
+      "tuning": {
+        "reason": "Owner mandated 450000-byte per-image cap; routine base quality tuning permitted",
+        "previousBytes": 570889,
+        "attempts": {
+          "84": 414737,
+          "85": 414737,
+          "86": 451253,
+          "89": 570889
+        }
+      }
+    },
+    "1440p/SpyBase_03.webp": {
+      "artworkId": "28eb2353-df43-8880-8107-693dc37b6346",
+      "sourceBlob": "84a57530f993ba8580536ddad964bb9032dbcfcc",
+      "sourceRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 415672,
+      "sha256": "75d87b8db0c1e77022475866491e18dbbe07c3363c77f789549ae0cacb9ab59d",
+      "recipe": {
+        "quality": 92,
+        "method": 6,
+        "resize": "Lanczos",
+        "icc": "sRGB",
+        "encoder": "Pillow WebP"
+      },
+      "reuse": {
+        "publishedBlob": "514fa3def9c0a94c12da9f0b56101e09c0754565",
+        "publisherRecipeSha256": "079937c4f37880af7c0ac7cb91130d4986b96258b18d145515e5e0241a23aa56",
+        "source": "Verified prior publisher record, unchanged bytes"
+      }
+    },
+    "4k/28eb2353-df43-8880-8107-693dc37b6346.avif": {
+      "artworkId": "28eb2353-df43-8880-8107-693dc37b6346",
+      "sourceBlob": "84a57530f993ba8580536ddad964bb9032dbcfcc",
+      "sourceRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 3840,
+      "height": 2160,
+      "bytes": 1192581,
+      "sha256": "5ae2ef153ef27320044ac598a3b2c7f08077404733af019de88fb9ff924caf7d",
+      "recipe": {
+        "encoderVersion": "1.4.2",
+        "speed": 0,
+        "baseQuality": 89,
+        "gainMapQuality": 60,
+        "baseDepth": 10,
+        "baseChroma": "444",
+        "baseRange": "Full",
+        "baseCicp": [
+          1,
+          13,
+          1
+        ],
+        "gainMapDepth": 10,
+        "gainMapChroma": "444",
+        "gainMapDownscaling": 2,
+        "derivedHdrHighlightNits": 1000,
+        "sourceGrade": "approved SDR JPG",
+        "resize": "native"
+      },
+      "qualityApproval": "Owner approved Spy Base Q89/Q60 and the SDR-derived HDR grade for publication on 2026-12-26.",
+      "warnings": [
+        "The HDR gain map was derived from the SDR image."
+      ]
+    },
+    "1440p/SpyBase_03_Wireframe.avif": {
+      "artworkId": "98cb71ed-755c-8f65-9014-008762eee0c9",
+      "sourceBlob": "23564e65a44b9a54fa1a7a0765ec248b2119b884",
+      "sourceRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 440820,
+      "sha256": "bdf7e79348326426ae8cbd81fd01ca61feb77efafd7ea2537eb859ee6bcc49c7",
+      "recipe": {
+        "encoderVersion": "1.4.2",
+        "speed": 0,
+        "baseQuality": 69,
+        "gainMapQuality": 60,
+        "baseDepth": 10,
+        "baseChroma": "444",
+        "baseRange": "Full",
+        "baseCicp": [
+          1,
+          13,
+          1
+        ],
+        "gainMapDepth": 10,
+        "gainMapChroma": "444",
+        "gainMapDownscaling": 2,
+        "derivedHdrHighlightNits": 1000,
+        "sourceGrade": "approved SDR JPG",
+        "resize": "Lanczos"
+      },
+      "tuning": {
+        "reason": "Owner mandated 450000-byte per-image cap; routine base quality tuning permitted",
+        "previousBytes": 928274,
+        "attempts": {
+          "69": 440820,
+          "70": 453861,
+          "72": 483893,
+          "75": 521103,
+          "89": 928274
+        }
+      }
+    },
+    "1440p/SpyBase_03_Wireframe.webp": {
+      "artworkId": "98cb71ed-755c-8f65-9014-008762eee0c9",
+      "sourceBlob": "23564e65a44b9a54fa1a7a0765ec248b2119b884",
+      "sourceRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 439536,
+      "sha256": "e088e8f7fc00e5f0af63024c8af68312539d7fe608f91603a9df82e7a3c3fcc7",
+      "recipe": {
+        "quality": 78,
+        "method": 6,
+        "resize": "Lanczos",
+        "encoder": "Magick.NET WebP",
+        "icc": "sRGB"
+      },
+      "tuning": {
+        "reason": "Owner mandated 450000-byte per-image cap; routine base quality tuning permitted",
+        "previousBytes": 857508,
+        "attempts": {
+          "77": 427344,
+          "78": 439536,
+          "79": 458192,
+          "92": 857096
+        }
+      }
+    },
+    "4k/98cb71ed-755c-8f65-9014-008762eee0c9.avif": {
+      "artworkId": "98cb71ed-755c-8f65-9014-008762eee0c9",
+      "sourceBlob": "23564e65a44b9a54fa1a7a0765ec248b2119b884",
+      "sourceRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 3840,
+      "height": 2160,
+      "bytes": 1949557,
+      "sha256": "f4ae64ff82a4989365e499f1951f2ac6353c3f37168287732c345ec99fa52805",
+      "recipe": {
+        "encoderVersion": "1.4.2",
+        "speed": 0,
+        "baseQuality": 89,
+        "gainMapQuality": 60,
+        "baseDepth": 10,
+        "baseChroma": "444",
+        "baseRange": "Full",
+        "baseCicp": [
+          1,
+          13,
+          1
+        ],
+        "gainMapDepth": 10,
+        "gainMapChroma": "444",
+        "gainMapDownscaling": 2,
+        "derivedHdrHighlightNits": 1000,
+        "sourceGrade": "approved SDR JPG",
+        "resize": "native"
+      },
+      "qualityApproval": "Owner approved Spy Base Q89/Q60 and the SDR-derived HDR grade for publication on 2026-12-26.",
+      "warnings": [
+        "The HDR gain map was derived from the SDR image."
+      ]
+    },
+    "1440p/SpyBase_04.avif": {
+      "artworkId": "b533f151-6ab5-8134-93a7-252f5b1be43d",
+      "sourceBlob": "bd1f39b996fb9da1a14affe95d97de4d4f460678",
+      "sourceRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 447997,
+      "sha256": "120e395856f36821dad9dc71e7e70205c6bccbed1c4d1ee9a6bcefc7166eb9f4",
+      "recipe": {
+        "encoderVersion": "1.4.2",
+        "speed": 0,
+        "baseQuality": 83,
+        "gainMapQuality": 60,
+        "baseDepth": 10,
+        "baseChroma": "444",
+        "baseRange": "Full",
+        "baseCicp": [
+          1,
+          13,
+          1
+        ],
+        "gainMapDepth": 10,
+        "gainMapChroma": "444",
+        "gainMapDownscaling": 2,
+        "derivedHdrHighlightNits": 1000,
+        "sourceGrade": "approved SDR JPG",
+        "resize": "Lanczos"
+      },
+      "tuning": {
+        "reason": "Owner mandated 450000-byte per-image cap; routine base quality tuning permitted",
+        "previousBytes": 666091,
+        "attempts": {
+          "81": 390316,
+          "83": 447997,
+          "89": 666091
+        }
+      }
+    },
+    "1440p/SpyBase_04.webp": {
+      "artworkId": "b533f151-6ab5-8134-93a7-252f5b1be43d",
+      "sourceBlob": "bd1f39b996fb9da1a14affe95d97de4d4f460678",
+      "sourceRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 439294,
+      "sha256": "96f1300611e43d071da1194672c35c3f34798390f5314ddd464afc7325f9a4fa",
+      "recipe": {
+        "quality": 90,
+        "method": 6,
+        "resize": "Lanczos",
+        "encoder": "Magick.NET WebP",
+        "icc": "sRGB"
+      },
+      "tuning": {
+        "reason": "Owner mandated 450000-byte per-image cap; routine base quality tuning permitted",
+        "previousBytes": 491476,
+        "attempts": {
+          "89": 403042,
+          "90": 439294,
+          "91": 453728,
+          "92": 490672
+        }
+      }
+    },
+    "4k/b533f151-6ab5-8134-93a7-252f5b1be43d.avif": {
+      "artworkId": "b533f151-6ab5-8134-93a7-252f5b1be43d",
+      "sourceBlob": "bd1f39b996fb9da1a14affe95d97de4d4f460678",
+      "sourceRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 3840,
+      "height": 2160,
+      "bytes": 1441917,
+      "sha256": "9715a08cad3912424d2c313fe43251dbd130a2f2ca981933bfb39e5560a74afc",
+      "recipe": {
+        "encoderVersion": "1.4.2",
+        "speed": 0,
+        "baseQuality": 89,
+        "gainMapQuality": 60,
+        "baseDepth": 10,
+        "baseChroma": "444",
+        "baseRange": "Full",
+        "baseCicp": [
+          1,
+          13,
+          1
+        ],
+        "gainMapDepth": 10,
+        "gainMapChroma": "444",
+        "gainMapDownscaling": 2,
+        "derivedHdrHighlightNits": 1000,
+        "sourceGrade": "approved SDR JPG",
+        "resize": "native"
+      },
+      "qualityApproval": "Owner approved Spy Base Q89/Q60 and the SDR-derived HDR grade for publication on 2026-12-26.",
+      "warnings": [
+        "The HDR gain map was derived from the SDR image."
+      ]
+    },
+    "1440p/SpyBase_04_Wireframe.avif": {
+      "artworkId": "6f43eefc-3c46-8dfb-a0f4-75a2ab98202b",
+      "sourceBlob": "5c2dfe0fd22e9fe8fe68de8353cb6965d54e6eb9",
+      "sourceRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 430766,
+      "sha256": "7fc28a93016a95a8e49713b17273f0680ee4b10b9c50ccdcede9987a2349996c",
+      "recipe": {
+        "encoderVersion": "1.4.2",
+        "speed": 0,
+        "baseQuality": 66,
+        "gainMapQuality": 60,
+        "baseDepth": 10,
+        "baseChroma": "444",
+        "baseRange": "Full",
+        "baseCicp": [
+          1,
+          13,
+          1
+        ],
+        "gainMapDepth": 10,
+        "gainMapChroma": "444",
+        "gainMapDownscaling": 2,
+        "derivedHdrHighlightNits": 1000,
+        "sourceGrade": "approved SDR JPG",
+        "resize": "Lanczos"
+      },
+      "tuning": {
+        "reason": "Owner mandated 450000-byte per-image cap; routine base quality tuning permitted",
+        "previousBytes": 1051937,
+        "attempts": {
+          "66": 430766,
+          "67": 466354,
+          "69": 487809,
+          "73": 538949,
+          "89": 1051937
+        }
+      }
+    },
+    "1440p/SpyBase_04_Wireframe.webp": {
+      "artworkId": "6f43eefc-3c46-8dfb-a0f4-75a2ab98202b",
+      "sourceBlob": "5c2dfe0fd22e9fe8fe68de8353cb6965d54e6eb9",
+      "sourceRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 435558,
+      "sha256": "8b1106f74b67960eecd806b1c3ddfdcb5ce801b1ba6c3b95f759bdac4277f700",
+      "recipe": {
+        "quality": 76,
+        "method": 6,
+        "resize": "Lanczos",
+        "encoder": "Magick.NET WebP",
+        "icc": "sRGB"
+      },
+      "tuning": {
+        "reason": "Owner mandated 450000-byte per-image cap; routine base quality tuning permitted",
+        "previousBytes": 927394,
+        "attempts": {
+          "75": 418924,
+          "76": 435558,
+          "77": 452894,
+          "92": 925904
+        }
+      }
+    },
+    "4k/6f43eefc-3c46-8dfb-a0f4-75a2ab98202b.avif": {
+      "artworkId": "6f43eefc-3c46-8dfb-a0f4-75a2ab98202b",
+      "sourceBlob": "5c2dfe0fd22e9fe8fe68de8353cb6965d54e6eb9",
+      "sourceRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 3840,
+      "height": 2160,
+      "bytes": 2221493,
+      "sha256": "a210ee342c5b4b70b33981fb990c40939fd6f7e5316504ab20da0573b5887d44",
+      "recipe": {
+        "encoderVersion": "1.4.2",
+        "speed": 0,
+        "baseQuality": 89,
+        "gainMapQuality": 60,
+        "baseDepth": 10,
+        "baseChroma": "444",
+        "baseRange": "Full",
+        "baseCicp": [
+          1,
+          13,
+          1
+        ],
+        "gainMapDepth": 10,
+        "gainMapChroma": "444",
+        "gainMapDownscaling": 2,
+        "derivedHdrHighlightNits": 1000,
+        "sourceGrade": "approved SDR JPG",
+        "resize": "native"
+      },
+      "qualityApproval": "Owner approved Spy Base Q89/Q60 and the SDR-derived HDR grade for publication on 2026-12-26.",
+      "warnings": [
+        "The HDR gain map was derived from the SDR image."
+      ]
+    },
+    "1440p/SpyBase_08.avif": {
+      "artworkId": "6c0fcb82-74cb-84c2-89bd-97fca93c863f",
+      "sourceBlob": "5256e05fe8db8bb43523fa79702906f341a08b21",
+      "sourceRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 440450,
+      "sha256": "bc715cb878f010400d3438e5c5300edbc3e9a7270de57e54d5ee641f3ff03be1",
+      "recipe": {
+        "encoderVersion": "1.4.2",
+        "speed": 0,
+        "baseQuality": 79,
+        "gainMapQuality": 60,
+        "baseDepth": 10,
+        "baseChroma": "444",
+        "baseRange": "Full",
+        "baseCicp": [
+          1,
+          13,
+          1
+        ],
+        "gainMapDepth": 10,
+        "gainMapChroma": "444",
+        "gainMapDownscaling": 2,
+        "derivedHdrHighlightNits": 1000,
+        "sourceGrade": "approved SDR JPG",
+        "resize": "Lanczos"
+      },
+      "tuning": {
+        "reason": "Owner mandated 450000-byte per-image cap; routine base quality tuning permitted",
+        "previousBytes": 744274,
+        "attempts": {
+          "79": 440450,
+          "89": 744274
+        }
+      }
+    },
+    "1440p/SpyBase_08.webp": {
+      "artworkId": "6c0fcb82-74cb-84c2-89bd-97fca93c863f",
+      "sourceBlob": "5256e05fe8db8bb43523fa79702906f341a08b21",
+      "sourceRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 447842,
+      "sha256": "cecca5264ec432ea296e70625df9e9ebef62439a7496f8d517c6732c69f22c19",
+      "recipe": {
+        "quality": 88,
+        "method": 6,
+        "resize": "Lanczos",
+        "encoder": "Magick.NET WebP",
+        "icc": "sRGB"
+      },
+      "tuning": {
+        "reason": "Owner mandated 450000-byte per-image cap; routine base quality tuning permitted",
+        "previousBytes": 623948,
+        "attempts": {
+          "84": 363520,
+          "88": 447842,
+          "89": 472130,
+          "92": 623528
+        }
+      }
+    },
+    "4k/6c0fcb82-74cb-84c2-89bd-97fca93c863f.avif": {
+      "artworkId": "6c0fcb82-74cb-84c2-89bd-97fca93c863f",
+      "sourceBlob": "5256e05fe8db8bb43523fa79702906f341a08b21",
+      "sourceRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 3840,
+      "height": 2160,
+      "bytes": 1595917,
+      "sha256": "7fb30c486220908403e8b67f7ebd432a3b6bd885cc3dff3e69f65cf7582475cf",
+      "recipe": {
+        "encoderVersion": "1.4.2",
+        "speed": 0,
+        "baseQuality": 89,
+        "gainMapQuality": 60,
+        "baseDepth": 10,
+        "baseChroma": "444",
+        "baseRange": "Full",
+        "baseCicp": [
+          1,
+          13,
+          1
+        ],
+        "gainMapDepth": 10,
+        "gainMapChroma": "444",
+        "gainMapDownscaling": 2,
+        "derivedHdrHighlightNits": 1000,
+        "sourceGrade": "approved SDR JPG",
+        "resize": "native"
+      },
+      "qualityApproval": "Owner approved Spy Base Q89/Q60 and the SDR-derived HDR grade for publication on 2026-12-26.",
+      "warnings": [
+        "The HDR gain map was derived from the SDR image."
+      ]
+    },
+    "1440p/SpyBase_08_Wireframe.avif": {
+      "artworkId": "f4750e11-2125-8664-9569-e67035e60fe0",
+      "sourceBlob": "8b3c4d0c93fd83accdb349d29b200464ffdb7f6f",
+      "sourceRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 448302,
+      "sha256": "d4a4c37e56e4d3a6a7e741e67894f49b3a083960595e727b83a6d9971778aa2b",
+      "recipe": {
+        "encoderVersion": "1.4.2",
+        "speed": 0,
+        "baseQuality": 63,
+        "gainMapQuality": 60,
+        "baseDepth": 10,
+        "baseChroma": "444",
+        "baseRange": "Full",
+        "baseCicp": [
+          1,
+          13,
+          1
+        ],
+        "gainMapDepth": 10,
+        "gainMapChroma": "444",
+        "gainMapDownscaling": 2,
+        "derivedHdrHighlightNits": 1000,
+        "sourceGrade": "approved SDR JPG",
+        "resize": "Lanczos"
+      },
+      "tuning": {
+        "reason": "Owner mandated 450000-byte per-image cap; routine base quality tuning permitted",
+        "previousBytes": 1140901,
+        "attempts": {
+          "63": 448302,
+          "64": 467501,
+          "65": 467501,
+          "71": 584505,
+          "89": 1140901
+        }
+      }
+    },
+    "1440p/SpyBase_08_Wireframe.webp": {
+      "artworkId": "f4750e11-2125-8664-9569-e67035e60fe0",
+      "sourceBlob": "8b3c4d0c93fd83accdb349d29b200464ffdb7f6f",
+      "sourceRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 446128,
+      "sha256": "0daf576e00a6a13fbfacbf4fdc065d5664e8e88a2659971efe823fe85f20d458",
+      "recipe": {
+        "quality": 71,
+        "method": 6,
+        "resize": "Lanczos",
+        "encoder": "Magick.NET WebP",
+        "icc": "sRGB"
+      },
+      "tuning": {
+        "reason": "Owner mandated 450000-byte per-image cap; routine base quality tuning permitted",
+        "previousBytes": 1019768,
+        "attempts": {
+          "71": 446128,
+          "72": 451146,
+          "73": 456036,
+          "92": 1019984
+        }
+      }
+    },
+    "4k/f4750e11-2125-8664-9569-e67035e60fe0.avif": {
+      "artworkId": "f4750e11-2125-8664-9569-e67035e60fe0",
+      "sourceBlob": "8b3c4d0c93fd83accdb349d29b200464ffdb7f6f",
+      "sourceRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 3840,
+      "height": 2160,
+      "bytes": 2413094,
+      "sha256": "9113d0b65e7afc6515cdaab4d50ebe71ba8824dc17177e6492c6b4eeff16ba2f",
+      "recipe": {
+        "encoderVersion": "1.4.2",
+        "speed": 0,
+        "baseQuality": 89,
+        "gainMapQuality": 60,
+        "baseDepth": 10,
+        "baseChroma": "444",
+        "baseRange": "Full",
+        "baseCicp": [
+          1,
+          13,
+          1
+        ],
+        "gainMapDepth": 10,
+        "gainMapChroma": "444",
+        "gainMapDownscaling": 2,
+        "derivedHdrHighlightNits": 1000,
+        "sourceGrade": "approved SDR JPG",
+        "resize": "native"
+      },
+      "qualityApproval": "Owner approved Spy Base Q89/Q60 and the SDR-derived HDR grade for publication on 2026-12-26.",
+      "warnings": [
+        "The HDR gain map was derived from the SDR image."
+      ]
+    },
+    "1440p/SpyBase_WindTunnels_Colliders_01.avif": {
+      "artworkId": "37cc4942-7244-87cc-a63f-1cba2bb83281",
+      "sourceBlob": "2b36c7d0f64f9f34768f379481045d5543331430",
+      "sourceRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 427263,
+      "sha256": "c444a492d886649baee920068b0b892561abd3a633ae8fc0b0beb7845747ab3c",
+      "recipe": {
+        "encoderVersion": "1.4.2",
+        "speed": 0,
+        "baseQuality": 79,
+        "gainMapQuality": 60,
+        "baseDepth": 10,
+        "baseChroma": "444",
+        "baseRange": "Full",
+        "baseCicp": [
+          1,
+          13,
+          1
+        ],
+        "gainMapDepth": 10,
+        "gainMapChroma": "444",
+        "gainMapDownscaling": 2,
+        "derivedHdrHighlightNits": 1000,
+        "sourceGrade": "approved SDR JPG",
+        "resize": "Lanczos"
+      },
+      "tuning": {
+        "reason": "Owner mandated 450000-byte per-image cap; routine base quality tuning permitted",
+        "previousBytes": 748566,
+        "attempts": {
+          "79": 427263,
+          "89": 748566
+        }
+      }
+    },
+    "1440p/SpyBase_WindTunnels_Colliders_01.webp": {
+      "artworkId": "37cc4942-7244-87cc-a63f-1cba2bb83281",
+      "sourceBlob": "2b36c7d0f64f9f34768f379481045d5543331430",
+      "sourceRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 441284,
+      "sha256": "5264b2ab82d26b8912f02de12f4bbfa19cc7e3404a1288fc1a1e3aed6c68055e",
+      "recipe": {
+        "quality": 88,
+        "method": 6,
+        "resize": "Lanczos",
+        "encoder": "Magick.NET WebP",
+        "icc": "sRGB"
+      },
+      "tuning": {
+        "reason": "Owner mandated 450000-byte per-image cap; routine base quality tuning permitted",
+        "previousBytes": 585558,
+        "attempts": {
+          "85": 372418,
+          "88": 441284,
+          "89": 462452,
+          "92": 585192
+        }
+      }
+    },
+    "4k/37cc4942-7244-87cc-a63f-1cba2bb83281.avif": {
+      "artworkId": "37cc4942-7244-87cc-a63f-1cba2bb83281",
+      "sourceBlob": "2b36c7d0f64f9f34768f379481045d5543331430",
+      "sourceRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 3840,
+      "height": 2160,
+      "bytes": 1569592,
+      "sha256": "531a02eda3909067e8615d0aeaaf62c12af08abc5f6562fd773ba653d6475960",
+      "recipe": {
+        "encoderVersion": "1.4.2",
+        "speed": 0,
+        "baseQuality": 89,
+        "gainMapQuality": 60,
+        "baseDepth": 10,
+        "baseChroma": "444",
+        "baseRange": "Full",
+        "baseCicp": [
+          1,
+          13,
+          1
+        ],
+        "gainMapDepth": 10,
+        "gainMapChroma": "444",
+        "gainMapDownscaling": 2,
+        "derivedHdrHighlightNits": 1000,
+        "sourceGrade": "approved SDR JPG",
+        "resize": "native"
+      },
+      "qualityApproval": "Owner approved Spy Base Q89/Q60 and the SDR-derived HDR grade for publication on 2026-12-26.",
+      "warnings": [
+        "The HDR gain map was derived from the SDR image."
+      ]
+    },
+    "1440p/SpyBase_32a.avif": {
+      "artworkId": "9faab2de-7e17-8368-8eca-67e010617b8f",
+      "sourceBlob": "0a89fcd8980f338b31a4aa2f87fdcd109130d7b8",
+      "sourceRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 438258,
+      "sha256": "f0b48d81b4151153cc7e3837697d0700432efd64f5f15d59a229c088a3cd6c89",
+      "recipe": {
+        "encoderVersion": "1.4.2",
+        "speed": 0,
+        "baseQuality": 84,
+        "gainMapQuality": 60,
+        "baseDepth": 10,
+        "baseChroma": "444",
+        "baseRange": "Full",
+        "baseCicp": [
+          1,
+          13,
+          1
+        ],
+        "gainMapDepth": 10,
+        "gainMapChroma": "444",
+        "gainMapDownscaling": 2,
+        "derivedHdrHighlightNits": 1000,
+        "sourceGrade": "approved SDR JPG",
+        "resize": "Lanczos"
+      },
+      "tuning": {
+        "reason": "Owner mandated 450000-byte per-image cap; routine base quality tuning permitted",
+        "previousBytes": 594464,
+        "attempts": {
+          "83": 409115,
+          "84": 438258,
+          "89": 594464
+        }
+      }
+    },
+    "1440p/SpyBase_32a.webp": {
+      "artworkId": "9faab2de-7e17-8368-8eca-67e010617b8f",
+      "sourceBlob": "0a89fcd8980f338b31a4aa2f87fdcd109130d7b8",
+      "sourceRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 438784,
+      "sha256": "e33fd0b35d221897b1563390344e51dddd8566fc0481b37e9e8decc7dda0e650",
+      "recipe": {
+        "quality": 91,
+        "method": 6,
+        "resize": "Lanczos",
+        "encoder": "Magick.NET WebP",
+        "icc": "sRGB"
+      },
+      "tuning": {
+        "reason": "Owner mandated 450000-byte per-image cap; routine base quality tuning permitted",
+        "previousBytes": 465774,
+        "attempts": {
+          "90": 402592,
+          "91": 438784,
+          "92": 466058
+        }
+      }
+    },
+    "4k/9faab2de-7e17-8368-8eca-67e010617b8f.avif": {
+      "artworkId": "9faab2de-7e17-8368-8eca-67e010617b8f",
+      "sourceBlob": "0a89fcd8980f338b31a4aa2f87fdcd109130d7b8",
+      "sourceRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 3840,
+      "height": 2160,
+      "bytes": 1274448,
+      "sha256": "48ec7d187ab044bcf5c996d54f7eaba31699fe4d2d5f91e3766a2d70e48b0ecc",
+      "recipe": {
+        "encoderVersion": "1.4.2",
+        "speed": 0,
+        "baseQuality": 89,
+        "gainMapQuality": 60,
+        "baseDepth": 10,
+        "baseChroma": "444",
+        "baseRange": "Full",
+        "baseCicp": [
+          1,
+          13,
+          1
+        ],
+        "gainMapDepth": 10,
+        "gainMapChroma": "444",
+        "gainMapDownscaling": 2,
+        "derivedHdrHighlightNits": 1000,
+        "sourceGrade": "approved SDR JPG",
+        "resize": "native"
+      },
+      "qualityApproval": "Owner approved Spy Base Q89/Q60 and the SDR-derived HDR grade for publication on 2026-12-26.",
+      "warnings": [
+        "The HDR gain map was derived from the SDR image."
+      ]
+    },
+    "1440p/SpyBase_35aa.avif": {
+      "artworkId": "9abf8e86-ae20-8484-9d6e-758b4abe23e7",
+      "sourceBlob": "54d30c11d8f24c627169a6154339553fbb6542bb",
+      "sourceRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 432819,
+      "sha256": "afa30c7d3d81a9d23818d78377fc1ddd6eab3944c8d6c8b906e4f9fb04c0b864",
+      "recipe": {
+        "encoderVersion": "1.4.2",
+        "speed": 0,
+        "baseQuality": 79,
+        "gainMapQuality": 60,
+        "baseDepth": 10,
+        "baseChroma": "444",
+        "baseRange": "Full",
+        "baseCicp": [
+          1,
+          13,
+          1
+        ],
+        "gainMapDepth": 10,
+        "gainMapChroma": "444",
+        "gainMapDownscaling": 2,
+        "derivedHdrHighlightNits": 1000,
+        "sourceGrade": "approved SDR JPG",
+        "resize": "Lanczos"
+      },
+      "tuning": {
+        "reason": "Owner mandated 450000-byte per-image cap; routine base quality tuning permitted",
+        "previousBytes": 742267,
+        "attempts": {
+          "79": 432819,
+          "89": 742267
+        }
+      }
+    },
+    "1440p/SpyBase_35aa.webp": {
+      "artworkId": "9abf8e86-ae20-8484-9d6e-758b4abe23e7",
+      "sourceBlob": "54d30c11d8f24c627169a6154339553fbb6542bb",
+      "sourceRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 431994,
+      "sha256": "f8a6f6278bce6ee5b871e28c6ea1da7999bc1ce216f3efbe61dc3e589ad19e57",
+      "recipe": {
+        "quality": 88,
+        "method": 6,
+        "resize": "Lanczos",
+        "encoder": "Magick.NET WebP",
+        "icc": "sRGB"
+      },
+      "tuning": {
+        "reason": "Owner mandated 450000-byte per-image cap; routine base quality tuning permitted",
+        "previousBytes": 584978,
+        "attempts": {
+          "85": 359896,
+          "88": 431994,
+          "89": 462306,
+          "92": 584742
+        }
+      }
+    },
+    "4k/9abf8e86-ae20-8484-9d6e-758b4abe23e7.avif": {
+      "artworkId": "9abf8e86-ae20-8484-9d6e-758b4abe23e7",
+      "sourceBlob": "54d30c11d8f24c627169a6154339553fbb6542bb",
+      "sourceRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 3840,
+      "height": 2160,
+      "bytes": 1594165,
+      "sha256": "f8b7037beb9455fc666ea41b13f4e2c91f2219bbb13a57c9531711207ff61295",
+      "recipe": {
+        "encoderVersion": "1.4.2",
+        "speed": 0,
+        "baseQuality": 89,
+        "gainMapQuality": 60,
+        "baseDepth": 10,
+        "baseChroma": "444",
+        "baseRange": "Full",
+        "baseCicp": [
+          1,
+          13,
+          1
+        ],
+        "gainMapDepth": 10,
+        "gainMapChroma": "444",
+        "gainMapDownscaling": 2,
+        "derivedHdrHighlightNits": 1000,
+        "sourceGrade": "approved SDR JPG",
+        "resize": "native"
+      },
+      "qualityApproval": "Owner approved Spy Base Q89/Q60 and the SDR-derived HDR grade for publication on 2026-12-26.",
+      "warnings": [
+        "The HDR gain map was derived from the SDR image."
+      ]
+    },
+    "1440p/SpyBase_34a.avif": {
+      "artworkId": "66a9570a-cec9-80e5-add1-2202109f0c32",
+      "sourceBlob": "cb8c421281549fbe929d33610b900c9965ba70ca",
+      "sourceRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 428798,
+      "sha256": "da8eae65bf64fbd818f74766705b88f3d5a9f96ee014d0a4e8a8a2437cdadb80",
+      "recipe": {
+        "encoderVersion": "1.4.2",
+        "speed": 0,
+        "baseQuality": 80,
+        "gainMapQuality": 60,
+        "baseDepth": 10,
+        "baseChroma": "444",
+        "baseRange": "Full",
+        "baseCicp": [
+          1,
+          13,
+          1
+        ],
+        "gainMapDepth": 10,
+        "gainMapChroma": "444",
+        "gainMapDownscaling": 2,
+        "derivedHdrHighlightNits": 1000,
+        "sourceGrade": "approved SDR JPG",
+        "resize": "Lanczos"
+      },
+      "tuning": {
+        "reason": "Owner mandated 450000-byte per-image cap; routine base quality tuning permitted",
+        "previousBytes": 706476,
+        "attempts": {
+          "80": 428798,
+          "89": 706476
+        }
+      }
+    },
+    "1440p/SpyBase_34a.webp": {
+      "artworkId": "66a9570a-cec9-80e5-add1-2202109f0c32",
+      "sourceBlob": "cb8c421281549fbe929d33610b900c9965ba70ca",
+      "sourceRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 426504,
+      "sha256": "2d841ec0fbff26881d1107220b57d82eba2422626c00e8db21067b7cb5340802",
+      "recipe": {
+        "quality": 87,
+        "method": 6,
+        "resize": "Lanczos",
+        "encoder": "Magick.NET WebP",
+        "icc": "sRGB"
+      },
+      "tuning": {
+        "reason": "Owner mandated 450000-byte per-image cap; routine base quality tuning permitted",
+        "previousBytes": 593476,
+        "attempts": {
+          "85": 377768,
+          "87": 426504,
+          "88": 459338,
+          "92": 593018
+        }
+      }
+    },
+    "4k/66a9570a-cec9-80e5-add1-2202109f0c32.avif": {
+      "artworkId": "66a9570a-cec9-80e5-add1-2202109f0c32",
+      "sourceBlob": "cb8c421281549fbe929d33610b900c9965ba70ca",
+      "sourceRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 3840,
+      "height": 2160,
+      "bytes": 1650295,
+      "sha256": "908f7ace8a52914ab83154ae30ea7906fb79730d017ce100acfcd8b5aebcac8c",
+      "recipe": {
+        "encoderVersion": "1.4.2",
+        "speed": 0,
+        "baseQuality": 89,
+        "gainMapQuality": 60,
+        "baseDepth": 10,
+        "baseChroma": "444",
+        "baseRange": "Full",
+        "baseCicp": [
+          1,
+          13,
+          1
+        ],
+        "gainMapDepth": 10,
+        "gainMapChroma": "444",
+        "gainMapDownscaling": 2,
+        "derivedHdrHighlightNits": 1000,
+        "sourceGrade": "approved SDR JPG",
+        "resize": "native"
+      },
+      "qualityApproval": "Owner approved Spy Base Q89/Q60 and the SDR-derived HDR grade for publication on 2026-12-26.",
+      "warnings": [
+        "The HDR gain map was derived from the SDR image."
+      ]
+    }
+  }
+}

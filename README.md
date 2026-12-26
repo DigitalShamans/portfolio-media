@@ -1,5 +1,7 @@
 # portfolio-media
 
+All public gallery image production and publication must follow the [approved portfolio rendition specification](.github/PORTFOLIO-RENDITION-SPECIFICATION.md). Its validation gate checks changed image bytes before publication.
+
 Website media and shared Digital Shamans branding and marketing assets. This repository is public, including files stored in Git LFS. Use it for material approved for public sharing.
 
 | Folder | Contents |

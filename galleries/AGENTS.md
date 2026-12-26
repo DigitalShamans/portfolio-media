@@ -1,5 +1,9 @@
 # Gallery instructions
 
+Before any image encoding, replacement or publication, read and obey the mandatory [global portfolio rendition specification](../.github/PORTFOLIO-RENDITION-SPECIFICATION.md). Passing the actual-file release gate is required for every agent and every public gallery. Do not substitute legacy encoding settings or bypass a size, colour, gain-map, receipt or fallback failure.
+
+Each 2560 AVIF and WebP preview must independently fit 450,000 actual bytes. Only when that file exceeds the cap, reduce its AVIF SDR base from Q89 or WebP quality from Q92 without further approval. Keep the gain map at Q60, AVIF speed 0 at both sizes, WebP method 6, embedded sRGB ICC and all other settings unchanged. There is no 4K byte limit. Spy Base 4K uses Q89/Q60. Read the [machine-readable policy](../.github/portfolio-rendition-spec.json) as well.
+
 Use a plain ASCII hyphen with one space on each side between the game and gallery names in both the page title and main heading. Example: `Hard Bullet - Helipad`.
 
 For ArtStation imports and gallery verification, use the in-app browser first.

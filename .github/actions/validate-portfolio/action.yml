@@ -10,6 +10,14 @@ inputs:
 runs:
   using: composite
   steps:
+    - name: Test portfolio rendition policy
+      shell: bash
+      run: python3 -m unittest discover -s .github/tests -p test_portfolio_renditions.py
+    - name: Enforce approved portfolio rendition specification
+      shell: bash
+      env:
+        PORTFOLIO_RENDITION_BASE: ${{ inputs.eve-knowledge-base }}
+      run: python3 .github/scripts/validate-portfolio-renditions.py --base "$PORTFOLIO_RENDITION_BASE"
     - uses: actions/setup-node@v4
       with:
         node-version: '22'

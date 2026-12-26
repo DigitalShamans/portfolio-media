@@ -1,0 +1,5 @@
+# Digital Shamans portfolio
+
+**Mandatory for every agent working on any public gallery rendition:** read [the established portfolio rendition specification](.github/PORTFOLIO-RENDITION-SPECIFICATION.md) and its [machine-readable rules](.github/portfolio-rendition-spec.json) before encoding, exporting, reviewing or publishing. This applies to both portfolios and all tools, including manual scripts and one-off jobs. Run the required validation on the actual files. Do not publish on failure, silently change a setting or invent a new specification. Preserve source permissions, artwork UUIDs and the independent fallbacks. Read the more specific gallery instructions as well.
+
+Each 2560 AVIF and WebP preview must independently fit 450,000 actual bytes. Only when that file exceeds the cap, reduce its AVIF SDR base from Q89 or WebP quality from Q92 without further approval. Keep the gain map at Q60, AVIF speed 0 at both sizes, WebP method 6, embedded sRGB ICC and all other settings unchanged. There is no 4K byte limit. Spy Base 4K uses Q89/Q60.
