@@ -1,0 +1,3 @@
+# Digital Shamans portfolio
+
+**Mandatory for every agent working on any public gallery rendition:** read [the established portfolio rendition specification](.github/PORTFOLIO-RENDITION-SPECIFICATION.md) and its [machine-readable rules](.github/portfolio-rendition-spec.json) before encoding, exporting, reviewing or publishing. This applies to both portfolios and all tools, including manual scripts and one-off jobs. Run the required validation on the actual files; do not publish on failure, silently change a setting or invent a new specification. Preserve source permissions, artwork UUIDs and the independent fallbacks. Read the more specific gallery instructions as well.

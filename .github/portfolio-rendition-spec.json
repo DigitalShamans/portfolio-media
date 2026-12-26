@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "id": "ds-portfolio-adaptive-avif-2026-12-26",
+  "scope": "Digital Shamans studio and Artur Perzyna public image galleries",
+  "preview": {
+    "directory": "1440p",
+    "width": 2560,
+    "resize": "Lanczos",
+    "baseQuality": 89,
+    "gainMapQuality": 60,
+    "webpQuality": 92,
+    "webpMethod": 6,
+    "meanBytesExclusive": 450000,
+    "maxMeanMultiplier": 2
+  },
+  "full": {
+    "directory": "4k",
+    "dimensions": "native-approved-original",
+    "fallback": "approved-JPG",
+    "baseQuality": null,
+    "gainMapQuality": null
+  },
+  "avif": {
+    "encoderVersion": "1.4.2",
+    "speed": 0,
+    "baseDepth": 10,
+    "baseChroma": "444",
+    "baseRange": "Full",
+    "baseCicp": [1, 13, 1],
+    "gainMapDepth": 10,
+    "gainMapChroma": "444",
+    "gainMapDownscaling": 2,
+    "gainMapStandard": "ISO 21496-1",
+    "linuxArchive": {
+      "url": "https://github.com/AOMediaCodec/libavif/releases/download/v1.4.2/linux-artifacts.zip",
+      "sha256": "faf58a670ffbfdc0e3559e6d37592cff277c447dd39453f1cd1d7d7f5a20b8ef",
+      "decoder": "avifdec"
+    }
+  }
+}

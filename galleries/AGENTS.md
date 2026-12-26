@@ -1,5 +1,7 @@
 # Gallery instructions
 
+Before any image encoding, replacement or publication, read and obey the mandatory [global portfolio rendition specification](../.github/PORTFOLIO-RENDITION-SPECIFICATION.md). Passing the actual-file release gate is required for every agent and every public gallery. Do not substitute legacy encoding settings or bypass a size, colour, gain-map, receipt or fallback failure.
+
 Use a plain ASCII hyphen with one space on each side between the game and gallery names in both the page title and main heading. Example: `Hard Bullet - Helipad`.
 
 For ArtStation imports and gallery verification, use the in-app browser first.
