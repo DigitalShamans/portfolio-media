@@ -108,10 +108,15 @@ async function main(args) {
     const jobs = JSON.parse(fs.readFileSync(args[1],'utf8'));
     if (!jobs.length) return;
     await browserRun(async decode => {
-      for (const {file,sha256,reference} of jobs) {
+      for (const {file,sha256,reference,url} of jobs) {
         if (!/^galleries\/[a-z0-9-]+\/(1440p|4k)\/[^/\\]+\.avif$/.test(file))
           throw new Error('Invalid public AVIF path');
-        const bytes = fs.readFileSync(join(args[2] || resolve(__dirname,'../..'),file));
+        if (!/^https:\/\/digital-shamans-gallery-media\.bonnydolphin3\.chatgpt\.site\/public-renditions\/[a-z0-9-]+\/(1440p|4k)\/[a-f0-9]{40}\/[a-zA-Z0-9_.-]+\.avif$/.test(url))
+          throw new Error('Invalid Gallery Media URL');
+        const response = await fetch(url,{redirect:'error',signal:AbortSignal.timeout(30000)});
+        if (!response.ok || response.headers.get('content-type')?.split(';')[0] !== 'image/avif')
+          throw new Error('Gallery Media AVIF unavailable: '+file);
+        const bytes = Buffer.from(await response.arrayBuffer());
         if (sha(bytes) !== sha256) throw new Error('Colour-check file changed: '+file);
         const {stats:s} = await decode(bytes);
         if (s.pixels !== reference.pixels || !withinLimit(s.a-reference.a,s.b-reference.b))

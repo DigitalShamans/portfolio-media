@@ -12,6 +12,7 @@ from pathlib import Path, PurePosixPath
 from urllib.request import urlopen
 
 from portfolio_feedback import measured, replay
+import portfolio_delivery as delivery_host
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -64,10 +65,17 @@ def affected(root, base):
     changed = git(root, "diff", "--no-renames", "--name-only", "-z", "--diff-filter=AMD", base, "HEAD").decode("utf-8").split("\0")
     result = {}
     local = read_json(root / "_data/gallery_delivery.json", {}).get("local_galleries", {})
+    if delivery_host.INDEX in changed:
+        old_index = at_revision(root, base, delivery_host.INDEX, {}).get("galleries", {})
+        delivery_host.routing_delta(root, base, old_index, delivery_host.records(root), result)
     for path in changed:
         match = ASSET.fullmatch(path)
         if match:
             gallery, tier, name = match.groups()
+            if (delivery_host.INDEX in changed and name.endswith(".avif") and
+                    f"{tier}/{name}" in delivery_host.records(root).get(gallery, {})):
+                # The routing delta above verifies the former Git blob on the service.
+                continue
             listed = members(read_json(root / "galleries" / gallery / "gallery.json", []))
             still_listed = (PurePosixPath(name).stem in {PurePosixPath(n).stem for n in listed} if tier == "1440p"
                             else PurePosixPath(name).stem in set(listed.values()))
@@ -189,13 +197,8 @@ def checked_recipe(receipt, extension, tier, spec, gallery=None):
         if tier == "4k":
             require(recipe.get("resize") == "native", "4K must use native dimensions")
             actual = recipe.get("baseQuality")
-            expected = tier_policy["baseQualityByGallery"].get(gallery)
-            require(type(actual) is int and 0 <= actual <= 100, "Missing native base quality")
-            if expected is not None:
-                require(actual == expected, f"{gallery} requires native Q{expected}")
-            else:
-                reference = receipt.get("qualityApproval")
-                require(isinstance(reference, str) and reference.strip(), "Missing native quality approval")
+            expected = tier_policy["baseQuality"]
+            require(type(actual) is int and actual == expected, f"Native AVIF requires Q{expected}")
             return
         default = preview["baseQuality"]
     else:
@@ -233,6 +236,18 @@ def verify_receipt(path, receipt, artwork_id, dimensions, tier, spec, gallery=No
     require(dimensions[0] == target_w and abs(dimensions[1] - target_h) <= 0.5,
             f"{path}: wrong tier resize or aspect ratio")
     checked_recipe(receipt, path.suffix.lower(), tier, spec, gallery)
+
+
+def check_endpoint(recipe, policy):
+    require(re.fullmatch(r"[a-f0-9]{64}", recipe.get("hdrSha256") or ""), "Missing HDR endpoint hash")
+    if recipe.get("hdrSource") == policy["preferred"]:
+        require(recipe.get("hdrCicp") in ("embedded", "1/16/1", "9/16/9")
+                and "derivedHdrHighlightNits" not in recipe, "Invalid HDR master metadata")
+    else:
+        require(recipe.get("hdrSource") == policy["fallback"] and recipe.get("hdrCicp") == policy["cicp"]
+                and recipe.get("derivedHdrHighlightNits") == policy["highlightNits"]
+                and recipe.get("referenceWhiteNits") == policy["referenceWhiteNits"],
+                "Missing or inconsistent derived HDR endpoint")
 
 
 def check_colour(receipt, policy):
@@ -337,6 +352,7 @@ def validate_gallery(root, gallery, touched, spec, decode, colour_jobs=None):
             verify_receipt(folder / key, receipts.get(key), artwork_id, dims, key.split("/")[0], spec, gallery)
             receipt = receipts[key]
             if key.endswith(".avif") and not historical:
+                check_endpoint(receipt["recipe"], spec["hdr"])
                 reference = check_colour(receipt, spec["colour"])
                 replay(receipt, spec, key.split("/")[0])
                 if colour_jobs is not None:
@@ -371,8 +387,17 @@ def main(argv=None):
     scope.add_argument("--gallery", action="append")
     args = parser.parse_args(argv)
     root = args.root.resolve()
+    delivery_host.webp_only(root)
+    routing = delivery_host.records(root)
+    for slug, entries in routing.items():
+        require(re.fullmatch(r"[a-z0-9-]+", slug), "Invalid AVIF gallery slug")
+        listed = members(read_json(root / "galleries" / slug / "gallery.json", []))
+        for key, entry in entries.items():
+            delivery_host.url(slug, key, entry)
+            require(listed.get(entry["original"]) == entry["artworkId"] and UUID.fullmatch(entry["artworkId"]),
+                    f"AVIF mapping conflicts with gallery membership for {slug}/{key}")
     spec = read_json(root / SPEC_PATH)
-    require(spec and spec["schemaVersion"] == 4, "Missing canonical portfolio rendition specification")
+    require(spec and spec["schemaVersion"] == 5, "Missing canonical portfolio rendition specification")
     galleries = affected(root, args.base) if args.base else {gallery: None for gallery in args.gallery}
     if not galleries:
         if args.colour_plan:
@@ -385,7 +410,12 @@ def main(argv=None):
         decoder = Decoder(args.decoder, spec["avif"], Path(scratch))
         for gallery, touched in sorted(galleries.items()):
             require(re.fullmatch(r"[a-z0-9-]+", gallery), f"Invalid gallery slug {gallery}")
-            failures.extend(validate_gallery(root, gallery, touched, spec, decoder, colour_jobs))
+            private = delivery_host.prepare(root, gallery, routing.get(gallery), Path(scratch)/"audit")
+            failures.extend(validate_gallery(private, gallery, touched, spec, decoder, colour_jobs))
+    for job in colour_jobs:
+        _, gallery, tier, name = job["file"].split("/")
+        key = f"{tier}/{name}"
+        job["url"] = delivery_host.url(gallery, key, routing[gallery][key])
     if failures:
         for failure in failures:
             print("REJECTED:", failure, file=sys.stderr)

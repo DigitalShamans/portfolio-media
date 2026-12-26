@@ -11,7 +11,8 @@ from unittest.mock import patch
 HERE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(HERE / 'scripts'))
 from portfolio_feedback import replay
-from portfolio_avif import run_loop, produce, compare, encode
+import portfolio_delivery as delivery
+from portfolio_avif import run_loop, produce, compare, encode, derive_pq, endpoint
 loader = importlib.util.spec_from_file_location('renditions', HERE / 'scripts/validate-portfolio-renditions.py')
 gate = importlib.util.module_from_spec(loader)
 loader.loader.exec_module(gate)
@@ -140,6 +141,33 @@ class FeedbackTests(unittest.TestCase):
 
 
 class RenditionTests(unittest.TestCase):
+    def test_only_webp_gallery_images_and_exact_branding_exception_on_pages(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            brand = json.loads((HERE.parent/'_data/branding-image-exceptions.json').read_bytes())[0]
+            for name in ('galleries/branding/' + brand, 'galleries/test/1440p/item.webp'):
+                path = root/name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.touch()
+            delivery.webp_only(root)
+            for name in ('galleries/test/4k/id.avif', 'galleries/test/1440p/item.AVIF',
+                         'artur/galleries/test/source.png', 'galleries/branding/new.png', 'galleries/test/' + brand,
+                         'galleries/test/4k/full.webp', 'galleries/test/example.jpg'):
+                path = root/name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.touch()
+                with self.assertRaises(ValueError):
+                    delivery.webp_only(root)
+                path.unlink()
+
+    def test_gallery_media_url_is_pinned_and_matches_the_version(self):
+        entry = dict(original='a.jpg', artworkId=UUID, blob='a'*40, size=1, sha256='0'*64)
+        self.assertEqual(delivery.url('example', '1440p/a.avif', entry),
+                         delivery.ORIGIN + '/public-renditions/example/1440p/' + 'a'*40 + '/a.avif')
+        for key in ('4k/other.avif', '1440p/../a.avif', '4k/a.jpg'):
+            with self.assertRaises(ValueError):
+                delivery.url('example', key, entry)
+
     def test_colour_proof_is_bound_to_source_output_and_tier(self):
         stats = {"pixels": 4096, "a": 0.0, "b": 0.0, "residualCbCr": [0, 0]}
         proof = {"method": SPEC["colour"]["method"], "browser": "Chromium 144.0",
@@ -229,11 +257,55 @@ class RenditionTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 gate.verify_receipt(p, receipt, UUID, (2560, 1440), '1440p', SPEC)
 
-    def test_native_quality_needs_approval(self):
-        receipt = {'recipe': {**SPEC['avif'], 'resize': 'native', 'baseQuality': 92, 'gainMapQuality': 60}}
-        with self.assertRaises(ValueError):
-            gate.checked_recipe(receipt, '.avif', '4k', SPEC)
-        gate.checked_recipe({**receipt, 'qualityApproval': 'owner review reference'}, '.avif', '4k', SPEC)
+    def test_standing_native_quality_for_new_galleries(self):
+        recipe = {**SPEC['avif'], 'resize': 'native', 'baseQuality': 89, 'gainMapQuality': 60}
+        for gallery in ('nfs-unbound', 'new-studio', 'new-personal'):
+            gate.checked_recipe({'recipe': recipe}, '.avif', '4k', SPEC, gallery)
+            for value in (88, 92, True, 89.0):
+                with self.assertRaises(ValueError):
+                    gate.checked_recipe({'recipe': {**recipe, 'baseQuality': value},
+                                         'qualityApproval': 'no bypass'}, '.avif', '4k', SPEC, gallery)
+
+    def test_supplied_hdr_is_required_when_named(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            with self.assertRaises(FileNotFoundError):
+                endpoint({'hdr': 'missing.avif'}, root, root, None, SPEC['hdr'], {})
+            with self.assertRaises(ValueError):
+                endpoint({'hdrCicp': '9/16/9'}, root, root, None, SPEC['hdr'], {})
+            (root/'source.y4m').write_bytes(b'master')
+            recipe = {}
+            path, cicp = endpoint({'hdr': 'source.y4m', 'hdrCicp': '9/16/9'}, root, root,
+                                  None, SPEC['hdr'], recipe)
+            self.assertEqual((path.read_bytes(), cicp, recipe['hdrSource']), (b'master', '9/16/9', 'approved-master'))
+
+    def test_standing_derived_grade_and_receipt(self):
+        try:
+            import numpy as np
+        except ImportError:
+            self.skipTest('NumPy required for private production')
+        pixels = np.array([[[0,0,0],[.5,.5,.5],[1,1,1],[1,0,0]]], dtype=np.float32)
+        original = pixels.copy()
+        policy = SPEC['hdr']
+        pq = derive_pq(pixels, policy)
+        self.assertEqual(pq.dtype, np.uint16)
+        self.assertEqual(pq[0,0].tolist(), [0,0,0])
+        self.assertAlmostEqual(pq[0,2,0]/65535, .751827, places=4)
+        self.assertAlmostEqual(pq[0,3,0]/65535, .580689, places=4)
+        self.assertTrue(np.all(pq[0,3,1:] == 0))
+        with tempfile.TemporaryDirectory() as tmp:
+            recipe = {}
+            path, cicp = endpoint({}, Path(tmp), Path(tmp), pixels, policy, recipe)
+            data = path.read_bytes()
+            self.assertEqual(data[24:26], bytes([16,2]))
+            self.assertNotIn(b'sRGB', data)
+            recipe.update(hdrCicp=cicp, hdrSha256=hashlib.sha256(data).hexdigest())
+            gate.check_endpoint(recipe, policy)
+            for key, wrong in [('derivedHdrHighlightNits', 600), ('referenceWhiteNits', 100),
+                               ('hdrCicp', '9/16/9'), ('hdrSource', 'unknown'), ('hdrSha256', '')]:
+                with self.assertRaises(ValueError):
+                    gate.check_endpoint({**recipe, key: wrong}, policy)
+        np.testing.assert_array_equal(pixels, original)
 
     def test_spybase_native_fixed_quality_without_preview_limit(self):
         recipe = {**SPEC['avif'], 'resize': 'native', 'baseQuality': 89, 'gainMapQuality': 60}

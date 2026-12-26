@@ -22,19 +22,61 @@ gate = importlib.util.module_from_spec(loader)
 loader.loader.exec_module(gate)
 
 
-def reference_png(srgb):
-    """Freeze the same uncorrected working pixels as 16-bit RGB, tagged sRGB."""
-    import numpy as np
-
+def rgb16_png(samples, *, srgb):
     def chunk(tag, data):
         return struct.pack(">I", len(data)) + tag + data + struct.pack(">I", zlib.crc32(tag + data))
 
-    height, width, _ = srgb.shape
+    height, width, _ = samples.shape
     header = struct.pack(">IIBBBBB", width, height, 16, 2, 0, 0, 0)
-    rows = np.rint(srgb * 65535).astype(">u2")
+    rows = samples.astype(">u2", copy=False)
     data = b"".join(b"\0" + row.tobytes() for row in rows)
-    return (b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", header) + chunk(b"sRGB", b"\0")
+    return (b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", header) + (chunk(b"sRGB", b"\0") if srgb else b"")
             + chunk(b"IDAT", zlib.compress(data, 1)) + chunk(b"IEND", b""))
+
+
+def reference_png(srgb):
+    """Freeze the same uncorrected working pixels as 16-bit RGB, tagged sRGB."""
+    import numpy as np
+    return rgb16_png(np.rint(srgb * 65535), srgb=True)
+
+
+def derive_pq(pixels, policy):
+    """Match Image Processor AvifHdrGrade.Derive at 16-bit precision in BT.709."""
+    import numpy as np
+    require(policy["fallback"] == "ds-derived-pq-v1" and policy["cicp"] == "1/16/1",
+            "Unknown derived HDR method or primaries")
+    peak, white = policy["highlightNits"], policy["referenceWhiteNits"]
+    require(0 < white < peak <= 10000, "Invalid HDR luminance targets")
+    codes = np.arange(65536, dtype=np.float64) / 65535
+    linear = np.where(codes <= .04045, codes / 12.92, ((codes + .055) / 1.055) ** 2.4)
+    m = (codes * peak / 10000) ** (2610 / 16384)
+    pq = np.rint(65535 * ((3424/4096 + 2413/128*m) / (1 + 2392/128*m)) ** (2523/32)).astype(np.uint16)
+    result = np.empty(pixels.shape, dtype=np.uint16)
+    for start in range(0, len(pixels), 128):
+        block = pixels[start:start+128].astype(np.float64, copy=False)
+        require(np.isfinite(block).all() and block.min() >= 0 and block.max() <= 1, "Invalid sRGB reference")
+        rgb = linear[np.rint(block * 65535).astype(np.uint16)]
+        y = .2126*rgb[:,:,0] + .7152*rgb[:,:,1] + .0722*rgb[:,:,2]
+        knee = np.clip((y - .65) / .35, 0, 1)
+        scale = (white + (peak-white) * knee**2 * (3 - 2*knee)) / peak
+        result[start:start+128] = pq[np.rint(rgb * scale[:,:,None] * 65535).astype(np.uint16)]
+    return result
+
+
+def endpoint(job, directory, scratch, pixels, policy, recipe):
+    """Only absence of a master selects the default. Never mask a broken supplied master."""
+    if "hdr" in job:
+        master = (directory / job["hdr"]).resolve(strict=True)
+        alternate = scratch / ("hdr" + master.suffix.lower())
+        shutil.copyfile(master, alternate)
+        recipe["hdrSource"] = policy["preferred"]
+        return alternate, job.get("hdrCicp")
+    require("hdrCicp" not in job, "Omit HDR tags when deriving the endpoint")
+    alternate = scratch / "hdr.png"
+    alternate.write_bytes(rgb16_png(derive_pq(pixels, policy), srgb=False))
+    recipe.update(hdrSource=policy["fallback"], derivedHdrHighlightNits=policy["highlightNits"],
+                  referenceWhiteNits=policy["referenceWhiteNits"])
+    return alternate, policy["cicp"]
 
 
 def encode(encoder, alternate, cicp, base, candidate, recipe):
@@ -93,14 +135,12 @@ def prepare(job, directory, tools, scratch, spec):
     require(re.fullmatch(r"[a-z0-9-]+", gallery) and tier in spec["colour"]["requiredFor"], "Invalid gallery or tier")
     preview = tier == "1440p"
     target = spec["preview" if preview else "full"]
-    quality = target["baseQuality"] if preview else target["baseQualityByGallery"].get(gallery, job.get("baseQuality"))
-    require(type(quality) is int and 0 <= quality <= 100 and job.get("baseQuality", quality) == quality,
-            "Missing or conflicting approved base quality")
+    quality = target["baseQuality"]
+    require(type(job.get("baseQuality", quality)) is int and job.get("baseQuality", quality) == quality,
+            "Conflicting base quality for this tier")
     receipt = {key: job[key] for key in ("sourceBlob", "sourceRevision", "artworkId")}
     require(gate.UUID.fullmatch(receipt["artworkId"]) and re.fullmatch("[a-f0-9]{40}", receipt["sourceRevision"]),
             "Invalid artwork UUID or source revision")
-    if not preview and gallery not in target["baseQualityByGallery"]:
-        receipt["qualityApproval"] = job["qualityApproval"]
     source = (directory / job["source"]).resolve(strict=True)
     raw = source.read_bytes()
     blob = hashlib.sha1(f"blob {len(raw)}\0".encode() + raw).hexdigest()
@@ -128,10 +168,7 @@ def prepare(job, directory, tools, scratch, spec):
     require(re.search(r"Version:\s*" + re.escape(recipe["encoderVersion"]) + r"\b", info.stdout + info.stderr),
             "Wrong avifgainmaputil version")
     decode = gate.Decoder(decoder, spec["avif"], scratch)
-    master = directory / job["hdr"]
-    alternate = scratch / ("hdr" + master.suffix.lower())
-    shutil.copyfile(master, alternate)
-    cicp = job.get("hdrCicp")
+    alternate, cicp = endpoint(job, directory, scratch, pixels, spec["hdr"], recipe)
     if alternate.suffix == ".avif":
         require(not cicp, "Use the authored AVIF master tags")
         meta = subprocess.run([str(decoder), "--info", str(alternate)], check=True, capture_output=True, text=True)
@@ -143,6 +180,7 @@ def prepare(job, directory, tools, scratch, spec):
                 "Provide the approved PQ endpoint and its actual CICP")
     recipe["hdrSha256"] = hashlib.sha256(alternate.read_bytes()).hexdigest()
     recipe["hdrCicp"] = cicp or "embedded"
+    gate.check_endpoint(recipe, spec["hdr"])
     reference = scratch / "reference.png"
     candidate = scratch / "candidate.avif"
 

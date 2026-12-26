@@ -1,0 +1,1745 @@
+{
+  "specification": "ds-portfolio-adaptive-avif-2026-12-26-v5",
+  "files": {
+    "1440p/digital-shamans-nfs-unbound-announce-trailer-04.avif": {
+      "sourceBlob": "9a458b76c8cd42ea2c7854621dfee0ca87d1305e",
+      "sourceRevision": "6eb36a438f43f2de694195898158100e4a0ca467",
+      "artworkId": "c42f67c1-00d1-884e-8b6c-c968d662a6d6",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "recipe": {
+        "encoderVersion": "1.4.2",
+        "speed": 0,
+        "baseDepth": 10,
+        "baseChroma": "444",
+        "baseRange": "Full",
+        "baseCicp": [
+          1,
+          13,
+          1
+        ],
+        "gainMapDepth": 10,
+        "gainMapChroma": "444",
+        "gainMapDownscaling": 2,
+        "gainMapStandard": "ISO 21496-1",
+        "baseQuality": 89,
+        "gainMapQuality": 60,
+        "resize": "Lanczos",
+        "sourceGrade": "approved SDR PNG, sRGB; derived HDR 1000 nits at 203-nit white",
+        "hdrSha256": "fd4da6aa34e7aab5afbd60b2e67dc618f93351f9973e6fbe94bad554ca6d51be",
+        "hdrCicp": "1/16/1",
+        "hdrSource": "ds-derived-pq-v1",
+        "derivedHdrHighlightNits": 1000,
+        "referenceWhiteNits": 203
+      },
+      "colourCheck": {
+        "method": "bt709-rounded-srgb-lab-v1",
+        "browser": "Chromium 159.0.4402.78",
+        "sourceBlob": "9a458b76c8cd42ea2c7854621dfee0ca87d1305e",
+        "referenceSha256": "70d7996ff9d77e8fcf0e7e7fb0d76b2a9d147a84af8e178aa9ea9cba164d23d3",
+        "outputSha256": "b5ef488cd3437eff7425c7507ff84681f82b9b0bf514d67dc0c44854438c88e4",
+        "width": 2560,
+        "height": 1440,
+        "appliedCbCr": [
+          1.120753,
+          1.246552
+        ],
+        "reference": {
+          "pixels": 3686400,
+          "a": -0.353347,
+          "b": -8.697568
+        },
+        "decoded": {
+          "pixels": 3686400,
+          "a": -0.429264,
+          "b": -8.647843
+        },
+        "neutral": {
+          "pixels": 1649464,
+          "a": -0.035336,
+          "b": 0.009963,
+          "residualCbCr": [
+            -0.093505,
+            -0.194828
+          ]
+        },
+        "shadow": {
+          "pixels": 3439154,
+          "a": -0.074125,
+          "b": 0.047606,
+          "residualCbCr": [
+            -0.221923,
+            -0.247814
+          ]
+        },
+        "residualCbCr": [
+          -0.225819,
+          -0.251753
+        ]
+      },
+      "bytes": 276507,
+      "sha256": "b5ef488cd3437eff7425c7507ff84681f82b9b0bf514d67dc0c44854438c88e4",
+      "colourFeedback": {
+        "producer": "portfolio_avif.py",
+        "previous": [
+          {
+            "colourCheck": {
+              "method": "bt709-rounded-srgb-lab-v1",
+              "browser": "Chromium 159.0.4402.78",
+              "sourceBlob": "9a458b76c8cd42ea2c7854621dfee0ca87d1305e",
+              "referenceSha256": "70d7996ff9d77e8fcf0e7e7fb0d76b2a9d147a84af8e178aa9ea9cba164d23d3",
+              "outputSha256": "5f89db51ceb6a012f7f364aebb35e800fc4b7c5183d92b26183bee30b8db2dbe",
+              "width": 2560,
+              "height": 1440,
+              "appliedCbCr": [
+                0,
+                0
+              ],
+              "reference": {
+                "pixels": 3686400,
+                "a": -0.353347,
+                "b": -8.697568
+              },
+              "decoded": {
+                "pixels": 3686400,
+                "a": -0.741488,
+                "b": -8.381318
+              },
+              "neutral": {
+                "pixels": 1649464,
+                "a": -0.195047,
+                "b": 0.143637,
+                "residualCbCr": [
+                  -0.73096,
+                  -0.834208
+                ]
+              },
+              "shadow": {
+                "pixels": 3439154,
+                "a": -0.381651,
+                "b": 0.310275,
+                "residualCbCr": [
+                  -1.111044,
+                  -1.23725
+                ]
+              },
+              "residualCbCr": [
+                -1.130461,
+                -1.255854
+              ]
+            },
+            "baseQuality": 89,
+            "bytes": 276376
+          }
+        ]
+      }
+    },
+    "1440p/digital-shamans-nfs-unbound-announce-trailer-04.webp": {
+      "sourceBlob": "9a458b76c8cd42ea2c7854621dfee0ca87d1305e",
+      "sourceRevision": "6eb36a438f43f2de694195898158100e4a0ca467",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "artworkId": "c42f67c1-00d1-884e-8b6c-c968d662a6d6",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 194372,
+      "sha256": "a6bca332ce7e9d411a4359233752517d306a10580155c0193dfbb9b43a887209",
+      "recipe": {
+        "quality": 92,
+        "method": 6,
+        "resize": "Lanczos",
+        "icc": "sRGB",
+        "encoder": "Magick.NET WebP",
+        "sourceGrade": "approved SDR PNG"
+      }
+    },
+    "4k/c42f67c1-00d1-884e-8b6c-c968d662a6d6.avif": {
+      "sourceBlob": "9a458b76c8cd42ea2c7854621dfee0ca87d1305e",
+      "sourceRevision": "6eb36a438f43f2de694195898158100e4a0ca467",
+      "artworkId": "c42f67c1-00d1-884e-8b6c-c968d662a6d6",
+      "qualityApproval": "Owner approved native Q89/Q60 and derived 1000 nit HDR for NFS Unbound, 26 December 2026",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 3840,
+      "height": 2160,
+      "recipe": {
+        "encoderVersion": "1.4.2",
+        "speed": 0,
+        "baseDepth": 10,
+        "baseChroma": "444",
+        "baseRange": "Full",
+        "baseCicp": [
+          1,
+          13,
+          1
+        ],
+        "gainMapDepth": 10,
+        "gainMapChroma": "444",
+        "gainMapDownscaling": 2,
+        "gainMapStandard": "ISO 21496-1",
+        "baseQuality": 89,
+        "gainMapQuality": 60,
+        "resize": "native",
+        "sourceGrade": "approved SDR PNG, sRGB; derived HDR 1000 nits at 203-nit white",
+        "hdrSha256": "f7dc98eec45eed7f1ff3e36a3febe4438752a7f4aeb2720361de6c1b7e86ef5f",
+        "hdrCicp": "1/16/1",
+        "hdrSource": "ds-derived-pq-v1",
+        "derivedHdrHighlightNits": 1000,
+        "referenceWhiteNits": 203
+      },
+      "colourCheck": {
+        "method": "bt709-rounded-srgb-lab-v1",
+        "browser": "Chromium 159.0.4402.78",
+        "sourceBlob": "9a458b76c8cd42ea2c7854621dfee0ca87d1305e",
+        "referenceSha256": "88388fa5b30cd93b2aab3183f2a0905a0f0c29af855f30e38dbf4dcede047204",
+        "outputSha256": "797a15182ca55ca7ac48769f2b6da66c8599317b81aa30bda6264c87abc33d95",
+        "width": 3840,
+        "height": 2160,
+        "appliedCbCr": [
+          0.945794,
+          1.325885
+        ],
+        "reference": {
+          "pixels": 8294400,
+          "a": -0.356042,
+          "b": -8.682976
+        },
+        "decoded": {
+          "pixels": 8294400,
+          "a": -0.44117,
+          "b": -8.612372
+        },
+        "neutral": {
+          "pixels": 3701331,
+          "a": -0.040358,
+          "b": 0.026708,
+          "residualCbCr": [
+            -0.13319,
+            -0.183406
+          ]
+        },
+        "shadow": {
+          "pixels": 7736479,
+          "a": -0.082223,
+          "b": 0.070021,
+          "residualCbCr": [
+            -0.235582,
+            -0.278796
+          ]
+        },
+        "residualCbCr": [
+          -0.236693,
+          -0.295972
+        ]
+      },
+      "bytes": 508711,
+      "sha256": "797a15182ca55ca7ac48769f2b6da66c8599317b81aa30bda6264c87abc33d95",
+      "colourFeedback": {
+        "producer": "portfolio_avif.py",
+        "previous": [
+          {
+            "colourCheck": {
+              "method": "bt709-rounded-srgb-lab-v1",
+              "browser": "Chromium 159.0.4402.78",
+              "sourceBlob": "9a458b76c8cd42ea2c7854621dfee0ca87d1305e",
+              "referenceSha256": "88388fa5b30cd93b2aab3183f2a0905a0f0c29af855f30e38dbf4dcede047204",
+              "outputSha256": "c96682396885c77c89ab05273429b96d741e8b92f80095b3f22cdb9ca85fdb67",
+              "width": 3840,
+              "height": 2160,
+              "appliedCbCr": [
+                0,
+                0
+              ],
+              "reference": {
+                "pixels": 8294400,
+                "a": -0.356042,
+                "b": -8.682976
+              },
+              "decoded": {
+                "pixels": 8294400,
+                "a": -0.729978,
+                "b": -8.394414
+              },
+              "neutral": {
+                "pixels": 3701331,
+                "a": -0.176093,
+                "b": 0.125364,
+                "residualCbCr": [
+                  -0.60887,
+                  -0.775224
+                ]
+              },
+              "shadow": {
+                "pixels": 7736479,
+                "a": -0.365629,
+                "b": 0.284418,
+                "residualCbCr": [
+                  -0.938276,
+                  -1.307097
+                ]
+              },
+              "residualCbCr": [
+                -0.953312,
+                -1.344673
+              ]
+            },
+            "baseQuality": 89,
+            "bytes": 509225
+          }
+        ]
+      }
+    },
+    "1440p/digital-shamans-nfs-unbound-announce-trailer-03.avif": {
+      "sourceBlob": "93303e7b2dc0fd610f58ca95e7dcd964f19681e3",
+      "sourceRevision": "6eb36a438f43f2de694195898158100e4a0ca467",
+      "artworkId": "89f0eacc-e917-8316-9f77-e3a98e586964",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "recipe": {
+        "encoderVersion": "1.4.2",
+        "speed": 0,
+        "baseDepth": 10,
+        "baseChroma": "444",
+        "baseRange": "Full",
+        "baseCicp": [
+          1,
+          13,
+          1
+        ],
+        "gainMapDepth": 10,
+        "gainMapChroma": "444",
+        "gainMapDownscaling": 2,
+        "gainMapStandard": "ISO 21496-1",
+        "baseQuality": 89,
+        "gainMapQuality": 60,
+        "resize": "Lanczos",
+        "sourceGrade": "approved SDR PNG, sRGB; derived HDR 1000 nits at 203-nit white",
+        "hdrSha256": "3f17e7db44b12b699e9b62210cdd6bb727e98d7b0042a5023b774aca8883c6fa",
+        "hdrCicp": "1/16/1",
+        "hdrSource": "ds-derived-pq-v1",
+        "derivedHdrHighlightNits": 1000,
+        "referenceWhiteNits": 203
+      },
+      "colourCheck": {
+        "method": "bt709-rounded-srgb-lab-v1",
+        "browser": "Chromium 159.0.4402.78",
+        "sourceBlob": "93303e7b2dc0fd610f58ca95e7dcd964f19681e3",
+        "referenceSha256": "6c2c10331079ba3337378ea8c27ac6664064835bb6ff941e774eb960f0d8e6b0",
+        "outputSha256": "0dda862dac2af8a9e57923d462a2d5f189556c928439e79b55bb1535587ab4a7",
+        "width": 2560,
+        "height": 1440,
+        "appliedCbCr": [
+          0.887265,
+          1.049454
+        ],
+        "reference": {
+          "pixels": 3686400,
+          "a": -2.009198,
+          "b": -5.341179
+        },
+        "decoded": {
+          "pixels": 3686400,
+          "a": -2.134556,
+          "b": -5.251671
+        },
+        "neutral": {
+          "pixels": 1829935,
+          "a": -0.053822,
+          "b": 0.02301,
+          "residualCbCr": [
+            -0.145646,
+            -0.279375
+          ]
+        },
+        "shadow": {
+          "pixels": 3149936,
+          "a": -0.117037,
+          "b": 0.078038,
+          "residualCbCr": [
+            -0.308698,
+            -0.4315
+          ]
+        },
+        "residualCbCr": [
+          -0.344244,
+          -0.446576
+        ]
+      },
+      "bytes": 191232,
+      "sha256": "0dda862dac2af8a9e57923d462a2d5f189556c928439e79b55bb1535587ab4a7",
+      "colourFeedback": {
+        "producer": "portfolio_avif.py",
+        "previous": [
+          {
+            "colourCheck": {
+              "method": "bt709-rounded-srgb-lab-v1",
+              "browser": "Chromium 159.0.4402.78",
+              "sourceBlob": "93303e7b2dc0fd610f58ca95e7dcd964f19681e3",
+              "referenceSha256": "6c2c10331079ba3337378ea8c27ac6664064835bb6ff941e774eb960f0d8e6b0",
+              "outputSha256": "741f38866679f7fccb8a818192fe9fb2182f98ac95926356f21a9d96ebfd621c",
+              "width": 2560,
+              "height": 1440,
+              "appliedCbCr": [
+                0,
+                0
+              ],
+              "reference": {
+                "pixels": 3686400,
+                "a": -2.009198,
+                "b": -5.341179
+              },
+              "decoded": {
+                "pixels": 3686400,
+                "a": -2.333379,
+                "b": -5.075273
+              },
+              "neutral": {
+                "pixels": 1829935,
+                "a": -0.127385,
+                "b": 0.073387,
+                "residualCbCr": [
+                  -0.374192,
+                  -0.60591
+                ]
+              },
+              "shadow": {
+                "pixels": 3149936,
+                "a": -0.297804,
+                "b": 0.241266,
+                "residualCbCr": [
+                  -0.843437,
+                  -1.009809
+                ]
+              },
+              "residualCbCr": [
+                -0.931093,
+                -1.089099
+              ]
+            },
+            "baseQuality": 89,
+            "bytes": 191345
+          }
+        ]
+      }
+    },
+    "1440p/digital-shamans-nfs-unbound-announce-trailer-03.webp": {
+      "sourceBlob": "93303e7b2dc0fd610f58ca95e7dcd964f19681e3",
+      "sourceRevision": "6eb36a438f43f2de694195898158100e4a0ca467",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "artworkId": "89f0eacc-e917-8316-9f77-e3a98e586964",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 157000,
+      "sha256": "1d7cbc40f85b9c173c0402149305ac39b8bc2344a899bdefc028f0156ac94081",
+      "recipe": {
+        "quality": 92,
+        "method": 6,
+        "resize": "Lanczos",
+        "icc": "sRGB",
+        "encoder": "Magick.NET WebP",
+        "sourceGrade": "approved SDR PNG"
+      }
+    },
+    "4k/89f0eacc-e917-8316-9f77-e3a98e586964.avif": {
+      "sourceBlob": "93303e7b2dc0fd610f58ca95e7dcd964f19681e3",
+      "sourceRevision": "6eb36a438f43f2de694195898158100e4a0ca467",
+      "artworkId": "89f0eacc-e917-8316-9f77-e3a98e586964",
+      "qualityApproval": "Owner approved native Q89/Q60 and derived 1000 nit HDR for NFS Unbound, 26 December 2026",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 3840,
+      "height": 2160,
+      "recipe": {
+        "encoderVersion": "1.4.2",
+        "speed": 0,
+        "baseDepth": 10,
+        "baseChroma": "444",
+        "baseRange": "Full",
+        "baseCicp": [
+          1,
+          13,
+          1
+        ],
+        "gainMapDepth": 10,
+        "gainMapChroma": "444",
+        "gainMapDownscaling": 2,
+        "gainMapStandard": "ISO 21496-1",
+        "baseQuality": 89,
+        "gainMapQuality": 60,
+        "resize": "native",
+        "sourceGrade": "approved SDR PNG, sRGB; derived HDR 1000 nits at 203-nit white",
+        "hdrSha256": "a0b480b4cab7312063258fccdda3188145100397b6b3713b2415a78559f3fc4e",
+        "hdrCicp": "1/16/1",
+        "hdrSource": "ds-derived-pq-v1",
+        "derivedHdrHighlightNits": 1000,
+        "referenceWhiteNits": 203
+      },
+      "colourCheck": {
+        "method": "bt709-rounded-srgb-lab-v1",
+        "browser": "Chromium 159.0.4402.78",
+        "sourceBlob": "93303e7b2dc0fd610f58ca95e7dcd964f19681e3",
+        "referenceSha256": "428afb61cb900f98b4bf030c149e4f23e97c6d903eb5979e3ff66e1dc1b87107",
+        "outputSha256": "3f44f694ed6d76ae92b2d7f3649490385e132698484a91edf2d43f40e9f66f13",
+        "width": 3840,
+        "height": 2160,
+        "appliedCbCr": [
+          0.762129,
+          1.108097
+        ],
+        "reference": {
+          "pixels": 8294400,
+          "a": -2.006879,
+          "b": -5.332893
+        },
+        "decoded": {
+          "pixels": 8294400,
+          "a": -2.148312,
+          "b": -5.22684
+        },
+        "neutral": {
+          "pixels": 4103151,
+          "a": -0.05571,
+          "b": 0.028608,
+          "residualCbCr": [
+            -0.139874,
+            -0.27977
+          ]
+        },
+        "shadow": {
+          "pixels": 7086059,
+          "a": -0.131769,
+          "b": 0.097794,
+          "residualCbCr": [
+            -0.318335,
+            -0.496874
+          ]
+        },
+        "residualCbCr": [
+          -0.345711,
+          -0.541122
+        ]
+      },
+      "bytes": 345347,
+      "sha256": "3f44f694ed6d76ae92b2d7f3649490385e132698484a91edf2d43f40e9f66f13",
+      "colourFeedback": {
+        "producer": "portfolio_avif.py",
+        "previous": [
+          {
+            "colourCheck": {
+              "method": "bt709-rounded-srgb-lab-v1",
+              "browser": "Chromium 159.0.4402.78",
+              "sourceBlob": "93303e7b2dc0fd610f58ca95e7dcd964f19681e3",
+              "referenceSha256": "428afb61cb900f98b4bf030c149e4f23e97c6d903eb5979e3ff66e1dc1b87107",
+              "outputSha256": "08efe55f8c9c0c3f440421aa810f06480a982ac7d13672c8ab6132cafe798c7a",
+              "width": 3840,
+              "height": 2160,
+              "appliedCbCr": [
+                0,
+                0
+              ],
+              "reference": {
+                "pixels": 8294400,
+                "a": -2.006879,
+                "b": -5.332893
+              },
+              "decoded": {
+                "pixels": 8294400,
+                "a": -2.325207,
+                "b": -5.084689
+              },
+              "neutral": {
+                "pixels": 4103151,
+                "a": -0.115267,
+                "b": 0.059866,
+                "residualCbCr": [
+                  -0.277113,
+                  -0.571312
+                ]
+              },
+              "shadow": {
+                "pixels": 7086059,
+                "a": -0.289347,
+                "b": 0.225674,
+                "residualCbCr": [
+                  -0.720519,
+                  -1.051399
+                ]
+              },
+              "residualCbCr": [
+                -0.803739,
+                -1.164794
+              ]
+            },
+            "baseQuality": 89,
+            "bytes": 345520
+          }
+        ]
+      }
+    },
+    "1440p/digital-shamans-nfs-unbound-announce-trailer-02.avif": {
+      "sourceBlob": "e919af078f062e3bef87eec122b59ede19dca3f3",
+      "sourceRevision": "6eb36a438f43f2de694195898158100e4a0ca467",
+      "artworkId": "9cc38aff-53fe-865b-959e-593eeba136cc",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "recipe": {
+        "encoderVersion": "1.4.2",
+        "speed": 0,
+        "baseDepth": 10,
+        "baseChroma": "444",
+        "baseRange": "Full",
+        "baseCicp": [
+          1,
+          13,
+          1
+        ],
+        "gainMapDepth": 10,
+        "gainMapChroma": "444",
+        "gainMapDownscaling": 2,
+        "gainMapStandard": "ISO 21496-1",
+        "baseQuality": 89,
+        "gainMapQuality": 60,
+        "resize": "Lanczos",
+        "sourceGrade": "approved SDR PNG, sRGB; derived HDR 1000 nits at 203-nit white",
+        "hdrSha256": "954d28a4adaf9130528a605fcefb16632beddbefbc2ede79c63dc3da75df05f9",
+        "hdrCicp": "1/16/1",
+        "hdrSource": "ds-derived-pq-v1",
+        "derivedHdrHighlightNits": 1000,
+        "referenceWhiteNits": 203
+      },
+      "colourCheck": {
+        "method": "bt709-rounded-srgb-lab-v1",
+        "browser": "Chromium 159.0.4402.78",
+        "sourceBlob": "e919af078f062e3bef87eec122b59ede19dca3f3",
+        "referenceSha256": "2e26bd1c2dd4955b0b66ad424d8136714436c3b9b9ad6ac8b22482316e71e0b2",
+        "outputSha256": "19dd5ba20da1fc8b7ba9a1c746c4f340eaaf0359df5b742776c105fece666ce4",
+        "width": 2560,
+        "height": 1440,
+        "appliedCbCr": [
+          1.158295,
+          1.100464
+        ],
+        "reference": {
+          "pixels": 3686400,
+          "a": -3.206944,
+          "b": -7.401934
+        },
+        "decoded": {
+          "pixels": 3686400,
+          "a": -3.334424,
+          "b": -7.328679
+        },
+        "neutral": {
+          "pixels": 1186205,
+          "a": -0.061547,
+          "b": 0.01057,
+          "residualCbCr": [
+            -0.145613,
+            -0.354451
+          ]
+        },
+        "shadow": {
+          "pixels": 3153399,
+          "a": -0.129061,
+          "b": 0.071505,
+          "residualCbCr": [
+            -0.265872,
+            -0.473871
+          ]
+        },
+        "residualCbCr": [
+          -0.266851,
+          -0.469381
+        ]
+      },
+      "bytes": 275616,
+      "sha256": "19dd5ba20da1fc8b7ba9a1c746c4f340eaaf0359df5b742776c105fece666ce4",
+      "colourFeedback": {
+        "producer": "portfolio_avif.py",
+        "previous": [
+          {
+            "colourCheck": {
+              "method": "bt709-rounded-srgb-lab-v1",
+              "browser": "Chromium 159.0.4402.78",
+              "sourceBlob": "e919af078f062e3bef87eec122b59ede19dca3f3",
+              "referenceSha256": "2e26bd1c2dd4955b0b66ad424d8136714436c3b9b9ad6ac8b22482316e71e0b2",
+              "outputSha256": "59236181d8d7ff12b4f699892487d9ec80ee3dc00d957d04e6af85858939c6fa",
+              "width": 2560,
+              "height": 1440,
+              "appliedCbCr": [
+                0,
+                0
+              ],
+              "reference": {
+                "pixels": 3686400,
+                "a": -3.206944,
+                "b": -7.401934
+              },
+              "decoded": {
+                "pixels": 3686400,
+                "a": -3.65413,
+                "b": -7.012816
+              },
+              "neutral": {
+                "pixels": 1186205,
+                "a": -0.227705,
+                "b": 0.209585,
+                "residualCbCr": [
+                  -0.997054,
+                  -0.857491
+                ]
+              },
+              "shadow": {
+                "pixels": 3153399,
+                "a": -0.441359,
+                "b": 0.384091,
+                "residualCbCr": [
+                  -1.300743,
+                  -1.310357
+                ]
+              },
+              "residualCbCr": [
+                -1.319535,
+                -1.343436
+              ]
+            },
+            "baseQuality": 89,
+            "bytes": 275522
+          }
+        ]
+      }
+    },
+    "1440p/digital-shamans-nfs-unbound-announce-trailer-02.webp": {
+      "sourceBlob": "e919af078f062e3bef87eec122b59ede19dca3f3",
+      "sourceRevision": "6eb36a438f43f2de694195898158100e4a0ca467",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "artworkId": "9cc38aff-53fe-865b-959e-593eeba136cc",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 211948,
+      "sha256": "c6f353aa09dd342de65b2fc1f76987ce7d4fa39baad5c5235ffbc4ff42c08140",
+      "recipe": {
+        "quality": 92,
+        "method": 6,
+        "resize": "Lanczos",
+        "icc": "sRGB",
+        "encoder": "Magick.NET WebP",
+        "sourceGrade": "approved SDR PNG"
+      }
+    },
+    "4k/9cc38aff-53fe-865b-959e-593eeba136cc.avif": {
+      "sourceBlob": "e919af078f062e3bef87eec122b59ede19dca3f3",
+      "sourceRevision": "6eb36a438f43f2de694195898158100e4a0ca467",
+      "artworkId": "9cc38aff-53fe-865b-959e-593eeba136cc",
+      "qualityApproval": "Owner approved native Q89/Q60 and derived 1000 nit HDR for NFS Unbound, 26 December 2026",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 3840,
+      "height": 2160,
+      "recipe": {
+        "encoderVersion": "1.4.2",
+        "speed": 0,
+        "baseDepth": 10,
+        "baseChroma": "444",
+        "baseRange": "Full",
+        "baseCicp": [
+          1,
+          13,
+          1
+        ],
+        "gainMapDepth": 10,
+        "gainMapChroma": "444",
+        "gainMapDownscaling": 2,
+        "gainMapStandard": "ISO 21496-1",
+        "baseQuality": 89,
+        "gainMapQuality": 60,
+        "resize": "native",
+        "sourceGrade": "approved SDR PNG, sRGB; derived HDR 1000 nits at 203-nit white",
+        "hdrSha256": "6c675739d0e7c474d06a30f41a5e570abb7bf5040220c7096df6f9bb167aaf91",
+        "hdrCicp": "1/16/1",
+        "hdrSource": "ds-derived-pq-v1",
+        "derivedHdrHighlightNits": 1000,
+        "referenceWhiteNits": 203
+      },
+      "colourCheck": {
+        "method": "bt709-rounded-srgb-lab-v1",
+        "browser": "Chromium 159.0.4402.78",
+        "sourceBlob": "e919af078f062e3bef87eec122b59ede19dca3f3",
+        "referenceSha256": "3ba73c7e4e7015e0df08d1d4c1fa78ff4c61bdcc06b85939ea689fcba6dfd5ac",
+        "outputSha256": "e1d9675816a88f2c1954ba1c0c5f63a6776bf5ee58ea4209cb6e69ab57d8ea2e",
+        "width": 3840,
+        "height": 2160,
+        "appliedCbCr": [
+          1.080739,
+          1.163261
+        ],
+        "reference": {
+          "pixels": 8294400,
+          "a": -3.204183,
+          "b": -7.3857
+        },
+        "decoded": {
+          "pixels": 8294400,
+          "a": -3.33869,
+          "b": -7.316447
+        },
+        "neutral": {
+          "pixels": 2655887,
+          "a": -0.065964,
+          "b": 0.028705,
+          "residualCbCr": [
+            -0.15714,
+            -0.343256
+          ]
+        },
+        "shadow": {
+          "pixels": 7093199,
+          "a": -0.13212,
+          "b": 0.070587,
+          "residualCbCr": [
+            -0.214943,
+            -0.567625
+          ]
+        },
+        "residualCbCr": [
+          -0.207183,
+          -0.598005
+        ]
+      },
+      "bytes": 503784,
+      "sha256": "e1d9675816a88f2c1954ba1c0c5f63a6776bf5ee58ea4209cb6e69ab57d8ea2e",
+      "colourFeedback": {
+        "producer": "portfolio_avif.py",
+        "previous": [
+          {
+            "colourCheck": {
+              "method": "bt709-rounded-srgb-lab-v1",
+              "browser": "Chromium 159.0.4402.78",
+              "sourceBlob": "e919af078f062e3bef87eec122b59ede19dca3f3",
+              "referenceSha256": "3ba73c7e4e7015e0df08d1d4c1fa78ff4c61bdcc06b85939ea689fcba6dfd5ac",
+              "outputSha256": "aabcdff5bc8e6531f41f4cb8c7414b0567bcd00b44844ca186c04026c9e8e6f8",
+              "width": 3840,
+              "height": 2160,
+              "appliedCbCr": [
+                0,
+                0
+              ],
+              "reference": {
+                "pixels": 8294400,
+                "a": -3.204183,
+                "b": -7.3857
+              },
+              "decoded": {
+                "pixels": 8294400,
+                "a": -3.650154,
+                "b": -7.018421
+              },
+              "neutral": {
+                "pixels": 2655887,
+                "a": -0.226847,
+                "b": 0.215784,
+                "residualCbCr": [
+                  -0.962345,
+                  -0.843136
+                ]
+              },
+              "shadow": {
+                "pixels": 7093199,
+                "a": -0.436542,
+                "b": 0.368202,
+                "residualCbCr": [
+                  -1.199134,
+                  -1.405969
+                ]
+              },
+              "residualCbCr": [
+                -1.197282,
+                -1.483385
+              ]
+            },
+            "baseQuality": 89,
+            "bytes": 503648
+          }
+        ]
+      }
+    },
+    "1440p/digital-shamans-nfs-unbound-announce-trailer-06.avif": {
+      "sourceBlob": "866a9f7c4e273d4ff09981a551c7f4864b4f43cc",
+      "sourceRevision": "6eb36a438f43f2de694195898158100e4a0ca467",
+      "artworkId": "dc179d0d-6281-8e66-89ba-a4b1d0b8163d",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "recipe": {
+        "encoderVersion": "1.4.2",
+        "speed": 0,
+        "baseDepth": 10,
+        "baseChroma": "444",
+        "baseRange": "Full",
+        "baseCicp": [
+          1,
+          13,
+          1
+        ],
+        "gainMapDepth": 10,
+        "gainMapChroma": "444",
+        "gainMapDownscaling": 2,
+        "gainMapStandard": "ISO 21496-1",
+        "baseQuality": 89,
+        "gainMapQuality": 60,
+        "resize": "Lanczos",
+        "sourceGrade": "approved SDR PNG, sRGB; derived HDR 1000 nits at 203-nit white",
+        "hdrSha256": "51ee880f5d0c1e1d3dd9b19bf74367c58a3b417cee0547026adac8091c11b676",
+        "hdrCicp": "1/16/1",
+        "hdrSource": "ds-derived-pq-v1",
+        "derivedHdrHighlightNits": 1000,
+        "referenceWhiteNits": 203
+      },
+      "colourCheck": {
+        "method": "bt709-rounded-srgb-lab-v1",
+        "browser": "Chromium 159.0.4402.78",
+        "sourceBlob": "866a9f7c4e273d4ff09981a551c7f4864b4f43cc",
+        "referenceSha256": "f342e2ccc0b09dab3fbe41c494e1032b53883082424baa44fe49466df7348c6d",
+        "outputSha256": "73b63f626bc77f95a3601dae590a51c11b64ba9b0773736e289035d9b2578458",
+        "width": 2560,
+        "height": 1440,
+        "appliedCbCr": [
+          1.340247,
+          1.323611
+        ],
+        "reference": {
+          "pixels": 3686400,
+          "a": -3.405557,
+          "b": 1.158825
+        },
+        "decoded": {
+          "pixels": 3686400,
+          "a": -3.457119,
+          "b": 1.182917
+        },
+        "neutral": {
+          "pixels": 852329,
+          "a": -0.034804,
+          "b": -0.007737,
+          "residualCbCr": [
+            0.040303,
+            -0.163335
+          ]
+        },
+        "shadow": {
+          "pixels": 3103793,
+          "a": -0.051047,
+          "b": 0.020082,
+          "residualCbCr": [
+            -0.056268,
+            -0.212138
+          ]
+        },
+        "residualCbCr": [
+          -0.074367,
+          -0.210304
+        ]
+      },
+      "bytes": 196739,
+      "sha256": "73b63f626bc77f95a3601dae590a51c11b64ba9b0773736e289035d9b2578458",
+      "colourFeedback": {
+        "producer": "portfolio_avif.py",
+        "previous": [
+          {
+            "colourCheck": {
+              "method": "bt709-rounded-srgb-lab-v1",
+              "browser": "Chromium 159.0.4402.78",
+              "sourceBlob": "866a9f7c4e273d4ff09981a551c7f4864b4f43cc",
+              "referenceSha256": "f342e2ccc0b09dab3fbe41c494e1032b53883082424baa44fe49466df7348c6d",
+              "outputSha256": "98a142bc7b111c63d33cb49f2d9a7721c961462253597c9298458755286ccc8b",
+              "width": 2560,
+              "height": 1440,
+              "appliedCbCr": [
+                0,
+                0
+              ],
+              "reference": {
+                "pixels": 3686400,
+                "a": -3.405557,
+                "b": 1.158825
+              },
+              "decoded": {
+                "pixels": 3686400,
+                "a": -3.892188,
+                "b": 1.573124
+              },
+              "neutral": {
+                "pixels": 852329,
+                "a": -0.409155,
+                "b": 0.337992,
+                "residualCbCr": [
+                  -1.270308,
+                  -1.219196
+                ]
+              },
+              "shadow": {
+                "pixels": 3103793,
+                "a": -0.493252,
+                "b": 0.413568,
+                "residualCbCr": [
+                  -1.383276,
+                  -1.414161
+                ]
+              },
+              "residualCbCr": [
+                -1.410185,
+                -1.428026
+              ]
+            },
+            "baseQuality": 89,
+            "bytes": 197155
+          }
+        ]
+      }
+    },
+    "1440p/digital-shamans-nfs-unbound-announce-trailer-06.webp": {
+      "sourceBlob": "866a9f7c4e273d4ff09981a551c7f4864b4f43cc",
+      "sourceRevision": "6eb36a438f43f2de694195898158100e4a0ca467",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "artworkId": "dc179d0d-6281-8e66-89ba-a4b1d0b8163d",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 150670,
+      "sha256": "cc070bdf4d535c73200f3bfe56551e7be6ef01aeef0bff67e34da742c1c40384",
+      "recipe": {
+        "quality": 92,
+        "method": 6,
+        "resize": "Lanczos",
+        "icc": "sRGB",
+        "encoder": "Magick.NET WebP",
+        "sourceGrade": "approved SDR PNG"
+      }
+    },
+    "4k/dc179d0d-6281-8e66-89ba-a4b1d0b8163d.avif": {
+      "sourceBlob": "866a9f7c4e273d4ff09981a551c7f4864b4f43cc",
+      "sourceRevision": "6eb36a438f43f2de694195898158100e4a0ca467",
+      "artworkId": "dc179d0d-6281-8e66-89ba-a4b1d0b8163d",
+      "qualityApproval": "Owner approved native Q89/Q60 and derived 1000 nit HDR for NFS Unbound, 26 December 2026",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 3840,
+      "height": 2160,
+      "recipe": {
+        "encoderVersion": "1.4.2",
+        "speed": 0,
+        "baseDepth": 10,
+        "baseChroma": "444",
+        "baseRange": "Full",
+        "baseCicp": [
+          1,
+          13,
+          1
+        ],
+        "gainMapDepth": 10,
+        "gainMapChroma": "444",
+        "gainMapDownscaling": 2,
+        "gainMapStandard": "ISO 21496-1",
+        "baseQuality": 89,
+        "gainMapQuality": 60,
+        "resize": "native",
+        "sourceGrade": "approved SDR PNG, sRGB; derived HDR 1000 nits at 203-nit white",
+        "hdrSha256": "173a3dfaa0a6caf5e8c0b333ab830ac17743a695e46629a1f137e6eacf1081f3",
+        "hdrCicp": "1/16/1",
+        "hdrSource": "ds-derived-pq-v1",
+        "derivedHdrHighlightNits": 1000,
+        "referenceWhiteNits": 203
+      },
+      "colourCheck": {
+        "method": "bt709-rounded-srgb-lab-v1",
+        "browser": "Chromium 159.0.4402.78",
+        "sourceBlob": "866a9f7c4e273d4ff09981a551c7f4864b4f43cc",
+        "referenceSha256": "4b4cedeadbf2ad58b9a6903f486cef1ef677f5ba8557495db0ecab00c56674f8",
+        "outputSha256": "fd7dbf56e8f1e283bf3336ed3ac493b7b534bb15325c2da1c23c47c3b87a61e8",
+        "width": 3840,
+        "height": 2160,
+        "appliedCbCr": [
+          1.346382,
+          1.335749
+        ],
+        "reference": {
+          "pixels": 8294400,
+          "a": -3.396363,
+          "b": 1.150758
+        },
+        "decoded": {
+          "pixels": 8294400,
+          "a": -3.453623,
+          "b": 1.177709
+        },
+        "neutral": {
+          "pixels": 1916429,
+          "a": -0.028267,
+          "b": -0.015361,
+          "residualCbCr": [
+            0.086625,
+            -0.161184
+          ]
+        },
+        "shadow": {
+          "pixels": 6978656,
+          "a": -0.056252,
+          "b": 0.017089,
+          "residualCbCr": [
+            -0.031064,
+            -0.310847
+          ]
+        },
+        "residualCbCr": [
+          -0.062941,
+          -0.296908
+        ]
+      },
+      "bytes": 405885,
+      "sha256": "fd7dbf56e8f1e283bf3336ed3ac493b7b534bb15325c2da1c23c47c3b87a61e8",
+      "colourFeedback": {
+        "producer": "portfolio_avif.py",
+        "previous": [
+          {
+            "colourCheck": {
+              "method": "bt709-rounded-srgb-lab-v1",
+              "browser": "Chromium 159.0.4402.78",
+              "sourceBlob": "866a9f7c4e273d4ff09981a551c7f4864b4f43cc",
+              "referenceSha256": "4b4cedeadbf2ad58b9a6903f486cef1ef677f5ba8557495db0ecab00c56674f8",
+              "outputSha256": "7c9ea17a528116beccba371e825f530780a1acd673c43de033c64d783c1e26ed",
+              "width": 3840,
+              "height": 2160,
+              "appliedCbCr": [
+                0,
+                0
+              ],
+              "reference": {
+                "pixels": 8294400,
+                "a": -3.396363,
+                "b": 1.150758
+              },
+              "decoded": {
+                "pixels": 8294400,
+                "a": -3.882951,
+                "b": 1.565936
+              },
+              "neutral": {
+                "pixels": 1916429,
+                "a": -0.404165,
+                "b": 0.347111,
+                "residualCbCr": [
+                  -1.29555,
+                  -1.185945
+                ]
+              },
+              "shadow": {
+                "pixels": 6978656,
+                "a": -0.491027,
+                "b": 0.408453,
+                "residualCbCr": [
+                  -1.357414,
+                  -1.47261
+                ]
+              },
+              "residualCbCr": [
+                -1.397213,
+                -1.485554
+              ]
+            },
+            "baseQuality": 89,
+            "bytes": 405860
+          }
+        ]
+      }
+    },
+    "1440p/digital-shamans-nfs-unbound-announce-trailer-05.avif": {
+      "sourceBlob": "1f066f46e145b63a1bd039c02f526c0eb8f70c26",
+      "sourceRevision": "6eb36a438f43f2de694195898158100e4a0ca467",
+      "artworkId": "bc95af28-b6ac-8b7a-87e3-3694c7fca8b2",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "recipe": {
+        "encoderVersion": "1.4.2",
+        "speed": 0,
+        "baseDepth": 10,
+        "baseChroma": "444",
+        "baseRange": "Full",
+        "baseCicp": [
+          1,
+          13,
+          1
+        ],
+        "gainMapDepth": 10,
+        "gainMapChroma": "444",
+        "gainMapDownscaling": 2,
+        "gainMapStandard": "ISO 21496-1",
+        "baseQuality": 89,
+        "gainMapQuality": 60,
+        "resize": "Lanczos",
+        "sourceGrade": "approved SDR PNG, sRGB; derived HDR 1000 nits at 203-nit white",
+        "hdrSha256": "3f72a92442e526b1c4c123af83d7f6ff7c765f7bd2b81f89b5a54b2f753bea17",
+        "hdrCicp": "1/16/1",
+        "hdrSource": "ds-derived-pq-v1",
+        "derivedHdrHighlightNits": 1000,
+        "referenceWhiteNits": 203
+      },
+      "colourCheck": {
+        "method": "bt709-rounded-srgb-lab-v1",
+        "browser": "Chromium 159.0.4402.78",
+        "sourceBlob": "1f066f46e145b63a1bd039c02f526c0eb8f70c26",
+        "referenceSha256": "f5a1d925778e9f8e1246b1e1e1b27b22b9c3061e22d994c5538877a87bd1ae83",
+        "outputSha256": "bda40b1e2138e41ed09d7712df01b3742c96327bb94d6a58cf5d616b8180b45d",
+        "width": 2560,
+        "height": 1440,
+        "appliedCbCr": [
+          1.149704,
+          1.19968
+        ],
+        "reference": {
+          "pixels": 3686400,
+          "a": -5.596757,
+          "b": -1.576101
+        },
+        "decoded": {
+          "pixels": 3686400,
+          "a": -5.685759,
+          "b": -1.506538
+        },
+        "neutral": {
+          "pixels": 1474928,
+          "a": -0.058392,
+          "b": 0.028362,
+          "residualCbCr": [
+            -0.190297,
+            -0.280618
+          ]
+        },
+        "shadow": {
+          "pixels": 2794735,
+          "a": -0.087166,
+          "b": 0.065785,
+          "residualCbCr": [
+            -0.254886,
+            -0.316929
+          ]
+        },
+        "residualCbCr": [
+          -0.275506,
+          -0.332406
+        ]
+      },
+      "bytes": 257083,
+      "sha256": "bda40b1e2138e41ed09d7712df01b3742c96327bb94d6a58cf5d616b8180b45d",
+      "colourFeedback": {
+        "producer": "portfolio_avif.py",
+        "previous": [
+          {
+            "colourCheck": {
+              "method": "bt709-rounded-srgb-lab-v1",
+              "browser": "Chromium 159.0.4402.78",
+              "sourceBlob": "1f066f46e145b63a1bd039c02f526c0eb8f70c26",
+              "referenceSha256": "f5a1d925778e9f8e1246b1e1e1b27b22b9c3061e22d994c5538877a87bd1ae83",
+              "outputSha256": "c555d1c9bd55be33fcb43eb85a34bd83cc37159087d976cbab662101240ad704",
+              "width": 2560,
+              "height": 1440,
+              "appliedCbCr": [
+                0,
+                0
+              ],
+              "reference": {
+                "pixels": 3686400,
+                "a": -5.596757,
+                "b": -1.576101
+              },
+              "decoded": {
+                "pixels": 3686400,
+                "a": -5.955918,
+                "b": -1.26581
+              },
+              "neutral": {
+                "pixels": 1474928,
+                "a": -0.199359,
+                "b": 0.158259,
+                "residualCbCr": [
+                  -0.781006,
+                  -0.811163
+                ]
+              },
+              "shadow": {
+                "pixels": 2794735,
+                "a": -0.345616,
+                "b": 0.296432,
+                "residualCbCr": [
+                  -1.109453,
+                  -1.147037
+                ]
+              },
+              "residualCbCr": [
+                -1.189956,
+                -1.252324
+              ]
+            },
+            "baseQuality": 89,
+            "bytes": 256286
+          }
+        ]
+      }
+    },
+    "1440p/digital-shamans-nfs-unbound-announce-trailer-05.webp": {
+      "sourceBlob": "1f066f46e145b63a1bd039c02f526c0eb8f70c26",
+      "sourceRevision": "6eb36a438f43f2de694195898158100e4a0ca467",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "artworkId": "bc95af28-b6ac-8b7a-87e3-3694c7fca8b2",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 191020,
+      "sha256": "20a16f3f58e18f26c7d43e384101b18f8b818fb872b9a11f36dc1406fa010db7",
+      "recipe": {
+        "quality": 92,
+        "method": 6,
+        "resize": "Lanczos",
+        "icc": "sRGB",
+        "encoder": "Magick.NET WebP",
+        "sourceGrade": "approved SDR PNG"
+      }
+    },
+    "4k/bc95af28-b6ac-8b7a-87e3-3694c7fca8b2.avif": {
+      "sourceBlob": "1f066f46e145b63a1bd039c02f526c0eb8f70c26",
+      "sourceRevision": "6eb36a438f43f2de694195898158100e4a0ca467",
+      "artworkId": "bc95af28-b6ac-8b7a-87e3-3694c7fca8b2",
+      "qualityApproval": "Owner approved native Q89/Q60 and derived 1000 nit HDR for NFS Unbound, 26 December 2026",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 3840,
+      "height": 2160,
+      "recipe": {
+        "encoderVersion": "1.4.2",
+        "speed": 0,
+        "baseDepth": 10,
+        "baseChroma": "444",
+        "baseRange": "Full",
+        "baseCicp": [
+          1,
+          13,
+          1
+        ],
+        "gainMapDepth": 10,
+        "gainMapChroma": "444",
+        "gainMapDownscaling": 2,
+        "gainMapStandard": "ISO 21496-1",
+        "baseQuality": 89,
+        "gainMapQuality": 60,
+        "resize": "native",
+        "sourceGrade": "approved SDR PNG, sRGB; derived HDR 1000 nits at 203-nit white",
+        "hdrSha256": "e72fb5c473a1f2abf572245d362b58361c552bb6f3447f788285b1c5981484b4",
+        "hdrCicp": "1/16/1",
+        "hdrSource": "ds-derived-pq-v1",
+        "derivedHdrHighlightNits": 1000,
+        "referenceWhiteNits": 203
+      },
+      "colourCheck": {
+        "method": "bt709-rounded-srgb-lab-v1",
+        "browser": "Chromium 159.0.4402.78",
+        "sourceBlob": "1f066f46e145b63a1bd039c02f526c0eb8f70c26",
+        "referenceSha256": "9cccc2dfd748e99dcaf1be0451239f0820c7b5fa5059bd21eca779b8fcf11af9",
+        "outputSha256": "162984ca8248161f2d5dc16927fa470d279e6e8e10f2d45002d395eed606d928",
+        "width": 3840,
+        "height": 2160,
+        "appliedCbCr": [
+          0.995558,
+          1.097299
+        ],
+        "reference": {
+          "pixels": 8294400,
+          "a": -5.592232,
+          "b": -1.571359
+        },
+        "decoded": {
+          "pixels": 8294400,
+          "a": -5.709335,
+          "b": -1.473711
+        },
+        "neutral": {
+          "pixels": 3312663,
+          "a": -0.071917,
+          "b": 0.057212,
+          "residualCbCr": [
+            -0.276329,
+            -0.303397
+          ]
+        },
+        "shadow": {
+          "pixels": 6284480,
+          "a": -0.108091,
+          "b": 0.093347,
+          "residualCbCr": [
+            -0.344504,
+            -0.428139
+          ]
+        },
+        "residualCbCr": [
+          -0.383784,
+          -0.530832
+        ]
+      },
+      "bytes": 489305,
+      "sha256": "162984ca8248161f2d5dc16927fa470d279e6e8e10f2d45002d395eed606d928",
+      "colourFeedback": {
+        "producer": "portfolio_avif.py",
+        "previous": [
+          {
+            "colourCheck": {
+              "method": "bt709-rounded-srgb-lab-v1",
+              "browser": "Chromium 159.0.4402.78",
+              "sourceBlob": "1f066f46e145b63a1bd039c02f526c0eb8f70c26",
+              "referenceSha256": "9cccc2dfd748e99dcaf1be0451239f0820c7b5fa5059bd21eca779b8fcf11af9",
+              "outputSha256": "74cabd4520af5c48b8a5ba48962969e8ab1892a4e537a60119811936bbcfdf1e",
+              "width": 3840,
+              "height": 2160,
+              "appliedCbCr": [
+                0,
+                0
+              ],
+              "reference": {
+                "pixels": 8294400,
+                "a": -5.592232,
+                "b": -1.571359
+              },
+              "decoded": {
+                "pixels": 8294400,
+                "a": -5.95445,
+                "b": -1.263317
+              },
+              "neutral": {
+                "pixels": 3312663,
+                "a": -0.200716,
+                "b": 0.172709,
+                "residualCbCr": [
+                  -0.807329,
+                  -0.799566
+                ]
+              },
+              "shadow": {
+                "pixels": 6284480,
+                "a": -0.342641,
+                "b": 0.296073,
+                "residualCbCr": [
+                  -1.099691,
+                  -1.209915
+                ]
+              },
+              "residualCbCr": [
+                -1.183787,
+                -1.395032
+              ]
+            },
+            "baseQuality": 89,
+            "bytes": 489713
+          }
+        ]
+      }
+    },
+    "1440p/digital-shamans-nfs-unbound-announce-trailer-01.avif": {
+      "sourceBlob": "4cf136f2a300acdbb6457df27b99290273c87098",
+      "sourceRevision": "6eb36a438f43f2de694195898158100e4a0ca467",
+      "artworkId": "b7009b01-d146-811e-9bdd-150b7c9468a3",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "recipe": {
+        "encoderVersion": "1.4.2",
+        "speed": 0,
+        "baseDepth": 10,
+        "baseChroma": "444",
+        "baseRange": "Full",
+        "baseCicp": [
+          1,
+          13,
+          1
+        ],
+        "gainMapDepth": 10,
+        "gainMapChroma": "444",
+        "gainMapDownscaling": 2,
+        "gainMapStandard": "ISO 21496-1",
+        "baseQuality": 89,
+        "gainMapQuality": 60,
+        "resize": "Lanczos",
+        "sourceGrade": "approved SDR PNG, sRGB; derived HDR 1000 nits at 203-nit white",
+        "hdrSha256": "17af1feab363fee4424f1ee773a4fe418c5a210017ad77755ffd37604485f083",
+        "hdrCicp": "1/16/1",
+        "hdrSource": "ds-derived-pq-v1",
+        "derivedHdrHighlightNits": 1000,
+        "referenceWhiteNits": 203
+      },
+      "colourCheck": {
+        "method": "bt709-rounded-srgb-lab-v1",
+        "browser": "Chromium 159.0.4402.78",
+        "sourceBlob": "4cf136f2a300acdbb6457df27b99290273c87098",
+        "referenceSha256": "b6e8ff40a2a84e344d2fd4b85d0d1ef655fe7a0c4514eb4a879f1d98b32becc4",
+        "outputSha256": "77f142be8e8ebe775c9cb641fa40b0c4978c32bce6a3e6bb11ae7aba4f6e6f5a",
+        "width": 2560,
+        "height": 1440,
+        "appliedCbCr": [
+          1.167477,
+          1.175754
+        ],
+        "reference": {
+          "pixels": 3686400,
+          "a": 3.472994,
+          "b": -6.077178
+        },
+        "decoded": {
+          "pixels": 3686400,
+          "a": 3.353774,
+          "b": -5.990693
+        },
+        "neutral": {
+          "pixels": 414805,
+          "a": -0.027582,
+          "b": -0.042733,
+          "residualCbCr": [
+            0.059642,
+            -0.228612
+          ]
+        },
+        "shadow": {
+          "pixels": 2897145,
+          "a": -0.131396,
+          "b": 0.092681,
+          "residualCbCr": [
+            -0.286245,
+            -0.335013
+          ]
+        },
+        "residualCbCr": [
+          -0.283303,
+          -0.315203
+        ]
+      },
+      "bytes": 385483,
+      "sha256": "77f142be8e8ebe775c9cb641fa40b0c4978c32bce6a3e6bb11ae7aba4f6e6f5a",
+      "colourFeedback": {
+        "producer": "portfolio_avif.py",
+        "previous": [
+          {
+            "colourCheck": {
+              "method": "bt709-rounded-srgb-lab-v1",
+              "browser": "Chromium 159.0.4402.78",
+              "sourceBlob": "4cf136f2a300acdbb6457df27b99290273c87098",
+              "referenceSha256": "b6e8ff40a2a84e344d2fd4b85d0d1ef655fe7a0c4514eb4a879f1d98b32becc4",
+              "outputSha256": "245d15813a9d1f514c8c71daa01d48a9277e8a0eb582242441ae0770eea2030b",
+              "width": 2560,
+              "height": 1440,
+              "appliedCbCr": [
+                0,
+                0
+              ],
+              "reference": {
+                "pixels": 3686400,
+                "a": 3.472994,
+                "b": -6.077178
+              },
+              "decoded": {
+                "pixels": 3686400,
+                "a": 2.970746,
+                "b": -5.643949
+              },
+              "neutral": {
+                "pixels": 414805,
+                "a": -0.309309,
+                "b": 0.242941,
+                "residualCbCr": [
+                  -0.936368,
+                  -0.9831
+                ]
+              },
+              "shadow": {
+                "pixels": 2897145,
+                "a": -0.525023,
+                "b": 0.451642,
+                "residualCbCr": [
+                  -1.37941,
+                  -1.36451
+                ]
+              },
+              "residualCbCr": [
+                -1.398587,
+                -1.368408
+              ]
+            },
+            "baseQuality": 89,
+            "bytes": 384775
+          }
+        ]
+      }
+    },
+    "1440p/digital-shamans-nfs-unbound-announce-trailer-01.webp": {
+      "sourceBlob": "4cf136f2a300acdbb6457df27b99290273c87098",
+      "sourceRevision": "6eb36a438f43f2de694195898158100e4a0ca467",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "artworkId": "b7009b01-d146-811e-9bdd-150b7c9468a3",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 324892,
+      "sha256": "b9b102cd48bf6d5ef383333e86cf1f39042830567ce718b6d6871d11255a453a",
+      "recipe": {
+        "quality": 92,
+        "method": 6,
+        "resize": "Lanczos",
+        "icc": "sRGB",
+        "encoder": "Magick.NET WebP",
+        "sourceGrade": "approved SDR PNG"
+      }
+    },
+    "4k/b7009b01-d146-811e-9bdd-150b7c9468a3.avif": {
+      "sourceBlob": "4cf136f2a300acdbb6457df27b99290273c87098",
+      "sourceRevision": "6eb36a438f43f2de694195898158100e4a0ca467",
+      "artworkId": "b7009b01-d146-811e-9bdd-150b7c9468a3",
+      "qualityApproval": "Owner approved native Q89/Q60 and derived 1000 nit HDR for NFS Unbound, 26 December 2026",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 3840,
+      "height": 2160,
+      "recipe": {
+        "encoderVersion": "1.4.2",
+        "speed": 0,
+        "baseDepth": 10,
+        "baseChroma": "444",
+        "baseRange": "Full",
+        "baseCicp": [
+          1,
+          13,
+          1
+        ],
+        "gainMapDepth": 10,
+        "gainMapChroma": "444",
+        "gainMapDownscaling": 2,
+        "gainMapStandard": "ISO 21496-1",
+        "baseQuality": 89,
+        "gainMapQuality": 60,
+        "resize": "native",
+        "sourceGrade": "approved SDR PNG, sRGB; derived HDR 1000 nits at 203-nit white",
+        "hdrSha256": "9e46833bb1d01bc8cc0f702b1a302e607c3ebcd2f221fe27bb376c5890f279b9",
+        "hdrCicp": "1/16/1",
+        "hdrSource": "ds-derived-pq-v1",
+        "derivedHdrHighlightNits": 1000,
+        "referenceWhiteNits": 203
+      },
+      "colourCheck": {
+        "method": "bt709-rounded-srgb-lab-v1",
+        "browser": "Chromium 159.0.4402.78",
+        "sourceBlob": "4cf136f2a300acdbb6457df27b99290273c87098",
+        "referenceSha256": "5ccf3b54aaaa07aa3a2c51503a8685241927b871b772ad9d8cc99719fdd19483",
+        "outputSha256": "98a93154cdeb09e6422b615b9c9b121d6c8982c1db6109c4f978aa71a87e966f",
+        "width": 3840,
+        "height": 2160,
+        "appliedCbCr": [
+          1.159537,
+          1.179174
+        ],
+        "reference": {
+          "pixels": 8294400,
+          "a": 3.445853,
+          "b": -6.064506
+        },
+        "decoded": {
+          "pixels": 8294400,
+          "a": 3.346555,
+          "b": -5.984397
+        },
+        "neutral": {
+          "pixels": 935681,
+          "a": -0.040236,
+          "b": -0.004738,
+          "residualCbCr": [
+            0.004889,
+            -0.233933
+          ]
+        },
+        "shadow": {
+          "pixels": 6516414,
+          "a": -0.111934,
+          "b": 0.075287,
+          "residualCbCr": [
+            -0.182051,
+            -0.442089
+          ]
+        },
+        "residualCbCr": [
+          -0.205827,
+          -0.377996
+        ]
+      },
+      "bytes": 717743,
+      "sha256": "98a93154cdeb09e6422b615b9c9b121d6c8982c1db6109c4f978aa71a87e966f",
+      "colourFeedback": {
+        "producer": "portfolio_avif.py",
+        "previous": [
+          {
+            "colourCheck": {
+              "method": "bt709-rounded-srgb-lab-v1",
+              "browser": "Chromium 159.0.4402.78",
+              "sourceBlob": "4cf136f2a300acdbb6457df27b99290273c87098",
+              "referenceSha256": "5ccf3b54aaaa07aa3a2c51503a8685241927b871b772ad9d8cc99719fdd19483",
+              "outputSha256": "8e7317400df5118434943235e1f3fd41f78f8ac104bdd04d9f8f8696b20d86a0",
+              "width": 3840,
+              "height": 2160,
+              "appliedCbCr": [
+                0,
+                0
+              ],
+              "reference": {
+                "pixels": 8294400,
+                "a": 3.445853,
+                "b": -6.064506
+              },
+              "decoded": {
+                "pixels": 8294400,
+                "a": 2.971392,
+                "b": -5.640948
+              },
+              "neutral": {
+                "pixels": 935681,
+                "a": -0.310427,
+                "b": 0.27951,
+                "residualCbCr": [
+                  -1.006075,
+                  -0.929154
+                ]
+              },
+              "shadow": {
+                "pixels": 6516414,
+                "a": -0.494692,
+                "b": 0.430193,
+                "residualCbCr": [
+                  -1.265064,
+                  -1.429194
+                ]
+              },
+              "residualCbCr": [
+                -1.312998,
+                -1.399847
+              ]
+            },
+            "baseQuality": 89,
+            "bytes": 717933
+          }
+        ]
+      }
+    }
+  }
+}

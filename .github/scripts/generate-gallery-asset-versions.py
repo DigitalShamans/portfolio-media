@@ -6,6 +6,9 @@ from pathlib import Path, PurePosixPath
 import re
 from shutil import copyfile
 import subprocess
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import portfolio_delivery
 from urllib.parse import quote, unquote, urlsplit
 
 
@@ -53,6 +56,7 @@ def preferred_image(images, rendition='preview'):
 
 
 def gallery_versions(tracked, webps, releases):
+    avif_index = portfolio_delivery.records(ROOT)
     delivery = json.loads((ROOT / '_data/gallery_delivery.json').read_text(encoding='utf-8'))
     local_galleries = delivery.get('local_galleries', {})
     original_sources = delivery.get('gallery_original_sources', {})
@@ -148,6 +152,15 @@ def gallery_versions(tracked, webps, releases):
                 avif = preview.with_suffix('.avif')
                 if avif in tracked:
                     files_for_image['avif'] = asset_url(avif, tracked[avif])
+                routes = avif_index.get(folder, {})
+                for kind, key in [('avif', '1440p/' + avif.name),
+                                  ('originalAvif', f'4k/{artwork_id}.avif')]:
+                    if key not in routes or (kind == 'originalAvif' and not allows_full_size):
+                        continue
+                    record = routes[key]
+                    if record['original'] != name or record['artworkId'] != artwork_id:
+                        raise ValueError(f'AVIF mapping mismatch for {folder}/{name}')
+                    files_for_image[kind] = portfolio_delivery.url(folder, key, record)
         versions[folder] = files
     return versions
 

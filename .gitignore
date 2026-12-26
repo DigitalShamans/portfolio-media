@@ -20,3 +20,10 @@ $RECYCLE.BIN/
 /_data/portfolio_metadata_versions.json
 /_data/portfolio_filters.json
 /gallery-webp-state.json
+
+# Public gallery assets are WebP only. AVIFs and originals belong in private storage.
+/galleries/**/*.avif
+/galleries/**/*.jpg
+/galleries/**/*.jpeg
+/galleries/**/*.png
+/galleries/**/4k/

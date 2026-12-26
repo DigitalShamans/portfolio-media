@@ -57,6 +57,9 @@ runs:
     - name: Validate homepage gallery links and publish gallery listings
       shell: bash
       run: python3 .github/scripts/validate-homepage-gallery-links.py ./_site --write-listings
+    - name: Reject non-WebP gallery images in the Pages artifact
+      shell: bash
+      run: python3 .github/scripts/portfolio_delivery.py _site
     - name: Verify the built gallery renderer
       shell: bash
       env:

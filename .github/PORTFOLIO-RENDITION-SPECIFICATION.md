@@ -2,21 +2,35 @@
 
 This is the existing approved adaptive HDR AVIF delivery standard, consolidated into a single, versioned reference for the studio and personal portfolios. The machine-readable source is [portfolio-rendition-spec.json](portfolio-rendition-spec.json). Read both before preparing any gallery image, including a one-off agent script, Gallery Editor export, Image Processor workflow or private publisher change. Do not copy historic Sniper Elite 4 SDR example settings or treat a failed encoder as permission to substitute a recipe.
 
+## Gallery hosting rule for every agent and tool
+
+The public GitHub Pages checkout has a 1 GB budget. **WebP is the only gallery image format allowed there.** Store only the 2560 preview fallback at `galleries/<slug>/1440p/<stem>.webp`. This applies to Studio and Personal, all galleries, single-file edits, batches, exports and recovery. No AVIF at either size and no original JPG, PNG, alternate format or native 4K file may be checked in, copied into the site build or uploaded to Pages. Git ignores alone do not enforce this. The only current exception is the Branding gallery. Its 28 PNGs and one JPG are listed in the public build’s fixed Branding allowlist. This exception does not cover any AVIF or a new image.
+
+Store AVIFs in the private `DigitalShamans/portfolio-media-private` repository at `renditions/<slug>/1440p/<stem>.avif` and `renditions/<slug>/4k/<artwork-uuid>.avif`. Retain approved original JPGs under `public/<slug>/` there and keep source PNGs under `galleries_PNG/<slug>/`. Preserve the existing protected-media controls. Never add private masters or unpublished art to a delivery allowlist. Only approved renditions are accessible to visitors through Gallery Media. A private repository does not make those delivery URLs confidential.
+
+Verify the exact source, UUID, revision, receipt, browser colour and fallback as specified. Bind each AVIF's blob, size, SHA-256, original filename and artwork UUID in private `public-renditions.json` and public `_data/avif-renditions.json`. Upload to private storage first. Verify each approved service URL, MIME type and exact bytes before switching the public mapping. Run the actual-file gate and check the published Studio and Personal routes. If private delivery fails, preserve working WebP and approved JPG fallbacks and repair the route. Never use public GitHub as temporary AVIF storage.
+
 ## Required output
 
 | | 2560 preview | Native 4K tier |
 |---|---|---|
-| Output | `galleries/<gallery>/1440p/<original-stem>.avif` | `galleries/<gallery>/4k/<artwork-uuid>.avif` |
+| Output | `renditions/<gallery>/1440p/<original-stem>.avif (private)` | `renditions/<gallery>/4k/<artwork-uuid>.avif (private)` |
 | Source | Best approved original, not another compressed preview | Best approved native original, never an upscaled preview |
 | Resize | Lanczos, width at most 2560, retain aspect and orientation | Original native dimensions, retain aspect and orientation |
 | AVIF | Adaptive ISO 21496-1 HDR gain map | Same adaptive structure |
 | Base | 10-bit YUV 4:4:4 full-range sRGB, CICP 1/13/1 | Same |
 | Gain map | 10-bit 4:4:4, half width and half height rounded up (1280×720 for 2560×1440) | 1920×1080 for 3840×2160 |
 | Encoder | libavif 1.4.2, speed 0 | libavif 1.4.2, speed 0 |
-| Quality | Start at Q89 base and Q60 map | Spy Base Q89/Q60. Elsewhere use the owner-approved native base quality with Q60 map |
+| Quality | Start at Q89 base and Q60 map | Q89 base and Q60 map for every gallery |
 | Independent fallback | WebP Q92, method 6, sRGB ICC | Approved original JPG |
 
-Preserve the accepted SDR look and use a real or explicitly reviewed derived HDR grade, not a fabricated gain map or an 8-bit SDR file renamed as adaptive AVIF. Colour-manage the source and keep high-precision intermediates. Use one SDR endpoint and one authored HDR endpoint. Preserve originals, exact filename stems, canonical artwork UUIDs, comparison order and source approval. No private/protected originals may enter the public gallery. Keep fallback files independent. The approved delivery diagram selects native tier above 2560 CSS pixels and preview at or below 2560. Touch/mobile remains preview. Keep the existing renderer's fallback and cache safeguards. Verify the responsive boundary separately when changing renderer code.
+## Standing approval for both portfolios
+
+These settings are approved for every Studio and Personal gallery, including future galleries, comparisons, replacements, batch conversions and retries. Apply them automatically. Do not request approval per gallery, image, tier or pass.
+
+Use the approved HDR master when available. Otherwise the automatic encoder derives the HDR endpoint from the approved, uncorrected SDR reference for that tier. It uses the Image Processor highlight curve, 203-nit reference white and a 1,000-nit highlight target. It keeps shadows and midtones at the SDR reference scale and smoothly lifts highlights above 65% linear luminance. Every retry uses the same fixed endpoint. A specified master that is missing or invalid must be repaired. Never silently substitute a derived grade for it.
+
+Preserve the accepted SDR look, source permissions, original files, exact filename stems, artwork UUIDs, order and independent fallbacks. Colour-manage the source and keep high-precision intermediates. The standing settings do not grant rights to publish private or protected originals. The approved delivery diagram selects native tier above 2560 CSS pixels and preview at or below 2560. Touch/mobile remains preview. Keep the existing renderer's fallback and cache safeguards. Verify the responsive boundary separately when changing renderer code.
 
 ## Mandatory hue compensation for every AVIF
 
@@ -28,13 +42,13 @@ In the December 2026 Sniper Elite 4 comparison, switching from the BT.601 path t
 
 ### Automatic conversion for every AVIF
 
-Use the [automatic encoder](scripts/portfolio_avif.py) for each artwork and delivery tier. This is the production entry point for both portfolios, including batches, replacements, comparisons and work prepared in desktop tools. A raw export or a standalone checker run cannot provide the required feedback history. The automatic encoder runs privately, before staging any public files.
+Use the [automatic encoder](scripts/portfolio_avif.py) for each artwork and delivery tier. This is the production entry point for both portfolios, including batches, replacements, comparisons and work prepared in desktop tools. A raw export or a standalone checker run cannot provide the required feedback history. The automatic encoder runs privately, before staging any public files. Only WebP previews belong on Pages. Validate private-host delivery before updating the gallery routes.
 
 1. Verify the approved original, its Git identity and ICC interpretation. Orient, colour-manage and resize the SDR rendering at high precision. Export the uncorrected working pixels as a NumPy H × W × 3 floating-point array in nonlinear sRGB, values in [0,1], at the exact output dimensions. Use at least float32. Never prepare it from a WebP, prior AVIF, thumbnail or previously compensated input.
-2. Supply the aligned, approved HDR endpoint at the same dimensions. Use a still PQ AVIF with its own tags, or a high-precision PQ PNG or Y4M with its actual CICP. An approved grade and authorisation are still required. Do not invent a grade, native quality or HDR tags.
+2. If an approved HDR master is available, supply it at the same dimensions as a tagged still PQ AVIF or a high-precision PQ PNG or Y4M with its actual CICP. Otherwise omit both `hdr` and `hdrCicp` to derive a 16-bit BT.709 PQ endpoint automatically.
 3. Run **one command** for that pair. The program writes the private 16-bit sRGB reference PNG directly from the working array, starts with zero correction and encodes the adaptive AVIF. It automatically decodes, measures, corrects and re-encodes each attempt. Do not enter offsets or copy adjustments from another image.
 4. Only a passing conversion creates the new result directory. Review the decoded base, shadows, highlights, gradients and local colour. Decode with the map ignored and verify the reconstructed HDR against its approved endpoint at simulated 400, 600, 1,000 and 1,400 nits with 203-nit reference white. Record physical display checks separately. A visible deviation blocks release even when averages pass. Review WebP/JPG fallbacks independently.
-5. After review, stage only the intended tier file and merge the matching entry from `receipt.json` into the gallery receipt. Keep the specification ID current and preserve unrelated entries. Keep `reference.png`, jobs, arrays, source files, grades, paths and logs private. Run the actual-file gate below.
+5. After review, stage only the intended AVIF in private storage and merge the matching entry from `receipt.json` into the gallery receipt. Keep the specification ID current and preserve unrelated entries. Keep `reference.png`, jobs, arrays, source files, grades, paths and logs private. Run the actual-file gate below.
 
 ### Private production command
 
@@ -55,13 +69,11 @@ The example shows the job format. Replace placeholders with real approved values
   "sourceBlob": "<approved Git blob>",
   "sourceRevision": "<approved Git revision>",
   "sourceGrade": "approved SDR JPG",
-  "reference": "preview-srgb.npy",
-  "hdr": "preview-pq.png",
-  "hdrCicp": "1/16/1"
+  "reference": "preview-srgb.npy"
 }
 ```
 
-Use `1/16/1` for the approved BT.709 PQ pair or `9/16/9` for the approved BT.2020 PQ pair as appropriate. Omit `hdrCicp` for tagged PQ AVIF masters. For `4k`, switch to the native working pixels and native HDR endpoint. Include integer `baseQuality` and a nonempty `qualityApproval` reference where the policy has no preset for that gallery. The output name uses the artwork UUID. Run separate jobs for each size and every batch member.
+For a supplied master add `hdr` with its filename. Set `hdrCicp` to `1/16/1` for BT.709 PQ or `9/16/9` for BT.2020 PQ on PNG or Y4M. Omit `hdrCicp` for tagged PQ AVIF masters. For `4k`, supply native working pixels and the matching native master if available. The output name uses the artwork UUID. Q89/Q60 applies automatically. No `qualityApproval` field is needed. Run separate jobs for each size and every batch member.
 
 ### How automatic correction works
 
@@ -79,8 +91,6 @@ Each included 2560 preview must be **at most 450,000 actual file bytes** includi
 
 Start AVIF at Q89 SDR base and WebP at Q92. If a preview exceeds the cap, lower only that file’s AVIF SDR base quality or WebP quality until it fits. This routine adjustment requires no further owner approval. Leave every other setting unchanged, including Q60 gain maps, AVIF speed 0 at both sizes, WebP method 6, the embedded sRGB ICC profile and Lanczos resizing. Do not tune a compliant counterpart or apply preview reductions to 4K.
 
-The owner approved deriving Spy Base’s adaptive HDR grade from the approved SDR originals, with a 1000-nit highlight target. Preserve the SDR base. This approval only covers Spy Base.
-
 ## Release gate
 
 Run the following checks on the actual files with libavif 1.4.2. Supply `--decoder <path-to-avifdec>` locally or use the pinned Linux download in CI.
@@ -93,7 +103,7 @@ Run the following checks on the actual files with libavif 1.4.2. Supply `--decod
 
 Store receipts in `_data/rendition-receipts/<gallery>.json` with the policy ID in `specification`. Key `files` by gallery-relative path, for example `1440p/example.avif`. Every changed rendition needs its artwork UUID, SHA-256, actual byte count, source Git blob and revision, source and output dimensions, and actual encoder recipe. Output bytes cannot reliably identify encoder quality or speed. Retain the encoding record. For byte-identical reuse, carry forward only verified publisher records identifying the exact source, output and recipe. Never invent settings for legacy files.
 
-- Record AVIF encoder version, speed, base and map qualities, depth, chroma, base range and CICP, map downscaling, and resize mode. Record the approved native quality reference when a gallery has no native base quality in the policy.
+- Record AVIF encoder version, speed, base and map qualities, depth, chroma, base range and CICP, map downscaling, and resize mode. Record the HDR source, SHA-256, CICP and, for derived grades, the highlight target and reference white.
 - Record WebP quality, method, resize and ICC. For either tuned format, include measured byte counts keyed by quality under `tuning.attempts`. Show that the initial quality exceeded the limit and that the final measurement matches the delivered file.
 - Verify SDR and HDR properties, colour, map dimensions, UUIDs, order, independent WebP and approved JPG fallbacks, and exact file hashes. Report the maximum and mean per preview format. Block publication on any failure.
 - The private legacy publisher may reuse unchanged bytes. It must stop before producing or uploading new public previews until it supports this specification. Preserve protected media and unpublished originals.
