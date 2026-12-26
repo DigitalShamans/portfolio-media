@@ -2098,6 +2098,10 @@
         "themes": {
           "source": "manual",
           "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-26T12:39:39.3265841+00:00"
         }
       },
       "tags": [
@@ -2121,7 +2125,8 @@
       ],
       "themes": [
         "Arch-Viz"
-      ]
+      ],
+      "title": "Furniture - ArchViz"
     },
     "05a3c30c-00c5-87cc-b309-697dfa645da0": {
       "media": [
@@ -2997,6 +3002,14 @@
         "project": {
           "source": "manual",
           "modifiedAt": "2026-12-25T23:22:31.2559184+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-26T12:39:39.3265841+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-26T12:39:39.3265841+00:00"
         }
       },
       "tags": [
@@ -3022,7 +3035,9 @@
       "themes": [
         "Military"
       ],
-      "project": "Sniper Ghost Warrior 2"
+      "project": "Sniper Ghost Warrior 2",
+      "artStyle": "Realistic",
+      "title": "Sniper Rifle - CheyTac M-200 Intervention 10.4mm"
     },
     "09ca8f89-8aee-83e1-a052-640089b1949e": {
       "media": [
@@ -3561,6 +3576,14 @@
         "project": {
           "source": "manual",
           "modifiedAt": "2026-12-25T23:22:31.2559184+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-26T12:39:39.3265841+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-26T12:39:39.3265841+00:00"
         }
       },
       "tags": [
@@ -3586,7 +3609,9 @@
       "themes": [
         "Military"
       ],
-      "project": "Sniper Ghost Warrior 2"
+      "project": "Sniper Ghost Warrior 2",
+      "artStyle": "Realistic",
+      "title": "Sniper Rifle - DSR-50 12.7mm"
     },
     "0a74e9c5-6de8-846b-9613-cf6d7555aa7f": {
       "media": [
@@ -5493,6 +5518,14 @@
         "project": {
           "source": "manual",
           "modifiedAt": "2026-12-25T23:22:31.2559184+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-26T12:39:39.3265841+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-26T12:39:39.3265841+00:00"
         }
       },
       "tags": [
@@ -5518,7 +5551,9 @@
       "themes": [
         "Military"
       ],
-      "project": "Sniper Ghost Warrior 2"
+      "project": "Sniper Ghost Warrior 2",
+      "artStyle": "Realistic",
+      "title": "Sniper Rifle - Vintorez 7.62mm"
     },
     "0f60804e-4d29-8e98-8ed6-ae62896725ec": {
       "media": [
@@ -10424,6 +10459,10 @@
         "themes": {
           "source": "manual",
           "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-26T12:39:39.3265841+00:00"
         }
       },
       "tags": [
@@ -10446,7 +10485,8 @@
       ],
       "themes": [
         "Arch-Viz"
-      ]
+      ],
+      "title": "High Poly Models - Chandeliers"
     },
     "1a9296d6-fc81-83eb-a915-1ed505b92b5f": {
       "media": [
@@ -11144,6 +11184,10 @@
         "themes": {
           "source": "manual",
           "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-26T12:39:39.3265841+00:00"
         }
       },
       "tags": [
@@ -11167,7 +11211,8 @@
       ],
       "themes": [
         "Arch-Viz"
-      ]
+      ],
+      "title": "Furniture - ArchViz"
     },
     "1bcb72ba-9f37-85db-ba7b-04442cc1950e": {
       "media": [
@@ -11830,6 +11875,10 @@
         "caption": {
           "source": "manual",
           "modifiedAt": "2026-12-25T23:22:31.2559184+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-26T12:39:39.3265841+00:00"
         }
       },
       "tags": [
@@ -11889,7 +11938,8 @@
       "genre": [
         "VR First Person Physics-Based Shooter"
       ],
-      "caption": "Ptolemaic Period"
+      "caption": "Ptolemaic Period",
+      "title": "Hard Bullet - Egypt - Room E"
     },
     "1da9191e-8f7e-8bf6-8e7f-81991aadafa9": {
       "media": [
@@ -14341,6 +14391,10 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-26T12:39:39.3265841+00:00"
         }
       },
       "tags": [
@@ -14350,7 +14404,8 @@
       "width": 3840,
       "height": 2160,
       "artStyle": "Stylised",
-      "description": "A vertical hilt detail shows the wrapped handle, cross-bound guard and short bands above the pommel."
+      "description": "A vertical hilt detail shows the wrapped handle, cross-bound guard and short bands above the pommel.",
+      "title": "Stylised Sword - 2/2"
     },
     "23af4a71-68a6-86f0-9337-66af7a89b997": {
       "media": [
@@ -15499,6 +15554,14 @@
         "project": {
           "source": "manual",
           "modifiedAt": "2026-12-25T23:22:31.2559184+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-26T12:39:39.3265841+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-26T12:39:39.3265841+00:00"
         }
       },
       "tags": [
@@ -15524,7 +15587,9 @@
       "themes": [
         "Military"
       ],
-      "project": "Sniper Ghost Warrior 2"
+      "project": "Sniper Ghost Warrior 2",
+      "artStyle": "Realistic",
+      "title": "Sniper Rifle - Barrett XM500"
     },
     "25dff007-c899-813c-bac0-d4acebb48ecd": {
       "media": [
@@ -17621,6 +17686,14 @@
         "project": {
           "source": "manual",
           "modifiedAt": "2026-12-25T23:22:31.2559184+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-26T12:39:39.3265841+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-26T12:39:39.3265841+00:00"
         }
       },
       "tags": [
@@ -17646,7 +17719,9 @@
       "themes": [
         "Military"
       ],
-      "project": "Sniper Ghost Warrior 2"
+      "project": "Sniper Ghost Warrior 2",
+      "artStyle": "Realistic",
+      "title": "Sniper Rifle - Accuracy International AW50"
     },
     "2b2292e5-88fb-8cfa-8557-5da83075700b": {
       "media": [
@@ -22131,6 +22206,10 @@
         "themes": {
           "source": "manual",
           "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-26T12:39:39.3265841+00:00"
         }
       },
       "tags": [
@@ -22154,7 +22233,8 @@
       ],
       "themes": [
         "Arch-Viz"
-      ]
+      ],
+      "title": "Furniture - ArchViz"
     },
     "35003984-09dc-8f56-b335-a5dfd6964fcc": {
       "media": [
@@ -24248,6 +24328,10 @@
         "themes": {
           "source": "manual",
           "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-26T12:39:39.3265841+00:00"
         }
       },
       "tags": [
@@ -24271,7 +24355,8 @@
       ],
       "themes": [
         "Arch-Viz"
-      ]
+      ],
+      "title": "Furniture - ArchViz"
     },
     "3a6fc249-2bde-833e-bafd-9bdc851f37ab": {
       "media": [
@@ -24889,6 +24974,10 @@
         "themes": {
           "source": "manual",
           "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-26T12:39:39.3265841+00:00"
         }
       },
       "tags": [
@@ -24912,7 +25001,8 @@
       ],
       "themes": [
         "Arch-Viz"
-      ]
+      ],
+      "title": "Furniture - ArchViz"
     },
     "3be3aaab-1072-8f5d-9ce2-a4a53ce2c20a": {
       "media": [
@@ -28030,6 +28120,10 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-26T12:39:39.3265841+00:00"
         }
       },
       "tags": [
@@ -28039,7 +28133,8 @@
       "width": 1920,
       "height": 1080,
       "artStyle": "Stylised",
-      "description": "A full-length front view places the narrow faceted blade and wood-wrapped hilt against dark gray."
+      "description": "A full-length front view places the narrow faceted blade and wood-wrapped hilt against dark gray.",
+      "title": "Stylised Sword"
     },
     "4282e44d-6e4f-8ab0-b755-419e36c04a17": {
       "media": [
@@ -35172,6 +35267,10 @@
         "caption": {
           "source": "manual",
           "modifiedAt": "2026-12-25T23:22:31.2559184+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-26T12:39:39.3265841+00:00"
         }
       },
       "tags": [
@@ -35231,7 +35330,8 @@
       "genre": [
         "VR First Person Physics-Based Shooter"
       ],
-      "caption": "Ptolemaic Period"
+      "caption": "Ptolemaic Period",
+      "title": "Hard Bullet - Egypt - Room E"
     },
     "5526192d-b52b-83c0-be58-4b5127f7eb9f": {
       "media": [
@@ -35393,6 +35493,10 @@
         "themes": {
           "source": "manual",
           "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "contributors": {
+          "source": "manual",
+          "modifiedAt": "2026-12-26T12:39:39.3265841+00:00"
         }
       },
       "tags": [
@@ -35407,6 +35511,12 @@
       "themes": [
         "Military",
         "Technology"
+      ],
+      "contributors": [
+        {
+          "name": "Artur Perzyna",
+          "role": "3D Artist"
+        }
       ]
     },
     "55eaa407-a736-828e-89bc-cc5a3eccf3e3": {
@@ -40268,6 +40378,10 @@
         "genre": {
           "source": "manual",
           "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-26T12:39:39.3265841+00:00"
         }
       },
       "tags": [
@@ -40290,7 +40404,8 @@
       "artStyle": "Realistic",
       "genre": [
         "Arch-Viz"
-      ]
+      ],
+      "title": "Furniture - ArchViz"
     },
     "5f70ee1e-e6fd-8ffb-86c5-71f6b93b5b98": {
       "media": [
@@ -45279,6 +45394,14 @@
         "project": {
           "source": "manual",
           "modifiedAt": "2026-12-25T23:22:31.2559184+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-26T12:39:39.3265841+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-26T12:39:39.3265841+00:00"
         }
       },
       "tags": [
@@ -45304,7 +45427,9 @@
       "themes": [
         "Military"
       ],
-      "project": "Sniper Ghost Warrior 2"
+      "project": "Sniper Ghost Warrior 2",
+      "artStyle": "Realistic",
+      "title": "Sniper Rifle - Remington MSR 7.62mm"
     },
     "6c0c5492-feec-8047-b8d2-34a23907c0c2": {
       "media": [
@@ -49925,6 +50050,10 @@
         "themes": {
           "source": "manual",
           "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-26T12:39:39.3265841+00:00"
         }
       },
       "tags": [
@@ -49949,7 +50078,8 @@
       ],
       "themes": [
         "Arch-Viz"
-      ]
+      ],
+      "title": "Furniture - ArchViz"
     },
     "77f16355-a46e-8d72-845f-fb857a075ddb": {
       "media": [
@@ -54845,6 +54975,10 @@
         "themes": {
           "source": "manual",
           "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-26T12:39:39.3265841+00:00"
         }
       },
       "tags": [
@@ -54868,7 +55002,8 @@
       ],
       "themes": [
         "Arch-Viz"
-      ]
+      ],
+      "title": "Furniture - ArchViz"
     },
     "84408425-f384-8a82-9609-bd4935ff122f": {
       "media": [
@@ -55036,6 +55171,10 @@
         "themes": {
           "source": "manual",
           "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-26T12:39:39.3265841+00:00"
         }
       },
       "tags": [
@@ -55060,7 +55199,8 @@
       ],
       "themes": [
         "Arch-Viz"
-      ]
+      ],
+      "title": "Furniture - ArchViz"
     },
     "86084dff-1f2d-8c7a-89ca-c21657db07a3": {
       "media": [
@@ -56194,6 +56334,10 @@
         "project": {
           "source": "manual",
           "modifiedAt": "2026-12-25T23:22:31.2559184+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-26T12:39:39.3265841+00:00"
         }
       },
       "tags": [
@@ -56208,7 +56352,8 @@
       "height": 2160,
       "description": "Two cutaway views show an aircraft cockpit with paired dark seats, instrument panels and portions of the surrounding cabin shell.",
       "artStyle": "Realistic",
-      "project": "Take Off: The Flight Simulator"
+      "project": "Take Off: The Flight Simulator",
+      "title": "Boeing 747 Cockpit Interior"
     },
     "88ac8484-09da-87d6-af30-150165e0423c": {
       "media": [
@@ -58148,6 +58293,10 @@
         "themes": {
           "source": "manual",
           "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "contributors": {
+          "source": "manual",
+          "modifiedAt": "2026-12-26T12:39:39.3265841+00:00"
         }
       },
       "tags": [
@@ -58171,6 +58320,12 @@
       ],
       "themes": [
         "Arch-Viz"
+      ],
+      "contributors": [
+        {
+          "name": "Artur Perzyna",
+          "role": "3D Artist"
+        }
       ]
     },
     "8c2067af-586f-8349-967e-40bd9884b389": {
@@ -58814,6 +58969,10 @@
         "themes": {
           "source": "manual",
           "modifiedAt": "2026-12-25T15:17:56.3157350+00:00"
+        },
+        "contributors": {
+          "source": "manual",
+          "modifiedAt": "2026-12-26T12:39:39.3265841+00:00"
         }
       },
       "tags": [
@@ -58828,6 +58987,12 @@
       "themes": [
         "Military",
         "Technology"
+      ],
+      "contributors": [
+        {
+          "name": "Artur Perzyna",
+          "role": "3D Artist"
+        }
       ]
     },
     "8d02831c-79e4-863e-8b4b-7631f8bf97d2": {
@@ -62890,6 +63055,14 @@
         "project": {
           "source": "manual",
           "modifiedAt": "2026-12-25T23:22:31.2559184+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-26T12:39:39.3265841+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-26T12:39:39.3265841+00:00"
         }
       },
       "tags": [
@@ -62915,7 +63088,9 @@
       "themes": [
         "Military"
       ],
-      "project": "Sniper Ghost Warrior 2"
+      "project": "Sniper Ghost Warrior 2",
+      "artStyle": "Realistic",
+      "title": "Sniper Rifle - Remington MSR 7.62mm"
     },
     "976aaa82-b61b-8381-803e-702a772c8565": {
       "media": [
@@ -62951,7 +63126,7 @@
         },
         "artStyle": {
           "source": "manual",
-          "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+          "modifiedAt": "2026-12-26T12:39:39.3265841+00:00"
         },
         "engine": {
           "source": "manual",
@@ -62960,6 +63135,10 @@
         "project": {
           "source": "manual",
           "modifiedAt": "2026-12-25T21:02:17.6173159+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-26T12:39:39.3265841+00:00"
         }
       },
       "tags": [
@@ -62976,9 +63155,10 @@
       "platforms": [
         "PC"
       ],
-      "artStyle": "Realistic",
+      "artStyle": "Stylised",
       "engine": "VRay",
-      "project": "Fan Art"
+      "project": "Fan Art",
+      "title": "Castle Gear - Arm"
     },
     "97b46165-9ac4-8a2c-8884-b39216fa7285": {
       "media": [
@@ -66033,6 +66213,14 @@
         "project": {
           "source": "manual",
           "modifiedAt": "2026-12-25T23:22:31.2559184+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-26T12:39:39.3265841+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-26T12:39:39.3265841+00:00"
         }
       },
       "tags": [
@@ -66058,7 +66246,9 @@
       "themes": [
         "Military"
       ],
-      "project": "Sniper Ghost Warrior 2"
+      "project": "Sniper Ghost Warrior 2",
+      "artStyle": "Realistic",
+      "title": "Sniper Rifle - DSR-50 12.7mm"
     },
     "9c4f866d-71bf-8a29-bec4-50b9789d8ec5": {
       "media": [
@@ -68191,6 +68381,10 @@
         "themes": {
           "source": "manual",
           "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-26T12:39:39.3265841+00:00"
         }
       },
       "tags": [
@@ -68215,7 +68409,8 @@
       ],
       "themes": [
         "Arch-Viz"
-      ]
+      ],
+      "title": "Furniture - ArchViz"
     },
     "a1abf4b9-8a81-8700-b5e3-8e485107096f": {
       "media": [
@@ -71373,6 +71568,10 @@
         "themes": {
           "source": "manual",
           "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-26T12:39:39.3265841+00:00"
         }
       },
       "tags": [
@@ -71396,7 +71595,8 @@
       ],
       "themes": [
         "Arch-Viz"
-      ]
+      ],
+      "title": "Furniture - ArchViz"
     },
     "ab8a8353-aa6c-87fd-9d63-0d2a0c708ac2": {
       "media": [
@@ -73434,7 +73634,7 @@
         },
         "tags": {
           "source": "manual",
-          "modifiedAt": "2026-12-25T21:32:08.9633305+00:00"
+          "modifiedAt": "2026-12-26T12:39:39.3265841+00:00"
         },
         "width": {
           "source": "derived",
@@ -73467,11 +73667,22 @@
         "project": {
           "source": "manual",
           "modifiedAt": "2026-12-25T23:22:31.2559184+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-26T12:39:39.3265841+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-26T12:39:39.3265841+00:00"
         }
       },
       "tags": [
         "Weapons",
-        "XM312"
+        "XM312",
+        "Turret",
+        "Gun",
+        "Tripod"
       ],
       "width": 1920,
       "height": 1080,
@@ -73489,7 +73700,9 @@
       "themes": [
         "Military"
       ],
-      "project": "Sniper Ghost Warrior 2"
+      "project": "Sniper Ghost Warrior 2",
+      "artStyle": "Realistic",
+      "title": "Turret - XM 312 12.7mm"
     },
     "b0afddeb-6b9b-81c9-ba52-43fb396729a8": {
       "media": [
@@ -77309,6 +77522,14 @@
         "project": {
           "source": "manual",
           "modifiedAt": "2026-12-25T23:22:31.2559184+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-26T12:39:39.3265841+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-26T12:39:39.3265841+00:00"
         }
       },
       "tags": [
@@ -77334,7 +77555,9 @@
       "themes": [
         "Military"
       ],
-      "project": "Sniper Ghost Warrior 2"
+      "project": "Sniper Ghost Warrior 2",
+      "artStyle": "Realistic",
+      "title": "Sniper Rifle - Accuracy International AW50"
     },
     "b9b753db-3e47-8ea7-a62b-b7dc0da69e11": {
       "media": [
@@ -78417,6 +78640,10 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-26T12:39:39.3265841+00:00"
         }
       },
       "tags": [
@@ -78426,7 +78653,8 @@
       "width": 1920,
       "height": 1080,
       "artStyle": "Stylised",
-      "description": "A three-quarter view presents the full pale-blue fantasy sword, from the wrapped grip to the chipped blade edge."
+      "description": "A three-quarter view presents the full pale-blue fantasy sword, from the wrapped grip to the chipped blade edge.",
+      "title": "Stylised Sword - Wireframe"
     },
     "bc852765-84d6-83be-9828-3e632f8eb222": {
       "media": [
@@ -81045,6 +81273,10 @@
         "description": {
           "source": "manual",
           "modifiedAt": "2026-12-07T08:34:53.9977932+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-26T12:39:39.3265841+00:00"
         }
       },
       "tags": [
@@ -81054,7 +81286,8 @@
       "width": 3840,
       "height": 2160,
       "artStyle": "Stylised",
-      "description": "An upright close-up isolates the long pale blade, with polygonal facets tapering to a sharp tip against a blurred background."
+      "description": "An upright close-up isolates the long pale blade, with polygonal facets tapering to a sharp tip against a blurred background.",
+      "title": "Stylised Sword - 1/2"
     },
     "c3589071-c5d1-848c-bffc-7e0a06ab4ce9": {
       "media": [
@@ -85644,6 +85877,14 @@
         "project": {
           "source": "manual",
           "modifiedAt": "2026-12-25T23:22:31.2559184+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-26T12:39:39.3265841+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-26T12:39:39.3265841+00:00"
         }
       },
       "tags": [
@@ -85669,7 +85910,9 @@
       "themes": [
         "Military"
       ],
-      "project": "Sniper Ghost Warrior 2"
+      "project": "Sniper Ghost Warrior 2",
+      "artStyle": "Realistic",
+      "title": "Sniper Rifle - Vintorez 7.62mm"
     },
     "cd53df29-90a9-8922-9f31-dbd4d0431ff8": {
       "media": [
@@ -86477,6 +86720,10 @@
         "themes": {
           "source": "manual",
           "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-26T12:39:39.3265841+00:00"
         }
       },
       "tags": [
@@ -86500,7 +86747,8 @@
       ],
       "themes": [
         "Arch-Viz"
-      ]
+      ],
+      "title": "Furniture - ArchViz"
     },
     "ced4733d-dddf-8552-9f7c-5ee71e81eb3b": {
       "media": [
@@ -88723,6 +88971,10 @@
         "themes": {
           "source": "manual",
           "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "contributors": {
+          "source": "manual",
+          "modifiedAt": "2026-12-26T12:39:39.3265841+00:00"
         }
       },
       "tags": [
@@ -88746,6 +88998,12 @@
       ],
       "themes": [
         "Arch-Viz"
+      ],
+      "contributors": [
+        {
+          "name": "Artur Perzyna",
+          "role": "3D Artist"
+        }
       ]
     },
     "d4259150-b66b-89d5-99eb-b5b2b381c1f3": {
@@ -91500,6 +91758,10 @@
         "themes": {
           "source": "manual",
           "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "contributors": {
+          "source": "manual",
+          "modifiedAt": "2026-12-26T12:39:39.3265841+00:00"
         }
       },
       "tags": [
@@ -91523,6 +91785,12 @@
       ],
       "themes": [
         "Arch-Viz"
+      ],
+      "contributors": [
+        {
+          "name": "Artur Perzyna",
+          "role": "3D Artist"
+        }
       ]
     },
     "d8a0fa75-2f7c-8ae5-a98c-077941051119": {
@@ -92039,6 +92307,10 @@
         "themes": {
           "source": "manual",
           "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-26T12:39:39.3265841+00:00"
         }
       },
       "tags": [
@@ -92062,7 +92334,8 @@
       ],
       "themes": [
         "Arch-Viz"
-      ]
+      ],
+      "title": "Furniture - ArchViz"
     },
     "d9a7e671-8b5a-8a7d-9153-34d6b76dfdfa": {
       "media": [
@@ -92330,6 +92603,14 @@
         "project": {
           "source": "manual",
           "modifiedAt": "2026-12-25T23:22:31.2559184+00:00"
+        },
+        "artStyle": {
+          "source": "manual",
+          "modifiedAt": "2026-12-26T12:39:39.3265841+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-26T12:39:39.3265841+00:00"
         }
       },
       "tags": [
@@ -92355,7 +92636,9 @@
       "themes": [
         "Military"
       ],
-      "project": "Sniper Ghost Warrior 2"
+      "project": "Sniper Ghost Warrior 2",
+      "artStyle": "Realistic",
+      "title": "Sniper Rifle - M24 SWS 7.62mm"
     },
     "da9345ad-4c77-8da4-b08f-7ac355ab87a8": {
       "media": [
@@ -94175,6 +94458,10 @@
         "themes": {
           "source": "manual",
           "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-26T12:39:39.3265841+00:00"
         }
       },
       "tags": [
@@ -94199,7 +94486,8 @@
       ],
       "themes": [
         "Arch-Viz"
-      ]
+      ],
+      "title": "Furniture - ArchViz"
     },
     "df7b1847-9f63-828e-8c6a-116e2d2871f7": {
       "media": [
@@ -109053,6 +109341,30 @@
         "artStyle": {
           "source": "manual",
           "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "contributors": {
+          "source": "manual",
+          "modifiedAt": "2026-12-26T12:39:39.3265841+00:00"
+        },
+        "engine": {
+          "source": "manual",
+          "modifiedAt": "2026-12-26T12:39:39.3265841+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-26T12:39:39.3265841+00:00"
+        },
+        "project": {
+          "source": "manual",
+          "modifiedAt": "2026-12-26T12:39:39.3265841+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-26T12:39:39.3265841+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-26T12:39:39.3265841+00:00"
         }
       },
       "height": 1810,
@@ -109068,7 +109380,22 @@
       "platforms": [
         "Oculus Quest VR"
       ],
-      "artStyle": "Realistic"
+      "artStyle": "Realistic",
+      "contributors": [
+        {
+          "name": "Artur Perzyna",
+          "role": "Environment Artist"
+        }
+      ],
+      "engine": "Unreal Engine 4",
+      "genre": [
+        "FPP Stealth Shooter"
+      ],
+      "project": "Phantom: Covert Ops",
+      "themes": [
+        "Military"
+      ],
+      "title": "High Poly - Low Poly - Chinook"
     },
     "ae8bb56c-956f-82fe-bfa0-7235875b810f": {
       "width": 3840,
@@ -109092,6 +109419,30 @@
         "artStyle": {
           "source": "manual",
           "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "contributors": {
+          "source": "manual",
+          "modifiedAt": "2026-12-26T12:39:39.3265841+00:00"
+        },
+        "engine": {
+          "source": "manual",
+          "modifiedAt": "2026-12-26T12:39:39.3265841+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-26T12:39:39.3265841+00:00"
+        },
+        "project": {
+          "source": "manual",
+          "modifiedAt": "2026-12-26T12:39:39.3265841+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-26T12:39:39.3265841+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-26T12:39:39.3265841+00:00"
         }
       },
       "height": 1810,
@@ -109107,7 +109458,22 @@
       "platforms": [
         "Oculus Quest VR"
       ],
-      "artStyle": "Realistic"
+      "artStyle": "Realistic",
+      "contributors": [
+        {
+          "name": "Artur Perzyna",
+          "role": "Environment Artist"
+        }
+      ],
+      "engine": "Unreal Engine 4",
+      "genre": [
+        "FPP Stealth Shooter"
+      ],
+      "project": "Phantom: Covert Ops",
+      "themes": [
+        "Military"
+      ],
+      "title": "High Poly - Low Poly - Chinook"
     },
     "60b63bcd-aec4-89b2-81fe-bf24b3016c39": {
       "width": 3840,
@@ -109131,6 +109497,30 @@
         "artStyle": {
           "source": "manual",
           "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "contributors": {
+          "source": "manual",
+          "modifiedAt": "2026-12-26T12:39:39.3265841+00:00"
+        },
+        "engine": {
+          "source": "manual",
+          "modifiedAt": "2026-12-26T12:39:39.3265841+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-26T12:39:39.3265841+00:00"
+        },
+        "project": {
+          "source": "manual",
+          "modifiedAt": "2026-12-26T12:39:39.3265841+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-26T12:39:39.3265841+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-26T12:39:39.3265841+00:00"
         }
       },
       "height": 1810,
@@ -109146,7 +109536,22 @@
       "platforms": [
         "Oculus Quest VR"
       ],
-      "artStyle": "Realistic"
+      "artStyle": "Realistic",
+      "contributors": [
+        {
+          "name": "Artur Perzyna",
+          "role": "Environment Artist"
+        }
+      ],
+      "engine": "Unreal Engine 4",
+      "genre": [
+        "FPP Stealth Shooter"
+      ],
+      "project": "Phantom: Covert Ops",
+      "themes": [
+        "Military"
+      ],
+      "title": "High Poly - Low Poly - Chinook"
     },
     "a331934b-97ca-8f8e-885a-12f3c7fae58d": {
       "width": 3840,
@@ -109170,6 +109575,30 @@
         "artStyle": {
           "source": "manual",
           "modifiedAt": "2026-12-25T15:42:52.4825830+00:00"
+        },
+        "contributors": {
+          "source": "manual",
+          "modifiedAt": "2026-12-26T12:39:39.3265841+00:00"
+        },
+        "engine": {
+          "source": "manual",
+          "modifiedAt": "2026-12-26T12:39:39.3265841+00:00"
+        },
+        "genre": {
+          "source": "manual",
+          "modifiedAt": "2026-12-26T12:39:39.3265841+00:00"
+        },
+        "project": {
+          "source": "manual",
+          "modifiedAt": "2026-12-26T12:39:39.3265841+00:00"
+        },
+        "themes": {
+          "source": "manual",
+          "modifiedAt": "2026-12-26T12:39:39.3265841+00:00"
+        },
+        "title": {
+          "source": "manual",
+          "modifiedAt": "2026-12-26T12:39:39.3265841+00:00"
         }
       },
       "height": 1810,
@@ -109185,7 +109614,22 @@
       "platforms": [
         "Oculus Quest VR"
       ],
-      "artStyle": "Realistic"
+      "artStyle": "Realistic",
+      "contributors": [
+        {
+          "name": "Artur Perzyna",
+          "role": "Environment Artist"
+        }
+      ],
+      "engine": "Unreal Engine 4",
+      "genre": [
+        "FPP Stealth Shooter"
+      ],
+      "project": "Phantom: Covert Ops",
+      "themes": [
+        "Military"
+      ],
+      "title": "High Poly - Low Poly - Chinook"
     },
     "49dd36d9-75d4-84a8-a7ad-91d900dca0d2": {
       "width": 3840,
