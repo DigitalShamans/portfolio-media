@@ -2,7 +2,7 @@
 
 All public gallery image production and publication must follow the [approved portfolio rendition specification](.github/PORTFOLIO-RENDITION-SPECIFICATION.md). Its validation gate checks changed image bytes before publication.
 
-For every new or re-encoded AVIF at both sizes, apply the canonical hue-compensation procedure. Use rounded full-range BT.709 sample conversion, measure the browser-decoded pixels against the approved same-size SDR reference, compensate measured drift individually and retest after every adjustment. Require hash-bound `colourCheck` evidence and visual SDR/HDR review. Tags, dimensions and file hashes alone cannot establish colour fidelity.
+For every new or re-encoded portfolio AVIF at both sizes, run the [automatic encoder](.github/scripts/portfolio_avif.py) with the approved SDR reference and aligned HDR endpoint. It measures each browser decode, applies signed chroma corrections from the original pixels, rebuilds the gain map and retries until colour and size pass together. Use a fresh job per file and tier. Keep the generated `colourCheck` and `colourFeedback` evidence. A standalone check, manual offsets or a direct desktop export cannot replace this step. Stop on failure and require visual SDR/HDR review.
 
 Website media and shared Digital Shamans branding and marketing assets. This repository is public, including files stored in Git LFS. Use it for material approved for public sharing.
 

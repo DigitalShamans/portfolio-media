@@ -1,0 +1,203 @@
+#!/usr/bin/env python3
+"""Encode one approved portfolio SDR/HDR pair, measure, compensate and verify."""
+import argparse
+import hashlib
+import importlib.util
+import json
+from pathlib import Path
+import re
+import shutil
+import struct
+import subprocess
+import sys
+import tempfile
+import zlib
+
+from portfolio_bt709 import write_base
+from portfolio_feedback import Feedback, measured, replay, require
+
+HERE = Path(__file__).resolve().parent
+loader = importlib.util.spec_from_file_location("renditions", HERE / "validate-portfolio-renditions.py")
+gate = importlib.util.module_from_spec(loader)
+loader.loader.exec_module(gate)
+
+
+def reference_png(srgb):
+    """Freeze the same uncorrected working pixels as 16-bit RGB, tagged sRGB."""
+    import numpy as np
+
+    def chunk(tag, data):
+        return struct.pack(">I", len(data)) + tag + data + struct.pack(">I", zlib.crc32(tag + data))
+
+    height, width, _ = srgb.shape
+    header = struct.pack(">IIBBBBB", width, height, 16, 2, 0, 0, 0)
+    rows = np.rint(srgb * 65535).astype(">u2")
+    data = b"".join(b"\0" + row.tobytes() for row in rows)
+    return (b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", header) + chunk(b"sRGB", b"\0")
+            + chunk(b"IDAT", zlib.compress(data, 1)) + chunk(b"IEND", b""))
+
+
+def encode(encoder, alternate, cicp, base, candidate, recipe):
+    tags = "/".join(map(str, recipe["baseCicp"]))
+    args = [str(encoder), "combine", str(base), str(alternate), str(candidate),
+            "--cicp-base", tags, "--ignore-profile", "-d", recipe["baseDepth"], "-y", recipe["baseChroma"],
+            "-q", recipe["baseQuality"], "--qalpha", 100, "-s", recipe["speed"], "-j", 2,
+            "--downscaling", recipe["gainMapDownscaling"], "--depth-gain-map", recipe["gainMapDepth"],
+            "--yuv-gain-map", recipe["gainMapChroma"], "--qgain-map", recipe["gainMapQuality"],
+            "--max-headroom", 0]
+    if cicp:
+        args.extend(["--cicp-alternate", cicp])
+    subprocess.run(list(map(str, args)), check=True, stdout=sys.stderr)
+
+
+def compare(reference, candidate, source, offset, policy):
+    result = subprocess.run(["node", str(HERE / "portfolio-colour.cjs"), "--feedback",
+                             str(reference), str(candidate), source, *map(str, offset)],
+                            stdout=subprocess.PIPE, text=True, timeout=300)
+    # A browser crash or malformed response must never trigger a correction.
+    if result.returncode not in (0, 2):
+        result.check_returncode()
+    proof = json.loads(result.stdout)
+    require(measured(proof, policy) == (result.returncode == 0), "Browser and producer disagree")
+    return proof
+
+
+def run_loop(spec, tier, quality, make_pass):
+    """The callback must produce a fresh encode from the original pair each time."""
+    state = Feedback(spec, tier, quality)
+    previous = []
+    while not state.done:
+        quality, offset = state.quality, state.offset.copy()
+        proof, size = make_pass(quality, offset)
+        a, b = [proof["decoded"][k] - proof["reference"][k] for k in ("a", "b")]
+        regions = [f"{k} {proof[k]['a']:+.4f}/{proof[k]['b']:+.4f}" for k in ("neutral", "shadow")
+                   if proof[k]["pixels"] >= spec["colour"]["minimumRegionPixels"]]
+        print(f"Pass {len(previous)+1} Q{quality} {size} bytes Cb/Cr {offset} "
+              f"mean CIELAB change (decoded minus reference) a* {a:+.6f} b* {b:+.6f}",
+              *regions, file=sys.stderr, flush=True)
+        state.observe(proof, quality, size)
+        if not state.done:
+            previous.append({"colourCheck": proof, "baseQuality": quality, "bytes": size})
+    fields = {"colourCheck": proof, "bytes": size, "sha256": proof["outputSha256"],
+              "colourFeedback": {"producer": spec["colour"]["feedback"]["producer"], "previous": previous}}
+    if len(state.sizes) > 1:
+        fields["tuning"] = {"attempts": state.sizes}
+    return quality, fields
+
+
+def prepare(job, directory, tools, scratch, spec):
+    import numpy as np
+    from PIL import Image, ImageOps
+
+    gallery, tier = job["gallery"], job["tier"]
+    require(re.fullmatch(r"[a-z0-9-]+", gallery) and tier in spec["colour"]["requiredFor"], "Invalid gallery or tier")
+    preview = tier == "1440p"
+    target = spec["preview" if preview else "full"]
+    quality = target["baseQuality"] if preview else target["baseQualityByGallery"].get(gallery, job.get("baseQuality"))
+    require(type(quality) is int and 0 <= quality <= 100 and job.get("baseQuality", quality) == quality,
+            "Missing or conflicting approved base quality")
+    receipt = {key: job[key] for key in ("sourceBlob", "sourceRevision", "artworkId")}
+    require(gate.UUID.fullmatch(receipt["artworkId"]) and re.fullmatch("[a-f0-9]{40}", receipt["sourceRevision"]),
+            "Invalid artwork UUID or source revision")
+    if not preview and gallery not in target["baseQualityByGallery"]:
+        receipt["qualityApproval"] = job["qualityApproval"]
+    source = (directory / job["source"]).resolve(strict=True)
+    raw = source.read_bytes()
+    blob = hashlib.sha1(f"blob {len(raw)}\0".encode() + raw).hexdigest()
+    require(blob == receipt["sourceBlob"], "Source bytes differ from the approved Git blob")
+    with Image.open(source) as image:
+        sw, sh = ImageOps.exif_transpose(image).size
+    receipt.update(sourceWidth=sw, sourceHeight=sh)
+    width = min(target["width"], sw) if preview else sw
+    pixels = np.load(directory / job["reference"], allow_pickle=False)
+    require(isinstance(pixels, np.ndarray) and pixels.ndim == 3 and pixels.shape[1:] == (width, 3)
+            and abs(pixels.shape[0] - sh * width / sw) <= 0.5, "Reference has wrong tier dimensions")
+    pixels.flags.writeable = False
+    dims = (width, pixels.shape[0])
+    receipt.update(width=width, height=dims[1])
+    recipe = {k: v for k, v in spec["avif"].items() if k != "linuxArchive"}
+    recipe.update(baseQuality=quality, gainMapQuality=target["gainMapQuality"],
+                  resize=target["resize"] if preview else "native", sourceGrade=job["sourceGrade"])
+    require(isinstance(recipe["sourceGrade"], str) and recipe["sourceGrade"].strip(), "Missing approved grade")
+    receipt["recipe"] = recipe
+    gate.checked_recipe(receipt, ".avif", tier, spec, gallery)
+
+    suffix = ".exe" if sys.platform == "win32" else ""
+    encoder, decoder = [tools / (tool + suffix) for tool in ("avifgainmaputil", "avifdec")]
+    info = subprocess.run([str(encoder), "help"], capture_output=True, text=True, check=True, timeout=15)
+    require(re.search(r"Version:\s*" + re.escape(recipe["encoderVersion"]) + r"\b", info.stdout + info.stderr),
+            "Wrong avifgainmaputil version")
+    decode = gate.Decoder(decoder, spec["avif"], scratch)
+    master = directory / job["hdr"]
+    alternate = scratch / ("hdr" + master.suffix.lower())
+    shutil.copyfile(master, alternate)
+    cicp = job.get("hdrCicp")
+    if alternate.suffix == ".avif":
+        require(not cicp, "Use the authored AVIF master tags")
+        meta = subprocess.run([str(decoder), "--info", str(alternate)], check=True, capture_output=True, text=True)
+        text = (meta.stdout + meta.stderr).split(" * Alternate image:")[0]
+        require(re.search(r"Transfer Char\.\s*:\s*16\b", text) and re.search(r"Bit Depth\s*:\s*(10|12)\b", text)
+                and re.search(r", 1 frame\s*$", meta.stdout + meta.stderr, re.M), "Expected a still PQ master")
+    else:
+        require(alternate.suffix in (".png", ".y4m") and cicp in ("1/16/1", "9/16/9"),
+                "Provide the approved PQ endpoint and its actual CICP")
+    recipe["hdrSha256"] = hashlib.sha256(alternate.read_bytes()).hexdigest()
+    recipe["hdrCicp"] = cicp or "embedded"
+    reference = scratch / "reference.png"
+    candidate = scratch / "candidate.avif"
+
+    def make_pass(q, offsets):
+        recipe["baseQuality"] = q
+        with tempfile.TemporaryDirectory(dir=scratch) as work:
+            base = Path(work) / "base.y4m"
+            write_base(base, pixels, *offsets)
+            if not reference.exists():
+                reference.write_bytes(reference_png(pixels))
+            output = Path(work) / "encoded.avif"
+            encode(encoder, alternate, cicp, base, output, recipe)
+            require(decode(output) == dims, "Incorrect dimensions after encoding")
+            proof = compare(reference, output, blob, offsets, spec["colour"])
+            require(proof["referenceSha256"] == hashlib.sha256(reference.read_bytes()).hexdigest()
+                    and proof["outputSha256"] == hashlib.sha256(output.read_bytes()).hexdigest()
+                    and proof["sourceBlob"] == blob and (proof["width"], proof["height"]) == dims,
+                    "Browser measured different bytes")
+            output.replace(candidate)
+            return proof, candidate.stat().st_size
+
+    _, fields = run_loop(spec, tier, quality, make_pass)
+    receipt.update(fields)
+    gate.verify_receipt(candidate, receipt, job["artworkId"], dims, tier, spec, gallery)
+    gate.check_colour(receipt, spec["colour"])
+    replay(receipt, spec, tier)
+    filename = (source.stem if preview else job["artworkId"]) + ".avif"
+    key = tier + "/" + filename
+    return candidate, key, {"specification": spec["id"], "files": {key: receipt}}
+
+
+def produce(job_path, tools, output):
+    spec = gate.read_json(HERE.parent / "portfolio-rendition-spec.json")
+    job = gate.read_json(job_path)
+    require(isinstance(job, dict), "Missing conversion job")
+    require(not output.exists(), "Use a fresh private output directory")
+    with tempfile.TemporaryDirectory(dir=output.parent) as tmp:
+        scratch = Path(tmp)
+        candidate, key, document = prepare(job, job_path.parent, tools, scratch, spec)
+        result = scratch / "result"
+        (result / job["tier"]).mkdir(parents=True)
+        candidate.rename(result / key)
+        (result / "receipt.json").write_text(json.dumps(document, indent=2) + "\n", encoding="utf-8")
+        (scratch / "reference.png").rename(result / "reference.png")
+        result.rename(output)
+    print(f"Verified {key}. Keep reference.png private and complete visual review before publication.")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("job", type=Path)
+    parser.add_argument("--tools", type=Path, required=True, help="Pinned libavif directory")
+    parser.add_argument("--output", type=Path, required=True, help="New private result directory")
+    args = parser.parse_args()
+    try:
+        produce(args.job.resolve(), args.tools.resolve(), args.output.absolute())
+    except (ValueError, KeyError, TypeError, OSError, subprocess.SubprocessError) as error:
+        sys.exit(f"AVIF conversion stopped: {error}")

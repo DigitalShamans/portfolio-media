@@ -28,6 +28,7 @@ function measure(pixels, reference) {
   const make = () => ({count:0, a:0, b:0});
   const all = make(), neutral = make(), shadow = make(), target = make();
   const add = (group,a,b) => { group.count++; group.a+=a; group.b+=b; };
+  const regions = {neutral:[0,0], shadow:[0,0]};
   let cb = 0, cr = 0;
   for (let i=0; i<pixels.length; i+=4) {
     if (pixels[i+3] !== 255 || (reference && reference[i+3] !== 255))
@@ -37,17 +38,26 @@ function measure(pixels, reference) {
     if (!reference) continue;
     const [light,ra,rb] = lab(reference,i);
     add(target,ra,rb);
-    if (ra*ra+rb*rb < 25) add(neutral,a-ra,b-rb);
-    if (light < 35) add(shadow,a-ra,b-rb);
     const dr=pixels[i]-reference[i], dg=pixels[i+1]-reference[i+1], db=pixels[i+2]-reference[i+2];
     const dy = 0.2126*dr + 0.7152*dg + 0.0722*db;
-    cb += (db-dy)*1023/(255*2*(1-0.0722));
-    cr += (dr-dy)*1023/(255*2*(1-0.2126));
+    const u = (db-dy)*1023/(255*2*(1-0.0722)), v = (dr-dy)*1023/(255*2*(1-0.2126));
+    cb += u;
+    cr += v;
+    if (ra*ra+rb*rb < 25) {
+      add(neutral,a-ra,b-rb);
+      regions.neutral[0]+=u; regions.neutral[1]+=v;
+    }
+    if (light < 35) {
+      add(shadow,a-ra,b-rb);
+      regions.shadow[0]+=u; regions.shadow[1]+=v;
+    }
   }
   const round = v => Math.round(v*1e6)/1e6;
   const mean = g => ({pixels:g.count, a:round(g.a/(g.count||1)), b:round(g.b/(g.count||1))});
   if (!reference) return mean(all);
-  return {reference:mean(target),decoded:mean(all),neutral:mean(neutral),shadow:mean(shadow),
+  const region = (s,pair) => ({...mean(s),residualCbCr:pair.map(x=>round(x/(s.count||1)))});
+  return {reference:mean(target),decoded:mean(all),
+          neutral:region(neutral,regions.neutral),shadow:region(shadow,regions.shadow),
           residualCbCr:[round(cb/all.count),round(cr/all.count)]};
 }
 
@@ -111,6 +121,8 @@ async function main(args) {
     console.log('Verified browser colour on '+jobs.length+' changed AVIFs.');
     return;
   }
+  const automatic = args[0] === '--feedback';
+  if (automatic) args = args.slice(1);
   if (args.length !== 5) throw new Error('Use reference.png candidate.avif sourceGitBlob appliedCb appliedCr');
   const [refFile,avifFile,sourceBlob,cb,cr] = args;
   const appliedCbCr = [Number(cb), Number(cr)];
@@ -125,6 +137,10 @@ async function main(args) {
                     referenceSha256:sha(reference),outputSha256:sha(output),width,height,appliedCbCr,...stats};
     process.stdout.write(JSON.stringify(result,null,2)+'\n');
     if (!passes(result)) {
+      if (automatic) {
+        process.exitCode = 2;  // A measured miss, distinct from a broken decode or tool error.
+        return;
+      }
       console.error('Rejected. Diagnose the conversion. For uniform drift only, suggested cumulative Cb/Cr correction:',
                     appliedCbCr.map((v,i)=>+(v-stats.residualCbCr[i]).toFixed(6)));
       process.exitCode = 1;

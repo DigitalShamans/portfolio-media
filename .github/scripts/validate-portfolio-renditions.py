@@ -3,7 +3,6 @@
 import argparse
 import hashlib
 import json
-import math
 import re
 import subprocess
 import sys
@@ -11,6 +10,8 @@ import tempfile
 import zipfile
 from pathlib import Path, PurePosixPath
 from urllib.request import urlopen
+
+from portfolio_feedback import measured, replay
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -237,36 +238,10 @@ def verify_receipt(path, receipt, artwork_id, dimensions, tier, spec, gallery=No
 def check_colour(receipt, policy):
     """Check measured bias on the exact output. The browser independently replays the global check."""
     proof = receipt.get("colourCheck")
-    require(isinstance(proof, dict) and proof.get("method") == policy["method"],
-            "Missing per-file hue compensation and browser verification")
-    require(proof.get("outputSha256") == receipt["sha256"] and proof.get("sourceBlob") == receipt["sourceBlob"]
-            and proof.get("width") == receipt["width"] and proof.get("height") == receipt["height"],
+    require(measured(proof, policy), "Excessive mean, neutral or shadow colour shift")
+    require(proof["outputSha256"] == receipt["sha256"] and proof["sourceBlob"] == receipt["sourceBlob"]
+            and proof["width"] == receipt["width"] and proof["height"] == receipt["height"],
             "Colour check belongs to another output, source or tier")
-    require(re.fullmatch(r"[a-f0-9]{64}", proof.get("referenceSha256") or "")
-            and re.fullmatch(r"Chromium [0-9.]+", proof.get("browser") or ""),
-            "Missing reference hash or browser version")
-    total = receipt["width"] * receipt["height"]
-    limit = policy["maxMeanAxisError"]
-
-    def finite(x):
-        return type(x) in (int, float) and math.isfinite(x)
-
-    for name in ("appliedCbCr", "residualCbCr"):
-        pair = proof.get(name)
-        require(isinstance(pair, list) and len(pair) == 2 and all(finite(x) for x in pair),
-                f"Missing or invalid {name}")
-    for name in ("reference", "decoded", "neutral", "shadow"):
-        values = proof.get(name)
-        require(isinstance(values, dict) and type(values.get("pixels")) is int
-                and 0 <= values["pixels"] <= total and all(finite(values.get(c)) for c in ("a", "b")),
-                f"Invalid {name} colour measurements")
-        if name in ("reference", "decoded"):
-            require(values["pixels"] == total, f"{name} must cover the entire image")
-        elif values["pixels"] >= policy["minimumRegionPixels"]:
-            require(max(abs(values[c]) for c in ("a", "b")) <= limit, f"Excessive {name} colour cast")
-    for axis in ("a", "b"):
-        delta = proof["decoded"][axis] - proof["reference"][axis]
-        require(abs(delta) <= limit + 1e-9, f"Mean signed colour shift on {axis}* is {delta:+.4f}")
     return proof["reference"]
 
 
@@ -363,6 +338,7 @@ def validate_gallery(root, gallery, touched, spec, decode, colour_jobs=None):
             receipt = receipts[key]
             if key.endswith(".avif") and not historical:
                 reference = check_colour(receipt, spec["colour"])
+                replay(receipt, spec, key.split("/")[0])
                 if colour_jobs is not None:
                     colour_jobs.append({"file": f"galleries/{gallery}/{key}",
                                         "sha256": receipt["sha256"], "reference": reference})
@@ -396,7 +372,7 @@ def main(argv=None):
     args = parser.parse_args(argv)
     root = args.root.resolve()
     spec = read_json(root / SPEC_PATH)
-    require(spec and spec["schemaVersion"] == 3, "Missing canonical portfolio rendition specification")
+    require(spec and spec["schemaVersion"] == 4, "Missing canonical portfolio rendition specification")
     galleries = affected(root, args.base) if args.base else {gallery: None for gallery in args.gallery}
     if not galleries:
         if args.colour_plan:

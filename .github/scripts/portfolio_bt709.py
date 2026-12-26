@@ -1,5 +1,4 @@
 """Prepare the private full-range 10-bit SDR base for avifgainmaputil combine."""
-import argparse
 import math
 from pathlib import Path
 
@@ -24,11 +23,4 @@ def write_base(path, srgb, cb=0.0, cr=0.0):
 
 
 if __name__ == '__main__':
-    import numpy as np
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('srgb_npy', type=Path)
-    parser.add_argument('base_y4m', type=Path)
-    parser.add_argument('cb', type=float)
-    parser.add_argument('cr', type=float)
-    args = parser.parse_args()
-    write_base(args.base_y4m, np.load(args.srgb_npy, allow_pickle=False), args.cb, args.cr)
+    raise SystemExit("Use portfolio_avif.py for automatic encoding and colour correction.")

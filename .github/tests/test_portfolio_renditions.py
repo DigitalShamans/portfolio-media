@@ -1,12 +1,17 @@
 import hashlib
+import copy
 import importlib.util
 import json
+import sys
 from pathlib import Path
 import tempfile
 import unittest
 from unittest.mock import patch
 
 HERE = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(HERE / 'scripts'))
+from portfolio_feedback import replay
+from portfolio_avif import run_loop, produce, compare, encode
 loader = importlib.util.spec_from_file_location('renditions', HERE / 'scripts/validate-portfolio-renditions.py')
 gate = importlib.util.module_from_spec(loader)
 loader.loader.exec_module(gate)
@@ -25,9 +30,118 @@ GOOD_INFO = ''' * Resolution: 2560x1440
 '''
 
 
+class FeedbackTests(unittest.TestCase):
+    def test_encode_uses_the_same_approved_pair_and_pinned_settings_on_every_pass(self):
+        recipe = {**SPEC["avif"], "gainMapQuality": 60}
+        with patch("portfolio_avif.subprocess.run") as invoke:
+            for q in (89, 89, 88):
+                encode("avifgainmaputil", "hdr.y4m", "1/16/1", "base.y4m", "out.avif", {**recipe, "baseQuality": q})
+        self.assertEqual(invoke.call_count, 3)
+        for call, q in zip(invoke.call_args_list, ("89", "89", "88")):
+            argv = call.args[0]
+            self.assertTrue(call.kwargs["check"])
+            self.assertEqual(argv[:5], ["avifgainmaputil", "combine", "base.y4m", "hdr.y4m", "out.avif"])
+            for k, v in [("-q", q), ("-s", "0"), ("-d", "10"), ("-y", "444"),
+                         ("--cicp-base", "1/13/1"), ("--cicp-alternate", "1/16/1"),
+                         ("--qgain-map", "60"), ("--depth-gain-map", "10"),
+                         ("--yuv-gain-map", "444"), ("--downscaling", "2")]:
+                self.assertEqual(argv[argv.index(k)+1], v)
+
+    def run_passes(self, steps, tier="1440p", quality=89):
+        self.calls = []
+        def encode(q, offsets):
+            self.calls.append((q, offsets))
+            delta, error, size, *region = steps[len(self.calls)-1]
+            stats = {"pixels": 4096, "a": -7, "b": 4}
+            local = {"pixels": 1024, "a": 0, "b": 0, "residualCbCr": [0, 0]}
+            return {"method": SPEC["colour"]["method"], "browser": "Chromium 144.0",
+                    "referenceSha256": "a"*64, "outputSha256": str(len(self.calls))*64,
+                    "sourceBlob": "c"*40, "width": 64, "height": 64,
+                    "reference": stats, "decoded": {**stats, "a": stats["a"]+delta},
+                    "neutral": local, "shadow": region[0] if region else local,
+                    "appliedCbCr": offsets, "residualCbCr": error}, size
+        final, fields = run_loop(SPEC, tier, quality, encode)
+        receipt = {**fields, "recipe": {"baseQuality": final}, "width": 64, "height": 64,
+                   "sourceBlob": "c"*40}
+        gate.check_colour(receipt, SPEC["colour"])
+        replay(receipt, SPEC, tier)
+        return receipt
+
+    def test_correct_then_remeasure_using_cumulative_error(self):
+        result = self.run_passes([(-.48, [-1, -2], 400000), (-.25, [-.1, -.2], 401000),
+                                  (.01, [0, 0], 402000)])
+        self.assertEqual(self.calls, [(89, [0, 0]), (89, [1, 2]), (89, [1.1, 2.2])])
+        self.assertEqual(result["sha256"], "3"*64)
+        self.assertEqual(result["bytes"], 402000)
+        self.assertEqual(len(result["colourFeedback"]["previous"]), 2)
+
+    def test_matching_cast_and_native_quality_unchanged(self):
+        self.run_passes([(0, [0, 0], 1500000)], "4k", 94)
+        self.assertEqual(self.calls, [(94, [0, 0])])
+        self.run_passes([(-.4, [-1, -1], 510000), (.05, [0, 0], 520000)], "4k", 94)
+        self.assertEqual(self.calls, [(94, [0, 0]), (94, [1, 1])])
+
+    def test_recheck_cap_after_correction_and_restart_from_zero_on_retune(self):
+        receipt = self.run_passes([(-.5, [-1, -1], 450000), (0, [0, 0], 450001),
+                                   (-.5, [-2, -1], 449995), (0, [0, 0], 450000)])
+        self.assertEqual(self.calls, [(89, [0, 0]), (89, [1, 1]), (88, [0, 0]), (88, [2, 1])])
+        self.assertEqual(receipt["tuning"]["attempts"], {"89": 450001, "88": 450000})
+        receipt["tuning"]["attempts"]["89"] += 1
+        with self.assertRaises(ValueError):
+            replay(receipt, SPEC, "1440p")
+
+    def test_regional_miss_drives_correction_and_reversal_is_damped(self):
+        shadow = {"pixels": 1024, "a": -.3, "b": 0, "residualCbCr": [-1, -2]}
+        self.run_passes([(0, [0, 0], 1000, shadow), (.4, [1, 2], 1000), (0, [0, 0], 1000)])
+        self.assertEqual(self.calls, [(89, [0, 0]), (89, [.5, 1]), (89, [.25, .5])])
+
+    def test_bad_trace_skips_and_stale_measurements_rejected(self):
+        result = self.run_passes([(-.44, [-1, -1], 1000), (0, [0, 0], 1000)])
+        for field in ("referenceSha256", "sourceBlob", "outputSha256", "residualCbCr", "appliedCbCr"):
+            altered = copy.deepcopy(result)
+            changed = {"sourceBlob": "f"*40, "referenceSha256": "c"*64, "outputSha256": "bad"}
+            altered["colourFeedback"]["previous"][0]["colourCheck"][field] = changed.get(field, [1, 1])
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                replay(altered, SPEC, "1440p")
+        for trace in (None, {}, {"producer": "portfolio_avif.py", "previous": []}):
+            with self.assertRaises(ValueError):
+                replay({**result, "colourFeedback": trace}, SPEC, "1440p")
+        altered = copy.deepcopy(result)
+        altered["colourFeedback"]["previous"][0]["colourCheck"]["shadow"]["pixels"] = 1023
+        with self.assertRaisesRegex(ValueError, "Reference"):
+            replay(altered, SPEC, "1440p")
+
+    def test_nonconvergence_invalid_steps_and_browser_errors_fail_closed(self):
+        passes = SPEC["colour"]["feedback"]["maxPassesPerQuality"]
+        with self.assertRaisesRegex(ValueError, "did not converge"):
+            self.run_passes([(-.4, [-.1, -.1], 1000)]*passes)
+        self.assertEqual(len(self.calls), passes)
+        for error in ([0, 0], [9, 0], [float("nan"), 1]):
+            with self.assertRaises(ValueError):
+                self.run_passes([(-.4, error, 1000)])
+        with patch("portfolio_avif.subprocess.run", side_effect=OSError("no browser")), self.assertRaises(OSError):
+            compare("ref", "file", "a"*40, [0, 0], SPEC["colour"])
+
+    def test_failed_conversion_leaves_no_output_and_cannot_replace_existing_files(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            job = root / "job.json"
+            job.write_text("{}")
+            output = root / "result"
+            with patch("portfolio_avif.prepare", side_effect=ValueError("not converged")), self.assertRaises(ValueError):
+                produce(job, root, output)
+            self.assertEqual(list(root.iterdir()), [job])
+            output.mkdir()
+            keep = output / "old.avif"
+            keep.write_bytes(b"keep")
+            with self.assertRaisesRegex(ValueError, "fresh private"):
+                produce(job, root, output)
+            self.assertEqual(keep.read_bytes(), b"keep")
+
+
 class RenditionTests(unittest.TestCase):
     def test_colour_proof_is_bound_to_source_output_and_tier(self):
-        stats = {"pixels": 4096, "a": 0.0, "b": 0.0}
+        stats = {"pixels": 4096, "a": 0.0, "b": 0.0, "residualCbCr": [0, 0]}
         proof = {"method": SPEC["colour"]["method"], "browser": "Chromium 144.0",
                  "referenceSha256": "a"*64, "outputSha256": "b"*64, "sourceBlob": "c"*40,
                  "width": 64, "height": 64, "reference": stats, "decoded": stats,

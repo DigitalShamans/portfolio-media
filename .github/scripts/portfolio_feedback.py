@@ -1,0 +1,127 @@
+"""Shared automatic colour decisions for the private encoder and their public replay."""
+import math
+import re
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def measured(proof, policy):
+    """Validate measurements before using them to drive another encode."""
+    def finite(x):
+        return type(x) in (int, float) and math.isfinite(x)
+
+    require(isinstance(proof, dict) and proof.get("method") == policy["method"],
+            "Missing per-file hue compensation and browser verification")
+    for key, pattern in (("outputSha256", r"[a-f0-9]{64}"), ("referenceSha256", r"[a-f0-9]{64}"),
+                         ("sourceBlob", r"[a-f0-9]{40}"), ("browser", r"Chromium [0-9.]+")):
+        require(isinstance(proof.get(key), str) and re.fullmatch(pattern, proof[key]), f"Invalid {key}")
+    require(all(type(proof.get(k)) is int and proof[k] > 0 for k in ("width", "height")), "Invalid dimensions")
+    total = proof["width"] * proof["height"]
+    for name in ("appliedCbCr", "residualCbCr"):
+        pair = proof.get(name)
+        require(isinstance(pair, list) and len(pair) == 2 and all(finite(x) for x in pair),
+                f"Missing or invalid {name}")
+    differences = []
+    for name in ("reference", "decoded", "neutral", "shadow"):
+        values = proof.get(name)
+        require(isinstance(values, dict) and type(values.get("pixels")) is int
+                and 0 <= values["pixels"] <= total and all(finite(values.get(c)) for c in ("a", "b")),
+                f"Invalid {name} colour measurements")
+        if name in ("reference", "decoded"):
+            require(values["pixels"] == total, f"{name} must cover the entire image")
+        elif values["pixels"] >= policy["minimumRegionPixels"]:
+            pair = values.get("residualCbCr")
+            require(isinstance(pair, list) and len(pair) == 2 and all(finite(x) for x in pair),
+                    f"Missing or invalid {name} chroma error")
+            differences.extend(values[c] for c in ("a", "b"))
+    differences.extend(proof["decoded"][c] - proof["reference"][c] for c in ("a", "b"))
+    return max(map(abs, differences)) <= policy["maxMeanAxisError"] + 1e-9
+
+
+class Feedback:
+    """One instance per file. Never carry chroma compensation across qualities."""
+    def __init__(self, spec, tier, quality):
+        self.policy = spec["colour"]
+        self.limits = self.policy["feedback"]
+        self.cap = spec["preview"]["maxBytesPerFile"] if tier == "1440p" else None
+        self.quality = spec["preview"]["baseQuality"] if self.cap else quality
+        self.offset = [0, 0]
+        self.tried = []
+        self.sizes = {}
+        self.identity = None
+        self.done = False
+
+    def observe(self, proof, quality, size):
+        require(not self.done, "Unexpected pass after colour convergence")
+        require(type(quality) is int and 0 <= quality <= 100 and quality == self.quality,
+                "Unexpected feedback quality")
+        require(type(size) is int and size > 0, "Invalid feedback byte count")
+        match = measured(proof, self.policy)
+        identity = [proof[k] for k in ("sourceBlob", "referenceSha256", "reference", "width", "height", "browser")]
+        identity.extend(proof[k]["pixels"] for k in ("neutral", "shadow"))
+        if self.identity is None:
+            self.identity = identity
+        require(identity == self.identity, "Reference, source, tier or browser changed during feedback")
+        require(proof["appliedCbCr"] == self.offset, "Applied offsets disagree with automatic feedback")
+        self.sizes[str(quality)] = size
+        # A correction can itself put a previously compliant preview over the cap.
+        if self.cap and size > self.cap:
+            require(quality > 0, "Cannot meet the preview byte cap")
+            self.quality -= 1
+            self.offset = [0, 0]
+            self.tried.clear()
+            return
+        if match:
+            self.done = True
+            return
+        # A regional miss can survive even when the frame average looks fine.
+        # Centre a single uniform adjustment between the most extreme residuals.
+        # Do not mask, recolour or neutralise any area of the artwork.
+        residuals = [proof["residualCbCr"]]
+        for key in ("neutral", "shadow"):
+            region = proof[key]
+            if (region["pixels"] >= self.policy["minimumRegionPixels"] and
+                    max(abs(region[k]) for k in ("a", "b")) > self.policy["maxMeanAxisError"]):
+                residuals.append(region["residualCbCr"])
+        step = [(min(axis) + max(axis)) / 2 for axis in zip(*residuals)]
+        # Bracket a sign reversal on each axis. A flat patch can jump between
+        # two quantised colours even when the offsets differ by a fraction.
+        for i, error in enumerate(step):
+            opposite = [old[i] for old, prior in self.tried
+                        if prior[i]*error < 0 and (self.offset[i]-old[i])*error > 0]
+            if opposite:
+                nearest = min(opposite, key=lambda x: abs(x-self.offset[i]))
+                if abs(error) >= abs(self.offset[i]-nearest):
+                    step[i] = (self.offset[i]-nearest)/2
+        self.tried.append((self.offset, step))
+        require(len(self.tried) < self.limits["maxPassesPerQuality"], "Colour did not converge")
+        # Invert the measured signed error. Bisect repeated steps rather than
+        # oscillating between quantisation bins. Never adjust Y or the endpoint.
+        for divisor in (1, 2, 4, 8, 16):
+            target = [round(x - dx/divisor, 6) for x, dx in zip(self.offset, step)]
+            require(max(map(abs, target)) <= self.limits["maxOffset10Bit"],
+                    "Excessive chroma correction. Check the grade and colour conversion")
+            if all(target != old for old, _ in self.tried):
+                self.offset = target
+                return
+        raise ValueError("No useful uniform correction. Inspect regional colour and the source conversion")
+
+
+def replay(receipt, spec, tier):
+    """Reject standalone readings, skipped passes, changed references or a stale final pass."""
+    proof = receipt.get("colourCheck", {})
+    trace = receipt.get("colourFeedback")
+    require(isinstance(trace, dict) and trace.get("producer") == spec["colour"]["feedback"]["producer"]
+            and isinstance(trace.get("previous"), list), "Missing automatic colour feedback history")
+    quality = receipt["recipe"]["baseQuality"]
+    state = Feedback(spec, tier, quality)
+    for attempt in trace["previous"]:
+        require(isinstance(attempt, dict), "Invalid feedback record")
+        state.observe(attempt.get("colourCheck"), attempt.get("baseQuality"), attempt.get("bytes"))
+    state.observe(proof, quality, receipt.get("bytes"))
+    require(state.done, "Colour feedback has not converged on a compliant file")
+    if len(state.sizes) > 1:
+        require(receipt.get("tuning", {}).get("attempts") == state.sizes, "Feedback size history mismatch")

@@ -20,6 +20,8 @@ test('one code of green drift fails and calls for positive Cb and Cr correction'
   assert.ok(proof.residualCbCr.every(v=>v<0));
   assert.equal(proof.neutral.pixels,1024);
   assert.equal(proof.shadow.pixels,1024);
+  assert.deepEqual(proof.neutral.residualCbCr, proof.residualCbCr);
+  assert.deepEqual(proof.shadow.residualCbCr, proof.residualCbCr);
   assert.equal(passes(measure(patch(45,44,45),ref)),false);
   assert.equal(passes(measure(patch(45,45,46),ref)),false);
 });
@@ -29,6 +31,7 @@ test('full-frame cancellation cannot hide a local shadow cast', () => {
   const decoded = Uint8Array.of(...patch(45,46,45),...patch(175,175,175,4096));
   const proof = measure(decoded,ref);
   assert.ok(Math.abs(proof.decoded.a-proof.reference.a)<0.20);
+  assert.ok(proof.shadow.residualCbCr.every((v,i)=>v < proof.residualCbCr[i]));
   assert.equal(passes(proof),false);
   assert.throws(()=>measure(patch(45,46,45),ref));
 });

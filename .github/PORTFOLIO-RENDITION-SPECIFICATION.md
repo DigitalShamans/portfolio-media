@@ -26,24 +26,50 @@ Apply this procedure to **every new or re-encoded preview and native AVIF** for 
 
 In the December 2026 Sniper Elite 4 comparison, switching from the BT.601 path to a rounded BT.709 conversion reduced the green cast on artwork 017. The Chromium captures also showed residual green in the 10-bit BT.709 test. Higher quality, 4:4:4 and correct CICP labels alone do not prove a colour match. Check decoded pixels at the final quality. Keep 10-bit 4:4:4, full range and CICP 1/13/1.
 
-### Prepare, measure, compensate and repeat
+### Automatic conversion for every AVIF
 
-1. **Freeze the reference.** Verify the approved source blob and ICC interpretation. Convert once to sRGB at high precision, orient and resize as specified above. Preserve a private, lossless sRGB PNG at the exact output dimensions before any codec compensation. Use the approved rendering, including any authorised creative grade. Never use a WebP, prior AVIF, thumbnail or the compensated input as the reference.
-2. **Convert the pixels.** Use round-to-nearest full-range BT.709 with 10-bit chroma centred at 512. The [reference implementation](scripts/portfolio_bt709.py) accepts H × W × 3 floating-point nonlinear sRGB in [0,1] and writes 10-bit 4:4:4 Y4M. Supply zero Cb/Cr offsets on the first pass. Do not truncate chroma or relabel BT.601 pixels. Keep the approved HDR endpoint aligned and derive the gain map from the actual pair on each pass.
-3. **Measure the delivered result.** Run the [browser check](scripts/portfolio-colour.cjs) for each final AVIF. It decodes the base and reference on an sRGB Chromium canvas and measures signed CIELAB differences under D65. Negative Δa* is a shift toward green, positive toward magenta. Δb* tracks blue/yellow. Check the full image and the reference-defined near-neutral (C* below 5) and shadow (L* below 35) regions. The engineering guard rejects an absolute mean shift over 0.20 on either axis for the whole file or a region of at least 1,024 pixels. Inspect local colour, gradients, highlights and shadows visually too. A visible deviation blocks release even when averages pass.
-4. **Compensate any drift.** First rule out wrong source, ICC, range, matrix, transfer, alignment and rounding. For a uniform residual only, subtract the measured chroma error from the previous Cb/Cr offsets. Apply the resulting cumulative offsets to a fresh copy of the original high-precision reference before rounding. The checker prints the suggested values on failure. Do not carry offsets between images, resolutions or qualities. For local or nonlinear deviations, correct the conversion or grade at its source. If already matched, record zero compensation. If the discrepancy remains unresolved, stop publication.
-5. **Verify again.** Re-encode from the approved reference with the aligned HDR endpoint and recompute the map. Remeasure after every quality, size or colour adjustment. Recheck the byte cap, decode with the map ignored and verify the reconstructed HDR against its approved endpoint at simulated 400, 600, 1,000 and 1,400 nits with 203-nit reference white. Review the WebP/JPG fallbacks independently. Record physical display checks separately from simulations.
+Use the [automatic encoder](scripts/portfolio_avif.py) for each artwork and delivery tier. This is the production entry point for both portfolios, including batches, replacements, comparisons and work prepared in desktop tools. A raw export or a standalone checker run cannot provide the required feedback history. The automatic encoder runs privately, before staging any public files.
 
-### Private production commands
+1. Verify the approved original, its Git identity and ICC interpretation. Orient, colour-manage and resize the SDR rendering at high precision. Export the uncorrected working pixels as a NumPy H × W × 3 floating-point array in nonlinear sRGB, values in [0,1], at the exact output dimensions. Use at least float32. Never prepare it from a WebP, prior AVIF, thumbnail or previously compensated input.
+2. Supply the aligned, approved HDR endpoint at the same dimensions. Use a still PQ AVIF with its own tags, or a high-precision PQ PNG or Y4M with its actual CICP. An approved grade and authorisation are still required. Do not invent a grade, native quality or HDR tags.
+3. Run **one command** for that pair. The program writes the private 16-bit sRGB reference PNG directly from the working array, starts with zero correction and encodes the adaptive AVIF. It automatically decodes, measures, corrects and re-encodes each attempt. Do not enter offsets or copy adjustments from another image.
+4. Only a passing conversion creates the new result directory. Review the decoded base, shadows, highlights, gradients and local colour. Decode with the map ignored and verify the reconstructed HDR against its approved endpoint at simulated 400, 600, 1,000 and 1,400 nits with 203-nit reference white. Record physical display checks separately. A visible deviation blocks release even when averages pass. Review WebP/JPG fallbacks independently.
+5. After review, stage only the intended tier file and merge the matching entry from `receipt.json` into the gallery receipt. Keep the specification ID current and preserve unrelated entries. Keep `reference.png`, jobs, arrays, source files, grades, paths and logs private. Run the actual-file gate below.
 
-Run from the public checkout with NumPy for preparation, Node and Playwright for measurement, and `CHROMIUM_PATH` pointing to the verification browser if required. Paths below refer to private scratch files. Save `reference.npy` and the lossless reference PNG from the same unaltered working pixels. The Y4M is the base input to the existing adaptive encode. Use fresh output names on each pass.
+### Private production command
+
+Use Python with NumPy and Pillow, Node with Playwright, and the pinned libavif 1.4.2 directory containing `avifgainmaputil` and `avifdec`. Set `CHROMIUM_PATH` when needed. Run from a checkout of this repository. Provide a new output directory under an existing private scratch folder.
 
 ```text
-python .github/scripts/portfolio_bt709.py reference.npy base.y4m 0 0
-node .github/scripts/portfolio-colour.cjs reference.png candidate.avif SOURCE_GIT_BLOB 0 0
+python .github/scripts/portfolio_avif.py private/job.json --tools path/to/libavif-1.4.2 --output private/result
 ```
 
-Pass the same applied Cb and Cr values to both commands. The measurement exits nonzero on failure. Only copy a successful JSON result into that file’s `colourCheck` receipt. Keep reference pictures, intermediates and raw paths private. The result binds the source, reference hash, output hash, dimensions, browser, applied offsets and measured errors. The release gate rejects missing or stale evidence. Pages independently decodes the exact changed AVIF in Chromium and checks its mean against the recorded reference before deployment.
+The example shows the job format. Replace placeholders with real approved values. Input paths resolve relative to the job file. The source filename supplies the preview stem. Use the actual source Git blob and revision, each 40 hexadecimal digits.
+
+```json
+{
+  "gallery": "gallery-slug",
+  "tier": "1440p",
+  "artworkId": "<approved artwork UUID>",
+  "source": "original-name.jpg",
+  "sourceBlob": "<approved Git blob>",
+  "sourceRevision": "<approved Git revision>",
+  "sourceGrade": "approved SDR JPG",
+  "reference": "preview-srgb.npy",
+  "hdr": "preview-pq.png",
+  "hdrCicp": "1/16/1"
+}
+```
+
+Use `1/16/1` for the approved BT.709 PQ pair or `9/16/9` for the approved BT.2020 PQ pair as appropriate. Omit `hdrCicp` for tagged PQ AVIF masters. For `4k`, switch to the native working pixels and native HDR endpoint. Include integer `baseQuality` and a nonempty `qualityApproval` reference where the policy has no preset for that gallery. The output name uses the artwork UUID. Run separate jobs for each size and every batch member.
+
+### How automatic correction works
+
+- The [base converter](scripts/portfolio_bt709.py) rounds full-range 10-bit BT.709 samples with chroma centred at 512. Each attempt starts from the same unaltered working pixels. It applies the current Cb/Cr offsets before rounding, leaves luma unchanged and rebuilds the gain map from that base and the fixed HDR endpoint.
+- The [browser measurement](scripts/portfolio-colour.cjs) compares the actual AVIF and the fixed reference on an sRGB Chromium canvas using D65 CIELAB. The log reports mean decoded minus reference values in Lab units. Negative Δa\* indicates extra green and positive Δa\* indicates extra magenta. Negative Δb\* indicates extra blue and positive Δb\* indicates extra yellow. Each absolute mean shift must be at most 0.20 per axis for the whole image and each qualifying region. Near-neutrals (reference C\* below 5) and shadows (L\* below 35) qualify separately at 1,024 pixels.
+- The [feedback loop](scripts/portfolio_feedback.py) subtracts the signed Cb/Cr error from the previous offsets. If a region fails, it centres a uniform correction between the extreme measured residuals of the frame and failing regions. It dampens overshoot and repeats from the original pair. A match on the first attempt retains zero offsets. A preview over the cap restarts at the next lower base quality with zero offsets. A correction that increases file size must also fit the cap.
+- The loop stops without delivering a candidate on a tool failure, an invalid measurement, a stalled correction, an offset beyond ±8 ten-bit codes or eight unsuccessful attempts at a given quality. These safety bounds prevent runaway corrections. Inspect the source, ICC, range, matrix, transfer, alignment and grade before retrying. Do not relax the colour threshold, change a compliant quality, invent a local grade or publish a rejected pass.
+- The producer records the final `colourCheck` and every preceding measurement, quality and byte count in `colourFeedback`. The gate replays the decisions including zero starts, cumulative offsets and quality changes. It binds the result to the source, reference, dimensions and final bytes. Pages independently decodes the changed AVIF and checks its mean against the recorded reference. Private reference pixels and regional measurements are compared locally.
 
 The owner accepted the existing Spy Base bytes at [bf216f5](https://github.com/DigitalShamans/portfolio-media/commit/bf216f5ff8820947a6e489872a51f58ca84669b7). This acceptance is limited to the exact previously recorded files during a historical audit. Every replacement, including a future Spy Base encode, must pass the new gate.
 
