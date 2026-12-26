@@ -166,7 +166,7 @@
     },
     "themes": {
       "source": "manual",
-      "modifiedAt": "2026-12-07T04:15:51.0468505\u002B00:00"
+      "modifiedAt": "2026-12-07T04:15:51.0468505+00:00"
     },
     "artStyle": {
       "source": "visual",
@@ -175,39 +175,40 @@
     },
     "tags": {
       "source": "manual",
-      "modifiedAt": "2026-12-07T04:15:51.0468505\u002B00:00"
+      "modifiedAt": "2026-12-07T04:15:51.0468505+00:00"
     },
     "platforms": {
       "source": "manual",
-      "modifiedAt": "2026-12-07T04:15:51.0468505\u002B00:00"
+      "modifiedAt": "2026-12-07T04:15:51.0468505+00:00"
     },
     "developer": {
       "source": "manual",
-      "modifiedAt": "2026-12-07T04:15:51.0468505\u002B00:00"
+      "modifiedAt": "2026-12-07T04:15:51.0468505+00:00"
     },
     "client": {
       "source": "manual",
-      "modifiedAt": "2026-12-07T04:15:51.0468505\u002B00:00"
+      "modifiedAt": "2026-12-07T04:15:51.0468505+00:00"
     },
     "engine": {
       "source": "manual",
-      "modifiedAt": "2026-12-07T04:15:51.0468505\u002B00:00"
+      "modifiedAt": "2026-12-07T04:15:51.0468505+00:00"
     },
     "genre": {
-      "source": "manual",
-      "modifiedAt": "2026-12-07T04:15:51.0468505\u002B00:00"
+      "source": "derived",
+      "modifiedAt": "2026-12-26T15:08:10.171Z",
+      "reference": "/artworks.json"
     },
     "productionPeriod": {
       "source": "manual",
-      "modifiedAt": "2026-12-07T04:15:51.0468505\u002B00:00"
+      "modifiedAt": "2026-12-07T04:15:51.0468505+00:00"
     },
     "services": {
       "source": "manual",
-      "modifiedAt": "2026-12-07T04:15:51.0468505\u002B00:00"
+      "modifiedAt": "2026-12-07T04:15:51.0468505+00:00"
     },
     "contributors": {
       "source": "manual",
-      "modifiedAt": "2026-12-07T04:15:51.0468505\u002B00:00"
+      "modifiedAt": "2026-12-07T04:15:51.0468505+00:00"
     }
   },
   "description": "Aircraft models and interiors for Take Off and Phantom: Covert Ops, including the Cessna 206 and 340, Boeing 747-800, and Chinook interior. The gallery includes four interactive 3D models.",
@@ -242,7 +243,8 @@
     "Unreal Engine 4"
   ],
   "genre": [
-    "VR Arcade Snowboarding Simulation"
+    "Flight Simulation",
+    "FPP Stealth Shooter"
   ],
   "productionPeriod": "2015-2019",
   "services": [
