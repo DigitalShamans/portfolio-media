@@ -26,6 +26,44 @@ GOOD_INFO = ''' * Resolution: 2560x1440
 
 
 class RenditionTests(unittest.TestCase):
+    def test_colour_proof_is_bound_to_source_output_and_tier(self):
+        stats = {"pixels": 4096, "a": 0.0, "b": 0.0}
+        proof = {"method": SPEC["colour"]["method"], "browser": "Chromium 144.0",
+                 "referenceSha256": "a"*64, "outputSha256": "b"*64, "sourceBlob": "c"*40,
+                 "width": 64, "height": 64, "reference": stats, "decoded": stats,
+                 "neutral": stats, "shadow": stats, "appliedCbCr": [0, 0], "residualCbCr": [0, 0]}
+        receipt = {"sourceBlob": "c"*40, "sha256": "b"*64, "width": 64, "height": 64}
+        def verify(value):
+            return gate.check_colour({**receipt, "colourCheck": value}, SPEC["colour"])
+        self.assertEqual(verify(proof), stats)
+        self.assertEqual(verify({**proof, "decoded": {**stats, "a": -0.2}}), stats)
+        for key, value in [("outputSha256", "d"*64), ("sourceBlob", "e"*40), ("referenceSha256", ""),
+                           ("width", 32), ("method", "tags-only"), ("appliedCbCr", []),
+                           ("residualCbCr", [0, float("nan")]), ("neutral", {**stats, "a": -0.21}),
+                           ("shadow", {**stats, "b": 0.3}), ("decoded", {**stats, "a": -0.45}),
+                           ("reference", {**stats, "pixels": 1})]:
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                verify({**proof, key: value})
+        with self.assertRaises(ValueError):
+            verify(None)
+
+    def test_historical_audit_never_exempts_changed_spybase_bytes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            folder = root / "galleries/hb-spybase"
+            (folder / "1440p").mkdir(parents=True)
+            (folder / "gallery.json").write_text(json.dumps([{"image": "a.jpg", "artworkIds": [UUID]}]))
+            for ext in ("webp", "avif"):
+                (folder / f"1440p/a.{ext}").write_bytes(b"fixture")
+            receipt = root / gate.RECEIPTS / "hb-spybase.json"
+            receipt.parent.mkdir(parents=True)
+            receipt.write_text(json.dumps({"specification": SPEC["colour"]["legacyAudit"]["specification"],
+                                           "files": {"1440p/a.avif": {"test": 1}}}))
+            prior = {**SPEC["colour"]["legacyAudit"], "receiptSha256": hashlib.sha256(receipt.read_bytes()).hexdigest()}
+            spec = {**SPEC, "colour": {**SPEC["colour"], "legacyAudit": prior}}
+            errors = gate.validate_gallery(root, "hb-spybase", {"1440p/a.avif"}, spec, lambda _: (2560, 1440))
+            self.assertTrue(any("obsolete specification" in error for error in errors))
+
     def test_each_preview_has_an_inclusive_limit(self):
         for ext in ('avif', 'webp'):
             label = 'example ' + ext

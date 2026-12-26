@@ -17,7 +17,7 @@ runs:
       shell: bash
       env:
         PORTFOLIO_RENDITION_BASE: ${{ inputs.eve-knowledge-base }}
-      run: python3 .github/scripts/validate-portfolio-renditions.py --base "$PORTFOLIO_RENDITION_BASE"
+      run: python3 .github/scripts/validate-portfolio-renditions.py --base "$PORTFOLIO_RENDITION_BASE" --colour-plan "$RUNNER_TEMP/avif-colour.json"
     - uses: actions/setup-node@v4
       with:
         node-version: '22'
@@ -65,5 +65,6 @@ runs:
         export CHROMIUM_PATH="$(command -v google-chrome)"
         test -x "$CHROMIUM_PATH"
         npm install --prefix "$RUNNER_TEMP/gallery-playwright" --no-audit --no-fund --save-exact playwright@1.56.1
+        NODE_PATH="$RUNNER_TEMP/gallery-playwright/node_modules" node .github/scripts/portfolio-colour.cjs --plan "$RUNNER_TEMP/avif-colour.json"
         NODE_PATH="$RUNNER_TEMP/gallery-playwright/node_modules" node --test .github/tests/gallery-metadata-inspector.browser.test.cjs
         NODE_PATH="$RUNNER_TEMP/gallery-playwright/node_modules" node .github/scripts/attest-gallery-renderer.cjs _site

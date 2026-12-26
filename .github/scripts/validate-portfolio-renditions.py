@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import math
 import re
 import subprocess
 import sys
@@ -233,6 +234,42 @@ def verify_receipt(path, receipt, artwork_id, dimensions, tier, spec, gallery=No
     checked_recipe(receipt, path.suffix.lower(), tier, spec, gallery)
 
 
+def check_colour(receipt, policy):
+    """Check measured bias on the exact output. The browser independently replays the global check."""
+    proof = receipt.get("colourCheck")
+    require(isinstance(proof, dict) and proof.get("method") == policy["method"],
+            "Missing per-file hue compensation and browser verification")
+    require(proof.get("outputSha256") == receipt["sha256"] and proof.get("sourceBlob") == receipt["sourceBlob"]
+            and proof.get("width") == receipt["width"] and proof.get("height") == receipt["height"],
+            "Colour check belongs to another output, source or tier")
+    require(re.fullmatch(r"[a-f0-9]{64}", proof.get("referenceSha256") or "")
+            and re.fullmatch(r"Chromium [0-9.]+", proof.get("browser") or ""),
+            "Missing reference hash or browser version")
+    total = receipt["width"] * receipt["height"]
+    limit = policy["maxMeanAxisError"]
+
+    def finite(x):
+        return type(x) in (int, float) and math.isfinite(x)
+
+    for name in ("appliedCbCr", "residualCbCr"):
+        pair = proof.get(name)
+        require(isinstance(pair, list) and len(pair) == 2 and all(finite(x) for x in pair),
+                f"Missing or invalid {name}")
+    for name in ("reference", "decoded", "neutral", "shadow"):
+        values = proof.get(name)
+        require(isinstance(values, dict) and type(values.get("pixels")) is int
+                and 0 <= values["pixels"] <= total and all(finite(values.get(c)) for c in ("a", "b")),
+                f"Invalid {name} colour measurements")
+        if name in ("reference", "decoded"):
+            require(values["pixels"] == total, f"{name} must cover the entire image")
+        elif values["pixels"] >= policy["minimumRegionPixels"]:
+            require(max(abs(values[c]) for c in ("a", "b")) <= limit, f"Excessive {name} colour cast")
+    for axis in ("a", "b"):
+        delta = proof["decoded"][axis] - proof["reference"][axis]
+        require(abs(delta) <= limit + 1e-9, f"Mean signed colour shift on {axis}* is {delta:+.4f}")
+    return proof["reference"]
+
+
 class Decoder:
     def __init__(self, path, policy, scratch):
         self.path, self.policy, self.scratch, self.ready = path, policy, scratch, False
@@ -259,7 +296,7 @@ class Decoder:
         return avif_info(result.stdout + result.stderr, self.policy)
 
 
-def validate_gallery(root, gallery, touched, spec, decode):
+def validate_gallery(root, gallery, touched, spec, decode, colour_jobs=None):
     folder = root / "galleries" / gallery
     included = members(read_json(folder / "gallery.json", []))
     require(included, f"{gallery}: no listed gallery artworks")
@@ -270,7 +307,22 @@ def validate_gallery(root, gallery, touched, spec, decode):
             expected[f"1440p/{stem}.{ext}"] = (name, artwork_id)
         if artwork_id:
             expected[f"4k/{artwork_id}.avif"] = (name, artwork_id)
-    receipt_doc = read_json(root / RECEIPTS / f"{gallery}.json", {})
+    receipt_path = root / RECEIPTS / f"{gallery}.json"
+    receipt_doc = read_json(receipt_path, {})
+    # Only an explicit audit of the accepted historical bytes can use old evidence.
+    # No --base change, including a replacement in that same gallery, qualifies.
+    prior = spec["colour"]["legacyAudit"]
+    accepted = {}
+    if touched is None and gallery == prior["gallery"]:
+        previous = receipt_path.read_bytes().replace(b"\r\n", b"\n") if receipt_path.is_file() else b""
+        if hashlib.sha256(previous).hexdigest() != prior["receiptSha256"]:
+            try:
+                previous = git(root, "show", f"{prior['commit']}:{RECEIPTS}/{gallery}.json")
+            except subprocess.CalledProcessError:
+                previous = b""
+        if hashlib.sha256(previous).hexdigest() == prior["receiptSha256"]:
+            accepted = json.loads(previous)["files"]
+            print(f"{gallery}: unchanged historical entries retain prior acceptance only")
     receipts = receipt_doc.get("files", {})
     issues = []
     if touched is None:
@@ -303,9 +355,17 @@ def validate_gallery(root, gallery, touched, spec, decode):
             require(key in expected, f"{key}: not an included artwork rendition or UUID")
             name, artwork_id = expected[key]
             dims = inspect(key)
-            require(receipt_doc.get("specification") == spec["id"], "missing or obsolete specification in receipt")
+            historical = key in accepted and receipts.get(key) == accepted[key]
+            require(receipt_doc.get("specification") == spec["id"] or
+                    (historical and receipt_doc.get("specification") == prior["specification"]),
+                    "missing or obsolete specification in receipt")
             verify_receipt(folder / key, receipts.get(key), artwork_id, dims, key.split("/")[0], spec, gallery)
             receipt = receipts[key]
+            if key.endswith(".avif") and not historical:
+                reference = check_colour(receipt, spec["colour"])
+                if colour_jobs is not None:
+                    colour_jobs.append({"file": f"galleries/{gallery}/{key}",
+                                        "sha256": receipt["sha256"], "reference": reference})
             source_gallery = sources.get(name, gallery)
             replacement = releases.get(source_gallery, {}).get(name)
             if replacement and receipt["recipe"].get("sourceGrade") == "approved SDR JPG":
@@ -329,27 +389,41 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=ROOT)
     parser.add_argument("--decoder", type=Path)
+    parser.add_argument("--colour-plan", type=Path, help="Defer browser replay to the CI renderer step")
     scope = parser.add_mutually_exclusive_group(required=True)
     scope.add_argument("--base")
     scope.add_argument("--gallery", action="append")
     args = parser.parse_args(argv)
     root = args.root.resolve()
     spec = read_json(root / SPEC_PATH)
-    require(spec and spec["schemaVersion"] == 2, "Missing canonical portfolio rendition specification")
+    require(spec and spec["schemaVersion"] == 3, "Missing canonical portfolio rendition specification")
     galleries = affected(root, args.base) if args.base else {gallery: None for gallery in args.gallery}
     if not galleries:
+        if args.colour_plan:
+            args.colour_plan.write_text("[]", encoding="utf-8")
         print("No new or changed public gallery renditions. Existing legacy files not recertified.")
         return 0
     failures = []
+    colour_jobs = []
     with tempfile.TemporaryDirectory() as scratch:
         decoder = Decoder(args.decoder, spec["avif"], Path(scratch))
         for gallery, touched in sorted(galleries.items()):
             require(re.fullmatch(r"[a-z0-9-]+", gallery), f"Invalid gallery slug {gallery}")
-            failures.extend(validate_gallery(root, gallery, touched, spec, decoder))
+            failures.extend(validate_gallery(root, gallery, touched, spec, decoder, colour_jobs))
     if failures:
         for failure in failures:
             print("REJECTED:", failure, file=sys.stderr)
         return 1
+    if args.colour_plan:
+        args.colour_plan.write_text(json.dumps(colour_jobs), encoding="utf-8")
+        print(f"File and receipt checks passed. Browser checks pending for {len(colour_jobs)} AVIFs.")
+        return 0
+    if colour_jobs:
+        with tempfile.TemporaryDirectory() as scratch:
+            plan = Path(scratch) / "colour.json"
+            plan.write_text(json.dumps(colour_jobs), encoding="utf-8")
+            subprocess.run(["node", str(ROOT / ".github/scripts/portfolio-colour.cjs"), "--plan", str(plan), str(root)],
+                           check=True)
     print("Approved portfolio rendition checks passed.")
     return 0
 

@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 2,
-  "id": "ds-portfolio-adaptive-avif-2026-12-26-v2",
+  "schemaVersion": 3,
+  "id": "ds-portfolio-adaptive-avif-2026-12-26-v3",
   "scope": "Digital Shamans studio and Artur Perzyna public image galleries",
   "preview": {
     "directory": "1440p",
@@ -21,6 +21,21 @@
     "maxBytesPerFile": null,
     "gainMapQuality": 60,
     "baseQualityByGallery": {"hb-spybase": 89}
+  },
+  "colour": {
+    "method": "bt709-rounded-srgb-lab-v1",
+    "baseMatrix": [0.2126, 0.7152, 0.0722],
+    "chromaCenter": 512,
+    "rounding": "nearest",
+    "requiredFor": ["1440p", "4k"],
+    "maxMeanAxisError": 0.20,
+    "minimumRegionPixels": 1024,
+    "legacyAudit": {
+      "specification": "ds-portfolio-adaptive-avif-2026-12-26-v2",
+      "gallery": "hb-spybase",
+      "commit": "bf216f5ff8820947a6e489872a51f58ca84669b7",
+      "receiptSha256": "6869c22988b95ce5a810ac50a491ce4690cda42bfca81beb8bf7a688a08f5e82"
+    }
   },
   "avif": {
     "encoderVersion": "1.4.2",

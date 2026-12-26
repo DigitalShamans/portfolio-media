@@ -4,6 +4,8 @@ Before any image encoding, replacement or publication, read and obey the mandato
 
 Each 2560 AVIF and WebP preview must independently fit 450,000 actual bytes. Only when that file exceeds the cap, reduce its AVIF SDR base from Q89 or WebP quality from Q92 without further approval. Keep the gain map at Q60, AVIF speed 0 at both sizes, WebP method 6, embedded sRGB ICC and all other settings unchanged. There is no 4K byte limit. Spy Base 4K uses Q89/Q60. Read the [machine-readable policy](../.github/portfolio-rendition-spec.json) as well.
 
+For every new or re-encoded AVIF at both sizes, apply the canonical hue-compensation procedure. Use rounded full-range BT.709 sample conversion, measure the browser-decoded pixels against the approved same-size SDR reference, compensate measured drift individually and retest after every adjustment. Require hash-bound `colourCheck` evidence and visual SDR/HDR review. Tags, dimensions and file hashes alone cannot establish colour fidelity.
+
 Use a plain ASCII hyphen with one space on each side between the game and gallery names in both the page title and main heading. Example: `Hard Bullet - Helipad`.
 
 For ArtStation imports and gallery verification, use the in-app browser first.
