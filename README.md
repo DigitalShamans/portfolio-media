@@ -10,7 +10,7 @@ Website media and shared Digital Shamans branding and marketing assets. This rep
 | --- | --- |
 | `galleries/` | Published gallery pages, `gallery.json` manifests, and web image exports |
 | `projects/` | Published project media |
-| [`galleries_PNG/` (private)](https://github.com/DigitalShamans/portfolio-media-private/tree/main/galleries_PNG) | Original PNG archive, organised by gallery folder and matching base filename |
+| [`galleries/PNG/` (private)](https://github.com/DigitalShamans/portfolio-media-private/tree/main/galleries/PNG) | Original PNG archive, organised by gallery folder and matching base filename |
 | `branding/` | Logos, color palettes, and ArtStation thumbnails |
 | [`branding/` (private)](https://github.com/DigitalShamans/portfolio-media-private/tree/main/branding) | Internal branding source files |
 | `marketing/` | Approved press, campaign, and promotional materials |
@@ -19,7 +19,7 @@ Original PNG sources are maintained in the private media repository. GitHub Page
 
 ## Edit existing galleries in DS Gallery Editor
 
-Pull both local checkouts in Fork, then open `portfolio-media/galleries/<gallery>/` in DS Gallery Editor v0.10 or later. The editor resolves originals in a sibling `portfolio-media-private/public/<gallery>/`; **Image folder…** remembers another location for that gallery. Save, then commit and push the website's changed `gallery.json` in Fork.
+Pull both local checkouts in Fork, then open `portfolio-media/galleries/<gallery>/` in DS Gallery Editor v1.07.7 or later. The editor resolves originals in a sibling `portfolio-media-private/galleries/JPG/<gallery>/`; **Image folder…** remembers another location for that gallery. Save, then commit and push the website's changed `gallery.json` in Fork.
 
 Comparison groups support up to ten images. Reordering, comparison groups, and excluding or restoring already-approved images only change `gallery.json`. A gallery may use any selection of its approved originals. The approval inventory and original files stay intact when an image is excluded. Exclusion controls gallery visibility and does not revoke public approval. Every included artwork needs at least one approved, available file version.
 

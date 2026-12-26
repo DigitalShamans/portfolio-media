@@ -332,8 +332,8 @@ def prepare(args):
 
     def process(item):
         data, info = original(item, args.source_dir, cache)
-        result = {**deepcopy(item), **info, "path": f"public/{slug}/{item['filename']}"}
-        paths = {f"private/public/{slug}/{item['filename']}": data}
+        result = {**deepcopy(item), **info, "path": f"galleries/JPG/{slug}/{item['filename']}"}
+        paths = {f"private/galleries/JPG/{slug}/{item['filename']}": data}
         cache_hit = False
         if item["type"] == "image":
             webp, measured, cache_hit = image_asset(item, data, info, cache)
