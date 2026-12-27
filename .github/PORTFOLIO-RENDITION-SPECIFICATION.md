@@ -86,6 +86,12 @@ For a supplied master add `hdr` with its filename. Set `hdrCicp` to `1/16/1` for
 
 The owner accepted the existing Spy Base bytes at [bf216f5](https://github.com/DigitalShamans/portfolio-media/commit/bf216f5ff8820947a6e489872a51f58ca84669b7). This acceptance is limited to the exact previously recorded files during a historical audit. Every replacement, including a future Spy Base encode, must pass the new gate.
 
+The current feedback controller also checks the first uniform correction for a newly failing region. If a previously compliant neutral or shadow region crosses the colour limit, the encoder measures the four chroma responses around that actual correction. All passes count toward the same eight-attempt limit. Each lower quality starts from zero again. The receipt identifies the controller version so earlier decisions can be replayed.
+
+## Recovering an interrupted or failed encode
+
+Preserve the failed job and its private `.portfolio-avif-checkpoints` folder next to the requested output. Retry the same artwork and tier at the same output path. The encoder starts its decisions at Q89 and can reuse the exact bytes of completed passes when the source identity, target, reference, HDR endpoint, base samples, chroma offsets, encoder command and tool identities match. It verifies the saved candidate's hash and performs a fresh decode and browser measurement under the current controller before using that pass. A missing, incomplete, corrupt or incompatible checkpoint requires that pass to be encoded again. Keep the final byte, colour, visual and publication checks. Keep checkpoints off both delivery hosts. Record retry progress as attempts on one artwork, separately from the number of artworks complete.
+
 ## Preview file limit
 
 Each included 2560 preview must be **at most 450,000 actual file bytes** including metadata. Measure AVIF and WebP independently for each artwork, including comparisons and additional images. A file of 450,000 bytes passes. A file of 450,001 bytes fails regardless of other sizes. Averages are informational. There are no outlier exceptions. Native 4K files have no byte limit.

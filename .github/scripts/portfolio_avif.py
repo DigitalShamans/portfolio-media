@@ -12,6 +12,7 @@ import subprocess
 import sys
 import tempfile
 import zlib
+import zipfile
 
 from portfolio_bt709 import write_base
 from portfolio_feedback import Feedback, measured, replay, require
@@ -79,17 +80,21 @@ def endpoint(job, directory, scratch, pixels, policy, recipe):
     return alternate, policy["cicp"]
 
 
-def encode(encoder, alternate, cicp, base, candidate, recipe):
+def encoder_options(recipe, cicp):
     tags = "/".join(map(str, recipe["baseCicp"]))
-    args = [str(encoder), "combine", str(base), str(alternate), str(candidate),
-            "--cicp-base", tags, "--ignore-profile", "-d", recipe["baseDepth"], "-y", recipe["baseChroma"],
+    args = ["--cicp-base", tags, "--ignore-profile", "-d", recipe["baseDepth"], "-y", recipe["baseChroma"],
             "-q", recipe["baseQuality"], "--qalpha", 100, "-s", recipe["speed"], "-j", 2,
             "--downscaling", recipe["gainMapDownscaling"], "--depth-gain-map", recipe["gainMapDepth"],
             "--yuv-gain-map", recipe["gainMapChroma"], "--qgain-map", recipe["gainMapQuality"],
             "--max-headroom", 0]
     if cicp:
         args.extend(["--cicp-alternate", cicp])
-    subprocess.run(list(map(str, args)), check=True, stdout=sys.stderr)
+    return list(map(str, args))
+
+
+def encode(encoder, alternate, cicp, base, candidate, recipe):
+    subprocess.run([str(encoder), "combine", str(base), str(alternate), str(candidate), *encoder_options(recipe, cicp)],
+                   check=True, stdout=sys.stderr)
 
 
 def compare(reference, candidate, source, offset, policy):
@@ -104,8 +109,52 @@ def compare(reference, candidate, source, offset, policy):
     return proof
 
 
+class PassCheckpoints:
+    """Keep privately measured attempts across failed jobs. Publish completed entries atomically."""
+    def __init__(self, directory):
+        self.directory = directory
+        self.used = set()
+
+    def entry(self, inputs):
+        key = hashlib.sha256(json.dumps(inputs, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+        entry = self.directory / (key + ".avifpass")
+        self.used.add(entry)
+        return entry
+
+    def restore(self, entry, output):
+        try:
+            with zipfile.ZipFile(entry) as archive:
+                record = json.loads(archive.read("measurement.json"))
+                candidate = archive.read("candidate.avif")
+            if (record["key"] != entry.stem or record["bytes"] != len(candidate) or
+                    record["colourCheck"]["outputSha256"] != hashlib.sha256(candidate).hexdigest()):
+                return False
+        except (FileNotFoundError, zipfile.BadZipFile, KeyError, ValueError, TypeError):
+            return False
+        output.write_bytes(candidate)
+        return True
+
+    def save(self, entry, output, proof):
+        self.directory.mkdir(parents=True, exist_ok=True)
+        with tempfile.NamedTemporaryFile(dir=self.directory, delete=False) as handle:
+            pending = Path(handle.name)
+        try:
+            record = {"key": entry.stem, "bytes": output.stat().st_size, "colourCheck": proof}
+            with zipfile.ZipFile(pending, "w") as archive:
+                archive.write(output, "candidate.avif")
+                archive.writestr("measurement.json", json.dumps(record))
+            pending.replace(entry)
+        finally:
+            pending.unlink(missing_ok=True)
+
+    def release(self):
+        # A concurrent retry or another source can own other entries in this directory.
+        for entry in self.used:
+            entry.unlink(missing_ok=True)
+
+
 def run_loop(spec, tier, quality, make_pass):
-    """The callback must produce a fresh encode from the original pair each time."""
+    """Follow every decision in order, freshly measuring new or verified checkpoint bytes."""
     controller = spec["colour"]["feedback"].get("controller")
     state = Feedback(spec, tier, quality, controller)
     previous = []
@@ -129,7 +178,7 @@ def run_loop(spec, tier, quality, make_pass):
     return quality, fields
 
 
-def prepare(job, directory, tools, scratch, spec):
+def prepare(job, directory, tools, scratch, spec, checkpoints):
     import numpy as np
     from PIL import Image, ImageOps
 
@@ -184,6 +233,14 @@ def prepare(job, directory, tools, scratch, spec):
     recipe["hdrCicp"] = cicp or "embedded"
     gate.check_endpoint(recipe, spec["hdr"])
     reference = scratch / "reference.png"
+    reference.write_bytes(reference_png(pixels))
+    reference_hash = hashlib.sha256(reference.read_bytes()).hexdigest()
+    binaries = [encoder, decoder] + sorted(p for p in tools.iterdir() if p.is_file() and
+                                           (p.suffix.lower() in (".dll", ".dylib") or ".so" in p.suffixes))
+    tool_hashes = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in binaries}
+    fixed_inputs = {"gallery": gallery, "tier": tier, "source": dict(receipt, recipe=dict(recipe)),
+                    "reference": reference_hash, "tools": tool_hashes, "command": "combine",
+                    "alternateFormat": alternate.suffix, "versionInfo": info.stdout + info.stderr}
     candidate = scratch / "candidate.avif"
 
     def make_pass(q, offsets):
@@ -191,16 +248,22 @@ def prepare(job, directory, tools, scratch, spec):
         with tempfile.TemporaryDirectory(dir=scratch) as work:
             base = Path(work) / "base.y4m"
             write_base(base, pixels, *offsets)
-            if not reference.exists():
-                reference.write_bytes(reference_png(pixels))
             output = Path(work) / "encoded.avif"
-            encode(encoder, alternate, cicp, base, output, recipe)
+            entry = checkpoints.entry([fixed_inputs, encoder_options(recipe, cicp), offsets,
+                                       hashlib.sha256(base.read_bytes()).hexdigest()])
+            reused = checkpoints.restore(entry, output)
+            if reused:
+                print(f"Rechecking saved Q{q} pass at Cb/Cr {offsets}", file=sys.stderr, flush=True)
+            else:
+                encode(encoder, alternate, cicp, base, output, recipe)
             require(decode(output) == dims, "Incorrect dimensions after encoding")
             proof = compare(reference, output, blob, offsets, spec["colour"])
-            require(proof["referenceSha256"] == hashlib.sha256(reference.read_bytes()).hexdigest()
+            require(proof["referenceSha256"] == reference_hash
                     and proof["outputSha256"] == hashlib.sha256(output.read_bytes()).hexdigest()
                     and proof["sourceBlob"] == blob and (proof["width"], proof["height"]) == dims,
                     "Browser measured different bytes")
+            if not reused:
+                checkpoints.save(entry, output, proof)
             output.replace(candidate)
             return proof, candidate.stat().st_size
 
@@ -219,15 +282,20 @@ def produce(job_path, tools, output):
     job = gate.read_json(job_path)
     require(isinstance(job, dict), "Missing conversion job")
     require(not output.exists(), "Use a fresh private output directory")
+    checkpoints = PassCheckpoints(output.parent / ".portfolio-avif-checkpoints" / output.name)
     with tempfile.TemporaryDirectory(dir=output.parent) as tmp:
         scratch = Path(tmp)
-        candidate, key, document = prepare(job, job_path.parent, tools, scratch, spec)
+        candidate, key, document = prepare(job, job_path.parent, tools, scratch, spec, checkpoints)
         result = scratch / "result"
         (result / job["tier"]).mkdir(parents=True)
         candidate.rename(result / key)
         (result / "receipt.json").write_text(json.dumps(document, indent=2) + "\n", encoding="utf-8")
         (scratch / "reference.png").rename(result / "reference.png")
         result.rename(output)
+    try:
+        checkpoints.release()
+    except OSError:
+        print("Verified output is ready. Some private retry checkpoints remain.", file=sys.stderr)
     print(f"Verified {key}. Keep reference.png private and complete visual review before publication.")
 
 

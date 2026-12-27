@@ -39,7 +39,7 @@
     "minimumRegionPixels": 1024,
     "feedback": {
       "producer": "portfolio_avif.py",
-      "controller": "measured-chroma-response-v1",
+      "controller": "measured-chroma-response-v2",
       "maxPassesPerQuality": 8,
       "maxOffset10Bit": 8
     },

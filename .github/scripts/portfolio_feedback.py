@@ -4,7 +4,8 @@ import re
 from itertools import product
 
 
-CONTROLLER = "measured-chroma-response-v1"
+PREVIOUS_CONTROLLER = "measured-chroma-response-v1"
+CONTROLLER = "measured-chroma-response-v2"
 
 
 def require(condition, message):
@@ -56,7 +57,12 @@ def response_step(samples, bound):
         region_start = 2 if index >= 2 and len(initial) >= 4 else 0
         sign = initial[region_start + axis] * (1 if axis == 1 else -1)
         target = origin.copy()
-        target[index] += math.copysign(min(3, bound), sign)
+        delta = math.copysign(min(3, bound), sign)
+        # A regional conflict may first appear after a nonzero uniform move.
+        # Probe inward when the full outward probe would exceed the bound.
+        if abs(target[index] + delta) > bound:
+            delta = -delta
+        target[index] += delta
         return target
 
     slopes = []
@@ -106,10 +112,11 @@ class Feedback:
         self.sizes = {}
         self.identity = None
         self.done = False
-        require(controller is None or controller == self.limits.get("controller") == CONTROLLER,
+        require(controller in (None, PREVIOUS_CONTROLLER) or controller == self.limits.get("controller") == CONTROLLER,
                 "Unknown colour feedback controller")
         self.controller = controller
         self.response = []
+        self.initial_region_errors = []
 
     def observe(self, proof, quality, size):
         require(not self.done, "Unexpected pass after colour convergence")
@@ -131,6 +138,7 @@ class Feedback:
             self.offset = [0, 0]
             self.tried.clear()
             self.response.clear()
+            self.initial_region_errors.clear()
             return
         if match:
             self.done = True
@@ -143,9 +151,19 @@ class Feedback:
         conflict = (max(map(abs, errors[:2])) > limit and any(abs(x) > limit for x in errors[2:])
                     and any(max(axis) - min(axis) > 2 * limit + 1e-9
                             for axis in (errors[::2], errors[1::2])))
-        if self.controller and (self.response or (not self.tried and conflict)):
+        # The first uniform adjustment can move an initially compliant region
+        # outside tolerance. Detect that on the actual decode while enough
+        # passes remain for four response probes and a fitted correction.
+        regional_errors = [max(abs(a), abs(b)) for a, b in zip(errors[2::2], errors[3::2])]
+        if not self.tried and not self.response:
+            self.initial_region_errors = regional_errors
+        new_conflict = (self.controller == CONTROLLER and len(self.tried) == 1
+                        and any(before <= limit < after for before, after in
+                                zip(self.initial_region_errors, regional_errors)))
+        if self.controller and (self.response or (not self.tried and conflict) or new_conflict):
             self.response.append((self.offset * 2 if len(self.offset) == 2 else self.offset, errors))
-            require(len(self.response) < self.limits["maxPassesPerQuality"], "Colour did not converge")
+            require(len(self.tried) + len(self.response) < self.limits["maxPassesPerQuality"],
+                    "Colour did not converge")
             self.offset = response_step(self.response, self.limits["maxOffset10Bit"])
             return
         # A regional miss can survive even when the frame average looks fine.

@@ -32,6 +32,41 @@ GOOD_INFO = ''' * Resolution: 2560x1440
 
 
 class FeedbackTests(unittest.TestCase):
+    def test_interrupted_retry_reuses_only_verified_pass_bytes(self):
+        from portfolio_avif import PassCheckpoints
+        import zipfile
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            directory = root / "private-checkpoints"
+            original = root / "first.avif"
+            original.write_bytes(b"first measured candidate")
+            proof = {"outputSha256": hashlib.sha256(original.read_bytes()).hexdigest()}
+            first = PassCheckpoints(directory)
+            inputs = ["source and tool identity", ["-q", "89"], [0, 0], "base digest"]
+            entry = first.entry(inputs)
+            first.save(entry, original, proof)
+            # A new producer instance resumes after the previous instance has exited.
+            retry = PassCheckpoints(directory)
+            restored = root / "retry.avif"
+            self.assertTrue(retry.restore(retry.entry(inputs), restored))
+            self.assertEqual(restored.read_bytes(), original.read_bytes())
+            for index, value in enumerate(["replacement source or tools", ["-q", "88"], [1, 0], "new digest"]):
+                changed = inputs.copy()
+                changed[index] = value
+                self.assertFalse(retry.restore(retry.entry(changed), restored))
+            # A well-formed archive with inconsistent bytes cannot supply a pass.
+            with zipfile.ZipFile(entry, "w") as archive:
+                archive.writestr("candidate.avif", b"changed")
+                archive.writestr("measurement.json", json.dumps({"key": entry.stem, "bytes": 7, "colourCheck": proof}))
+            self.assertFalse(retry.restore(entry, restored))
+            entry.write_bytes(b"incomplete")
+            self.assertFalse(retry.restore(entry, restored))
+            other = directory / "other-job.avifpass"
+            other.write_bytes(b"keep")
+            retry.release()
+            self.assertFalse(entry.exists())
+            self.assertEqual(other.read_bytes(), b"keep")
+
     def test_encode_uses_the_same_approved_pair_and_pinned_settings_on_every_pass(self):
         recipe = {**SPEC["avif"], "gainMapQuality": 60}
         with patch("portfolio_avif.subprocess.run") as invoke:
@@ -120,6 +155,34 @@ class FeedbackTests(unittest.TestCase):
         altered["colourFeedback"]["previous"][0]["colourCheck"]["shadow"]["pixels"] = 1023
         with self.assertRaisesRegex(ValueError, "Reference"):
             replay(altered, SPEC, "1440p")
+
+    def test_uniform_correction_can_push_an_initially_matching_region_over_the_limit(self):
+        steps = [(-.48, [-1, -2], 440000),
+                 (-.23, [-.1, -.2], 441000, {"pixels": 1024, "a": 0, "b": -.25, "residualCbCr": [0, 0]}),
+                 (0, [0, 0], 440000)]
+        result = self.run_passes(steps)
+        self.assertEqual(self.calls[:2], [(89, [0, 0]), (89, [1, 2])])
+        quality, (cb, cr, grey_cb, grey_cr) = self.calls[2]
+        self.assertEqual((quality, abs(cb - 1), cr, grey_cb, grey_cr), (89, 3, 2, 1, 2))
+        # Older receipts keep their uniform decision on this same pair of measurements.
+        legacy = copy.deepcopy(result)
+        legacy["colourFeedback"]["controller"] = "measured-chroma-response-v1"
+        with self.assertRaisesRegex(ValueError, "Applied offsets"):
+            replay(legacy, SPEC, "1440p")
+        legacy["colourCheck"]["appliedCbCr"] = [1.05, 2.1]
+        replay(legacy, SPEC, "1440p")
+
+    def test_nonzero_response_origin_obeys_the_bound_and_total_pass_budget(self):
+        from portfolio_feedback import response_step
+        self.assertEqual(response_step([([7, 0, 7, 0], [0, -.3, 0, -.5])], 8),
+                         [4, 0, 7, 0])
+        region = {"pixels": 1024, "a": 0, "b": -.25, "residualCbCr": [.1, .2]}
+        def next_probe(samples, bound):
+            return [0, 0, 0, len(samples)]
+
+        with patch("portfolio_feedback.response_step", side_effect=next_probe), self.assertRaisesRegex(ValueError, "did not converge"):
+            self.run_passes([(-.48, [-1, -2], 440000)] + [(-.23, [-.1, -.2], 440000, region)]*8)
+        self.assertEqual(len(self.calls), 8)
 
     def test_nonconvergence_invalid_steps_and_browser_errors_fail_closed(self):
         passes = SPEC["colour"]["feedback"]["maxPassesPerQuality"]
