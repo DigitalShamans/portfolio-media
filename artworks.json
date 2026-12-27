@@ -2469,7 +2469,9 @@
       "media": [
         {
           "role": "preview",
-          "url": "/galleries/high-poly-models/1440p/the-digital-shaman-009.webp"
+          "url": "/galleries/high-poly-models/1440p/the-digital-shaman-009.webp",
+          "avif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/high-poly-models/1440p/a1d20283c8f25fda1551a0a8b119fb2a99fc4616/the-digital-shaman-009.avif",
+          "originalAvif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/high-poly-models/4k/d6cf99fd4ea8fbf30c875caa9fe5ae9ddd4bc76f/058b7f6f-ac1c-89c0-b446-3f086cdbd17d.avif"
         }
       ],
       "fieldOrigins": {
@@ -2484,11 +2486,11 @@
         },
         "width": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-27T21:41:18.274536+00:00"
         },
         "height": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-27T21:41:18.274536+00:00"
         },
         "caption": {
           "source": "record",
@@ -2529,8 +2531,8 @@
         "Asset Breakdown",
         "3D Model"
       ],
-      "width": 2207,
-      "height": 1328,
+      "width": 3840,
+      "height": 2160,
       "caption": "Subdiv polymodeling, nCloth, UV Mapping",
       "description": "A decorative bench with a fan-shaped wire back sits beside two mesh-backed circular table variations.",
       "platformEvidence": {
@@ -10974,7 +10976,9 @@
       "media": [
         {
           "role": "preview",
-          "url": "/galleries/high-poly-models/1440p/the-digital-shaman-artur-perzyna-chandeliers.webp"
+          "url": "/galleries/high-poly-models/1440p/the-digital-shaman-artur-perzyna-chandeliers.webp",
+          "avif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/high-poly-models/1440p/6f4533c0f6a1175d0f982e625255535a9940ad37/the-digital-shaman-artur-perzyna-chandeliers.avif",
+          "originalAvif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/high-poly-models/4k/1fe07854dd508c4c164b858d7a3d972eda790179/1a9173c2-94e0-8edc-9719-a80a1ac56fd0.avif"
         }
       ],
       "fieldOrigins": {
@@ -10989,11 +10993,11 @@
         },
         "width": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-27T21:41:18.274536+00:00"
         },
         "height": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-27T21:41:18.274536+00:00"
         },
         "description": {
           "source": "manual",
@@ -11028,8 +11032,8 @@
         "Chandelier",
         "3D Model"
       ],
-      "width": 1920,
-      "height": 1080,
+      "width": 3840,
+      "height": 2160,
       "description": "Three chandelier models are shown together, with curled arms, candle holders and hanging decorative details.",
       "platformEvidence": {
         "roles": {}
@@ -11710,7 +11714,9 @@
       "media": [
         {
           "role": "preview",
-          "url": "/galleries/high-poly-models/1440p/the-digital-shaman-amxx-020-00.webp"
+          "url": "/galleries/high-poly-models/1440p/the-digital-shaman-amxx-020-00.webp",
+          "avif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/high-poly-models/1440p/130ad278a38a5664321ea13d449211dcded62815/the-digital-shaman-amxx-020-00.avif",
+          "originalAvif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/high-poly-models/4k/98145a6c5bd61f2eee919dd47915d49992bc5f6f/1b5715de-9725-8254-baac-5f41a43523d2.avif"
         }
       ],
       "fieldOrigins": {
@@ -11725,11 +11731,11 @@
         },
         "width": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-27T21:41:18.274536+00:00"
         },
         "height": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-27T21:41:18.274536+00:00"
         },
         "caption": {
           "source": "record",
@@ -11770,8 +11776,8 @@
         "Asset Breakdown",
         "3D Model"
       ],
-      "width": 2560,
-      "height": 1440,
+      "width": 3840,
+      "height": 2160,
       "caption": "Subdiv polymodeling, nCloth, UV Mapping",
       "description": "A gray living-room set groups a sofa and loop-framed armchair with a slatted coffee table and ribbed vase.",
       "platformEvidence": {
@@ -20992,7 +20998,9 @@
       "media": [
         {
           "role": "preview",
-          "url": "/galleries/high-poly-models/1440p/the-digital-shaman-numinatic-lego-car-wire-1-9aa175e3-57p1.webp"
+          "url": "/galleries/high-poly-models/1440p/the-digital-shaman-numinatic-lego-car-wire-1-9aa175e3-57p1.webp",
+          "avif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/high-poly-models/1440p/72d359af0035333b808c8eab7fbd63ec6eb848ac/the-digital-shaman-numinatic-lego-car-wire-1-9aa175e3-57p1.avif",
+          "originalAvif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/high-poly-models/4k/ed0b250c834b1cf3d9bca234a8010a9dfa6a7b54/2fda874e-260c-896c-bfa2-7072eb6a13a8.avif"
         }
       ],
       "fieldOrigins": {
@@ -22472,7 +22480,9 @@
       "media": [
         {
           "role": "preview",
-          "url": "/galleries/high-poly-models/1440p/the-digital-shaman-numinatic-castle-gear-1-2ab34797-f0hs.webp"
+          "url": "/galleries/high-poly-models/1440p/the-digital-shaman-numinatic-castle-gear-1-2ab34797-f0hs.webp",
+          "avif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/high-poly-models/1440p/a4c2b8c0085e04090d438b3897f4c1e0abb75afd/the-digital-shaman-numinatic-castle-gear-1-2ab34797-f0hs.avif",
+          "originalAvif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/high-poly-models/4k/0f83a22865e810d92cd6cdcaea9a88e384f00a9a/33dc1b9b-f503-8911-a741-1d132ae832df.avif"
         },
         {
           "role": "preview",
@@ -22919,7 +22929,9 @@
       "media": [
         {
           "role": "preview",
-          "url": "/galleries/high-poly-models/1440p/the-digital-shaman-amxx-018-01.webp"
+          "url": "/galleries/high-poly-models/1440p/the-digital-shaman-amxx-018-01.webp",
+          "avif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/high-poly-models/1440p/996dec605ddc8248163bb5994563eee359163e5e/the-digital-shaman-amxx-018-01.avif",
+          "originalAvif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/high-poly-models/4k/a1104c4caff023404455bac632867614222fe8ff/34de5e52-cb28-81f4-b03c-7c40b2a78077.avif"
         }
       ],
       "fieldOrigins": {
@@ -22934,11 +22946,11 @@
         },
         "width": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-27T21:41:18.274536+00:00"
         },
         "height": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-27T21:41:18.274536+00:00"
         },
         "caption": {
           "source": "record",
@@ -22979,8 +22991,8 @@
         "Asset Breakdown",
         "3D Model"
       ],
-      "width": 2560,
-      "height": 1440,
+      "width": 3840,
+      "height": 2160,
       "caption": "Subdiv polymodeling, nCloth, UV Mapping",
       "description": "Three matching seats show how a curved shell can become a low armchair, loveseat or wider sofa.",
       "platformEvidence": {
@@ -25092,7 +25104,9 @@
       "media": [
         {
           "role": "preview",
-          "url": "/galleries/high-poly-models/1440p/the-digital-shaman-22-set-noui.webp"
+          "url": "/galleries/high-poly-models/1440p/the-digital-shaman-22-set-noui.webp",
+          "avif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/high-poly-models/1440p/01f77bd96530c4d7a383df5553caaef193de9851/the-digital-shaman-22-set-noui.avif",
+          "originalAvif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/high-poly-models/4k/3affef38d86d7fbce137401bf0fe9cbe5bf2a78e/39eb96b4-9635-86b1-9568-aba39dbb78e2.avif"
         }
       ],
       "fieldOrigins": {
@@ -25107,11 +25121,11 @@
         },
         "width": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-27T21:41:18.274536+00:00"
         },
         "height": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-27T21:41:18.274536+00:00"
         },
         "caption": {
           "source": "record",
@@ -25152,8 +25166,8 @@
         "Asset Breakdown",
         "3D Model"
       ],
-      "width": 2509,
-      "height": 1354,
+      "width": 3840,
+      "height": 2160,
       "caption": "Subdiv polymodeling, nCloth, UV Mapping",
       "description": "A modeling viewport shows three gray modular seating arrangements with exposed platform grids and loose cushions.",
       "platformEvidence": {
@@ -25745,7 +25759,9 @@
       "media": [
         {
           "role": "preview",
-          "url": "/galleries/high-poly-models/1440p/the-digital-shaman-amxx-020-01.webp"
+          "url": "/galleries/high-poly-models/1440p/the-digital-shaman-amxx-020-01.webp",
+          "avif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/high-poly-models/1440p/cf73fd8fcc44827eaff2b0d071035d436a862629/the-digital-shaman-amxx-020-01.avif",
+          "originalAvif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/high-poly-models/4k/c8d9056455964473db321928c377d7e8d0879d85/3bda1c34-8347-8e21-9bc2-0c5287bf0f9c.avif"
         }
       ],
       "fieldOrigins": {
@@ -25760,11 +25776,11 @@
         },
         "width": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-27T21:41:18.274536+00:00"
         },
         "height": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-27T21:41:18.274536+00:00"
         },
         "caption": {
           "source": "record",
@@ -25805,8 +25821,8 @@
         "Asset Breakdown",
         "3D Model"
       ],
-      "width": 2560,
-      "height": 1440,
+      "width": 3840,
+      "height": 2160,
       "caption": "Subdiv polymodeling, nCloth, UV Mapping",
       "description": "A spread of separate furniture meshes lays out rugs, tabletops, seats and small room props on a neutral background.",
       "platformEvidence": {
@@ -41438,7 +41454,9 @@
       "media": [
         {
           "role": "preview",
-          "url": "/galleries/high-poly-models/1440p/the-digital-shaman-009-64719152.webp"
+          "url": "/galleries/high-poly-models/1440p/the-digital-shaman-009-64719152.webp",
+          "avif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/high-poly-models/1440p/e0e919df82bc90f8a65cbe9ddfe49d99c97532f9/the-digital-shaman-009-64719152.avif",
+          "originalAvif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/high-poly-models/4k/ee47744f69e408329e621e9799d09d5868455691/5f43d140-49bd-8a9a-8b86-6c453c123fdb.avif"
         }
       ],
       "fieldOrigins": {
@@ -41457,11 +41475,11 @@
         },
         "width": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-27T21:41:18.274536+00:00"
         },
         "height": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-27T21:41:18.274536+00:00"
         },
         "caption": {
           "source": "record",
@@ -41500,8 +41518,8 @@
       "themes": [
         "Arch-Viz"
       ],
-      "width": 2511,
-      "height": 1338,
+      "width": 3840,
+      "height": 2160,
       "caption": "Subdiv polymodeling, nCloth, UV Mapping",
       "description": "Tall wireframe palm shapes arch over a soft seat set within a square raised frame.",
       "platformEvidence": {
@@ -47694,7 +47712,9 @@
       "media": [
         {
           "role": "preview",
-          "url": "/galleries/high-poly-models/1440p/the-digital-shaman-artur-perzyna-two-armchairs-and-table.webp"
+          "url": "/galleries/high-poly-models/1440p/the-digital-shaman-artur-perzyna-two-armchairs-and-table.webp",
+          "avif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/high-poly-models/1440p/fde409f388d60e6f7f304f6ef4301677ecde1342/the-digital-shaman-artur-perzyna-two-armchairs-and-table.avif",
+          "originalAvif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/high-poly-models/4k/247aaba6a76d93a339769755afeea704d79b7af7/702ee0ce-4675-8241-b860-01299e2c42fc.avif"
         }
       ],
       "fieldOrigins": {
@@ -51372,7 +51392,9 @@
       "media": [
         {
           "role": "preview",
-          "url": "/galleries/high-poly-models/1440p/the-digital-shaman-archivis-furnitures-presentation-ue4-27-007.webp"
+          "url": "/galleries/high-poly-models/1440p/the-digital-shaman-archivis-furnitures-presentation-ue4-27-007.webp",
+          "avif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/high-poly-models/1440p/ab66e79717e322fde360bac343b7ec98d5ff05c1/the-digital-shaman-archivis-furnitures-presentation-ue4-27-007.avif",
+          "originalAvif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/high-poly-models/4k/0680f48145825985c8fc07281f75ef287976a4be/77bf043e-497c-80c7-83e3-bf70dd6e51f2.avif"
         }
       ],
       "fieldOrigins": {
@@ -56362,7 +56384,9 @@
       "media": [
         {
           "role": "preview",
-          "url": "/galleries/high-poly-models/1440p/the-digital-shaman-amxx-018-02.webp"
+          "url": "/galleries/high-poly-models/1440p/the-digital-shaman-amxx-018-02.webp",
+          "avif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/high-poly-models/1440p/56b1dc66f2b42b4b740736eb9331eed31ecf9514/the-digital-shaman-amxx-018-02.avif",
+          "originalAvif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/high-poly-models/4k/bf09df6633abfb92d9058507b0eb0ab2a3088bce/83f87360-295e-8c19-b6e7-b3676a77228f.avif"
         }
       ],
       "fieldOrigins": {
@@ -56377,11 +56401,11 @@
         },
         "width": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-27T21:41:18.274536+00:00"
         },
         "height": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-27T21:41:18.274536+00:00"
         },
         "caption": {
           "source": "record",
@@ -56422,8 +56446,8 @@
         "Asset Breakdown",
         "3D Model"
       ],
-      "width": 2560,
-      "height": 1440,
+      "width": 3840,
+      "height": 2160,
       "caption": "Subdiv polymodeling, nCloth, UV Mapping",
       "description": "Three complementary lounge pieces are seen from behind to show the continuous curve of their upholstered shells.",
       "platformEvidence": {
@@ -56558,7 +56582,9 @@
       "media": [
         {
           "role": "preview",
-          "url": "/galleries/high-poly-models/1440p/the-digital-shaman-archivis-furnitures-presentation-ue4-27-004.webp"
+          "url": "/galleries/high-poly-models/1440p/the-digital-shaman-archivis-furnitures-presentation-ue4-27-004.webp",
+          "avif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/high-poly-models/1440p/169e6e7f30cdd682fcd9c833cfc0467676f95c21/the-digital-shaman-archivis-furnitures-presentation-ue4-27-004.avif",
+          "originalAvif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/high-poly-models/4k/0e3c2290a4f49ea927f358a30f55fe7723997e64/847f3e1b-9f6b-82b1-8c5e-e049ad9942ab.avif"
         }
       ],
       "fieldOrigins": {
@@ -56728,7 +56754,9 @@
       "media": [
         {
           "role": "preview",
-          "url": "/galleries/high-poly-models/1440p/the-digital-shaman-artur-perzyna-mech-daisy2.webp"
+          "url": "/galleries/high-poly-models/1440p/the-digital-shaman-artur-perzyna-mech-daisy2.webp",
+          "avif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/high-poly-models/1440p/d444bf4168861fb1d338016b2dc3bc25749306b5/the-digital-shaman-artur-perzyna-mech-daisy2.avif",
+          "originalAvif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/high-poly-models/4k/aa2a5cd5912a48a1e373039c5cd4867779b13b7e/860e9d60-8b9d-8597-916b-dbeddf9045a9.avif"
         },
         {
           "role": "preview",
@@ -59802,7 +59830,9 @@
       "media": [
         {
           "role": "preview",
-          "url": "/galleries/high-poly-models/1440p/the-digital-shaman-set-021.webp"
+          "url": "/galleries/high-poly-models/1440p/the-digital-shaman-set-021.webp",
+          "avif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/high-poly-models/1440p/a604e08da53eb8e9428446e2d79d4f45094f956c/the-digital-shaman-set-021.avif",
+          "originalAvif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/high-poly-models/4k/40d99c2a94072e88051524e275fe9ec2d6208d19/8c0a96d7-f1d0-86d2-ad47-3805f1a74342.avif"
         }
       ],
       "fieldOrigins": {
@@ -59817,11 +59847,11 @@
         },
         "width": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-27T21:41:18.274536+00:00"
         },
         "height": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-27T21:41:18.274536+00:00"
         },
         "caption": {
           "source": "record",
@@ -59862,8 +59892,8 @@
         "Asset Breakdown",
         "3D Model"
       ],
-      "width": 2560,
-      "height": 1440,
+      "width": 3840,
+      "height": 2160,
       "caption": "Subdiv polymodeling, nCloth, UV Mapping",
       "description": "An untextured furniture lineup compares a round chair, modular sofa sections and their loose cushions and base pieces.",
       "platformEvidence": {
@@ -64793,7 +64823,9 @@
       "media": [
         {
           "role": "preview",
-          "url": "/galleries/high-poly-models/1440p/the-digital-shaman-reka.webp"
+          "url": "/galleries/high-poly-models/1440p/the-digital-shaman-reka.webp",
+          "avif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/high-poly-models/1440p/c9746d19aa091e2efb8422bfc738bd580b34c4dc/the-digital-shaman-reka.avif",
+          "originalAvif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/high-poly-models/4k/eaaaf6b34d968f056e201b60058961a4699d7e89/976aaa82-b61b-8381-803e-702a772c8565.avif"
         }
       ],
       "fieldOrigins": {
@@ -70126,7 +70158,9 @@
       "media": [
         {
           "role": "preview",
-          "url": "/galleries/high-poly-models/1440p/the-digital-shaman-archivis-furnitures-presentation-ue4-27-002.webp"
+          "url": "/galleries/high-poly-models/1440p/the-digital-shaman-archivis-furnitures-presentation-ue4-27-002.webp",
+          "avif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/high-poly-models/1440p/4bb63ec93a7c9105273bc6370407b9243b0150ad/the-digital-shaman-archivis-furnitures-presentation-ue4-27-002.avif",
+          "originalAvif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/high-poly-models/4k/b92016e0965625854493fafe3c3a1c552e8a86fd/a1a16dbd-da3a-8f1b-92cb-a9cbc5c9a546.avif"
         }
       ],
       "fieldOrigins": {
@@ -71469,7 +71503,9 @@
       "media": [
         {
           "role": "preview",
-          "url": "/galleries/high-poly-models/1440p/the-digital-shaman-numinatic-porsche-carrera-gt-e-1-fa087813-myxn.webp"
+          "url": "/galleries/high-poly-models/1440p/the-digital-shaman-numinatic-porsche-carrera-gt-e-1-fa087813-myxn.webp",
+          "avif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/high-poly-models/1440p/c8db13a9c746618be59feb32a16dc787322d41c5/the-digital-shaman-numinatic-porsche-carrera-gt-e-1-fa087813-myxn.avif",
+          "originalAvif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/high-poly-models/4k/a098ad9e23f4cb5e2cd6dfc94d64dea753616f6c/a59c870f-6f09-8a8c-9535-77c001378d1f.avif"
         }
       ],
       "fieldOrigins": {
@@ -73370,7 +73406,9 @@
       "media": [
         {
           "role": "preview",
-          "url": "/galleries/high-poly-models/1440p/the-digital-shaman-amxx-009-003.webp"
+          "url": "/galleries/high-poly-models/1440p/the-digital-shaman-amxx-009-003.webp",
+          "avif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/high-poly-models/1440p/938200f5e1f7de86bd903416ed6efa38d93b346d/the-digital-shaman-amxx-009-003.avif",
+          "originalAvif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/high-poly-models/4k/5f996d10cbeac733d29e104c261d647628bfeb07/ab5d41cc-0410-88fe-866b-78625953bb96.avif"
         }
       ],
       "fieldOrigins": {
@@ -73385,11 +73423,11 @@
         },
         "width": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-27T21:41:18.274536+00:00"
         },
         "height": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-27T21:41:18.274536+00:00"
         },
         "caption": {
           "source": "record",
@@ -73430,8 +73468,8 @@
         "Asset Breakdown",
         "3D Model"
       ],
-      "width": 2560,
-      "height": 1440,
+      "width": 3840,
+      "height": 2160,
       "caption": "Subdiv polymodeling, nCloth, UV Mapping",
       "description": "The wire back of a round-seat chair fans out into a series of leaf-shaped panels above slender legs.",
       "platformEvidence": {
@@ -75057,7 +75095,9 @@
       "media": [
         {
           "role": "preview",
-          "url": "/galleries/high-poly-models/1440p/the-digital-shaman-artur-perzyna-mech-daisy3.webp"
+          "url": "/galleries/high-poly-models/1440p/the-digital-shaman-artur-perzyna-mech-daisy3.webp",
+          "avif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/high-poly-models/1440p/3b4cc627bc78367446e518af04cfb00f187477a5/the-digital-shaman-artur-perzyna-mech-daisy3.avif",
+          "originalAvif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/high-poly-models/4k/f147384801bdebaeb4b3ec73d13e53eb3b63eec1/af2db09f-4e46-898b-b6ba-bc3b42fcc977.avif"
         }
       ],
       "fieldOrigins": {
@@ -75072,11 +75112,11 @@
         },
         "width": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-27T21:41:18.274536+00:00"
         },
         "height": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-27T21:41:18.274536+00:00"
         },
         "description": {
           "source": "manual",
@@ -75111,8 +75151,8 @@
         "Character",
         "3D Model"
       ],
-      "width": 1920,
-      "height": 1200,
+      "width": 3840,
+      "height": 2400,
       "description": "The modeling viewport isolates the figure and detailed structural pedestal against a black work area.",
       "platformEvidence": {
         "roles": {}
@@ -88767,7 +88807,9 @@
       "media": [
         {
           "role": "preview",
-          "url": "/galleries/high-poly-models/1440p/the-digital-shaman-amxx-009-001.webp"
+          "url": "/galleries/high-poly-models/1440p/the-digital-shaman-amxx-009-001.webp",
+          "avif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/high-poly-models/1440p/782e7e6551dbef84c8898bde1f729c990f8f4853/the-digital-shaman-amxx-009-001.avif",
+          "originalAvif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/high-poly-models/4k/0c04729f3faa70577c2a3facd9701caf46e1d261/cea4fb70-4274-84b4-a21b-567415d384ce.avif"
         }
       ],
       "fieldOrigins": {
@@ -88782,11 +88824,11 @@
         },
         "width": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-27T21:41:18.274536+00:00"
         },
         "height": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-27T21:41:18.274536+00:00"
         },
         "caption": {
           "source": "record",
@@ -88827,8 +88869,8 @@
         "Asset Breakdown",
         "3D Model"
       ],
-      "width": 2560,
-      "height": 1440,
+      "width": 3840,
+      "height": 2160,
       "caption": "Subdiv polymodeling, nCloth, UV Mapping",
       "description": "A modeling study lines up small figure and ornament sculpts at different sizes against a gray viewport.",
       "platformEvidence": {
@@ -91066,7 +91108,9 @@
       "media": [
         {
           "role": "preview",
-          "url": "/galleries/high-poly-models/1440p/the-digital-shaman-set-022.webp"
+          "url": "/galleries/high-poly-models/1440p/the-digital-shaman-set-022.webp",
+          "avif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/high-poly-models/1440p/22c83cfb8ec52dc583f5ded82358733f4eb9cce3/the-digital-shaman-set-022.avif",
+          "originalAvif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/high-poly-models/4k/ef82a0e31f3f453595607d09946ffcbe5cc83b14/d3b2f43d-919b-8036-93fd-cf738c030ae0.avif"
         }
       ],
       "fieldOrigins": {
@@ -91081,11 +91125,11 @@
         },
         "width": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-27T21:41:18.274536+00:00"
         },
         "height": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-27T21:41:18.274536+00:00"
         },
         "caption": {
           "source": "record",
@@ -91126,8 +91170,8 @@
         "Asset Breakdown",
         "3D Model"
       ],
-      "width": 2560,
-      "height": 1440,
+      "width": 3840,
+      "height": 2160,
       "caption": "Subdiv polymodeling, nCloth, UV Mapping",
       "description": "An exploded gray model lays out a sectional sofa beside its individual platform panels and cushions.",
       "platformEvidence": {
@@ -93509,7 +93553,9 @@
       "media": [
         {
           "role": "preview",
-          "url": "/galleries/high-poly-models/1440p/the-digital-shaman-numinatic-castle-gear-1-e435cc2b-61ym.webp"
+          "url": "/galleries/high-poly-models/1440p/the-digital-shaman-numinatic-castle-gear-1-e435cc2b-61ym.webp",
+          "avif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/high-poly-models/1440p/cc9cd02e72e9138fa3421a91904a48bd249dc4b4/the-digital-shaman-numinatic-castle-gear-1-e435cc2b-61ym.avif",
+          "originalAvif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/high-poly-models/4k/566fb6f2cfc3e6049a7578794f09c0520ffaeda5/d7bf950f-a9ff-8996-a9c7-cfd04246afa6.avif"
         },
         {
           "role": "preview",
@@ -93922,7 +93968,9 @@
       "media": [
         {
           "role": "preview",
-          "url": "/galleries/high-poly-models/1440p/the-digital-shaman-set-011.webp"
+          "url": "/galleries/high-poly-models/1440p/the-digital-shaman-set-011.webp",
+          "avif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/high-poly-models/1440p/26387c7d5e6ba193ea6d7999b01c242bc7b7127a/the-digital-shaman-set-011.avif",
+          "originalAvif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/high-poly-models/4k/35fecd2aaa0fa12ae61cf2f72adb377b96be20d7/d895d0fc-ff15-8bb2-a6be-4b4a6886fd8b.avif"
         }
       ],
       "fieldOrigins": {
@@ -93937,11 +93985,11 @@
         },
         "width": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-27T21:41:18.274536+00:00"
         },
         "height": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-27T21:41:18.274536+00:00"
         },
         "caption": {
           "source": "record",
@@ -93982,8 +94030,8 @@
         "Asset Breakdown",
         "3D Model"
       ],
-      "width": 2560,
-      "height": 1440,
+      "width": 3840,
+      "height": 2160,
       "caption": "Subdiv polymodeling, nCloth, UV Mapping",
       "description": "A clay presentation lines up a slatted daybed with cushions, two round tables and a small spherical prop.",
       "platformEvidence": {
@@ -94499,7 +94547,9 @@
       "media": [
         {
           "role": "preview",
-          "url": "/galleries/high-poly-models/1440p/the-digital-shaman-amxx-020-05.webp"
+          "url": "/galleries/high-poly-models/1440p/the-digital-shaman-amxx-020-05.webp",
+          "avif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/high-poly-models/1440p/f964f33da57c02b0edf20f4328240cf91c21b4ed/the-digital-shaman-amxx-020-05.avif",
+          "originalAvif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/high-poly-models/4k/0ef82fd17d240846db552005e9ff6588cf13616a/d9a1a4ad-b390-86c0-8d8b-374047730588.avif"
         }
       ],
       "fieldOrigins": {
@@ -94514,11 +94564,11 @@
         },
         "width": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-27T21:41:18.274536+00:00"
         },
         "height": {
           "source": "derived",
-          "modifiedAt": "2026-12-02T15:10:32Z"
+          "modifiedAt": "2026-12-27T21:41:18.274536+00:00"
         },
         "caption": {
           "source": "record",
@@ -94559,8 +94609,8 @@
         "Asset Breakdown",
         "3D Model"
       ],
-      "width": 2560,
-      "height": 1440,
+      "width": 3840,
+      "height": 2160,
       "caption": "Subdiv polymodeling, nCloth, UV Mapping",
       "description": "A modular living-room set shows two loop-framed chairs and a sofa arranged around a low table and geometric rugs.",
       "platformEvidence": {
@@ -95298,7 +95348,9 @@
       "media": [
         {
           "role": "preview",
-          "url": "/galleries/high-poly-models/1440p/the-digital-shaman-artur-perzyna-mech-daisy1.webp"
+          "url": "/galleries/high-poly-models/1440p/the-digital-shaman-artur-perzyna-mech-daisy1.webp",
+          "avif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/high-poly-models/1440p/4bc32fb35f500b776330e080d4d21e1092723291/the-digital-shaman-artur-perzyna-mech-daisy1.avif",
+          "originalAvif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/high-poly-models/4k/a5269816cc74e45ff21a1eef5124c57708ecb6d0/dbc2e4f7-1b9a-8a46-8ad2-903f73ee08df.avif"
         },
         {
           "role": "preview",
@@ -96724,7 +96776,9 @@
       "media": [
         {
           "role": "preview",
-          "url": "/galleries/high-poly-models/1440p/the-digital-shaman-archivis-furnitures-presentation-ue4-27-001.webp"
+          "url": "/galleries/high-poly-models/1440p/the-digital-shaman-archivis-furnitures-presentation-ue4-27-001.webp",
+          "avif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/high-poly-models/1440p/d981d7cb5cbd8d4c8f7f0f3f4f36baebfe4c2fe1/the-digital-shaman-archivis-furnitures-presentation-ue4-27-001.avif",
+          "originalAvif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/high-poly-models/4k/e9bcfb5dff048fbd6c1be8566ea3376cb2f4c118/df363c20-bba6-8fdf-b4e1-64097797f0dc.avif"
         }
       ],
       "fieldOrigins": {
@@ -113502,7 +113556,9 @@
       "media": [
         {
           "role": "preview",
-          "url": "/galleries/high-poly-models/1440p/Chinook_12_4K.webp"
+          "url": "/galleries/high-poly-models/1440p/Chinook_12_4K.webp",
+          "avif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/high-poly-models/1440p/635d062ff7924bf45cc4160779e7c44bc4cdb33c/Chinook_12_4K.avif",
+          "originalAvif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/high-poly-models/4k/2bf785b33f7a2d09b4be6bd098621ce523e48843/e72815a9-addc-8c41-9364-9d226afddc7e.avif"
         }
       ],
       "platformEvidence": {
@@ -113580,7 +113636,9 @@
       "media": [
         {
           "role": "preview",
-          "url": "/galleries/high-poly-models/1440p/Chinook_10_4K.webp"
+          "url": "/galleries/high-poly-models/1440p/Chinook_10_4K.webp",
+          "avif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/high-poly-models/1440p/2053a4adb4de48f19e39827573f4e3647478ad1c/Chinook_10_4K.avif",
+          "originalAvif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/high-poly-models/4k/ee7f20432f61176da46a0e0077979d25b430dc5f/ae8bb56c-956f-82fe-bfa0-7235875b810f.avif"
         }
       ],
       "platformEvidence": {
@@ -113658,7 +113716,9 @@
       "media": [
         {
           "role": "preview",
-          "url": "/galleries/high-poly-models/1440p/Chinook_11_4K.webp"
+          "url": "/galleries/high-poly-models/1440p/Chinook_11_4K.webp",
+          "avif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/high-poly-models/1440p/e4947929183aa4e788a9788a0fd898231cd655da/Chinook_11_4K.avif",
+          "originalAvif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/high-poly-models/4k/390ecf77e79ba33b7ddf4f1bc5af42b65b90b945/60b63bcd-aec4-89b2-81fe-bf24b3016c39.avif"
         }
       ],
       "platformEvidence": {
@@ -113736,7 +113796,9 @@
       "media": [
         {
           "role": "preview",
-          "url": "/galleries/high-poly-models/1440p/Chinook_13_4K.webp"
+          "url": "/galleries/high-poly-models/1440p/Chinook_13_4K.webp",
+          "avif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/high-poly-models/1440p/b212ab947ce2e329013eab5eaee29503dca9c983/Chinook_13_4K.avif",
+          "originalAvif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/high-poly-models/4k/c6b9d8cf8a0c4ffe810cf0b482be5553579ba416/a331934b-97ca-8f8e-885a-12f3c7fae58d.avif"
         }
       ],
       "platformEvidence": {
