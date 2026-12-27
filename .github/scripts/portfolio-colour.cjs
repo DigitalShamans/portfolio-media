@@ -128,9 +128,9 @@ async function main(args) {
   }
   const automatic = args[0] === '--feedback';
   if (automatic) args = args.slice(1);
-  if (args.length !== 5) throw new Error('Use reference.png candidate.avif sourceGitBlob appliedCb appliedCr');
-  const [refFile,avifFile,sourceBlob,cb,cr] = args;
-  const appliedCbCr = [Number(cb), Number(cr)];
+  if (![5,7].includes(args.length)) throw new Error('Use reference.png candidate.avif sourceGitBlob cb cr [neutralCb neutralCr]');
+  const [refFile,avifFile,sourceBlob,...offsets] = args;
+  const appliedCbCr = offsets.map(Number);
   if (!/^[0-9a-f]{40}$/.test(sourceBlob) || !appliedCbCr.every(Number.isFinite))
     throw new Error('Invalid source blob or compensation');
   const reference = fs.readFileSync(resolve(refFile)), output = fs.readFileSync(resolve(avifFile));
@@ -147,7 +147,7 @@ async function main(args) {
         return;
       }
       console.error('Rejected. Diagnose the conversion. For uniform drift only, suggested cumulative Cb/Cr correction:',
-                    appliedCbCr.map((v,i)=>+(v-stats.residualCbCr[i]).toFixed(6)));
+                    appliedCbCr.slice(0,2).map((v,i)=>+(v-stats.residualCbCr[i]).toFixed(6)));
       process.exitCode = 1;
     }
   });

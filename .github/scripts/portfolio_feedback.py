@@ -1,6 +1,10 @@
 """Shared automatic colour decisions for the private encoder and their public replay."""
 import math
 import re
+from itertools import product
+
+
+CONTROLLER = "measured-chroma-response-v1"
 
 
 def require(condition, message):
@@ -22,7 +26,8 @@ def measured(proof, policy):
     total = proof["width"] * proof["height"]
     for name in ("appliedCbCr", "residualCbCr"):
         pair = proof.get(name)
-        require(isinstance(pair, list) and len(pair) == 2 and all(finite(x) for x in pair),
+        lengths = (2, 4) if name == "appliedCbCr" else (2,)
+        require(isinstance(pair, list) and len(pair) in lengths and all(finite(x) for x in pair),
                 f"Missing or invalid {name}")
     differences = []
     for name in ("reference", "decoded", "neutral", "shadow"):
@@ -41,9 +46,57 @@ def measured(proof, policy):
     return max(map(abs, differences)) <= policy["maxMeanAxisError"] + 1e-9
 
 
+def response_step(samples, bound):
+    """Measure four chroma response directions and minimise the worst regional Lab bias."""
+    origin, initial = samples[0]
+    if len(samples) <= 4:
+        # Probe both chroma channels independently at saturated and grey endpoints.
+        index = len(samples) - 1
+        axis = (index % 2) ^ 1
+        region_start = 2 if index >= 2 and len(initial) >= 4 else 0
+        sign = initial[region_start + axis] * (1 if axis == 1 else -1)
+        target = origin.copy()
+        target[index] += math.copysign(min(3, bound), sign)
+        return target
+
+    slopes = []
+    for axis, (offset, errors) in enumerate(samples[1:5]):
+        step = offset[axis] - origin[axis]
+        slopes.append([(y - x) / step for x, y in zip(initial, errors)])
+
+    centre, residual = origin, initial
+    for target, observed in samples[5:]:
+        # Incorporate the actual joint response, including clipping and quantisation.
+        delta = [y - x for x, y in zip(centre, target)]
+        norm = sum(d*d for d in delta)
+        for i, error in enumerate(observed):
+            prediction = residual[i] + sum(s[i]*d for s, d in zip(slopes, delta))
+            for j in range(4):
+                slopes[j][i] += (error - prediction) * delta[j] / norm
+        centre, residual = target, observed
+
+    def score(target):
+        delta = [y - x for x, y in zip(centre, target)]
+        estimate = [abs(error + sum(s[i]*d for s, d in zip(slopes, delta)))
+                    for i, error in enumerate(residual)]
+        return max(estimate) + .05 * sum(estimate) / len(estimate)
+
+    best = centre.copy()
+    directions = list(product((-1, 0, 1), repeat=4))
+    for step in (2, 1, .5, .25, .125):
+        while True:
+            trial = min(([max(-bound, min(bound, x+step*d)) for x, d in zip(best, direction)]
+                         for direction in directions), key=score)
+            if score(trial) >= score(best) - 1e-10:
+                break
+            best = trial
+    require(all(best != offset for offset, _ in samples), "No useful measured chroma correction")
+    return best
+
+
 class Feedback:
     """One instance per file. Never carry chroma compensation across qualities."""
-    def __init__(self, spec, tier, quality):
+    def __init__(self, spec, tier, quality, controller=None):
         self.policy = spec["colour"]
         self.limits = self.policy["feedback"]
         self.cap = spec["preview"]["maxBytesPerFile"] if tier == "1440p" else None
@@ -53,6 +106,10 @@ class Feedback:
         self.sizes = {}
         self.identity = None
         self.done = False
+        require(controller is None or controller == self.limits.get("controller") == CONTROLLER,
+                "Unknown colour feedback controller")
+        self.controller = controller
+        self.response = []
 
     def observe(self, proof, quality, size):
         require(not self.done, "Unexpected pass after colour convergence")
@@ -73,9 +130,23 @@ class Feedback:
             self.quality -= 1
             self.offset = [0, 0]
             self.tried.clear()
+            self.response.clear()
             return
         if match:
             self.done = True
+            return
+        errors = [proof["decoded"][axis] - proof["reference"][axis] for axis in ("a", "b")]
+        for region in ("neutral", "shadow"):
+            if proof[region]["pixels"] >= self.policy["minimumRegionPixels"]:
+                errors.extend(proof[region][axis] for axis in ("a", "b"))
+        limit = self.policy["maxMeanAxisError"]
+        conflict = (max(map(abs, errors[:2])) > limit and any(abs(x) > limit for x in errors[2:])
+                    and any(max(axis) - min(axis) > 2 * limit + 1e-9
+                            for axis in (errors[::2], errors[1::2])))
+        if self.controller and (self.response or (not self.tried and conflict)):
+            self.response.append((self.offset * 2 if len(self.offset) == 2 else self.offset, errors))
+            require(len(self.response) < self.limits["maxPassesPerQuality"], "Colour did not converge")
+            self.offset = response_step(self.response, self.limits["maxOffset10Bit"])
             return
         # A regional miss can survive even when the frame average looks fine.
         # Centre a single uniform adjustment between the most extreme residuals.
@@ -117,7 +188,7 @@ def replay(receipt, spec, tier):
     require(isinstance(trace, dict) and trace.get("producer") == spec["colour"]["feedback"]["producer"]
             and isinstance(trace.get("previous"), list), "Missing automatic colour feedback history")
     quality = receipt["recipe"]["baseQuality"]
-    state = Feedback(spec, tier, quality)
+    state = Feedback(spec, tier, quality, trace.get("controller"))
     for attempt in trace["previous"]:
         require(isinstance(attempt, dict), "Invalid feedback record")
         state.observe(attempt.get("colourCheck"), attempt.get("baseQuality"), attempt.get("bytes"))

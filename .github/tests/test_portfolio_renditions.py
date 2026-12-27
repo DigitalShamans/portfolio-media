@@ -96,7 +96,16 @@ class FeedbackTests(unittest.TestCase):
         self.run_passes([(0, [0, 0], 1000, shadow), (.4, [1, 2], 1000), (0, [0, 0], 1000)])
         self.assertEqual(self.calls, [(89, [0, 0]), (89, [.5, 1]), (89, [.25, .5])])
 
-    def test_bad_trace_skips_and_stale_measurements_rejected(self):
+    def test_legacy_replay_and_unknown_controller(self):
+        # Existing gallery receipts predate the optional response controller.
+        original = self.run_passes([(-.44, [-1, -1], 1000), (0, [0, 0], 1000)])
+        original["colourFeedback"].pop("controller")
+        replay(original, SPEC, "1440p")
+        original["colourFeedback"]["controller"] = "unknown"
+        with self.assertRaisesRegex(ValueError, "Unknown colour feedback"):
+            replay(original, SPEC, "1440p")
+
+    def test_tampered_measurements_rejected(self):
         result = self.run_passes([(-.44, [-1, -1], 1000), (0, [0, 0], 1000)])
         for field in ("referenceSha256", "sourceBlob", "outputSha256", "residualCbCr", "appliedCbCr"):
             altered = copy.deepcopy(result)
@@ -123,7 +132,55 @@ class FeedbackTests(unittest.TestCase):
         with patch("portfolio_avif.subprocess.run", side_effect=OSError("no browser")), self.assertRaises(OSError):
             compare("ref", "file", "a"*40, [0, 0], SPEC["colour"])
 
-    def test_failed_conversion_leaves_no_output_and_cannot_replace_existing_files(self):
+    def test_conflicting_regional_means_use_bounded_replayable_chroma_response(self):
+        from portfolio_feedback import CONTROLLER, Feedback
+        state = Feedback(SPEC, "1440p", 89, CONTROLLER)
+        history = []
+        while not state.done:
+            values = state.offset if len(state.offset) == 4 else state.offset * 2
+            cb, cr, grey_cb, grey_cr = values
+            global_a, global_b = -.5 + cr*.12, .1 - cb*.12
+            neutral_a, neutral_b = .1 + grey_cr*.12, -.5 - grey_cb*.12
+            group = {"pixels": 2048, "residualCbCr": [0, 0]}
+            proof = {"method": SPEC["colour"]["method"], "browser": "Chromium 144",
+                     "sourceBlob": "a"*40, "referenceSha256": "b"*64,
+                     "outputSha256": str(len(history))*64, "width": 64, "height": 64,
+                     "reference": {"a": 0, "b": 0, "pixels": 4096},
+                     "decoded": {"a": global_a, "b": global_b, "pixels": 4096},
+                     "neutral": {**group, "a": neutral_a, "b": neutral_b},
+                     "shadow": {**group, "a": global_a, "b": global_b},
+                     "residualCbCr": [0, 0], "appliedCbCr": state.offset}
+            state.observe(proof, 89, 400000)
+            if not state.done:
+                history.append({"colourCheck": proof, "bytes": 400000, "baseQuality": 89})
+        trace = {"controller": CONTROLLER, "producer": "portfolio_avif.py", "previous": history}
+        receipt = {"colourFeedback": trace, "recipe": {"baseQuality": 89}, "bytes": 400000,
+                   "colourCheck": proof}
+        replay(receipt, SPEC, "1440p")
+        self.assertLessEqual(len(history)+1, 8)
+        self.assertEqual(len(proof["appliedCbCr"]), 4)
+        proof["appliedCbCr"][2] += 1
+        with self.assertRaisesRegex(ValueError, "Applied offsets"):
+            replay(receipt, SPEC, "1440p")
+
+    def test_chroma_response_changes_only_chroma_and_uses_source_colours(self):
+        try:
+            import numpy as np
+        except ImportError:
+            self.skipTest("NumPy required for private production")
+        from portfolio_bt709 import write_base
+        pixels = np.array([[[64,64,64], [64,80,64], [128,64,64]]], dtype=np.float64) / 255
+        original = pixels.copy()
+        with tempfile.TemporaryDirectory() as tmp:
+            def planes(name, *offsets):
+                path = Path(tmp)/name
+                write_base(path, pixels, *offsets)
+                return np.frombuffer(path.read_bytes().split(b'FRAME\n',1)[1], dtype='<u2').astype(int).reshape(3,3)
+            delta = planes('corrected', 4, -4, -2, 2) - planes('original')
+        np.testing.assert_array_equal(delta, [[0,0,0],[-2,1,4],[2,-1,-4]])
+        np.testing.assert_array_equal(pixels, original)
+
+    def test_failure_leaves_existing_files_intact(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             job = root / "job.json"
