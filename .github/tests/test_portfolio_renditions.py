@@ -243,6 +243,28 @@ class FeedbackTests(unittest.TestCase):
         np.testing.assert_array_equal(delta, [[0,0,0],[-2,1,4],[2,-1,-4]])
         np.testing.assert_array_equal(pixels, original)
 
+    def test_chroma_response_respects_neutral_endpoints_and_component_headroom(self):
+        try:
+            import numpy as np
+        except ImportError:
+            self.skipTest("NumPy required for private production")
+        from portfolio_bt709 import write_base
+        grey = np.array([0, .001, .5, .999, 1], dtype=np.float64)
+        pixels = np.repeat(grey[None,:,None], 3, axis=2)
+        with tempfile.TemporaryDirectory() as tmp:
+            def planes(name, *controls, blend=None):
+                path = Path(tmp)/name
+                write_base(path, pixels, *controls, blend=blend)
+                return np.frombuffer(path.read_bytes().split(b'FRAME\n',1)[1], dtype='<u2').astype(int).reshape(3,5)
+            baseline = planes("raw")
+            delta = planes("limited", 8, -8) - baseline
+            np.testing.assert_array_equal(delta[0], np.zeros(5))
+            np.testing.assert_array_equal(delta[1], [0,1,8,1,0])
+            np.testing.assert_array_equal(delta[2], [0,-1,-8,-1,0])
+            mixture = {"method":"ordered-chroma-blocks-v1", "anchors":[[4,-4,4,-4],[8,-8,8,-8]], "secondParts":32}
+            averaged = planes("mixture", 6,-6,6,-6, blend=mixture)
+            np.testing.assert_array_equal(averaged[:,[0,-1]], baseline[:,[0,-1]])
+
     def test_quantised_frame_and_shadow_responses_are_remeasured_and_replayed(self):
         steps = [
             (-.41,.51,-.10,-.04,-.55,.56), (.02,-.36,-.10,-.05,-.01,-.38),
