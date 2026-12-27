@@ -273,6 +273,7 @@ def prepare(job, directory, tools, scratch, spec, checkpoints):
             return proof, candidate.stat().st_size
 
     _, fields = run_loop(spec, tier, quality, make_pass)
+    recipe["chromaGamut"] = "source-srgb"
     receipt.update(fields)
     gate.verify_receipt(candidate, receipt, job["artworkId"], dims, tier, spec, gallery)
     gate.check_colour(receipt, spec["colour"])
