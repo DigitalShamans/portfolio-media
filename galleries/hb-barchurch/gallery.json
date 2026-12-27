@@ -52,6 +52,12 @@
       ]
     },
     {
+      "image": "Bar_Church_MainHall_14_4k_Logos.jpg",
+      "artworkIds": [
+        "897b33ee-f5a3-8a5d-b317-16b20fcba95d"
+      ]
+    },
+    {
       "image": "Bar_Church_MainHall_07_4k_Logos.jpg",
       "artworkIds": [
         "0881972a-34cf-811c-a280-568c0646322f"
@@ -122,6 +128,18 @@
       ]
     },
     {
+      "image": "Bar_Church_Basement_33_4k_Logos.jpg",
+      "artworkIds": [
+        "cc001568-fe56-8d71-b3cc-fde3e7fa6e9e"
+      ]
+    },
+    {
+      "image": "Bar_Church_Basement_34_4k_Logos.jpg",
+      "artworkIds": [
+        "8051916b-ac0c-8c57-b797-b443c4551855"
+      ]
+    },
+    {
       "image": "Bar_Church_Basement_35_4k_Logos.jpg",
       "artworkIds": [
         "3f06ff10-2c8b-8ab0-9aa8-c1882c3f9f42"
@@ -141,6 +159,12 @@
       "artworkIds": [
         "7829f10f-e444-8839-81e8-b65b0b2801b5",
         "4739d585-e9eb-84a5-a3ba-59fb4aa976e7"
+      ]
+    },
+    {
+      "image": "BarChurch_Technical_LightProbes_01_4k_Logos.jpg",
+      "artworkIds": [
+        "1f1898a9-3673-832d-8e62-d96bd0ecc65f"
       ]
     },
     {
