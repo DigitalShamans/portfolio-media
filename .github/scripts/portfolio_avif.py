@@ -160,7 +160,7 @@ def run_loop(spec, tier, quality, make_pass):
     previous = []
     while not state.done:
         quality, offset = state.quality, state.offset.copy()
-        proof, size = make_pass(quality, offset)
+        proof, size = make_pass(quality, offset, state.blend) if state.blend else make_pass(quality, offset)
         a, b = [proof["decoded"][k] - proof["reference"][k] for k in ("a", "b")]
         regions = [f"{k} {proof[k]['a']:+.4f}/{proof[k]['b']:+.4f}" for k in ("neutral", "shadow")
                    if proof[k]["pixels"] >= spec["colour"]["minimumRegionPixels"]]
@@ -243,14 +243,16 @@ def prepare(job, directory, tools, scratch, spec, checkpoints):
                     "alternateFormat": alternate.suffix, "versionInfo": info.stdout + info.stderr}
     candidate = scratch / "candidate.avif"
 
-    def make_pass(q, offsets):
+    def make_pass(q, offsets, blend=None):
         recipe["baseQuality"] = q
         with tempfile.TemporaryDirectory(dir=scratch) as work:
             base = Path(work) / "base.y4m"
-            write_base(base, pixels, *offsets)
+            write_base(base, pixels, *offsets, blend=blend)
             output = Path(work) / "encoded.avif"
-            entry = checkpoints.entry([fixed_inputs, encoder_options(recipe, cicp), offsets,
-                                       hashlib.sha256(base.read_bytes()).hexdigest()])
+            inputs = [fixed_inputs, encoder_options(recipe, cicp), offsets, hashlib.sha256(base.read_bytes()).hexdigest()]
+            if blend:
+                inputs.append(blend)
+            entry = checkpoints.entry(inputs)
             reused = checkpoints.restore(entry, output)
             if reused:
                 print(f"Rechecking saved Q{q} pass at Cb/Cr {offsets}", file=sys.stderr, flush=True)
@@ -258,6 +260,8 @@ def prepare(job, directory, tools, scratch, spec, checkpoints):
                 encode(encoder, alternate, cicp, base, output, recipe)
             require(decode(output) == dims, "Incorrect dimensions after encoding")
             proof = compare(reference, output, blob, offsets, spec["colour"])
+            if blend:
+                proof["appliedChromaBlend"] = blend
             require(proof["referenceSha256"] == reference_hash
                     and proof["outputSha256"] == hashlib.sha256(output.read_bytes()).hexdigest()
                     and proof["sourceBlob"] == blob and (proof["width"], proof["height"]) == dims,

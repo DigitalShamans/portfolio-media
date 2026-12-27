@@ -5,7 +5,8 @@ from itertools import product
 
 
 PREVIOUS_CONTROLLER = "measured-chroma-response-v1"
-CONTROLLER = "measured-chroma-response-v2"
+REGIONAL_CONTROLLER = "measured-chroma-response-v2"
+CONTROLLER = "measured-chroma-response-v3"
 
 
 def require(condition, message):
@@ -100,6 +101,32 @@ def response_step(samples, bound):
     return best
 
 
+def measured_blend(samples, limit):
+    """Interpolate two actual same-quality responses when quantisation skips the target."""
+    anchors = [(controls, errors) for controls, errors, blend in samples if blend is None]
+    best = None
+    for i, (first, left) in enumerate(anchors):
+        for second, right in anchors[i + 1:]:
+            # Keep the difference between neighbouring blocks small even if both endpoints are legal.
+            span = max(abs(a - b) for a, b in zip(first, second))
+            if not 0 < span <= 4:
+                continue
+            pair = [first, second]
+            observed = {0: left, 64: right}
+            for _, errors, blend in samples:
+                if blend and blend["anchors"] == pair:
+                    observed[blend["secondParts"]] = errors
+            ordered = sorted(observed)
+            for start, end in zip(ordered, ordered[1:]):
+                for parts in range(start + 1, end):
+                    fraction = (parts - start) / (end - start)
+                    estimate = [abs(a + (b-a)*fraction) for a, b in zip(observed[start], observed[end])]
+                    score = (max(estimate), sum(estimate), span)
+                    if score[0] <= limit * .8 and (best is None or score < best[0]):
+                        best = (score, {"method": "ordered-chroma-blocks-v1", "anchors": pair, "secondParts": parts})
+    return best[1] if best else None
+
+
 class Feedback:
     """One instance per file. Never carry chroma compensation across qualities."""
     def __init__(self, spec, tier, quality, controller=None):
@@ -112,11 +139,13 @@ class Feedback:
         self.sizes = {}
         self.identity = None
         self.done = False
-        require(controller in (None, PREVIOUS_CONTROLLER) or controller == self.limits.get("controller") == CONTROLLER,
+        require(controller in (None, PREVIOUS_CONTROLLER, REGIONAL_CONTROLLER) or controller == self.limits.get("controller") == CONTROLLER,
                 "Unknown colour feedback controller")
         self.controller = controller
         self.response = []
         self.initial_region_errors = []
+        self.samples = []
+        self.blend = None
 
     def observe(self, proof, quality, size):
         require(not self.done, "Unexpected pass after colour convergence")
@@ -130,6 +159,7 @@ class Feedback:
             self.identity = identity
         require(identity == self.identity, "Reference, source, tier or browser changed during feedback")
         require(proof["appliedCbCr"] == self.offset, "Applied offsets disagree with automatic feedback")
+        require(proof.get("appliedChromaBlend") == self.blend, "Applied blend disagrees with automatic feedback")
         self.sizes[str(quality)] = size
         # A correction can itself put a previously compliant preview over the cap.
         if self.cap and size > self.cap:
@@ -139,6 +169,8 @@ class Feedback:
             self.tried.clear()
             self.response.clear()
             self.initial_region_errors.clear()
+            self.samples.clear()
+            self.blend = None
             return
         if match:
             self.done = True
@@ -148,6 +180,18 @@ class Feedback:
             if proof[region]["pixels"] >= self.policy["minimumRegionPixels"]:
                 errors.extend(proof[region][axis] for axis in ("a", "b"))
         limit = self.policy["maxMeanAxisError"]
+        if self.controller == CONTROLLER:
+            controls = self.offset * 2 if len(self.offset) == 2 else self.offset
+            self.samples.append((controls, errors, self.blend))
+            require(len(self.samples) < self.limits["maxPassesPerQuality"], "Colour did not converge")
+            if len(self.samples) >= 6:
+                mix = measured_blend(self.samples, limit)
+                if mix:
+                    left, right = mix["anchors"]
+                    self.offset = [a + (b-a)*mix["secondParts"]/64 for a, b in zip(left, right)]
+                    self.blend = mix
+                    return
+                require(self.blend is None, "No measured blend converged. Inspect regional colour and the source conversion")
         conflict = (max(map(abs, errors[:2])) > limit and any(abs(x) > limit for x in errors[2:])
                     and any(max(axis) - min(axis) > 2 * limit + 1e-9
                             for axis in (errors[::2], errors[1::2])))
@@ -157,7 +201,7 @@ class Feedback:
         regional_errors = [max(abs(a), abs(b)) for a, b in zip(errors[2::2], errors[3::2])]
         if not self.tried and not self.response:
             self.initial_region_errors = regional_errors
-        new_conflict = (self.controller == CONTROLLER and len(self.tried) == 1
+        new_conflict = (self.controller in (REGIONAL_CONTROLLER, CONTROLLER) and len(self.tried) == 1
                         and any(before <= limit < after for before, after in
                                 zip(self.initial_region_errors, regional_errors)))
         if self.controller and (self.response or (not self.tried and conflict) or new_conflict):

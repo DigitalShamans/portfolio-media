@@ -243,6 +243,58 @@ class FeedbackTests(unittest.TestCase):
         np.testing.assert_array_equal(delta, [[0,0,0],[-2,1,4],[2,-1,-4]])
         np.testing.assert_array_equal(pixels, original)
 
+    def test_quantised_frame_and_shadow_responses_are_remeasured_and_replayed(self):
+        steps = [
+            (-.41,.51,-.10,-.04,-.55,.56), (.02,-.36,-.10,-.05,-.01,-.38),
+            (-.08,.51,-.07,-.04,.02,.57), (-.44,.54,-.15,.05,-.55,.57),
+            (-.40,.51,-.05,-.04,-.54,.56), (.01,.02,.44,.10,.11,-.30),
+            (-.03,.06,-.09,-.05,.03,.04)]
+        calls = []
+        def encode(quality, controls, blend=None):
+            i = len(calls)
+            calls.append((quality, controls, blend))
+            fa, fb, na, nb, sa, sb = steps[i]
+            def region(a, b):
+                return {"pixels": 2048, "a": a, "b": b, "residualCbCr": [1, -1]}
+            proof = {"method": SPEC["colour"]["method"], "browser": "Chromium 144",
+                     "sourceBlob": "a"*40, "referenceSha256": "b"*64, "outputSha256": str(i+1)*64,
+                     "width": 64, "height": 64, "reference": {"pixels": 4096, "a": 0, "b": 0},
+                     "decoded": {"pixels": 4096, "a": fa, "b": fb}, "neutral": region(na,nb),
+                     "shadow": region(sa,sb), "appliedCbCr": controls, "residualCbCr": [1,-1]}
+            if blend is not None:
+                proof["appliedChromaBlend"] = copy.deepcopy(blend)
+            return proof, 300000
+        quality, receipt = run_loop(SPEC, "1440p", 89, encode)
+        receipt["recipe"] = {"baseQuality": quality}
+        self.assertEqual(len(calls), 7)
+        blend = calls[-1][2]
+        self.assertIsNotNone(blend)
+        self.assertTrue(all(any(endpoint == c for _, c, _ in calls[:-1]) for endpoint in blend["anchors"]))
+        replay(receipt, SPEC, "1440p")
+        receipt["colourCheck"]["appliedChromaBlend"]["secondParts"] += 1
+        with self.assertRaisesRegex(ValueError, "Applied blend"):
+            replay(receipt, SPEC, "1440p")
+
+    def test_ordered_correction_uses_the_two_measured_planes_and_keeps_luma(self):
+        try:
+            import numpy as np
+        except ImportError:
+            self.skipTest("NumPy required for private production")
+        from portfolio_bt709 import write_base
+        rgb = np.broadcast_to(np.array([.2,.3,.36]), (65,67,3)).copy()
+        blend = {"method":"ordered-chroma-blocks-v1", "anchors":[[3,0,0,0],[0,3,0,0]], "secondParts":23}
+        with tempfile.TemporaryDirectory() as tmp:
+            def planes(name, controls, mixture=None):
+                path = Path(tmp)/name
+                write_base(path, rgb, *controls, blend=mixture)
+                return np.frombuffer(path.read_bytes().split(b'FRAME\n',1)[1], dtype='<u2').reshape(3,65,67)
+            left = planes("left",blend["anchors"][0])
+            right = planes("right",blend["anchors"][1])
+            mix = planes("mix",[1.5,1.5,0,0],blend)
+            np.testing.assert_array_equal(left[0],mix[0])
+            self.assertTrue((np.all(mix == left,axis=0) | np.all(mix == right,axis=0)).all())
+            self.assertEqual(np.count_nonzero(mix[1,:64,:64] == right[1,:64,:64]), 23*8*8)
+
     def test_failure_leaves_existing_files_intact(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
