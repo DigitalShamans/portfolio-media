@@ -49,7 +49,7 @@
   <link rel="stylesheet" href="../gallery.css?v=62">
   {% if commentary or gallery_metadata %}<link rel="stylesheet" href="{{ '/assets/gallery-commentary.css' | relative_url }}?v=39">{% endif %}
   {% if gallery_page.gallery_stylesheet %}<link rel="stylesheet" href="{{ gallery_page.gallery_stylesheet | relative_url }}?v=2">{% endif %}
-  <link rel="stylesheet" href="{{ '/galleries/gallery-captions.css' | relative_url }}?v=1">
+  <link rel="stylesheet" href="{{ '/galleries/gallery-captions.css' | relative_url }}?v=2">
   <link rel="expect" href="#gallery-edge-ready" blocking="render">
   {% if gallery_page.gallery_embeds %}<link rel="stylesheet" href="../gallery-embeds.css?v=3">{% endif %}
   {% if gallery_page.gallery_youtube_id %}<link rel="stylesheet" href="{{ '/assets/gallery-video.css' | relative_url }}?v=1">{% endif %}
@@ -145,7 +145,7 @@
   {% if gallery_page.gallery_embeds %}<script src="../gallery-embeds.js?v=6"></script>{% endif %}
   <script src="../gallery-viewer.js?v={{ gallery_viewer_version | escape }}"></script>
   <script src="{{ '/assets/portfolio-metadata.js' | relative_url }}?v=11" defer></script>
-  <script src="{{ '/galleries/gallery-captions.js' | relative_url }}?v=4" defer></script>
+  <script src="{{ '/galleries/gallery-captions.js' | relative_url }}?v=5" defer></script>
   {% if commentary or gallery_metadata %}
     <script src="{{ '/assets/gallery-commentary.js' | relative_url }}?v=85" defer></script>
   {% endif %}

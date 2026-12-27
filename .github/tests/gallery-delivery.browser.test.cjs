@@ -716,6 +716,60 @@ test('renderer release: vertical-join-bottom-caption', async t => {
   }
 });
 
+test('renderer release: persistent-comparison-captions', async t => {
+  const [primary, wireframe, checker] = rendererIds;
+  const shared = 'Middle Kingdom';
+  const checkerCaption = 'Checker view\nThe scale of the stone blocks is visible across the whole room.';
+  const galleryEntries = [
+    { image: 'First.jpg', compare: 'First_Wireframe.jpg', additionalImages: ['First_Checker.jpg'],
+      artworkIds: [primary, wireframe, checker] },
+    { image: 'Second.jpg' },
+  ];
+  const artworkRecords = {
+    [primary]: { caption: shared }, [wireframe]: { caption: shared }, [checker]: { caption: checkerCaption },
+  };
+  for (const [route, viewport] of [[gallery, rendererViewports[0]], ['/artur' + gallery, rendererViewports[1]]]) {
+    await t.test(route, async t => {
+      const { page, errors } = await openPage(t, { route, ...viewport, rendererCheck: true, galleryEntries, artworkRecords });
+      const entry = page.locator('.shot-entry').first();
+      const caption = entry.locator('.shot-caption');
+      const buttons = entry.getByRole('group', { name: 'Comparison images' }).getByRole('button');
+      await caption.waitFor();
+      assert.equal(await caption.innerText(), shared);
+      const captionId = await caption.getAttribute('id');
+      const geometry = () => entry.evaluate(row => {
+        const rect = element => {
+          const box = element.getBoundingClientRect();
+          return { left: box.left + scrollX, top: box.top + scrollY, width: box.width, height: box.height };
+        };
+        const image = row.querySelector('.shot-primary');
+        return {
+          image: rect(image), visible: rect(row.querySelector('.shot-comparison.is-visible') ?? image),
+          caption: rect(row.querySelector('.shot-caption')), controls: rect(row.querySelector('.comparison-indicator')),
+          next: rect(row.nextElementSibling),
+        };
+      });
+      const initial = await geometry();
+      for (const variant of [1, 2, 0, 2, 1]) {
+        const button = buttons.nth(variant);
+        if (viewport.hasTouch) await button.tap();
+        else await button.hover();
+        await entry.locator('button[aria-pressed="true"]').and(button).waitFor();
+        assert.equal(await caption.innerText(), variant === 2 ? checkerCaption : shared);
+        assert.equal(await entry.locator('.shot').getAttribute('aria-describedby'), captionId);
+        const bounds = await geometry();
+        assert.deepEqual(bounds.visible, initial.image, 'Every variant must occupy the original image bounds');
+        assert.deepEqual(bounds.caption, initial.caption, 'The caption must keep its position and height');
+        assert.deepEqual(bounds.controls, initial.controls, 'The comparison controls must stay still');
+        assert.deepEqual(bounds.next, initial.next, 'The following gallery row must stay still');
+        assert.ok(bounds.caption.top >= bounds.visible.top + bounds.visible.height);
+        assert.ok(bounds.controls.top + bounds.controls.height <= bounds.caption.top);
+      }
+      assert.deepEqual(errors, []);
+    });
+  }
+});
+
 test('renderer release: ten-image-comparison', async t => {
   const names = Array.from({ length: 10 }, (_, index) => 'Comparison-' + (index + 1) + '.jpg');
   const galleryEntries = [{ image: names[0], compare: names[1], additionalImages: names.slice(2) }];
@@ -876,12 +930,13 @@ test('inspector follows each true gallery comparison and closes without exiting 
   });
   const shot = page.locator('.gallery .shot');
   await displayed(page, '.shot-primary', preview('First'));
-  await shot.getByText('Saved primary caption', { exact: true }).waitFor();
+  const caption = page.locator('.gallery .shot-caption');
+  await caption.getByText('Saved primary caption', { exact: true }).waitFor();
   const primary = await inspectArtwork(page, shot, primaryId, 'First.jpg', 'Primary artwork');
   await releaseInspector(page, primary);
   await page.locator('.gallery').getByRole('button', { name: 'Show variant 2 of 2' }).press('Enter');
   await displayed(page, '.shot-comparison.is-visible', preview('First_Checker'));
-  await shot.getByText('Saved comparison caption', { exact: true }).waitFor();
+  await caption.getByText('Saved comparison caption', { exact: true }).waitFor();
   const comparison = await inspectArtwork(page, shot, comparisonId, 'First_Checker.jpg', 'Comparison artwork');
   await releaseInspector(page, comparison);
   await shot.press('Enter');

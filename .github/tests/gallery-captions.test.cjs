@@ -8,7 +8,8 @@ const code = fs.readFileSync(path.join(root, 'galleries/gallery-captions.js'), '
 
 function shot(href) {
   return { href, children: [], attrs: {},
-    closest() { return this.asset ?? null; },
+    closest(selector) { return selector === '.shot-entry' ? this.entry : this.asset; },
+    addEventListener(name, callback) { if (name === 'gallery-artworkchange') this.artworkChange = callback; },
     getAttribute(name) { return name === 'href' ? this.href : this.attrs[name]; },
     setAttribute(name, value) { this.attrs[name] = value; },
     removeAttribute(name) { delete this.attrs[name]; },
@@ -18,9 +19,7 @@ function shot(href) {
 function run(rows, shots = [], options = {}) {
   let notify;
   let observed;
-  let artworkChange;
-  const gallery = { shots, querySelectorAll() { return this.shots; },
-    addEventListener(name, callback) { if (name === 'gallery-artworkchange') artworkChange = callback; } };
+  const gallery = { shots, querySelectorAll() { return this.shots; } };
   const template = rows === null ? null : { dataset: { artworks: options.online ? '/artworks.json?v=revision' : undefined }, content: {
     querySelectorAll() { return rows.map(([image, textContent]) => ({ dataset: { image }, textContent })); }
   } };
@@ -36,7 +35,7 @@ function run(rows, shots = [], options = {}) {
     context.window = { GalleryViewer: { ready: Promise.resolve(options.online.rendered) } };
     context.PortfolioMetadata = { loadArtworkCatalogue(url) {
       assert.equal(url, '/artworks.json?v=revision');
-      return Promise.resolve(options.online.records);
+      return options.online.failCatalogue ? Promise.reject(new Error('Offline')) : Promise.resolve(options.online.records);
     } };
   }
   if (!options.noObserver) context.MutationObserver = class {
@@ -44,7 +43,7 @@ function run(rows, shots = [], options = {}) {
     observe(target, config) { observed = { target, config }; }
   };
   vm.runInNewContext(code, context);
-  return { gallery, notify, observed, artworkChange: () => artworkChange() };
+  return { gallery, notify, observed };
 }
 
 test('galleries without caption metadata remain untouched', () => {
@@ -94,24 +93,45 @@ test('initial captions still mount if MutationObserver is unavailable', () => {
   run([['first.jpg', 'Caption']], [image], { noObserver: true });
   assert.equal(image.children[0].textContent, 'Caption');
 });
-test('existing gallery captions use the visible artwork UUID and respect an intentional clear', async () => {
+test('a comparison shares its saved caption without restoring a manually cleared variant caption', async () => {
   const image = shot('old-first.jpg');
+  const entry = image.entry = shot();
   image.setAttribute('aria-describedby', 'other-description');
   const item = { link: image, filenames: ['old-first.jpg', 'old-second.jpg'], visibleVariant: 0 };
   const records = {
     first: { caption: 'Saved artwork caption' },
     second: { fieldOrigins: { caption: { source: 'manual' } } },
   };
-  const state = run([['old-first.jpg', 'Old caption'], ['old-second.jpg', 'Old alternate']], [image], {
+  run([['old-first.jpg', 'Old caption'], ['old-second.jpg', 'Old alternate']], [image], {
     online: { records, rendered: { items: [item], entries: [{ artworkIds: ['first', 'second'] }] } },
   });
   await new Promise(setImmediate);
-  assert.equal(image.children[0].textContent, 'Saved artwork caption');
-  assert.equal(image.attrs['aria-describedby'], `other-description ${image.children[0].id}`);
-  item.visibleVariant = 1;
-  state.artworkChange();
+  const caption = entry.children[0];
+  assert.equal(caption.textContent, 'Saved artwork caption');
   assert.equal(image.children.length, 0);
-  assert.equal(image.attrs['aria-describedby'], 'other-description');
+  item.visibleVariant = 1;
+  image.artworkChange?.();
+  assert.deepEqual(entry.children, [caption]);
+  assert.equal(caption.textContent, 'Saved artwork caption');
+  assert.equal(image.attrs['aria-describedby'], `other-description ${caption.id}`);
+});
+
+test('a filename caption on an alternate serves only its own comparison when the catalogue is offline', async () => {
+  const image = shot('first.jpg');
+  image.entry = shot();
+  const other = shot('other.jpg');
+  other.entry = shot();
+  const items = [
+    { link: image, filenames: ['first.jpg', 'second.jpg', 'third.jpg'] },
+    { link: other, filenames: ['other.jpg', 'another.jpg'] },
+  ];
+  run([['third.jpg', 'Group caption']], [image, other], {
+    online: { failCatalogue: true, rendered: { items, entries: [{}, {}] } },
+  });
+  await new Promise(setImmediate);
+  assert.equal(image.entry.children[0].textContent, 'Group caption');
+  assert.equal(other.entry.children.length, 0);
+  assert.equal(other.attrs['aria-describedby'], undefined);
 });
 test('a gallery without an authored caption renders the saved artwork caption', async () => {
   const image = shot('new.jpg');
@@ -121,6 +141,18 @@ test('a gallery without an authored caption renders the saved artwork caption', 
   });
   await new Promise(setImmediate);
   assert.equal(image.children[0].textContent, 'Saved caption');
+});
+
+test('a manually cleared standalone caption stays empty', async () => {
+  const image = shot('first.jpg');
+  const item = { link: image, filenames: ['first.jpg'] };
+  run([['first.jpg', 'Old caption']], [image], {
+    online: { records: { first: { fieldOrigins: { caption: { source: 'manual' } } } },
+      rendered: { items: [item], entries: [{ artworkIds: ['first'] }] } },
+  });
+  await new Promise(setImmediate);
+  assert.equal(image.children.length, 0);
+  assert.equal(image.attrs['aria-describedby'], undefined);
 });
 test('only the bottom image in a joined stack keeps its caption', () => {
   const top = shot('top.jpg');
@@ -145,6 +177,9 @@ test('both portfolio variants render inert escaped caption metadata and dependen
   assert.match(layout, /data-artworks=".*portfolio_metadata_versions\.artworks/);
   assert.match(layout, /caption\[0\] \| escape/);
   assert.match(layout, /caption\[1\] \| escape/);
-  assert.match(layout, /'\/galleries\/gallery-captions\.css' \| relative_url }}\?v=1/);
-  assert.match(layout, /'\/galleries\/gallery-captions\.js' \| relative_url }}\?v=4/);
+  const locked = fs.readFileSync(path.join(root, '_layouts/locked-gallery.html'), 'utf8');
+  for (const markup of [layout, locked]) {
+    assert.match(markup, /'\/galleries\/gallery-captions\.css' \| relative_url }}\?v=2/);
+    assert.match(markup, /'\/galleries\/gallery-captions\.js' \| relative_url }}\?v=5/);
+  }
 });

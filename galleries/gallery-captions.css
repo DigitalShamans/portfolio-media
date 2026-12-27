@@ -1,9 +1,19 @@
 .shot:has(.shot-caption) { text-decoration: none; }
+.shot-entry:has(> .shot-caption) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+/* Keep the image overlays and their controls inside the image row. */
+.shot-entry > .comparison-indicator { grid-area: 1 / 1 / 2 / 2; }
+.shot-entry > .shot-caption { grid-row: 2; }
 .shot-caption {
-  display: block;
+  display: grid;
   padding: .625rem .75rem;
   color: var(--muted);
   font-size: .875rem;
   line-height: 1.45;
   white-space: pre-line;
 }
+/* All wordings size the same row, including when a caption wraps on a phone. */
+.shot-caption > span { grid-area: 1 / 1; }
+.shot-caption > [aria-hidden="true"] { visibility: hidden; }
