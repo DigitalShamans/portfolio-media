@@ -1,0 +1,5081 @@
+{
+  "specification": "ds-portfolio-adaptive-avif-2026-12-26-v5",
+  "files": {
+    "1440p/digital-shamans-artur-perzyna-battlezone-cg3d-1.avif": {
+      "sourceBlob": "9d1d084b3eb0b96dcb32d09cdba959660ba4b040",
+      "sourceRevision": "7c32e0678fd23eb9a77079e13a7586bf6b69e9f4",
+      "artworkId": "6e00b7ba-85fc-8eee-bf5b-080b56df4ab3",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "recipe": {
+        "encoderVersion": "1.4.2",
+        "speed": 0,
+        "baseDepth": 10,
+        "baseChroma": "444",
+        "baseRange": "Full",
+        "baseCicp": [
+          1,
+          13,
+          1
+        ],
+        "gainMapDepth": 10,
+        "gainMapChroma": "444",
+        "gainMapDownscaling": 2,
+        "gainMapStandard": "ISO 21496-1",
+        "baseQuality": 87,
+        "gainMapQuality": 60,
+        "resize": "Lanczos",
+        "sourceGrade": "Approved Battlezone VR SDR PNG in sRGB",
+        "hdrSource": "ds-derived-pq-v1",
+        "derivedHdrHighlightNits": 1000,
+        "referenceWhiteNits": 203,
+        "hdrSha256": "cd16257b1b5ef88f718935339eecd01b85558e7b402f9c76c92ebc047d630105",
+        "hdrCicp": "1/16/1"
+      },
+      "colourCheck": {
+        "method": "bt709-rounded-srgb-lab-v1",
+        "browser": "Chromium 159.0.4402.78",
+        "sourceBlob": "9d1d084b3eb0b96dcb32d09cdba959660ba4b040",
+        "referenceSha256": "1acc6ceb691f4b2fd911d6a8543171f4bff2306d8fd36f82e83dbdd16e374caf",
+        "outputSha256": "d71da413d3634da6acf1872e43b161b52c50ef233add9aa17f6faf4a187a34e6",
+        "width": 2560,
+        "height": 1440,
+        "appliedCbCr": [
+          0.839436,
+          0.96148
+        ],
+        "reference": {
+          "pixels": 3686400,
+          "a": -3.149809,
+          "b": -8.824496
+        },
+        "decoded": {
+          "pixels": 3686400,
+          "a": -3.309271,
+          "b": -8.689788
+        },
+        "neutral": {
+          "pixels": 1323959,
+          "a": -0.063398,
+          "b": 0.042033,
+          "residualCbCr": [
+            -0.191604,
+            -0.211108
+          ]
+        },
+        "shadow": {
+          "pixels": 2766019,
+          "a": -0.14776,
+          "b": 0.124125,
+          "residualCbCr": [
+            -0.417828,
+            -0.375963
+          ]
+        },
+        "residualCbCr": [
+          -0.462481,
+          -0.425394
+        ]
+      },
+      "bytes": 428034,
+      "sha256": "d71da413d3634da6acf1872e43b161b52c50ef233add9aa17f6faf4a187a34e6",
+      "colourFeedback": {
+        "producer": "portfolio_avif.py",
+        "controller": "measured-chroma-response-v1",
+        "previous": [
+          {
+            "colourCheck": {
+              "method": "bt709-rounded-srgb-lab-v1",
+              "browser": "Chromium 159.0.4402.78",
+              "sourceBlob": "9d1d084b3eb0b96dcb32d09cdba959660ba4b040",
+              "referenceSha256": "1acc6ceb691f4b2fd911d6a8543171f4bff2306d8fd36f82e83dbdd16e374caf",
+              "outputSha256": "2fab118144a419318831b8a4f15a02a8a267529370cccc121c3cdeb49d389712",
+              "width": 2560,
+              "height": 1440,
+              "appliedCbCr": [
+                0,
+                0
+              ],
+              "reference": {
+                "pixels": 3686400,
+                "a": -3.149809,
+                "b": -8.824496
+              },
+              "decoded": {
+                "pixels": 3686400,
+                "a": -3.564745,
+                "b": -8.489651
+              },
+              "neutral": {
+                "pixels": 1323959,
+                "a": -0.203669,
+                "b": 0.144314,
+                "residualCbCr": [
+                  -0.559281,
+                  -0.688036
+                ]
+              },
+              "shadow": {
+                "pixels": 2766019,
+                "a": -0.390854,
+                "b": 0.31179,
+                "residualCbCr": [
+                  -1.030945,
+                  -1.110817
+                ]
+              },
+              "residualCbCr": [
+                -1.132653,
+                -1.219174
+              ]
+            },
+            "baseQuality": 89,
+            "bytes": 469553
+          },
+          {
+            "colourCheck": {
+              "method": "bt709-rounded-srgb-lab-v1",
+              "browser": "Chromium 159.0.4402.78",
+              "sourceBlob": "9d1d084b3eb0b96dcb32d09cdba959660ba4b040",
+              "referenceSha256": "1acc6ceb691f4b2fd911d6a8543171f4bff2306d8fd36f82e83dbdd16e374caf",
+              "outputSha256": "2fab118144a419318831b8a4f15a02a8a267529370cccc121c3cdeb49d389712",
+              "width": 2560,
+              "height": 1440,
+              "appliedCbCr": [
+                0,
+                0
+              ],
+              "reference": {
+                "pixels": 3686400,
+                "a": -3.149809,
+                "b": -8.824496
+              },
+              "decoded": {
+                "pixels": 3686400,
+                "a": -3.564745,
+                "b": -8.489651
+              },
+              "neutral": {
+                "pixels": 1323959,
+                "a": -0.203669,
+                "b": 0.144314,
+                "residualCbCr": [
+                  -0.559281,
+                  -0.688036
+                ]
+              },
+              "shadow": {
+                "pixels": 2766019,
+                "a": -0.390854,
+                "b": 0.31179,
+                "residualCbCr": [
+                  -1.030945,
+                  -1.110817
+                ]
+              },
+              "residualCbCr": [
+                -1.132653,
+                -1.219174
+              ]
+            },
+            "baseQuality": 88,
+            "bytes": 469553
+          },
+          {
+            "colourCheck": {
+              "method": "bt709-rounded-srgb-lab-v1",
+              "browser": "Chromium 159.0.4402.78",
+              "sourceBlob": "9d1d084b3eb0b96dcb32d09cdba959660ba4b040",
+              "referenceSha256": "1acc6ceb691f4b2fd911d6a8543171f4bff2306d8fd36f82e83dbdd16e374caf",
+              "outputSha256": "b90ff67ccf0e0734b3c42298bd4000e9fac76919253ea777053086c260939c02",
+              "width": 2560,
+              "height": 1440,
+              "appliedCbCr": [
+                0,
+                0
+              ],
+              "reference": {
+                "pixels": 3686400,
+                "a": -3.149809,
+                "b": -8.824496
+              },
+              "decoded": {
+                "pixels": 3686400,
+                "a": -3.566645,
+                "b": -8.490231
+              },
+              "neutral": {
+                "pixels": 1323959,
+                "a": -0.203715,
+                "b": 0.141603,
+                "residualCbCr": [
+                  -0.548731,
+                  -0.695342
+                ]
+              },
+              "shadow": {
+                "pixels": 2766019,
+                "a": -0.392565,
+                "b": 0.310826,
+                "residualCbCr": [
+                  -1.02623,
+                  -1.12188
+                ]
+              },
+              "residualCbCr": [
+                -1.130142,
+                -1.227617
+              ]
+            },
+            "baseQuality": 87,
+            "bytes": 427709
+          }
+        ]
+      },
+      "tuning": {
+        "attempts": {
+          "89": 469553,
+          "88": 469553,
+          "87": 428034
+        }
+      }
+    },
+    "4k/6e00b7ba-85fc-8eee-bf5b-080b56df4ab3.avif": {
+      "sourceBlob": "9d1d084b3eb0b96dcb32d09cdba959660ba4b040",
+      "sourceRevision": "7c32e0678fd23eb9a77079e13a7586bf6b69e9f4",
+      "artworkId": "6e00b7ba-85fc-8eee-bf5b-080b56df4ab3",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 3840,
+      "height": 2160,
+      "recipe": {
+        "encoderVersion": "1.4.2",
+        "speed": 0,
+        "baseDepth": 10,
+        "baseChroma": "444",
+        "baseRange": "Full",
+        "baseCicp": [
+          1,
+          13,
+          1
+        ],
+        "gainMapDepth": 10,
+        "gainMapChroma": "444",
+        "gainMapDownscaling": 2,
+        "gainMapStandard": "ISO 21496-1",
+        "baseQuality": 89,
+        "gainMapQuality": 60,
+        "resize": "native",
+        "sourceGrade": "Approved Battlezone VR SDR PNG in sRGB",
+        "hdrSource": "ds-derived-pq-v1",
+        "derivedHdrHighlightNits": 1000,
+        "referenceWhiteNits": 203,
+        "hdrSha256": "eb0b8c49db7f25c0387f4e7832dac3522ad8304a4a346bca7639c402565f5630",
+        "hdrCicp": "1/16/1"
+      },
+      "colourCheck": {
+        "method": "bt709-rounded-srgb-lab-v1",
+        "browser": "Chromium 159.0.4402.78",
+        "sourceBlob": "9d1d084b3eb0b96dcb32d09cdba959660ba4b040",
+        "referenceSha256": "2a1e100afaf1599e74621eecf6b47e0d0e9eb1e6cbe3efa87761cb8064919f2f",
+        "outputSha256": "1346a3d22ae088ec01a2da908f149f5ab07b9648d7e5d5838bae1ebedb24863c",
+        "width": 3840,
+        "height": 2160,
+        "appliedCbCr": [
+          0.799391,
+          1.040165
+        ],
+        "reference": {
+          "pixels": 8294400,
+          "a": -3.150525,
+          "b": -8.793112
+        },
+        "decoded": {
+          "pixels": 8294400,
+          "a": -3.304076,
+          "b": -8.68239
+        },
+        "neutral": {
+          "pixels": 2978370,
+          "a": -0.06679,
+          "b": 0.051326,
+          "residualCbCr": [
+            -0.221659,
+            -0.20919
+          ]
+        },
+        "shadow": {
+          "pixels": 6208011,
+          "a": -0.136373,
+          "b": 0.103488,
+          "residualCbCr": [
+            -0.347972,
+            -0.439896
+          ]
+        },
+        "residualCbCr": [
+          -0.376744,
+          -0.545331
+        ]
+      },
+      "bytes": 780044,
+      "sha256": "1346a3d22ae088ec01a2da908f149f5ab07b9648d7e5d5838bae1ebedb24863c",
+      "colourFeedback": {
+        "producer": "portfolio_avif.py",
+        "controller": "measured-chroma-response-v1",
+        "previous": [
+          {
+            "colourCheck": {
+              "method": "bt709-rounded-srgb-lab-v1",
+              "browser": "Chromium 159.0.4402.78",
+              "sourceBlob": "9d1d084b3eb0b96dcb32d09cdba959660ba4b040",
+              "referenceSha256": "2a1e100afaf1599e74621eecf6b47e0d0e9eb1e6cbe3efa87761cb8064919f2f",
+              "outputSha256": "48c887509916583ece1e1e250f93858b16e4790aee3ef0918f264bd9f1146ce9",
+              "width": 3840,
+              "height": 2160,
+              "appliedCbCr": [
+                0,
+                0
+              ],
+              "reference": {
+                "pixels": 8294400,
+                "a": -3.150525,
+                "b": -8.793112
+              },
+              "decoded": {
+                "pixels": 8294400,
+                "a": -3.568701,
+                "b": -8.487433
+              },
+              "neutral": {
+                "pixels": 2978370,
+                "a": -0.206819,
+                "b": 0.152846,
+                "residualCbCr": [
+                  -0.578404,
+                  -0.676067
+                ]
+              },
+              "shadow": {
+                "pixels": 6208011,
+                "a": -0.385954,
+                "b": 0.28714,
+                "residualCbCr": [
+                  -0.939274,
+                  -1.220127
+                ]
+              },
+              "residualCbCr": [
+                -1.020378,
+                -1.404263
+              ]
+            },
+            "baseQuality": 89,
+            "bytes": 778725
+          }
+        ]
+      }
+    },
+    "1440p/digital-shamans-artur-perzyna-battlezone-cg3d-1.webp": {
+      "artworkId": "6e00b7ba-85fc-8eee-bf5b-080b56df4ab3",
+      "sourceRevision": "7c32e0678fd23eb9a77079e13a7586bf6b69e9f4",
+      "sourceBlob": "9d1d084b3eb0b96dcb32d09cdba959660ba4b040",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 359280,
+      "sha256": "98f5d069c8a648ac0352b9e461b7ddfe8650effc685c5d1b747028dd43d3d730",
+      "recipe": {
+        "quality": 92,
+        "method": 6,
+        "resize": "Lanczos",
+        "icc": "sRGB",
+        "encoder": "Pillow WebP",
+        "sourceGrade": "Approved Battlezone VR SDR PNG in sRGB"
+      }
+    },
+    "1440p/digital-shamans-artur-perzyna-battlezone-cg3d-2.avif": {
+      "sourceBlob": "df705cb550d0c1dcc66ec66439f7a933589edf34",
+      "sourceRevision": "7c32e0678fd23eb9a77079e13a7586bf6b69e9f4",
+      "artworkId": "ddd147df-7d39-823c-96c3-44fe365092f2",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "recipe": {
+        "encoderVersion": "1.4.2",
+        "speed": 0,
+        "baseDepth": 10,
+        "baseChroma": "444",
+        "baseRange": "Full",
+        "baseCicp": [
+          1,
+          13,
+          1
+        ],
+        "gainMapDepth": 10,
+        "gainMapChroma": "444",
+        "gainMapDownscaling": 2,
+        "gainMapStandard": "ISO 21496-1",
+        "baseQuality": 89,
+        "gainMapQuality": 60,
+        "resize": "Lanczos",
+        "sourceGrade": "Approved Battlezone VR SDR PNG in sRGB",
+        "hdrSource": "ds-derived-pq-v1",
+        "derivedHdrHighlightNits": 1000,
+        "referenceWhiteNits": 203,
+        "hdrSha256": "17c37453c798157cf8cc4965026fceef44be60e5b20faef72fc4b816adde7513",
+        "hdrCicp": "1/16/1"
+      },
+      "colourCheck": {
+        "method": "bt709-rounded-srgb-lab-v1",
+        "browser": "Chromium 159.0.4402.78",
+        "sourceBlob": "df705cb550d0c1dcc66ec66439f7a933589edf34",
+        "referenceSha256": "892493ce14beca7af406cc5715f1372fdec86b0ce6a390c099939292b4482479",
+        "outputSha256": "032eb8e93341f798304e78650574c7bef3e1d551ea61c2450ab29b37c22120d3",
+        "width": 2560,
+        "height": 1440,
+        "appliedCbCr": [
+          1.027249,
+          1.073039
+        ],
+        "reference": {
+          "pixels": 3686400,
+          "a": -3.016173,
+          "b": -9.31368
+        },
+        "decoded": {
+          "pixels": 3686400,
+          "a": -3.124958,
+          "b": -9.228254
+        },
+        "neutral": {
+          "pixels": 1087617,
+          "a": -0.023842,
+          "b": 0.008344,
+          "residualCbCr": [
+            -0.064632,
+            -0.112364
+          ]
+        },
+        "shadow": {
+          "pixels": 2861822,
+          "a": -0.09873,
+          "b": 0.074198,
+          "residualCbCr": [
+            -0.244371,
+            -0.277453
+          ]
+        },
+        "residualCbCr": [
+          -0.288412,
+          -0.307957
+        ]
+      },
+      "bytes": 361048,
+      "sha256": "032eb8e93341f798304e78650574c7bef3e1d551ea61c2450ab29b37c22120d3",
+      "colourFeedback": {
+        "producer": "portfolio_avif.py",
+        "controller": "measured-chroma-response-v1",
+        "previous": [
+          {
+            "colourCheck": {
+              "method": "bt709-rounded-srgb-lab-v1",
+              "browser": "Chromium 159.0.4402.78",
+              "sourceBlob": "df705cb550d0c1dcc66ec66439f7a933589edf34",
+              "referenceSha256": "892493ce14beca7af406cc5715f1372fdec86b0ce6a390c099939292b4482479",
+              "outputSha256": "76e2286660112cba0e814693db5206cd530a8d58e7e4703acb3bd9f6092663cf",
+              "width": 2560,
+              "height": 1440,
+              "appliedCbCr": [
+                0,
+                0
+              ],
+              "reference": {
+                "pixels": 3686400,
+                "a": -3.016173,
+                "b": -9.31368
+              },
+              "decoded": {
+                "pixels": 3686400,
+                "a": -3.406961,
+                "b": -8.992576
+              },
+              "neutral": {
+                "pixels": 1087617,
+                "a": -0.087556,
+                "b": 0.058681,
+                "residualCbCr": [
+                  -0.284539,
+                  -0.358508
+                ]
+              },
+              "shadow": {
+                "pixels": 2861822,
+                "a": -0.361642,
+                "b": 0.293162,
+                "residualCbCr": [
+                  -0.971779,
+                  -1.021912
+                ]
+              },
+              "residualCbCr": [
+                -1.082718,
+                -1.124165
+              ]
+            },
+            "baseQuality": 89,
+            "bytes": 360779
+          }
+        ]
+      }
+    },
+    "4k/ddd147df-7d39-823c-96c3-44fe365092f2.avif": {
+      "sourceBlob": "df705cb550d0c1dcc66ec66439f7a933589edf34",
+      "sourceRevision": "7c32e0678fd23eb9a77079e13a7586bf6b69e9f4",
+      "artworkId": "ddd147df-7d39-823c-96c3-44fe365092f2",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 3840,
+      "height": 2160,
+      "recipe": {
+        "encoderVersion": "1.4.2",
+        "speed": 0,
+        "baseDepth": 10,
+        "baseChroma": "444",
+        "baseRange": "Full",
+        "baseCicp": [
+          1,
+          13,
+          1
+        ],
+        "gainMapDepth": 10,
+        "gainMapChroma": "444",
+        "gainMapDownscaling": 2,
+        "gainMapStandard": "ISO 21496-1",
+        "baseQuality": 89,
+        "gainMapQuality": 60,
+        "resize": "native",
+        "sourceGrade": "Approved Battlezone VR SDR PNG in sRGB",
+        "hdrSource": "ds-derived-pq-v1",
+        "derivedHdrHighlightNits": 1000,
+        "referenceWhiteNits": 203,
+        "hdrSha256": "dbeec3912e456418c60330958aa2c45c02d5a359818bb4d29344d16ded15ea07",
+        "hdrCicp": "1/16/1"
+      },
+      "colourCheck": {
+        "method": "bt709-rounded-srgb-lab-v1",
+        "browser": "Chromium 159.0.4402.78",
+        "sourceBlob": "df705cb550d0c1dcc66ec66439f7a933589edf34",
+        "referenceSha256": "e5c5195b71b6c61fd2418c83daaee12594d0fd84f382fc8ebc2ef2fbbc87a378",
+        "outputSha256": "cca19edac4f6b33967051e3780a32672626e58152563fa7e231c75d6d598dcc1",
+        "width": 3840,
+        "height": 2160,
+        "appliedCbCr": [
+          0.892379,
+          1.268272
+        ],
+        "reference": {
+          "pixels": 8294400,
+          "a": -3.015014,
+          "b": -9.280823
+        },
+        "decoded": {
+          "pixels": 8294400,
+          "a": -3.114017,
+          "b": -9.205357
+        },
+        "neutral": {
+          "pixels": 2445765,
+          "a": -0.022325,
+          "b": 0.020234,
+          "residualCbCr": [
+            -0.101994,
+            -0.078659
+          ]
+        },
+        "shadow": {
+          "pixels": 6418098,
+          "a": -0.083968,
+          "b": 0.063737,
+          "residualCbCr": [
+            -0.211296,
+            -0.272644
+          ]
+        },
+        "residualCbCr": [
+          -0.255546,
+          -0.340169
+        ]
+      },
+      "bytes": 604824,
+      "sha256": "cca19edac4f6b33967051e3780a32672626e58152563fa7e231c75d6d598dcc1",
+      "colourFeedback": {
+        "producer": "portfolio_avif.py",
+        "controller": "measured-chroma-response-v1",
+        "previous": [
+          {
+            "colourCheck": {
+              "method": "bt709-rounded-srgb-lab-v1",
+              "browser": "Chromium 159.0.4402.78",
+              "sourceBlob": "df705cb550d0c1dcc66ec66439f7a933589edf34",
+              "referenceSha256": "e5c5195b71b6c61fd2418c83daaee12594d0fd84f382fc8ebc2ef2fbbc87a378",
+              "outputSha256": "9cfd0c71b84e58318bea3671292c41ceeca2da1b545806e6c48f92782fee3f25",
+              "width": 3840,
+              "height": 2160,
+              "appliedCbCr": [
+                0,
+                0
+              ],
+              "reference": {
+                "pixels": 8294400,
+                "a": -3.015014,
+                "b": -9.280823
+              },
+              "decoded": {
+                "pixels": 8294400,
+                "a": -3.413617,
+                "b": -8.996633
+              },
+              "neutral": {
+                "pixels": 2445765,
+                "a": -0.089263,
+                "b": 0.062139,
+                "residualCbCr": [
+                  -0.282333,
+                  -0.36526
+                ]
+              },
+              "shadow": {
+                "pixels": 6418098,
+                "a": -0.364444,
+                "b": 0.258963,
+                "residualCbCr": [
+                  -0.843607,
+                  -1.192186
+                ]
+              },
+              "residualCbCr": [
+                -0.941151,
+                -1.344358
+              ]
+            },
+            "baseQuality": 89,
+            "bytes": 604146
+          }
+        ]
+      }
+    },
+    "1440p/digital-shamans-artur-perzyna-battlezone-cg3d-2.webp": {
+      "artworkId": "ddd147df-7d39-823c-96c3-44fe365092f2",
+      "sourceRevision": "7c32e0678fd23eb9a77079e13a7586bf6b69e9f4",
+      "sourceBlob": "df705cb550d0c1dcc66ec66439f7a933589edf34",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 299232,
+      "sha256": "5851110ea32b03a67ea41419c08488becfa96ad498a85a82528744aa392ef080",
+      "recipe": {
+        "quality": 92,
+        "method": 6,
+        "resize": "Lanczos",
+        "icc": "sRGB",
+        "encoder": "Pillow WebP",
+        "sourceGrade": "Approved Battlezone VR SDR PNG in sRGB"
+      }
+    },
+    "1440p/digital-shamans-artur-perzyna-battlezone-cg3d-3.avif": {
+      "sourceBlob": "d6c84de6bdd05e1eba8e0e4b99a1716225188f84",
+      "sourceRevision": "7c32e0678fd23eb9a77079e13a7586bf6b69e9f4",
+      "artworkId": "19c4c005-6007-8bfa-b822-e6e7aa65b9d0",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "recipe": {
+        "encoderVersion": "1.4.2",
+        "speed": 0,
+        "baseDepth": 10,
+        "baseChroma": "444",
+        "baseRange": "Full",
+        "baseCicp": [
+          1,
+          13,
+          1
+        ],
+        "gainMapDepth": 10,
+        "gainMapChroma": "444",
+        "gainMapDownscaling": 2,
+        "gainMapStandard": "ISO 21496-1",
+        "baseQuality": 87,
+        "gainMapQuality": 60,
+        "resize": "Lanczos",
+        "sourceGrade": "Approved Battlezone VR SDR PNG in sRGB",
+        "hdrSource": "ds-derived-pq-v1",
+        "derivedHdrHighlightNits": 1000,
+        "referenceWhiteNits": 203,
+        "hdrSha256": "cf7eed556e1e8061843b09e9375778446e21c3a58e20dd0df8623b6452ca0493",
+        "hdrCicp": "1/16/1"
+      },
+      "colourCheck": {
+        "method": "bt709-rounded-srgb-lab-v1",
+        "browser": "Chromium 159.0.4402.78",
+        "sourceBlob": "d6c84de6bdd05e1eba8e0e4b99a1716225188f84",
+        "referenceSha256": "abb4744169f87731962a1596dce569bed958303b1b059bda554bc99d8c66df1f",
+        "outputSha256": "5f4bdd95051a95cd2e793371f1738e039b4b4b995be9a279bfdec8dc6a184735",
+        "width": 2560,
+        "height": 1440,
+        "appliedCbCr": [
+          1.016353,
+          1.121421
+        ],
+        "reference": {
+          "pixels": 3686400,
+          "a": -4.322128,
+          "b": -8.759918
+        },
+        "decoded": {
+          "pixels": 3686400,
+          "a": -4.430256,
+          "b": -8.677376
+        },
+        "neutral": {
+          "pixels": 1317745,
+          "a": -0.031361,
+          "b": 0.016737,
+          "residualCbCr": [
+            -0.125037,
+            -0.130722
+          ]
+        },
+        "shadow": {
+          "pixels": 2408254,
+          "a": -0.090954,
+          "b": 0.070557,
+          "residualCbCr": [
+            -0.262599,
+            -0.239163
+          ]
+        },
+        "residualCbCr": [
+          -0.301034,
+          -0.331985
+        ]
+      },
+      "bytes": 432310,
+      "sha256": "5f4bdd95051a95cd2e793371f1738e039b4b4b995be9a279bfdec8dc6a184735",
+      "colourFeedback": {
+        "producer": "portfolio_avif.py",
+        "controller": "measured-chroma-response-v1",
+        "previous": [
+          {
+            "colourCheck": {
+              "method": "bt709-rounded-srgb-lab-v1",
+              "browser": "Chromium 159.0.4402.78",
+              "sourceBlob": "d6c84de6bdd05e1eba8e0e4b99a1716225188f84",
+              "referenceSha256": "abb4744169f87731962a1596dce569bed958303b1b059bda554bc99d8c66df1f",
+              "outputSha256": "442991973379bc7fe2259837873a2e892709ab9738b4df967b0c32bdeac92c1c",
+              "width": 2560,
+              "height": 1440,
+              "appliedCbCr": [
+                0,
+                0
+              ],
+              "reference": {
+                "pixels": 3686400,
+                "a": -4.322128,
+                "b": -8.759918
+              },
+              "decoded": {
+                "pixels": 3686400,
+                "a": -4.707125,
+                "b": -8.451151
+              },
+              "neutral": {
+                "pixels": 1317745,
+                "a": -0.146702,
+                "b": 0.103041,
+                "residualCbCr": [
+                  -0.50507,
+                  -0.620358
+                ]
+              },
+              "shadow": {
+                "pixels": 2408254,
+                "a": -0.333403,
+                "b": 0.266787,
+                "residualCbCr": [
+                  -0.933109,
+                  -1.009564
+                ]
+              },
+              "residualCbCr": [
+                -1.087336,
+                -1.22977
+              ]
+            },
+            "baseQuality": 89,
+            "bytes": 479309
+          },
+          {
+            "colourCheck": {
+              "method": "bt709-rounded-srgb-lab-v1",
+              "browser": "Chromium 159.0.4402.78",
+              "sourceBlob": "d6c84de6bdd05e1eba8e0e4b99a1716225188f84",
+              "referenceSha256": "abb4744169f87731962a1596dce569bed958303b1b059bda554bc99d8c66df1f",
+              "outputSha256": "442991973379bc7fe2259837873a2e892709ab9738b4df967b0c32bdeac92c1c",
+              "width": 2560,
+              "height": 1440,
+              "appliedCbCr": [
+                0,
+                0
+              ],
+              "reference": {
+                "pixels": 3686400,
+                "a": -4.322128,
+                "b": -8.759918
+              },
+              "decoded": {
+                "pixels": 3686400,
+                "a": -4.707125,
+                "b": -8.451151
+              },
+              "neutral": {
+                "pixels": 1317745,
+                "a": -0.146702,
+                "b": 0.103041,
+                "residualCbCr": [
+                  -0.50507,
+                  -0.620358
+                ]
+              },
+              "shadow": {
+                "pixels": 2408254,
+                "a": -0.333403,
+                "b": 0.266787,
+                "residualCbCr": [
+                  -0.933109,
+                  -1.009564
+                ]
+              },
+              "residualCbCr": [
+                -1.087336,
+                -1.22977
+              ]
+            },
+            "baseQuality": 88,
+            "bytes": 479309
+          },
+          {
+            "colourCheck": {
+              "method": "bt709-rounded-srgb-lab-v1",
+              "browser": "Chromium 159.0.4402.78",
+              "sourceBlob": "d6c84de6bdd05e1eba8e0e4b99a1716225188f84",
+              "referenceSha256": "abb4744169f87731962a1596dce569bed958303b1b059bda554bc99d8c66df1f",
+              "outputSha256": "2a9b1d6736d2957d14b25fd21143bd583e61aad4db5569a4c403eed8a6c27189",
+              "width": 2560,
+              "height": 1440,
+              "appliedCbCr": [
+                0,
+                0
+              ],
+              "reference": {
+                "pixels": 3686400,
+                "a": -4.322128,
+                "b": -8.759918
+              },
+              "decoded": {
+                "pixels": 3686400,
+                "a": -4.709359,
+                "b": -8.449512
+              },
+              "neutral": {
+                "pixels": 1317745,
+                "a": -0.147016,
+                "b": 0.100927,
+                "residualCbCr": [
+                  -0.497525,
+                  -0.628119
+                ]
+              },
+              "shadow": {
+                "pixels": 2408254,
+                "a": -0.335347,
+                "b": 0.268201,
+                "residualCbCr": [
+                  -0.938804,
+                  -1.010924
+                ]
+              },
+              "residualCbCr": [
+                -1.093902,
+                -1.231919
+              ]
+            },
+            "baseQuality": 87,
+            "bytes": 432205
+          }
+        ]
+      },
+      "tuning": {
+        "attempts": {
+          "89": 479309,
+          "88": 479309,
+          "87": 432310
+        }
+      }
+    },
+    "4k/19c4c005-6007-8bfa-b822-e6e7aa65b9d0.avif": {
+      "sourceBlob": "d6c84de6bdd05e1eba8e0e4b99a1716225188f84",
+      "sourceRevision": "7c32e0678fd23eb9a77079e13a7586bf6b69e9f4",
+      "artworkId": "19c4c005-6007-8bfa-b822-e6e7aa65b9d0",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 3840,
+      "height": 2160,
+      "recipe": {
+        "encoderVersion": "1.4.2",
+        "speed": 0,
+        "baseDepth": 10,
+        "baseChroma": "444",
+        "baseRange": "Full",
+        "baseCicp": [
+          1,
+          13,
+          1
+        ],
+        "gainMapDepth": 10,
+        "gainMapChroma": "444",
+        "gainMapDownscaling": 2,
+        "gainMapStandard": "ISO 21496-1",
+        "baseQuality": 89,
+        "gainMapQuality": 60,
+        "resize": "native",
+        "sourceGrade": "Approved Battlezone VR SDR PNG in sRGB",
+        "hdrSource": "ds-derived-pq-v1",
+        "derivedHdrHighlightNits": 1000,
+        "referenceWhiteNits": 203,
+        "hdrSha256": "2d0e402d63029e320ada0f804ef633fbf0d74f0b3df11f4652a1eae846bbd386",
+        "hdrCicp": "1/16/1"
+      },
+      "colourCheck": {
+        "method": "bt709-rounded-srgb-lab-v1",
+        "browser": "Chromium 159.0.4402.78",
+        "sourceBlob": "d6c84de6bdd05e1eba8e0e4b99a1716225188f84",
+        "referenceSha256": "a406350a82b3cbfb053845cdc623d6c90640138f7cfaba3a1089e188e1db772d",
+        "outputSha256": "85cb0284b7b5fd7d2e1c92663a54bf91a1aa9d70bd64c10832b40e7d0928b006",
+        "width": 3840,
+        "height": 2160,
+        "appliedCbCr": [
+          0.923829,
+          1.234198
+        ],
+        "reference": {
+          "pixels": 8294400,
+          "a": -4.320759,
+          "b": -8.734146
+        },
+        "decoded": {
+          "pixels": 8294400,
+          "a": -4.427941,
+          "b": -8.656302
+        },
+        "neutral": {
+          "pixels": 2961310,
+          "a": -0.036258,
+          "b": 0.043731,
+          "residualCbCr": [
+            -0.215527,
+            -0.109288
+          ]
+        },
+        "shadow": {
+          "pixels": 5415259,
+          "a": -0.08074,
+          "b": 0.075319,
+          "residualCbCr": [
+            -0.275496,
+            -0.249161
+          ]
+        },
+        "residualCbCr": [
+          -0.27521,
+          -0.435339
+        ]
+      },
+      "bytes": 746485,
+      "sha256": "85cb0284b7b5fd7d2e1c92663a54bf91a1aa9d70bd64c10832b40e7d0928b006",
+      "colourFeedback": {
+        "producer": "portfolio_avif.py",
+        "controller": "measured-chroma-response-v1",
+        "previous": [
+          {
+            "colourCheck": {
+              "method": "bt709-rounded-srgb-lab-v1",
+              "browser": "Chromium 159.0.4402.78",
+              "sourceBlob": "d6c84de6bdd05e1eba8e0e4b99a1716225188f84",
+              "referenceSha256": "a406350a82b3cbfb053845cdc623d6c90640138f7cfaba3a1089e188e1db772d",
+              "outputSha256": "95510885978d218ad5ca688f32756693029fb0b9f767d7e8c9b1333057156044",
+              "width": 3840,
+              "height": 2160,
+              "appliedCbCr": [
+                0,
+                0
+              ],
+              "reference": {
+                "pixels": 8294400,
+                "a": -4.320759,
+                "b": -8.734146
+              },
+              "decoded": {
+                "pixels": 8294400,
+                "a": -4.705647,
+                "b": -8.450726
+              },
+              "neutral": {
+                "pixels": 2961310,
+                "a": -0.143645,
+                "b": 0.116232,
+                "residualCbCr": [
+                  -0.532836,
+                  -0.584953
+                ]
+              },
+              "shadow": {
+                "pixels": 5415259,
+                "a": -0.321453,
+                "b": 0.25186,
+                "residualCbCr": [
+                  -0.869359,
+                  -1.065006
+                ]
+              },
+              "residualCbCr": [
+                -0.9783,
+                -1.403391
+              ]
+            },
+            "baseQuality": 89,
+            "bytes": 745759
+          }
+        ]
+      }
+    },
+    "1440p/digital-shamans-artur-perzyna-battlezone-cg3d-3.webp": {
+      "artworkId": "19c4c005-6007-8bfa-b822-e6e7aa65b9d0",
+      "sourceRevision": "7c32e0678fd23eb9a77079e13a7586bf6b69e9f4",
+      "sourceBlob": "d6c84de6bdd05e1eba8e0e4b99a1716225188f84",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 329234,
+      "sha256": "1775075871c51a6a01339f2970387767273effeea65cbb5572d9211665a1a5b6",
+      "recipe": {
+        "quality": 92,
+        "method": 6,
+        "resize": "Lanczos",
+        "icc": "sRGB",
+        "encoder": "Pillow WebP",
+        "sourceGrade": "Approved Battlezone VR SDR PNG in sRGB"
+      }
+    },
+    "1440p/digital-shamans-artur-perzyna-battlezone-cg3d-4.avif": {
+      "sourceBlob": "cc818b6bab5b1b114c07d8bf10424f62819c1346",
+      "sourceRevision": "7c32e0678fd23eb9a77079e13a7586bf6b69e9f4",
+      "artworkId": "da9345ad-4c77-8da4-b08f-7ac355ab87a8",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "recipe": {
+        "encoderVersion": "1.4.2",
+        "speed": 0,
+        "baseDepth": 10,
+        "baseChroma": "444",
+        "baseRange": "Full",
+        "baseCicp": [
+          1,
+          13,
+          1
+        ],
+        "gainMapDepth": 10,
+        "gainMapChroma": "444",
+        "gainMapDownscaling": 2,
+        "gainMapStandard": "ISO 21496-1",
+        "baseQuality": 89,
+        "gainMapQuality": 60,
+        "resize": "Lanczos",
+        "sourceGrade": "Approved Battlezone VR SDR PNG in sRGB",
+        "hdrSource": "ds-derived-pq-v1",
+        "derivedHdrHighlightNits": 1000,
+        "referenceWhiteNits": 203,
+        "hdrSha256": "c06f5c5f54ec69fc73135d4c54a342b0a7769caa1e37d004f811c46d5e79e635",
+        "hdrCicp": "1/16/1"
+      },
+      "colourCheck": {
+        "method": "bt709-rounded-srgb-lab-v1",
+        "browser": "Chromium 159.0.4402.78",
+        "sourceBlob": "cc818b6bab5b1b114c07d8bf10424f62819c1346",
+        "referenceSha256": "7c2cd1c69650b822aaa97ce02d6d28ce0c028672e62d5726e08a868719cafce0",
+        "outputSha256": "c12023f126e3b6dc1a33d35ef42cf8dd191a014ec84e897f43f346bdefce77ab",
+        "width": 2560,
+        "height": 1440,
+        "appliedCbCr": [
+          0.989451,
+          1.097892
+        ],
+        "reference": {
+          "pixels": 3686400,
+          "a": -5.403265,
+          "b": -9.353814
+        },
+        "decoded": {
+          "pixels": 3686400,
+          "a": -5.527174,
+          "b": -9.253512
+        },
+        "neutral": {
+          "pixels": 1131452,
+          "a": -0.030239,
+          "b": 0.016863,
+          "residualCbCr": [
+            -0.115416,
+            -0.121962
+          ]
+        },
+        "shadow": {
+          "pixels": 2110546,
+          "a": -0.104888,
+          "b": 0.08311,
+          "residualCbCr": [
+            -0.279288,
+            -0.275442
+          ]
+        },
+        "residualCbCr": [
+          -0.34728,
+          -0.365606
+        ]
+      },
+      "bytes": 428278,
+      "sha256": "c12023f126e3b6dc1a33d35ef42cf8dd191a014ec84e897f43f346bdefce77ab",
+      "colourFeedback": {
+        "producer": "portfolio_avif.py",
+        "controller": "measured-chroma-response-v1",
+        "previous": [
+          {
+            "colourCheck": {
+              "method": "bt709-rounded-srgb-lab-v1",
+              "browser": "Chromium 159.0.4402.78",
+              "sourceBlob": "cc818b6bab5b1b114c07d8bf10424f62819c1346",
+              "referenceSha256": "7c2cd1c69650b822aaa97ce02d6d28ce0c028672e62d5726e08a868719cafce0",
+              "outputSha256": "bc3e32d76a57a11487569d990b15122cd366bc22a1abdf9deba736d693379a93",
+              "width": 2560,
+              "height": 1440,
+              "appliedCbCr": [
+                0,
+                0
+              ],
+              "reference": {
+                "pixels": 3686400,
+                "a": -5.403265,
+                "b": -9.353814
+              },
+              "decoded": {
+                "pixels": 3686400,
+                "a": -5.79889,
+                "b": -9.031882
+              },
+              "neutral": {
+                "pixels": 1131452,
+                "a": -0.115162,
+                "b": 0.081386,
+                "residualCbCr": [
+                  -0.397732,
+                  -0.475915
+                ]
+              },
+              "shadow": {
+                "pixels": 2110546,
+                "a": -0.332391,
+                "b": 0.266095,
+                "residualCbCr": [
+                  -0.877144,
+                  -0.969286
+                ]
+              },
+              "residualCbCr": [
+                -1.101757,
+                -1.226497
+              ]
+            },
+            "baseQuality": 89,
+            "bytes": 428214
+          }
+        ]
+      }
+    },
+    "4k/da9345ad-4c77-8da4-b08f-7ac355ab87a8.avif": {
+      "sourceBlob": "cc818b6bab5b1b114c07d8bf10424f62819c1346",
+      "sourceRevision": "7c32e0678fd23eb9a77079e13a7586bf6b69e9f4",
+      "artworkId": "da9345ad-4c77-8da4-b08f-7ac355ab87a8",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 3840,
+      "height": 2160,
+      "recipe": {
+        "encoderVersion": "1.4.2",
+        "speed": 0,
+        "baseDepth": 10,
+        "baseChroma": "444",
+        "baseRange": "Full",
+        "baseCicp": [
+          1,
+          13,
+          1
+        ],
+        "gainMapDepth": 10,
+        "gainMapChroma": "444",
+        "gainMapDownscaling": 2,
+        "gainMapStandard": "ISO 21496-1",
+        "baseQuality": 89,
+        "gainMapQuality": 60,
+        "resize": "native",
+        "sourceGrade": "Approved Battlezone VR SDR PNG in sRGB",
+        "hdrSource": "ds-derived-pq-v1",
+        "derivedHdrHighlightNits": 1000,
+        "referenceWhiteNits": 203,
+        "hdrSha256": "77a2d2f3e704eb6c2e36593ddf2d3c0f2ac9428e9ca2f749e7adc9ffc4c7e456",
+        "hdrCicp": "1/16/1"
+      },
+      "colourCheck": {
+        "method": "bt709-rounded-srgb-lab-v1",
+        "browser": "Chromium 159.0.4402.78",
+        "sourceBlob": "cc818b6bab5b1b114c07d8bf10424f62819c1346",
+        "referenceSha256": "6fea91cd9dff04aab20958033180ec2e8070c0134fb626a4048294d5c30680e5",
+        "outputSha256": "64f9545c56e1f7ce585eb102d6c29ca952e7924fc6fecb40127ba41017b2a8c9",
+        "width": 3840,
+        "height": 2160,
+        "appliedCbCr": [
+          0.910172,
+          1.250716
+        ],
+        "reference": {
+          "pixels": 8294400,
+          "a": -5.399574,
+          "b": -9.322749
+        },
+        "decoded": {
+          "pixels": 8294400,
+          "a": -5.519835,
+          "b": -9.234083
+        },
+        "neutral": {
+          "pixels": 2542030,
+          "a": -0.027901,
+          "b": 0.03348,
+          "residualCbCr": [
+            -0.165542,
+            -0.07919
+          ]
+        },
+        "shadow": {
+          "pixels": 4746776,
+          "a": -0.091112,
+          "b": 0.083968,
+          "residualCbCr": [
+            -0.286318,
+            -0.26144
+          ]
+        },
+        "residualCbCr": [
+          -0.300888,
+          -0.456261
+        ]
+      },
+      "bytes": 709052,
+      "sha256": "64f9545c56e1f7ce585eb102d6c29ca952e7924fc6fecb40127ba41017b2a8c9",
+      "colourFeedback": {
+        "producer": "portfolio_avif.py",
+        "controller": "measured-chroma-response-v1",
+        "previous": [
+          {
+            "colourCheck": {
+              "method": "bt709-rounded-srgb-lab-v1",
+              "browser": "Chromium 159.0.4402.78",
+              "sourceBlob": "cc818b6bab5b1b114c07d8bf10424f62819c1346",
+              "referenceSha256": "6fea91cd9dff04aab20958033180ec2e8070c0134fb626a4048294d5c30680e5",
+              "outputSha256": "37e4de678e15e9b255f17b295c5f75fc23804848dcc10b012fa736b4bb725da4",
+              "width": 3840,
+              "height": 2160,
+              "appliedCbCr": [
+                0,
+                0
+              ],
+              "reference": {
+                "pixels": 8294400,
+                "a": -5.399574,
+                "b": -9.322749
+              },
+              "decoded": {
+                "pixels": 8294400,
+                "a": -5.804473,
+                "b": -9.026915
+              },
+              "neutral": {
+                "pixels": 2542030,
+                "a": -0.110981,
+                "b": 0.090867,
+                "residualCbCr": [
+                  -0.411891,
+                  -0.440066
+                ]
+              },
+              "shadow": {
+                "pixels": 4746776,
+                "a": -0.328474,
+                "b": 0.254854,
+                "residualCbCr": [
+                  -0.830953,
+                  -1.051813
+                ]
+              },
+              "residualCbCr": [
+                -0.98939,
+                -1.449618
+              ]
+            },
+            "baseQuality": 89,
+            "bytes": 709834
+          }
+        ]
+      }
+    },
+    "1440p/digital-shamans-artur-perzyna-battlezone-cg3d-4.webp": {
+      "artworkId": "da9345ad-4c77-8da4-b08f-7ac355ab87a8",
+      "sourceRevision": "7c32e0678fd23eb9a77079e13a7586bf6b69e9f4",
+      "sourceBlob": "cc818b6bab5b1b114c07d8bf10424f62819c1346",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 321498,
+      "sha256": "fb2a920a532cd4b20ea167c5462f820ce02e24152e001dbe928a58fca0162ae8",
+      "recipe": {
+        "quality": 92,
+        "method": 6,
+        "resize": "Lanczos",
+        "icc": "sRGB",
+        "encoder": "Pillow WebP",
+        "sourceGrade": "Approved Battlezone VR SDR PNG in sRGB"
+      }
+    },
+    "1440p/digital-shamans-artur-perzyna-battlezone-cg3d-5.avif": {
+      "sourceBlob": "db5ba76f722168c9a380021ece10f38fc9cfbb34",
+      "sourceRevision": "7c32e0678fd23eb9a77079e13a7586bf6b69e9f4",
+      "artworkId": "50ac9bad-11f2-85ce-a74a-617b2282624b",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "recipe": {
+        "encoderVersion": "1.4.2",
+        "speed": 0,
+        "baseDepth": 10,
+        "baseChroma": "444",
+        "baseRange": "Full",
+        "baseCicp": [
+          1,
+          13,
+          1
+        ],
+        "gainMapDepth": 10,
+        "gainMapChroma": "444",
+        "gainMapDownscaling": 2,
+        "gainMapStandard": "ISO 21496-1",
+        "baseQuality": 89,
+        "gainMapQuality": 60,
+        "resize": "Lanczos",
+        "sourceGrade": "Approved Battlezone VR SDR PNG in sRGB",
+        "hdrSource": "ds-derived-pq-v1",
+        "derivedHdrHighlightNits": 1000,
+        "referenceWhiteNits": 203,
+        "hdrSha256": "087354d3d9048774c0eb2620ff12c9fa09083518d4be02f8081763dc65f31ca3",
+        "hdrCicp": "1/16/1"
+      },
+      "colourCheck": {
+        "method": "bt709-rounded-srgb-lab-v1",
+        "browser": "Chromium 159.0.4402.78",
+        "sourceBlob": "db5ba76f722168c9a380021ece10f38fc9cfbb34",
+        "referenceSha256": "a985c8b8eb4471128cc7d1a63ff9a79195ac69ed2e3568758724e397e62e6fe4",
+        "outputSha256": "58285810427607c4093aa2a4e854589cfa16c9235d9470feae5be9be19178a2d",
+        "width": 2560,
+        "height": 1440,
+        "appliedCbCr": [
+          0.994503,
+          1.071291
+        ],
+        "reference": {
+          "pixels": 3686400,
+          "a": -5.518234,
+          "b": -8.651244
+        },
+        "decoded": {
+          "pixels": 3686400,
+          "a": -5.632177,
+          "b": -8.563427
+        },
+        "neutral": {
+          "pixels": 1339867,
+          "a": -0.042896,
+          "b": 0.028081,
+          "residualCbCr": [
+            -0.169803,
+            -0.166314
+          ]
+        },
+        "shadow": {
+          "pixels": 2128984,
+          "a": -0.095068,
+          "b": 0.073646,
+          "residualCbCr": [
+            -0.276528,
+            -0.268943
+          ]
+        },
+        "residualCbCr": [
+          -0.317784,
+          -0.361983
+        ]
+      },
+      "bytes": 382106,
+      "sha256": "58285810427607c4093aa2a4e854589cfa16c9235d9470feae5be9be19178a2d",
+      "colourFeedback": {
+        "producer": "portfolio_avif.py",
+        "controller": "measured-chroma-response-v1",
+        "previous": [
+          {
+            "colourCheck": {
+              "method": "bt709-rounded-srgb-lab-v1",
+              "browser": "Chromium 159.0.4402.78",
+              "sourceBlob": "db5ba76f722168c9a380021ece10f38fc9cfbb34",
+              "referenceSha256": "a985c8b8eb4471128cc7d1a63ff9a79195ac69ed2e3568758724e397e62e6fe4",
+              "outputSha256": "a3b6c5615ad37d674418f94e5824bdd1da6bc3f0cd5400dce55e3f548b09489d",
+              "width": 2560,
+              "height": 1440,
+              "appliedCbCr": [
+                0,
+                0
+              ],
+              "reference": {
+                "pixels": 3686400,
+                "a": -5.518234,
+                "b": -8.651244
+              },
+              "decoded": {
+                "pixels": 3686400,
+                "a": -5.89577,
+                "b": -8.341806
+              },
+              "neutral": {
+                "pixels": 1339867,
+                "a": -0.146285,
+                "b": 0.115057,
+                "residualCbCr": [
+                  -0.559465,
+                  -0.580188
+                ]
+              },
+              "shadow": {
+                "pixels": 2128984,
+                "a": -0.304265,
+                "b": 0.248428,
+                "residualCbCr": [
+                  -0.891945,
+                  -0.936654
+                ]
+              },
+              "residualCbCr": [
+                -1.097062,
+                -1.205928
+              ]
+            },
+            "baseQuality": 89,
+            "bytes": 381473
+          }
+        ]
+      }
+    },
+    "4k/50ac9bad-11f2-85ce-a74a-617b2282624b.avif": {
+      "sourceBlob": "db5ba76f722168c9a380021ece10f38fc9cfbb34",
+      "sourceRevision": "7c32e0678fd23eb9a77079e13a7586bf6b69e9f4",
+      "artworkId": "50ac9bad-11f2-85ce-a74a-617b2282624b",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 3840,
+      "height": 2160,
+      "recipe": {
+        "encoderVersion": "1.4.2",
+        "speed": 0,
+        "baseDepth": 10,
+        "baseChroma": "444",
+        "baseRange": "Full",
+        "baseCicp": [
+          1,
+          13,
+          1
+        ],
+        "gainMapDepth": 10,
+        "gainMapChroma": "444",
+        "gainMapDownscaling": 2,
+        "gainMapStandard": "ISO 21496-1",
+        "baseQuality": 89,
+        "gainMapQuality": 60,
+        "resize": "native",
+        "sourceGrade": "Approved Battlezone VR SDR PNG in sRGB",
+        "hdrSource": "ds-derived-pq-v1",
+        "derivedHdrHighlightNits": 1000,
+        "referenceWhiteNits": 203,
+        "hdrSha256": "1c5d0a3038d6628982e696050840e194cd3c17ec72a26549e8fea9696f74500c",
+        "hdrCicp": "1/16/1"
+      },
+      "colourCheck": {
+        "method": "bt709-rounded-srgb-lab-v1",
+        "browser": "Chromium 159.0.4402.78",
+        "sourceBlob": "db5ba76f722168c9a380021ece10f38fc9cfbb34",
+        "referenceSha256": "73d377e8c1d615adc0d554a06bbc2d99c1e25c56758b639a8f8a1999562711a0",
+        "outputSha256": "0e541b837cde41057daa25c6ed9213a9efea05b6a6a79205e399a3b7a8a66bc9",
+        "width": 3840,
+        "height": 2160,
+        "appliedCbCr": [
+          0.906322,
+          1.202273
+        ],
+        "reference": {
+          "pixels": 8294400,
+          "a": -5.512614,
+          "b": -8.623534
+        },
+        "decoded": {
+          "pixels": 8294400,
+          "a": -5.628364,
+          "b": -8.546503
+        },
+        "neutral": {
+          "pixels": 3011967,
+          "a": -0.04163,
+          "b": 0.049221,
+          "residualCbCr": [
+            -0.242881,
+            -0.126464
+          ]
+        },
+        "shadow": {
+          "pixels": 4785828,
+          "a": -0.083924,
+          "b": 0.077533,
+          "residualCbCr": [
+            -0.294733,
+            -0.270252
+          ]
+        },
+        "residualCbCr": [
+          -0.275805,
+          -0.484973
+        ]
+      },
+      "bytes": 626206,
+      "sha256": "0e541b837cde41057daa25c6ed9213a9efea05b6a6a79205e399a3b7a8a66bc9",
+      "colourFeedback": {
+        "producer": "portfolio_avif.py",
+        "controller": "measured-chroma-response-v1",
+        "previous": [
+          {
+            "colourCheck": {
+              "method": "bt709-rounded-srgb-lab-v1",
+              "browser": "Chromium 159.0.4402.78",
+              "sourceBlob": "db5ba76f722168c9a380021ece10f38fc9cfbb34",
+              "referenceSha256": "73d377e8c1d615adc0d554a06bbc2d99c1e25c56758b639a8f8a1999562711a0",
+              "outputSha256": "1b83b111dd97dbdcd270edad1e395b54e8ca552d07a2a8faf8922039395e776d",
+              "width": 3840,
+              "height": 2160,
+              "appliedCbCr": [
+                0,
+                0
+              ],
+              "reference": {
+                "pixels": 8294400,
+                "a": -5.512614,
+                "b": -8.623534
+              },
+              "decoded": {
+                "pixels": 8294400,
+                "a": -5.894504,
+                "b": -8.34368
+              },
+              "neutral": {
+                "pixels": 3011967,
+                "a": -0.143635,
+                "b": 0.124672,
+                "residualCbCr": [
+                  -0.575295,
+                  -0.561408
+                ]
+              },
+              "shadow": {
+                "pixels": 4785828,
+                "a": -0.292527,
+                "b": 0.235008,
+                "residualCbCr": [
+                  -0.837645,
+                  -0.991748
+                ]
+              },
+              "residualCbCr": [
+                -0.975,
+                -1.412799
+              ]
+            },
+            "baseQuality": 89,
+            "bytes": 625562
+          }
+        ]
+      }
+    },
+    "1440p/digital-shamans-artur-perzyna-battlezone-cg3d-5.webp": {
+      "artworkId": "50ac9bad-11f2-85ce-a74a-617b2282624b",
+      "sourceRevision": "7c32e0678fd23eb9a77079e13a7586bf6b69e9f4",
+      "sourceBlob": "db5ba76f722168c9a380021ece10f38fc9cfbb34",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 280956,
+      "sha256": "ac6f1f559cedeebc5130a42fd5ae3a46c08d30be7d73fd1446ab9eef25c8cf9a",
+      "recipe": {
+        "quality": 92,
+        "method": 6,
+        "resize": "Lanczos",
+        "icc": "sRGB",
+        "encoder": "Pillow WebP",
+        "sourceGrade": "Approved Battlezone VR SDR PNG in sRGB"
+      }
+    },
+    "1440p/digital-shamans-artur-perzyna-battlezone-cg3d-6.avif": {
+      "sourceBlob": "9abe7ea532154532abe5f70893ca39109472ecfd",
+      "sourceRevision": "7c32e0678fd23eb9a77079e13a7586bf6b69e9f4",
+      "artworkId": "157f6f58-6464-8211-a122-657e46b88470",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "recipe": {
+        "encoderVersion": "1.4.2",
+        "speed": 0,
+        "baseDepth": 10,
+        "baseChroma": "444",
+        "baseRange": "Full",
+        "baseCicp": [
+          1,
+          13,
+          1
+        ],
+        "gainMapDepth": 10,
+        "gainMapChroma": "444",
+        "gainMapDownscaling": 2,
+        "gainMapStandard": "ISO 21496-1",
+        "baseQuality": 89,
+        "gainMapQuality": 60,
+        "resize": "Lanczos",
+        "sourceGrade": "Approved Battlezone VR SDR PNG in sRGB",
+        "hdrSource": "ds-derived-pq-v1",
+        "derivedHdrHighlightNits": 1000,
+        "referenceWhiteNits": 203,
+        "hdrSha256": "61be05d7848a0f4a1791987efa6f93b00b259e2d57b100fae3ea9f559e408f2e",
+        "hdrCicp": "1/16/1"
+      },
+      "colourCheck": {
+        "method": "bt709-rounded-srgb-lab-v1",
+        "browser": "Chromium 159.0.4402.78",
+        "sourceBlob": "9abe7ea532154532abe5f70893ca39109472ecfd",
+        "referenceSha256": "b037fd6698722ffb29abc58903823832bd1b6437d94b20d427473e9731fe32b9",
+        "outputSha256": "352945de75cd854d799949c13c3ce4a3433b5835d25874e77f55ae46d1a0eb71",
+        "width": 2560,
+        "height": 1440,
+        "appliedCbCr": [
+          0.922219,
+          0.955982
+        ],
+        "reference": {
+          "pixels": 3686400,
+          "a": -2.512581,
+          "b": -4.428655
+        },
+        "decoded": {
+          "pixels": 3686400,
+          "a": -2.644057,
+          "b": -4.33239
+        },
+        "neutral": {
+          "pixels": 1403347,
+          "a": -0.052336,
+          "b": 0.025751,
+          "residualCbCr": [
+            -0.133569,
+            -0.20898
+          ]
+        },
+        "shadow": {
+          "pixels": 1734526,
+          "a": -0.090459,
+          "b": 0.070936,
+          "residualCbCr": [
+            -0.270149,
+            -0.266081
+          ]
+        },
+        "residualCbCr": [
+          -0.358167,
+          -0.423001
+        ]
+      },
+      "bytes": 426180,
+      "sha256": "352945de75cd854d799949c13c3ce4a3433b5835d25874e77f55ae46d1a0eb71",
+      "colourFeedback": {
+        "producer": "portfolio_avif.py",
+        "controller": "measured-chroma-response-v1",
+        "previous": [
+          {
+            "colourCheck": {
+              "method": "bt709-rounded-srgb-lab-v1",
+              "browser": "Chromium 159.0.4402.78",
+              "sourceBlob": "9abe7ea532154532abe5f70893ca39109472ecfd",
+              "referenceSha256": "b037fd6698722ffb29abc58903823832bd1b6437d94b20d427473e9731fe32b9",
+              "outputSha256": "61556e7cd93177e92d19eb694e9a01f33e1fb4f0a65273e155e11efbe79aaee9",
+              "width": 2560,
+              "height": 1440,
+              "appliedCbCr": [
+                0,
+                0
+              ],
+              "reference": {
+                "pixels": 3686400,
+                "a": -2.512581,
+                "b": -4.428655
+              },
+              "decoded": {
+                "pixels": 3686400,
+                "a": -2.885239,
+                "b": -4.130176
+              },
+              "neutral": {
+                "pixels": 1403347,
+                "a": -0.166391,
+                "b": 0.12103,
+                "residualCbCr": [
+                  -0.515041,
+                  -0.601538
+                ]
+              },
+              "shadow": {
+                "pixels": 1734526,
+                "a": -0.247872,
+                "b": 0.201335,
+                "residualCbCr": [
+                  -0.748241,
+                  -0.760751
+                ]
+              },
+              "residualCbCr": [
+                -1.096198,
+                -1.151213
+              ]
+            },
+            "baseQuality": 89,
+            "bytes": 426446
+          }
+        ]
+      }
+    },
+    "4k/157f6f58-6464-8211-a122-657e46b88470.avif": {
+      "sourceBlob": "9abe7ea532154532abe5f70893ca39109472ecfd",
+      "sourceRevision": "7c32e0678fd23eb9a77079e13a7586bf6b69e9f4",
+      "artworkId": "157f6f58-6464-8211-a122-657e46b88470",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 3840,
+      "height": 2160,
+      "recipe": {
+        "encoderVersion": "1.4.2",
+        "speed": 0,
+        "baseDepth": 10,
+        "baseChroma": "444",
+        "baseRange": "Full",
+        "baseCicp": [
+          1,
+          13,
+          1
+        ],
+        "gainMapDepth": 10,
+        "gainMapChroma": "444",
+        "gainMapDownscaling": 2,
+        "gainMapStandard": "ISO 21496-1",
+        "baseQuality": 89,
+        "gainMapQuality": 60,
+        "resize": "native",
+        "sourceGrade": "Approved Battlezone VR SDR PNG in sRGB",
+        "hdrSource": "ds-derived-pq-v1",
+        "derivedHdrHighlightNits": 1000,
+        "referenceWhiteNits": 203,
+        "hdrSha256": "d20309c0def57e8db025e2f5b3fe15182813d98234468e5a20bbaa77db7503d7",
+        "hdrCicp": "1/16/1"
+      },
+      "colourCheck": {
+        "method": "bt709-rounded-srgb-lab-v1",
+        "browser": "Chromium 159.0.4402.78",
+        "sourceBlob": "9abe7ea532154532abe5f70893ca39109472ecfd",
+        "referenceSha256": "7d472d5a9573201fef6dc310cdfaa540f8634feb5113cec60c399dd2486f6667",
+        "outputSha256": "bbd1c9f417e6b78915c5adbed126873a3009fd5d0e52b59300ec19608ba87544",
+        "width": 3840,
+        "height": 2160,
+        "appliedCbCr": [
+          0.900175,
+          1.031407
+        ],
+        "reference": {
+          "pixels": 8294400,
+          "a": -2.509632,
+          "b": -4.414552
+        },
+        "decoded": {
+          "pixels": 8294400,
+          "a": -2.638754,
+          "b": -4.32524
+        },
+        "neutral": {
+          "pixels": 3167878,
+          "a": -0.049763,
+          "b": 0.03492,
+          "residualCbCr": [
+            -0.156183,
+            -0.191328
+          ]
+        },
+        "shadow": {
+          "pixels": 3898631,
+          "a": -0.084498,
+          "b": 0.069884,
+          "residualCbCr": [
+            -0.262458,
+            -0.275816
+          ]
+        },
+        "residualCbCr": [
+          -0.331856,
+          -0.479463
+        ]
+      },
+      "bytes": 691431,
+      "sha256": "bbd1c9f417e6b78915c5adbed126873a3009fd5d0e52b59300ec19608ba87544",
+      "colourFeedback": {
+        "producer": "portfolio_avif.py",
+        "controller": "measured-chroma-response-v1",
+        "previous": [
+          {
+            "colourCheck": {
+              "method": "bt709-rounded-srgb-lab-v1",
+              "browser": "Chromium 159.0.4402.78",
+              "sourceBlob": "9abe7ea532154532abe5f70893ca39109472ecfd",
+              "referenceSha256": "7d472d5a9573201fef6dc310cdfaa540f8634feb5113cec60c399dd2486f6667",
+              "outputSha256": "10292479b2a708556a663f476f1ae6b0a370ffd3ef2abff1f079ffc5f48d97b4",
+              "width": 3840,
+              "height": 2160,
+              "appliedCbCr": [
+                0,
+                0
+              ],
+              "reference": {
+                "pixels": 8294400,
+                "a": -2.509632,
+                "b": -4.414552
+              },
+              "decoded": {
+                "pixels": 8294400,
+                "a": -2.892897,
+                "b": -4.125979
+              },
+              "neutral": {
+                "pixels": 3167878,
+                "a": -0.167618,
+                "b": 0.1331,
+                "residualCbCr": [
+                  -0.546276,
+                  -0.591816
+                ]
+              },
+              "shadow": {
+                "pixels": 3898631,
+                "a": -0.245493,
+                "b": 0.20176,
+                "residualCbCr": [
+                  -0.743504,
+                  -0.783421
+                ]
+              },
+              "residualCbCr": [
+                -1.056845,
+                -1.279393
+              ]
+            },
+            "baseQuality": 89,
+            "bytes": 692015
+          }
+        ]
+      }
+    },
+    "1440p/digital-shamans-artur-perzyna-battlezone-cg3d-6.webp": {
+      "artworkId": "157f6f58-6464-8211-a122-657e46b88470",
+      "sourceRevision": "7c32e0678fd23eb9a77079e13a7586bf6b69e9f4",
+      "sourceBlob": "9abe7ea532154532abe5f70893ca39109472ecfd",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 305796,
+      "sha256": "5ecb1a3ae96b882976183da76c67418fb39c969042bff6a8199716969504bbe8",
+      "recipe": {
+        "quality": 92,
+        "method": 6,
+        "resize": "Lanczos",
+        "icc": "sRGB",
+        "encoder": "Pillow WebP",
+        "sourceGrade": "Approved Battlezone VR SDR PNG in sRGB"
+      }
+    },
+    "1440p/digital-shamans-artur-perzyna-battlezone-cg3d-7.avif": {
+      "sourceBlob": "d8f6f6e5837fa370c8b4538a0fd6b79915ee46ea",
+      "sourceRevision": "7c32e0678fd23eb9a77079e13a7586bf6b69e9f4",
+      "artworkId": "b1162c9a-d897-8db3-a74f-1ac473b71822",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "recipe": {
+        "encoderVersion": "1.4.2",
+        "speed": 0,
+        "baseDepth": 10,
+        "baseChroma": "444",
+        "baseRange": "Full",
+        "baseCicp": [
+          1,
+          13,
+          1
+        ],
+        "gainMapDepth": 10,
+        "gainMapChroma": "444",
+        "gainMapDownscaling": 2,
+        "gainMapStandard": "ISO 21496-1",
+        "baseQuality": 87,
+        "gainMapQuality": 60,
+        "resize": "Lanczos",
+        "sourceGrade": "Approved Battlezone VR SDR PNG in sRGB",
+        "hdrSource": "ds-derived-pq-v1",
+        "derivedHdrHighlightNits": 1000,
+        "referenceWhiteNits": 203,
+        "hdrSha256": "26ee537bb9feca1b6f9c00a8e9ae7c85856deff0a68c83afcf841c2600d9ce5a",
+        "hdrCicp": "1/16/1"
+      },
+      "colourCheck": {
+        "method": "bt709-rounded-srgb-lab-v1",
+        "browser": "Chromium 159.0.4402.78",
+        "sourceBlob": "d8f6f6e5837fa370c8b4538a0fd6b79915ee46ea",
+        "referenceSha256": "eac04809ce51cec754a02ab20ebe65c711d82f3c4c8704ba4328d0b4fbe97875",
+        "outputSha256": "cd26b6619ce330a1b9832e315538da5d9042c19ae94cf200773a6ea878d89801",
+        "width": 2560,
+        "height": 1440,
+        "appliedCbCr": [
+          1.021529,
+          1.061981
+        ],
+        "reference": {
+          "pixels": 3686400,
+          "a": -1.561026,
+          "b": -2.312204
+        },
+        "decoded": {
+          "pixels": 3686400,
+          "a": -1.667325,
+          "b": -2.237757
+        },
+        "neutral": {
+          "pixels": 1556307,
+          "a": -0.042285,
+          "b": 0.007708,
+          "residualCbCr": [
+            -0.073405,
+            -0.205818
+          ]
+        },
+        "shadow": {
+          "pixels": 2447856,
+          "a": -0.094073,
+          "b": 0.070724,
+          "residualCbCr": [
+            -0.2621,
+            -0.269349
+          ]
+        },
+        "residualCbCr": [
+          -0.277134,
+          -0.334265
+        ]
+      },
+      "bytes": 438554,
+      "sha256": "cd26b6619ce330a1b9832e315538da5d9042c19ae94cf200773a6ea878d89801",
+      "colourFeedback": {
+        "producer": "portfolio_avif.py",
+        "controller": "measured-chroma-response-v1",
+        "previous": [
+          {
+            "colourCheck": {
+              "method": "bt709-rounded-srgb-lab-v1",
+              "browser": "Chromium 159.0.4402.78",
+              "sourceBlob": "d8f6f6e5837fa370c8b4538a0fd6b79915ee46ea",
+              "referenceSha256": "eac04809ce51cec754a02ab20ebe65c711d82f3c4c8704ba4328d0b4fbe97875",
+              "outputSha256": "126d20d758a480801d6900388b47c4a122b0c64f5ad4ad44fa66ee86a23e681a",
+              "width": 2560,
+              "height": 1440,
+              "appliedCbCr": [
+                0,
+                0
+              ],
+              "reference": {
+                "pixels": 3686400,
+                "a": -1.561026,
+                "b": -2.312204
+              },
+              "decoded": {
+                "pixels": 3686400,
+                "a": -1.939717,
+                "b": -2.008474
+              },
+              "neutral": {
+                "pixels": 1556307,
+                "a": -0.179696,
+                "b": 0.124627,
+                "residualCbCr": [
+                  -0.544573,
+                  -0.680496
+                ]
+              },
+              "shadow": {
+                "pixels": 2447856,
+                "a": -0.322231,
+                "b": 0.255478,
+                "residualCbCr": [
+                  -0.920611,
+                  -0.966536
+                ]
+              },
+              "residualCbCr": [
+                -1.108014,
+                -1.14781
+              ]
+            },
+            "baseQuality": 89,
+            "bytes": 484059
+          },
+          {
+            "colourCheck": {
+              "method": "bt709-rounded-srgb-lab-v1",
+              "browser": "Chromium 159.0.4402.78",
+              "sourceBlob": "d8f6f6e5837fa370c8b4538a0fd6b79915ee46ea",
+              "referenceSha256": "eac04809ce51cec754a02ab20ebe65c711d82f3c4c8704ba4328d0b4fbe97875",
+              "outputSha256": "126d20d758a480801d6900388b47c4a122b0c64f5ad4ad44fa66ee86a23e681a",
+              "width": 2560,
+              "height": 1440,
+              "appliedCbCr": [
+                0,
+                0
+              ],
+              "reference": {
+                "pixels": 3686400,
+                "a": -1.561026,
+                "b": -2.312204
+              },
+              "decoded": {
+                "pixels": 3686400,
+                "a": -1.939717,
+                "b": -2.008474
+              },
+              "neutral": {
+                "pixels": 1556307,
+                "a": -0.179696,
+                "b": 0.124627,
+                "residualCbCr": [
+                  -0.544573,
+                  -0.680496
+                ]
+              },
+              "shadow": {
+                "pixels": 2447856,
+                "a": -0.322231,
+                "b": 0.255478,
+                "residualCbCr": [
+                  -0.920611,
+                  -0.966536
+                ]
+              },
+              "residualCbCr": [
+                -1.108014,
+                -1.14781
+              ]
+            },
+            "baseQuality": 88,
+            "bytes": 484059
+          },
+          {
+            "colourCheck": {
+              "method": "bt709-rounded-srgb-lab-v1",
+              "browser": "Chromium 159.0.4402.78",
+              "sourceBlob": "d8f6f6e5837fa370c8b4538a0fd6b79915ee46ea",
+              "referenceSha256": "eac04809ce51cec754a02ab20ebe65c711d82f3c4c8704ba4328d0b4fbe97875",
+              "outputSha256": "274f672c0afe52bac36f17b14abf7da7edddbcc8f99cbc666fd26eb561cde37c",
+              "width": 2560,
+              "height": 1440,
+              "appliedCbCr": [
+                0,
+                0
+              ],
+              "reference": {
+                "pixels": 3686400,
+                "a": -1.561026,
+                "b": -2.312204
+              },
+              "decoded": {
+                "pixels": 3686400,
+                "a": -1.943228,
+                "b": -2.005781
+              },
+              "neutral": {
+                "pixels": 1556307,
+                "a": -0.179696,
+                "b": 0.12196,
+                "residualCbCr": [
+                  -0.53403,
+                  -0.686938
+                ]
+              },
+              "shadow": {
+                "pixels": 2447856,
+                "a": -0.324481,
+                "b": 0.2571,
+                "residualCbCr": [
+                  -0.925865,
+                  -0.969565
+                ]
+              },
+              "residualCbCr": [
+                -1.117193,
+                -1.154398
+              ]
+            },
+            "baseQuality": 87,
+            "bytes": 438414
+          }
+        ]
+      },
+      "tuning": {
+        "attempts": {
+          "89": 484059,
+          "88": 484059,
+          "87": 438554
+        }
+      }
+    },
+    "4k/b1162c9a-d897-8db3-a74f-1ac473b71822.avif": {
+      "sourceBlob": "d8f6f6e5837fa370c8b4538a0fd6b79915ee46ea",
+      "sourceRevision": "7c32e0678fd23eb9a77079e13a7586bf6b69e9f4",
+      "artworkId": "b1162c9a-d897-8db3-a74f-1ac473b71822",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 3840,
+      "height": 2160,
+      "recipe": {
+        "encoderVersion": "1.4.2",
+        "speed": 0,
+        "baseDepth": 10,
+        "baseChroma": "444",
+        "baseRange": "Full",
+        "baseCicp": [
+          1,
+          13,
+          1
+        ],
+        "gainMapDepth": 10,
+        "gainMapChroma": "444",
+        "gainMapDownscaling": 2,
+        "gainMapStandard": "ISO 21496-1",
+        "baseQuality": 89,
+        "gainMapQuality": 60,
+        "resize": "native",
+        "sourceGrade": "Approved Battlezone VR SDR PNG in sRGB",
+        "hdrSource": "ds-derived-pq-v1",
+        "derivedHdrHighlightNits": 1000,
+        "referenceWhiteNits": 203,
+        "hdrSha256": "395b2194c3944abec3cef7cdd85c4b2063a99b351bef72cfb0fae39a2e82b4d3",
+        "hdrCicp": "1/16/1"
+      },
+      "colourCheck": {
+        "method": "bt709-rounded-srgb-lab-v1",
+        "browser": "Chromium 159.0.4402.78",
+        "sourceBlob": "d8f6f6e5837fa370c8b4538a0fd6b79915ee46ea",
+        "referenceSha256": "11b8018a8d7dc1a0c891e9421b656ac8b7d966dcd4fe6c478bea0b37e505e236",
+        "outputSha256": "77d024040a4a3b1226183b803ca184797c234bb24523628fd9dc4846ce7efc65",
+        "width": 3840,
+        "height": 2160,
+        "appliedCbCr": [
+          1.000892,
+          1.120146
+        ],
+        "reference": {
+          "pixels": 8294400,
+          "a": -1.5603,
+          "b": -2.308737
+        },
+        "decoded": {
+          "pixels": 8294400,
+          "a": -1.664727,
+          "b": -2.226353
+        },
+        "neutral": {
+          "pixels": 3508032,
+          "a": -0.046184,
+          "b": 0.029344,
+          "residualCbCr": [
+            -0.140214,
+            -0.189091
+          ]
+        },
+        "shadow": {
+          "pixels": 5503909,
+          "a": -0.088495,
+          "b": 0.07309,
+          "residualCbCr": [
+            -0.26651,
+            -0.28333
+          ]
+        },
+        "residualCbCr": [
+          -0.307607,
+          -0.367445
+        ]
+      },
+      "bytes": 742401,
+      "sha256": "77d024040a4a3b1226183b803ca184797c234bb24523628fd9dc4846ce7efc65",
+      "colourFeedback": {
+        "producer": "portfolio_avif.py",
+        "controller": "measured-chroma-response-v1",
+        "previous": [
+          {
+            "colourCheck": {
+              "method": "bt709-rounded-srgb-lab-v1",
+              "browser": "Chromium 159.0.4402.78",
+              "sourceBlob": "d8f6f6e5837fa370c8b4538a0fd6b79915ee46ea",
+              "referenceSha256": "11b8018a8d7dc1a0c891e9421b656ac8b7d966dcd4fe6c478bea0b37e505e236",
+              "outputSha256": "b2b7c149d61f6b3ad1cd99ec07e35d23ddab1b4d38161383abddc42e98fc919a",
+              "width": 3840,
+              "height": 2160,
+              "appliedCbCr": [
+                0,
+                0
+              ],
+              "reference": {
+                "pixels": 8294400,
+                "a": -1.5603,
+                "b": -2.308737
+              },
+              "decoded": {
+                "pixels": 8294400,
+                "a": -1.944889,
+                "b": -2.007572
+              },
+              "neutral": {
+                "pixels": 3508032,
+                "a": -0.180592,
+                "b": 0.136086,
+                "residualCbCr": [
+                  -0.57172,
+                  -0.666142
+                ]
+              },
+              "shadow": {
+                "pixels": 5503909,
+                "a": -0.319703,
+                "b": 0.252406,
+                "residualCbCr": [
+                  -0.904064,
+                  -1.001641
+                ]
+              },
+              "residualCbCr": [
+                -1.097721,
+                -1.23865
+              ]
+            },
+            "baseQuality": 89,
+            "bytes": 742664
+          }
+        ]
+      }
+    },
+    "1440p/digital-shamans-artur-perzyna-battlezone-cg3d-7.webp": {
+      "artworkId": "b1162c9a-d897-8db3-a74f-1ac473b71822",
+      "sourceRevision": "7c32e0678fd23eb9a77079e13a7586bf6b69e9f4",
+      "sourceBlob": "d8f6f6e5837fa370c8b4538a0fd6b79915ee46ea",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 320172,
+      "sha256": "6780b114bb3905a34062c90a5bede9fdeb47a54da17d13d68e9bbde3846587ef",
+      "recipe": {
+        "quality": 92,
+        "method": 6,
+        "resize": "Lanczos",
+        "icc": "sRGB",
+        "encoder": "Pillow WebP",
+        "sourceGrade": "Approved Battlezone VR SDR PNG in sRGB"
+      }
+    },
+    "1440p/digital-shamans-artur-perzyna-battlezone-cg3d-8.avif": {
+      "sourceBlob": "d2343a2a8b9ffa205001c7c06154552722420408",
+      "sourceRevision": "7c32e0678fd23eb9a77079e13a7586bf6b69e9f4",
+      "artworkId": "d9a7e671-8b5a-8a7d-9153-34d6b76dfdfa",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "recipe": {
+        "encoderVersion": "1.4.2",
+        "speed": 0,
+        "baseDepth": 10,
+        "baseChroma": "444",
+        "baseRange": "Full",
+        "baseCicp": [
+          1,
+          13,
+          1
+        ],
+        "gainMapDepth": 10,
+        "gainMapChroma": "444",
+        "gainMapDownscaling": 2,
+        "gainMapStandard": "ISO 21496-1",
+        "baseQuality": 87,
+        "gainMapQuality": 60,
+        "resize": "Lanczos",
+        "sourceGrade": "Approved Battlezone VR SDR PNG in sRGB",
+        "hdrSource": "ds-derived-pq-v1",
+        "derivedHdrHighlightNits": 1000,
+        "referenceWhiteNits": 203,
+        "hdrSha256": "7724e3fa6a6ced11296f740871bc19bff5e89310892c2fe1a534e2979411fa87",
+        "hdrCicp": "1/16/1"
+      },
+      "colourCheck": {
+        "method": "bt709-rounded-srgb-lab-v1",
+        "browser": "Chromium 159.0.4402.78",
+        "sourceBlob": "d2343a2a8b9ffa205001c7c06154552722420408",
+        "referenceSha256": "b9c441b8c6a0d0586f98b2f6f6a030598ad3a6b924a371de37f5d070fa859eb4",
+        "outputSha256": "6f64c444f0d81a2fcb9d088da9f7a8ea9f8ce0ca5d631c2315db12c90f707079",
+        "width": 2560,
+        "height": 1440,
+        "appliedCbCr": [
+          0.820815,
+          0.944306
+        ],
+        "reference": {
+          "pixels": 3686400,
+          "a": -2.329718,
+          "b": -4.051839
+        },
+        "decoded": {
+          "pixels": 3686400,
+          "a": -2.479265,
+          "b": -3.923463
+        },
+        "neutral": {
+          "pixels": 1559632,
+          "a": -0.070092,
+          "b": 0.037939,
+          "residualCbCr": [
+            -0.169223,
+            -0.248146
+          ]
+        },
+        "shadow": {
+          "pixels": 2015221,
+          "a": -0.110793,
+          "b": 0.095257,
+          "residualCbCr": [
+            -0.351668,
+            -0.283535
+          ]
+        },
+        "residualCbCr": [
+          -0.473841,
+          -0.411131
+        ]
+      },
+      "bytes": 409765,
+      "sha256": "6f64c444f0d81a2fcb9d088da9f7a8ea9f8ce0ca5d631c2315db12c90f707079",
+      "colourFeedback": {
+        "producer": "portfolio_avif.py",
+        "controller": "measured-chroma-response-v1",
+        "previous": [
+          {
+            "colourCheck": {
+              "method": "bt709-rounded-srgb-lab-v1",
+              "browser": "Chromium 159.0.4402.78",
+              "sourceBlob": "d2343a2a8b9ffa205001c7c06154552722420408",
+              "referenceSha256": "b9c441b8c6a0d0586f98b2f6f6a030598ad3a6b924a371de37f5d070fa859eb4",
+              "outputSha256": "f6159daa29b2c9d19fe897525c5db47d9482610621917e385910e5b4828f4f36",
+              "width": 2560,
+              "height": 1440,
+              "appliedCbCr": [
+                0,
+                0
+              ],
+              "reference": {
+                "pixels": 3686400,
+                "a": -2.329718,
+                "b": -4.051839
+              },
+              "decoded": {
+                "pixels": 3686400,
+                "a": -2.71083,
+                "b": -3.748394
+              },
+              "neutral": {
+                "pixels": 1559632,
+                "a": -0.201742,
+                "b": 0.137861,
+                "residualCbCr": [
+                  -0.544471,
+                  -0.72612
+                ]
+              },
+              "shadow": {
+                "pixels": 2015221,
+                "a": -0.284548,
+                "b": 0.226813,
+                "residualCbCr": [
+                  -0.816257,
+                  -0.869272
+                ]
+              },
+              "residualCbCr": [
+                -1.104835,
+                -1.164893
+              ]
+            },
+            "baseQuality": 89,
+            "bytes": 456610
+          },
+          {
+            "colourCheck": {
+              "method": "bt709-rounded-srgb-lab-v1",
+              "browser": "Chromium 159.0.4402.78",
+              "sourceBlob": "d2343a2a8b9ffa205001c7c06154552722420408",
+              "referenceSha256": "b9c441b8c6a0d0586f98b2f6f6a030598ad3a6b924a371de37f5d070fa859eb4",
+              "outputSha256": "f6159daa29b2c9d19fe897525c5db47d9482610621917e385910e5b4828f4f36",
+              "width": 2560,
+              "height": 1440,
+              "appliedCbCr": [
+                0,
+                0
+              ],
+              "reference": {
+                "pixels": 3686400,
+                "a": -2.329718,
+                "b": -4.051839
+              },
+              "decoded": {
+                "pixels": 3686400,
+                "a": -2.71083,
+                "b": -3.748394
+              },
+              "neutral": {
+                "pixels": 1559632,
+                "a": -0.201742,
+                "b": 0.137861,
+                "residualCbCr": [
+                  -0.544471,
+                  -0.72612
+                ]
+              },
+              "shadow": {
+                "pixels": 2015221,
+                "a": -0.284548,
+                "b": 0.226813,
+                "residualCbCr": [
+                  -0.816257,
+                  -0.869272
+                ]
+              },
+              "residualCbCr": [
+                -1.104835,
+                -1.164893
+              ]
+            },
+            "baseQuality": 88,
+            "bytes": 456610
+          },
+          {
+            "colourCheck": {
+              "method": "bt709-rounded-srgb-lab-v1",
+              "browser": "Chromium 159.0.4402.78",
+              "sourceBlob": "d2343a2a8b9ffa205001c7c06154552722420408",
+              "referenceSha256": "b9c441b8c6a0d0586f98b2f6f6a030598ad3a6b924a371de37f5d070fa859eb4",
+              "outputSha256": "9727321d18e8c222bf458dc52f3f28bc7ce3c88c3cbc451665b810451d3e3d70",
+              "width": 2560,
+              "height": 1440,
+              "appliedCbCr": [
+                0,
+                0
+              ],
+              "reference": {
+                "pixels": 3686400,
+                "a": -2.329718,
+                "b": -4.051839
+              },
+              "decoded": {
+                "pixels": 3686400,
+                "a": -2.711984,
+                "b": -3.747926
+              },
+              "neutral": {
+                "pixels": 1559632,
+                "a": -0.200825,
+                "b": 0.134806,
+                "residualCbCr": [
+                  -0.534334,
+                  -0.725404
+                ]
+              },
+              "shadow": {
+                "pixels": 2015221,
+                "a": -0.284922,
+                "b": 0.226619,
+                "residualCbCr": [
+                  -0.817141,
+                  -0.864671
+                ]
+              },
+              "residualCbCr": [
+                -1.107295,
+                -1.163207
+              ]
+            },
+            "baseQuality": 87,
+            "bytes": 409191
+          }
+        ]
+      },
+      "tuning": {
+        "attempts": {
+          "89": 456610,
+          "88": 456610,
+          "87": 409765
+        }
+      }
+    },
+    "4k/d9a7e671-8b5a-8a7d-9153-34d6b76dfdfa.avif": {
+      "sourceBlob": "d2343a2a8b9ffa205001c7c06154552722420408",
+      "sourceRevision": "7c32e0678fd23eb9a77079e13a7586bf6b69e9f4",
+      "artworkId": "d9a7e671-8b5a-8a7d-9153-34d6b76dfdfa",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 3840,
+      "height": 2160,
+      "recipe": {
+        "encoderVersion": "1.4.2",
+        "speed": 0,
+        "baseDepth": 10,
+        "baseChroma": "444",
+        "baseRange": "Full",
+        "baseCicp": [
+          1,
+          13,
+          1
+        ],
+        "gainMapDepth": 10,
+        "gainMapChroma": "444",
+        "gainMapDownscaling": 2,
+        "gainMapStandard": "ISO 21496-1",
+        "baseQuality": 89,
+        "gainMapQuality": 60,
+        "resize": "native",
+        "sourceGrade": "Approved Battlezone VR SDR PNG in sRGB",
+        "hdrSource": "ds-derived-pq-v1",
+        "derivedHdrHighlightNits": 1000,
+        "referenceWhiteNits": 203,
+        "hdrSha256": "a4f2352be2a06693e18906f7420d51bf6eed2530b4edff4e3112c1b8fcb3899a",
+        "hdrCicp": "1/16/1"
+      },
+      "colourCheck": {
+        "method": "bt709-rounded-srgb-lab-v1",
+        "browser": "Chromium 159.0.4402.78",
+        "sourceBlob": "d2343a2a8b9ffa205001c7c06154552722420408",
+        "referenceSha256": "e3ee5dadc891ebafa1efd81d54e325bfc9026fcf596487a608399ed53368dc86",
+        "outputSha256": "def4267c7da59890d691dc2334ecf34c522a10ec68ba50acb503078ca46910b2",
+        "width": 3840,
+        "height": 2160,
+        "appliedCbCr": [
+          0.812072,
+          0.988978
+        ],
+        "reference": {
+          "pixels": 8294400,
+          "a": -2.325978,
+          "b": -4.040104
+        },
+        "decoded": {
+          "pixels": 8294400,
+          "a": -2.468846,
+          "b": -3.925439
+        },
+        "neutral": {
+          "pixels": 3517255,
+          "a": -0.063973,
+          "b": 0.046954,
+          "residualCbCr": [
+            -0.191276,
+            -0.22489
+          ]
+        },
+        "shadow": {
+          "pixels": 4531640,
+          "a": -0.098459,
+          "b": 0.091324,
+          "residualCbCr": [
+            -0.33256,
+            -0.288874
+          ]
+        },
+        "residualCbCr": [
+          -0.424561,
+          -0.461956
+        ]
+      },
+      "bytes": 733400,
+      "sha256": "def4267c7da59890d691dc2334ecf34c522a10ec68ba50acb503078ca46910b2",
+      "colourFeedback": {
+        "producer": "portfolio_avif.py",
+        "controller": "measured-chroma-response-v1",
+        "previous": [
+          {
+            "colourCheck": {
+              "method": "bt709-rounded-srgb-lab-v1",
+              "browser": "Chromium 159.0.4402.78",
+              "sourceBlob": "d2343a2a8b9ffa205001c7c06154552722420408",
+              "referenceSha256": "e3ee5dadc891ebafa1efd81d54e325bfc9026fcf596487a608399ed53368dc86",
+              "outputSha256": "dd44ade89617095465507e393f1d35e54713eea5b76fc05d24fc2c6af7b7233c",
+              "width": 3840,
+              "height": 2160,
+              "appliedCbCr": [
+                0,
+                0
+              ],
+              "reference": {
+                "pixels": 8294400,
+                "a": -2.325978,
+                "b": -4.040104
+              },
+              "decoded": {
+                "pixels": 8294400,
+                "a": -2.708427,
+                "b": -3.750762
+              },
+              "neutral": {
+                "pixels": 3517255,
+                "a": -0.201792,
+                "b": 0.148243,
+                "residualCbCr": [
+                  -0.570749,
+                  -0.725919
+                ]
+              },
+              "shadow": {
+                "pixels": 4531640,
+                "a": -0.280312,
+                "b": 0.225535,
+                "residualCbCr": [
+                  -0.806356,
+                  -0.901921
+                ]
+              },
+              "residualCbCr": [
+                -1.053395,
+                -1.252037
+              ]
+            },
+            "baseQuality": 89,
+            "bytes": 733528
+          }
+        ]
+      }
+    },
+    "1440p/digital-shamans-artur-perzyna-battlezone-cg3d-8.webp": {
+      "artworkId": "d9a7e671-8b5a-8a7d-9153-34d6b76dfdfa",
+      "sourceRevision": "7c32e0678fd23eb9a77079e13a7586bf6b69e9f4",
+      "sourceBlob": "d2343a2a8b9ffa205001c7c06154552722420408",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 285500,
+      "sha256": "18e188d8396321d96c47abd362325bac089c9feaf69f7fdc1dd7fceac56f884a",
+      "recipe": {
+        "quality": 92,
+        "method": 6,
+        "resize": "Lanczos",
+        "icc": "sRGB",
+        "encoder": "Pillow WebP",
+        "sourceGrade": "Approved Battlezone VR SDR PNG in sRGB"
+      }
+    },
+    "1440p/digital-shamans-artur-perzyna-battlezone-presentation-a00b-impr2-denoised.avif": {
+      "sourceBlob": "479539d9f95b5dc7c01e5cd3c681958fe57c7bba",
+      "sourceRevision": "7c32e0678fd23eb9a77079e13a7586bf6b69e9f4",
+      "artworkId": "e55f8f1e-31af-8ca7-be65-1081672d07eb",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "recipe": {
+        "encoderVersion": "1.4.2",
+        "speed": 0,
+        "baseDepth": 10,
+        "baseChroma": "444",
+        "baseRange": "Full",
+        "baseCicp": [
+          1,
+          13,
+          1
+        ],
+        "gainMapDepth": 10,
+        "gainMapChroma": "444",
+        "gainMapDownscaling": 2,
+        "gainMapStandard": "ISO 21496-1",
+        "baseQuality": 89,
+        "gainMapQuality": 60,
+        "resize": "Lanczos",
+        "sourceGrade": "Approved Battlezone VR SDR PNG in sRGB",
+        "hdrSource": "ds-derived-pq-v1",
+        "derivedHdrHighlightNits": 1000,
+        "referenceWhiteNits": 203,
+        "hdrSha256": "30c98dafd56fd200ce3431ab33e8a753c710dcff92a01a6ee3e336179f7f6d3a",
+        "hdrCicp": "1/16/1"
+      },
+      "colourCheck": {
+        "method": "bt709-rounded-srgb-lab-v1",
+        "browser": "Chromium 159.0.4402.78",
+        "sourceBlob": "479539d9f95b5dc7c01e5cd3c681958fe57c7bba",
+        "referenceSha256": "955920bd2c46d42af772efee56e49aabb930e2b86a0af91f330a8b4dd9ea26e5",
+        "outputSha256": "13d248ea87de2a157ffda2b942bbefb655ced2db999c7131a382a209d81e2ec0",
+        "width": 2560,
+        "height": 1440,
+        "appliedCbCr": [
+          1.145643,
+          1.296273
+        ],
+        "reference": {
+          "pixels": 3686400,
+          "a": 0.037365,
+          "b": -16.052228
+        },
+        "decoded": {
+          "pixels": 3686400,
+          "a": -0.061666,
+          "b": -15.964885
+        },
+        "neutral": {
+          "pixels": 255390,
+          "a": -0.023902,
+          "b": -0.015157,
+          "residualCbCr": [
+            -0.054104,
+            -0.188637
+          ]
+        },
+        "shadow": {
+          "pixels": 2640844,
+          "a": -0.09901,
+          "b": 0.087688,
+          "residualCbCr": [
+            -0.306488,
+            -0.18294
+          ]
+        },
+        "residualCbCr": [
+          -0.309093,
+          -0.211615
+        ]
+      },
+      "bytes": 351100,
+      "sha256": "13d248ea87de2a157ffda2b942bbefb655ced2db999c7131a382a209d81e2ec0",
+      "colourFeedback": {
+        "producer": "portfolio_avif.py",
+        "controller": "measured-chroma-response-v1",
+        "previous": [
+          {
+            "colourCheck": {
+              "method": "bt709-rounded-srgb-lab-v1",
+              "browser": "Chromium 159.0.4402.78",
+              "sourceBlob": "479539d9f95b5dc7c01e5cd3c681958fe57c7bba",
+              "referenceSha256": "955920bd2c46d42af772efee56e49aabb930e2b86a0af91f330a8b4dd9ea26e5",
+              "outputSha256": "a163ea4b8adb77a045a463be8ba20b2c3e443eea0ab12373f1c9c4a699a5cd71",
+              "width": 2560,
+              "height": 1440,
+              "appliedCbCr": [
+                0,
+                0
+              ],
+              "reference": {
+                "pixels": 3686400,
+                "a": 0.037365,
+                "b": -16.052228
+              },
+              "decoded": {
+                "pixels": 3686400,
+                "a": -0.492121,
+                "b": -15.637137
+              },
+              "neutral": {
+                "pixels": 255390,
+                "a": -0.249887,
+                "b": 0.179178,
+                "residualCbCr": [
+                  -0.913921,
+                  -1.07714
+                ]
+              },
+              "shadow": {
+                "pixels": 2640844,
+                "a": -0.540951,
+                "b": 0.420826,
+                "residualCbCr": [
+                  -1.346676,
+                  -1.49226
+                ]
+              },
+              "residualCbCr": [
+                -1.377364,
+                -1.515407
+              ]
+            },
+            "baseQuality": 89,
+            "bytes": 350865
+          }
+        ]
+      }
+    },
+    "4k/e55f8f1e-31af-8ca7-be65-1081672d07eb.avif": {
+      "sourceBlob": "479539d9f95b5dc7c01e5cd3c681958fe57c7bba",
+      "sourceRevision": "7c32e0678fd23eb9a77079e13a7586bf6b69e9f4",
+      "artworkId": "e55f8f1e-31af-8ca7-be65-1081672d07eb",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 3840,
+      "height": 2160,
+      "recipe": {
+        "encoderVersion": "1.4.2",
+        "speed": 0,
+        "baseDepth": 10,
+        "baseChroma": "444",
+        "baseRange": "Full",
+        "baseCicp": [
+          1,
+          13,
+          1
+        ],
+        "gainMapDepth": 10,
+        "gainMapChroma": "444",
+        "gainMapDownscaling": 2,
+        "gainMapStandard": "ISO 21496-1",
+        "baseQuality": 89,
+        "gainMapQuality": 60,
+        "resize": "native",
+        "sourceGrade": "Approved Battlezone VR SDR PNG in sRGB",
+        "hdrSource": "ds-derived-pq-v1",
+        "derivedHdrHighlightNits": 1000,
+        "referenceWhiteNits": 203,
+        "hdrSha256": "5693c5440eec5b34e7beaed341f55a8960e6515a048916949b31cc79c82a879b",
+        "hdrCicp": "1/16/1"
+      },
+      "colourCheck": {
+        "method": "bt709-rounded-srgb-lab-v1",
+        "browser": "Chromium 159.0.4402.78",
+        "sourceBlob": "479539d9f95b5dc7c01e5cd3c681958fe57c7bba",
+        "referenceSha256": "c781f6392c4e48e1c65936a3d9cb9b75930e113bac75c58dbdfdd15083907386",
+        "outputSha256": "bf3d36fbf4e1cf22dec35493c681a11aa839ee73b76d6774bf5638e0d8c61209",
+        "width": 3840,
+        "height": 2160,
+        "appliedCbCr": [
+          1.060752,
+          1.374414
+        ],
+        "reference": {
+          "pixels": 8294400,
+          "a": 0.02633,
+          "b": -16.006071
+        },
+        "decoded": {
+          "pixels": 8294400,
+          "a": -0.055166,
+          "b": -15.948246
+        },
+        "neutral": {
+          "pixels": 569644,
+          "a": -0.037056,
+          "b": 0.03819,
+          "residualCbCr": [
+            -0.177501,
+            -0.132799
+          ]
+        },
+        "shadow": {
+          "pixels": 5936784,
+          "a": -0.081098,
+          "b": 0.071456,
+          "residualCbCr": [
+            -0.222834,
+            -0.231483
+          ]
+        },
+        "residualCbCr": [
+          -0.174917,
+          -0.31338
+        ]
+      },
+      "bytes": 587275,
+      "sha256": "bf3d36fbf4e1cf22dec35493c681a11aa839ee73b76d6774bf5638e0d8c61209",
+      "colourFeedback": {
+        "producer": "portfolio_avif.py",
+        "controller": "measured-chroma-response-v1",
+        "previous": [
+          {
+            "colourCheck": {
+              "method": "bt709-rounded-srgb-lab-v1",
+              "browser": "Chromium 159.0.4402.78",
+              "sourceBlob": "479539d9f95b5dc7c01e5cd3c681958fe57c7bba",
+              "referenceSha256": "c781f6392c4e48e1c65936a3d9cb9b75930e113bac75c58dbdfdd15083907386",
+              "outputSha256": "af565bf4fbb7d508608120a527a716cb2191a511a133bc3c7df4f643a2dbb69d",
+              "width": 3840,
+              "height": 2160,
+              "appliedCbCr": [
+                0,
+                0
+              ],
+              "reference": {
+                "pixels": 8294400,
+                "a": 0.02633,
+                "b": -16.006071
+              },
+              "decoded": {
+                "pixels": 8294400,
+                "a": -0.479634,
+                "b": -15.648911
+              },
+              "neutral": {
+                "pixels": 569644,
+                "a": -0.262125,
+                "b": 0.212739,
+                "residualCbCr": [
+                  -0.966538,
+                  -1.066218
+                ]
+              },
+              "shadow": {
+                "pixels": 5936784,
+                "a": -0.515883,
+                "b": 0.372771,
+                "residualCbCr": [
+                  -1.154966,
+                  -1.609052
+                ]
+              },
+              "residualCbCr": [
+                -1.143167,
+                -1.68261
+              ]
+            },
+            "baseQuality": 89,
+            "bytes": 586018
+          }
+        ]
+      }
+    },
+    "1440p/digital-shamans-artur-perzyna-battlezone-presentation-a00b-impr2-denoised.webp": {
+      "artworkId": "e55f8f1e-31af-8ca7-be65-1081672d07eb",
+      "sourceRevision": "7c32e0678fd23eb9a77079e13a7586bf6b69e9f4",
+      "sourceBlob": "479539d9f95b5dc7c01e5cd3c681958fe57c7bba",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 263358,
+      "sha256": "57e0193c16e6d41e761ad758877bd8e7cd99dbbef66405a1ee0e0c14e4345eb2",
+      "recipe": {
+        "quality": 92,
+        "method": 6,
+        "resize": "Lanczos",
+        "icc": "sRGB",
+        "encoder": "Pillow WebP",
+        "sourceGrade": "Approved Battlezone VR SDR PNG in sRGB"
+      }
+    },
+    "1440p/digital-shamans-artur-perzyna-battlezone-presentation-a01-impr-denoised.avif": {
+      "sourceBlob": "0e15f0a82d538a98687573623f60920f64e630c1",
+      "sourceRevision": "7c32e0678fd23eb9a77079e13a7586bf6b69e9f4",
+      "artworkId": "24299ccf-0938-87fb-b138-9a7e50b72d9d",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "recipe": {
+        "encoderVersion": "1.4.2",
+        "speed": 0,
+        "baseDepth": 10,
+        "baseChroma": "444",
+        "baseRange": "Full",
+        "baseCicp": [
+          1,
+          13,
+          1
+        ],
+        "gainMapDepth": 10,
+        "gainMapChroma": "444",
+        "gainMapDownscaling": 2,
+        "gainMapStandard": "ISO 21496-1",
+        "baseQuality": 89,
+        "gainMapQuality": 60,
+        "resize": "Lanczos",
+        "sourceGrade": "Approved Battlezone VR SDR PNG in sRGB",
+        "hdrSource": "ds-derived-pq-v1",
+        "derivedHdrHighlightNits": 1000,
+        "referenceWhiteNits": 203,
+        "hdrSha256": "f815059e09e789b16b847d97b6fa6bc7ae378f87013916c7e645eaf5124a063e",
+        "hdrCicp": "1/16/1"
+      },
+      "colourCheck": {
+        "method": "bt709-rounded-srgb-lab-v1",
+        "browser": "Chromium 159.0.4402.78",
+        "sourceBlob": "0e15f0a82d538a98687573623f60920f64e630c1",
+        "referenceSha256": "4584ad5f914d5212e3e604f1989664f63a5bc38a673d11f3fb8398531fb03b53",
+        "outputSha256": "5c46c261bd7ba032843d3a6f7f42a296b591f95552812ba6292bc50229f682da",
+        "width": 2560,
+        "height": 1440,
+        "appliedCbCr": [
+          1.259193,
+          1.395182
+        ],
+        "reference": {
+          "pixels": 3686400,
+          "a": 1.596051,
+          "b": -17.227027
+        },
+        "decoded": {
+          "pixels": 3686400,
+          "a": 1.542912,
+          "b": -17.18557
+        },
+        "neutral": {
+          "pixels": 311313,
+          "a": -0.021151,
+          "b": -2.1e-05,
+          "residualCbCr": [
+            -0.078522,
+            -0.089904
+          ]
+        },
+        "shadow": {
+          "pixels": 2197102,
+          "a": -0.061963,
+          "b": 0.042437,
+          "residualCbCr": [
+            -0.132557,
+            -0.125609
+          ]
+        },
+        "residualCbCr": [
+          -0.135105,
+          -0.133192
+        ]
+      },
+      "bytes": 351822,
+      "sha256": "5c46c261bd7ba032843d3a6f7f42a296b591f95552812ba6292bc50229f682da",
+      "colourFeedback": {
+        "producer": "portfolio_avif.py",
+        "controller": "measured-chroma-response-v1",
+        "previous": [
+          {
+            "colourCheck": {
+              "method": "bt709-rounded-srgb-lab-v1",
+              "browser": "Chromium 159.0.4402.78",
+              "sourceBlob": "0e15f0a82d538a98687573623f60920f64e630c1",
+              "referenceSha256": "4584ad5f914d5212e3e604f1989664f63a5bc38a673d11f3fb8398531fb03b53",
+              "outputSha256": "81cbe4a0795235d1428311806c19061a2df7585686403d238aaef1c98fa82467",
+              "width": 2560,
+              "height": 1440,
+              "appliedCbCr": [
+                0,
+                0
+              ],
+              "reference": {
+                "pixels": 3686400,
+                "a": 1.596051,
+                "b": -17.227027
+              },
+              "decoded": {
+                "pixels": 3686400,
+                "a": 1.086266,
+                "b": -16.816486
+              },
+              "neutral": {
+                "pixels": 311313,
+                "a": -0.402311,
+                "b": 0.301659,
+                "residualCbCr": [
+                  -1.128954,
+                  -1.282892
+                ]
+              },
+              "shadow": {
+                "pixels": 2197102,
+                "a": -0.543952,
+                "b": 0.429005,
+                "residualCbCr": [
+                  -1.372275,
+                  -1.487681
+                ]
+              },
+              "residualCbCr": [
+                -1.389432,
+                -1.507473
+              ]
+            },
+            "baseQuality": 89,
+            "bytes": 352265
+          }
+        ]
+      }
+    },
+    "4k/24299ccf-0938-87fb-b138-9a7e50b72d9d.avif": {
+      "sourceBlob": "0e15f0a82d538a98687573623f60920f64e630c1",
+      "sourceRevision": "7c32e0678fd23eb9a77079e13a7586bf6b69e9f4",
+      "artworkId": "24299ccf-0938-87fb-b138-9a7e50b72d9d",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 3840,
+      "height": 2160,
+      "recipe": {
+        "encoderVersion": "1.4.2",
+        "speed": 0,
+        "baseDepth": 10,
+        "baseChroma": "444",
+        "baseRange": "Full",
+        "baseCicp": [
+          1,
+          13,
+          1
+        ],
+        "gainMapDepth": 10,
+        "gainMapChroma": "444",
+        "gainMapDownscaling": 2,
+        "gainMapStandard": "ISO 21496-1",
+        "baseQuality": 89,
+        "gainMapQuality": 60,
+        "resize": "native",
+        "sourceGrade": "Approved Battlezone VR SDR PNG in sRGB",
+        "hdrSource": "ds-derived-pq-v1",
+        "derivedHdrHighlightNits": 1000,
+        "referenceWhiteNits": 203,
+        "hdrSha256": "a0808389de43a68cbd153e4c75a2f62e7d43dad95328cded7c6832ddbf89c6b2",
+        "hdrCicp": "1/16/1"
+      },
+      "colourCheck": {
+        "method": "bt709-rounded-srgb-lab-v1",
+        "browser": "Chromium 159.0.4402.78",
+        "sourceBlob": "0e15f0a82d538a98687573623f60920f64e630c1",
+        "referenceSha256": "f7087304144be4c55b98381292aebcf4e289a74d50481a92f627e50cab3336b4",
+        "outputSha256": "2cdaa9674b1cf34359310ccf6775c004bff89de6b2608620519642694842110f",
+        "width": 3840,
+        "height": 2160,
+        "appliedCbCr": [
+          1.187488,
+          1.493157
+        ],
+        "reference": {
+          "pixels": 8294400,
+          "a": 1.557582,
+          "b": -17.168022
+        },
+        "decoded": {
+          "pixels": 8294400,
+          "a": 1.53971,
+          "b": -17.160599
+        },
+        "neutral": {
+          "pixels": 701139,
+          "a": -0.019293,
+          "b": 0.022022,
+          "residualCbCr": [
+            -0.11534,
+            -0.051232
+          ]
+        },
+        "shadow": {
+          "pixels": 4931947,
+          "a": -0.023189,
+          "b": 0.003781,
+          "residualCbCr": [
+            0.022812,
+            -0.223005
+          ]
+        },
+        "residualCbCr": [
+          0.01685,
+          -0.294014
+        ]
+      },
+      "bytes": 616117,
+      "sha256": "2cdaa9674b1cf34359310ccf6775c004bff89de6b2608620519642694842110f",
+      "colourFeedback": {
+        "producer": "portfolio_avif.py",
+        "controller": "measured-chroma-response-v1",
+        "previous": [
+          {
+            "colourCheck": {
+              "method": "bt709-rounded-srgb-lab-v1",
+              "browser": "Chromium 159.0.4402.78",
+              "sourceBlob": "0e15f0a82d538a98687573623f60920f64e630c1",
+              "referenceSha256": "f7087304144be4c55b98381292aebcf4e289a74d50481a92f627e50cab3336b4",
+              "outputSha256": "5061dd8ff28b24ae551378fc63eba17e584508428ffb261f07922b481b452d19",
+              "width": 3840,
+              "height": 2160,
+              "appliedCbCr": [
+                0,
+                0
+              ],
+              "reference": {
+                "pixels": 8294400,
+                "a": 1.557582,
+                "b": -17.168022
+              },
+              "decoded": {
+                "pixels": 8294400,
+                "a": 1.082765,
+                "b": -16.811088
+              },
+              "neutral": {
+                "pixels": 701139,
+                "a": -0.410545,
+                "b": 0.341037,
+                "residualCbCr": [
+                  -1.223196,
+                  -1.235637
+                ]
+              },
+              "shadow": {
+                "pixels": 4931947,
+                "a": -0.505723,
+                "b": 0.372285,
+                "residualCbCr": [
+                  -1.151779,
+                  -1.661441
+                ]
+              },
+              "residualCbCr": [
+                -1.162381,
+                -1.750677
+              ]
+            },
+            "baseQuality": 89,
+            "bytes": 615387
+          }
+        ]
+      }
+    },
+    "1440p/digital-shamans-artur-perzyna-battlezone-presentation-a01-impr-denoised.webp": {
+      "artworkId": "24299ccf-0938-87fb-b138-9a7e50b72d9d",
+      "sourceRevision": "7c32e0678fd23eb9a77079e13a7586bf6b69e9f4",
+      "sourceBlob": "0e15f0a82d538a98687573623f60920f64e630c1",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 298696,
+      "sha256": "e73838d2295c971cbaa596cf03c51ce22243794b811825f97880457b069d671d",
+      "recipe": {
+        "quality": 92,
+        "method": 6,
+        "resize": "Lanczos",
+        "icc": "sRGB",
+        "encoder": "Pillow WebP",
+        "sourceGrade": "Approved Battlezone VR SDR PNG in sRGB"
+      }
+    },
+    "1440p/digital-shamans-artur-perzyna-battlezone-presentation-a04-impr-denoised.avif": {
+      "sourceBlob": "568ddb60d6b11f72dd588ae2e18e559d2b64a8f3",
+      "sourceRevision": "7c32e0678fd23eb9a77079e13a7586bf6b69e9f4",
+      "artworkId": "7b875814-ca2d-8cb0-aafc-8b4de050f537",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "recipe": {
+        "encoderVersion": "1.4.2",
+        "speed": 0,
+        "baseDepth": 10,
+        "baseChroma": "444",
+        "baseRange": "Full",
+        "baseCicp": [
+          1,
+          13,
+          1
+        ],
+        "gainMapDepth": 10,
+        "gainMapChroma": "444",
+        "gainMapDownscaling": 2,
+        "gainMapStandard": "ISO 21496-1",
+        "baseQuality": 89,
+        "gainMapQuality": 60,
+        "resize": "Lanczos",
+        "sourceGrade": "Approved Battlezone VR SDR PNG in sRGB",
+        "hdrSource": "ds-derived-pq-v1",
+        "derivedHdrHighlightNits": 1000,
+        "referenceWhiteNits": 203,
+        "hdrSha256": "db3f564c63d7383d9cf9f24c9181515e338d7c9a7bec5a31b5ab025c4cf54d69",
+        "hdrCicp": "1/16/1"
+      },
+      "colourCheck": {
+        "method": "bt709-rounded-srgb-lab-v1",
+        "browser": "Chromium 159.0.4402.78",
+        "sourceBlob": "568ddb60d6b11f72dd588ae2e18e559d2b64a8f3",
+        "referenceSha256": "3c864b0209a53d52c83effb28943b15d6239c1e8c01ad9ca2bad6b21560d3079",
+        "outputSha256": "f61e40b807dd9ea960c34be29d89fac0646546494e3ac72bbd12c43212806d88",
+        "width": 2560,
+        "height": 1440,
+        "appliedCbCr": [
+          1.16167,
+          1.34185
+        ],
+        "reference": {
+          "pixels": 3686400,
+          "a": -0.62125,
+          "b": -15.235485
+        },
+        "decoded": {
+          "pixels": 3686400,
+          "a": -0.69115,
+          "b": -15.182753
+        },
+        "neutral": {
+          "pixels": 576947,
+          "a": -0.037202,
+          "b": -0.007919,
+          "residualCbCr": [
+            -0.078941,
+            -0.256035
+          ]
+        },
+        "shadow": {
+          "pixels": 3170274,
+          "a": -0.067905,
+          "b": 0.049827,
+          "residualCbCr": [
+            -0.174063,
+            -0.164963
+          ]
+        },
+        "residualCbCr": [
+          -0.182909,
+          -0.176493
+        ]
+      },
+      "bytes": 228663,
+      "sha256": "f61e40b807dd9ea960c34be29d89fac0646546494e3ac72bbd12c43212806d88",
+      "colourFeedback": {
+        "producer": "portfolio_avif.py",
+        "controller": "measured-chroma-response-v1",
+        "previous": [
+          {
+            "colourCheck": {
+              "method": "bt709-rounded-srgb-lab-v1",
+              "browser": "Chromium 159.0.4402.78",
+              "sourceBlob": "568ddb60d6b11f72dd588ae2e18e559d2b64a8f3",
+              "referenceSha256": "3c864b0209a53d52c83effb28943b15d6239c1e8c01ad9ca2bad6b21560d3079",
+              "outputSha256": "148d04bf9f8bf109892f253d8ba385eebf237c0d224953d1a482d0f53dc4e6eb",
+              "width": 2560,
+              "height": 1440,
+              "appliedCbCr": [
+                0,
+                0
+              ],
+              "reference": {
+                "pixels": 3686400,
+                "a": -0.62125,
+                "b": -15.235485
+              },
+              "decoded": {
+                "pixels": 3686400,
+                "a": -1.146295,
+                "b": -14.814181
+              },
+              "neutral": {
+                "pixels": 576947,
+                "a": -0.255218,
+                "b": 0.174607,
+                "residualCbCr": [
+                  -0.935983,
+                  -1.175524
+                ]
+              },
+              "shadow": {
+                "pixels": 3170274,
+                "a": -0.532109,
+                "b": 0.423775,
+                "residualCbCr": [
+                  -1.387357,
+                  -1.493569
+                ]
+              },
+              "residualCbCr": [
+                -1.385551,
+                -1.508176
+              ]
+            },
+            "baseQuality": 89,
+            "bytes": 227637
+          }
+        ]
+      }
+    },
+    "4k/7b875814-ca2d-8cb0-aafc-8b4de050f537.avif": {
+      "sourceBlob": "568ddb60d6b11f72dd588ae2e18e559d2b64a8f3",
+      "sourceRevision": "7c32e0678fd23eb9a77079e13a7586bf6b69e9f4",
+      "artworkId": "7b875814-ca2d-8cb0-aafc-8b4de050f537",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 3840,
+      "height": 2160,
+      "recipe": {
+        "encoderVersion": "1.4.2",
+        "speed": 0,
+        "baseDepth": 10,
+        "baseChroma": "444",
+        "baseRange": "Full",
+        "baseCicp": [
+          1,
+          13,
+          1
+        ],
+        "gainMapDepth": 10,
+        "gainMapChroma": "444",
+        "gainMapDownscaling": 2,
+        "gainMapStandard": "ISO 21496-1",
+        "baseQuality": 89,
+        "gainMapQuality": 60,
+        "resize": "native",
+        "sourceGrade": "Approved Battlezone VR SDR PNG in sRGB",
+        "hdrSource": "ds-derived-pq-v1",
+        "derivedHdrHighlightNits": 1000,
+        "referenceWhiteNits": 203,
+        "hdrSha256": "1269f846c46a51d54b4a3763f8e3eb7aec69d1e14fe18320989f656e7b5fdd7c",
+        "hdrCicp": "1/16/1"
+      },
+      "colourCheck": {
+        "method": "bt709-rounded-srgb-lab-v1",
+        "browser": "Chromium 159.0.4402.78",
+        "sourceBlob": "568ddb60d6b11f72dd588ae2e18e559d2b64a8f3",
+        "referenceSha256": "a89b62e9f6d3ca366955cf09fa0f95f1854358da9b213912552ce85a646cf1f2",
+        "outputSha256": "58dc89f2bbba4109b7557cd11cc403113ab4ab7a989f4b7a020f4198b2c6a30f",
+        "width": 3840,
+        "height": 2160,
+        "appliedCbCr": [
+          1.152708,
+          1.390056
+        ],
+        "reference": {
+          "pixels": 8294400,
+          "a": -0.635285,
+          "b": -15.186301
+        },
+        "decoded": {
+          "pixels": 8294400,
+          "a": -0.696637,
+          "b": -15.171406
+        },
+        "neutral": {
+          "pixels": 1292628,
+          "a": -0.03638,
+          "b": 0.005589,
+          "residualCbCr": [
+            -0.056112,
+            -0.223806
+          ]
+        },
+        "shadow": {
+          "pixels": 7128868,
+          "a": -0.061995,
+          "b": 0.022662,
+          "residualCbCr": [
+            -0.059768,
+            -0.293901
+          ]
+        },
+        "residualCbCr": [
+          -0.020073,
+          -0.358271
+        ]
+      },
+      "bytes": 422603,
+      "sha256": "58dc89f2bbba4109b7557cd11cc403113ab4ab7a989f4b7a020f4198b2c6a30f",
+      "colourFeedback": {
+        "producer": "portfolio_avif.py",
+        "controller": "measured-chroma-response-v1",
+        "previous": [
+          {
+            "colourCheck": {
+              "method": "bt709-rounded-srgb-lab-v1",
+              "browser": "Chromium 159.0.4402.78",
+              "sourceBlob": "568ddb60d6b11f72dd588ae2e18e559d2b64a8f3",
+              "referenceSha256": "a89b62e9f6d3ca366955cf09fa0f95f1854358da9b213912552ce85a646cf1f2",
+              "outputSha256": "26f1f791c73cc972211b6c7cd9b20a802b5043f916b100dcabd7bfd76dc2af79",
+              "width": 3840,
+              "height": 2160,
+              "appliedCbCr": [
+                0,
+                0
+              ],
+              "reference": {
+                "pixels": 8294400,
+                "a": -0.635285,
+                "b": -15.186301
+              },
+              "decoded": {
+                "pixels": 8294400,
+                "a": -1.136497,
+                "b": -14.814124
+              },
+              "neutral": {
+                "pixels": 1292628,
+                "a": -0.264221,
+                "b": 0.217693,
+                "residualCbCr": [
+                  -1.063345,
+                  -1.123451
+                ]
+              },
+              "shadow": {
+                "pixels": 7128868,
+                "a": -0.508051,
+                "b": 0.383665,
+                "residualCbCr": [
+                  -1.242071,
+                  -1.58038
+                ]
+              },
+              "residualCbCr": [
+                -1.195094,
+                -1.656661
+              ]
+            },
+            "baseQuality": 89,
+            "bytes": 423753
+          }
+        ]
+      }
+    },
+    "1440p/digital-shamans-artur-perzyna-battlezone-presentation-a04-impr-denoised.webp": {
+      "artworkId": "7b875814-ca2d-8cb0-aafc-8b4de050f537",
+      "sourceRevision": "7c32e0678fd23eb9a77079e13a7586bf6b69e9f4",
+      "sourceBlob": "568ddb60d6b11f72dd588ae2e18e559d2b64a8f3",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 188796,
+      "sha256": "890739f5703b7fe0ebd58553d1cc75a994f728f75d3403709e377ec9123d4504",
+      "recipe": {
+        "quality": 92,
+        "method": 6,
+        "resize": "Lanczos",
+        "icc": "sRGB",
+        "encoder": "Pillow WebP",
+        "sourceGrade": "Approved Battlezone VR SDR PNG in sRGB"
+      }
+    },
+    "1440p/digital-shamans-artur-perzyna-battlezone-presentation-a10-impr-denoised.avif": {
+      "sourceBlob": "8b857d69248b8555166b80ac18d68a494cc51986",
+      "sourceRevision": "7c32e0678fd23eb9a77079e13a7586bf6b69e9f4",
+      "artworkId": "dce86334-6445-8903-9556-5dd8eb625fac",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "recipe": {
+        "encoderVersion": "1.4.2",
+        "speed": 0,
+        "baseDepth": 10,
+        "baseChroma": "444",
+        "baseRange": "Full",
+        "baseCicp": [
+          1,
+          13,
+          1
+        ],
+        "gainMapDepth": 10,
+        "gainMapChroma": "444",
+        "gainMapDownscaling": 2,
+        "gainMapStandard": "ISO 21496-1",
+        "baseQuality": 89,
+        "gainMapQuality": 60,
+        "resize": "Lanczos",
+        "sourceGrade": "Approved Battlezone VR SDR PNG in sRGB",
+        "hdrSource": "ds-derived-pq-v1",
+        "derivedHdrHighlightNits": 1000,
+        "referenceWhiteNits": 203,
+        "hdrSha256": "23e0a4729644149dfdd565c64f58c9bcb61cc63974eef68d988a6a1e67bd47fe",
+        "hdrCicp": "1/16/1"
+      },
+      "colourCheck": {
+        "method": "bt709-rounded-srgb-lab-v1",
+        "browser": "Chromium 159.0.4402.78",
+        "sourceBlob": "8b857d69248b8555166b80ac18d68a494cc51986",
+        "referenceSha256": "f7eac3bf7de2912e819dad55e0417587273d02bb6a04403dd0f2a7e375bf352f",
+        "outputSha256": "af7f67d8c3509fb41e39d2d3e230f20254c35bb07178a560fb9bb46185a874d7",
+        "width": 2560,
+        "height": 1440,
+        "appliedCbCr": [
+          1.140655,
+          1.163936
+        ],
+        "reference": {
+          "pixels": 3686400,
+          "a": 3.274295,
+          "b": -0.418649
+        },
+        "decoded": {
+          "pixels": 3686400,
+          "a": 3.168755,
+          "b": -0.328808
+        },
+        "neutral": {
+          "pixels": 303531,
+          "a": -0.001695,
+          "b": 0.002232,
+          "residualCbCr": [
+            -0.004838,
+            -0.016158
+          ]
+        },
+        "shadow": {
+          "pixels": 2123178,
+          "a": -0.118416,
+          "b": 0.085248,
+          "residualCbCr": [
+            -0.262898,
+            -0.31081
+          ]
+        },
+        "residualCbCr": [
+          -0.314166,
+          -0.2858
+        ]
+      },
+      "bytes": 356544,
+      "sha256": "af7f67d8c3509fb41e39d2d3e230f20254c35bb07178a560fb9bb46185a874d7",
+      "colourFeedback": {
+        "producer": "portfolio_avif.py",
+        "controller": "measured-chroma-response-v1",
+        "previous": [
+          {
+            "colourCheck": {
+              "method": "bt709-rounded-srgb-lab-v1",
+              "browser": "Chromium 159.0.4402.78",
+              "sourceBlob": "8b857d69248b8555166b80ac18d68a494cc51986",
+              "referenceSha256": "f7eac3bf7de2912e819dad55e0417587273d02bb6a04403dd0f2a7e375bf352f",
+              "outputSha256": "23cf7da8c5d5eca488918642d22ae85f33d76d7ff642f46760a7560705a3fffe",
+              "width": 2560,
+              "height": 1440,
+              "appliedCbCr": [
+                0,
+                0
+              ],
+              "reference": {
+                "pixels": 3686400,
+                "a": 3.274295,
+                "b": -0.418649
+              },
+              "decoded": {
+                "pixels": 3686400,
+                "a": 2.771774,
+                "b": -0.011418
+              },
+              "neutral": {
+                "pixels": 303531,
+                "a": -0.318019,
+                "b": 0.245434,
+                "residualCbCr": [
+                  -0.85442,
+                  -0.902381
+                ]
+              },
+              "shadow": {
+                "pixels": 2123178,
+                "a": -0.541317,
+                "b": 0.428629,
+                "residualCbCr": [
+                  -1.354215,
+                  -1.423413
+                ]
+              },
+              "residualCbCr": [
+                -1.426891,
+                -1.425491
+              ]
+            },
+            "baseQuality": 89,
+            "bytes": 356426
+          }
+        ]
+      }
+    },
+    "4k/dce86334-6445-8903-9556-5dd8eb625fac.avif": {
+      "sourceBlob": "8b857d69248b8555166b80ac18d68a494cc51986",
+      "sourceRevision": "7c32e0678fd23eb9a77079e13a7586bf6b69e9f4",
+      "artworkId": "dce86334-6445-8903-9556-5dd8eb625fac",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 3840,
+      "height": 2160,
+      "recipe": {
+        "encoderVersion": "1.4.2",
+        "speed": 0,
+        "baseDepth": 10,
+        "baseChroma": "444",
+        "baseRange": "Full",
+        "baseCicp": [
+          1,
+          13,
+          1
+        ],
+        "gainMapDepth": 10,
+        "gainMapChroma": "444",
+        "gainMapDownscaling": 2,
+        "gainMapStandard": "ISO 21496-1",
+        "baseQuality": 89,
+        "gainMapQuality": 60,
+        "resize": "native",
+        "sourceGrade": "Approved Battlezone VR SDR PNG in sRGB",
+        "hdrSource": "ds-derived-pq-v1",
+        "derivedHdrHighlightNits": 1000,
+        "referenceWhiteNits": 203,
+        "hdrSha256": "5bfd974a1bd06d6654b1058052ac2b621a21fd45cfcef22dc96cc26d829bf970",
+        "hdrCicp": "1/16/1"
+      },
+      "colourCheck": {
+        "method": "bt709-rounded-srgb-lab-v1",
+        "browser": "Chromium 159.0.4402.78",
+        "sourceBlob": "8b857d69248b8555166b80ac18d68a494cc51986",
+        "referenceSha256": "de01d0bce0f2ce4ff29322c32b6c754e3ba97b73cc00951bc92907c9222816fd",
+        "outputSha256": "b34c1121d5eff4f13e4d5c16a2aafbb60608b6dcc4941420977e574efd367909",
+        "width": 3840,
+        "height": 2160,
+        "appliedCbCr": [
+          1.152592,
+          1.193261
+        ],
+        "reference": {
+          "pixels": 8294400,
+          "a": 3.247709,
+          "b": -0.421271
+        },
+        "decoded": {
+          "pixels": 8294400,
+          "a": 3.170233,
+          "b": -0.326051
+        },
+        "neutral": {
+          "pixels": 690421,
+          "a": 0.000177,
+          "b": 0.002608,
+          "residualCbCr": [
+            -0.005667,
+            -0.010348
+          ]
+        },
+        "shadow": {
+          "pixels": 4768058,
+          "a": -0.0982,
+          "b": 0.056443,
+          "residualCbCr": [
+            -0.160932,
+            -0.380356
+          ]
+        },
+        "residualCbCr": [
+          -0.327362,
+          -0.282092
+        ]
+      },
+      "bytes": 622567,
+      "sha256": "b34c1121d5eff4f13e4d5c16a2aafbb60608b6dcc4941420977e574efd367909",
+      "colourFeedback": {
+        "producer": "portfolio_avif.py",
+        "controller": "measured-chroma-response-v1",
+        "previous": [
+          {
+            "colourCheck": {
+              "method": "bt709-rounded-srgb-lab-v1",
+              "browser": "Chromium 159.0.4402.78",
+              "sourceBlob": "8b857d69248b8555166b80ac18d68a494cc51986",
+              "referenceSha256": "de01d0bce0f2ce4ff29322c32b6c754e3ba97b73cc00951bc92907c9222816fd",
+              "outputSha256": "c5bb68fc669706e0d3dc9455587d8983cda67353659f57c5409522e670645897",
+              "width": 3840,
+              "height": 2160,
+              "appliedCbCr": [
+                0,
+                0
+              ],
+              "reference": {
+                "pixels": 8294400,
+                "a": 3.247709,
+                "b": -0.421271
+              },
+              "decoded": {
+                "pixels": 8294400,
+                "a": 2.770334,
+                "b": -0.00985
+              },
+              "neutral": {
+                "pixels": 690421,
+                "a": -0.314478,
+                "b": 0.250261,
+                "residualCbCr": [
+                  -0.869171,
+                  -0.877802
+                ]
+              },
+              "shadow": {
+                "pixels": 4768058,
+                "a": -0.522308,
+                "b": 0.397499,
+                "residualCbCr": [
+                  -1.243777,
+                  -1.508719
+                ]
+              },
+              "residualCbCr": [
+                -1.436014,
+                -1.442877
+              ]
+            },
+            "baseQuality": 89,
+            "bytes": 621841
+          }
+        ]
+      }
+    },
+    "1440p/digital-shamans-artur-perzyna-battlezone-presentation-a10-impr-denoised.webp": {
+      "artworkId": "dce86334-6445-8903-9556-5dd8eb625fac",
+      "sourceRevision": "7c32e0678fd23eb9a77079e13a7586bf6b69e9f4",
+      "sourceBlob": "8b857d69248b8555166b80ac18d68a494cc51986",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 290488,
+      "sha256": "cb7026808f89404ecfd990811738bf0787e32ccec53aeae4d985b6e003dacd05",
+      "recipe": {
+        "quality": 92,
+        "method": 6,
+        "resize": "Lanczos",
+        "icc": "sRGB",
+        "encoder": "Pillow WebP",
+        "sourceGrade": "Approved Battlezone VR SDR PNG in sRGB"
+      }
+    },
+    "1440p/digital-shamans-artur-perzyna-battlezone-presentation-c01-impr-denoised-m.avif": {
+      "sourceBlob": "7322b24d68f1dddf815976a1e7bfce1ce96f70b2",
+      "sourceRevision": "7c32e0678fd23eb9a77079e13a7586bf6b69e9f4",
+      "artworkId": "2767c851-9816-8ba6-80c8-4f0862e600c0",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "recipe": {
+        "encoderVersion": "1.4.2",
+        "speed": 0,
+        "baseDepth": 10,
+        "baseChroma": "444",
+        "baseRange": "Full",
+        "baseCicp": [
+          1,
+          13,
+          1
+        ],
+        "gainMapDepth": 10,
+        "gainMapChroma": "444",
+        "gainMapDownscaling": 2,
+        "gainMapStandard": "ISO 21496-1",
+        "baseQuality": 89,
+        "gainMapQuality": 60,
+        "resize": "Lanczos",
+        "sourceGrade": "Approved Battlezone VR SDR PNG in sRGB",
+        "hdrSource": "ds-derived-pq-v1",
+        "derivedHdrHighlightNits": 1000,
+        "referenceWhiteNits": 203,
+        "hdrSha256": "bb8d8d319002439fd1621f222c5c6f42da2baa8c7c16220a3133f63815afcaac",
+        "hdrCicp": "1/16/1"
+      },
+      "colourCheck": {
+        "method": "bt709-rounded-srgb-lab-v1",
+        "browser": "Chromium 159.0.4402.78",
+        "sourceBlob": "7322b24d68f1dddf815976a1e7bfce1ce96f70b2",
+        "referenceSha256": "5593989616f38942686c43259021090b1f90bdfb3055ff16de474e5a0e2014b2",
+        "outputSha256": "a24a3477a1eb39d18a820c3bcc6f4429df4457bc13b5d26b0c0e942f93b2011c",
+        "width": 2560,
+        "height": 1440,
+        "appliedCbCr": [
+          1.411356,
+          1.394244
+        ],
+        "reference": {
+          "pixels": 3686400,
+          "a": 0.582247,
+          "b": -17.413074
+        },
+        "decoded": {
+          "pixels": 3686400,
+          "a": 0.550133,
+          "b": -17.420854
+        },
+        "neutral": {
+          "pixels": 364494,
+          "a": 0.009359,
+          "b": -0.090754,
+          "residualCbCr": [
+            0.283501,
+            -0.186432
+          ]
+        },
+        "shadow": {
+          "pixels": 2947710,
+          "a": -0.034949,
+          "b": -0.012349,
+          "residualCbCr": [
+            0.063598,
+            -0.13694
+          ]
+        },
+        "residualCbCr": [
+          0.043209,
+          -0.131812
+        ]
+      },
+      "bytes": 287080,
+      "sha256": "a24a3477a1eb39d18a820c3bcc6f4429df4457bc13b5d26b0c0e942f93b2011c",
+      "colourFeedback": {
+        "producer": "portfolio_avif.py",
+        "controller": "measured-chroma-response-v1",
+        "previous": [
+          {
+            "colourCheck": {
+              "method": "bt709-rounded-srgb-lab-v1",
+              "browser": "Chromium 159.0.4402.78",
+              "sourceBlob": "7322b24d68f1dddf815976a1e7bfce1ce96f70b2",
+              "referenceSha256": "5593989616f38942686c43259021090b1f90bdfb3055ff16de474e5a0e2014b2",
+              "outputSha256": "13ef8d810e8f5cae0b289f56dd790252696f2c91a0222446d09bcf86f5d2beff",
+              "width": 2560,
+              "height": 1440,
+              "appliedCbCr": [
+                0,
+                0
+              ],
+              "reference": {
+                "pixels": 3686400,
+                "a": 0.582247,
+                "b": -17.413074
+              },
+              "decoded": {
+                "pixels": 3686400,
+                "a": 0.046663,
+                "b": -16.980863
+              },
+              "neutral": {
+                "pixels": 364494,
+                "a": -0.341213,
+                "b": 0.290402,
+                "residualCbCr": [
+                  -1.420561,
+                  -1.292486
+                ]
+              },
+              "shadow": {
+                "pixels": 2947710,
+                "a": -0.552632,
+                "b": 0.443513,
+                "residualCbCr": [
+                  -1.402151,
+                  -1.487194
+                ]
+              },
+              "residualCbCr": [
+                -1.412839,
+                -1.496002
+              ]
+            },
+            "baseQuality": 89,
+            "bytes": 286948
+          }
+        ]
+      }
+    },
+    "4k/2767c851-9816-8ba6-80c8-4f0862e600c0.avif": {
+      "sourceBlob": "7322b24d68f1dddf815976a1e7bfce1ce96f70b2",
+      "sourceRevision": "7c32e0678fd23eb9a77079e13a7586bf6b69e9f4",
+      "artworkId": "2767c851-9816-8ba6-80c8-4f0862e600c0",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 3840,
+      "height": 2160,
+      "recipe": {
+        "encoderVersion": "1.4.2",
+        "speed": 0,
+        "baseDepth": 10,
+        "baseChroma": "444",
+        "baseRange": "Full",
+        "baseCicp": [
+          1,
+          13,
+          1
+        ],
+        "gainMapDepth": 10,
+        "gainMapChroma": "444",
+        "gainMapDownscaling": 2,
+        "gainMapStandard": "ISO 21496-1",
+        "baseQuality": 89,
+        "gainMapQuality": 60,
+        "resize": "native",
+        "sourceGrade": "Approved Battlezone VR SDR PNG in sRGB",
+        "hdrSource": "ds-derived-pq-v1",
+        "derivedHdrHighlightNits": 1000,
+        "referenceWhiteNits": 203,
+        "hdrSha256": "503f2e1da2bc9633cc0b8c470e81a301e596175ac2ad250fd97dc2bedaf366b3",
+        "hdrCicp": "1/16/1"
+      },
+      "colourCheck": {
+        "method": "bt709-rounded-srgb-lab-v1",
+        "browser": "Chromium 159.0.4402.78",
+        "sourceBlob": "7322b24d68f1dddf815976a1e7bfce1ce96f70b2",
+        "referenceSha256": "f5849f4dbeb3e63215b550b8c238c58aa25f70bb090d28313a5ee77ee0013752",
+        "outputSha256": "096cbfee7e6b12db88192335bd4f31981fdce7cb1ccacaf185171dcdc4d1f556",
+        "width": 3840,
+        "height": 2160,
+        "appliedCbCr": [
+          1.351738,
+          1.382036
+        ],
+        "reference": {
+          "pixels": 8294400,
+          "a": 0.544699,
+          "b": -17.355952
+        },
+        "decoded": {
+          "pixels": 8294400,
+          "a": 0.531136,
+          "b": -17.400063
+        },
+        "neutral": {
+          "pixels": 816750,
+          "a": 0.022211,
+          "b": -0.06043,
+          "residualCbCr": [
+            0.243732,
+            -0.023431
+          ]
+        },
+        "shadow": {
+          "pixels": 6621644,
+          "a": -0.009763,
+          "b": -0.046785,
+          "residualCbCr": [
+            0.203671,
+            -0.323408
+          ]
+        },
+        "residualCbCr": [
+          0.196181,
+          -0.376086
+        ]
+      },
+      "bytes": 525338,
+      "sha256": "096cbfee7e6b12db88192335bd4f31981fdce7cb1ccacaf185171dcdc4d1f556",
+      "colourFeedback": {
+        "producer": "portfolio_avif.py",
+        "controller": "measured-chroma-response-v1",
+        "previous": [
+          {
+            "colourCheck": {
+              "method": "bt709-rounded-srgb-lab-v1",
+              "browser": "Chromium 159.0.4402.78",
+              "sourceBlob": "7322b24d68f1dddf815976a1e7bfce1ce96f70b2",
+              "referenceSha256": "f5849f4dbeb3e63215b550b8c238c58aa25f70bb090d28313a5ee77ee0013752",
+              "outputSha256": "a5b7ea506c473077ef37ccbcd86c9f7214eb36cc4e8b926793f95dd94f9825fd",
+              "width": 3840,
+              "height": 2160,
+              "appliedCbCr": [
+                0,
+                0
+              ],
+              "reference": {
+                "pixels": 8294400,
+                "a": 0.544699,
+                "b": -17.355952
+              },
+              "decoded": {
+                "pixels": 8294400,
+                "a": 0.041826,
+                "b": -16.974334
+              },
+              "neutral": {
+                "pixels": 816750,
+                "a": -0.318652,
+                "b": 0.327199,
+                "residualCbCr": [
+                  -1.491793,
+                  -1.047031
+                ]
+              },
+              "shadow": {
+                "pixels": 6621644,
+                "a": -0.514039,
+                "b": 0.396403,
+                "residualCbCr": [
+                  -1.222256,
+                  -1.648304
+                ]
+              },
+              "residualCbCr": [
+                -1.211682,
+                -1.717042
+              ]
+            },
+            "baseQuality": 89,
+            "bytes": 524336
+          }
+        ]
+      }
+    },
+    "1440p/digital-shamans-artur-perzyna-battlezone-presentation-c01-impr-denoised-m.webp": {
+      "artworkId": "2767c851-9816-8ba6-80c8-4f0862e600c0",
+      "sourceRevision": "7c32e0678fd23eb9a77079e13a7586bf6b69e9f4",
+      "sourceBlob": "7322b24d68f1dddf815976a1e7bfce1ce96f70b2",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 234360,
+      "sha256": "528c869dd71df2b44e1ce787b34982328faaa1344ea51a2a56862a3c4fe161b3",
+      "recipe": {
+        "quality": 92,
+        "method": 6,
+        "resize": "Lanczos",
+        "icc": "sRGB",
+        "encoder": "Pillow WebP",
+        "sourceGrade": "Approved Battlezone VR SDR PNG in sRGB"
+      }
+    },
+    "1440p/digital-shamans-artur-perzyna-battlezone-presentation-c02-impr-denoised-m.avif": {
+      "sourceBlob": "d5ba79dce4f854f7f4ad34acd71529a4833f7e79",
+      "sourceRevision": "7c32e0678fd23eb9a77079e13a7586bf6b69e9f4",
+      "artworkId": "8d54239e-ed13-82cb-9d81-0bd77b138482",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "recipe": {
+        "encoderVersion": "1.4.2",
+        "speed": 0,
+        "baseDepth": 10,
+        "baseChroma": "444",
+        "baseRange": "Full",
+        "baseCicp": [
+          1,
+          13,
+          1
+        ],
+        "gainMapDepth": 10,
+        "gainMapChroma": "444",
+        "gainMapDownscaling": 2,
+        "gainMapStandard": "ISO 21496-1",
+        "baseQuality": 89,
+        "gainMapQuality": 60,
+        "resize": "Lanczos",
+        "sourceGrade": "Approved Battlezone VR SDR PNG in sRGB",
+        "hdrSource": "ds-derived-pq-v1",
+        "derivedHdrHighlightNits": 1000,
+        "referenceWhiteNits": 203,
+        "hdrSha256": "4e6bcfdca5bd93cc1343d25f161506ab8d28b4431b2029bdc2a8bcff868fbb4e",
+        "hdrCicp": "1/16/1"
+      },
+      "colourCheck": {
+        "method": "bt709-rounded-srgb-lab-v1",
+        "browser": "Chromium 159.0.4402.78",
+        "sourceBlob": "d5ba79dce4f854f7f4ad34acd71529a4833f7e79",
+        "referenceSha256": "88af3b0c526de58aee65af6657680e068bd184802c39bb7e963e90ddbec68807",
+        "outputSha256": "61f2400deec8706bb640b900e4cb8563207507d815b2b45c5aeb44cb3493dac3",
+        "width": 2560,
+        "height": 1440,
+        "appliedCbCr": [
+          1.302515,
+          1.396068
+        ],
+        "reference": {
+          "pixels": 3686400,
+          "a": 0.550131,
+          "b": -17.255734
+        },
+        "decoded": {
+          "pixels": 3686400,
+          "a": 0.507838,
+          "b": -17.243282
+        },
+        "neutral": {
+          "pixels": 494316,
+          "a": 0.009905,
+          "b": -0.064729,
+          "residualCbCr": [
+            0.19765,
+            -0.098593
+          ]
+        },
+        "shadow": {
+          "pixels": 2911574,
+          "a": -0.043278,
+          "b": 0.008032,
+          "residualCbCr": [
+            -0.065332,
+            -0.122332
+          ]
+        },
+        "residualCbCr": [
+          -0.07217,
+          -0.116853
+        ]
+      },
+      "bytes": 314712,
+      "sha256": "61f2400deec8706bb640b900e4cb8563207507d815b2b45c5aeb44cb3493dac3",
+      "colourFeedback": {
+        "producer": "portfolio_avif.py",
+        "controller": "measured-chroma-response-v1",
+        "previous": [
+          {
+            "colourCheck": {
+              "method": "bt709-rounded-srgb-lab-v1",
+              "browser": "Chromium 159.0.4402.78",
+              "sourceBlob": "d5ba79dce4f854f7f4ad34acd71529a4833f7e79",
+              "referenceSha256": "88af3b0c526de58aee65af6657680e068bd184802c39bb7e963e90ddbec68807",
+              "outputSha256": "e45ba17e6a1a77284cfcd9b123428158317003491536e617db3d3f6b5031137c",
+              "width": 2560,
+              "height": 1440,
+              "appliedCbCr": [
+                0,
+                0
+              ],
+              "reference": {
+                "pixels": 3686400,
+                "a": 0.550131,
+                "b": -17.255734
+              },
+              "decoded": {
+                "pixels": 3686400,
+                "a": 0.060378,
+                "b": -16.859466
+              },
+              "neutral": {
+                "pixels": 494316,
+                "a": -0.16991,
+                "b": 0.089367,
+                "residualCbCr": [
+                  -0.499687,
+                  -0.819834
+                ]
+              },
+              "shadow": {
+                "pixels": 2911574,
+                "a": -0.494095,
+                "b": 0.397363,
+                "residualCbCr": [
+                  -1.292795,
+                  -1.385891
+                ]
+              },
+              "residualCbCr": [
+                -1.312235,
+                -1.406244
+              ]
+            },
+            "baseQuality": 89,
+            "bytes": 314230
+          }
+        ]
+      }
+    },
+    "4k/8d54239e-ed13-82cb-9d81-0bd77b138482.avif": {
+      "sourceBlob": "d5ba79dce4f854f7f4ad34acd71529a4833f7e79",
+      "sourceRevision": "7c32e0678fd23eb9a77079e13a7586bf6b69e9f4",
+      "artworkId": "8d54239e-ed13-82cb-9d81-0bd77b138482",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 3840,
+      "height": 2160,
+      "recipe": {
+        "encoderVersion": "1.4.2",
+        "speed": 0,
+        "baseDepth": 10,
+        "baseChroma": "444",
+        "baseRange": "Full",
+        "baseCicp": [
+          1,
+          13,
+          1
+        ],
+        "gainMapDepth": 10,
+        "gainMapChroma": "444",
+        "gainMapDownscaling": 2,
+        "gainMapStandard": "ISO 21496-1",
+        "baseQuality": 89,
+        "gainMapQuality": 60,
+        "resize": "native",
+        "sourceGrade": "Approved Battlezone VR SDR PNG in sRGB",
+        "hdrSource": "ds-derived-pq-v1",
+        "derivedHdrHighlightNits": 1000,
+        "referenceWhiteNits": 203,
+        "hdrSha256": "73ac87f7b1c1bb13eb02ec635c7eb9c6002df86676f59be1547817f634edeaed",
+        "hdrCicp": "1/16/1"
+      },
+      "colourCheck": {
+        "method": "bt709-rounded-srgb-lab-v1",
+        "browser": "Chromium 159.0.4402.78",
+        "sourceBlob": "d5ba79dce4f854f7f4ad34acd71529a4833f7e79",
+        "referenceSha256": "1181ced87a59756a4aad818b214fbd53574bbd0999347e102a23d86b66a04517",
+        "outputSha256": "7dcd8cbc78d34d4aac1ad04b46a0ceb008578ef77c2992a57f14dcfbd518308e",
+        "width": 3840,
+        "height": 2160,
+        "appliedCbCr": [
+          1.120242,
+          1.572608
+        ],
+        "reference": {
+          "pixels": 8294400,
+          "a": 0.526711,
+          "b": -17.206468
+        },
+        "decoded": {
+          "pixels": 8294400,
+          "a": 0.500518,
+          "b": -17.187208
+        },
+        "neutral": {
+          "pixels": 1095558,
+          "a": 0.017348,
+          "b": -0.027491,
+          "residualCbCr": [
+            0.106076,
+            0.036874
+          ]
+        },
+        "shadow": {
+          "pixels": 6537027,
+          "a": -0.028152,
+          "b": 0.032315,
+          "residualCbCr": [
+            -0.082237,
+            -0.086553
+          ]
+        },
+        "residualCbCr": [
+          -0.034736,
+          -0.153716
+        ]
+      },
+      "bytes": 563680,
+      "sha256": "7dcd8cbc78d34d4aac1ad04b46a0ceb008578ef77c2992a57f14dcfbd518308e",
+      "colourFeedback": {
+        "producer": "portfolio_avif.py",
+        "controller": "measured-chroma-response-v1",
+        "previous": [
+          {
+            "colourCheck": {
+              "method": "bt709-rounded-srgb-lab-v1",
+              "browser": "Chromium 159.0.4402.78",
+              "sourceBlob": "d5ba79dce4f854f7f4ad34acd71529a4833f7e79",
+              "referenceSha256": "1181ced87a59756a4aad818b214fbd53574bbd0999347e102a23d86b66a04517",
+              "outputSha256": "bfadeb72518ed8cb77f3870b0c45655f0de65ad58081f90652d5ed7ec8ebf43e",
+              "width": 3840,
+              "height": 2160,
+              "appliedCbCr": [
+                0,
+                0
+              ],
+              "reference": {
+                "pixels": 8294400,
+                "a": 0.526711,
+                "b": -17.206468
+              },
+              "decoded": {
+                "pixels": 8294400,
+                "a": 0.056442,
+                "b": -16.852994
+              },
+              "neutral": {
+                "pixels": 1095558,
+                "a": -0.176001,
+                "b": 0.12103,
+                "residualCbCr": [
+                  -0.592069,
+                  -0.783519
+                ]
+              },
+              "shadow": {
+                "pixels": 6537027,
+                "a": -0.476434,
+                "b": 0.371021,
+                "residualCbCr": [
+                  -1.140746,
+                  -1.523599
+                ]
+              },
+              "residualCbCr": [
+                -1.099737,
+                -1.621617
+              ]
+            },
+            "baseQuality": 89,
+            "bytes": 563590
+          }
+        ]
+      }
+    },
+    "1440p/digital-shamans-artur-perzyna-battlezone-presentation-c02-impr-denoised-m.webp": {
+      "artworkId": "8d54239e-ed13-82cb-9d81-0bd77b138482",
+      "sourceRevision": "7c32e0678fd23eb9a77079e13a7586bf6b69e9f4",
+      "sourceBlob": "d5ba79dce4f854f7f4ad34acd71529a4833f7e79",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 261526,
+      "sha256": "5f0d4115a8bc00b9dfa56d972941495545faeaaec5375fd0026eee77ec9491e2",
+      "recipe": {
+        "quality": 92,
+        "method": 6,
+        "resize": "Lanczos",
+        "icc": "sRGB",
+        "encoder": "Pillow WebP",
+        "sourceGrade": "Approved Battlezone VR SDR PNG in sRGB"
+      }
+    },
+    "1440p/digital-shamans-artur-perzyna-battlezone-presentation-c06-impr-denoised-m.avif": {
+      "sourceBlob": "4466316169b4369c4a420844577357371c05d592",
+      "sourceRevision": "7c32e0678fd23eb9a77079e13a7586bf6b69e9f4",
+      "artworkId": "e5e0b386-9547-8d62-b795-baf42bdb4944",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "recipe": {
+        "encoderVersion": "1.4.2",
+        "speed": 0,
+        "baseDepth": 10,
+        "baseChroma": "444",
+        "baseRange": "Full",
+        "baseCicp": [
+          1,
+          13,
+          1
+        ],
+        "gainMapDepth": 10,
+        "gainMapChroma": "444",
+        "gainMapDownscaling": 2,
+        "gainMapStandard": "ISO 21496-1",
+        "baseQuality": 89,
+        "gainMapQuality": 60,
+        "resize": "Lanczos",
+        "sourceGrade": "Approved Battlezone VR SDR PNG in sRGB",
+        "hdrSource": "ds-derived-pq-v1",
+        "derivedHdrHighlightNits": 1000,
+        "referenceWhiteNits": 203,
+        "hdrSha256": "a9b6fb1cb36f66d698adf761b2a16fd3e0bf0bd47e4d6e12a8b4946c07cb28d0",
+        "hdrCicp": "1/16/1"
+      },
+      "colourCheck": {
+        "method": "bt709-rounded-srgb-lab-v1",
+        "browser": "Chromium 159.0.4402.78",
+        "sourceBlob": "4466316169b4369c4a420844577357371c05d592",
+        "referenceSha256": "979d7b65393c31e694467e7b2eb76a5f92053c368701f9914e2b8ccaabf2b782",
+        "outputSha256": "55e8a45f1ac8e6a1c9bdd7edc4e9e95a6baf669034c3686cabc62fbc49106244",
+        "width": 2560,
+        "height": 1440,
+        "appliedCbCr": [
+          1.146625,
+          1.327036
+        ],
+        "reference": {
+          "pixels": 3686400,
+          "a": 1.435085,
+          "b": -20.849143
+        },
+        "decoded": {
+          "pixels": 3686400,
+          "a": 1.322338,
+          "b": -20.786738
+        },
+        "neutral": {
+          "pixels": 210785,
+          "a": -0.024321,
+          "b": -0.053285,
+          "residualCbCr": [
+            0.094367,
+            -0.258423
+          ]
+        },
+        "shadow": {
+          "pixels": 2708338,
+          "a": -0.107988,
+          "b": 0.058292,
+          "residualCbCr": [
+            -0.1906,
+            -0.359199
+          ]
+        },
+        "residualCbCr": [
+          -0.2035,
+          -0.388875
+        ]
+      },
+      "bytes": 323882,
+      "sha256": "55e8a45f1ac8e6a1c9bdd7edc4e9e95a6baf669034c3686cabc62fbc49106244",
+      "colourFeedback": {
+        "producer": "portfolio_avif.py",
+        "controller": "measured-chroma-response-v1",
+        "previous": [
+          {
+            "colourCheck": {
+              "method": "bt709-rounded-srgb-lab-v1",
+              "browser": "Chromium 159.0.4402.78",
+              "sourceBlob": "4466316169b4369c4a420844577357371c05d592",
+              "referenceSha256": "979d7b65393c31e694467e7b2eb76a5f92053c368701f9914e2b8ccaabf2b782",
+              "outputSha256": "777d48183a84aa2c23e7c91ef7ea70798bfcb0dc26118b551561458e17a0a95d",
+              "width": 2560,
+              "height": 1440,
+              "appliedCbCr": [
+                0,
+                0
+              ],
+              "reference": {
+                "pixels": 3686400,
+                "a": 1.435085,
+                "b": -20.849143
+              },
+              "decoded": {
+                "pixels": 3686400,
+                "a": 0.919099,
+                "b": -20.450054
+              },
+              "neutral": {
+                "pixels": 210785,
+                "a": -0.269092,
+                "b": 0.1898,
+                "residualCbCr": [
+                  -0.944499,
+                  -1.102155
+                ]
+              },
+              "shadow": {
+                "pixels": 2708338,
+                "a": -0.534937,
+                "b": 0.424247,
+                "residualCbCr": [
+                  -1.348751,
+                  -1.540034
+                ]
+              },
+              "residualCbCr": [
+                -1.287075,
+                -1.551918
+              ]
+            },
+            "baseQuality": 89,
+            "bytes": 323953
+          }
+        ]
+      }
+    },
+    "4k/e5e0b386-9547-8d62-b795-baf42bdb4944.avif": {
+      "sourceBlob": "4466316169b4369c4a420844577357371c05d592",
+      "sourceRevision": "7c32e0678fd23eb9a77079e13a7586bf6b69e9f4",
+      "artworkId": "e5e0b386-9547-8d62-b795-baf42bdb4944",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 3840,
+      "height": 2160,
+      "recipe": {
+        "encoderVersion": "1.4.2",
+        "speed": 0,
+        "baseDepth": 10,
+        "baseChroma": "444",
+        "baseRange": "Full",
+        "baseCicp": [
+          1,
+          13,
+          1
+        ],
+        "gainMapDepth": 10,
+        "gainMapChroma": "444",
+        "gainMapDownscaling": 2,
+        "gainMapStandard": "ISO 21496-1",
+        "baseQuality": 89,
+        "gainMapQuality": 60,
+        "resize": "native",
+        "sourceGrade": "Approved Battlezone VR SDR PNG in sRGB",
+        "hdrSource": "ds-derived-pq-v1",
+        "derivedHdrHighlightNits": 1000,
+        "referenceWhiteNits": 203,
+        "hdrSha256": "b65d8b88470be1341a0d7b3f00b73a0b6452ec87e34cf3d2b33fc80d8e961830",
+        "hdrCicp": "1/16/1"
+      },
+      "colourCheck": {
+        "method": "bt709-rounded-srgb-lab-v1",
+        "browser": "Chromium 159.0.4402.78",
+        "sourceBlob": "4466316169b4369c4a420844577357371c05d592",
+        "referenceSha256": "a78a12b868545153efb832679256932eba65b7da48bd0338c61ba608b96755b0",
+        "outputSha256": "8ec11c50903b2df75e1aacf0ca1f83226a766d6310ef453d9acd01dfd2567777",
+        "width": 3840,
+        "height": 2160,
+        "appliedCbCr": [
+          1.123189,
+          1.304056
+        ],
+        "reference": {
+          "pixels": 8294400,
+          "a": 1.418587,
+          "b": -20.809246
+        },
+        "decoded": {
+          "pixels": 8294400,
+          "a": 1.306243,
+          "b": -20.770565
+        },
+        "neutral": {
+          "pixels": 468362,
+          "a": -0.034581,
+          "b": -0.003671,
+          "residualCbCr": [
+            0.016536,
+            -0.197063
+          ]
+        },
+        "shadow": {
+          "pixels": 6087260,
+          "a": -0.105508,
+          "b": 0.041276,
+          "residualCbCr": [
+            -0.076152,
+            -0.550285
+          ]
+        },
+        "residualCbCr": [
+          -0.069321,
+          -0.611913
+        ]
+      },
+      "bytes": 649216,
+      "sha256": "8ec11c50903b2df75e1aacf0ca1f83226a766d6310ef453d9acd01dfd2567777",
+      "colourFeedback": {
+        "producer": "portfolio_avif.py",
+        "controller": "measured-chroma-response-v1",
+        "previous": [
+          {
+            "colourCheck": {
+              "method": "bt709-rounded-srgb-lab-v1",
+              "browser": "Chromium 159.0.4402.78",
+              "sourceBlob": "4466316169b4369c4a420844577357371c05d592",
+              "referenceSha256": "a78a12b868545153efb832679256932eba65b7da48bd0338c61ba608b96755b0",
+              "outputSha256": "827535f4e8a02f9788129751c6f827902e50514d013cb88a3e238bdbeb712e1d",
+              "width": 3840,
+              "height": 2160,
+              "appliedCbCr": [
+                0,
+                0
+              ],
+              "reference": {
+                "pixels": 8294400,
+                "a": 1.418587,
+                "b": -20.809246
+              },
+              "decoded": {
+                "pixels": 8294400,
+                "a": 0.935796,
+                "b": -20.45893
+              },
+              "neutral": {
+                "pixels": 468362,
+                "a": -0.269255,
+                "b": 0.256588,
+                "residualCbCr": [
+                  -1.118958,
+                  -0.935156
+                ]
+              },
+              "shadow": {
+                "pixels": 6087260,
+                "a": -0.499922,
+                "b": 0.38396,
+                "residualCbCr": [
+                  -1.169089,
+                  -1.622981
+                ]
+              },
+              "residualCbCr": [
+                -1.077289,
+                -1.672956
+              ]
+            },
+            "baseQuality": 89,
+            "bytes": 649255
+          }
+        ]
+      }
+    },
+    "1440p/digital-shamans-artur-perzyna-battlezone-presentation-c06-impr-denoised-m.webp": {
+      "artworkId": "e5e0b386-9547-8d62-b795-baf42bdb4944",
+      "sourceRevision": "7c32e0678fd23eb9a77079e13a7586bf6b69e9f4",
+      "sourceBlob": "4466316169b4369c4a420844577357371c05d592",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 253720,
+      "sha256": "d3edb801f80a3013c7f8e86c7ecefd5d816162782fe51f9b2bcc82d500c6e9b5",
+      "recipe": {
+        "quality": 92,
+        "method": 6,
+        "resize": "Lanczos",
+        "icc": "sRGB",
+        "encoder": "Pillow WebP",
+        "sourceGrade": "Approved Battlezone VR SDR PNG in sRGB"
+      }
+    },
+    "1440p/the-digital-shaman-battlezone.avif": {
+      "sourceBlob": "e4655897371fb4114d616ebef74c203db2674813",
+      "sourceRevision": "7c32e0678fd23eb9a77079e13a7586bf6b69e9f4",
+      "artworkId": "160c26f4-dd64-86b6-88ad-51adce7c4962",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "recipe": {
+        "encoderVersion": "1.4.2",
+        "speed": 0,
+        "baseDepth": 10,
+        "baseChroma": "444",
+        "baseRange": "Full",
+        "baseCicp": [
+          1,
+          13,
+          1
+        ],
+        "gainMapDepth": 10,
+        "gainMapChroma": "444",
+        "gainMapDownscaling": 2,
+        "gainMapStandard": "ISO 21496-1",
+        "baseQuality": 89,
+        "gainMapQuality": 60,
+        "resize": "Lanczos",
+        "sourceGrade": "Approved Battlezone VR SDR PNG in sRGB",
+        "hdrSource": "ds-derived-pq-v1",
+        "derivedHdrHighlightNits": 1000,
+        "referenceWhiteNits": 203,
+        "hdrSha256": "6bb2c589bfe24b2f378a9dab2c8a1fce6c5e1587e818ac294832828f03e871fc",
+        "hdrCicp": "1/16/1"
+      },
+      "colourCheck": {
+        "method": "bt709-rounded-srgb-lab-v1",
+        "browser": "Chromium 159.0.4402.78",
+        "sourceBlob": "e4655897371fb4114d616ebef74c203db2674813",
+        "referenceSha256": "8d7a5a07856f6f4befaecab9f656d22ddea7cb71430705a8868245e3a6ebfe2f",
+        "outputSha256": "3a92b9d8fa45932b1a583bb489bcbfa8ed9a05fee0b87cde4f2c7124c3641d43",
+        "width": 2560,
+        "height": 1440,
+        "appliedCbCr": [
+          1.103979,
+          0.875239
+        ],
+        "reference": {
+          "pixels": 3686400,
+          "a": 7.656204,
+          "b": -24.118305
+        },
+        "decoded": {
+          "pixels": 3686400,
+          "a": 7.631672,
+          "b": -24.23217
+        },
+        "neutral": {
+          "pixels": 36119,
+          "a": -0.093801,
+          "b": 0.03399,
+          "residualCbCr": [
+            -0.197326,
+            -0.471114
+          ]
+        },
+        "shadow": {
+          "pixels": 3519964,
+          "a": -0.019358,
+          "b": -0.122724,
+          "residualCbCr": [
+            0.28604,
+            -0.509986
+          ]
+        },
+        "residualCbCr": [
+          0.262456,
+          -0.520666
+        ]
+      },
+      "bytes": 174237,
+      "sha256": "3a92b9d8fa45932b1a583bb489bcbfa8ed9a05fee0b87cde4f2c7124c3641d43",
+      "colourFeedback": {
+        "producer": "portfolio_avif.py",
+        "controller": "measured-chroma-response-v1",
+        "previous": [
+          {
+            "colourCheck": {
+              "method": "bt709-rounded-srgb-lab-v1",
+              "browser": "Chromium 159.0.4402.78",
+              "sourceBlob": "e4655897371fb4114d616ebef74c203db2674813",
+              "referenceSha256": "8d7a5a07856f6f4befaecab9f656d22ddea7cb71430705a8868245e3a6ebfe2f",
+              "outputSha256": "bd0ed142599dc21508132d65948e802c6cded23ef81be10302a99d160044c681",
+              "width": 2560,
+              "height": 1440,
+              "appliedCbCr": [
+                0,
+                0
+              ],
+              "reference": {
+                "pixels": 3686400,
+                "a": 7.656204,
+                "b": -24.118305
+              },
+              "decoded": {
+                "pixels": 3686400,
+                "a": 7.229594,
+                "b": -23.672902
+              },
+              "neutral": {
+                "pixels": 36119,
+                "a": -0.235761,
+                "b": 0.156575,
+                "residualCbCr": [
+                  -0.73644,
+                  -0.963463
+                ]
+              },
+              "shadow": {
+                "pixels": 3519964,
+                "a": -0.427204,
+                "b": 0.449232,
+                "residualCbCr": [
+                  -1.471518,
+                  -0.787016
+                ]
+              },
+              "residualCbCr": [
+                -1.464741,
+                -0.82279
+              ]
+            },
+            "baseQuality": 89,
+            "bytes": 174090
+          }
+        ]
+      }
+    },
+    "4k/160c26f4-dd64-86b6-88ad-51adce7c4962.avif": {
+      "sourceBlob": "e4655897371fb4114d616ebef74c203db2674813",
+      "sourceRevision": "7c32e0678fd23eb9a77079e13a7586bf6b69e9f4",
+      "artworkId": "160c26f4-dd64-86b6-88ad-51adce7c4962",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 3840,
+      "height": 2160,
+      "recipe": {
+        "encoderVersion": "1.4.2",
+        "speed": 0,
+        "baseDepth": 10,
+        "baseChroma": "444",
+        "baseRange": "Full",
+        "baseCicp": [
+          1,
+          13,
+          1
+        ],
+        "gainMapDepth": 10,
+        "gainMapChroma": "444",
+        "gainMapDownscaling": 2,
+        "gainMapStandard": "ISO 21496-1",
+        "baseQuality": 89,
+        "gainMapQuality": 60,
+        "resize": "native",
+        "sourceGrade": "Approved Battlezone VR SDR PNG in sRGB",
+        "hdrSource": "ds-derived-pq-v1",
+        "derivedHdrHighlightNits": 1000,
+        "referenceWhiteNits": 203,
+        "hdrSha256": "9dfd4b7f826d972c10fa77326ee18227b216188a9ec836c3cf137209190f266d",
+        "hdrCicp": "1/16/1"
+      },
+      "colourCheck": {
+        "method": "bt709-rounded-srgb-lab-v1",
+        "browser": "Chromium 159.0.4402.78",
+        "sourceBlob": "e4655897371fb4114d616ebef74c203db2674813",
+        "referenceSha256": "663d78e4ccb7ae8f3b5ee9999a670f311e15cf85558c132b95fa4f9e2f343dbf",
+        "outputSha256": "55f0a5ddf363d4b60def61dfeef34f0849755036bc4f6082b6cd51f57d39abf1",
+        "width": 3840,
+        "height": 2160,
+        "appliedCbCr": [
+          1.038654,
+          0.72288
+        ],
+        "reference": {
+          "pixels": 8294400,
+          "a": 7.59141,
+          "b": -24.08896
+        },
+        "decoded": {
+          "pixels": 8294400,
+          "a": 7.607537,
+          "b": -24.211768
+        },
+        "neutral": {
+          "pixels": 80702,
+          "a": -0.091188,
+          "b": 0.041131,
+          "residualCbCr": [
+            -0.209462,
+            -0.419132
+          ]
+        },
+        "shadow": {
+          "pixels": 7919587,
+          "a": 0.022403,
+          "b": -0.130496,
+          "residualCbCr": [
+            0.392966,
+            -0.341169
+          ]
+        },
+        "residualCbCr": [
+          0.377852,
+          -0.383578
+        ]
+      },
+      "bytes": 299299,
+      "sha256": "55f0a5ddf363d4b60def61dfeef34f0849755036bc4f6082b6cd51f57d39abf1",
+      "colourFeedback": {
+        "producer": "portfolio_avif.py",
+        "controller": "measured-chroma-response-v1",
+        "previous": [
+          {
+            "colourCheck": {
+              "method": "bt709-rounded-srgb-lab-v1",
+              "browser": "Chromium 159.0.4402.78",
+              "sourceBlob": "e4655897371fb4114d616ebef74c203db2674813",
+              "referenceSha256": "663d78e4ccb7ae8f3b5ee9999a670f311e15cf85558c132b95fa4f9e2f343dbf",
+              "outputSha256": "dbd9b6774a50be50ec4c7001285043985bce1a2c1ffa61191d1c72af9e6c8e9f",
+              "width": 3840,
+              "height": 2160,
+              "appliedCbCr": [
+                0,
+                0
+              ],
+              "reference": {
+                "pixels": 8294400,
+                "a": 7.59141,
+                "b": -24.08896
+              },
+              "decoded": {
+                "pixels": 8294400,
+                "a": 7.229938,
+                "b": -23.673647
+              },
+              "neutral": {
+                "pixels": 80702,
+                "a": -0.228923,
+                "b": 0.167537,
+                "residualCbCr": [
+                  -0.777828,
+                  -0.881735
+                ]
+              },
+              "shadow": {
+                "pixels": 7919587,
+                "a": -0.36102,
+                "b": 0.420081,
+                "residualCbCr": [
+                  -1.299479,
+                  -0.564025
+                ]
+              },
+              "residualCbCr": [
+                -1.284887,
+                -0.628292
+              ]
+            },
+            "baseQuality": 89,
+            "bytes": 299033
+          }
+        ]
+      }
+    },
+    "1440p/the-digital-shaman-battlezone.webp": {
+      "artworkId": "160c26f4-dd64-86b6-88ad-51adce7c4962",
+      "sourceRevision": "7c32e0678fd23eb9a77079e13a7586bf6b69e9f4",
+      "sourceBlob": "e4655897371fb4114d616ebef74c203db2674813",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 170354,
+      "sha256": "93d0bc452ab287ede8e54791565b229cf32aba54d8d08eaf5056545a7a20c1bb",
+      "recipe": {
+        "quality": 92,
+        "method": 6,
+        "resize": "Lanczos",
+        "icc": "sRGB",
+        "encoder": "Pillow WebP",
+        "sourceGrade": "Approved Battlezone VR SDR PNG in sRGB"
+      }
+    }
+  }
+}

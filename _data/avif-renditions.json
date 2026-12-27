@@ -1261,6 +1261,232 @@
         "original": "Harbor_Technical_Wireframe_03_4k_Logos.jpg",
         "artworkId": "95fb3d75-3f51-8289-97d8-be92a2f92d3c"
       }
+    },
+    "battlezone-vr": {
+      "1440p/digital-shamans-artur-perzyna-battlezone-cg3d-1.avif": {
+        "blob": "fe7590e1b7fc10263e277cff7dfa3d848a9b8bbe",
+        "size": 428034,
+        "sha256": "d71da413d3634da6acf1872e43b161b52c50ef233add9aa17f6faf4a187a34e6",
+        "original": "digital-shamans-artur-perzyna-battlezone-cg3d-1.jpg",
+        "artworkId": "6e00b7ba-85fc-8eee-bf5b-080b56df4ab3"
+      },
+      "4k/6e00b7ba-85fc-8eee-bf5b-080b56df4ab3.avif": {
+        "blob": "17ec970a1c5d7f0279994de339b06f854c9106e2",
+        "size": 780044,
+        "sha256": "1346a3d22ae088ec01a2da908f149f5ab07b9648d7e5d5838bae1ebedb24863c",
+        "original": "digital-shamans-artur-perzyna-battlezone-cg3d-1.jpg",
+        "artworkId": "6e00b7ba-85fc-8eee-bf5b-080b56df4ab3"
+      },
+      "1440p/digital-shamans-artur-perzyna-battlezone-cg3d-2.avif": {
+        "blob": "75ad5b1d359b1ba6bb0dc207cbd1411b5e360f4c",
+        "size": 361048,
+        "sha256": "032eb8e93341f798304e78650574c7bef3e1d551ea61c2450ab29b37c22120d3",
+        "original": "digital-shamans-artur-perzyna-battlezone-cg3d-2.jpg",
+        "artworkId": "ddd147df-7d39-823c-96c3-44fe365092f2"
+      },
+      "4k/ddd147df-7d39-823c-96c3-44fe365092f2.avif": {
+        "blob": "d371b37f4d12b11eb0e6ea265637d32d4f36b9e1",
+        "size": 604824,
+        "sha256": "cca19edac4f6b33967051e3780a32672626e58152563fa7e231c75d6d598dcc1",
+        "original": "digital-shamans-artur-perzyna-battlezone-cg3d-2.jpg",
+        "artworkId": "ddd147df-7d39-823c-96c3-44fe365092f2"
+      },
+      "1440p/digital-shamans-artur-perzyna-battlezone-cg3d-3.avif": {
+        "blob": "cb1b1cdf7e0f95a430cb1dd46873c40c45d705aa",
+        "size": 432310,
+        "sha256": "5f4bdd95051a95cd2e793371f1738e039b4b4b995be9a279bfdec8dc6a184735",
+        "original": "digital-shamans-artur-perzyna-battlezone-cg3d-3.jpg",
+        "artworkId": "19c4c005-6007-8bfa-b822-e6e7aa65b9d0"
+      },
+      "4k/19c4c005-6007-8bfa-b822-e6e7aa65b9d0.avif": {
+        "blob": "8d6231aa73595340e89b0bdcf2aeddfe993f5883",
+        "size": 746485,
+        "sha256": "85cb0284b7b5fd7d2e1c92663a54bf91a1aa9d70bd64c10832b40e7d0928b006",
+        "original": "digital-shamans-artur-perzyna-battlezone-cg3d-3.jpg",
+        "artworkId": "19c4c005-6007-8bfa-b822-e6e7aa65b9d0"
+      },
+      "1440p/digital-shamans-artur-perzyna-battlezone-cg3d-4.avif": {
+        "blob": "e0e9aeaa277451894e87d966e63060dcb84b3bd7",
+        "size": 428278,
+        "sha256": "c12023f126e3b6dc1a33d35ef42cf8dd191a014ec84e897f43f346bdefce77ab",
+        "original": "digital-shamans-artur-perzyna-battlezone-cg3d-4.jpg",
+        "artworkId": "da9345ad-4c77-8da4-b08f-7ac355ab87a8"
+      },
+      "4k/da9345ad-4c77-8da4-b08f-7ac355ab87a8.avif": {
+        "blob": "11f684aacfa52b0e7093a8bb754e147a4dec880e",
+        "size": 709052,
+        "sha256": "64f9545c56e1f7ce585eb102d6c29ca952e7924fc6fecb40127ba41017b2a8c9",
+        "original": "digital-shamans-artur-perzyna-battlezone-cg3d-4.jpg",
+        "artworkId": "da9345ad-4c77-8da4-b08f-7ac355ab87a8"
+      },
+      "1440p/digital-shamans-artur-perzyna-battlezone-cg3d-5.avif": {
+        "blob": "b59400347c28546b1eee476424eed7b4568062a9",
+        "size": 382106,
+        "sha256": "58285810427607c4093aa2a4e854589cfa16c9235d9470feae5be9be19178a2d",
+        "original": "digital-shamans-artur-perzyna-battlezone-cg3d-5.jpg",
+        "artworkId": "50ac9bad-11f2-85ce-a74a-617b2282624b"
+      },
+      "4k/50ac9bad-11f2-85ce-a74a-617b2282624b.avif": {
+        "blob": "aed780b76c1ca69f101d3d545e4e31b6dd0db42d",
+        "size": 626206,
+        "sha256": "0e541b837cde41057daa25c6ed9213a9efea05b6a6a79205e399a3b7a8a66bc9",
+        "original": "digital-shamans-artur-perzyna-battlezone-cg3d-5.jpg",
+        "artworkId": "50ac9bad-11f2-85ce-a74a-617b2282624b"
+      },
+      "1440p/digital-shamans-artur-perzyna-battlezone-cg3d-6.avif": {
+        "blob": "a3a19f2e43795f34c9c0976e98837905f902003f",
+        "size": 426180,
+        "sha256": "352945de75cd854d799949c13c3ce4a3433b5835d25874e77f55ae46d1a0eb71",
+        "original": "digital-shamans-artur-perzyna-battlezone-cg3d-6.jpg",
+        "artworkId": "157f6f58-6464-8211-a122-657e46b88470"
+      },
+      "4k/157f6f58-6464-8211-a122-657e46b88470.avif": {
+        "blob": "1775766b057f7c9855975c8f9195b0f8663ec393",
+        "size": 691431,
+        "sha256": "bbd1c9f417e6b78915c5adbed126873a3009fd5d0e52b59300ec19608ba87544",
+        "original": "digital-shamans-artur-perzyna-battlezone-cg3d-6.jpg",
+        "artworkId": "157f6f58-6464-8211-a122-657e46b88470"
+      },
+      "1440p/digital-shamans-artur-perzyna-battlezone-cg3d-7.avif": {
+        "blob": "da90b2bb4c97131ef3d58854e539ab797f75e493",
+        "size": 438554,
+        "sha256": "cd26b6619ce330a1b9832e315538da5d9042c19ae94cf200773a6ea878d89801",
+        "original": "digital-shamans-artur-perzyna-battlezone-cg3d-7.jpg",
+        "artworkId": "b1162c9a-d897-8db3-a74f-1ac473b71822"
+      },
+      "4k/b1162c9a-d897-8db3-a74f-1ac473b71822.avif": {
+        "blob": "23e8a307f3a38650cf1c0afd02eba1962f17e615",
+        "size": 742401,
+        "sha256": "77d024040a4a3b1226183b803ca184797c234bb24523628fd9dc4846ce7efc65",
+        "original": "digital-shamans-artur-perzyna-battlezone-cg3d-7.jpg",
+        "artworkId": "b1162c9a-d897-8db3-a74f-1ac473b71822"
+      },
+      "1440p/digital-shamans-artur-perzyna-battlezone-cg3d-8.avif": {
+        "blob": "dfb298687e593399b395b2a3b13e34798dd9af70",
+        "size": 409765,
+        "sha256": "6f64c444f0d81a2fcb9d088da9f7a8ea9f8ce0ca5d631c2315db12c90f707079",
+        "original": "digital-shamans-artur-perzyna-battlezone-cg3d-8.jpg",
+        "artworkId": "d9a7e671-8b5a-8a7d-9153-34d6b76dfdfa"
+      },
+      "4k/d9a7e671-8b5a-8a7d-9153-34d6b76dfdfa.avif": {
+        "blob": "55969612d5e86753b02b67dc02710451357e4cd0",
+        "size": 733400,
+        "sha256": "def4267c7da59890d691dc2334ecf34c522a10ec68ba50acb503078ca46910b2",
+        "original": "digital-shamans-artur-perzyna-battlezone-cg3d-8.jpg",
+        "artworkId": "d9a7e671-8b5a-8a7d-9153-34d6b76dfdfa"
+      },
+      "1440p/digital-shamans-artur-perzyna-battlezone-presentation-a00b-impr2-denoised.avif": {
+        "blob": "c63c34981c77510927959a8a5aaeffa5eb78724f",
+        "size": 351100,
+        "sha256": "13d248ea87de2a157ffda2b942bbefb655ced2db999c7131a382a209d81e2ec0",
+        "original": "digital-shamans-artur-perzyna-battlezone-presentation-a00b-impr2-denoised.jpg",
+        "artworkId": "e55f8f1e-31af-8ca7-be65-1081672d07eb"
+      },
+      "4k/e55f8f1e-31af-8ca7-be65-1081672d07eb.avif": {
+        "blob": "ae0600047d0a90cf71ff9b7e47a7a89d728a9237",
+        "size": 587275,
+        "sha256": "bf3d36fbf4e1cf22dec35493c681a11aa839ee73b76d6774bf5638e0d8c61209",
+        "original": "digital-shamans-artur-perzyna-battlezone-presentation-a00b-impr2-denoised.jpg",
+        "artworkId": "e55f8f1e-31af-8ca7-be65-1081672d07eb"
+      },
+      "1440p/digital-shamans-artur-perzyna-battlezone-presentation-a01-impr-denoised.avif": {
+        "blob": "bb1385be3ee466b03444d599db5c32a096692a45",
+        "size": 351822,
+        "sha256": "5c46c261bd7ba032843d3a6f7f42a296b591f95552812ba6292bc50229f682da",
+        "original": "digital-shamans-artur-perzyna-battlezone-presentation-a01-impr-denoised.jpg",
+        "artworkId": "24299ccf-0938-87fb-b138-9a7e50b72d9d"
+      },
+      "4k/24299ccf-0938-87fb-b138-9a7e50b72d9d.avif": {
+        "blob": "abc5b8974a4843f1e945d53e27983b48e72495c5",
+        "size": 616117,
+        "sha256": "2cdaa9674b1cf34359310ccf6775c004bff89de6b2608620519642694842110f",
+        "original": "digital-shamans-artur-perzyna-battlezone-presentation-a01-impr-denoised.jpg",
+        "artworkId": "24299ccf-0938-87fb-b138-9a7e50b72d9d"
+      },
+      "1440p/digital-shamans-artur-perzyna-battlezone-presentation-a04-impr-denoised.avif": {
+        "blob": "a49cb4a0112deb03dd9f6deaa65fa4b0842e6f70",
+        "size": 228663,
+        "sha256": "f61e40b807dd9ea960c34be29d89fac0646546494e3ac72bbd12c43212806d88",
+        "original": "digital-shamans-artur-perzyna-battlezone-presentation-a04-impr-denoised.jpg",
+        "artworkId": "7b875814-ca2d-8cb0-aafc-8b4de050f537"
+      },
+      "4k/7b875814-ca2d-8cb0-aafc-8b4de050f537.avif": {
+        "blob": "a822d006dbf464a7733d0a71e6a29b17d9d2468a",
+        "size": 422603,
+        "sha256": "58dc89f2bbba4109b7557cd11cc403113ab4ab7a989f4b7a020f4198b2c6a30f",
+        "original": "digital-shamans-artur-perzyna-battlezone-presentation-a04-impr-denoised.jpg",
+        "artworkId": "7b875814-ca2d-8cb0-aafc-8b4de050f537"
+      },
+      "1440p/digital-shamans-artur-perzyna-battlezone-presentation-a10-impr-denoised.avif": {
+        "blob": "53aac5527f42cf4c5b5b50f1a5b0d54e5d9a324d",
+        "size": 356544,
+        "sha256": "af7f67d8c3509fb41e39d2d3e230f20254c35bb07178a560fb9bb46185a874d7",
+        "original": "digital-shamans-artur-perzyna-battlezone-presentation-a10-impr-denoised.jpg",
+        "artworkId": "dce86334-6445-8903-9556-5dd8eb625fac"
+      },
+      "4k/dce86334-6445-8903-9556-5dd8eb625fac.avif": {
+        "blob": "9b35bf8c73ab92b4e44f00d76728900822309248",
+        "size": 622567,
+        "sha256": "b34c1121d5eff4f13e4d5c16a2aafbb60608b6dcc4941420977e574efd367909",
+        "original": "digital-shamans-artur-perzyna-battlezone-presentation-a10-impr-denoised.jpg",
+        "artworkId": "dce86334-6445-8903-9556-5dd8eb625fac"
+      },
+      "1440p/digital-shamans-artur-perzyna-battlezone-presentation-c01-impr-denoised-m.avif": {
+        "blob": "608b5b3674a6b4ee93690f216ba12e95d3fc44ed",
+        "size": 287080,
+        "sha256": "a24a3477a1eb39d18a820c3bcc6f4429df4457bc13b5d26b0c0e942f93b2011c",
+        "original": "digital-shamans-artur-perzyna-battlezone-presentation-c01-impr-denoised-m.jpg",
+        "artworkId": "2767c851-9816-8ba6-80c8-4f0862e600c0"
+      },
+      "4k/2767c851-9816-8ba6-80c8-4f0862e600c0.avif": {
+        "blob": "e2c62036aa8eacc0c6b7bbfcfec790518ecdf9af",
+        "size": 525338,
+        "sha256": "096cbfee7e6b12db88192335bd4f31981fdce7cb1ccacaf185171dcdc4d1f556",
+        "original": "digital-shamans-artur-perzyna-battlezone-presentation-c01-impr-denoised-m.jpg",
+        "artworkId": "2767c851-9816-8ba6-80c8-4f0862e600c0"
+      },
+      "1440p/digital-shamans-artur-perzyna-battlezone-presentation-c02-impr-denoised-m.avif": {
+        "blob": "ed957a062958404e4b367af696a6a642fafd84d4",
+        "size": 314712,
+        "sha256": "61f2400deec8706bb640b900e4cb8563207507d815b2b45c5aeb44cb3493dac3",
+        "original": "digital-shamans-artur-perzyna-battlezone-presentation-c02-impr-denoised-m.jpg",
+        "artworkId": "8d54239e-ed13-82cb-9d81-0bd77b138482"
+      },
+      "4k/8d54239e-ed13-82cb-9d81-0bd77b138482.avif": {
+        "blob": "48cce9d6f54f24d4962c17cfce426703299ba875",
+        "size": 563680,
+        "sha256": "7dcd8cbc78d34d4aac1ad04b46a0ceb008578ef77c2992a57f14dcfbd518308e",
+        "original": "digital-shamans-artur-perzyna-battlezone-presentation-c02-impr-denoised-m.jpg",
+        "artworkId": "8d54239e-ed13-82cb-9d81-0bd77b138482"
+      },
+      "1440p/digital-shamans-artur-perzyna-battlezone-presentation-c06-impr-denoised-m.avif": {
+        "blob": "3467d86464ffbc1a23782fd69301703525cc2e56",
+        "size": 323882,
+        "sha256": "55e8a45f1ac8e6a1c9bdd7edc4e9e95a6baf669034c3686cabc62fbc49106244",
+        "original": "digital-shamans-artur-perzyna-battlezone-presentation-c06-impr-denoised-m.jpg",
+        "artworkId": "e5e0b386-9547-8d62-b795-baf42bdb4944"
+      },
+      "4k/e5e0b386-9547-8d62-b795-baf42bdb4944.avif": {
+        "blob": "e5b439547f79487528211f4d72a3e4f06f5f03f2",
+        "size": 649216,
+        "sha256": "8ec11c50903b2df75e1aacf0ca1f83226a766d6310ef453d9acd01dfd2567777",
+        "original": "digital-shamans-artur-perzyna-battlezone-presentation-c06-impr-denoised-m.jpg",
+        "artworkId": "e5e0b386-9547-8d62-b795-baf42bdb4944"
+      },
+      "1440p/the-digital-shaman-battlezone.avif": {
+        "blob": "03a5fec1cac43c0f39d5bcd2f17e576c59ca0d47",
+        "size": 174237,
+        "sha256": "3a92b9d8fa45932b1a583bb489bcbfa8ed9a05fee0b87cde4f2c7124c3641d43",
+        "original": "the-digital-shaman-battlezone.jpg",
+        "artworkId": "160c26f4-dd64-86b6-88ad-51adce7c4962"
+      },
+      "4k/160c26f4-dd64-86b6-88ad-51adce7c4962.avif": {
+        "blob": "b1721a290bbd474163360154134d9e6d59bcdd9c",
+        "size": 299299,
+        "sha256": "55f0a5ddf363d4b60def61dfeef34f0849755036bc4f6082b6cd51f57d39abf1",
+        "original": "the-digital-shaman-battlezone.jpg",
+        "artworkId": "160c26f4-dd64-86b6-88ad-51adce7c4962"
+      }
     }
   }
 }
