@@ -12,6 +12,7 @@ const standardAssets = [
 ];
 const scenarios = {
   'vertical-join-bottom-caption': ['stylised-artworks', standardAssets],
+  'persistent-comparison-captions': ['hb-egypt', standardAssets],
   'ten-image-comparison': ['stylised-artworks', standardAssets],
   'branding-vertical-join': ['branding', [...standardAssets, '/galleries/branding/branding.css']],
   'studio-gallery-metadata': ['vegetation', standardAssets, 'studio'],

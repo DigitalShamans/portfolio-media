@@ -1,4 +1,4 @@
-// Saved captions follow the visible artwork UUID, with authored captions as a fallback.
+// Captions belong to the gallery row. A variant can supply its own wording.
 (() => {
   const gallery = document.querySelector('.gallery');
   const template = document.querySelector('#gallery-caption-data');
@@ -13,10 +13,11 @@
     captions.set(filename.replace(/\.[^.]+$/, '.webp'), text);
   }
   let sequence = 0;
-  function showCaption(shot, text) {
-    const row = shot.closest('.gallery-asset') ?? shot;
+  function showCaption(shot, text, choices = []) {
+    const host = shot.closest('.shot-entry') ?? shot;
+    const row = shot.closest('.gallery-asset') ?? host;
     if (row.nextElementSibling?.classList.contains('shot--joined-above')) text = '';
-    let caption = shot.querySelector('.shot-caption');
+    let caption = host.querySelector('.shot-caption');
     if (!text) {
       if (caption) {
         const descriptions = (shot.getAttribute('aria-describedby') ?? '').split(/\s+/).filter(id => id && id !== caption.id);
@@ -31,10 +32,23 @@
       caption.className = 'shot-caption';
       caption.id = 'gallery-source-caption-' + (++sequence);
       const descriptions = [shot.getAttribute('aria-describedby'), caption.id].filter(Boolean);
-      shot.append(caption);
+      host.append(caption);
       shot.setAttribute('aria-describedby', descriptions.join(' '));
+      if (choices.length > 1) {
+        for (const choice of choices) {
+          const line = document.createElement('span');
+          line.textContent = choice;
+          caption.append(line);
+        }
+      }
     }
-    caption.textContent = text;
+    if (choices.length > 1) {
+      for (const line of caption.children) {
+        line.setAttribute('aria-hidden', String(line.textContent !== text));
+      }
+    } else if (caption.textContent !== text) {
+      caption.textContent = text;
+    }
   }
 
   function mount() {
@@ -64,32 +78,38 @@
   const catalogueUrl = template.dataset?.artworks;
   const access = globalThis.window?.galleryAccess;
   const ready = globalThis.window?.GalleryViewer?.ready;
-  if ((!catalogueUrl && !access) || typeof PortfolioMetadata === 'undefined' || !ready) {
+  if (!ready) {
     bindLegacy();
     return;
   }
-  const catalogue = access
-    ? PortfolioMetadata.loadProtectedArtworkCatalogue(access, ready)
-    : PortfolioMetadata.loadArtworkCatalogue(catalogueUrl);
-  void Promise.all([ready, catalogue])
+  let catalogue = Promise.resolve({});
+  if (typeof PortfolioMetadata !== 'undefined') {
+    if (access) catalogue = PortfolioMetadata.loadProtectedArtworkCatalogue(access, ready);
+    else if (catalogueUrl) catalogue = PortfolioMetadata.loadArtworkCatalogue(catalogueUrl);
+  }
+  void Promise.all([ready, catalogue.catch(() => ({}))])
     .then(([rendered, records]) => {
       if (!rendered?.items?.length) { bindLegacy(); return; }
-      function mountByIdentity() {
-        if (access && !access.isActive()) return;
-        for (const [index, item] of rendered.items.entries()) {
-          const variant = item.visibleVariant ?? 0;
+      const mounts = rendered.items.map((item, index) => {
+        const texts = item.filenames.map((filename, variant) => {
           const id = rendered.entries[index]?.artworkIds?.[variant];
           const record = id && Object.hasOwn(records, id) ? records[id] : undefined;
           const saved = typeof record?.caption === 'string' ? record.caption : '';
-          const fallback = captions.get(item.filenames[variant]);
-          const caption = saved.trim() ? saved : record?.fieldOrigins?.caption?.source === 'manual' ? '' : fallback;
-          showCaption(item.link, caption);
+          if (saved.trim()) return saved;
+          if (record?.fieldOrigins?.caption?.source !== 'manual') return captions.get(filename);
+        });
+        const choices = [...new Set(texts.filter(Boolean))];
+        function update() {
+          if (access && !access.isActive()) return;
+          showCaption(item.link, texts[item.visibleVariant ?? 0] || choices[0], choices);
         }
-      }
-      mountByIdentity();
+        if (choices.length > 1) item.link.addEventListener('gallery-artworkchange', update);
+        return update;
+      });
+      const mountRows = () => mounts.forEach(update => update());
+      mountRows();
       if (rendered.items.some(item => item.element?.classList.contains('shot--joined-above'))) {
-        observeRows(mountByIdentity);
+        observeRows(mountRows);
       }
-      gallery.addEventListener('gallery-artworkchange', mountByIdentity);
     }).catch(bindLegacy);
 })();
