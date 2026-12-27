@@ -15,6 +15,7 @@ import zlib
 import zipfile
 
 from portfolio_bt709 import write_base
+from portfolio_delivery import storage_key
 from portfolio_feedback import Feedback, measured, replay, require
 
 HERE = Path(__file__).resolve().parent
@@ -276,8 +277,7 @@ def prepare(job, directory, tools, scratch, spec, checkpoints):
     gate.verify_receipt(candidate, receipt, job["artworkId"], dims, tier, spec, gallery)
     gate.check_colour(receipt, spec["colour"])
     replay(receipt, spec, tier)
-    filename = (source.stem if preview else job["artworkId"]) + ".avif"
-    key = tier + "/" + filename
+    key = storage_key(tier, source.name)
     return candidate, key, {"specification": spec["id"], "files": {key: receipt}}
 
 

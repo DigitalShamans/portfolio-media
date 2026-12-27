@@ -154,7 +154,7 @@ def gallery_versions(tracked, webps, releases):
                     files_for_image['avif'] = asset_url(avif, tracked[avif])
                 routes = avif_index.get(folder, {})
                 for kind, key in [('avif', '1440p/' + avif.name),
-                                  ('originalAvif', f'4k/{artwork_id}.avif')]:
+                                  ('originalAvif', portfolio_delivery.delivery_key('4k', name, artwork_id))]:
                     if key not in routes or (kind == 'originalAvif' and not allows_full_size):
                         continue
                     record = routes[key]

@@ -291,12 +291,16 @@ def validate_gallery(root, gallery, touched, spec, decode, colour_jobs=None):
     included = members(read_json(folder / "gallery.json", []))
     require(included, f"{gallery}: no listed gallery artworks")
     expected = {}
+    old_native_keys = {}
     for name, artwork_id in included.items():
         stem = PurePosixPath(name).stem
         for ext in ("avif", "webp"):
             expected[f"1440p/{stem}.{ext}"] = (name, artwork_id)
         if artwork_id:
-            expected[f"4k/{artwork_id}.avif"] = (name, artwork_id)
+            storage = delivery_host.storage_key("4k", name)
+            require(storage not in expected, f"Duplicate native filename: {storage}")
+            expected[storage] = (name, artwork_id)
+            old_native_keys[delivery_host.delivery_key("4k", name, artwork_id)] = storage
     receipt_path = root / RECEIPTS / f"{gallery}.json"
     receipt_doc = read_json(receipt_path, {})
     # Only an explicit audit of the accepted historical bytes can use old evidence.
@@ -313,7 +317,16 @@ def validate_gallery(root, gallery, touched, spec, decode, colour_jobs=None):
         if hashlib.sha256(previous).hexdigest() == prior["receiptSha256"]:
             accepted = json.loads(previous)["files"]
             print(f"{gallery}: unchanged historical entries retain prior acceptance only")
-    receipts = receipt_doc.get("files", {})
+    # Historical receipts and deployed URLs used UUID keys. Verify their original
+    # evidence against the same bytes under the current storage filename.
+    def storage_keys(records):
+        mapped = {old_native_keys.get(key, key): value for key, value in records.items()}
+        require(len(mapped) == len(records), "Ambiguous native rendition receipt")
+        return mapped
+    receipts = storage_keys(receipt_doc.get("files", {}))
+    accepted = storage_keys(accepted)
+    if touched is not None:
+        touched = {old_native_keys.get(key, key) for key in touched}
     issues = []
     if touched is None:
         # A complete audit includes all receipted files, even when a file disappeared.
@@ -357,6 +370,7 @@ def validate_gallery(root, gallery, touched, spec, decode, colour_jobs=None):
                 replay(receipt, spec, key.split("/")[0])
                 if colour_jobs is not None:
                     colour_jobs.append({"file": f"galleries/{gallery}/{key}",
+                                        "deliveryKey": delivery_host.delivery_key(key.split("/")[0], name, artwork_id),
                                         "sha256": receipt["sha256"], "reference": reference})
             source_gallery = sources.get(name, gallery)
             replacement = releases.get(source_gallery, {}).get(name)
@@ -414,7 +428,7 @@ def main(argv=None):
             failures.extend(validate_gallery(private, gallery, touched, spec, decoder, colour_jobs))
     for job in colour_jobs:
         _, gallery, tier, name = job["file"].split("/")
-        key = f"{tier}/{name}"
+        key = job.pop("deliveryKey")
         job["url"] = delivery_host.url(gallery, key, routing[gallery][key])
     if failures:
         for failure in failures:

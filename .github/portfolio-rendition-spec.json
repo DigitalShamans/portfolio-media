@@ -17,6 +17,8 @@
   "full": {
     "directory": "4k",
     "dimensions": "native-approved-original",
+    "storageFilename": "<original-stem>.avif",
+    "deliveryFilename": "<artwork-uuid>.avif",
     "fallback": "approved-JPG",
     "maxBytesPerFile": null,
     "gainMapQuality": 60,

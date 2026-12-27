@@ -44,14 +44,26 @@ def records(root):
     return doc["galleries"]
 
 
+def storage_key(tier, original):
+    source = PurePosixPath(original)
+    require(tier in ("1440p", "4k") and source.name == original and source.suffix
+            and not any(character in original for character in ('\\', ':')), "Invalid rendition storage path")
+    return f"{tier}/{source.stem}.avif"
+
+
+def delivery_key(tier, original, artwork_id):
+    if tier == "4k":
+        return f"4k/{artwork_id}.avif"
+    return storage_key(tier, original)
+
+
 def url(slug, key, entry):
     require(re.fullmatch(r"[a-z0-9-]+", slug) and slug not in ("protected", "hb-rzstart"), "Invalid public gallery")
     require(re.fullmatch(r"(1440p|4k)/[A-Za-z0-9][A-Za-z0-9_.-]*\.avif", key), "Invalid AVIF path")
     tier, name = key.split("/")
     require(re.fullmatch(r"[a-f0-9]{40}", entry["blob"]) and re.fullmatch(r"[a-f0-9]{64}", entry["sha256"])
             and type(entry["size"]) is int and 0 < entry["size"] <= 100_000_000, "Invalid rendition identity")
-    expected = entry["artworkId"] if tier == "4k" else PurePosixPath(entry["original"]).stem
-    require(name == expected + ".avif", "AVIF path differs from original or UUID")
+    require(key == delivery_key(tier, entry["original"], entry["artworkId"]), "AVIF delivery identity mismatch")
     return f"{ORIGIN}/public-renditions/{slug}/{tier}/{entry['blob']}/{name}"
 
 
@@ -96,7 +108,7 @@ def prepare(root, gallery, entries, destination):
         shutil.copyfile(p, out)
     for key, entry in entries.items():
         data = download(gallery, key, entry)
-        out = destination/folder/key
+        out = destination/folder/storage_key(key.split("/")[0], entry["original"])
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_bytes(data)
     return destination

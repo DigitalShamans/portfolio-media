@@ -313,6 +313,26 @@ class FeedbackTests(unittest.TestCase):
 
 
 class RenditionTests(unittest.TestCase):
+    def test_native_filename_and_immutable_delivery_key(self):
+        original = 'Scene_04.WIP.jpg'
+        record = dict(original=original, artworkId=UUID, blob='a'*40, size=1, sha256='0'*64)
+        self.assertEqual(delivery.storage_key('4k', original), '4k/Scene_04.WIP.avif')
+        route = delivery.delivery_key('4k', original, UUID)
+        self.assertEqual(route, f'4k/{UUID}.avif')
+        self.assertTrue(delivery.url('example', route, record).endswith('/' + UUID + '.avif'))
+        self.assertEqual(delivery.delivery_key('1440p', original, UUID), '1440p/Scene_04.WIP.avif')
+        for unsafe in ('../other.jpg', 'a\\b.jpg', 'D:other.jpg', '..'):
+            with self.assertRaises(ValueError):
+                delivery.storage_key('4k', unsafe)
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            with patch.object(delivery, 'download', return_value=b'permanent content') as download:
+                work = delivery.prepare(root, 'example', {route: record}, root/'audit')
+                download.assert_called_once_with('example', route, record)
+            directory = work/'galleries/example/4k'
+            self.assertEqual([p.name for p in directory.iterdir()], ['Scene_04.WIP.avif'])
+            self.assertEqual((directory/'Scene_04.WIP.avif').read_bytes(), b'permanent content')
+
     def test_only_webp_gallery_images_and_exact_branding_exception_on_pages(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

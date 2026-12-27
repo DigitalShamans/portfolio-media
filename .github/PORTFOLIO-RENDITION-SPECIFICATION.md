@@ -6,7 +6,7 @@ This is the existing approved adaptive HDR AVIF delivery standard, consolidated 
 
 The public GitHub Pages checkout has a 1 GB budget. **WebP is the only gallery image format allowed there.** Store only the 2560 preview fallback at `galleries/<slug>/1440p/<stem>.webp`. This applies to Studio and Personal, all galleries, single-file edits, batches, exports and recovery. No AVIF at either size and no original JPG, PNG, alternate format or native 4K file may be checked in, copied into the site build or uploaded to Pages. Git ignores alone do not enforce this. The only current exception is the Branding gallery. Its 28 PNGs and one JPG are listed in the public build’s fixed Branding allowlist. This exception does not cover any AVIF or a new image.
 
-Store AVIFs in the private `DigitalShamans/portfolio-media-private` repository at `galleries/AVIF/<slug>/1440p/<stem>.avif` and `galleries/AVIF/<slug>/4k/<artwork-uuid>.avif`. Retain approved original JPGs under `galleries/JPG/<slug>/` there and keep source PNGs under `galleries/PNG/<slug>/`. Keep RZ Start in `protected/` with its existing controls. Never recreate the former private folders `public`, `galleries_PNG` or `renditions`. Never add private masters or unpublished art to a delivery allowlist. Only approved renditions are accessible to visitors through Gallery Media. A private repository does not make those delivery URLs confidential.
+Store AVIFs in the private `DigitalShamans/portfolio-media-private` repository at `galleries/AVIF/<slug>/1440p/<stem>.avif` and `galleries/AVIF/<slug>/4k/<stem>.avif`. Use the exact original filename stem and case at both sizes. Keep the artwork UUID in the catalogue and receipts. Both delivery indexes retain the permanent 4K key `4k/<artwork-uuid>.avif`. Gallery Media resolves that key to the approved Git blob independently of its storage filename. Retain approved original JPGs under `galleries/JPG/<slug>/` there and keep source PNGs under `galleries/PNG/<slug>/`. Keep RZ Start in `protected/` with its existing controls. Never recreate the former private folders `public`, `galleries_PNG` or `renditions`. Never add private masters or unpublished art to a delivery allowlist. Only approved renditions are accessible to visitors through Gallery Media. A private repository does not make those delivery URLs confidential.
 
 Verify the exact source, UUID, revision, receipt, browser colour and fallback as specified. Bind each AVIF's blob, size, SHA-256, original filename and artwork UUID in private `public-renditions.json` and public `_data/avif-renditions.json`. Upload to private storage first. Verify each approved service URL, MIME type and exact bytes before switching the public mapping. Run the actual-file gate and check the published Studio and Personal routes. If private delivery fails, preserve working WebP and approved JPG fallbacks and repair the route. Never use public GitHub as temporary AVIF storage.
 
@@ -14,7 +14,7 @@ Verify the exact source, UUID, revision, receipt, browser colour and fallback as
 
 | | 2560 preview | Native 4K tier |
 |---|---|---|
-| Output | `galleries/AVIF/<gallery>/1440p/<original-stem>.avif (private)` | `galleries/AVIF/<gallery>/4k/<artwork-uuid>.avif (private)` |
+| Output | `galleries/AVIF/<gallery>/1440p/<original-stem>.avif (private)` | `galleries/AVIF/<gallery>/4k/<original-stem>.avif (private)` |
 | Source | Best approved original, not another compressed preview | Best approved native original, never an upscaled preview |
 | Resize | Lanczos, width at most 2560, retain aspect and orientation | Original native dimensions, retain aspect and orientation |
 | AVIF | Adaptive ISO 21496-1 HDR gain map | Same adaptive structure |
@@ -73,7 +73,7 @@ The example shows the job format. Replace placeholders with real approved values
 }
 ```
 
-For a supplied master add `hdr` with its filename. Set `hdrCicp` to `1/16/1` for BT.709 PQ or `9/16/9` for BT.2020 PQ on PNG or Y4M. Omit `hdrCicp` for tagged PQ AVIF masters. For `4k`, supply native working pixels and the matching native master if available. The output name uses the artwork UUID. Q89/Q60 applies automatically. No `qualityApproval` field is needed. Run separate jobs for each size and every batch member.
+For a supplied master add `hdr` with its filename. Set `hdrCicp` to `1/16/1` for BT.709 PQ or `9/16/9` for BT.2020 PQ on PNG or Y4M. Omit `hdrCicp` for tagged PQ AVIF masters. For `4k`, supply native working pixels and the matching native master if available. The output and encoder receipt use the original stem. When publishing, keep the 4K delivery entry keyed by artwork UUID in both delivery indexes. Preserve byte-identical historical receipts and existing links. Q89/Q60 applies automatically. No `qualityApproval` field is needed. Run separate jobs for each size and every batch member.
 
 ### How automatic correction works
 
