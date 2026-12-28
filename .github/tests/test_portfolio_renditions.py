@@ -247,6 +247,10 @@ class FeedbackTests(unittest.TestCase):
         replay(receipt, SPEC, "1440p")
         self.assertLessEqual(len(history)+1, 8)
         self.assertEqual(len(proof["appliedCbCr"]), 4)
+        with self.assertRaisesRegex(ValueError, "Unobserved perceptual"):
+            replay({**receipt,"recipe":{"baseQuality":89,"regionalChromaWeight":"d65-10-20"}}, SPEC, "1440p")
+        with self.assertRaisesRegex(ValueError, "Unknown regional"):
+            replay({**receipt,"recipe":{"baseQuality":89,"regionalChromaWeight":"other"}}, SPEC, "1440p")
         proof["appliedCbCr"][2] += 1
         with self.assertRaisesRegex(ValueError, "Applied offsets"):
             replay(receipt, SPEC, "1440p")
@@ -289,6 +293,68 @@ class FeedbackTests(unittest.TestCase):
             mixture = {"method":"ordered-chroma-blocks-v1", "anchors":[[4,-4,4,-4],[8,-8,8,-8]], "secondParts":32}
             averaged = planes("mixture", 6,-6,6,-6, blend=mixture)
             np.testing.assert_array_equal(averaged[:,[0,-1]], baseline[:,[0,-1]])
+
+    def test_perceptual_interpolation_requires_a_distinct_neutral_measurement(self):
+        from portfolio_feedback import distinct_neutral_error
+        proof = {"reference":{"a":0,"b":0}, "decoded":{"a":-.56,"b":.31},
+                 "neutral":{"a":.08,"b":1.10,"pixels":1024}, "shadow":{"a":-.72,"b":.13,"pixels":1024}}
+        self.assertTrue(distinct_neutral_error(proof, SPEC["colour"]))
+        for region, axis, value in (("shadow","pixels",1023), ("neutral","b",.1),
+                                    ("shadow","b",1.3), ("decoded","b",.9)):
+            changed = copy.deepcopy(proof)
+            changed[region][axis] = value
+            self.assertFalse(distinct_neutral_error(changed, SPEC["colour"]))
+        receipt = self.run_passes([(0,[0,0],1000)])
+        receipt["recipe"]["regionalChromaWeight"] = "d65-10-20"
+        with self.assertRaisesRegex(ValueError, "Unobserved perceptual"):
+            replay(receipt, SPEC, "1440p")
+
+    def test_perceptual_reference_and_four_probes_replay_without_changing_earlier_receipts(self):
+        readings = [(-.56,.31,.08,1.10,-.72,.13), (-.40,-.18,.15,1.04,-.58,-.38),
+                    (-.13,.35,.14,1.10,-.25,.19), (-.45,.01,.24,.77,-.63,-.14),
+                    (-.80,.29,-.18,1.07,-.96,.11), (.09,-.04,-.18,.19,.02,-.12)]
+        count=0
+        def encode(quality,offsets,blend=None):
+            nonlocal count
+            fa,fb,na,nb,sa,sb=readings[count]
+            count+=1
+            def region(a,b):
+                return {"pixels":2048,"a":a,"b":b,"residualCbCr":[0,0]}
+            proof={"method":SPEC["colour"]["method"],"browser":"Chromium 144","width":64,"height":64,
+                   "sourceBlob":"c"*40,"referenceSha256":"a"*64,"outputSha256":str(count)*64,
+                   "reference":{"pixels":4096,"a":0,"b":0},"decoded":{"pixels":4096,"a":fa,"b":fb},
+                   "neutral":region(na,nb),"shadow":region(sa,sb),"residualCbCr":[0,0],"appliedCbCr":offsets}
+            return proof,420000
+        q,fields=run_loop(SPEC,"1440p",89,encode)
+        receipt={**fields,"recipe":{"baseQuality":q,"regionalChromaWeight":"d65-10-20"}}
+        replay(receipt,SPEC,"1440p")
+        self.assertEqual(count,6)
+        del receipt["recipe"]["regionalChromaWeight"]
+        replay(receipt,SPEC,"1440p")
+
+    def test_perceptual_chroma_endpoints_preserve_luma_gamut_and_source(self):
+        try:
+            import numpy as np
+        except ImportError:
+            self.skipTest("NumPy required for private production")
+        from portfolio_bt709 import perceptual_weight, write_base
+        rgb = np.array([[[0,0,0],[128,128,128],[154,140,118],[140,75,60],[255,255,255]]], dtype=float)/255
+        source = rgb.copy()
+        weight = perceptual_weight(*rgb.transpose(2,0,1))[0]
+        self.assertEqual(weight[1],0)
+        self.assertTrue(0 < weight[2] < 1)
+        self.assertEqual(weight[3],1)
+        with tempfile.TemporaryDirectory() as tmp:
+            def planes(name,*offsets):
+                path=Path(tmp)/name
+                write_base(path,rgb,*offsets,perceptual=True)
+                return np.frombuffer(path.read_bytes().split(b'FRAME\n',1)[1],dtype='<u2').astype(int).reshape(3,5)
+            baseline=planes("raw")
+            delta=planes("two-ends",4,-4,-4,4)-baseline
+            np.testing.assert_array_equal(delta[0],np.zeros(5))
+            np.testing.assert_array_equal(delta[1:,[0,1,3,4]],[[0,-4,4,0],[0,4,-4,0]])
+            np.testing.assert_array_equal(planes("uniform",3,-2),planes("equal",3,-2,3,-2))
+        np.testing.assert_array_equal(rgb,source)
 
     def test_quantised_frame_and_shadow_responses_are_remeasured_and_replayed(self):
         steps = [

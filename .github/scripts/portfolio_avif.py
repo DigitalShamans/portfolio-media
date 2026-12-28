@@ -16,7 +16,7 @@ import zipfile
 
 from portfolio_bt709 import write_base
 from portfolio_delivery import storage_key
-from portfolio_feedback import Feedback, measured, replay, require
+from portfolio_feedback import Feedback, distinct_neutral_error, measured, replay, require
 
 HERE = Path(__file__).resolve().parent
 loader = importlib.util.spec_from_file_location("renditions", HERE / "validate-portfolio-renditions.py")
@@ -245,12 +245,18 @@ def prepare(job, directory, tools, scratch, spec, checkpoints):
                     "reference": reference_hash, "tools": tool_hashes, "command": "combine",
                     "alternateFormat": alternate.suffix, "versionInfo": info.stdout + info.stderr}
     candidate = scratch / "candidate.avif"
+    perceptual = used_perceptual = False
 
     def make_pass(q, offsets, blend=None):
+        nonlocal perceptual, used_perceptual
+        if offsets == [0, 0]:
+            perceptual = used_perceptual = False
         recipe["baseQuality"] = q
         with tempfile.TemporaryDirectory(dir=scratch) as work:
             base = Path(work) / "base.y4m"
-            write_base(base, pixels, *offsets, blend=blend)
+            write_base(base, pixels, *offsets, blend=blend, perceptual=perceptual)
+            if perceptual and len(offsets) == 4:
+                used_perceptual = True
             output = Path(work) / "encoded.avif"
             inputs = [fixed_inputs, encoder_options(recipe, cicp), offsets, hashlib.sha256(base.read_bytes()).hexdigest()]
             if blend:
@@ -263,6 +269,8 @@ def prepare(job, directory, tools, scratch, spec, checkpoints):
                 encode(encoder, alternate, cicp, base, output, recipe)
             require(decode(output) == dims, "Incorrect dimensions after encoding")
             proof = compare(reference, output, blob, offsets, spec["colour"])
+            if offsets == [0, 0]:
+                perceptual = distinct_neutral_error(proof, spec["colour"])
             if blend:
                 proof["appliedChromaBlend"] = blend
             require(proof["referenceSha256"] == reference_hash
@@ -276,6 +284,8 @@ def prepare(job, directory, tools, scratch, spec, checkpoints):
 
     _, fields = run_loop(spec, tier, quality, make_pass)
     recipe["chromaGamut"] = "source-srgb"
+    if used_perceptual:
+        recipe["regionalChromaWeight"] = "d65-10-20"
     receipt.update(fields)
     gate.verify_receipt(candidate, receipt, job["artworkId"], dims, tier, spec, gallery)
     gate.check_colour(receipt, spec["colour"])
