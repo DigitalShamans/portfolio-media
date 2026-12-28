@@ -60,6 +60,20 @@ def opposed_after_uniform(first, second, limit):
     return False
 
 
+def distinct_neutral_error(proof, colour):
+    """Find a neutral cast amplified beyond the frame while shadows still meet that axis limit."""
+    if any(proof[region]["pixels"] < colour["minimumRegionPixels"] for region in ("neutral", "shadow")):
+        return False
+    limit = colour["maxMeanAxisError"]
+    for axis in ("a", "b"):
+        frame = proof["decoded"][axis] - proof["reference"][axis]
+        neutral, shadow = proof["neutral"][axis], proof["shadow"][axis]
+        if (abs(shadow) <= limit and abs(frame) > limit and neutral * frame > 0
+                and abs(neutral) > abs(frame) + 2 * limit):
+            return True
+    return False
+
+
 def response_step(samples, bound):
     """Measure four chroma response directions and minimise the worst regional Lab bias."""
     origin, initial = samples[0]
@@ -278,5 +292,12 @@ def replay(receipt, spec, tier):
     state.observe(proof, quality, receipt.get("bytes"))
     require(state.done, "Colour feedback has not converged on a compliant file")
     require(state.used_opposed_probe == opposed, "Unobserved opposed regional probe")
+    if "regionalChromaWeight" in receipt["recipe"]:
+        require(receipt["recipe"]["regionalChromaWeight"] == "d65-10-20",
+                "Unknown regional chroma interpolation")
+        series = [step["colourCheck"] for step in trace["previous"] if step["baseQuality"] == quality] + [proof]
+        require(series[0]["appliedCbCr"] == [0, 0] and distinct_neutral_error(series[0], spec["colour"])
+                and any(len(p["appliedCbCr"]) == 4 for p in series),
+                "Unobserved perceptual chroma interpolation")
     if len(state.sizes) > 1:
         require(receipt.get("tuning", {}).get("attempts") == state.sizes, "Feedback size history mismatch")

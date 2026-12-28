@@ -3,7 +3,29 @@ import math
 from pathlib import Path
 
 
-def write_base(path, srgb, cb=0.0, cr=0.0, neutral_cb=None, neutral_cr=None, *, blend=None):
+def perceptual_weight(r, g, b):
+    """Interpolate grey and chromatic corrections using the reference's D65 chroma."""
+    import numpy as np
+    result = np.empty_like(r)
+    def linear(channel):
+        return np.where(channel <= .04045, channel / 12.92, ((channel + .055) / 1.055) ** 2.4)
+    def lab_f(channel):
+        return np.where(channel > (6/29)**3, np.cbrt(channel), channel * 841/108 + 4/29)
+    for y in range(0, r.shape[0], 128):
+        block = slice(y, y + 128)
+        red, green, blue = (linear(c[block]) for c in (r, g, b))
+        fx = lab_f((.4124564*red + .3575761*green + .1804375*blue) / .95047)
+        fy = lab_f(.2126729*red + .7151522*green + .0721750*blue)
+        fz = lab_f((.0193339*red + .1191920*green + .9503041*blue) / 1.08883)
+        chroma = np.hypot(500*(fx-fy), 200*(fy-fz))
+        # Chroma compression also mixes the colours immediately outside the
+        # measured C* < 5 neutrals into their fine detail.
+        t = np.clip((chroma - 10) / 10, 0, 1)
+        result[block] = t*t*(3 - 2*t)
+    return result
+
+
+def write_base(path, srgb, cb=0.0, cr=0.0, neutral_cb=None, neutral_cr=None, *, blend=None, perceptual=False):
     """Use a fresh, aligned float sRGB reference and cumulative Cb/Cr offsets in 10-bit codes."""
     import numpy as np
     if (srgb.ndim != 3 or srgb.shape[2] != 3 or not all(srgb.shape)
@@ -21,10 +43,13 @@ def write_base(path, srgb, cb=0.0, cr=0.0, neutral_cb=None, neutral_cr=None, *, 
     if neutral_cb is not None or neutral_cr is not None:
         if not all(isinstance(v, (int, float)) and math.isfinite(v) for v in (neutral_cb, neutral_cr)):
             raise ValueError('Expected two finite near-neutral chroma offsets')
-        # A continuous colour response shared by every pixel. The two endpoints
-        # compensate compression error at grey and at a 32/255 RGB channel spread.
-        spread = np.maximum(np.maximum(r, g), b) - np.minimum(np.minimum(r, g), b)
-        weight = np.minimum(spread * (255 / 32), 1.0)
+        # Both interpolations use original colour to select the measured response.
+        # The default reaches the chromatic endpoint at an RGB spread of 32/255.
+        if perceptual:
+            weight = perceptual_weight(r, g, b)
+        else:
+            spread = np.maximum(np.maximum(r, g), b) - np.minimum(np.minimum(r, g), b)
+            weight = np.minimum(spread * (255 / 32), 1.0)
         cb = neutral_cb + weight * (cb - neutral_cb)
         cr = neutral_cr + weight * (cr - neutral_cr)
         if blend is not None:
