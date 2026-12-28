@@ -49818,9 +49818,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/slag/1440p/artur-perzyna-2014-compose10.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-28T12:45:05.3192746+00:00"
         },
         "width": {
           "source": "derived",
@@ -49871,7 +49870,8 @@
       },
       "tags": [
         "Texture Atlas",
-        "Technical View"
+        "Technical View",
+        "Breakdown"
       ],
       "width": 1920,
       "height": 1080,
