@@ -13,6 +13,7 @@ from urllib.request import urlopen
 
 from portfolio_feedback import measured, replay
 import portfolio_delivery as delivery_host
+import shared_artworks
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -64,7 +65,19 @@ def affected(root, base):
     # Do not let a rename, new gallery member or a changed receipt bypass checks.
     changed = git(root, "diff", "--no-renames", "--name-only", "-z", "--diff-filter=AMD", base, "HEAD").decode("utf-8").split("\0")
     result = {}
-    local = read_json(root / "_data/gallery_delivery.json", {}).get("local_galleries", {})
+    config = "_data/gallery_delivery.json"
+    delivery = read_json(root / config, {})
+    local = delivery.get("local_galleries", {})
+    if config in changed:
+        previous = at_revision(root, base, config, {}).get("shared_artworks", {})
+        current = delivery.get("shared_artworks", {})
+        for uid in previous.keys() | current.keys():
+            if previous.get(uid) != current.get(uid):
+                for row in (previous.get(uid), current.get(uid)):
+                    if row:
+                        stem = PurePosixPath(row["original"]).stem
+                        result.setdefault(row["deliveryGallery"], set()).update(
+                            (f"1440p/{stem}.avif", f"1440p/{stem}.webp", f"4k/{stem}.avif"))
     if delivery_host.INDEX in changed:
         old_index = at_revision(root, base, delivery_host.INDEX, {}).get("galleries", {})
         delivery_host.routing_delta(root, base, old_index, delivery_host.records(root), result)
@@ -286,14 +299,22 @@ class Decoder:
         return avif_info(result.stdout + result.stderr, self.policy)
 
 
-def validate_gallery(root, gallery, touched, spec, decode, colour_jobs=None):
+def validate_gallery(root, gallery, touched, spec, decode, colour_jobs=None, shared=None):
     folder = root / "galleries" / gallery
     included = members(read_json(folder / "gallery.json", []))
     require(included, f"{gallery}: no listed gallery artworks")
     expected = {}
+    referenced = {}
     old_native_keys = {}
     for name, artwork_id in included.items():
         stem = PurePosixPath(name).stem
+        # A shared entry is certified with its owner's receipts. Still measure both
+        # preview sizes in an explicit consumer audit or when its own preview changes.
+        if name in (shared or {}):
+            for ext in ("avif", "webp"):
+                key = f"1440p/{stem}.{ext}"
+                referenced[key] = shared[name] / key
+            continue
         for ext in ("avif", "webp"):
             expected[f"1440p/{stem}.{ext}"] = (name, artwork_id)
         if artwork_id:
@@ -331,15 +352,16 @@ def validate_gallery(root, gallery, touched, spec, decode, colour_jobs=None):
     if touched is None:
         # A complete audit includes all receipted files, even when a file disappeared.
         touched = set(receipts) | {key for key in expected if key.startswith("1440p/") or (folder / key).is_file()}
-    if any(key.startswith("1440p/") for key in touched):
+    if referenced or any(key.startswith("1440p/") for key in touched):
         for extension in ("avif", "webp"):
             sizes = {}
-            for key in expected:
+            for key in expected.keys() | referenced.keys():
                 if key.startswith("1440p/") and key.endswith("." + extension):
-                    if not (folder / key).is_file():
+                    file = referenced.get(key, folder / key)
+                    if not file.is_file():
                         issues.append(f"{gallery}: missing included {key}")
                     else:
-                        sizes[key] = (folder / key).stat().st_size
+                        sizes[key] = file.stat().st_size
             if sizes:
                 issues.extend(f"{gallery} {extension}: {failure}" for failure in budget(f"{gallery} {extension}", sizes, spec["preview"]))
     approvals = read_json(root / "_data/public-gallery-originals.json", {}).get("galleries", {})
@@ -413,6 +435,8 @@ def main(argv=None):
     spec = read_json(root / SPEC_PATH)
     require(spec and spec["schemaVersion"] == 5, "Missing canonical portfolio rendition specification")
     galleries = affected(root, args.base) if args.base else {gallery: None for gallery in args.gallery}
+    owners = shared_artworks.sources(root, read_json(root / "_data/gallery_delivery.json", {}))
+    galleries = shared_artworks.audit_sources(galleries, owners)
     if not galleries:
         if args.colour_plan:
             args.colour_plan.write_text("[]", encoding="utf-8")
@@ -422,10 +446,14 @@ def main(argv=None):
     colour_jobs = []
     with tempfile.TemporaryDirectory() as scratch:
         decoder = Decoder(args.decoder, spec["avif"], Path(scratch))
-        for gallery, touched in sorted(galleries.items()):
+        prepared = {}
+        for gallery in sorted(galleries):
             require(re.fullmatch(r"[a-z0-9-]+", gallery), f"Invalid gallery slug {gallery}")
-            private = delivery_host.prepare(root, gallery, routing.get(gallery), Path(scratch)/"audit")
-            failures.extend(validate_gallery(private, gallery, touched, spec, decoder, colour_jobs))
+            prepared[gallery] = delivery_host.prepare(root, gallery, routing.get(gallery), Path(scratch)/"audit")
+        for gallery, touched in sorted(galleries.items()):
+            shared = {name: prepared[owner] / "galleries" / owner for (consumer, name), owner in owners.items()
+                      if consumer == gallery and consumer != owner}
+            failures.extend(validate_gallery(prepared[gallery], gallery, touched, spec, decoder, colour_jobs, shared))
     for job in colour_jobs:
         _, gallery, tier, name = job["file"].split("/")
         key = job.pop("deliveryKey")

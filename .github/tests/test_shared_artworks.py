@@ -44,3 +44,26 @@ class SharedArtworkTests(unittest.TestCase):
         self.binding["sourceGallery"] = "hb-rzstart"
         with self.assertRaises(ValueError):
             shared_artworks.sources(self.root, self.delivery)
+
+    def test_conflicting_second_placement(self):
+        manifest = self.root / "galleries/curated/gallery.json"
+        doc = json.loads(manifest.read_text())
+        doc["items"].append({"image": "same.jpg", "artworkIds": [None]})
+        manifest.write_text(json.dumps(doc))
+        with self.assertRaises(ValueError):
+            shared_artworks.sources(self.root, self.delivery)
+
+    def test_reject_duplicate_in_consumer(self):
+        (self.root / "galleries/curated/1440p/same.webp").write_bytes(b"fixture")
+        with self.assertRaises(ValueError):
+            shared_artworks.sources(self.root, self.delivery)
+
+    def test_retired_alias_requires_complete_owner_checks(self):
+        owners = shared_artworks.sources(self.root, self.delivery)
+        required = {"1440p/same.webp", "1440p/same.avif", "4k/same.avif"}
+        self.assertEqual(shared_artworks.audit_sources({"curated": {"1440p/same.webp"}}, owners),
+                         {"owner": required})
+        self.assertEqual(shared_artworks.audit_sources({"curated": {"1440p/other.webp"}}, owners),
+                         {"curated": {"1440p/other.webp"}, "owner": required})
+        self.assertEqual(shared_artworks.audit_sources({"curated": None}, owners),
+                         {"curated": None, "owner": required})

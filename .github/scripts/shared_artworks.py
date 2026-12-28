@@ -6,14 +6,20 @@ from pathlib import PurePosixPath
 
 def _placement(document, name, artwork_id):
     rows = document.get("items", []) if isinstance(document, dict) else document
+    found = False
     for row in rows:
         names = [row["image"]]
         if row.get("compare"):
             names.append(row["compare"])
         names.extend(row.get("additionalImages") or [])
-        if (name, artwork_id) in zip(names, row.get("artworkIds") or []):
-            return True
-    return False
+        ids = row.get("artworkIds") or []
+        for i, original in enumerate(names):
+            uid = ids[i] if i < len(ids) else None
+            if name == original or uid == artwork_id:
+                if (name, artwork_id) != (original, uid):
+                    return False
+                found = True
+    return found
 
 
 def sources(root, delivery):
@@ -39,8 +45,28 @@ def sources(root, delivery):
             jpg_owner = delivery.get("gallery_original_sources", {}).get(folder, {}).get(name, folder)
             if jpg_owner != gallery:
                 raise ValueError(f"Shared JPG owner mismatch for {folder}/{name}")
+            if folder != gallery:
+                copy = root / "galleries" / folder / "1440p" / PurePosixPath(name).with_suffix(".webp").name
+                if copy.exists():
+                    raise ValueError(f"Duplicate shared WebP for {folder}/{name}")
             owners[folder, name] = gallery
         preview = root / "galleries" / gallery / "1440p" / PurePosixPath(name).with_suffix(".webp").name
         if not preview.is_file():
             raise ValueError(f"Missing shared WebP for {gallery}/{name}")
     return owners
+
+
+def audit_sources(galleries, owners):
+    """Audit the stored files, including both tiers and fallback for every shared reference."""
+    for (consumer, original), owner in owners.items():
+        if consumer not in galleries or consumer == owner:
+            continue
+        stem = PurePosixPath(original).stem
+        keys = {f"1440p/{stem}.webp", f"1440p/{stem}.avif", f"4k/{stem}.avif"}
+        touched = galleries[consumer]
+        if touched is not None:
+            touched.difference_update(keys)
+        owned = galleries.setdefault(owner, set())
+        if owned is not None:
+            owned.update(keys)
+    return {folder: keys for folder, keys in galleries.items() if keys is None or keys}
