@@ -58,6 +58,10 @@ def preferred_image(images, rendition='preview'):
 
 def gallery_versions(tracked, webps, releases):
     avif_index = portfolio_delivery.records(ROOT)
+    catalogue = ROOT / 'artworks.json'
+    records = json.loads(catalogue.read_bytes())['artworks'] if catalogue.is_file() else {}
+    originals = ROOT / '_data/public-gallery-originals.json'
+    approved = json.loads(originals.read_bytes()).get('galleries', {}) if originals.is_file() else {}
     delivery = json.loads((ROOT / '_data/gallery_delivery.json').read_text(encoding='utf-8'))
     local_galleries = delivery.get('local_galleries', {})
     original_sources = delivery.get('gallery_original_sources', {})
@@ -164,6 +168,9 @@ def gallery_versions(tracked, webps, releases):
                     if record['original'] != name or record['artworkId'] != artwork_id:
                         raise ValueError(f'AVIF mapping mismatch for {folder}/{name}')
                     files_for_image[kind] = portfolio_delivery.url(owner, key, record)
+                shared_artworks.apply_links(records.get(artwork_id, {}), artwork_id, owner, name,
+                                            files_for_image, routes, webps, delivery,
+                                            approved.get(sources.get(name, folder), {}).get(name))
                 if (folder, name) in shared and not all(files_for_image.get(k) for k in ('preview', 'original', 'avif', 'originalAvif')):
                     raise ValueError(f'Incomplete shared rendition set for {folder}/{name}')
         versions[folder] = files
