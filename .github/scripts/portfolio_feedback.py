@@ -48,6 +48,18 @@ def measured(proof, policy):
     return max(map(abs, differences)) <= policy["maxMeanAxisError"] + 1e-9
 
 
+def opposed_after_uniform(first, second, limit):
+    """A colour cast persists while the same adjustment takes another region past neutral."""
+    for axis in (0, 1):
+        readings = list(zip(first[axis::2], second[axis::2]))
+        for sign in (-1, 1):
+            persistent = any(sign * before > limit and sign * after > limit for before, after in readings)
+            crossed = any(sign * before >= 0 > sign * after for before, after in readings)
+            if persistent and crossed:
+                return True
+    return False
+
+
 def response_step(samples, bound):
     """Measure four chroma response directions and minimise the worst regional Lab bias."""
     origin, initial = samples[0]
@@ -129,7 +141,7 @@ def measured_blend(samples, limit):
 
 class Feedback:
     """One instance per file. Never carry chroma compensation across qualities."""
-    def __init__(self, spec, tier, quality, controller=None):
+    def __init__(self, spec, tier, quality, controller=None, *, probe_opposed=False):
         self.policy = spec["colour"]
         self.limits = self.policy["feedback"]
         self.cap = spec["preview"]["maxBytesPerFile"] if tier == "1440p" else None
@@ -146,6 +158,8 @@ class Feedback:
         self.initial_region_errors = []
         self.samples = []
         self.blend = None
+        self.probe_opposed = probe_opposed
+        self.used_opposed_probe = False
 
     def observe(self, proof, quality, size):
         require(not self.done, "Unexpected pass after colour convergence")
@@ -204,6 +218,11 @@ class Feedback:
         new_conflict = (self.controller in (REGIONAL_CONTROLLER, CONTROLLER) and len(self.tried) == 1
                         and any(before <= limit < after for before, after in
                                 zip(self.initial_region_errors, regional_errors)))
+        if (self.probe_opposed and self.controller == CONTROLLER and len(self.samples) == 3
+                and len(self.tried) == 2 and not self.response
+                and opposed_after_uniform(self.samples[0][1], errors, limit)):
+            self.used_opposed_probe = True
+            new_conflict = True
         if self.controller and (self.response or (not self.tried and conflict) or new_conflict):
             self.response.append((self.offset * 2 if len(self.offset) == 2 else self.offset, errors))
             require(len(self.tried) + len(self.response) < self.limits["maxPassesPerQuality"],
@@ -250,11 +269,14 @@ def replay(receipt, spec, tier):
     require(isinstance(trace, dict) and trace.get("producer") == spec["colour"]["feedback"]["producer"]
             and isinstance(trace.get("previous"), list), "Missing automatic colour feedback history")
     quality = receipt["recipe"]["baseQuality"]
-    state = Feedback(spec, tier, quality, trace.get("controller"))
+    opposed = trace.get("opposedRegionProbe", False)
+    require(type(opposed) is bool, "Invalid opposed regional probe")
+    state = Feedback(spec, tier, quality, trace.get("controller"), probe_opposed=opposed)
     for attempt in trace["previous"]:
         require(isinstance(attempt, dict), "Invalid feedback record")
         state.observe(attempt.get("colourCheck"), attempt.get("baseQuality"), attempt.get("bytes"))
     state.observe(proof, quality, receipt.get("bytes"))
     require(state.done, "Colour feedback has not converged on a compliant file")
+    require(state.used_opposed_probe == opposed, "Unobserved opposed regional probe")
     if len(state.sizes) > 1:
         require(receipt.get("tuning", {}).get("attempts") == state.sizes, "Feedback size history mismatch")

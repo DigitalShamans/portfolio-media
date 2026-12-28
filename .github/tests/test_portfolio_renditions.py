@@ -172,6 +172,31 @@ class FeedbackTests(unittest.TestCase):
         legacy["colourCheck"]["appliedCbCr"] = [1.05, 2.1]
         replay(legacy, SPEC, "1440p")
 
+    def test_uniform_step_past_neutral_while_another_region_keeps_its_cast(self):
+        shadow = {"pixels": 1024, "a": -.08, "b": 0, "residualCbCr": [0, 0]}
+        early = [(-.32, [-1, -1], 400000, shadow),
+                 (-.25, [-.1, -.1], 400000, {**shadow, "a": .04})]
+        converged = self.run_passes([*early, (0, [0, 0], 400000)])
+        self.assertNotIn("opposedRegionProbe", converged["colourFeedback"])
+        result = self.run_passes([*early, (-.23, [-.1, -.1], 400000, {**shadow, "a": .06}),
+                                  (0, [0, 0], 400000)])
+        self.assertTrue(result["colourFeedback"]["opposedRegionProbe"])
+        self.assertEqual(self.calls[:3], [(89, [0, 0]), (89, [1, 1]), (89, [1.1, 1.1])])
+        self.assertEqual(len(self.calls[3][1]), 4)
+        # A receipt from the preceding encoder can record a further uniform
+        # correction for exactly these measurements and must still replay.
+        original = copy.deepcopy(result)
+        del original["colourFeedback"]["opposedRegionProbe"]
+        with self.assertRaisesRegex(ValueError, "Applied offsets"):
+            replay(original, SPEC, "1440p")
+        original["colourCheck"]["appliedCbCr"] = [1.2, 1.2]
+        replay(original, SPEC, "1440p")
+        result = self.run_passes([(-.32, [-1, -1], 400000), (0, [0, 0], 400000)])
+        self.assertNotIn("opposedRegionProbe", result["colourFeedback"])
+        result["colourFeedback"]["opposedRegionProbe"] = True
+        with self.assertRaisesRegex(ValueError, "Unobserved"):
+            replay(result, SPEC, "1440p")
+
     def test_nonzero_response_origin_obeys_the_bound_and_total_pass_budget(self):
         from portfolio_feedback import response_step
         self.assertEqual(response_step([([7, 0, 7, 0], [0, -.3, 0, -.5])], 8),

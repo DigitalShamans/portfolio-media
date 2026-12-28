@@ -157,7 +157,7 @@ class PassCheckpoints:
 def run_loop(spec, tier, quality, make_pass):
     """Follow every decision in order, freshly measuring new or verified checkpoint bytes."""
     controller = spec["colour"]["feedback"].get("controller")
-    state = Feedback(spec, tier, quality, controller)
+    state = Feedback(spec, tier, quality, controller, probe_opposed=True)
     previous = []
     while not state.done:
         quality, offset = state.quality, state.offset.copy()
@@ -174,6 +174,8 @@ def run_loop(spec, tier, quality, make_pass):
     fields = {"colourCheck": proof, "bytes": size, "sha256": proof["outputSha256"],
               "colourFeedback": {"producer": spec["colour"]["feedback"]["producer"],
                                  "controller": controller, "previous": previous}}
+    if state.used_opposed_probe:
+        fields["colourFeedback"]["opposedRegionProbe"] = True
     if len(state.sizes) > 1:
         fields["tuning"] = {"attempts": state.sizes}
     return quality, fields
