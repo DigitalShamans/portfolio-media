@@ -7,6 +7,12 @@
         "date": "2026-12-07",
         "blob": "356d5a413a22baa7f7bbcd4ee0129c9e316776f9",
         "summary": "Establish the independent Studio baseline with the existing gallery and artwork commentary."
+      },
+      {
+        "version": "0.02",
+        "date": "2026-12-27",
+        "blob": "0869b808087ed8b4f7110bd1da599d38cc119d33",
+        "summary": "Update the Egypt artwork filenames referenced by Studio gallery commentary."
       }
     ],
     "galleryCommentaryPersonal": [
@@ -15,6 +21,12 @@
         "date": "2026-12-07",
         "blob": "fb069fae76e771a1ba6987973d5bf4dbfaeebf30",
         "summary": "Establish the independent Personal baseline with the existing gallery and artwork commentary."
+      },
+      {
+        "version": "0.02",
+        "date": "2026-12-27",
+        "blob": "49f34e6527596a2baabe8700b2f4cdcaf461e249",
+        "summary": "Update the Egypt artwork filenames referenced by Personal gallery commentary."
       }
     ],
     "pageCommentaryStudio": [

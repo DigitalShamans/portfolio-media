@@ -4,10 +4,12 @@ Generated from `_data/eve_knowledge_versions.json`. Do not edit directly.
 
 ## Studio Gallery Commentary
 
+- **v0.02 — 2026-12-27:** Update the Egypt artwork filenames referenced by Studio gallery commentary.
 - **v0.01 — 2026-12-07:** Establish the independent Studio baseline with the existing gallery and artwork commentary.
 
 ## Personal Gallery Commentary
 
+- **v0.02 — 2026-12-27:** Update the Egypt artwork filenames referenced by Personal gallery commentary.
 - **v0.01 — 2026-12-07:** Establish the independent Personal baseline with the existing gallery and artwork commentary.
 
 ## Studio Page Commentary

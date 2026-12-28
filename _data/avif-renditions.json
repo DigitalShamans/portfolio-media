@@ -2583,6 +2583,1604 @@
         "original": "the-digital-shaman-set-022.jpg",
         "artworkId": "d3b2f43d-919b-8036-93fd-cf738c030ae0"
       }
+    },
+    "hb-egypt": {
+      "1440p/HB_Egypt_End_01.avif": {
+        "blob": "ef183f9ab106fe6b2ce87dacfc419a824d859a5b",
+        "size": 442794,
+        "sha256": "363e9df82d3e5699d9f350446032712a4752a616c9c74b5fcb37370bb82174a4",
+        "original": "HB_Egypt_End_01.jpg",
+        "artworkId": "1f5d3a73-fa9e-8896-8171-14f618e5032f"
+      },
+      "4k/1f5d3a73-fa9e-8896-8171-14f618e5032f.avif": {
+        "blob": "ad2d2653008590cfc89729ea310fc34b54439dc2",
+        "size": 1553407,
+        "sha256": "e52b255b48e7ffba0335dd5d9529f6bdf675970e6abe6a6f70cecace9b1bc3bd",
+        "original": "HB_Egypt_End_01.jpg",
+        "artworkId": "1f5d3a73-fa9e-8896-8171-14f618e5032f"
+      },
+      "1440p/HB_Egypt_End_01_Checker.avif": {
+        "blob": "0944255b018d06963e5ca7f31775fcab005df596",
+        "size": 338241,
+        "sha256": "ad2981127541d5acf13fecd21dd1673bf155336c0d0c00d56c5a37ebb5445ff2",
+        "original": "HB_Egypt_End_01_Checker.jpg",
+        "artworkId": "46247549-1a25-8790-bb6a-4ff7660b4c76"
+      },
+      "4k/46247549-1a25-8790-bb6a-4ff7660b4c76.avif": {
+        "blob": "6e5b25856b49cdd82d60da4512601ef1bce46930",
+        "size": 589972,
+        "sha256": "84d2bfa82ef56599db60e7c4f1051ab2ec8844573ce771fd86039a06f35051da",
+        "original": "HB_Egypt_End_01_Checker.jpg",
+        "artworkId": "46247549-1a25-8790-bb6a-4ff7660b4c76"
+      },
+      "1440p/HB_Egypt_End_01_Wireframe.avif": {
+        "blob": "e5478aa400024b1c014c97de197db488557748e8",
+        "size": 439268,
+        "sha256": "b7ad7a675dbc5d292eeeab8ef5c39f1cbe919ff35d6a7475ff1db7c5963ae81f",
+        "original": "HB_Egypt_End_01_Wireframe.jpg",
+        "artworkId": "d74b4dee-6f10-8d78-b33c-97b7d6a599f8"
+      },
+      "4k/d74b4dee-6f10-8d78-b33c-97b7d6a599f8.avif": {
+        "blob": "41b8919b10edd28d5547d8ee2f511422ead9ab10",
+        "size": 2734563,
+        "sha256": "8926fbe9bd59b674f5d6e675e3331bd57de0bd5118a0f3c0334d0243007d18de",
+        "original": "HB_Egypt_End_01_Wireframe.jpg",
+        "artworkId": "d74b4dee-6f10-8d78-b33c-97b7d6a599f8"
+      },
+      "1440p/HB_Egypt_Passage_A_02.avif": {
+        "blob": "adf2b9839177974a7921031a1884a76a6db8c010",
+        "size": 445064,
+        "sha256": "8e5b09ac349f5c056ace1c9034860586d14b8cbc8a5434841de89c84dfdd05df",
+        "original": "HB_Egypt_Passage_A_02.jpg",
+        "artworkId": "81002c9c-dfb0-8448-a29c-596e7a02daf9"
+      },
+      "4k/81002c9c-dfb0-8448-a29c-596e7a02daf9.avif": {
+        "blob": "32febd62e814af6b70531f970a8f5406e01a59e8",
+        "size": 1119582,
+        "sha256": "a7740612ba00c49d7e579fd25a30f460ea88521a269271b2dcecf916f069f796",
+        "original": "HB_Egypt_Passage_A_02.jpg",
+        "artworkId": "81002c9c-dfb0-8448-a29c-596e7a02daf9"
+      },
+      "1440p/HB_Egypt_Passage_A_02_Checker.avif": {
+        "blob": "07757543d80f2274522139ff5085f03b89479f9d",
+        "size": 377348,
+        "sha256": "6c898472e0f1bf525c89b7b8541b696588db51c99c12e53eb08550a2fc4183c3",
+        "original": "HB_Egypt_Passage_A_02_Checker.jpg",
+        "artworkId": "60d8a5fb-fcc4-88af-b72d-1f8866489ba4"
+      },
+      "4k/60d8a5fb-fcc4-88af-b72d-1f8866489ba4.avif": {
+        "blob": "3bf67f9ff30f889466f5521dadba471c206adcf9",
+        "size": 630331,
+        "sha256": "99411c35b5f71f6d45e232672c7ff7ec4f65a54f70e35b4fafe9cca15ed5450e",
+        "original": "HB_Egypt_Passage_A_02_Checker.jpg",
+        "artworkId": "60d8a5fb-fcc4-88af-b72d-1f8866489ba4"
+      },
+      "1440p/HB_Egypt_Passage_A_02_Wireframe.avif": {
+        "blob": "eea8402cd530b0841f4cf42e09e932cbc8ac9ed1",
+        "size": 432885,
+        "sha256": "987abb7d844fbb5bdc2b0d8b23ee3102adeb673221e5ddfea7d26ccdf49e2f9a",
+        "original": "HB_Egypt_Passage_A_02_Wireframe.jpg",
+        "artworkId": "8336f698-e567-8001-a760-70b95b97f952"
+      },
+      "4k/8336f698-e567-8001-a760-70b95b97f952.avif": {
+        "blob": "799b1030855c7aa8ff3c68ba805131ef1c381b2b",
+        "size": 2163267,
+        "sha256": "c2842a76f0963363ded7b714f33a2fe6c3dcfe5d1643793016f804bbc56d4daa",
+        "original": "HB_Egypt_Passage_A_02_Wireframe.jpg",
+        "artworkId": "8336f698-e567-8001-a760-70b95b97f952"
+      },
+      "1440p/HB_Egypt_Passage_A_03.avif": {
+        "blob": "2e1981516e6b21eae1653fd43450d9486cb9a7f3",
+        "size": 415404,
+        "sha256": "b3f9fde4db384259831a28b5e59740e97e077e17c7e4ad214259d63b4e999efe",
+        "original": "HB_Egypt_Passage_A_03.jpg",
+        "artworkId": "09ca8f89-8aee-83e1-a052-640089b1949e"
+      },
+      "4k/09ca8f89-8aee-83e1-a052-640089b1949e.avif": {
+        "blob": "624a87e7814b43393f45916e2dafc41686b7a269",
+        "size": 893288,
+        "sha256": "04885ea014b86a52c8a9997bad135965fbaf3d119bab561bcc54ca22b246e8c3",
+        "original": "HB_Egypt_Passage_A_03.jpg",
+        "artworkId": "09ca8f89-8aee-83e1-a052-640089b1949e"
+      },
+      "1440p/HB_Egypt_Passage_A_03_Checker.avif": {
+        "blob": "a2e63828761bff41ce81a54f5b8045765271a55b",
+        "size": 401442,
+        "sha256": "ce8dc79261df6bb0386ac67013b8293e611c8e1cfe98b25024baff77172ee6f5",
+        "original": "HB_Egypt_Passage_A_03_Checker.jpg",
+        "artworkId": "2dd805ec-7192-8116-ba5d-02b9318e3340"
+      },
+      "4k/2dd805ec-7192-8116-ba5d-02b9318e3340.avif": {
+        "blob": "ccc9d5dc6625150d8a5a3f3617994f1706563f93",
+        "size": 687504,
+        "sha256": "6258a6b62b5e0f4094509155dd75de27091c31e03c013cfbbb6ff62f032737a5",
+        "original": "HB_Egypt_Passage_A_03_Checker.jpg",
+        "artworkId": "2dd805ec-7192-8116-ba5d-02b9318e3340"
+      },
+      "1440p/HB_Egypt_Passage_A_03_Wireframe.avif": {
+        "blob": "fc0112ef667cea67ceeae3c589bc9862f92120fe",
+        "size": 447629,
+        "sha256": "b8b7cb1cf6e4d0352f65fba651a2d5bac43d1cf43881d345356fcdb63e3d9429",
+        "original": "HB_Egypt_Passage_A_03_Wireframe.jpg",
+        "artworkId": "d4259150-b66b-89d5-99eb-b5b2b381c1f3"
+      },
+      "4k/d4259150-b66b-89d5-99eb-b5b2b381c1f3.avif": {
+        "blob": "3833618e4509846134226f9537a870a9155e3e8b",
+        "size": 2045203,
+        "sha256": "14f2974e79f95559fdabdd0a7a1f976ff0d1c7a506981812bf4fbbc88ab15e53",
+        "original": "HB_Egypt_Passage_A_03_Wireframe.jpg",
+        "artworkId": "d4259150-b66b-89d5-99eb-b5b2b381c1f3"
+      },
+      "1440p/HB_Egypt_Passage_A_04.avif": {
+        "blob": "17db307d0fc92b75fb404164f179488eb00a8427",
+        "size": 413801,
+        "sha256": "aafd950e542c268a70a3e5774d55c628d0e88594508139edf32b7eeb763b9a15",
+        "original": "HB_Egypt_Passage_A_04.jpg",
+        "artworkId": "5526192d-b52b-83c0-be58-4b5127f7eb9f"
+      },
+      "4k/5526192d-b52b-83c0-be58-4b5127f7eb9f.avif": {
+        "blob": "ab7c9052edc170777729c108a3a40568c14bc8fe",
+        "size": 1068347,
+        "sha256": "19375916e179b385580aff99f48b3aaf6ec4319da9b54fa577950f9cd6047c8e",
+        "original": "HB_Egypt_Passage_A_04.jpg",
+        "artworkId": "5526192d-b52b-83c0-be58-4b5127f7eb9f"
+      },
+      "1440p/HB_Egypt_Passage_A_04_Checker.avif": {
+        "blob": "07f01ee01ace25dcbd4e5a951bd095c28651865f",
+        "size": 327421,
+        "sha256": "503469823a40d387aff9c21b6dd6fed73e00c06ef5b93b2234c2c72e342106f2",
+        "original": "HB_Egypt_Passage_A_04_Checker.jpg",
+        "artworkId": "b4a3f4cf-f743-892b-b236-7897e6aa4845"
+      },
+      "4k/b4a3f4cf-f743-892b-b236-7897e6aa4845.avif": {
+        "blob": "be7cc450404de186f49f3d786e603df751f3918a",
+        "size": 562816,
+        "sha256": "15e0eaae171ff2a297d4a47e11a660a6c1ae5289315db2f1f58764cd72f483b2",
+        "original": "HB_Egypt_Passage_A_04_Checker.jpg",
+        "artworkId": "b4a3f4cf-f743-892b-b236-7897e6aa4845"
+      },
+      "1440p/HB_Egypt_Passage_A_04_Wireframe.avif": {
+        "blob": "88b70e2a45bb5b5971ed1975800509b49f45fcc2",
+        "size": 447655,
+        "sha256": "226e55736464439149326fde4ed2c95d74139107a5eb3095b83d6ddfff841200",
+        "original": "HB_Egypt_Passage_A_04_Wireframe.jpg",
+        "artworkId": "7e1f6373-e6a1-8689-9b6a-d381adbd310a"
+      },
+      "4k/7e1f6373-e6a1-8689-9b6a-d381adbd310a.avif": {
+        "blob": "76fcc90ccd21944594ec6c11c22b171094c4e03f",
+        "size": 1505671,
+        "sha256": "d13ae58a44d7d68d24987b3d345bc02c3a20e805d8fd5f042944ff64642e3218",
+        "original": "HB_Egypt_Passage_A_04_Wireframe.jpg",
+        "artworkId": "7e1f6373-e6a1-8689-9b6a-d381adbd310a"
+      },
+      "1440p/HB_Egypt_Passage_B_01.avif": {
+        "blob": "6b5fdb09b41b05bbd7d38eb2712788bfaa0da862",
+        "size": 396471,
+        "sha256": "63eb404486b8d0eaa9e3d53740e930a1ca49a4d047a7b90b9301b11d5f32f09e",
+        "original": "HB_Egypt_Passage_B_01.jpg",
+        "artworkId": "cc4b0e49-faca-819b-983a-7b8510dcb7d2"
+      },
+      "4k/cc4b0e49-faca-819b-983a-7b8510dcb7d2.avif": {
+        "blob": "468a10a9e9c288f3c8733566b09e7ff50327e373",
+        "size": 911970,
+        "sha256": "7d75470c24c96d82f5e6dff36beb3ea38c1c37776787f08f80594e568f933b81",
+        "original": "HB_Egypt_Passage_B_01.jpg",
+        "artworkId": "cc4b0e49-faca-819b-983a-7b8510dcb7d2"
+      },
+      "1440p/HB_Egypt_Passage_B_01_Checker.avif": {
+        "blob": "87a7e9b16cf6501fa3e936bb63d3d721b282a4f6",
+        "size": 412137,
+        "sha256": "86db47eef057bda18775ad49e339d0f9fdd430bdd27ee3a6f1a6a0a0985ed69f",
+        "original": "HB_Egypt_Passage_B_01_Checker.jpg",
+        "artworkId": "64183eff-e390-8b1d-8b6e-76d7a286ee34"
+      },
+      "4k/64183eff-e390-8b1d-8b6e-76d7a286ee34.avif": {
+        "blob": "bb2c0e3641c48c774f3d28d6d706fb298590f330",
+        "size": 714129,
+        "sha256": "1bec513cae6a25725a432038059dae4f4bb225f2dec3e0228467870e27972829",
+        "original": "HB_Egypt_Passage_B_01_Checker.jpg",
+        "artworkId": "64183eff-e390-8b1d-8b6e-76d7a286ee34"
+      },
+      "1440p/HB_Egypt_Passage_B_01_Wireframe.avif": {
+        "blob": "e0af8802d5a137b9b73e6a3996366366123c13f8",
+        "size": 434317,
+        "sha256": "7b9437132266197f0fb1a0acd9e93f35fcae12c9a587e93fcf6192aaa76cc684",
+        "original": "HB_Egypt_Passage_B_01_Wireframe.jpg",
+        "artworkId": "76c7ad4c-bdfa-8dfc-a1c8-c7aa901b14cc"
+      },
+      "4k/76c7ad4c-bdfa-8dfc-a1c8-c7aa901b14cc.avif": {
+        "blob": "9508d9a3db794adf7c448dab5749511c9c04297c",
+        "size": 1616007,
+        "sha256": "096f04d110b38caa2bd1598f48f1faea12f588954487d38994ee5dd4b0b7047e",
+        "original": "HB_Egypt_Passage_B_01_Wireframe.jpg",
+        "artworkId": "76c7ad4c-bdfa-8dfc-a1c8-c7aa901b14cc"
+      },
+      "1440p/HB_Egypt_Passage_B_02.avif": {
+        "blob": "cb228c508a8b7758d67c5573a0d3ae0167e60b08",
+        "size": 411341,
+        "sha256": "f22d34d857d8a207468a0cf09eca9502cdcd9452f4444164f810d9e79a33f0b4",
+        "original": "HB_Egypt_Passage_B_02.jpg",
+        "artworkId": "77fd3bde-c337-8944-a0ae-b66ffa113ff2"
+      },
+      "4k/77fd3bde-c337-8944-a0ae-b66ffa113ff2.avif": {
+        "blob": "36193a305805653bcf47a8e448adffb307968a86",
+        "size": 937206,
+        "sha256": "757ab53848a5620c11eb5f4749d0b8dbffc86f7199868070348f8680af7b3232",
+        "original": "HB_Egypt_Passage_B_02.jpg",
+        "artworkId": "77fd3bde-c337-8944-a0ae-b66ffa113ff2"
+      },
+      "1440p/HB_Egypt_Passage_B_02_Checker.avif": {
+        "blob": "5cea088e94c3d43a973cf12f2ddd24698feadecc",
+        "size": 379045,
+        "sha256": "cc7bbdbfc1074ae86e3aecaba483ae9bf9097106236036c4a9a11ad610443b5d",
+        "original": "HB_Egypt_Passage_B_02_Checker.jpg",
+        "artworkId": "5d7dee4d-cbc0-8828-8ce4-ae36864f5fd8"
+      },
+      "4k/5d7dee4d-cbc0-8828-8ce4-ae36864f5fd8.avif": {
+        "blob": "6be83742d9de4353ee65d7c475e673b531f6a230",
+        "size": 686550,
+        "sha256": "a068a95998206e8ba96394645535060928936eb0e854d9a5ade32801691b7121",
+        "original": "HB_Egypt_Passage_B_02_Checker.jpg",
+        "artworkId": "5d7dee4d-cbc0-8828-8ce4-ae36864f5fd8"
+      },
+      "1440p/HB_Egypt_Passage_B_02_Wireframe.avif": {
+        "blob": "d4fd2d92dd8e01f1e8ec2e676568fd8a2e82192f",
+        "size": 427799,
+        "sha256": "25f94f40cca377d76856ff2f0ef67edc32af7ac49dada49caacc805d2e2c5063",
+        "original": "HB_Egypt_Passage_B_02_Wireframe.jpg",
+        "artworkId": "4d74c1ce-9c5f-8ef0-8c17-45a4463dc199"
+      },
+      "4k/4d74c1ce-9c5f-8ef0-8c17-45a4463dc199.avif": {
+        "blob": "5423c4af421089a185085e67c4db0d6a4f6986fc",
+        "size": 1466682,
+        "sha256": "4541459edf2aa3b992170bfecc8f6d36b448521275b8c53fc238a32f1784c582",
+        "original": "HB_Egypt_Passage_B_02_Wireframe.jpg",
+        "artworkId": "4d74c1ce-9c5f-8ef0-8c17-45a4463dc199"
+      },
+      "1440p/HB_Egypt_Passage_B_03.avif": {
+        "blob": "662923dbed63a5c3a762ba69c2d8ea894645da8a",
+        "size": 388589,
+        "sha256": "ca136dc6e6e101bbff5eb8cef356a11f8dcf0a49f55293cf9170bfbc950ad58e",
+        "original": "HB_Egypt_Passage_B_03.jpg",
+        "artworkId": "440d9bca-41d6-89b3-9aca-d63774cacb3e"
+      },
+      "4k/440d9bca-41d6-89b3-9aca-d63774cacb3e.avif": {
+        "blob": "ac4982e8309865a181cb40931e582814cdc83c58",
+        "size": 990525,
+        "sha256": "c3cb5e916382214ae48bff65644956de9408882dd0e0a726a40100940e1a5986",
+        "original": "HB_Egypt_Passage_B_03.jpg",
+        "artworkId": "440d9bca-41d6-89b3-9aca-d63774cacb3e"
+      },
+      "1440p/HB_Egypt_Passage_B_03_Checker.avif": {
+        "blob": "b137b51bad513109bd0e1cf5057ccfe72a518764",
+        "size": 429127,
+        "sha256": "1369d29acc00e181d4f45476d123418fad3bda149bde9e23e2b6ffd768bf78a9",
+        "original": "HB_Egypt_Passage_B_03_Checker.jpg",
+        "artworkId": "fcb6742a-8ba9-81fd-8f34-370bbcd3aa40"
+      },
+      "4k/fcb6742a-8ba9-81fd-8f34-370bbcd3aa40.avif": {
+        "blob": "33de3ae0b758e1897746aa729f3e9a31b7881054",
+        "size": 764174,
+        "sha256": "2c89621207f66a79ed7efc92b63e51d7c309d94437c28a3ef1e0ebe686a4c4c5",
+        "original": "HB_Egypt_Passage_B_03_Checker.jpg",
+        "artworkId": "fcb6742a-8ba9-81fd-8f34-370bbcd3aa40"
+      },
+      "1440p/HB_Egypt_Passage_B_03_Wireframe.avif": {
+        "blob": "003aa79553dc26d35a76536d2ca1e4d336bf2276",
+        "size": 448753,
+        "sha256": "70ab138bc729fb557c13ab02fecab8d49b6ada13b3d4684ca6223b1baf73c50b",
+        "original": "HB_Egypt_Passage_B_03_Wireframe.jpg",
+        "artworkId": "9b7b6770-da69-83e5-a6e9-56032b555083"
+      },
+      "4k/9b7b6770-da69-83e5-a6e9-56032b555083.avif": {
+        "blob": "297baf7c3083ee177029fe238310de83f5a0ff60",
+        "size": 1644460,
+        "sha256": "6e22e37aadb1a141b746cb0735dd409ee759fe1c1ff28b8b9e39a2f60f2b4128",
+        "original": "HB_Egypt_Passage_B_03_Wireframe.jpg",
+        "artworkId": "9b7b6770-da69-83e5-a6e9-56032b555083"
+      },
+      "1440p/HB_Egypt_Passage_B_04.avif": {
+        "blob": "74d565c90a82f5fc8bc8a22d72290e67bf9f99ed",
+        "size": 408024,
+        "sha256": "299f6d52e0a53b8e39500c9f3502ca02463a3c1c2463295b9cc2b075d07dad4c",
+        "original": "HB_Egypt_Passage_B_04.jpg",
+        "artworkId": "6437c997-e7bc-8ee4-a254-38ca469271f8"
+      },
+      "4k/6437c997-e7bc-8ee4-a254-38ca469271f8.avif": {
+        "blob": "270b6cde9ada34a7c056100bcc03d4e20e0e06dd",
+        "size": 910312,
+        "sha256": "8f451bdbc4e7c81e08aa2e8f76a15fb3a27cfc9364d10a2d431792273269662c",
+        "original": "HB_Egypt_Passage_B_04.jpg",
+        "artworkId": "6437c997-e7bc-8ee4-a254-38ca469271f8"
+      },
+      "1440p/HB_Egypt_Passage_B_04_Checker.avif": {
+        "blob": "4827ba4ede892d5523d4c04498b1d84fe0165802",
+        "size": 376867,
+        "sha256": "83eccf75933f0e0101b3ef91458cd28c833e23ac0f1813900c73ddd4196e3b4e",
+        "original": "HB_Egypt_Passage_B_04_Checker.jpg",
+        "artworkId": "7f3fff3d-9136-8672-a1b1-25aa31048539"
+      },
+      "4k/7f3fff3d-9136-8672-a1b1-25aa31048539.avif": {
+        "blob": "af5490bc399240865df697fd0c60c84d44aad6b7",
+        "size": 701957,
+        "sha256": "5fac31cd18dd758196d32b9456bb60af72f8f0c648f18e4f748f6639635982d3",
+        "original": "HB_Egypt_Passage_B_04_Checker.jpg",
+        "artworkId": "7f3fff3d-9136-8672-a1b1-25aa31048539"
+      },
+      "1440p/HB_Egypt_Passage_B_04_Wireframe.avif": {
+        "blob": "598feae18bb9fe20cad7b4e2694e3a33d8aeee88",
+        "size": 442472,
+        "sha256": "b59694bbd3ae76659301a3d3a301291bf1dc289ea96c2fc73d27da78a6e81e73",
+        "original": "HB_Egypt_Passage_B_04_Wireframe.jpg",
+        "artworkId": "1feaae56-4a4a-8ecd-ad12-d0fd5ce22af1"
+      },
+      "4k/1feaae56-4a4a-8ecd-ad12-d0fd5ce22af1.avif": {
+        "blob": "58b0fb869ffdf1f6d8fd6dd78e5fdc0e20aa0056",
+        "size": 1544257,
+        "sha256": "c7a4c6b71b945a6590ca9a22e58d9188dfd7fc1eccac3962aeccf3e8e92d4fb7",
+        "original": "HB_Egypt_Passage_B_04_Wireframe.jpg",
+        "artworkId": "1feaae56-4a4a-8ecd-ad12-d0fd5ce22af1"
+      },
+      "1440p/HB_Egypt_Passage_B_05.avif": {
+        "blob": "11983ca5a32fc3b293cade5899d4187bc4ca80a5",
+        "size": 431616,
+        "sha256": "a027d5fb7a98f28b6ffb9a6b4dfb3a5dc43346ee46e012713f9d6a3baaebd14b",
+        "original": "HB_Egypt_Passage_B_05.jpg",
+        "artworkId": "9ed11203-e6c2-860c-b9d5-f4991b697038"
+      },
+      "4k/9ed11203-e6c2-860c-b9d5-f4991b697038.avif": {
+        "blob": "7d9483220c88f7691b7cd2e5a5d7d5dfbc2b5c38",
+        "size": 858920,
+        "sha256": "ea949abf5c984827ece09a90ce91a6188ab14fe01a210dac7f277048532701b9",
+        "original": "HB_Egypt_Passage_B_05.jpg",
+        "artworkId": "9ed11203-e6c2-860c-b9d5-f4991b697038"
+      },
+      "1440p/HB_Egypt_Passage_B_05_Checker.avif": {
+        "blob": "c1614697145e1a32e3421cfb0cd66d6b5329393b",
+        "size": 395808,
+        "sha256": "dfe0c3bf3197f04664c3423f145c889486fef553660d889a2d2d53639307dc07",
+        "original": "HB_Egypt_Passage_B_05_Checker.jpg",
+        "artworkId": "bcad6f9c-b517-8a44-9e7f-f4e10a3a6931"
+      },
+      "4k/bcad6f9c-b517-8a44-9e7f-f4e10a3a6931.avif": {
+        "blob": "9f7fb01ed3378321fe9cdaca260345a66b211a2d",
+        "size": 697483,
+        "sha256": "93ca55ae2c7e777c60e1062cdfa6a23720f8bb2585831b3e0e9fa118e2372529",
+        "original": "HB_Egypt_Passage_B_05_Checker.jpg",
+        "artworkId": "bcad6f9c-b517-8a44-9e7f-f4e10a3a6931"
+      },
+      "1440p/HB_Egypt_Passage_B_05_Wireframe.avif": {
+        "blob": "780a7eccafdcdb030c317ee35bf895048a418fea",
+        "size": 437149,
+        "sha256": "67bd6763636e3134bdf468d91a307a5abc80da6c2f49c33d00a73baff290210c",
+        "original": "HB_Egypt_Passage_B_05_Wireframe.jpg",
+        "artworkId": "c44b429b-89c0-84c7-9f70-4a61507c0dda"
+      },
+      "4k/c44b429b-89c0-84c7-9f70-4a61507c0dda.avif": {
+        "blob": "616e5afda22bdef82c55ff5bfc205a9fc19c6774",
+        "size": 1480825,
+        "sha256": "fce1a08c38a83aea0d57ba7af9388baa9a744ccd3f566876ba3bb4be517fce0c",
+        "original": "HB_Egypt_Passage_B_05_Wireframe.jpg",
+        "artworkId": "c44b429b-89c0-84c7-9f70-4a61507c0dda"
+      },
+      "1440p/HB_Egypt_Passage_C_01.avif": {
+        "blob": "114523193e44b0bc35ce79a380095aab63572d12",
+        "size": 430702,
+        "sha256": "2d347a80a1a27b64c883c8846afe0f346a245ebab450c6b863ed1564a9b23388",
+        "original": "HB_Egypt_Passage_C_01.jpg",
+        "artworkId": "760eb454-e30b-8287-9b76-d6e6b00b5aa8"
+      },
+      "4k/760eb454-e30b-8287-9b76-d6e6b00b5aa8.avif": {
+        "blob": "14f0e259eaa6a6fb3661c0c57be2352fa344194d",
+        "size": 1072513,
+        "sha256": "16d64d8951da0f1dec60d7ee7b4c3ba9b636f1dee34b06417e345bf2d3fa0ae8",
+        "original": "HB_Egypt_Passage_C_01.jpg",
+        "artworkId": "760eb454-e30b-8287-9b76-d6e6b00b5aa8"
+      },
+      "1440p/HB_Egypt_Passage_C_01_Checker.avif": {
+        "blob": "bc725b0fce6e5434f37a472b41eb3f0e2fffcfb0",
+        "size": 404223,
+        "sha256": "ee79554136b2e83ee11d689b4efe1d24d88c97b1fa0153caed044db6c203b075",
+        "original": "HB_Egypt_Passage_C_01_Checker.jpg",
+        "artworkId": "bab1f9c6-1bc9-88d6-801e-7370709fb5e6"
+      },
+      "4k/bab1f9c6-1bc9-88d6-801e-7370709fb5e6.avif": {
+        "blob": "0c81a4e23916a2b385593599cd3081ebdbedbb5a",
+        "size": 682255,
+        "sha256": "4cab1201a551ec5cf974332c1b3c7c11de4b76254e1176ec619fb836d7c4f86c",
+        "original": "HB_Egypt_Passage_C_01_Checker.jpg",
+        "artworkId": "bab1f9c6-1bc9-88d6-801e-7370709fb5e6"
+      },
+      "1440p/HB_Egypt_Passage_C_01_Wireframe.avif": {
+        "blob": "03d3e835ea82d3bc5da794f6caaa9dd0f0261d2d",
+        "size": 440768,
+        "sha256": "d0b89b64a8c88eca571d1955b3dc5e8f9372da440a076566b0e3533f1e25ffea",
+        "original": "HB_Egypt_Passage_C_01_Wireframe.jpg",
+        "artworkId": "d54bba29-5186-8041-8816-6bbbbf6b43ff"
+      },
+      "4k/d54bba29-5186-8041-8816-6bbbbf6b43ff.avif": {
+        "blob": "40aba5eefccc3c704dd6a7e9e472f5a71354f18a",
+        "size": 1982944,
+        "sha256": "22e0ccb6ff09b89181f1ca608340ce9a11ce96f5fd9229e06e328939e016d011",
+        "original": "HB_Egypt_Passage_C_01_Wireframe.jpg",
+        "artworkId": "d54bba29-5186-8041-8816-6bbbbf6b43ff"
+      },
+      "1440p/HB_Egypt_Room_A_01.avif": {
+        "blob": "b0ec56d1b9c87051c55d1dac4f5a343fa01afbd7",
+        "size": 446157,
+        "sha256": "09b2293179edd21e76c58b02fc3d27dfd3aa19cc4bbe3b99ce538493691c0748",
+        "original": "HB_Egypt_Room_A_01.jpg",
+        "artworkId": "97fba5aa-3fac-8e21-9d04-bbe7c2ee352b"
+      },
+      "4k/97fba5aa-3fac-8e21-9d04-bbe7c2ee352b.avif": {
+        "blob": "e31548db871765f3aab24812ba5248a9fd64b6e1",
+        "size": 967159,
+        "sha256": "30f9086c04a38463d4de52b2d38d757fdbae50761a0253a9564b48deb68da232",
+        "original": "HB_Egypt_Room_A_01.jpg",
+        "artworkId": "97fba5aa-3fac-8e21-9d04-bbe7c2ee352b"
+      },
+      "1440p/HB_Egypt_Room_A_01_Checker.avif": {
+        "blob": "0e6aff5c29e9cce7725e2a60a5e752d28a102668",
+        "size": 443634,
+        "sha256": "6e303dee832976b0ab53fab660bcfd7602a443cc6365385ca9a574720c89082a",
+        "original": "HB_Egypt_Room_A_01_Checker.jpg",
+        "artworkId": "f6203fd1-dc32-881e-b870-4c61bfacbed1"
+      },
+      "4k/f6203fd1-dc32-881e-b870-4c61bfacbed1.avif": {
+        "blob": "2ec8c103fda766b07afc7b2a2a6aeb821557a3ef",
+        "size": 1155637,
+        "sha256": "87a9e6e454697757d77b4c2180c9e34296253e605f63339589a7476996fedaec",
+        "original": "HB_Egypt_Room_A_01_Checker.jpg",
+        "artworkId": "f6203fd1-dc32-881e-b870-4c61bfacbed1"
+      },
+      "1440p/HB_Egypt_Room_A_01_Wireframe.avif": {
+        "blob": "236abbf76dc6f303542312a4b6a749d62d4a120f",
+        "size": 439131,
+        "sha256": "2855511f500c0ce7a39df3af4d4fe33d9f38925ff454e7b0e288c84df0fe5b82",
+        "original": "HB_Egypt_Room_A_01_Wireframe.jpg",
+        "artworkId": "ea5eab6f-58e8-8840-9b03-a7b42680dd51"
+      },
+      "4k/ea5eab6f-58e8-8840-9b03-a7b42680dd51.avif": {
+        "blob": "32b027e2a93ea37051aaee14a4258e38b0106f24",
+        "size": 2386302,
+        "sha256": "16944edba523ae56ad76c3ea9f4c64f2bce7009a730818ac6c11d2a6af7a6e14",
+        "original": "HB_Egypt_Room_A_01_Wireframe.jpg",
+        "artworkId": "ea5eab6f-58e8-8840-9b03-a7b42680dd51"
+      },
+      "1440p/HB_Egypt_Room_A_02.avif": {
+        "blob": "4bd7149e871171c9559450ffc610aa7e75ffc3c4",
+        "size": 412554,
+        "sha256": "d639108c73782c72980035617a36d9f59920104b6ce5d8cda8f668e5dc8ba880",
+        "original": "HB_Egypt_Room_A_02.jpg",
+        "artworkId": "2f8411c0-62f9-8150-8411-13d2ac1f7899"
+      },
+      "4k/2f8411c0-62f9-8150-8411-13d2ac1f7899.avif": {
+        "blob": "c1335c2c258e759bd22c3e6cbb3b52363acbfc36",
+        "size": 988461,
+        "sha256": "e5b35220079ea9181e45fa7b7a05ae65e42c1f121c3dbef08c6065992dccf257",
+        "original": "HB_Egypt_Room_A_02.jpg",
+        "artworkId": "2f8411c0-62f9-8150-8411-13d2ac1f7899"
+      },
+      "1440p/HB_Egypt_Room_A_02_Checker.avif": {
+        "blob": "eb39ca05fdcdcb9ee558098850b517693a715eeb",
+        "size": 433517,
+        "sha256": "67a94aa2df2e93cb880e6b0e9e34d67b20ad53cf50393ca83b48506ab4c89955",
+        "original": "HB_Egypt_Room_A_02_Checker.jpg",
+        "artworkId": "c615b0ae-f173-8a8c-ac33-9e9f54042a21"
+      },
+      "4k/c615b0ae-f173-8a8c-ac33-9e9f54042a21.avif": {
+        "blob": "bf221b545cd55cba71eacd22201430bed88cd164",
+        "size": 1145426,
+        "sha256": "798313df3f7221da8d508dbee3c2be70772bb64e1826a18b812bca3d965b9eca",
+        "original": "HB_Egypt_Room_A_02_Checker.jpg",
+        "artworkId": "c615b0ae-f173-8a8c-ac33-9e9f54042a21"
+      },
+      "1440p/HB_Egypt_Room_A_02_Wireframe.avif": {
+        "blob": "6b50bcc376d26c0d1cdc338180349cf47a2f5220",
+        "size": 428036,
+        "sha256": "73da7d5377c8a9b9cd4e14c5435a516c6614da6d5dab66a2042b8ddc5ca9f1b6",
+        "original": "HB_Egypt_Room_A_02_Wireframe.jpg",
+        "artworkId": "caecec82-34a7-88f8-9fc5-709e0e38955d"
+      },
+      "4k/caecec82-34a7-88f8-9fc5-709e0e38955d.avif": {
+        "blob": "878899cc8f00e4bbc187be5d987443c7cb3d1111",
+        "size": 2583411,
+        "sha256": "503959700ce6fad0c5bdae55e1a8e8c688a0cdeaac66c27bdd4f4dc29a19ff0a",
+        "original": "HB_Egypt_Room_A_02_Wireframe.jpg",
+        "artworkId": "caecec82-34a7-88f8-9fc5-709e0e38955d"
+      },
+      "1440p/HB_Egypt_Room_A_03.avif": {
+        "blob": "f71bfb07e4ef47dd5409c1fb112413cbef1e5b3d",
+        "size": 425276,
+        "sha256": "57fb3507210d8af44839abfb581a52652ff657542aa1d4a03a53e8d9211c029e",
+        "original": "HB_Egypt_Room_A_03.jpg",
+        "artworkId": "a2b15d67-7f53-8721-b4dc-38bf8cf271f3"
+      },
+      "4k/a2b15d67-7f53-8721-b4dc-38bf8cf271f3.avif": {
+        "blob": "ac5617538273542fbfd8470aa85ca1d73341132b",
+        "size": 928393,
+        "sha256": "9a777e882caf9b3b52b5876e24bd46ab2970f3cedc3a88c55c335c5505cf4f09",
+        "original": "HB_Egypt_Room_A_03.jpg",
+        "artworkId": "a2b15d67-7f53-8721-b4dc-38bf8cf271f3"
+      },
+      "1440p/HB_Egypt_Room_A_03_Checker.avif": {
+        "blob": "fd44486fbe8ad97d9f6e26d8b1582fb2a7f90cb2",
+        "size": 444331,
+        "sha256": "cd6eb3aff69efffc32f2e21e45a05bf5a12c88d5bf0cfc054f6a297371449ad0",
+        "original": "HB_Egypt_Room_A_03_Checker.jpg",
+        "artworkId": "35003984-09dc-8f56-b335-a5dfd6964fcc"
+      },
+      "4k/35003984-09dc-8f56-b335-a5dfd6964fcc.avif": {
+        "blob": "7cedf04d97ecb9707bdaf4b58f021cb23eae76a1",
+        "size": 1199317,
+        "sha256": "ee32267f8155015f70ab77cc6fc3bdd63abb905d06f508a3317fe45075b88806",
+        "original": "HB_Egypt_Room_A_03_Checker.jpg",
+        "artworkId": "35003984-09dc-8f56-b335-a5dfd6964fcc"
+      },
+      "1440p/HB_Egypt_Room_A_03_Wireframe.avif": {
+        "blob": "53db1d25aad9e0a7b40373fb770f7fa1591229d1",
+        "size": 443888,
+        "sha256": "219ef9eb2f6544f4bfa342ea604a4400479a9e49236b31d90f73a2e9cea2fcb6",
+        "original": "HB_Egypt_Room_A_03_Wireframe.jpg",
+        "artworkId": "d7839c06-94f6-80ee-a353-73fb67607561"
+      },
+      "4k/d7839c06-94f6-80ee-a353-73fb67607561.avif": {
+        "blob": "9dfed9e2bf1b3a07222b2b1451ebdd7908d7d501",
+        "size": 2389209,
+        "sha256": "5fe0ecda2e609f1994a034c88fe7f4e3242aa1e6b2419019181c201054a78b23",
+        "original": "HB_Egypt_Room_A_03_Wireframe.jpg",
+        "artworkId": "d7839c06-94f6-80ee-a353-73fb67607561"
+      },
+      "1440p/HB_Egypt_Room_A_04.avif": {
+        "blob": "4c089e09326b8f713938dcd6f663665b7c1673f6",
+        "size": 400967,
+        "sha256": "f3d4552fd4b4269d3d5c7a65284254ebdb35d85f928d5e3e3327129777425b9a",
+        "original": "HB_Egypt_Room_A_04.jpg",
+        "artworkId": "17985099-3ed8-8f99-98a2-e588a367c7bf"
+      },
+      "4k/17985099-3ed8-8f99-98a2-e588a367c7bf.avif": {
+        "blob": "eed3ab9d5514e925583e35e16151a6aab082492f",
+        "size": 949440,
+        "sha256": "c3b7dfe47a7ef4590f25db3d0df31a672d7cd88ea126891d06a0e8c70a44021b",
+        "original": "HB_Egypt_Room_A_04.jpg",
+        "artworkId": "17985099-3ed8-8f99-98a2-e588a367c7bf"
+      },
+      "1440p/HB_Egypt_Room_A_04_Checker.avif": {
+        "blob": "69dc878b4e9ffd48f48a0f06f8b3fce87e16883d",
+        "size": 250879,
+        "sha256": "7db95036fbc0a22db38b160464cd7e0de71a36cb1e1e559865c8afe058167901",
+        "original": "HB_Egypt_Room_A_04_Checker.jpg",
+        "artworkId": "40c40b3d-4079-8883-9df0-b4887e9ed8b7"
+      },
+      "4k/40c40b3d-4079-8883-9df0-b4887e9ed8b7.avif": {
+        "blob": "46fcf40ac5a7956599b4e8cc67792ae690001dab",
+        "size": 443707,
+        "sha256": "b9cd11ec6b412cc85f9c9ffbdb713acdc0860aaaabfe8769f2fd1251b8920807",
+        "original": "HB_Egypt_Room_A_04_Checker.jpg",
+        "artworkId": "40c40b3d-4079-8883-9df0-b4887e9ed8b7"
+      },
+      "1440p/HB_Egypt_Room_A_04_Wireframe.avif": {
+        "blob": "55cda9bc6bb42331b2ce21949ec2605774f29db3",
+        "size": 427726,
+        "sha256": "c3475255c6935bb7ac2d6d26b5a029601663b4524145d7b853ce08100627fe14",
+        "original": "HB_Egypt_Room_A_04_Wireframe.jpg",
+        "artworkId": "456122ae-b038-8073-afc7-0080c4c9b86c"
+      },
+      "4k/456122ae-b038-8073-afc7-0080c4c9b86c.avif": {
+        "blob": "1d8db8ecdd70bcf97de1a2c4acf3c11f1c65b420",
+        "size": 1517604,
+        "sha256": "e54849534f7f5b56081a992780e7c71b785f5611d08cf90250dc4e156a7c5869",
+        "original": "HB_Egypt_Room_A_04_Wireframe.jpg",
+        "artworkId": "456122ae-b038-8073-afc7-0080c4c9b86c"
+      },
+      "1440p/HB_Egypt_Room_B_01.avif": {
+        "blob": "a4e0ece4abcb908ecfdd0c63a1c12bbf20f69f44",
+        "size": 231121,
+        "sha256": "0ba50c328821a2f44e0e5e0bca078445d514d3767ad3782c88b9c9042d105596",
+        "original": "HB_Egypt_Room_B_01.jpg",
+        "artworkId": "a1554816-ea1d-8e29-9c64-b1d94ce01425"
+      },
+      "4k/a1554816-ea1d-8e29-9c64-b1d94ce01425.avif": {
+        "blob": "d0ae4486d81bdb97190caff2d92630c7db16dd39",
+        "size": 474361,
+        "sha256": "634cefa65371ec604a3f4f3bee2345633baadafefb950c524d1a0a64ae7708c8",
+        "original": "HB_Egypt_Room_B_01.jpg",
+        "artworkId": "a1554816-ea1d-8e29-9c64-b1d94ce01425"
+      },
+      "1440p/HB_Egypt_Room_B_01_Checker.avif": {
+        "blob": "05a79007d176c42c5fb930b58accaf3b1eceb64a",
+        "size": 354834,
+        "sha256": "1ad65d4fbbc4e9f28aa7d4d4e48c0dd46eb8a0dffeac6387e67693bad9f7577e",
+        "original": "HB_Egypt_Room_B_01_Checker.jpg",
+        "artworkId": "25dff007-c899-813c-bac0-d4acebb48ecd"
+      },
+      "4k/25dff007-c899-813c-bac0-d4acebb48ecd.avif": {
+        "blob": "6a015c65b1be162673ffeea00dc1b7bcad215a71",
+        "size": 658453,
+        "sha256": "abdae0683fe938aedabbcb70b36dfb59b9c6c86f0f8840fd6e0dd784d1ff1a7d",
+        "original": "HB_Egypt_Room_B_01_Checker.jpg",
+        "artworkId": "25dff007-c899-813c-bac0-d4acebb48ecd"
+      },
+      "1440p/HB_Egypt_Room_B_01_Wireframe.avif": {
+        "blob": "e91b1d9604d2fd66b6267eef7505589bb83dbe89",
+        "size": 443500,
+        "sha256": "322ebba4cdbe6816e2b2c0f20daa3b21f16619fbe0babe47bb82078971bd2ff0",
+        "original": "HB_Egypt_Room_B_01_Wireframe.jpg",
+        "artworkId": "d7f07cf8-32fb-8b23-a528-97cbf4e40af6"
+      },
+      "4k/d7f07cf8-32fb-8b23-a528-97cbf4e40af6.avif": {
+        "blob": "e9d51415d27cce923e25d95d7ca7020e95258851",
+        "size": 1301036,
+        "sha256": "a33f63d7459e1cd3825aced7daf6eddf28f1e55229d401a64b77062bd959fe04",
+        "original": "HB_Egypt_Room_B_01_Wireframe.jpg",
+        "artworkId": "d7f07cf8-32fb-8b23-a528-97cbf4e40af6"
+      },
+      "1440p/HB_Egypt_Room_B_02.avif": {
+        "blob": "8c03c5bc2f0795f68b3d6710e6947c88850299ad",
+        "size": 344071,
+        "sha256": "11ec017288689ab5dcb216413264a70b37b26a9e6fc577f4f518dcbf9c776fd5",
+        "original": "HB_Egypt_Room_B_02.jpg",
+        "artworkId": "2c27ae55-d0be-8f26-887f-9b25db187ee4"
+      },
+      "4k/2c27ae55-d0be-8f26-887f-9b25db187ee4.avif": {
+        "blob": "35ed30371b5640dc84e64b87137471ffeb09ad97",
+        "size": 705227,
+        "sha256": "e4d742f824c3ac47410300f389298ad0b2665f0ed0070fc0e61e1b2d054f492b",
+        "original": "HB_Egypt_Room_B_02.jpg",
+        "artworkId": "2c27ae55-d0be-8f26-887f-9b25db187ee4"
+      },
+      "1440p/HB_Egypt_Room_B_02_Checker.avif": {
+        "blob": "5792aece4095c9da70725ad4e980d446b48dd6ae",
+        "size": 401632,
+        "sha256": "b5f8324e3c4e4c33e5a6bdd9c64f69755952c8a4f51783c4a11b5d84e20a2391",
+        "original": "HB_Egypt_Room_B_02_Checker.jpg",
+        "artworkId": "f60f61dc-7f59-8a3f-9060-9b4f89dde4a6"
+      },
+      "4k/f60f61dc-7f59-8a3f-9060-9b4f89dde4a6.avif": {
+        "blob": "d5cca787ce3218ee036acc639fb4ea487626c16a",
+        "size": 689845,
+        "sha256": "ccf64596e74a8334eef12b9244e7a09d995dc6c6ea6983f9780a58fcc5b4e04f",
+        "original": "HB_Egypt_Room_B_02_Checker.jpg",
+        "artworkId": "f60f61dc-7f59-8a3f-9060-9b4f89dde4a6"
+      },
+      "1440p/HB_Egypt_Room_B_02_Wireframe.avif": {
+        "blob": "02f30548408667eb76e021a85bbccd1b2d85c424",
+        "size": 437080,
+        "sha256": "cf3765ff286dc1868d998f1776d193c41b90404cf5aa72c3f58e010a51769868",
+        "original": "HB_Egypt_Room_B_02_Wireframe.jpg",
+        "artworkId": "00cfbae9-0d2d-81c3-84cb-fd24bb49ca46"
+      },
+      "4k/00cfbae9-0d2d-81c3-84cb-fd24bb49ca46.avif": {
+        "blob": "5fcedbd0b550d93e39d39dedd510ac62e7139c6c",
+        "size": 1791965,
+        "sha256": "2886c5b2abf4b8c39843258cb506dbb3b4b7dc9d31239269325d165360e147e2",
+        "original": "HB_Egypt_Room_B_02_Wireframe.jpg",
+        "artworkId": "00cfbae9-0d2d-81c3-84cb-fd24bb49ca46"
+      },
+      "1440p/HB_Egypt_Room_B_03.avif": {
+        "blob": "29cc2323b636a0c24ce0552bc5449b5dd1a6b08e",
+        "size": 394227,
+        "sha256": "fded7a0832f5b8bc52c09c86473af9e077b330e1dbd03dee7d654bcf46cdf08b",
+        "original": "HB_Egypt_Room_B_03.jpg",
+        "artworkId": "af808787-cf8b-8855-ac6f-8856f305a08e"
+      },
+      "4k/af808787-cf8b-8855-ac6f-8856f305a08e.avif": {
+        "blob": "ba4109139748cde26214b7a077f1d7ca40ada7a4",
+        "size": 815069,
+        "sha256": "3b4dcd77737f9caffeb1c5039c84b43fe3e74e9c020561288b46fca0868898ad",
+        "original": "HB_Egypt_Room_B_03.jpg",
+        "artworkId": "af808787-cf8b-8855-ac6f-8856f305a08e"
+      },
+      "1440p/HB_Egypt_Room_B_03_Checker.avif": {
+        "blob": "a091637f722b08efd3023337b6e95bf447d5cab2",
+        "size": 448355,
+        "sha256": "ece95e127316d3cd9c4463f61007f6245d960bfb8b455ab3dfeaa79bba67b618",
+        "original": "HB_Egypt_Room_B_03_Checker.jpg",
+        "artworkId": "cd8b9c33-9c0e-8072-8230-78dcd3288e85"
+      },
+      "4k/cd8b9c33-9c0e-8072-8230-78dcd3288e85.avif": {
+        "blob": "c022f4c51764cc0b54f8388e2dacd37e0a67d2f1",
+        "size": 869926,
+        "sha256": "3747efd6a098157b9b7f257bc7fc2732d4942037c2b1421122228fb48bbd1db9",
+        "original": "HB_Egypt_Room_B_03_Checker.jpg",
+        "artworkId": "cd8b9c33-9c0e-8072-8230-78dcd3288e85"
+      },
+      "1440p/HB_Egypt_Room_B_03_Wireframe.avif": {
+        "blob": "880bede67ccf4c3ef0302953902172417f7fdcde",
+        "size": 449502,
+        "sha256": "2b1a1cac125c82e44a6a1e49e28e79dbad0162b51203532329a42bef266d63fb",
+        "original": "HB_Egypt_Room_B_03_Wireframe.jpg",
+        "artworkId": "53f2ede4-156d-889b-b271-85d15f76b287"
+      },
+      "4k/53f2ede4-156d-889b-b271-85d15f76b287.avif": {
+        "blob": "dc03627ccbf3c50ea01657b8b5245306e2aabb14",
+        "size": 2022450,
+        "sha256": "1b5c191e2b2feddf578efb880499d2192397497a746c99712432284d90351191",
+        "original": "HB_Egypt_Room_B_03_Wireframe.jpg",
+        "artworkId": "53f2ede4-156d-889b-b271-85d15f76b287"
+      },
+      "1440p/HB_Egypt_Room_B_04.avif": {
+        "blob": "f3990ed460cdccb6872bda9a6d526b5809c93bea",
+        "size": 306740,
+        "sha256": "972b7b39cfcc21d1dd92ddc4467b06e31ac429126f380b3c77e9adebf5f8976b",
+        "original": "HB_Egypt_Room_B_04.jpg",
+        "artworkId": "21488430-8876-8e3b-be93-cdd3cc4b1717"
+      },
+      "4k/21488430-8876-8e3b-be93-cdd3cc4b1717.avif": {
+        "blob": "508996e44e2b9b32d39498fffeba34c59ea2ce6d",
+        "size": 638671,
+        "sha256": "b44d9a583d38ff98a8c87119cc57076986ea6202ae1e64063305b2e46f56bcbe",
+        "original": "HB_Egypt_Room_B_04.jpg",
+        "artworkId": "21488430-8876-8e3b-be93-cdd3cc4b1717"
+      },
+      "1440p/HB_Egypt_Room_B_04_Checker.avif": {
+        "blob": "d5a251a9795bb48a4eb87373ad1c70fb89426f8d",
+        "size": 446176,
+        "sha256": "c561eefe37f3deaf80bdfe715ed1869a3c811baf37f0d60a0a3b141d8af77e1a",
+        "original": "HB_Egypt_Room_B_04_Checker.jpg",
+        "artworkId": "ce28323b-f099-8bc6-a3b6-91a8826fa7c5"
+      },
+      "4k/ce28323b-f099-8bc6-a3b6-91a8826fa7c5.avif": {
+        "blob": "e9e8c4b134b1f835bfd40f08a67484668f0fb821",
+        "size": 791237,
+        "sha256": "325a5a923d994447cea05775d37efe44a228039e598a802964957c94f8965d3a",
+        "original": "HB_Egypt_Room_B_04_Checker.jpg",
+        "artworkId": "ce28323b-f099-8bc6-a3b6-91a8826fa7c5"
+      },
+      "1440p/HB_Egypt_Room_B_04_Wireframe.avif": {
+        "blob": "3a5d03e3ba90c56aeab1891e42d55e7d44800a4c",
+        "size": 436320,
+        "sha256": "bef6c75b08ab25250a7b7665be336159997997271b512252f1b53d9df10f41b6",
+        "original": "HB_Egypt_Room_B_04_Wireframe.jpg",
+        "artworkId": "59358a59-f6fd-84f8-97a3-138e670e772c"
+      },
+      "4k/59358a59-f6fd-84f8-97a3-138e670e772c.avif": {
+        "blob": "e34428d7a4b2912cba40add42942882b4fe8631b",
+        "size": 1894099,
+        "sha256": "0623eed37b675103c3ba057c137bda9dd6ff58ba020c90a82c2e72dff48d366d",
+        "original": "HB_Egypt_Room_B_04_Wireframe.jpg",
+        "artworkId": "59358a59-f6fd-84f8-97a3-138e670e772c"
+      },
+      "1440p/HB_Egypt_Room_C_01.avif": {
+        "blob": "fb9eca3a0b1dc22841241b6be63d1319001cbebc",
+        "size": 415151,
+        "sha256": "3452cffa682fd4a30e1daabf50a4bee956bff90645c4aa99fb8d11dd640e03fe",
+        "original": "HB_Egypt_Room_C_01.jpg",
+        "artworkId": "4c463f0f-760d-8b78-bcae-c2c058e3cf5e"
+      },
+      "4k/4c463f0f-760d-8b78-bcae-c2c058e3cf5e.avif": {
+        "blob": "2966479a3af0a16e5354c70a506fad051c6bc9ef",
+        "size": 1082057,
+        "sha256": "7797ca5e6266a648604111715ed2fc23b710281e75b2f5596365d3dbf3a31516",
+        "original": "HB_Egypt_Room_C_01.jpg",
+        "artworkId": "4c463f0f-760d-8b78-bcae-c2c058e3cf5e"
+      },
+      "1440p/HB_Egypt_Room_C_01_Checker.avif": {
+        "blob": "167dde113d7e200d4e9cbf5e40338fbbc53b7b04",
+        "size": 378174,
+        "sha256": "db6ec4bef7760760b748eae71c1fe7e7ebb582d7a1fb20a98c0c4b962615be4d",
+        "original": "HB_Egypt_Room_C_01_Checker.jpg",
+        "artworkId": "ce9c122d-d0b6-83dc-8242-9fdf670eadc3"
+      },
+      "4k/ce9c122d-d0b6-83dc-8242-9fdf670eadc3.avif": {
+        "blob": "bc4cf2857fcb1b656981aca1dbc8b87a9614413f",
+        "size": 643574,
+        "sha256": "86b0b625ecb8bb31d4206361f134eb6410a9d104fbca194ae660506b06a2cf9a",
+        "original": "HB_Egypt_Room_C_01_Checker.jpg",
+        "artworkId": "ce9c122d-d0b6-83dc-8242-9fdf670eadc3"
+      },
+      "1440p/HB_Egypt_Room_C_01_Wireframe.avif": {
+        "blob": "62c3e5bbc00f67802662f42b6c769cc859f9b6ab",
+        "size": 448069,
+        "sha256": "37198e3c00d1cac34609120a168732a00d6ea5da0deb44d3349ea1a965277882",
+        "original": "HB_Egypt_Room_C_01_Wireframe.jpg",
+        "artworkId": "ce95734b-298e-8bb0-8743-4bb4b2e0c9b3"
+      },
+      "4k/ce95734b-298e-8bb0-8743-4bb4b2e0c9b3.avif": {
+        "blob": "c1ca9719ae8103b5ec7cbb2e76b32960e13058c4",
+        "size": 1894371,
+        "sha256": "fc87e002dd46f871893f2860ede5621e3efd7304a20b0f547e574cd89369af7b",
+        "original": "HB_Egypt_Room_C_01_Wireframe.jpg",
+        "artworkId": "ce95734b-298e-8bb0-8743-4bb4b2e0c9b3"
+      },
+      "1440p/HB_Egypt_Room_C_02.avif": {
+        "blob": "4925454d69045d98b67773ef6af05b3440bb3976",
+        "size": 316686,
+        "sha256": "9d448a8d492d3657b81e4ee6f703c528a2b933099cbc7c8e86afc591c8513502",
+        "original": "HB_Egypt_Room_C_02.jpg",
+        "artworkId": "2429e370-30c2-84c5-a4d5-658386b16e26"
+      },
+      "4k/2429e370-30c2-84c5-a4d5-658386b16e26.avif": {
+        "blob": "3044f2d913608efc03570af43df436bf0d4f14a1",
+        "size": 662073,
+        "sha256": "fed4ac8835307333864dbf963344e765a5e34fc594ed5a6127d14987ad7829c2",
+        "original": "HB_Egypt_Room_C_02.jpg",
+        "artworkId": "2429e370-30c2-84c5-a4d5-658386b16e26"
+      },
+      "1440p/HB_Egypt_Room_C_02_Checker.avif": {
+        "blob": "2256f71a278f68a17f018f5097f3f238cf7983a9",
+        "size": 445818,
+        "sha256": "f80c9d835de0e93bdb5ff8692a52d7c769e6a9a746bb8b0dcf8eb0385e34c016",
+        "original": "HB_Egypt_Room_C_02_Checker.jpg",
+        "artworkId": "0b682c7d-c24a-82d2-9d08-95e174b08e35"
+      },
+      "4k/0b682c7d-c24a-82d2-9d08-95e174b08e35.avif": {
+        "blob": "0dd9d3d80ec2cf65ced3a735e867b46d4ab40742",
+        "size": 941500,
+        "sha256": "a51d1ac785e9514e53fcc031ba7028bb7ad2bb8abf5df6e927ec3c4611f08fd0",
+        "original": "HB_Egypt_Room_C_02_Checker.jpg",
+        "artworkId": "0b682c7d-c24a-82d2-9d08-95e174b08e35"
+      },
+      "1440p/HB_Egypt_Room_C_02_Wireframe.avif": {
+        "blob": "ecf93c40e91566267e4e82b7bc89bce01fe6c290",
+        "size": 440844,
+        "sha256": "20a5336efe0fdb6d38650d5e70bbea812db25f7f67208fcb3e5a4b7b9c4ac3fc",
+        "original": "HB_Egypt_Room_C_02_Wireframe.jpg",
+        "artworkId": "71afe626-8b65-8ac3-a556-25822786158f"
+      },
+      "4k/71afe626-8b65-8ac3-a556-25822786158f.avif": {
+        "blob": "397a73e9364f76d1b53de42bd179a3fbe38a7c4c",
+        "size": 2759539,
+        "sha256": "667932dad269e5e3b17d276bff3c4af8cd0de39b249986f6405aa8348593e248",
+        "original": "HB_Egypt_Room_C_02_Wireframe.jpg",
+        "artworkId": "71afe626-8b65-8ac3-a556-25822786158f"
+      },
+      "1440p/HB_Egypt_Room_C_03.avif": {
+        "blob": "0959aaca7b1bd83b64f4753d71fb747cb1907f04",
+        "size": 336064,
+        "sha256": "78efefe20dd2d2eb6958c74a1af0cdabe8bb4e162f4acee40eeddedb7cf3cdb7",
+        "original": "HB_Egypt_Room_C_03.jpg",
+        "artworkId": "bf4f860e-0c28-8394-85c4-227985a1102b"
+      },
+      "4k/bf4f860e-0c28-8394-85c4-227985a1102b.avif": {
+        "blob": "6c22712047242e6d046f258c506b8bc7c053131f",
+        "size": 706514,
+        "sha256": "5f4bebfad0e15a49bfe72eed770eaa79b968b1c238e7cbcf8b55db4dc6836e62",
+        "original": "HB_Egypt_Room_C_03.jpg",
+        "artworkId": "bf4f860e-0c28-8394-85c4-227985a1102b"
+      },
+      "1440p/HB_Egypt_Room_C_03_Checker.avif": {
+        "blob": "9975ad735b04c4d5a6e002507a18c1348589b729",
+        "size": 439985,
+        "sha256": "f94bfaae24ddfc1e792b605d995965e02a57d53de4e177184555495b37e6b67c",
+        "original": "HB_Egypt_Room_C_03_Checker.jpg",
+        "artworkId": "946d2ba4-ad85-8dbd-9334-90f5c5fbd421"
+      },
+      "4k/946d2ba4-ad85-8dbd-9334-90f5c5fbd421.avif": {
+        "blob": "a4ec7224e19d8057fea1a5062b2c8159fbc055b0",
+        "size": 1011428,
+        "sha256": "ad726d158aa379f8901370bb75857b75e287fabb7e8c239216e67585e46c62be",
+        "original": "HB_Egypt_Room_C_03_Checker.jpg",
+        "artworkId": "946d2ba4-ad85-8dbd-9334-90f5c5fbd421"
+      },
+      "1440p/HB_Egypt_Room_C_03_Wireframe.avif": {
+        "blob": "72eb86955f5c071fceafa3abfea3e8597ca0a4d1",
+        "size": 439614,
+        "sha256": "55bd88dda34c8e425b6dc57768392ff936d6415fedaa6709ef4fbbc7bf29a5ea",
+        "original": "HB_Egypt_Room_C_03_Wireframe.jpg",
+        "artworkId": "a6856a08-81a9-8972-b8ac-597766a0e7de"
+      },
+      "4k/a6856a08-81a9-8972-b8ac-597766a0e7de.avif": {
+        "blob": "80524b7e05f3cb30460560b3ab5ce37ce6cca304",
+        "size": 3008323,
+        "sha256": "77c5f7895a74b84f8cda0f93527e14c1310476db207eb02f4a6ac4c15185ed8d",
+        "original": "HB_Egypt_Room_C_03_Wireframe.jpg",
+        "artworkId": "a6856a08-81a9-8972-b8ac-597766a0e7de"
+      },
+      "1440p/HB_Egypt_Room_D_01.avif": {
+        "blob": "344f89cfde767f52e5fe241d369918247632f924",
+        "size": 387586,
+        "sha256": "7287415d409c6edd701224fed09b15766fb4bccb84132b822fa8f2da49f3e0ad",
+        "original": "HB_Egypt_Room_D_01.jpg",
+        "artworkId": "1bcb72ba-9f37-85db-ba7b-04442cc1950e"
+      },
+      "4k/1bcb72ba-9f37-85db-ba7b-04442cc1950e.avif": {
+        "blob": "d5a4a73460c0b59be30439c8cad9cdd284938d3c",
+        "size": 782064,
+        "sha256": "b8c8ba1c029aa2984d5fe5ba7a9ec1d1396aa44ad9582f4b3376b324e0c7fe36",
+        "original": "HB_Egypt_Room_D_01.jpg",
+        "artworkId": "1bcb72ba-9f37-85db-ba7b-04442cc1950e"
+      },
+      "1440p/HB_Egypt_Room_D_01_Checker.avif": {
+        "blob": "b88a5de84b432bd1915712908810c09381ae325f",
+        "size": 427466,
+        "sha256": "f5d4895724942bed38106a1bf7665710a4ce0617703ce4cd550414fec02a6c6d",
+        "original": "HB_Egypt_Room_D_01_Checker.jpg",
+        "artworkId": "71398278-e6a2-8790-9bfb-6c5dd404bcd0"
+      },
+      "4k/71398278-e6a2-8790-9bfb-6c5dd404bcd0.avif": {
+        "blob": "619d915cf4ab98f727310f43294d207ef46228e5",
+        "size": 715472,
+        "sha256": "9abd1410a83e16fcce98ad49955c56d502b38bac473b249295042b72b8da18c6",
+        "original": "HB_Egypt_Room_D_01_Checker.jpg",
+        "artworkId": "71398278-e6a2-8790-9bfb-6c5dd404bcd0"
+      },
+      "1440p/HB_Egypt_Room_D_01_Wireframe.avif": {
+        "blob": "5eaee4db291480533973bc8715ce47067da12fef",
+        "size": 432987,
+        "sha256": "e3d28cb2b017702c4a5e22952d2a63157bce26c7154cff2e36e553c924b584f4",
+        "original": "HB_Egypt_Room_D_01_Wireframe.jpg",
+        "artworkId": "63d134dd-8d74-80eb-b7ab-9fb22d3163f1"
+      },
+      "4k/63d134dd-8d74-80eb-b7ab-9fb22d3163f1.avif": {
+        "blob": "d67fc049f7ca1b392c2dadba917a9719aee301fa",
+        "size": 1651738,
+        "sha256": "16e22d1832430312e32838025e56770729da2c1597b6b918d751f0302e136852",
+        "original": "HB_Egypt_Room_D_01_Wireframe.jpg",
+        "artworkId": "63d134dd-8d74-80eb-b7ab-9fb22d3163f1"
+      },
+      "1440p/HB_Egypt_Room_D_02.avif": {
+        "blob": "78bd86ecc62f016f115ac709174711b33c45a702",
+        "size": 433277,
+        "sha256": "7c49ba043edb223305314a73a3bb5e090f58d663a131d731ce0c63bf4a755eb2",
+        "original": "HB_Egypt_Room_D_02.jpg",
+        "artworkId": "f9856848-88fd-8e48-9ed4-8bc50bf0c8a0"
+      },
+      "4k/f9856848-88fd-8e48-9ed4-8bc50bf0c8a0.avif": {
+        "blob": "b696c2198dd7e93fa45d0ee201c8c6510c047c91",
+        "size": 997991,
+        "sha256": "3eb8622d3e500c72e245049159c10a4fcaacb6babb26044152772846225bf2f2",
+        "original": "HB_Egypt_Room_D_02.jpg",
+        "artworkId": "f9856848-88fd-8e48-9ed4-8bc50bf0c8a0"
+      },
+      "1440p/HB_Egypt_Room_D_02_Checker.avif": {
+        "blob": "a538a18ae41fc01bcfe29182fd7dd1118ef6f4a1",
+        "size": 436017,
+        "sha256": "ad8e2271b7a339e846b2d52f819c9879ff2bda23a71158a2943186d32b5bd667",
+        "original": "HB_Egypt_Room_D_02_Checker.jpg",
+        "artworkId": "19841a40-0b7f-86b3-ac60-221e8b500430"
+      },
+      "4k/19841a40-0b7f-86b3-ac60-221e8b500430.avif": {
+        "blob": "831e9153574550dae7033654ea1f62df6815e249",
+        "size": 1370035,
+        "sha256": "4baa431718179406374e464b249aceb41eff9574694902e60389a2c727854f72",
+        "original": "HB_Egypt_Room_D_02_Checker.jpg",
+        "artworkId": "19841a40-0b7f-86b3-ac60-221e8b500430"
+      },
+      "1440p/HB_Egypt_Room_D_02_Wireframe.avif": {
+        "blob": "860bb0fa96ae896ac031a233d7cfa47bfbd7bc91",
+        "size": 440254,
+        "sha256": "db285513d58e85644094e081f6ffa2f2c31ffafd2dafb610f9ff5a848e8fbf63",
+        "original": "HB_Egypt_Room_D_02_Wireframe.jpg",
+        "artworkId": "ea851730-a3b3-89b8-9574-af9f756ba29c"
+      },
+      "4k/ea851730-a3b3-89b8-9574-af9f756ba29c.avif": {
+        "blob": "794e6183ae170fa34277ffd4804366b178ffc823",
+        "size": 2390268,
+        "sha256": "6a331485d3e72214e461e145ed3a9f47ef0dd4f5fb9c993c659da3ccad50259a",
+        "original": "HB_Egypt_Room_D_02_Wireframe.jpg",
+        "artworkId": "ea851730-a3b3-89b8-9574-af9f756ba29c"
+      },
+      "1440p/HB_Egypt_Room_D_03.avif": {
+        "blob": "7fdbe2e539c55e3184fde267f0c54a66bcdd3f13",
+        "size": 417662,
+        "sha256": "4ea45de2f01351cb20af60b560b5600c2c441687b3fad74fb7f7ea16a16706a9",
+        "original": "HB_Egypt_Room_D_03.jpg",
+        "artworkId": "457d3349-7149-828a-b941-b0eab35a7206"
+      },
+      "4k/457d3349-7149-828a-b941-b0eab35a7206.avif": {
+        "blob": "6a90253233e5d340c394dbcd469c4ea2868d8784",
+        "size": 1248521,
+        "sha256": "69330562ab9aa2ae0561d97cfca5b330069200d80b0da899a215356d6fd9add8",
+        "original": "HB_Egypt_Room_D_03.jpg",
+        "artworkId": "457d3349-7149-828a-b941-b0eab35a7206"
+      },
+      "1440p/HB_Egypt_Room_D_03_Checker.avif": {
+        "blob": "ffb57ceaab5c58e629e6b6eb4ca1840ad150999f",
+        "size": 448459,
+        "sha256": "32c5e43cfbeebe3e2b8b4de449e670d77a5ea0c2a15c156ecda2871a366fc5c4",
+        "original": "HB_Egypt_Room_D_03_Checker.jpg",
+        "artworkId": "e83cabee-f1cd-8156-ae84-876466a762de"
+      },
+      "4k/e83cabee-f1cd-8156-ae84-876466a762de.avif": {
+        "blob": "83f10222572e4ea4f94d2ff179bb947ed658d746",
+        "size": 1649057,
+        "sha256": "37f2adb987158cf8b0037456593883e6e77420e161384fed20e4b683ed924e18",
+        "original": "HB_Egypt_Room_D_03_Checker.jpg",
+        "artworkId": "e83cabee-f1cd-8156-ae84-876466a762de"
+      },
+      "1440p/HB_Egypt_Room_D_03_Wireframe.avif": {
+        "blob": "d331ecef23fdd0f364b681971f02b8ba4c2e7350",
+        "size": 449329,
+        "sha256": "175cad0bfaf2241c604c6c3bb95e53080dfcfa309a13213ced9b80e3ff137edd",
+        "original": "HB_Egypt_Room_D_03_Wireframe.jpg",
+        "artworkId": "47dfda92-ac63-80d6-b5e1-cbd21d53be15"
+      },
+      "4k/47dfda92-ac63-80d6-b5e1-cbd21d53be15.avif": {
+        "blob": "e0b1648e00286cb0550e61c8be8beff667145dd5",
+        "size": 2529833,
+        "sha256": "0711d7acae7fb850ad695a76992975aab55a4fd601b2946ad987538a82a24c11",
+        "original": "HB_Egypt_Room_D_03_Wireframe.jpg",
+        "artworkId": "47dfda92-ac63-80d6-b5e1-cbd21d53be15"
+      },
+      "1440p/HB_Egypt_Room_E_00.avif": {
+        "blob": "4bd62dadf71007069594d7292ffe3a2af4e8a9fa",
+        "size": 428785,
+        "sha256": "7bd5bef249a1b31655e06755e71f7f4cb8390403c76222fe5a92261d5e2c4ab9",
+        "original": "HB_Egypt_Room_E_00.jpg",
+        "artworkId": "a1261ba5-8459-8e31-b157-cd84553a4cc7"
+      },
+      "4k/a1261ba5-8459-8e31-b157-cd84553a4cc7.avif": {
+        "blob": "a302933c52b675347d135e4418498c838fab371c",
+        "size": 1785387,
+        "sha256": "0a837a18807edf41a447e577fb7738817d3655c5477e60056a2416105420367e",
+        "original": "HB_Egypt_Room_E_00.jpg",
+        "artworkId": "a1261ba5-8459-8e31-b157-cd84553a4cc7"
+      },
+      "1440p/HB_Egypt_Room_E_00_Checker.avif": {
+        "blob": "e3ec87e4c887d6629349bfe2239d8e83df8927c8",
+        "size": 448902,
+        "sha256": "d380b107e698b7e4ae6625559d041e2294e7d3636825aa91bdf0b65bb8166c76",
+        "original": "HB_Egypt_Room_E_00_Checker.jpg",
+        "artworkId": "9139b57d-f091-86f5-b820-d40f6b27bf1c"
+      },
+      "4k/9139b57d-f091-86f5-b820-d40f6b27bf1c.avif": {
+        "blob": "57ebd689fcc1b0b6ea915d7d881462115f9474fb",
+        "size": 1522597,
+        "sha256": "e226fe5832e266a34adeda76dabb4d276baa022b2307832ad649dd8b321ff847",
+        "original": "HB_Egypt_Room_E_00_Checker.jpg",
+        "artworkId": "9139b57d-f091-86f5-b820-d40f6b27bf1c"
+      },
+      "1440p/HB_Egypt_Room_E_00_Wireframe.avif": {
+        "blob": "e0d9900849f5834008cdb90e9353ebba096504de",
+        "size": 443512,
+        "sha256": "90293b4d1fe90daaf1af3647e1a3a454898f6058d8703db86770616a36b5aa61",
+        "original": "HB_Egypt_Room_E_00_Wireframe.jpg",
+        "artworkId": "5034da35-1c7a-8c17-a495-471dadc8ec54"
+      },
+      "4k/5034da35-1c7a-8c17-a495-471dadc8ec54.avif": {
+        "blob": "aa01bbbee87d4bdabce6d1d48a0a11cb644ee574",
+        "size": 2761899,
+        "sha256": "318062aebe48c0eb3c7e9dc6a9134541bceab20f113fd0144167d6786d0ee579",
+        "original": "HB_Egypt_Room_E_00_Wireframe.jpg",
+        "artworkId": "5034da35-1c7a-8c17-a495-471dadc8ec54"
+      },
+      "1440p/HB_Egypt_Room_E_02.avif": {
+        "blob": "86689e2099c7d4a9e5ea24d48cb30505f3d399fe",
+        "size": 422866,
+        "sha256": "9abc2107b96d3e430d8a802618bbe023e72a3c78ee13fc3a8237fb7a787757ec",
+        "original": "HB_Egypt_Room_E_02.jpg",
+        "artworkId": "f96aba8e-2b19-8f5e-b898-0257a2466c94"
+      },
+      "4k/f96aba8e-2b19-8f5e-b898-0257a2466c94.avif": {
+        "blob": "4264b8c3383c0c80dcfa9e480e50b44073ade054",
+        "size": 1255614,
+        "sha256": "97182f80c0a2e082d21e2e390d17a2e0edf8e1fa58ea5276b17983981e244932",
+        "original": "HB_Egypt_Room_E_02.jpg",
+        "artworkId": "f96aba8e-2b19-8f5e-b898-0257a2466c94"
+      },
+      "1440p/HB_Egypt_Room_E_02_Checker.avif": {
+        "blob": "7da59e1aab9b2693e17042c5c3571df165b7807a",
+        "size": 438612,
+        "sha256": "8a8540d06a0a79f16f7e20c4ca7ea08d5e2796a0a9749be2ff314b7423c4fc38",
+        "original": "HB_Egypt_Room_E_02_Checker.jpg",
+        "artworkId": "cd53df29-90a9-8922-9f31-dbd4d0431ff8"
+      },
+      "4k/cd53df29-90a9-8922-9f31-dbd4d0431ff8.avif": {
+        "blob": "9bc45749a746918e07b249cd36f7659f9e4b4d2e",
+        "size": 1049794,
+        "sha256": "75d7209f819838b372eee788aa752c3ed7f0ffaae45885e077c0383c34334118",
+        "original": "HB_Egypt_Room_E_02_Checker.jpg",
+        "artworkId": "cd53df29-90a9-8922-9f31-dbd4d0431ff8"
+      },
+      "1440p/HB_Egypt_Room_E_02_Wireframe.avif": {
+        "blob": "3e2801d2802cf3934a0d1586734b9b5310b361e8",
+        "size": 446820,
+        "sha256": "0e69568ff067097780a9bcea49902bacac0997fc45d19a5eb860e3f3b4090d67",
+        "original": "HB_Egypt_Room_E_02_Wireframe.jpg",
+        "artworkId": "672e07c1-c80c-8c01-9edf-78ae3a41a5f3"
+      },
+      "4k/672e07c1-c80c-8c01-9edf-78ae3a41a5f3.avif": {
+        "blob": "503073f293c6e6bb2630b5c70431c4bf45a4ebd0",
+        "size": 2179695,
+        "sha256": "d003014f9f0fa0b2865b9ee28dfbe36b36a829f1bfe24a27ddbf1bb6274e6091",
+        "original": "HB_Egypt_Room_E_02_Wireframe.jpg",
+        "artworkId": "672e07c1-c80c-8c01-9edf-78ae3a41a5f3"
+      },
+      "1440p/HB_Egypt_Room_E_03.avif": {
+        "blob": "752a94f518512d7d9579448f6c77f3bd63c793ae",
+        "size": 447804,
+        "sha256": "7bb9709c688088d1e09bac16c2e1ab92f5e6d512db9a0ff517fe1b79c6bc2000",
+        "original": "HB_Egypt_Room_E_03.jpg",
+        "artworkId": "4c5d9d5b-24ca-84c7-a6df-baa76255401a"
+      },
+      "4k/4c5d9d5b-24ca-84c7-a6df-baa76255401a.avif": {
+        "blob": "ecf05bbb77447293658f978bd2584744003c67da",
+        "size": 1259180,
+        "sha256": "29e301281df6bae85415fa1017c54cc4b9785a1230f55bac2b653a2e76d338fe",
+        "original": "HB_Egypt_Room_E_03.jpg",
+        "artworkId": "4c5d9d5b-24ca-84c7-a6df-baa76255401a"
+      },
+      "1440p/HB_Egypt_Room_E_03_Checker.avif": {
+        "blob": "e8952774a08963258d04672ea763d0c7a7b04d84",
+        "size": 442253,
+        "sha256": "146aef04d35a0996a0234fb64412b8def852b226f986316adb03b05ad1217e8d",
+        "original": "HB_Egypt_Room_E_03_Checker.jpg",
+        "artworkId": "3469ac04-d48d-8b96-b9af-fedd91a4b8a2"
+      },
+      "4k/3469ac04-d48d-8b96-b9af-fedd91a4b8a2.avif": {
+        "blob": "317c1579a1f0efb4907da8a7e1d878bf30f85355",
+        "size": 1522445,
+        "sha256": "746a18ddb6c0e58187fa7db34f966c73c849fcf690350622200658c40d469101",
+        "original": "HB_Egypt_Room_E_03_Checker.jpg",
+        "artworkId": "3469ac04-d48d-8b96-b9af-fedd91a4b8a2"
+      },
+      "1440p/HB_Egypt_Room_E_03_Wireframe.avif": {
+        "blob": "3a69e0dd6180c2813ca9ecf96de73fbd47a9035c",
+        "size": 438033,
+        "sha256": "e734636736431e7bad7678ce1a6a5342e1788c1a9bce9ef6c8b81452477eca66",
+        "original": "HB_Egypt_Room_E_03_Wireframe.jpg",
+        "artworkId": "d35d2899-d9e4-846f-a55d-1ca5fc0e33cd"
+      },
+      "4k/d35d2899-d9e4-846f-a55d-1ca5fc0e33cd.avif": {
+        "blob": "3679516db5fc072ab931afb0465e00f22ed2c728",
+        "size": 2468814,
+        "sha256": "6d2133cee58914d7d17640a0dce04dd4ecb50a6cc0503fe0d864914407e1727b",
+        "original": "HB_Egypt_Room_E_03_Wireframe.jpg",
+        "artworkId": "d35d2899-d9e4-846f-a55d-1ca5fc0e33cd"
+      },
+      "1440p/HB_Egypt_Room_E_04.avif": {
+        "blob": "101d9e6a91009c37763b3321d0b2316be4d660d4",
+        "size": 425184,
+        "sha256": "2148e91d96cbf37bf3844e32aea40f0fe0229a2861277013a66f7a9cd2f352fc",
+        "original": "HB_Egypt_Room_E_04.jpg",
+        "artworkId": "550258bb-8d71-80d7-8d9d-bea459cd5e44"
+      },
+      "4k/550258bb-8d71-80d7-8d9d-bea459cd5e44.avif": {
+        "blob": "9ab086dee35026e008c11fe150e1989735e40fe9",
+        "size": 1628722,
+        "sha256": "ed67b75f25e48c3250a73e702f850e2185d91a201ae2447f281e2a3c9bb0916f",
+        "original": "HB_Egypt_Room_E_04.jpg",
+        "artworkId": "550258bb-8d71-80d7-8d9d-bea459cd5e44"
+      },
+      "1440p/HB_Egypt_Room_E_04_Checker.avif": {
+        "blob": "071b7933614a338efdcc685b01da33142ef1576e",
+        "size": 448969,
+        "sha256": "a407768496c6cec2239cd086cae65892e8151fe02af75f1259cfe4a0251a996a",
+        "original": "HB_Egypt_Room_E_04_Checker.jpg",
+        "artworkId": "646e48b6-f424-87bf-bc13-3e26a86dcb2b"
+      },
+      "4k/646e48b6-f424-87bf-bc13-3e26a86dcb2b.avif": {
+        "blob": "1ca979061d751e279ac5ec6ab5c4f392c0b2399f",
+        "size": 1572903,
+        "sha256": "c0ffec2baa6725bf456c9efac483e75f8738e1762f6d5de261d8fc25d3e050dd",
+        "original": "HB_Egypt_Room_E_04_Checker.jpg",
+        "artworkId": "646e48b6-f424-87bf-bc13-3e26a86dcb2b"
+      },
+      "1440p/HB_Egypt_Room_E_04_Wireframe.avif": {
+        "blob": "e65e12a19d48ec9c24866f0d260b161350c42c2e",
+        "size": 449543,
+        "sha256": "ce8f5287da01e53e20f5f7c2c18a29909107808fee544d9803c41e532a9ee143",
+        "original": "HB_Egypt_Room_E_04_Wireframe.jpg",
+        "artworkId": "68e14f0d-5df5-8016-8a31-4f1b12cc65c8"
+      },
+      "4k/68e14f0d-5df5-8016-8a31-4f1b12cc65c8.avif": {
+        "blob": "5429bfc1fcb9605f7928e7d15108ac8788010ec6",
+        "size": 2914932,
+        "sha256": "f0e3a70a281926827e0ff8e54ddfbd3f7474a1df181c5455cf5e229e59046a1f",
+        "original": "HB_Egypt_Room_E_04_Wireframe.jpg",
+        "artworkId": "68e14f0d-5df5-8016-8a31-4f1b12cc65c8"
+      },
+      "1440p/HB_Egypt_Room_E_05.avif": {
+        "blob": "93937c3d4f135a3db3cb0d0b3923c6d4dbff5cc0",
+        "size": 448238,
+        "sha256": "360488ceed2643b9ec7cdd1040238e96dd2b8f2c50f84a8a214f5259e460b8de",
+        "original": "HB_Egypt_Room_E_05.jpg",
+        "artworkId": "1d5a6dca-db87-8b8c-936f-e05cac4b14eb"
+      },
+      "4k/1d5a6dca-db87-8b8c-936f-e05cac4b14eb.avif": {
+        "blob": "51d9f7c96d677a03e02f902fc3b8c65f93bdae60",
+        "size": 1534991,
+        "sha256": "4fe01ec6c5b6713e1dd4b436943364d9b1bd08281ea222b327960099aaf327f5",
+        "original": "HB_Egypt_Room_E_05.jpg",
+        "artworkId": "1d5a6dca-db87-8b8c-936f-e05cac4b14eb"
+      },
+      "1440p/HB_Egypt_Room_E_05_Checker.avif": {
+        "blob": "d923f93dd2c66dc268d4d4774734bdeb0a23cffe",
+        "size": 446092,
+        "sha256": "791689446138a68414c9049398ede1502706398f3139f913a8244d55e7e85376",
+        "original": "HB_Egypt_Room_E_05_Checker.jpg",
+        "artworkId": "2e029b00-4691-8bec-b8ac-235b022e96fc"
+      },
+      "4k/2e029b00-4691-8bec-b8ac-235b022e96fc.avif": {
+        "blob": "19808d0d539cfa5931a45782320af4fa132b7a80",
+        "size": 1026666,
+        "sha256": "ff0cd3ce5600163c80939221815c0faeb4ae10716f180dad337127ee92c49376",
+        "original": "HB_Egypt_Room_E_05_Checker.jpg",
+        "artworkId": "2e029b00-4691-8bec-b8ac-235b022e96fc"
+      },
+      "1440p/HB_Egypt_Room_E_05_Wireframe.avif": {
+        "blob": "243a3a92482fe0bb40b728b3e40e1e4f46e19a4e",
+        "size": 443084,
+        "sha256": "8d7cdaee02816019768a20463e2aa7b367a47ba22e1aa6d5524f0f95bbbd62e1",
+        "original": "HB_Egypt_Room_E_05_Wireframe.jpg",
+        "artworkId": "9c0eb0bb-7946-84b0-b9a5-b114e5626835"
+      },
+      "4k/9c0eb0bb-7946-84b0-b9a5-b114e5626835.avif": {
+        "blob": "a7367d54333461b829d091e5b8ab0f1a229b8ccb",
+        "size": 2526625,
+        "sha256": "b08ab677676f2c55d0449cfb3a2ea319bb1bfd35021a83b82bc2420e03e3377f",
+        "original": "HB_Egypt_Room_E_05_Wireframe.jpg",
+        "artworkId": "9c0eb0bb-7946-84b0-b9a5-b114e5626835"
+      },
+      "1440p/HB_Egypt_Room_E_06.avif": {
+        "blob": "fd34d971d0a5d40fc763b867ba88ff1db617e8f7",
+        "size": 428036,
+        "sha256": "11411c85512b620bde1ffed9c67c6dfb7054b509f194c17954adcb4d09dfb155",
+        "original": "HB_Egypt_Room_E_06.jpg",
+        "artworkId": "43b70f1e-2f99-8b1b-b221-b76c6c9e56dd"
+      },
+      "4k/43b70f1e-2f99-8b1b-b221-b76c6c9e56dd.avif": {
+        "blob": "c3c981359ca71f10a3fb693ff570b51fb8323021",
+        "size": 1802110,
+        "sha256": "e73787651d30b538fb95e3cb4e9238f4da97441721625539f48322a435db61b9",
+        "original": "HB_Egypt_Room_E_06.jpg",
+        "artworkId": "43b70f1e-2f99-8b1b-b221-b76c6c9e56dd"
+      },
+      "1440p/HB_Egypt_Room_E_06_Checker.avif": {
+        "blob": "5c5605ad84003b7890d8169faae726ab6fa05bff",
+        "size": 442815,
+        "sha256": "0e95f4b9455e3b73624dc2796b7f317e0e79a5f7725dd22808f92c19e4e6aaca",
+        "original": "HB_Egypt_Room_E_06_Checker.jpg",
+        "artworkId": "cc320272-ee3e-803f-bc52-922838d40c95"
+      },
+      "4k/cc320272-ee3e-803f-bc52-922838d40c95.avif": {
+        "blob": "e07abc9f12d2d1e571f92babb536e5e36c5667a6",
+        "size": 1647670,
+        "sha256": "a0a4356db8e5703834644ae2658736a5487ad2128a9d2169bfd711fd4dc6950c",
+        "original": "HB_Egypt_Room_E_06_Checker.jpg",
+        "artworkId": "cc320272-ee3e-803f-bc52-922838d40c95"
+      },
+      "1440p/HB_Egypt_Room_E_06_Wireframe.avif": {
+        "blob": "1c070d6f26ecfbb55b22ad765262acdc6155dca0",
+        "size": 444924,
+        "sha256": "7ba266757cef9cc32e500db1bb01da748cdb5eca2935b40c2fd80133ed96040d",
+        "original": "HB_Egypt_Room_E_06_Wireframe.jpg",
+        "artworkId": "31a16c73-054e-8f03-87b8-816625561c81"
+      },
+      "4k/31a16c73-054e-8f03-87b8-816625561c81.avif": {
+        "blob": "f02d0208f42f4d24e9d815fa4bd77401ef699e4a",
+        "size": 2982549,
+        "sha256": "d6a3ca408e690e1a16ce4e1bea9003514d77e97bdcf6ce54bc5b1f250d734780",
+        "original": "HB_Egypt_Room_E_06_Wireframe.jpg",
+        "artworkId": "31a16c73-054e-8f03-87b8-816625561c81"
+      },
+      "1440p/HB_Egypt_Room_E_07.avif": {
+        "blob": "0732755aa186a6bc559910a21210cb5ad8ab3855",
+        "size": 448179,
+        "sha256": "ce7f0f1b6e7d1764ba8ed5203e877dfe7a2cfe1fb8187f41a964bc0549db6a9e",
+        "original": "HB_Egypt_Room_E_07.jpg",
+        "artworkId": "a81fd1c1-bc91-84aa-a0cc-35e877f4d9e8"
+      },
+      "4k/a81fd1c1-bc91-84aa-a0cc-35e877f4d9e8.avif": {
+        "blob": "b49ca001f65af3e092991d72c43adca617fc37fa",
+        "size": 1479318,
+        "sha256": "7c227d8e7b1ff1820be454b44dd1b1e53e74faeea5d210254524f9ca43f036fb",
+        "original": "HB_Egypt_Room_E_07.jpg",
+        "artworkId": "a81fd1c1-bc91-84aa-a0cc-35e877f4d9e8"
+      },
+      "1440p/HB_Egypt_Room_E_07_Checker.avif": {
+        "blob": "46e2804ae11d56bb330674727a2d28f195b3e991",
+        "size": 285655,
+        "sha256": "1a5ab31fc9b63d2960a887a1889d09d4c381cc62c10863aaf8fd12fe4f10ea0e",
+        "original": "HB_Egypt_Room_E_07_Checker.jpg",
+        "artworkId": "bdb459de-8a86-8534-997a-8f00b4bc3ab5"
+      },
+      "4k/bdb459de-8a86-8534-997a-8f00b4bc3ab5.avif": {
+        "blob": "a84f8a789b45b94a9ea7b31fbe88f9440af5fa4f",
+        "size": 474952,
+        "sha256": "fa8331d921dcaa97bae4907ed895f7e5dfa1f5b635e057752489c3e77a7a1741",
+        "original": "HB_Egypt_Room_E_07_Checker.jpg",
+        "artworkId": "bdb459de-8a86-8534-997a-8f00b4bc3ab5"
+      },
+      "1440p/HB_Egypt_Room_E_07_Wireframe.avif": {
+        "blob": "7c9d2fa90b9d35974c6bae5cf718169c936a018f",
+        "size": 446331,
+        "sha256": "0b1ad83917dc73660fc22523cb35a966b90f8c03c25fa858914779007e03b268",
+        "original": "HB_Egypt_Room_E_07_Wireframe.jpg",
+        "artworkId": "a839dd0b-f633-8d8c-93ae-e104c71491c0"
+      },
+      "4k/a839dd0b-f633-8d8c-93ae-e104c71491c0.avif": {
+        "blob": "9854ce6ba0fa2c1f086af3b8647ca99f847b8961",
+        "size": 1737499,
+        "sha256": "67a967f80ff6d0cb9854c621c873d22b1ee538a714dcfd4c510272afd4d284a3",
+        "original": "HB_Egypt_Room_E_07_Wireframe.jpg",
+        "artworkId": "a839dd0b-f633-8d8c-93ae-e104c71491c0"
+      },
+      "1440p/HB_Egypt_Room_E_08.avif": {
+        "blob": "214dede76d84a12f09e9f64123dcecd0d3aea8dc",
+        "size": 417681,
+        "sha256": "76c4269983737f4b4535b66cafbdb24e9dbc9f690d65cbd80fda536243616f3c",
+        "original": "HB_Egypt_Room_E_08.jpg",
+        "artworkId": "b72d89bd-77c7-8e90-be7b-b32af5db233d"
+      },
+      "4k/b72d89bd-77c7-8e90-be7b-b32af5db233d.avif": {
+        "blob": "2b2828fe0ad17894f0215b9dc5881a329301be52",
+        "size": 1365216,
+        "sha256": "2a87b2cb28d1b6f18648da61b8c73a088bb231e2293a83b4579ef7f22b0ca96a",
+        "original": "HB_Egypt_Room_E_08.jpg",
+        "artworkId": "b72d89bd-77c7-8e90-be7b-b32af5db233d"
+      },
+      "1440p/HB_Egypt_Room_E_08_Checker.avif": {
+        "blob": "8b491642420116375973936ff5edab7bfdd3e853",
+        "size": 430738,
+        "sha256": "198069407ee37745ef9cafe93a005280917788bec9b19d17af17714c12d63db1",
+        "original": "HB_Egypt_Room_E_08_Checker.jpg",
+        "artworkId": "41e6a5b8-6b8e-8399-8f81-5d02993cade2"
+      },
+      "4k/41e6a5b8-6b8e-8399-8f81-5d02993cade2.avif": {
+        "blob": "0f16f09852065caebfbb8565e2498ccbb771f438",
+        "size": 944048,
+        "sha256": "b6c4daeb2490651db46caeeb2e34d1f49e9678ec51d892cbc9fc4b2a6adbbade",
+        "original": "HB_Egypt_Room_E_08_Checker.jpg",
+        "artworkId": "41e6a5b8-6b8e-8399-8f81-5d02993cade2"
+      },
+      "1440p/HB_Egypt_Room_E_08_Wireframe.avif": {
+        "blob": "871eb747e2cd52c2bec3f7cffdadd44f7b0e725f",
+        "size": 422206,
+        "sha256": "c054c5f93e3aab4b86b4ca54380bd251558451fc787f7da2ba02cb63ad70c591",
+        "original": "HB_Egypt_Room_E_08_Wireframe.jpg",
+        "artworkId": "0f808176-cc12-8460-afbb-933d327b1a84"
+      },
+      "4k/0f808176-cc12-8460-afbb-933d327b1a84.avif": {
+        "blob": "a1d20b9bd8c1360cfb369251c0821c422d4ed69f",
+        "size": 2295020,
+        "sha256": "1bb2739db9c747b28fc90a572cac39dfa49b94542bf4a88e9fd143d4b5612d50",
+        "original": "HB_Egypt_Room_E_08_Wireframe.jpg",
+        "artworkId": "0f808176-cc12-8460-afbb-933d327b1a84"
+      },
+      "1440p/HB_Egypt_Room_E_09.avif": {
+        "blob": "a3c80631f65c1f5f958d88999d60267259460e7f",
+        "size": 441774,
+        "sha256": "03e98993d438e82fb2971d46478d6295836db4d77f2484dd9e74bee3edeac1a3",
+        "original": "HB_Egypt_Room_E_09.jpg",
+        "artworkId": "86795cc4-aec6-838e-87ee-23a48c39df5f"
+      },
+      "4k/86795cc4-aec6-838e-87ee-23a48c39df5f.avif": {
+        "blob": "45229a778defd32c2f9f710f3e6d502a43ea2a39",
+        "size": 1393377,
+        "sha256": "408fddc4d0a85f95bdd4c202dbc3ad93cabcc1f7037dd3a8a1866b2d7736d01a",
+        "original": "HB_Egypt_Room_E_09.jpg",
+        "artworkId": "86795cc4-aec6-838e-87ee-23a48c39df5f"
+      },
+      "1440p/HB_Egypt_Room_E_09_Checker.avif": {
+        "blob": "bed349967e50019b411b1f642273fe111c926e7c",
+        "size": 443123,
+        "sha256": "850121e3dee237f9de1897ed52dc6cffdc4787bd6ef3b5d378522a921754a41e",
+        "original": "HB_Egypt_Room_E_09_Checker.jpg",
+        "artworkId": "93d48203-e6a7-8643-9d94-5445e86491e5"
+      },
+      "4k/93d48203-e6a7-8643-9d94-5445e86491e5.avif": {
+        "blob": "355ccd9070aeb52f1bc8d1e8d463b5cef06690ef",
+        "size": 942460,
+        "sha256": "10c0bcdd0f445d42620cc966d0492b954ad11fa51585d188489fc75a2f12ca28",
+        "original": "HB_Egypt_Room_E_09_Checker.jpg",
+        "artworkId": "93d48203-e6a7-8643-9d94-5445e86491e5"
+      },
+      "1440p/HB_Egypt_Room_E_09_Wireframe.avif": {
+        "blob": "1930072127e1f8bacbdff30f938c7271b82ab9e3",
+        "size": 447735,
+        "sha256": "06f000a2b0dc2ec200f35d4eee42dcfd4b35b627f22217df15d86a73692c5fcf",
+        "original": "HB_Egypt_Room_E_09_Wireframe.jpg",
+        "artworkId": "4dee518a-0ca6-8674-8a98-33daff42b7f5"
+      },
+      "4k/4dee518a-0ca6-8674-8a98-33daff42b7f5.avif": {
+        "blob": "c9bc373ae9164859a67938b4fdd8ae6824b8a7f0",
+        "size": 2248200,
+        "sha256": "15ed46c8567f5ac96127ca5f9376ee8a26d4c25d43ec350861dc22d54f18399d",
+        "original": "HB_Egypt_Room_E_09_Wireframe.jpg",
+        "artworkId": "4dee518a-0ca6-8674-8a98-33daff42b7f5"
+      },
+      "1440p/HB_Egypt_Room_E_11.avif": {
+        "blob": "c2810bfaf4040318cc9713ccd6ae024180ef6520",
+        "size": 437893,
+        "sha256": "9ccbe74207d364b2f701a6700fb2986eb821446a5201570e5fa5b4370dbd3f09",
+        "original": "HB_Egypt_Room_E_11.jpg",
+        "artworkId": "73dee91c-ff4e-8702-9fc8-6cac86473490"
+      },
+      "4k/73dee91c-ff4e-8702-9fc8-6cac86473490.avif": {
+        "blob": "ec89dace8d33909af8a51cb126aba1a78e010757",
+        "size": 1414605,
+        "sha256": "e8f6d6f0274ded38d173bda57e7385ba647ba6ae16d931cf4bd2188087221634",
+        "original": "HB_Egypt_Room_E_11.jpg",
+        "artworkId": "73dee91c-ff4e-8702-9fc8-6cac86473490"
+      },
+      "1440p/HB_Egypt_Room_E_11_Checker.avif": {
+        "blob": "88c3cebe04ea11f686e98ee3f55d21d3d59ef150",
+        "size": 446892,
+        "sha256": "bc395b9f7fba199ac29ca5de69bf26d3b3d823c444daf2af5b4cd51e43554794",
+        "original": "HB_Egypt_Room_E_11_Checker.jpg",
+        "artworkId": "0cf3a527-402d-856e-afab-1a6d39f14188"
+      },
+      "4k/0cf3a527-402d-856e-afab-1a6d39f14188.avif": {
+        "blob": "9f072c2079f308b83c03d969ffeb19226417b5bb",
+        "size": 806426,
+        "sha256": "23a335d6cabb3b0d05db4707902eaf90d82ebcb1d16fd2251373d319996ab030",
+        "original": "HB_Egypt_Room_E_11_Checker.jpg",
+        "artworkId": "0cf3a527-402d-856e-afab-1a6d39f14188"
+      },
+      "1440p/HB_Egypt_Room_E_11_Wireframe.avif": {
+        "blob": "d3734d41cab26ed6c113921531474303b1f70221",
+        "size": 429548,
+        "sha256": "f4842335b2bf5a849ac76e1946aa632cf5b06c1042022a02a72218d70986e9d7",
+        "original": "HB_Egypt_Room_E_11_Wireframe.jpg",
+        "artworkId": "86d07470-4a98-8b0d-a5f5-b4e405b2aec6"
+      },
+      "4k/86d07470-4a98-8b0d-a5f5-b4e405b2aec6.avif": {
+        "blob": "78b459afae336f12ea176ce8da45aac9d5c7ce4d",
+        "size": 2240772,
+        "sha256": "f84f95847fd1e817257ac4b03c65a3f62d804c0f303b7c0143caa2bfcad129eb",
+        "original": "HB_Egypt_Room_E_11_Wireframe.jpg",
+        "artworkId": "86d07470-4a98-8b0d-a5f5-b4e405b2aec6"
+      },
+      "1440p/HB_Egypt_Room_E_12.avif": {
+        "blob": "3c918167ff5410d8439e6fe75422017aa2c87b16",
+        "size": 436775,
+        "sha256": "17e096ae80ad9e9be0245e033b468f08c3a888cc744a54d327591eecad1f0222",
+        "original": "HB_Egypt_Room_E_12.jpg",
+        "artworkId": "2b2292e5-88fb-8cfa-8557-5da83075700b"
+      },
+      "4k/2b2292e5-88fb-8cfa-8557-5da83075700b.avif": {
+        "blob": "f36376ac00b35d73682b72d34e4c4b42c0e9e951",
+        "size": 853300,
+        "sha256": "4f72bd7bca747ccb526f51a12908d18fbc9b84494b071e78f4955877becb7b90",
+        "original": "HB_Egypt_Room_E_12.jpg",
+        "artworkId": "2b2292e5-88fb-8cfa-8557-5da83075700b"
+      },
+      "1440p/HB_Egypt_Room_E_12_Checker.avif": {
+        "blob": "e1e22def1ce07118c31a18a5930af6b2deefe69f",
+        "size": 380971,
+        "sha256": "07abfa7484f23501e5d6d69422bf3170207c32e824723b8408f241d1f11644c9",
+        "original": "HB_Egypt_Room_E_12_Checker.jpg",
+        "artworkId": "f921e559-0dfa-86c1-8684-dea8b5a939a3"
+      },
+      "4k/f921e559-0dfa-86c1-8684-dea8b5a939a3.avif": {
+        "blob": "99ee0810a61cd5da034814e0df0f59636fc4cfd6",
+        "size": 650012,
+        "sha256": "c40df805b7de2447a867ece67c2e61a80bf782dcc4ebdd6ef0cdbf4ae6838d0b",
+        "original": "HB_Egypt_Room_E_12_Checker.jpg",
+        "artworkId": "f921e559-0dfa-86c1-8684-dea8b5a939a3"
+      },
+      "1440p/HB_Egypt_Room_E_12_Wireframe.avif": {
+        "blob": "2398a1da02f06b05388936b6a07b8f7544dea090",
+        "size": 432494,
+        "sha256": "044753d9cb80ea54a1c0eb2be767f1b0ed30a295af7a50e83e1f16188c1c2f36",
+        "original": "HB_Egypt_Room_E_12_Wireframe.jpg",
+        "artworkId": "5e28255a-34f2-8ad0-8fc5-ccf360e6b670"
+      },
+      "4k/5e28255a-34f2-8ad0-8fc5-ccf360e6b670.avif": {
+        "blob": "eb003017dcdfc4bd9793cd50e7dd874f2a63e60c",
+        "size": 1560221,
+        "sha256": "1ca685b39013f39c08db335999847ad1f206bbf799b9e909983d15e4299addda",
+        "original": "HB_Egypt_Room_E_12_Wireframe.jpg",
+        "artworkId": "5e28255a-34f2-8ad0-8fc5-ccf360e6b670"
+      },
+      "1440p/HB_Egypt_Start_01.avif": {
+        "blob": "bfd763c55fb68aa9640821ffbdb72a62b45849d2",
+        "size": 427067,
+        "sha256": "f222acbd81569c5d1009e3950f3e50bae44c7eb329d2517e82a809adc7d7172a",
+        "original": "HB_Egypt_Start_01.jpg",
+        "artworkId": "05be7c0e-d03b-8314-b413-b24ceb3062a6"
+      },
+      "4k/05be7c0e-d03b-8314-b413-b24ceb3062a6.avif": {
+        "blob": "10b5690ccee2f96f57d4b933e53644f7b49701b8",
+        "size": 1293025,
+        "sha256": "0d6a9448bcfc5d382ec3b88e78edef1603df2893763b9105c816a8b3edcd7ab5",
+        "original": "HB_Egypt_Start_01.jpg",
+        "artworkId": "05be7c0e-d03b-8314-b413-b24ceb3062a6"
+      },
+      "1440p/HB_Egypt_Start_01_Checker.avif": {
+        "blob": "25ea77646f7aace62c79206d60eedf24fb9ac800",
+        "size": 348452,
+        "sha256": "5c4995cbbcf15eb0f803bef89d0869eabec33cb60c2c4658e280fc00633db222",
+        "original": "HB_Egypt_Start_01_Checker.jpg",
+        "artworkId": "f083fb64-172c-8324-898e-6ec3f16ce1ba"
+      },
+      "4k/f083fb64-172c-8324-898e-6ec3f16ce1ba.avif": {
+        "blob": "ba558e8cd41318b65b48ef6231dddb10aa09294e",
+        "size": 607030,
+        "sha256": "7c587e529abdec2673831df7102c4b4051089532283180c103614329a18efa90",
+        "original": "HB_Egypt_Start_01_Checker.jpg",
+        "artworkId": "f083fb64-172c-8324-898e-6ec3f16ce1ba"
+      },
+      "1440p/HB_Egypt_Start_01_Wireframe.avif": {
+        "blob": "9068645dc7d458d57d3f92e6867be1dd9d423583",
+        "size": 437925,
+        "sha256": "f40298d344bf0ac23ec58a353f36747baab72ff502769085faed5934dd86c2f2",
+        "original": "HB_Egypt_Start_01_Wireframe.jpg",
+        "artworkId": "03ff9d24-e239-8acb-87b6-13d219a04003"
+      },
+      "4k/03ff9d24-e239-8acb-87b6-13d219a04003.avif": {
+        "blob": "2fac9cdc6cc87a4ef0b7dd430560fc208abd480f",
+        "size": 2637886,
+        "sha256": "c621711055fefc08283608722df64bfc653fd22bb0e664a55e06cb163c9fb245",
+        "original": "HB_Egypt_Start_01_Wireframe.jpg",
+        "artworkId": "03ff9d24-e239-8acb-87b6-13d219a04003"
+      },
+      "1440p/HB_Egypt_Start_02.avif": {
+        "blob": "6b76dca28c142d833a67ea7481508e1969eb44f0",
+        "size": 430557,
+        "sha256": "b489895808afda800090ccfe421af0cad0729a3751a18e43b519e7babd9165f1",
+        "original": "HB_Egypt_Start_02.jpg",
+        "artworkId": "93a0405d-0ece-83e8-9223-c17615221815"
+      },
+      "4k/93a0405d-0ece-83e8-9223-c17615221815.avif": {
+        "blob": "124fad4e3ba4a8807d142c1b9e304753ba016508",
+        "size": 1138255,
+        "sha256": "b9f4d5333e24e174772458574c83715ff38555878001316d4c55689f5ba27a96",
+        "original": "HB_Egypt_Start_02.jpg",
+        "artworkId": "93a0405d-0ece-83e8-9223-c17615221815"
+      },
+      "1440p/HB_Egypt_Start_02_Checker.avif": {
+        "blob": "4221e7df3bf161cdd969bc6ea044de94ca442b8c",
+        "size": 435350,
+        "sha256": "1fbce67fbab381b09e7fd4fd5f55b14bd3baf8c0bf79b1f0b9bfb26a2e2e27c7",
+        "original": "HB_Egypt_Start_02_Checker.jpg",
+        "artworkId": "c6c996c6-2152-8fb0-acf7-8fc0e91357ea"
+      },
+      "4k/c6c996c6-2152-8fb0-acf7-8fc0e91357ea.avif": {
+        "blob": "da975608a11574bc9017342df9a62e19bb840e70",
+        "size": 773533,
+        "sha256": "76e34a40544af3d18f0912bca66cb6f77715c72516dd817fba8778b3369dc5b7",
+        "original": "HB_Egypt_Start_02_Checker.jpg",
+        "artworkId": "c6c996c6-2152-8fb0-acf7-8fc0e91357ea"
+      },
+      "1440p/HB_Egypt_Start_02_Wireframe.avif": {
+        "blob": "e3117b4483a1fd48e6bfe7dedd6dfb0d869b72a5",
+        "size": 430820,
+        "sha256": "a0b6ca92b1a54bf9009e503de354fb9df0c0f2530c7a3ce55083175379328cc5",
+        "original": "HB_Egypt_Start_02_Wireframe.jpg",
+        "artworkId": "1e3349b0-8f88-88ef-9aa3-fc1a58288e00"
+      },
+      "4k/1e3349b0-8f88-88ef-9aa3-fc1a58288e00.avif": {
+        "blob": "c85bea0ca26567de531cc4ec7f7e5221c17a5bfc",
+        "size": 2671718,
+        "sha256": "0a3e663e43bef4a348155098b01a95de36b1da08ae43c1e15d3ab8dbe935f672",
+        "original": "HB_Egypt_Start_02_Wireframe.jpg",
+        "artworkId": "1e3349b0-8f88-88ef-9aa3-fc1a58288e00"
+      },
+      "1440p/HB_Egypt_Start_03.avif": {
+        "blob": "c2200f3205a33be44c17d9ad8bd9449ce80ee1dd",
+        "size": 431828,
+        "sha256": "5764a316b2442f0e7a99bf14c77db7f9ebd8ffbc71c025b38918ba1221229083",
+        "original": "HB_Egypt_Start_03.jpg",
+        "artworkId": "8b9815ba-f378-8fde-b19f-247fdb9dd72a"
+      },
+      "4k/8b9815ba-f378-8fde-b19f-247fdb9dd72a.avif": {
+        "blob": "06e7ce663016d9c3401782b477c5c57ae7bc6d30",
+        "size": 1463155,
+        "sha256": "0d95cdc78f424cf8536e79a2485e21c48b16ac7591b0557150d50600a4cf989e",
+        "original": "HB_Egypt_Start_03.jpg",
+        "artworkId": "8b9815ba-f378-8fde-b19f-247fdb9dd72a"
+      },
+      "1440p/HB_Egypt_Start_03_Checker.avif": {
+        "blob": "260f110b6aa1266c56cca97366a89244e4bcf444",
+        "size": 430182,
+        "sha256": "710fd6150857affe21ad17cc14c50cfb999aff2c006ef5b168cdf39cc3156c7b",
+        "original": "HB_Egypt_Start_03_Checker.jpg",
+        "artworkId": "c35cbcf8-c8c2-85a8-b044-c93945cfc15f"
+      },
+      "4k/c35cbcf8-c8c2-85a8-b044-c93945cfc15f.avif": {
+        "blob": "37b593d42a57afded5ff6c529bfc910cc891803e",
+        "size": 695017,
+        "sha256": "9fecf87e2bfd9617d4ee7d09872cd636aa588f0e8a1dae737586ed8912a0a53b",
+        "original": "HB_Egypt_Start_03_Checker.jpg",
+        "artworkId": "c35cbcf8-c8c2-85a8-b044-c93945cfc15f"
+      },
+      "1440p/HB_Egypt_Start_03_Wireframe.avif": {
+        "blob": "260740c8d56a44cd8e3eb7029c44f2463bbe20fb",
+        "size": 443292,
+        "sha256": "f13b0c0af77f14812fa63851f03e089359dbb1a5b13e4b65313a625b8aa4cbd3",
+        "original": "HB_Egypt_Start_03_Wireframe.jpg",
+        "artworkId": "8352b13b-aa79-81ac-aaab-644a1dbfce3e"
+      },
+      "4k/8352b13b-aa79-81ac-aaab-644a1dbfce3e.avif": {
+        "blob": "a3e63063cc3b23ceda3fb79f098990293d3aede0",
+        "size": 2838920,
+        "sha256": "631caac5d039e5826b4132b7f7b1b4eeb650c12d0e10fa23edf1c376810285a4",
+        "original": "HB_Egypt_Start_03_Wireframe.jpg",
+        "artworkId": "8352b13b-aa79-81ac-aaab-644a1dbfce3e"
+      }
     }
   }
 }
