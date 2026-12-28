@@ -40082,9 +40082,8 @@
           "modifiedAt": "2026-12-02T15:10:32Z"
         },
         "tags": {
-          "source": "visual",
-          "modifiedAt": "2026-12-02T15:10:32Z",
-          "reference": "/galleries/slag/1440p/artur-perzyna-2014-compose4-canyon.webp"
+          "source": "manual",
+          "modifiedAt": "2026-12-28T12:45:41.8147102+00:00"
         },
         "themes": {
           "source": "manual",
@@ -40134,6 +40133,7 @@
         }
       },
       "tags": [
+        "Canyon",
         "Creature",
         "Wings",
         "Character Design"
