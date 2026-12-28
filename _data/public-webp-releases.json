@@ -1,5 +1,5 @@
 {
-  "media_revision": "e48d2da272a09fb48b078b753dbb8a15f2f8b56b",
+  "media_revision": "28c2c9053687f65802d32a62bee8cbcd366c618c",
   "releases": {
     "battlezone-vr": {
       "digital-shamans-artur-perzyna-battlezone-cg3d-1.jpg": "9f98e8d2e0d121df6cbd63b38792f9ff8e557bb4",
@@ -1116,6 +1116,27 @@
       "vehicles_cargo_wagon_01.jpg": "267bde66ddd8b9d7f03bac4ab2dfccc81fb2749c",
       "vehicles_cargo_wagon_02.jpg": "267bde66ddd8b9d7f03bac4ab2dfccc81fb2749c",
       "vehicles_cargo_wagon_03.jpg": "267bde66ddd8b9d7f03bac4ab2dfccc81fb2749c"
+    },
+    "couch-heroes-complete": {
+      "Couch_Heroes_Enviro_01.jpg": "67a5d2125151f58fa3d8519bd799952c8393e54b",
+      "Couch_Heroes_Enviro_02.jpg": "67a5d2125151f58fa3d8519bd799952c8393e54b",
+      "Couch_Heroes_Enviro_03.jpg": "67a5d2125151f58fa3d8519bd799952c8393e54b",
+      "Couch_Heroes_Enviro_04.jpg": "67a5d2125151f58fa3d8519bd799952c8393e54b",
+      "Couch_Heroes_Enviro_05.jpg": "67a5d2125151f58fa3d8519bd799952c8393e54b",
+      "Couch_Heroes_Enviro_06.jpg": "67a5d2125151f58fa3d8519bd799952c8393e54b",
+      "Couch_Heroes_Enviro_07.jpg": "67a5d2125151f58fa3d8519bd799952c8393e54b",
+      "Couch_Heroes_Enviro_08.jpg": "67a5d2125151f58fa3d8519bd799952c8393e54b",
+      "Couch_Heroes_Enviro_09.jpg": "67a5d2125151f58fa3d8519bd799952c8393e54b",
+      "Couch_Heroes_Enviro_10.jpg": "67a5d2125151f58fa3d8519bd799952c8393e54b",
+      "Couch_Heroes_Enviro_11.jpg": "67a5d2125151f58fa3d8519bd799952c8393e54b",
+      "Couch_Heroes_Enviro_12.jpg": "67a5d2125151f58fa3d8519bd799952c8393e54b",
+      "Couch_Heroes_Enviro_13.jpg": "67a5d2125151f58fa3d8519bd799952c8393e54b",
+      "Couch_Heroes_Enviro_15.jpg": "67a5d2125151f58fa3d8519bd799952c8393e54b",
+      "Couch_Heroes_Enviro_16.jpg": "67a5d2125151f58fa3d8519bd799952c8393e54b",
+      "Couch_Heroes_Characters_01.jpg": "67a5d2125151f58fa3d8519bd799952c8393e54b",
+      "Couch_Heroes_Characters_02.jpg": "67a5d2125151f58fa3d8519bd799952c8393e54b",
+      "Couch_Heroes_Characters_03.jpg": "67a5d2125151f58fa3d8519bd799952c8393e54b",
+      "Couch_Heroes_Logo_02.jpg": "67a5d2125151f58fa3d8519bd799952c8393e54b"
     }
   }
 }

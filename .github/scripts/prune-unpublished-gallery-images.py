@@ -8,6 +8,9 @@ import re
 import sys
 from urllib.parse import unquote, urljoin, urlsplit
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import shared_artworks
+
 IMAGE_SUFFIXES = {'.jpg', '.jpeg', '.png', '.webp', '.avif', '.gif'}
 ORIGIN = 'https://digitalshamans.co.uk/'
 ORIGINAL_ROUTE = re.compile(r'/public-(?:media|replacements)/')
@@ -87,6 +90,7 @@ def main():
     if not (site / 'index.html').is_file():
         raise ValueError('No built homepage found; refusing to prune.')
     delivery = json.loads(options.media_config.read_text(encoding='utf-8'))
+    shared = shared_artworks.sources(site, delivery)
     remote_originals = delivery['revision'] is not None
     site_previews = delivery.get('public_mode') == 'site-previews'
     local_galleries = delivery.get('local_galleries', {})
@@ -129,7 +133,8 @@ def main():
                 if Path(name).suffix.lower() not in IMAGE_SUFFIXES:
                     raise ValueError(f'Unsupported image filename: {name!r}')
                 original = manifest.parent / name
-                preview = manifest.parent / '1440p' / Path(name).with_suffix('.webp')
+                owner = shared.get((manifest.parent.name, name), manifest.parent.name)
+                preview = site / 'galleries' / owner / '1440p' / Path(name).with_suffix('.webp')
                 if local_images:
                     paths = (original,)
                 elif remote_originals or site_previews:

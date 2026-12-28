@@ -73,10 +73,10 @@
         "digital-shamans-digital-shamans-sketches-animal-traps-02-v3-comment-breakdown-4k.jpg": "survisland"
       },
       "stylised-artworks-studio": {
-        "Couch_Heroes_Enviro_01.jpg": "stylised-artworks",
-        "Couch_Heroes_Enviro_02.jpg": "stylised-artworks",
-        "Couch_Heroes_Enviro_03.jpg": "stylised-artworks",
-        "Couch_Heroes_Enviro_04.jpg": "stylised-artworks",
+        "Couch_Heroes_Enviro_01.jpg": "couch-heroes-complete",
+        "Couch_Heroes_Enviro_02.jpg": "couch-heroes-complete",
+        "Couch_Heroes_Enviro_03.jpg": "couch-heroes-complete",
+        "Couch_Heroes_Enviro_04.jpg": "couch-heroes-complete",
         "Couch_Heroes_Enviro_05.jpg": "couch-heroes-complete",
         "Couch_Heroes_Characters_01.jpg": "couch-heroes-complete",
         "Couch_Heroes_Characters_02.jpg": "couch-heroes-complete",
@@ -110,6 +110,26 @@
         "castle-gear-01-4k.jpg": "stylised-artworks",
         "castle-gear-02-4k.jpg": "stylised-artworks",
         "Lockpicking_mockup01g.jpg": "stylised-artworks"
+      },
+      "couch-heroes": {
+        "Couch_Heroes_Enviro_01.jpg": "couch-heroes-complete",
+        "Couch_Heroes_Enviro_02.jpg": "couch-heroes-complete",
+        "Couch_Heroes_Enviro_03.jpg": "couch-heroes-complete",
+        "Couch_Heroes_Enviro_04.jpg": "couch-heroes-complete",
+        "Couch_Heroes_Enviro_05.jpg": "couch-heroes-complete",
+        "Couch_Heroes_Enviro_06.jpg": "couch-heroes-complete",
+        "Couch_Heroes_Enviro_07.jpg": "couch-heroes-complete",
+        "Couch_Heroes_Enviro_08.jpg": "couch-heroes-complete",
+        "Couch_Heroes_Enviro_09.jpg": "couch-heroes-complete",
+        "Couch_Heroes_Enviro_10.jpg": "couch-heroes-complete",
+        "Couch_Heroes_Enviro_11.jpg": "couch-heroes-complete",
+        "Couch_Heroes_Enviro_12.jpg": "couch-heroes-complete"
+      },
+      "stylised-artworks": {
+        "Couch_Heroes_Enviro_01.jpg": "couch-heroes-complete",
+        "Couch_Heroes_Enviro_02.jpg": "couch-heroes-complete",
+        "Couch_Heroes_Enviro_03.jpg": "couch-heroes-complete",
+        "Couch_Heroes_Enviro_04.jpg": "couch-heroes-complete"
       }
     },
   "local_galleries": {
@@ -120,5 +140,183 @@
   "service_origin": "https://digital-shamans-rz-start-media.bonnydolphin3.chatgpt.site",
   "protected_media_origin": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site",
   "public_originals_origin": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site",
-  "public_originals_revision": "e165ca6f5b664e4469bbf4fec1ae6623d1e34942"
+  "public_originals_revision": "e165ca6f5b664e4469bbf4fec1ae6623d1e34942",
+  "shared_artworks": {
+    "ac39dd2f-4333-8221-bb24-7c6b8b594ce7": {
+      "original": "Couch_Heroes_Enviro_01.jpg",
+      "sourceGallery": "couch-heroes",
+      "deliveryGallery": "couch-heroes-complete",
+      "galleries": [
+        "couch-heroes",
+        "couch-heroes-complete",
+        "stylised-artworks",
+        "stylised-artworks-studio"
+      ]
+    },
+    "d6e69b94-67d4-86aa-847c-98176ad53762": {
+      "original": "Couch_Heroes_Enviro_02.jpg",
+      "sourceGallery": "couch-heroes",
+      "deliveryGallery": "couch-heroes-complete",
+      "galleries": [
+        "couch-heroes",
+        "couch-heroes-complete",
+        "stylised-artworks",
+        "stylised-artworks-studio"
+      ]
+    },
+    "e85298d1-1dd7-814f-9f89-184ae759b9f9": {
+      "original": "Couch_Heroes_Enviro_03.jpg",
+      "sourceGallery": "couch-heroes",
+      "deliveryGallery": "couch-heroes-complete",
+      "galleries": [
+        "couch-heroes",
+        "couch-heroes-complete",
+        "stylised-artworks",
+        "stylised-artworks-studio"
+      ]
+    },
+    "ff8b2c7a-3c2f-8c98-8a67-490fa7ee2de9": {
+      "original": "Couch_Heroes_Enviro_04.jpg",
+      "sourceGallery": "couch-heroes",
+      "deliveryGallery": "couch-heroes-complete",
+      "galleries": [
+        "couch-heroes",
+        "couch-heroes-complete",
+        "stylised-artworks",
+        "stylised-artworks-studio"
+      ]
+    },
+    "d97c3401-ca46-84c5-a204-e10979b6a124": {
+      "original": "Couch_Heroes_Enviro_05.jpg",
+      "sourceGallery": "couch-heroes",
+      "deliveryGallery": "couch-heroes-complete",
+      "galleries": [
+        "couch-heroes",
+        "couch-heroes-complete",
+        "stylised-artworks-studio"
+      ]
+    },
+    "772b3345-4bc2-8c74-aef9-ab160ffb88e0": {
+      "original": "Couch_Heroes_Enviro_06.jpg",
+      "sourceGallery": "couch-heroes",
+      "deliveryGallery": "couch-heroes-complete",
+      "galleries": [
+        "couch-heroes",
+        "couch-heroes-complete"
+      ]
+    },
+    "1b08792f-9933-8dcd-9d1a-233a98848303": {
+      "original": "Couch_Heroes_Enviro_07.jpg",
+      "sourceGallery": "couch-heroes",
+      "deliveryGallery": "couch-heroes-complete",
+      "galleries": [
+        "couch-heroes",
+        "couch-heroes-complete"
+      ]
+    },
+    "008d4679-5ae3-88db-9140-19c9f4911cc1": {
+      "original": "Couch_Heroes_Enviro_08.jpg",
+      "sourceGallery": "couch-heroes",
+      "deliveryGallery": "couch-heroes-complete",
+      "galleries": [
+        "couch-heroes",
+        "couch-heroes-complete"
+      ]
+    },
+    "8aa9a623-70dc-8fb6-8bd9-04951f3ddb4f": {
+      "original": "Couch_Heroes_Enviro_09.jpg",
+      "sourceGallery": "couch-heroes",
+      "deliveryGallery": "couch-heroes-complete",
+      "galleries": [
+        "couch-heroes",
+        "couch-heroes-complete"
+      ]
+    },
+    "02025798-eb5e-8117-a57f-cd8cc93c1989": {
+      "original": "Couch_Heroes_Enviro_10.jpg",
+      "sourceGallery": "couch-heroes",
+      "deliveryGallery": "couch-heroes-complete",
+      "galleries": [
+        "couch-heroes",
+        "couch-heroes-complete"
+      ]
+    },
+    "1fcfbced-0989-868f-bb74-d971d5157969": {
+      "original": "Couch_Heroes_Enviro_11.jpg",
+      "sourceGallery": "couch-heroes",
+      "deliveryGallery": "couch-heroes-complete",
+      "galleries": [
+        "couch-heroes",
+        "couch-heroes-complete"
+      ]
+    },
+    "41a398e4-4781-8d84-8722-854e438ce8a3": {
+      "original": "Couch_Heroes_Enviro_12.jpg",
+      "sourceGallery": "couch-heroes",
+      "deliveryGallery": "couch-heroes-complete",
+      "galleries": [
+        "couch-heroes",
+        "couch-heroes-complete"
+      ]
+    },
+    "3be51dd3-6e75-877a-b345-e1d1924e0c02": {
+      "original": "Couch_Heroes_Enviro_13.jpg",
+      "sourceGallery": "couch-heroes",
+      "deliveryGallery": "couch-heroes-complete",
+      "galleries": [
+        "couch-heroes-complete"
+      ]
+    },
+    "aaea30d8-f1e6-83fc-812b-fe33cb541628": {
+      "original": "Couch_Heroes_Enviro_15.jpg",
+      "sourceGallery": "couch-heroes",
+      "deliveryGallery": "couch-heroes-complete",
+      "galleries": [
+        "couch-heroes-complete"
+      ]
+    },
+    "4a878fc1-23fa-8bf7-a58f-a6886b1a6957": {
+      "original": "Couch_Heroes_Enviro_16.jpg",
+      "sourceGallery": "couch-heroes",
+      "deliveryGallery": "couch-heroes-complete",
+      "galleries": [
+        "couch-heroes-complete"
+      ]
+    },
+    "882d5aa9-5596-8c5a-aa05-a8c4c75fdf90": {
+      "original": "Couch_Heroes_Characters_01.jpg",
+      "sourceGallery": "couch-heroes",
+      "deliveryGallery": "couch-heroes-complete",
+      "galleries": [
+        "couch-heroes-complete",
+        "stylised-artworks-studio"
+      ]
+    },
+    "28be61c4-9d33-87d8-b120-74c821ac167b": {
+      "original": "Couch_Heroes_Characters_02.jpg",
+      "sourceGallery": "couch-heroes",
+      "deliveryGallery": "couch-heroes-complete",
+      "galleries": [
+        "couch-heroes-complete",
+        "stylised-artworks-studio"
+      ]
+    },
+    "5f36ebcd-99e9-8fda-8729-5f1c71e17846": {
+      "original": "Couch_Heroes_Characters_03.jpg",
+      "sourceGallery": "couch-heroes",
+      "deliveryGallery": "couch-heroes-complete",
+      "galleries": [
+        "couch-heroes-complete",
+        "stylised-artworks-studio"
+      ]
+    },
+    "1fc98d1a-5c91-8735-a32d-2a340d35aea4": {
+      "original": "Couch_Heroes_Logo_02.jpg",
+      "sourceGallery": "couch-heroes",
+      "deliveryGallery": "couch-heroes-complete",
+      "galleries": [
+        "couch-heroes-complete"
+      ]
+    }
+  }
 }

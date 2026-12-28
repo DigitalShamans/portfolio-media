@@ -9,6 +9,7 @@ import subprocess
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import portfolio_delivery
+import shared_artworks
 from urllib.parse import quote, unquote, urlsplit
 
 
@@ -60,6 +61,7 @@ def gallery_versions(tracked, webps, releases):
     delivery = json.loads((ROOT / '_data/gallery_delivery.json').read_text(encoding='utf-8'))
     local_galleries = delivery.get('local_galleries', {})
     original_sources = delivery.get('gallery_original_sources', {})
+    shared = shared_artworks.sources(ROOT, delivery)
     site_previews = delivery.get('public_mode') == 'site-previews'
     site_original_galleries = set(delivery.get('site_original_galleries', []))
     public_originals_origin = delivery.get('public_originals_origin')
@@ -120,7 +122,8 @@ def gallery_versions(tracked, webps, releases):
                     copyfile(ROOT / source, destination)
                     images[name] = {'preview': asset_url(path.parent / name, digest)}
                     continue
-                preview = preview_path(folder, name)
+                owner = shared.get((folder, name), folder)
+                preview = preview_path(owner, name)
                 files_for_image = images[name] = {}
                 if f'/{preview}' in webps:
                     files_for_image['preview'] = asset_url(preview, webps[f'/{preview}'])
@@ -152,7 +155,7 @@ def gallery_versions(tracked, webps, releases):
                 avif = preview.with_suffix('.avif')
                 if avif in tracked:
                     files_for_image['avif'] = asset_url(avif, tracked[avif])
-                routes = avif_index.get(folder, {})
+                routes = avif_index.get(owner, {})
                 for kind, key in [('avif', '1440p/' + avif.name),
                                   ('originalAvif', portfolio_delivery.delivery_key('4k', name, artwork_id))]:
                     if key not in routes or (kind == 'originalAvif' and not allows_full_size):
@@ -160,7 +163,9 @@ def gallery_versions(tracked, webps, releases):
                     record = routes[key]
                     if record['original'] != name or record['artworkId'] != artwork_id:
                         raise ValueError(f'AVIF mapping mismatch for {folder}/{name}')
-                    files_for_image[kind] = portfolio_delivery.url(folder, key, record)
+                    files_for_image[kind] = portfolio_delivery.url(owner, key, record)
+                if (folder, name) in shared and not all(files_for_image.get(k) for k in ('preview', 'original', 'avif', 'originalAvif')):
+                    raise ValueError(f'Incomplete shared rendition set for {folder}/{name}')
         versions[folder] = files
     return versions
 

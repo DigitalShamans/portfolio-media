@@ -4181,6 +4181,274 @@
         "original": "HB_Egypt_Start_03_Wireframe.jpg",
         "artworkId": "8352b13b-aa79-81ac-aaab-644a1dbfce3e"
       }
+    },
+    "couch-heroes-complete": {
+      "1440p/Couch_Heroes_Enviro_01.avif": {
+        "size": 380135,
+        "blob": "bacd3297631b32d6ec3c914db725d1dcd64417b2",
+        "sha256": "666061bf17eed5a0248189f429b9c887962a95ceeea7a45e0a8782eb4b502c88",
+        "original": "Couch_Heroes_Enviro_01.jpg",
+        "artworkId": "ac39dd2f-4333-8221-bb24-7c6b8b594ce7"
+      },
+      "4k/ac39dd2f-4333-8221-bb24-7c6b8b594ce7.avif": {
+        "size": 643606,
+        "blob": "54a2bb3f6d02c149bae892fdf11f2eb846dbc437",
+        "sha256": "2f6914b7450cdfb5db11f910f619e5a50ffdebc442d06555932c5aa5af599a1d",
+        "original": "Couch_Heroes_Enviro_01.jpg",
+        "artworkId": "ac39dd2f-4333-8221-bb24-7c6b8b594ce7"
+      },
+      "1440p/Couch_Heroes_Enviro_02.avif": {
+        "size": 445463,
+        "blob": "5f01e6bc2ce9e7682e404d47ae14a2821ca2fa89",
+        "sha256": "e6c1dc304f7d29d22bef1eae50a6071b251bfd743e9d97f71e5d986b7a66d47d",
+        "original": "Couch_Heroes_Enviro_02.jpg",
+        "artworkId": "d6e69b94-67d4-86aa-847c-98176ad53762"
+      },
+      "4k/d6e69b94-67d4-86aa-847c-98176ad53762.avif": {
+        "size": 1506313,
+        "blob": "8975e1aaffdd5bd6b09d623d4880c66f323a3f09",
+        "sha256": "2eba61c6c9557dc74efc99c3da46e3446e395f786500a765834b14189fd6885c",
+        "original": "Couch_Heroes_Enviro_02.jpg",
+        "artworkId": "d6e69b94-67d4-86aa-847c-98176ad53762"
+      },
+      "1440p/Couch_Heroes_Enviro_03.avif": {
+        "size": 427475,
+        "blob": "cd670ffb25f1c913d1afcc1d7ba77799975161a4",
+        "sha256": "91b870957839dfcc1c78350cd2806b11f68e4c4ee8261161e8aef1ac1c4bc437",
+        "original": "Couch_Heroes_Enviro_03.jpg",
+        "artworkId": "e85298d1-1dd7-814f-9f89-184ae759b9f9"
+      },
+      "4k/e85298d1-1dd7-814f-9f89-184ae759b9f9.avif": {
+        "size": 745041,
+        "blob": "cdaca335cd930ca5f07ee2a7a42a0d3a2f3ec3bc",
+        "sha256": "e8d19532d09b592aac4902d92d57b5ad24bc9371a6ab6abb59f8ac5414f68892",
+        "original": "Couch_Heroes_Enviro_03.jpg",
+        "artworkId": "e85298d1-1dd7-814f-9f89-184ae759b9f9"
+      },
+      "1440p/Couch_Heroes_Enviro_04.avif": {
+        "size": 447246,
+        "blob": "083ea761973d825ab092f3615ab5ca48240677af",
+        "sha256": "1c8bede5c1e3e7bd3509cd317722cfd642d5fff525f9b5715751d8325707c208",
+        "original": "Couch_Heroes_Enviro_04.jpg",
+        "artworkId": "ff8b2c7a-3c2f-8c98-8a67-490fa7ee2de9"
+      },
+      "4k/ff8b2c7a-3c2f-8c98-8a67-490fa7ee2de9.avif": {
+        "size": 993866,
+        "blob": "13ef317d8201c5fb14856e887ef4d0e4d28aefee",
+        "sha256": "a8d1e69bb1050d184647baaf96173ed163f98cc470a3f5556f33c1bbde408862",
+        "original": "Couch_Heroes_Enviro_04.jpg",
+        "artworkId": "ff8b2c7a-3c2f-8c98-8a67-490fa7ee2de9"
+      },
+      "1440p/Couch_Heroes_Enviro_05.avif": {
+        "size": 428257,
+        "blob": "f3af03f5fe0045d144e127430f4b10605015f667",
+        "sha256": "51d943cb3b6b73d03a796c87bac6477531b074d84269340307288826e2fa15d5",
+        "original": "Couch_Heroes_Enviro_05.jpg",
+        "artworkId": "d97c3401-ca46-84c5-a204-e10979b6a124"
+      },
+      "4k/d97c3401-ca46-84c5-a204-e10979b6a124.avif": {
+        "size": 919363,
+        "blob": "d5d2b056535cf1c8126a1f296eedb844bed3f3ef",
+        "sha256": "2e296d916255a8be9565003951b8d8b3fdce8700dc95fb3637f203aa0a577517",
+        "original": "Couch_Heroes_Enviro_05.jpg",
+        "artworkId": "d97c3401-ca46-84c5-a204-e10979b6a124"
+      },
+      "1440p/Couch_Heroes_Enviro_06.avif": {
+        "size": 443820,
+        "blob": "ce6e241cdb0c039a8e88b3d1f9706fce9d44cd3b",
+        "sha256": "4c80568bc37e3f778e2f17cd836f0cc52e0e8b493931efe9dcbeb374b356fc6c",
+        "original": "Couch_Heroes_Enviro_06.jpg",
+        "artworkId": "772b3345-4bc2-8c74-aef9-ab160ffb88e0"
+      },
+      "4k/772b3345-4bc2-8c74-aef9-ab160ffb88e0.avif": {
+        "size": 765398,
+        "blob": "5f1d004117df93ffde58b665d49985906415d2db",
+        "sha256": "446f30a96e199472dd040fed9add1498754cb94bfaa5be3f01fea6891562c0f7",
+        "original": "Couch_Heroes_Enviro_06.jpg",
+        "artworkId": "772b3345-4bc2-8c74-aef9-ab160ffb88e0"
+      },
+      "1440p/Couch_Heroes_Enviro_07.avif": {
+        "size": 423252,
+        "blob": "72e2aa2abc596393ed327f03c7f5db15a004607a",
+        "sha256": "255befca4c665b860bef9dd1ea9efeaac822b27eb8887ea05fc65a9331738efa",
+        "original": "Couch_Heroes_Enviro_07.jpg",
+        "artworkId": "1b08792f-9933-8dcd-9d1a-233a98848303"
+      },
+      "4k/1b08792f-9933-8dcd-9d1a-233a98848303.avif": {
+        "size": 863990,
+        "blob": "793f90b1369f680d1dc161fa495f0583dac983bf",
+        "sha256": "aecdaa4e71cf48a33343560ef8a736f370e21b2a347fcefb1f34051fab1790c1",
+        "original": "Couch_Heroes_Enviro_07.jpg",
+        "artworkId": "1b08792f-9933-8dcd-9d1a-233a98848303"
+      },
+      "1440p/Couch_Heroes_Enviro_08.avif": {
+        "size": 444163,
+        "blob": "97fc31bda43c0b5879ec442cd5240d4d878135f9",
+        "sha256": "dc474496e6e3eb1607627659e791e266d5d3e74741e89746c90b3ba854a4ecfd",
+        "original": "Couch_Heroes_Enviro_08.jpg",
+        "artworkId": "008d4679-5ae3-88db-9140-19c9f4911cc1"
+      },
+      "4k/008d4679-5ae3-88db-9140-19c9f4911cc1.avif": {
+        "size": 808555,
+        "blob": "3c657172899598f51897033f55d041cfe147dda3",
+        "sha256": "36725ded92d03348f4ec2957700cd9a10d4e193e97026b2d9705e9168684acc1",
+        "original": "Couch_Heroes_Enviro_08.jpg",
+        "artworkId": "008d4679-5ae3-88db-9140-19c9f4911cc1"
+      },
+      "1440p/Couch_Heroes_Enviro_09.avif": {
+        "size": 402876,
+        "blob": "65302f698d0ddb01992794c9a917ad2c6ffbcfef",
+        "sha256": "44214518246c598576626790eeee15e7756058b152c8cbd72f6970b56dd9862f",
+        "original": "Couch_Heroes_Enviro_09.jpg",
+        "artworkId": "8aa9a623-70dc-8fb6-8bd9-04951f3ddb4f"
+      },
+      "4k/8aa9a623-70dc-8fb6-8bd9-04951f3ddb4f.avif": {
+        "size": 676208,
+        "blob": "04b47128ca2aad519c8c3c8fdfab19ebfbb91182",
+        "sha256": "e97e724bbdbf33c5412afd2394cdc22229c30f838efe0fcf76d73f9648358c38",
+        "original": "Couch_Heroes_Enviro_09.jpg",
+        "artworkId": "8aa9a623-70dc-8fb6-8bd9-04951f3ddb4f"
+      },
+      "1440p/Couch_Heroes_Enviro_10.avif": {
+        "size": 430957,
+        "blob": "9757a99bd20585475d7453095e96bd319adec857",
+        "sha256": "d1e8cc26c7cc54c9084534d71d4143d496bbf1431e50350c431d0043bd0e27d4",
+        "original": "Couch_Heroes_Enviro_10.jpg",
+        "artworkId": "02025798-eb5e-8117-a57f-cd8cc93c1989"
+      },
+      "4k/02025798-eb5e-8117-a57f-cd8cc93c1989.avif": {
+        "size": 717984,
+        "blob": "69f22c61c579bb8a252761ca1d1f1d74b63db013",
+        "sha256": "32fe218ee0e4b134c390f4893d74310b785eea4012d53bb2f11867b18afee2d1",
+        "original": "Couch_Heroes_Enviro_10.jpg",
+        "artworkId": "02025798-eb5e-8117-a57f-cd8cc93c1989"
+      },
+      "1440p/Couch_Heroes_Enviro_11.avif": {
+        "size": 418785,
+        "blob": "9cc40ee330ed37c2944fd59a8a3abbb6a2e92606",
+        "sha256": "448f1097cbbcd47781f3c25c7b9da2785a6f33cdc4beb30784fbcb22db849f8a",
+        "original": "Couch_Heroes_Enviro_11.jpg",
+        "artworkId": "1fcfbced-0989-868f-bb74-d971d5157969"
+      },
+      "4k/1fcfbced-0989-868f-bb74-d971d5157969.avif": {
+        "size": 942978,
+        "blob": "6d7ad34d66e28ab2c46fbd551f2b3a34c561510b",
+        "sha256": "966a031013ca44b59387e9718a94fe061f1397e24a69daf81362f77596971021",
+        "original": "Couch_Heroes_Enviro_11.jpg",
+        "artworkId": "1fcfbced-0989-868f-bb74-d971d5157969"
+      },
+      "1440p/Couch_Heroes_Enviro_12.avif": {
+        "size": 400235,
+        "blob": "0dc4bf64cd0717c5c1c7fe219ba3d7279d27abc5",
+        "sha256": "05fe75e10beb1cd27c17699f6d29c02319cda3aa8d5a4f2dc744bee1b16a55a3",
+        "original": "Couch_Heroes_Enviro_12.jpg",
+        "artworkId": "41a398e4-4781-8d84-8722-854e438ce8a3"
+      },
+      "4k/41a398e4-4781-8d84-8722-854e438ce8a3.avif": {
+        "size": 658971,
+        "blob": "b1609ed4e2d9d22b8d582f5989bc7cd4639ad966",
+        "sha256": "84537fd3c5c7117bc501d51ebaa275c6f5d06243405016a9c668228abdde5827",
+        "original": "Couch_Heroes_Enviro_12.jpg",
+        "artworkId": "41a398e4-4781-8d84-8722-854e438ce8a3"
+      },
+      "1440p/Couch_Heroes_Enviro_13.avif": {
+        "size": 422521,
+        "blob": "691aac36edf9c34dc00c72a3ba33b201b36f76e0",
+        "sha256": "7852f18a44d54ecae56fcd05335ccb509a76fd64808a326e9a8221e5df9443ac",
+        "original": "Couch_Heroes_Enviro_13.jpg",
+        "artworkId": "3be51dd3-6e75-877a-b345-e1d1924e0c02"
+      },
+      "4k/3be51dd3-6e75-877a-b345-e1d1924e0c02.avif": {
+        "size": 1032230,
+        "blob": "2100b71fb2c8c9caef87e84545be118f7db0d58b",
+        "sha256": "c28c6165fa562ffa8f4e0511ab76b19aee35c1936901709eec24f2f6d315787b",
+        "original": "Couch_Heroes_Enviro_13.jpg",
+        "artworkId": "3be51dd3-6e75-877a-b345-e1d1924e0c02"
+      },
+      "1440p/Couch_Heroes_Enviro_15.avif": {
+        "size": 408908,
+        "blob": "613242b285fa7c46cbacf03020848cb2632699cf",
+        "sha256": "5cd281cce8ecb48bd9c989162e6c4fea340a4b32af71655518b1d4edf5556649",
+        "original": "Couch_Heroes_Enviro_15.jpg",
+        "artworkId": "aaea30d8-f1e6-83fc-812b-fe33cb541628"
+      },
+      "4k/aaea30d8-f1e6-83fc-812b-fe33cb541628.avif": {
+        "size": 679079,
+        "blob": "6db453a0929e583f35a3fc99b6d93e06c8251e7b",
+        "sha256": "8bfe14b908e48ac9167212c878663d8d665088608ae8fd6202333787e4fcd554",
+        "original": "Couch_Heroes_Enviro_15.jpg",
+        "artworkId": "aaea30d8-f1e6-83fc-812b-fe33cb541628"
+      },
+      "1440p/Couch_Heroes_Enviro_16.avif": {
+        "size": 383184,
+        "blob": "eb14be03fcbc67c83d77e7102963ae33e780a386",
+        "sha256": "800c1a63d01e2e7918041c595a92a57699e5f82134f31838c58c3c90d99ba76c",
+        "original": "Couch_Heroes_Enviro_16.jpg",
+        "artworkId": "4a878fc1-23fa-8bf7-a58f-a6886b1a6957"
+      },
+      "4k/4a878fc1-23fa-8bf7-a58f-a6886b1a6957.avif": {
+        "size": 639112,
+        "blob": "e8441928d866bdf76647bdc208a97504dc500b68",
+        "sha256": "a8cddbb8461ac8a8f57723400a6166af08d6af3796faf94d11f1df5f5d70eb15",
+        "original": "Couch_Heroes_Enviro_16.jpg",
+        "artworkId": "4a878fc1-23fa-8bf7-a58f-a6886b1a6957"
+      },
+      "1440p/Couch_Heroes_Characters_01.avif": {
+        "size": 249196,
+        "blob": "4c447177972494a8b6e3758408e0643437938052",
+        "sha256": "69c86126f8c9e14c5e021b4922a09e02f45745caa173d2987ce49cb1b4ee1618",
+        "original": "Couch_Heroes_Characters_01.jpg",
+        "artworkId": "882d5aa9-5596-8c5a-aa05-a8c4c75fdf90"
+      },
+      "4k/882d5aa9-5596-8c5a-aa05-a8c4c75fdf90.avif": {
+        "size": 402391,
+        "blob": "5675f9a69293d9d6a451a6610abd45e8365d5454",
+        "sha256": "34c9996dad96d25a30755ecd4c6f1a842eaa0d4b44af98b53ddf6944c1e45fe8",
+        "original": "Couch_Heroes_Characters_01.jpg",
+        "artworkId": "882d5aa9-5596-8c5a-aa05-a8c4c75fdf90"
+      },
+      "1440p/Couch_Heroes_Characters_02.avif": {
+        "size": 215815,
+        "blob": "2764f4988dc36c71a276a2ed73dd13a69be82bf7",
+        "sha256": "ba0c8feb5f3862966a9e6f2e34d49615275d793b6676fc21e5aa97263a0be3db",
+        "original": "Couch_Heroes_Characters_02.jpg",
+        "artworkId": "28be61c4-9d33-87d8-b120-74c821ac167b"
+      },
+      "4k/28be61c4-9d33-87d8-b120-74c821ac167b.avif": {
+        "size": 347115,
+        "blob": "e9ea7c9fff592322c745503305a973a1e06d1852",
+        "sha256": "68aeb594876cb7bb51b81b793a082b88be081a54da05e59b07e2569c7b738347",
+        "original": "Couch_Heroes_Characters_02.jpg",
+        "artworkId": "28be61c4-9d33-87d8-b120-74c821ac167b"
+      },
+      "1440p/Couch_Heroes_Characters_03.avif": {
+        "size": 203561,
+        "blob": "4dee3e1d264c38a7d79b747aac733b6cbd714e54",
+        "sha256": "714b23b60a159338812cfc24f68be3e9d5bc8af25d6b2a096801316e87d7363b",
+        "original": "Couch_Heroes_Characters_03.jpg",
+        "artworkId": "5f36ebcd-99e9-8fda-8729-5f1c71e17846"
+      },
+      "4k/5f36ebcd-99e9-8fda-8729-5f1c71e17846.avif": {
+        "size": 332164,
+        "blob": "beb99d00127eb927a460e1934281b3276575f91e",
+        "sha256": "ce1ea36ca66882f1b4a425decae37b8968f9caeb40a7c55dbdb80306971c69f6",
+        "original": "Couch_Heroes_Characters_03.jpg",
+        "artworkId": "5f36ebcd-99e9-8fda-8729-5f1c71e17846"
+      },
+      "1440p/Couch_Heroes_Logo_02.avif": {
+        "size": 246545,
+        "blob": "19e682cb960c0e6c4e4a5c60d2db890fefdc51a0",
+        "sha256": "bf645f99f27b2f29212ceb19367c4c419f1263118d327846951a09e0e2edc257",
+        "original": "Couch_Heroes_Logo_02.jpg",
+        "artworkId": "1fc98d1a-5c91-8735-a32d-2a340d35aea4"
+      },
+      "4k/1fc98d1a-5c91-8735-a32d-2a340d35aea4.avif": {
+        "size": 246545,
+        "blob": "19e682cb960c0e6c4e4a5c60d2db890fefdc51a0",
+        "sha256": "bf645f99f27b2f29212ceb19367c4c419f1263118d327846951a09e0e2edc257",
+        "original": "Couch_Heroes_Logo_02.jpg",
+        "artworkId": "1fc98d1a-5c91-8735-a32d-2a340d35aea4"
+      }
     }
   }
 }

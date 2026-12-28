@@ -1,5 +1,13 @@
 # Gallery instructions
 
+## Mandatory artwork reuse across galleries
+
+Every agent, editor, importer and publisher must reuse the registered artwork by its permanent portfolio UUID. Before creating or copying a file, check the catalogue, gallery manifests, private original index and existing receipts. Verify the exact original filename, UUID, source hash and revision. A matching filename or a matching hash alone cannot establish identity. Resolve conflicting bindings before writing.
+
+Keep one canonical source set and one approved file per format and resolution for each artwork. A gallery owns its selection, order, comparisons and presentation. Reference the existing UUID and the owner's media from every additional gallery, including Studio, Personal, Complete and curated selections. Never copy a JPG, PNG, WebP or AVIF into another gallery to satisfy a folder lookup. Fix the resolver when it requires a copy. Reuse verified bytes and receipts when the source and recipe match. A new format, size or revised export keeps the same artwork UUID.
+
+An existing reference grants no additional publication permission. Keep excluded works out of the public selection, preserve existing access restrictions and validate every consuming gallery and fallback. Before retiring a redundant path, compare its bytes and identity with the retained file, update all dependent references, and verify those references resolve to the single owner. Limit consolidation to the requested work.
+
 Before any image encoding, replacement or publication, read and obey the mandatory [global portfolio rendition specification](../.github/PORTFOLIO-RENDITION-SPECIFICATION.md). Passing the actual-file release gate is required for every agent and every public gallery. Do not substitute legacy encoding settings or bypass a size, colour, gain-map, receipt or fallback failure.
 
 Each 2560 AVIF and WebP preview must independently fit 450,000 actual bytes. Only when that file exceeds the cap, reduce its AVIF SDR base from Q89 or WebP quality from Q92 without further approval. Keep the gain map at Q60, AVIF speed 0 at both sizes, WebP method 6, embedded sRGB ICC and all other settings unchanged. There is no 4K byte limit. Both portfolios have standing approval for native Q89/Q60 and a 1,000-nit derived HDR grade with 203-nit reference white. Supply an approved HDR master when available. Otherwise omit `hdr` and `hdrCicp` so the automatic encoder derives it from the approved SDR reference. Never ask again for these settings per gallery, image, tier, batch or retry. Source permissions, colour checks, review and publication requirements still apply. Read the [machine-readable policy](../.github/portfolio-rendition-spec.json) as well.

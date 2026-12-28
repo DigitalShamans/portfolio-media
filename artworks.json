@@ -661,11 +661,9 @@
       "media": [
         {
           "role": "preview",
-          "url": "/galleries/couch-heroes/1440p/Couch_Heroes_Enviro_08.webp"
-        },
-        {
-          "role": "preview",
-          "url": "/galleries/couch-heroes-complete/1440p/Couch_Heroes_Enviro_08.webp"
+          "url": "/galleries/couch-heroes-complete/1440p/Couch_Heroes_Enviro_08.webp",
+          "avif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/couch-heroes-complete/1440p/97fc31bda43c0b5879ec442cd5240d4d878135f9/Couch_Heroes_Enviro_08.avif",
+          "originalAvif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/couch-heroes-complete/4k/3c657172899598f51897033f55d041cfe147dda3/008d4679-5ae3-88db-9140-19c9f4911cc1.avif"
         }
       ],
       "fieldOrigins": {
@@ -1161,11 +1159,9 @@
       "media": [
         {
           "role": "preview",
-          "url": "/galleries/couch-heroes/1440p/Couch_Heroes_Enviro_10.webp"
-        },
-        {
-          "role": "preview",
-          "url": "/galleries/couch-heroes-complete/1440p/Couch_Heroes_Enviro_10.webp"
+          "url": "/galleries/couch-heroes-complete/1440p/Couch_Heroes_Enviro_10.webp",
+          "avif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/couch-heroes-complete/1440p/9757a99bd20585475d7453095e96bd319adec857/Couch_Heroes_Enviro_10.avif",
+          "originalAvif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/couch-heroes-complete/4k/69f22c61c579bb8a252761ca1d1f1d74b63db013/02025798-eb5e-8117-a57f-cd8cc93c1989.avif"
         }
       ],
       "fieldOrigins": {
@@ -11529,11 +11525,9 @@
       "media": [
         {
           "role": "preview",
-          "url": "/galleries/couch-heroes/1440p/Couch_Heroes_Enviro_07.webp"
-        },
-        {
-          "role": "preview",
-          "url": "/galleries/couch-heroes-complete/1440p/Couch_Heroes_Enviro_07.webp"
+          "url": "/galleries/couch-heroes-complete/1440p/Couch_Heroes_Enviro_07.webp",
+          "avif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/couch-heroes-complete/1440p/72e2aa2abc596393ed327f03c7f5db15a004607a/Couch_Heroes_Enviro_07.avif",
+          "originalAvif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/couch-heroes-complete/4k/793f90b1369f680d1dc161fa495f0583dac983bf/1b08792f-9933-8dcd-9d1a-233a98848303.avif"
         }
       ],
       "fieldOrigins": {
@@ -13272,7 +13266,9 @@
       "media": [
         {
           "role": "preview",
-          "url": "/galleries/couch-heroes-complete/1440p/Couch_Heroes_Logo_02.webp"
+          "url": "/galleries/couch-heroes-complete/1440p/Couch_Heroes_Logo_02.webp",
+          "avif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/couch-heroes-complete/1440p/19e682cb960c0e6c4e4a5c60d2db890fefdc51a0/Couch_Heroes_Logo_02.avif",
+          "originalAvif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/couch-heroes-complete/4k/19e682cb960c0e6c4e4a5c60d2db890fefdc51a0/1fc98d1a-5c91-8735-a32d-2a340d35aea4.avif"
         }
       ],
       "fieldOrigins": {
@@ -13355,11 +13351,9 @@
       "media": [
         {
           "role": "preview",
-          "url": "/galleries/couch-heroes/1440p/Couch_Heroes_Enviro_11.webp"
-        },
-        {
-          "role": "preview",
-          "url": "/galleries/couch-heroes-complete/1440p/Couch_Heroes_Enviro_11.webp"
+          "url": "/galleries/couch-heroes-complete/1440p/Couch_Heroes_Enviro_11.webp",
+          "avif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/couch-heroes-complete/1440p/9cc40ee330ed37c2944fd59a8a3abbb6a2e92606/Couch_Heroes_Enviro_11.avif",
+          "originalAvif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/couch-heroes-complete/4k/6d7ad34d66e28ab2c46fbd551f2b3a34c561510b/1fcfbced-0989-868f-bb74-d971d5157969.avif"
         }
       ],
       "fieldOrigins": {
@@ -17367,7 +17361,9 @@
       "media": [
         {
           "role": "preview",
-          "url": "/galleries/couch-heroes-complete/1440p/Couch_Heroes_Characters_02.webp"
+          "url": "/galleries/couch-heroes-complete/1440p/Couch_Heroes_Characters_02.webp",
+          "avif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/couch-heroes-complete/1440p/2764f4988dc36c71a276a2ed73dd13a69be82bf7/Couch_Heroes_Characters_02.avif",
+          "originalAvif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/couch-heroes-complete/4k/e9ea7c9fff592322c745503305a973a1e06d1852/28be61c4-9d33-87d8-b120-74c821ac167b.avif"
         }
       ],
       "fieldOrigins": {
@@ -26004,7 +26000,9 @@
       "media": [
         {
           "role": "preview",
-          "url": "/galleries/couch-heroes-complete/1440p/Couch_Heroes_Enviro_13.webp"
+          "url": "/galleries/couch-heroes-complete/1440p/Couch_Heroes_Enviro_13.webp",
+          "avif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/couch-heroes-complete/1440p/691aac36edf9c34dc00c72a3ba33b201b36f76e0/Couch_Heroes_Enviro_13.avif",
+          "originalAvif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/couch-heroes-complete/4k/2100b71fb2c8c9caef87e84545be118f7db0d58b/3be51dd3-6e75-877a-b345-e1d1924e0c02.avif"
         }
       ],
       "fieldOrigins": {
@@ -28423,11 +28421,9 @@
       "media": [
         {
           "role": "preview",
-          "url": "/galleries/couch-heroes/1440p/Couch_Heroes_Enviro_12.webp"
-        },
-        {
-          "role": "preview",
-          "url": "/galleries/couch-heroes-complete/1440p/Couch_Heroes_Enviro_12.webp"
+          "url": "/galleries/couch-heroes-complete/1440p/Couch_Heroes_Enviro_12.webp",
+          "avif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/couch-heroes-complete/1440p/0dc4bf64cd0717c5c1c7fe219ba3d7279d27abc5/Couch_Heroes_Enviro_12.avif",
+          "originalAvif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/couch-heroes-complete/4k/b1609ed4e2d9d22b8d582f5989bc7cd4639ad966/41a398e4-4781-8d84-8722-854e438ce8a3.avif"
         }
       ],
       "fieldOrigins": {
@@ -32612,7 +32608,9 @@
       "media": [
         {
           "role": "preview",
-          "url": "/galleries/couch-heroes-complete/1440p/Couch_Heroes_Enviro_16.webp"
+          "url": "/galleries/couch-heroes-complete/1440p/Couch_Heroes_Enviro_16.webp",
+          "avif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/couch-heroes-complete/1440p/eb14be03fcbc67c83d77e7102963ae33e780a386/Couch_Heroes_Enviro_16.avif",
+          "originalAvif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/couch-heroes-complete/4k/e8441928d866bdf76647bdc208a97504dc500b68/4a878fc1-23fa-8bf7-a58f-a6886b1a6957.avif"
         }
       ],
       "fieldOrigins": {
@@ -41455,7 +41453,9 @@
       "media": [
         {
           "role": "preview",
-          "url": "/galleries/couch-heroes-complete/1440p/Couch_Heroes_Characters_03.webp"
+          "url": "/galleries/couch-heroes-complete/1440p/Couch_Heroes_Characters_03.webp",
+          "avif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/couch-heroes-complete/1440p/4dee3e1d264c38a7d79b747aac733b6cbd714e54/Couch_Heroes_Characters_03.avif",
+          "originalAvif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/couch-heroes-complete/4k/beb99d00127eb927a460e1934281b3276575f91e/5f36ebcd-99e9-8fda-8729-5f1c71e17846.avif"
         }
       ],
       "fieldOrigins": {
@@ -51090,11 +51090,9 @@
       "media": [
         {
           "role": "preview",
-          "url": "/galleries/couch-heroes/1440p/Couch_Heroes_Enviro_06.webp"
-        },
-        {
-          "role": "preview",
-          "url": "/galleries/couch-heroes-complete/1440p/Couch_Heroes_Enviro_06.webp"
+          "url": "/galleries/couch-heroes-complete/1440p/Couch_Heroes_Enviro_06.webp",
+          "avif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/couch-heroes-complete/1440p/ce6e241cdb0c039a8e88b3d1f9706fce9d44cd3b/Couch_Heroes_Enviro_06.avif",
+          "originalAvif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/couch-heroes-complete/4k/5f1d004117df93ffde58b665d49985906415d2db/772b3345-4bc2-8c74-aef9-ab160ffb88e0.avif"
         }
       ],
       "fieldOrigins": {
@@ -57841,7 +57839,9 @@
       "media": [
         {
           "role": "preview",
-          "url": "/galleries/couch-heroes-complete/1440p/Couch_Heroes_Characters_01.webp"
+          "url": "/galleries/couch-heroes-complete/1440p/Couch_Heroes_Characters_01.webp",
+          "avif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/couch-heroes-complete/1440p/4c447177972494a8b6e3758408e0643437938052/Couch_Heroes_Characters_01.avif",
+          "originalAvif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/couch-heroes-complete/4k/5675f9a69293d9d6a451a6610abd45e8365d5454/882d5aa9-5596-8c5a-aa05-a8c4c75fdf90.avif"
         }
       ],
       "fieldOrigins": {
@@ -58799,11 +58799,9 @@
       "media": [
         {
           "role": "preview",
-          "url": "/galleries/couch-heroes/1440p/Couch_Heroes_Enviro_09.webp"
-        },
-        {
-          "role": "preview",
-          "url": "/galleries/couch-heroes-complete/1440p/Couch_Heroes_Enviro_09.webp"
+          "url": "/galleries/couch-heroes-complete/1440p/Couch_Heroes_Enviro_09.webp",
+          "avif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/couch-heroes-complete/1440p/65302f698d0ddb01992794c9a917ad2c6ffbcfef/Couch_Heroes_Enviro_09.avif",
+          "originalAvif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/couch-heroes-complete/4k/04b47128ca2aad519c8c3c8fdfab19ebfbb91182/8aa9a623-70dc-8fb6-8bd9-04951f3ddb4f.avif"
         }
       ],
       "fieldOrigins": {
@@ -73356,7 +73354,9 @@
       "media": [
         {
           "role": "preview",
-          "url": "/galleries/couch-heroes-complete/1440p/Couch_Heroes_Enviro_15.webp"
+          "url": "/galleries/couch-heroes-complete/1440p/Couch_Heroes_Enviro_15.webp",
+          "avif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/couch-heroes-complete/1440p/613242b285fa7c46cbacf03020848cb2632699cf/Couch_Heroes_Enviro_15.avif",
+          "originalAvif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/couch-heroes-complete/4k/6db453a0929e583f35a3fc99b6d93e06c8251e7b/aaea30d8-f1e6-83fc-812b-fe33cb541628.avif"
         }
       ],
       "fieldOrigins": {
@@ -73838,15 +73838,9 @@
       "media": [
         {
           "role": "preview",
-          "url": "/galleries/couch-heroes/1440p/Couch_Heroes_Enviro_01.webp"
-        },
-        {
-          "role": "preview",
-          "url": "/galleries/couch-heroes-complete/1440p/Couch_Heroes_Enviro_01.webp"
-        },
-        {
-          "role": "preview",
-          "url": "/galleries/stylised-artworks/1440p/Couch_Heroes_Enviro_01.webp"
+          "url": "/galleries/couch-heroes-complete/1440p/Couch_Heroes_Enviro_01.webp",
+          "avif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/couch-heroes-complete/1440p/bacd3297631b32d6ec3c914db725d1dcd64417b2/Couch_Heroes_Enviro_01.avif",
+          "originalAvif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/couch-heroes-complete/4k/54a2bb3f6d02c149bae892fdf11f2eb846dbc437/ac39dd2f-4333-8221-bb24-7c6b8b594ce7.avif"
         }
       ],
       "fieldOrigins": {
@@ -92714,15 +92708,9 @@
       "media": [
         {
           "role": "preview",
-          "url": "/galleries/couch-heroes/1440p/Couch_Heroes_Enviro_02.webp"
-        },
-        {
-          "role": "preview",
-          "url": "/galleries/couch-heroes-complete/1440p/Couch_Heroes_Enviro_02.webp"
-        },
-        {
-          "role": "preview",
-          "url": "/galleries/stylised-artworks/1440p/Couch_Heroes_Enviro_02.webp"
+          "url": "/galleries/couch-heroes-complete/1440p/Couch_Heroes_Enviro_02.webp",
+          "avif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/couch-heroes-complete/1440p/5f01e6bc2ce9e7682e404d47ae14a2821ca2fa89/Couch_Heroes_Enviro_02.avif",
+          "originalAvif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/couch-heroes-complete/4k/8975e1aaffdd5bd6b09d623d4880c66f323a3f09/d6e69b94-67d4-86aa-847c-98176ad53762.avif"
         }
       ],
       "fieldOrigins": {
@@ -94540,11 +94528,9 @@
       "media": [
         {
           "role": "preview",
-          "url": "/galleries/couch-heroes/1440p/Couch_Heroes_Enviro_05.webp"
-        },
-        {
-          "role": "preview",
-          "url": "/galleries/couch-heroes-complete/1440p/Couch_Heroes_Enviro_05.webp"
+          "url": "/galleries/couch-heroes-complete/1440p/Couch_Heroes_Enviro_05.webp",
+          "avif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/couch-heroes-complete/1440p/f3af03f5fe0045d144e127430f4b10605015f667/Couch_Heroes_Enviro_05.avif",
+          "originalAvif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/couch-heroes-complete/4k/d5d2b056535cf1c8126a1f296eedb844bed3f3ef/d97c3401-ca46-84c5-a204-e10979b6a124.avif"
         }
       ],
       "fieldOrigins": {
@@ -99685,15 +99671,9 @@
       "media": [
         {
           "role": "preview",
-          "url": "/galleries/couch-heroes/1440p/Couch_Heroes_Enviro_03.webp"
-        },
-        {
-          "role": "preview",
-          "url": "/galleries/couch-heroes-complete/1440p/Couch_Heroes_Enviro_03.webp"
-        },
-        {
-          "role": "preview",
-          "url": "/galleries/stylised-artworks/1440p/Couch_Heroes_Enviro_03.webp"
+          "url": "/galleries/couch-heroes-complete/1440p/Couch_Heroes_Enviro_03.webp",
+          "avif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/couch-heroes-complete/1440p/cd670ffb25f1c913d1afcc1d7ba77799975161a4/Couch_Heroes_Enviro_03.avif",
+          "originalAvif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/couch-heroes-complete/4k/cdaca335cd930ca5f07ee2a7a42a0d3a2f3ec3bc/e85298d1-1dd7-814f-9f89-184ae759b9f9.avif"
         }
       ],
       "fieldOrigins": {
@@ -108430,15 +108410,9 @@
       "media": [
         {
           "role": "preview",
-          "url": "/galleries/couch-heroes/1440p/Couch_Heroes_Enviro_04.webp"
-        },
-        {
-          "role": "preview",
-          "url": "/galleries/couch-heroes-complete/1440p/Couch_Heroes_Enviro_04.webp"
-        },
-        {
-          "role": "preview",
-          "url": "/galleries/stylised-artworks/1440p/Couch_Heroes_Enviro_04.webp"
+          "url": "/galleries/couch-heroes-complete/1440p/Couch_Heroes_Enviro_04.webp",
+          "avif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/couch-heroes-complete/1440p/083ea761973d825ab092f3615ab5ca48240677af/Couch_Heroes_Enviro_04.avif",
+          "originalAvif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/couch-heroes-complete/4k/13ef317d8201c5fb14856e887ef4d0e4d28aefee/ff8b2c7a-3c2f-8c98-8a67-490fa7ee2de9.avif"
         }
       ],
       "fieldOrigins": {

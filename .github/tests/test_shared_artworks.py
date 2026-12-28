@@ -1,0 +1,46 @@
+import json
+from pathlib import Path
+import sys
+import tempfile
+import unittest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+import shared_artworks
+
+
+class SharedArtworkTests(unittest.TestCase):
+    def setUp(self):
+        private = tempfile.TemporaryDirectory()
+        self.addCleanup(private.cleanup)
+        self.root = Path(private.name)
+        self.uid = "abcd1234-3333-4444-5555-123456789abc"
+        self.binding = dict(sourceGallery="archive", deliveryGallery="owner", original="same.jpg",
+                            galleries=["owner", "curated"])
+        self.delivery = dict(shared_artworks={self.uid: self.binding},
+                             gallery_original_sources={"curated": {"same.jpg": "owner"}})
+        for slug in self.binding["galleries"]:
+            gallery = self.root / "galleries" / slug
+            (gallery / "1440p").mkdir(parents=True)
+            entry = {"image": "first.jpg", "compare": "same.jpg", "artworkIds": [None, self.uid]}
+            (gallery / "gallery.json").write_text(json.dumps({"items": [entry]}))
+        self.fallback = self.root / "galleries/owner/1440p/same.webp"
+        self.fallback.write_bytes(b"fixture")
+
+    def test_explicit_placement_only(self):
+        result = shared_artworks.sources(self.root, self.delivery)
+        self.assertEqual(result, {("owner", "same.jpg"): "owner", ("curated", "same.jpg"): "owner"})
+
+    def test_reject_same_filename_different_uuid(self):
+        self.delivery["shared_artworks"] = {"b" + self.uid[1:]: self.binding}
+        with self.assertRaises(ValueError):
+            shared_artworks.sources(self.root, self.delivery)
+
+    def test_missing_independent_preview(self):
+        self.fallback.unlink()
+        with self.assertRaises(ValueError):
+            shared_artworks.sources(self.root, self.delivery)
+
+    def test_protected_source(self):
+        self.binding["sourceGallery"] = "hb-rzstart"
+        with self.assertRaises(ValueError):
+            shared_artworks.sources(self.root, self.delivery)
