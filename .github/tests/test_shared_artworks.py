@@ -26,6 +26,27 @@ class SharedArtworkTests(unittest.TestCase):
         self.fallback = self.root / "galleries/owner/1440p/same.webp"
         self.fallback.write_bytes(b"fixture")
 
+    def test_approved_links_filter_only_registered_routes(self):
+        routes = {"4k/" + self.uid + ".avif": dict(artworkId=self.uid, original="same.jpg", sha256="hash", blob="blob")}
+        links = {"originalAvif": dict(path="galleries/AVIF/archive/4k/same.avif", sha256="hash", blob="blob"),
+                 "avif": None, "png": dict(path="galleries/PNG/archive/same.png")}
+        images = {"preview": "existing", "originalAvif": "allowed", "avif": "old"}
+        def apply():
+            shared_artworks.apply_links({"renditions": links}, self.uid, "owner", "same.jpg",
+                                        images, routes, {}, self.delivery)
+        apply()
+        self.assertEqual(images, {"preview": "existing", "originalAvif": "allowed"})
+        links["originalAvif"]["blob"] = "stale"
+        with self.assertRaises(ValueError):
+            apply()
+        links["originalAvif"]["path"] = "protected/private.avif"
+        with self.assertRaises(ValueError):
+            apply()
+        links.clear()
+        links["original"] = None
+        with self.assertRaises(ValueError):
+            apply()
+
     def test_explicit_placement_only(self):
         result = shared_artworks.sources(self.root, self.delivery)
         self.assertEqual(result, {("owner", "same.jpg"): "owner", ("curated", "same.jpg"): "owner"})

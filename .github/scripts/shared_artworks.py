@@ -56,6 +56,49 @@ def sources(root, delivery):
     return owners
 
 
+def apply_links(record, uid, owner, original, images, routes, webps, delivery, jpg=None):
+    """Apply registered associations only inside the existing publication boundary.
+
+    Storage paths never become URLs. Gallery membership, service permissions and
+    the build's normal allowlists are still required for every published image.
+    """
+    links = record.get("renditions")
+    if links is None:
+        return
+    if not isinstance(links, dict):
+        raise ValueError(f"Invalid rendition links for {uid}")
+    group = delivery.get("shared_artworks", {}).get(uid, {}).get("sourceGallery", owner)
+    stem = PurePosixPath(original).stem
+    expected = {
+        "original": f"galleries/JPG/{group}/{original}",
+        "preview": f"galleries/{group}/1440p/{stem}.webp",
+        "originalAvif": f"galleries/AVIF/{group}/4k/{stem}.avif",
+        "avif": f"galleries/AVIF/{group}/1440p/{stem}.avif",
+    }
+    for kind, link in links.items():
+        if kind == "png":
+            continue  # never a delivery asset
+        if kind not in expected:
+            raise ValueError(f"Unknown rendition slot for {uid}")
+        if link is None:
+            if kind in ("original", "preview"):
+                raise ValueError(f"Missing required gallery fallback for {uid}")
+            images.pop(kind, None)
+            continue
+        if not isinstance(link, dict) or link.get("path") != expected[kind]:
+            raise ValueError(f"Artwork file is outside the registered storage group for {uid}")
+        if kind == "preview" and webps.get("/" + expected[kind]) != link.get("blob"):
+            raise ValueError(f"WebP revision mismatch for {uid}")
+        if kind == "original" and jpg and jpg.get("blob") != link.get("blob"):
+            raise ValueError(f"JPG revision mismatch for {uid}")
+        if kind in ("avif", "originalAvif"):
+            key = f"4k/{uid}.avif" if kind == "originalAvif" else f"1440p/{stem}.avif"
+            route = routes.get(key)
+            if route and (route.get("artworkId") != uid or route.get("original") != original or
+                          route.get("sha256") != link.get("sha256") or route.get("blob") != link.get("blob")):
+                raise ValueError(f"AVIF revision mismatch for {uid}")
+
+
 def audit_sources(galleries, owners):
     """Audit the stored files, including both tiers and fallback for every shared reference."""
     for (consumer, original), owner in owners.items():
