@@ -693,6 +693,26 @@ class ExistingGalleryTests(unittest.TestCase):
     def pairs(self):
         return gate.existing_pair_inventory(self.root, "HEAD", "gallery", {}, SPEC)
 
+    def test_shared_pair_measures_real_owner_and_cannot_mask_a_lost_avif(self):
+        uid = UUID
+        owners = {("curated", self.name): "gallery", ("gallery", self.name): "gallery"}
+        self.save("_data/gallery_delivery.json", {"gallery_original_sources": {"curated": {self.name: "gallery"}}})
+        self.save("galleries/curated/gallery.json", [{"image": self.name, "artworkIds": [uid]}])
+        self.commit()
+        touched = {"1440p/legacy.webp", "1440p/legacy.avif", "4k/legacy.avif"}
+        for slug in ("gallery", "curated"):
+            pairs = gate.existing_pair_inventory(self.root, "HEAD", slug, owners, SPEC)
+            self.assertEqual(pairs, {self.name})
+            shared = {self.name: self.root/"galleries/gallery"} if slug == "curated" else {}
+            issues = gate.validate_gallery(self.root, slug, touched, SPEC, None, shared=shared, pairs=pairs)
+            self.assertEqual(len(issues), 1, issues)
+            self.assertIn("450,001", issues[0])
+        self.save(delivery.INDEX, {"galleries": {"gallery": {"1440p/legacy.avif": {"artworkId": uid}}}})
+        self.commit()
+        self.save(delivery.INDEX, {})
+        for slug in ("gallery", "curated"):
+            self.assertFalse(gate.existing_pair_inventory(self.root, "HEAD", slug, owners, SPEC))
+
     def test_existing_pair_still_measures_webp(self):
         self.assertEqual(self.pairs(), {self.name})
         errors = gate.validate_gallery(self.root, "gallery", {"1440p/new.webp"}, SPEC, None, pairs=self.pairs())

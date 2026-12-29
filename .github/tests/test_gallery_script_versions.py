@@ -14,6 +14,21 @@ spec.loader.exec_module(versions)
 
 
 class GalleryScriptVersionsTests(unittest.TestCase):
+    def test_pull_request_and_pages_builds_use_the_same_committed_jpg_revisions(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "_data").mkdir()
+            revisions = {"example": {"a.jpg": "1" * 40}}
+            manifest = root / "_data/public-webp-releases.json"
+            manifest.write_text(json.dumps({"releases": revisions}))
+            self.assertEqual(versions.release_state(root)["releases"], revisions)
+            marker = root / "gallery-webp-state.json"
+            marker.write_text(json.dumps({"releases": revisions, "source": "2" * 40}))
+            self.assertEqual(versions.release_state(root)["releases"], revisions)
+            marker.write_text(json.dumps({"releases": {}}))
+            with self.assertRaises(ValueError):
+                versions.release_state(root)
+
     def test_tile_preview_and_destination_use_the_same_artwork_in_each_gallery(self):
         studio_url = '/galleries/example/'
         personal_url = '/artur/galleries/example/'

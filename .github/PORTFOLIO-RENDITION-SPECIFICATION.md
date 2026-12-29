@@ -152,3 +152,7 @@ Do not add entries or use this exception for edits. Any replacement must supply 
 full validated set. Shared placements, AVIF routes and receipts always use normal checks.
 
 The former Props tower, pontoon jack and boat hoist previews belong to separate catalogue records with different framing. Preserve those existing public WebPs by their original UUID, path and SHA-256 in `retainedPreviews`. Only the Phantom artwork UUID and its approved files supply the listed placement. A duplicate of the shared preview, a changed file or an absent catalogue association fails validation.
+
+### Shared artwork awaiting conversion
+
+When the same listed UUID and original appear in multiple galleries, register one owner in `shared_artworks`. Confirm the JPG delivery revision, source and previous preview bytes in every placement before removing a duplicate. A preview already repaired from that JPG can replace its identical earlier copy when the receipt identifies those exact previous bytes. Leave different crops, other catalogue records and protected art untouched. Reuse the owner's checked WebP until the first complete conversion. Publication checks must still reject a missing previously delivered AVIF, a changed source without its required renditions or an oversized owner preview.

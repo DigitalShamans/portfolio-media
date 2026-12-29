@@ -364,9 +364,10 @@ def existing_pair_inventory(root, base, slug, owners, spec):
                 old_tree[path.decode()] = (digest.decode(), int(size))
     pairs = set()
     repairs = []
+    owner_pairs = {}
     for name, uid in current.items():
         if (previous.get(name) != uid or not UUID.fullmatch(uid or "") or
-                PurePosixPath(name).suffix.lower() not in (".jpg", ".jpeg") or (slug, name) in owners):
+                PurePosixPath(name).suffix.lower() not in (".jpg", ".jpeg")):
             continue
         def pin(i):
             config = delivery[i]
@@ -385,6 +386,21 @@ def existing_pair_inventory(root, base, slug, owners, spec):
             continue
         key = f"1440p/{stem}.webp"
         path = f"galleries/{slug}/{key}"
+        owner = owners.get((slug, name), slug)
+        if owner != slug:
+            # The consumer has no media of its own. Only follow a stable JPG
+            # association to an independently verified, listed owner pair.
+            require(re.fullmatch(r"[a-z0-9-]+", owner) and owners.get((owner, name), owner) == owner,
+                    "Invalid shared pair owner")
+            if group != owner or (root/path).exists():
+                continue
+            if owner not in owner_pairs:
+                listed = members(read_json(root / "galleries" / owner / "gallery.json", []))
+                owner_pairs[owner] = listed, existing_pair_inventory(root, base, owner, {}, spec)
+            listed, approved = owner_pairs[owner]
+            if name in approved and listed.get(name) == uid:
+                pairs.add(name)
+            continue
         if path not in old_tree or not (root/path).is_file():
             continue
         old_blob, size = old_tree[path]
@@ -445,7 +461,7 @@ def validate_gallery(root, gallery, touched, spec, decode, colour_jobs=None, sha
         # A shared entry is certified with its owner's receipts. Still measure both
         # preview sizes in an explicit consumer audit or when its own preview changes.
         if name in (shared or {}):
-            for ext in ("avif", "webp"):
+            for ext in (("webp",) if name in pairs else ("avif", "webp")):
                 key = f"1440p/{stem}.{ext}"
                 referenced[key] = shared[name] / key
             continue
@@ -482,13 +498,22 @@ def validate_gallery(root, gallery, touched, spec, decode, colour_jobs=None, sha
         return mapped
     receipts = storage_keys(receipt_doc.get("files", {}))
     accepted = storage_keys(accepted)
+    measure_previews = touched is None or any(key.startswith("1440p/") for key in touched)
     if touched is not None:
         touched = {old_native_keys.get(key, key) for key in touched}
+        # A change in placement requests all three files from the owner.
+        # An unchanged JPG/WebP pair has no AVIFs to replay. Still measure
+        # its WebP below, and replay any actual size-repair receipt.
+        for name in pairs:
+            stem = PurePosixPath(name).stem
+            touched.difference_update((f"1440p/{stem}.avif", f"4k/{stem}.avif"))
+            if f"1440p/{stem}.webp" not in receipts:
+                touched.discard(f"1440p/{stem}.webp")
     issues = []
     if touched is None:
         # A complete audit includes all receipted files, even when a file disappeared.
         touched = set(receipts) | {key for key in expected if key.startswith("1440p/") or (folder / key).is_file()}
-    if referenced or any(key.startswith("1440p/") for key in touched):
+    if referenced or measure_previews:
         for extension in ("avif", "webp"):
             sizes = {}
             for key in expected.keys() | referenced.keys():
