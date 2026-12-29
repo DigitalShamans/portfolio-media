@@ -1,0 +1,853 @@
+{
+  "specification": "ds-portfolio-adaptive-avif-2026-12-26-v5",
+  "files": {
+    "1440p/digital-shamans-1-impr-03-srgb.webp": {
+      "artworkId": "a87364f8-1745-8249-82e5-748546b9b2ff",
+      "sourceBlob": "b6abed3187dddfe30bbac4706ee56164d27d4f55",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 2560,
+      "sourceHeight": 1440,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 444908,
+      "sha256": "0ae6ea733de3a07d672d099e65df1ac498561bcd6dfe28eee8a5c33fc84936d2",
+      "recipe": {
+        "quality": 78,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 910860,
+          "91": 850918,
+          "90": 799212,
+          "89": 757184,
+          "88": 714852,
+          "87": 683022,
+          "86": 643758,
+          "85": 612342,
+          "84": 586944,
+          "83": 554656,
+          "82": 537336,
+          "81": 511310,
+          "80": 491760,
+          "79": 470628,
+          "78": 444908
+        }
+      },
+      "repairOf": "6f7fa30e63a463dd6bca4ea83fe58c3e4d9af620",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 2.9106,
+        "worstTile": 8.0958
+      }
+    },
+    "1440p/digital-shamans-12-impr-srgb-denoised.webp": {
+      "artworkId": "863b6de5-1a20-86f1-a51b-8c750f0646ae",
+      "sourceBlob": "1b4e5a57fac6d88b76db985532735012e18e4b0c",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 2560,
+      "sourceHeight": 1440,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 429354,
+      "sha256": "07623068e143bbaf4c8fcf341024d330c42c5364b74dfea09daec60cf0cc882e",
+      "recipe": {
+        "quality": 81,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 833036,
+          "91": 756492,
+          "90": 719464,
+          "89": 663272,
+          "88": 629218,
+          "87": 600780,
+          "86": 563788,
+          "85": 534992,
+          "84": 511212,
+          "83": 471848,
+          "82": 452124,
+          "81": 429354
+        }
+      },
+      "repairOf": "e03f6346eeaa7c0f62f58d87a43b97c367b9ad20",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 2.4958,
+        "worstTile": 8.0411
+      }
+    },
+    "1440p/digital-shamans-13-impr-srgb-denoised.webp": {
+      "artworkId": "984df65d-bdee-8424-8d10-4bf65809f255",
+      "sourceBlob": "3cd6ce39297e9fc58e9230ea4c13213b57e0aa11",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 2560,
+      "sourceHeight": 1440,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 444588,
+      "sha256": "1651e93ff6e85e86235e0c485c93098452276848fd34df4b1326ae05e0a9226a",
+      "recipe": {
+        "quality": 91,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 481734,
+          "91": 444588
+        }
+      },
+      "repairOf": "e6b13e63164f7b85e019ddd0eb0fa1ce62207032",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 1.2398,
+        "worstTile": 5.4539
+      }
+    },
+    "1440p/digital-shamans-14-impr02-srgb.webp": {
+      "artworkId": "8107bb9a-0cdd-89a3-b4ac-2410b4500156",
+      "sourceBlob": "1f8a794ba03e374128fe8e131be5e849ace4a0d2",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 2560,
+      "sourceHeight": 1440,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 441186,
+      "sha256": "aca3a54a66616f1a08a88650c35a87137b6123fe6d0e8525486492ac272f10a6",
+      "recipe": {
+        "quality": 87,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 621742,
+          "91": 580246,
+          "90": 555136,
+          "89": 514706,
+          "88": 484690,
+          "87": 441186
+        }
+      },
+      "repairOf": "db184e8a638e57036d3f7f68069932b3ff0cc9df",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 1.8168,
+        "worstTile": 6.0915
+      }
+    },
+    "1440p/digital-shamans-15.webp": {
+      "artworkId": "75dfdeb3-b713-842e-93ec-3093bced34ff",
+      "sourceBlob": "65d34c06e1783dbabe79c144da08746375290ee1",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 2560,
+      "sourceHeight": 1440,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 448972,
+      "sha256": "f24b947c13d3e0b4d47c711e34b494ba10331a64ba1e5b0ad447653427e48552",
+      "recipe": {
+        "quality": 79,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 916192,
+          "91": 839746,
+          "90": 807090,
+          "89": 765370,
+          "88": 710034,
+          "87": 671038,
+          "86": 637484,
+          "85": 609046,
+          "84": 584032,
+          "83": 552996,
+          "82": 521608,
+          "81": 494916,
+          "80": 469888,
+          "79": 448972
+        }
+      },
+      "repairOf": "584287205985abdb7dce191a93fd53e8eb146b4e",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 2.8728,
+        "worstTile": 7.6125
+      }
+    },
+    "1440p/digital-shamans-16.webp": {
+      "artworkId": "127a7883-be17-894e-8455-860f4f8c5b2b",
+      "sourceBlob": "22595602910d228a685003a31e9cff319538533d",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 2560,
+      "sourceHeight": 1440,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 446570,
+      "sha256": "0493d61440bb8ecca2b79af38bf7d47f650fa654b56416063e4ff1c609448e9f",
+      "recipe": {
+        "quality": 68,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 1096400,
+          "91": 1051548,
+          "90": 971548,
+          "89": 930642,
+          "88": 890034,
+          "87": 837648,
+          "86": 793994,
+          "85": 765248,
+          "84": 733032,
+          "83": 701954,
+          "82": 666498,
+          "81": 643620,
+          "80": 616080,
+          "79": 590906,
+          "78": 571482,
+          "77": 536110,
+          "76": 517260,
+          "75": 494310,
+          "74": 494310,
+          "73": 478406,
+          "72": 475536,
+          "71": 467238,
+          "70": 456330,
+          "69": 452230,
+          "68": 446570
+        }
+      },
+      "repairOf": "dadb6e072356d86345cb103cfa121c7e633dcaa3",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 3.8274,
+        "worstTile": 9.0024
+      }
+    },
+    "1440p/digital-shamans-17.webp": {
+      "artworkId": "16cd7840-e31f-8b27-9f8e-5656585ec5e5",
+      "sourceBlob": "0c48194151ffe64167033e961dc32ee25861d393",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 2560,
+      "sourceHeight": 1440,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 443948,
+      "sha256": "e3c417aa563676cc9c23e7c589c46672e916cae04d2202e519d81b6c8e32d918",
+      "recipe": {
+        "quality": 60,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 1111828,
+          "91": 1076726,
+          "90": 1018538,
+          "89": 973760,
+          "88": 934118,
+          "87": 880834,
+          "86": 849734,
+          "85": 813808,
+          "84": 778728,
+          "83": 745202,
+          "82": 726108,
+          "81": 694926,
+          "80": 664320,
+          "79": 639418,
+          "78": 617164,
+          "77": 590434,
+          "76": 563440,
+          "75": 541212,
+          "74": 538296,
+          "73": 527734,
+          "72": 522226,
+          "71": 515310,
+          "70": 504890,
+          "69": 504156,
+          "68": 492354,
+          "67": 492354,
+          "66": 478886,
+          "65": 477506,
+          "64": 470190,
+          "63": 464618,
+          "62": 453652,
+          "61": 450336,
+          "60": 443948
+        }
+      },
+      "repairOf": "518bdcca6f197b1af9f69b9ec4536b56dced657d",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 4.362,
+        "worstTile": 9.9135
+      }
+    },
+    "1440p/digital-shamans-2-impr-03-srgb.webp": {
+      "artworkId": "2d8afea0-16f0-85e9-a4d4-0885183b66f6",
+      "sourceBlob": "d5971ef245d80ea2b25db54d7492af17daa50503",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 2560,
+      "sourceHeight": 1440,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 448610,
+      "sha256": "06123b4a591e42cbebb3d4bf250a969af52fdfa35a6c11fcd9bcbc50cf98929b",
+      "recipe": {
+        "quality": 68,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 1093736,
+          "91": 1047710,
+          "90": 980028,
+          "89": 928232,
+          "88": 886800,
+          "87": 833272,
+          "86": 803564,
+          "85": 763244,
+          "84": 729216,
+          "83": 696900,
+          "82": 664042,
+          "81": 638390,
+          "80": 616146,
+          "79": 586956,
+          "78": 567858,
+          "77": 534334,
+          "76": 513722,
+          "75": 491130,
+          "74": 491130,
+          "73": 478888,
+          "72": 477282,
+          "71": 466320,
+          "70": 461144,
+          "69": 452580,
+          "68": 448610
+        }
+      },
+      "repairOf": "56562b70ba407b8406f7b245c030714b59d9153b",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 3.8889,
+        "worstTile": 10.4346
+      }
+    },
+    "1440p/digital-shamans-3-impr02-srgb.webp": {
+      "artworkId": "febd5d78-d128-8dbb-93a4-56631b96e2ba",
+      "sourceBlob": "c1377bd6dc728ab420d45b7d84fc3bb769518866",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 2560,
+      "sourceHeight": 1440,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 437666,
+      "sha256": "b8751645a488a46bf43ce3de2629186c7b887c2181d5dfe4c89efe035c6ebaed",
+      "recipe": {
+        "quality": 80,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 846644,
+          "91": 791074,
+          "90": 737238,
+          "89": 702432,
+          "88": 654270,
+          "87": 615016,
+          "86": 586472,
+          "85": 562926,
+          "84": 533162,
+          "83": 506328,
+          "82": 469204,
+          "81": 457096,
+          "80": 437666
+        }
+      },
+      "repairOf": "80ec361ca44a743dddb91404fe03af96e2e7c28c",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 2.7099,
+        "worstTile": 5.7546
+      }
+    },
+    "1440p/digital-shamans-4-impr02-srgb.webp": {
+      "artworkId": "5b5de54a-2ed8-84f0-b019-5fe5630645a6",
+      "sourceBlob": "d9f4046968bfff4a75f3771932045e595c594862",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 2560,
+      "sourceHeight": 1440,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 447954,
+      "sha256": "60bca0e524d372b7c93945fc924be51524d31d341da61cb875af42fc4809d1a0",
+      "recipe": {
+        "quality": 69,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 1050712,
+          "91": 1007788,
+          "90": 949896,
+          "89": 893864,
+          "88": 857820,
+          "87": 814832,
+          "86": 781246,
+          "85": 738760,
+          "84": 715114,
+          "83": 680614,
+          "82": 652422,
+          "81": 622070,
+          "80": 601382,
+          "79": 574714,
+          "78": 557204,
+          "77": 529386,
+          "76": 505372,
+          "75": 483908,
+          "74": 483908,
+          "73": 469164,
+          "72": 469164,
+          "71": 459034,
+          "70": 452098,
+          "69": 447954
+        }
+      },
+      "repairOf": "c9f51857955066e17e8548cc0263f7334c1529c6",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 3.8865,
+        "worstTile": 8.6001
+      }
+    },
+    "1440p/digital-shamans-5-impr04-srgb.webp": {
+      "artworkId": "efd4e361-9f4a-8fb6-84fd-3a82c9f76998",
+      "sourceBlob": "7804137f59a31bdbce46d44cf2ba449e7508f718",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 2560,
+      "sourceHeight": 1440,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 438250,
+      "sha256": "72b19b5728c5d8b1730ed87fbbc8e18df9fcc6b4b3e91f60d76ec2fd005cb1f6",
+      "recipe": {
+        "quality": 77,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 941978,
+          "91": 879244,
+          "90": 847418,
+          "89": 804156,
+          "88": 768270,
+          "87": 722346,
+          "86": 678954,
+          "85": 633292,
+          "84": 612754,
+          "83": 577776,
+          "82": 551920,
+          "81": 530322,
+          "80": 505928,
+          "79": 486016,
+          "78": 456280,
+          "77": 438250
+        }
+      },
+      "repairOf": "bd90178ac3a15e158246ae004e4d98f3089a1f15",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 3.1267,
+        "worstTile": 7.0502
+      }
+    },
+    "1440p/digital-shamans-7-impr-srgb.webp": {
+      "artworkId": "61492dcc-bced-84a3-b2c2-e19a72c2e603",
+      "sourceBlob": "bc75c3241a53ec9da15309001674f3fb073323db",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 2560,
+      "sourceHeight": 1440,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 441152,
+      "sha256": "6ede2948231beb606d27b6f8038ee0419b03fb2ac8bdb080a457701e8a678b7d",
+      "recipe": {
+        "quality": 65,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 1120260,
+          "91": 1074882,
+          "90": 1019810,
+          "89": 950588,
+          "88": 910944,
+          "87": 863822,
+          "86": 827702,
+          "85": 791718,
+          "84": 754414,
+          "83": 719650,
+          "82": 695556,
+          "81": 660372,
+          "80": 634764,
+          "79": 603926,
+          "78": 584750,
+          "77": 560954,
+          "76": 533312,
+          "75": 509460,
+          "74": 505188,
+          "73": 499950,
+          "72": 490920,
+          "71": 482294,
+          "70": 473278,
+          "69": 468832,
+          "68": 459824,
+          "67": 456538,
+          "66": 451420,
+          "65": 441152
+        }
+      },
+      "repairOf": "bf1dce294b077f89d74f5cf400be1deaa825cf05",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 4.4166,
+        "worstTile": 9.8325
+      }
+    },
+    "1440p/digital-shamans-checkpoint-before-passage-of-death-07-impr-denoised-srgb3.webp": {
+      "artworkId": "0a8cb846-207d-871b-8334-26d1792826bc",
+      "sourceBlob": "715105be616491762e8b8844aebff0090a50f66a",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 2560,
+      "sourceHeight": 1440,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 441242,
+      "sha256": "1c7d55ee8b1bfff1acf091f53a160a00169f3ed1239c2e881a61b432c695b027",
+      "recipe": {
+        "quality": 87,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 621324,
+          "91": 575662,
+          "90": 547002,
+          "89": 509320,
+          "88": 480976,
+          "87": 441242
+        }
+      },
+      "repairOf": "1e42f0bbb9e8cf80e8477b3d366d6115f9e99a37",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 1.69,
+        "worstTile": 4.1241
+      }
+    },
+    "1440p/digital-shamans-corridor-05m-too-orangy-impr04-srgb.webp": {
+      "artworkId": "32e97f1c-2e42-8ec5-a763-982cacb71989",
+      "sourceBlob": "852a9c8fa4f027b3d3f6832a40232daaa58b98ee",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 2560,
+      "sourceHeight": 1440,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 426706,
+      "sha256": "84e9da1de9655e26ffab565d58afde408f5bf0a2f26d701acf058e502eb4be13",
+      "recipe": {
+        "quality": 89,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 517408,
+          "91": 489038,
+          "90": 451126,
+          "89": 426706
+        }
+      },
+      "repairOf": "803c1414e93b45a6559bc895acb79ea6a23857b6",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 1.4108,
+        "worstTile": 4.0596
+      }
+    },
+    "1440p/digital-shamans-entry-room-to-corridor-01c-impr02-srgb.webp": {
+      "artworkId": "33b2dd42-bbd8-8718-b1bc-995193dd5c8a",
+      "sourceBlob": "aeb144943fd4f86e7352e36dd59d355d919e11be",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 2560,
+      "sourceHeight": 1440,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 415656,
+      "sha256": "0ebef2c62b44c353022d0d9a51ccd67a80b5fa0cd796aa73c5f85e885e2a7a1c",
+      "recipe": {
+        "quality": 89,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 538864,
+          "91": 494196,
+          "90": 455920,
+          "89": 415656
+        }
+      },
+      "repairOf": "4720a6379d0a987a721066dad4838ccc761a772f",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 1.6595,
+        "worstTile": 6.2209
+      }
+    },
+    "1440p/digital-shamans-entry-room-to-corridor-10-impr03-denoised-srgb.webp": {
+      "artworkId": "41d37f39-d3a2-8571-aa66-d1641ddbb71b",
+      "sourceBlob": "b347c3d4cced5d238d31b9c4688390e26ba2dab2",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 2560,
+      "sourceHeight": 1440,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 448656,
+      "sha256": "4d8ae551be26e9ad34122e1a15bcc01deabbad1019921b9772c3d5244ffee320",
+      "recipe": {
+        "quality": 83,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 804980,
+          "91": 742130,
+          "90": 694004,
+          "89": 638954,
+          "88": 604400,
+          "87": 577618,
+          "86": 539298,
+          "85": 510122,
+          "84": 484518,
+          "83": 448656
+        }
+      },
+      "repairOf": "4d75e99de5530299e83c9c2796f325ff94fc8781",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 2.3019,
+        "worstTile": 7.23
+      }
+    },
+    "1440p/digital-shamans-main-hall-01-impr-denoised-srgb.webp": {
+      "artworkId": "c7943c2c-7739-8705-b83b-240cd117130e",
+      "sourceBlob": "734161479020a8340c5d30f515c5702384fb2ed4",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 2560,
+      "sourceHeight": 1440,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 449350,
+      "sha256": "c20f95b0370366bb7c5fac1a8d8fc2731905b985302e924b93d5055e5c08b039",
+      "recipe": {
+        "quality": 84,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 773052,
+          "91": 735598,
+          "90": 685976,
+          "89": 626194,
+          "88": 579142,
+          "87": 540978,
+          "86": 511278,
+          "85": 476764,
+          "84": 449350
+        }
+      },
+      "repairOf": "554df8681fcc72b5c322915552dec0c3a413bbb0",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 2.2607,
+        "worstTile": 5.9451
+      }
+    },
+    "1440p/digital-shamans-outdoor-02-impr-denoised-srgb.webp": {
+      "artworkId": "2a9bb30c-70a8-8aa9-95a2-9ea840b2c972",
+      "sourceBlob": "79b9582d04ab5fd43f43db44d1ddfdf9e2323a70",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 2560,
+      "sourceHeight": 1440,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 445114,
+      "sha256": "5d9cdc46b2bb76207c2001aefaacd9313e933bcfecc064ae3d95803d270ce5d8",
+      "recipe": {
+        "quality": 91,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 485810,
+          "91": 445114
+        }
+      },
+      "repairOf": "a84cb81d7d167d1664b2eea069e79b8259b8df51",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 1.2635,
+        "worstTile": 3.3573
+      }
+    },
+    "1440p/digital-shamans-rightwing-room-02-srgb.webp": {
+      "artworkId": "a5565eb6-8870-812b-a97c-7d9066d12191",
+      "sourceBlob": "3ee41638e96493f4f6cf59d7f850cb74170794bc",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 2560,
+      "sourceHeight": 1440,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 442806,
+      "sha256": "0f7649bff37c9d48b3778e804bd92911c903076018d14e04de2082e07d21d35e",
+      "recipe": {
+        "quality": 87,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 633414,
+          "91": 589890,
+          "90": 563636,
+          "89": 507676,
+          "88": 476818,
+          "87": 442806
+        }
+      },
+      "repairOf": "a9bb85f9d5d9bb6b8fa23282f378041d16847d9e",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 2.0291,
+        "worstTile": 8.2028
+      }
+    },
+    "1440p/digital-shamans-rightwing-room-03-impr-srgb.webp": {
+      "artworkId": "7a98424f-d98d-83d6-b458-2084d87553c1",
+      "sourceBlob": "cd3a17386d853d63e58ba04eb1867639e5b96a0f",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 2560,
+      "sourceHeight": 1440,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 439078,
+      "sha256": "5dabee24834c65b833aeeae86af228495876787a304feebb7d3909d80ad27d14",
+      "recipe": {
+        "quality": 89,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 569558,
+          "91": 530092,
+          "90": 481410,
+          "89": 439078
+        }
+      },
+      "repairOf": "9d0b2d73ad57688832b815832e4f2221b109faf7",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 1.8295,
+        "worstTile": 6.171
+      }
+    },
+    "1440p/digital-shamans-starting-corridor-05-impr02-srgb.webp": {
+      "artworkId": "37f9b4ee-b485-81fc-9cab-16e7c1e87465",
+      "sourceBlob": "23e4fbe3d2071f98cc7fbb62cece963b1e49a5cc",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 2560,
+      "sourceHeight": 1440,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 438258,
+      "sha256": "05250b20f7826e148605133feb9295969ca25c723d895511bf765103ceb8896d",
+      "recipe": {
+        "quality": 91,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 492856,
+          "91": 438258
+        }
+      },
+      "repairOf": "40cacbc8773035194b47eb7beb62c2534251ad96",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 1.377,
+        "worstTile": 5.7706
+      }
+    }
+  }
+}

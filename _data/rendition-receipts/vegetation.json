@@ -1,0 +1,472 @@
+{
+  "specification": "ds-portfolio-adaptive-avif-2026-12-26-v5",
+  "files": {
+    "1440p/digital-shamans-digital-shamans-sniper-elite4-environment01.webp": {
+      "artworkId": "967c23b8-d6ff-89d9-8c28-6c7a5381f6e3",
+      "sourceBlob": "2db6c26526d5a6a1dec2480b1fff683e19f557d9",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2280,
+      "width": 2560,
+      "height": 1520,
+      "bytes": 425402,
+      "sha256": "c49a6269e53fb74c897fd05c35c659014ebeffd7891c646525277cad0d47d746",
+      "recipe": {
+        "quality": 86,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 648532,
+          "91": 588468,
+          "90": 539590,
+          "89": 511898,
+          "88": 475198,
+          "87": 459730,
+          "86": 425402
+        }
+      },
+      "repairOf": "6ce64f7c80f81133ee0c2a58322e6fcc7e9d4e0a",
+      "jpgRevision": "8529b5b773b5bd04b16ec94334cfe54bd9db2ee9",
+      "imageCheck": {
+        "mean": 1.893,
+        "worstTile": 4.3596
+      }
+    },
+    "1440p/digital-shamans-digital-shamans-sniper-elite4-environment02.webp": {
+      "artworkId": "b3e002eb-5796-8fac-92c6-28133f764150",
+      "sourceBlob": "e3c24c96c7a793231d398fa15bfbc446e4d4e50b",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2280,
+      "width": 2560,
+      "height": 1520,
+      "bytes": 443760,
+      "sha256": "f3ef72c0c21bc020de7950e6fef38fe7f3d57049024088221f4d0d3f4a9a3331",
+      "recipe": {
+        "quality": 90,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 524986,
+          "91": 474920,
+          "90": 443760
+        }
+      },
+      "repairOf": "d5dfb34e211effcdf2ab421d2b5ea18a5a9a2a7c",
+      "jpgRevision": "8529b5b773b5bd04b16ec94334cfe54bd9db2ee9",
+      "imageCheck": {
+        "mean": 1.5554,
+        "worstTile": 3.6102
+      }
+    },
+    "1440p/digital-shamans-digital-shamans-sniper-elite4-environment03.webp": {
+      "artworkId": "9567a676-c630-8b10-a54a-b4d1309b973b",
+      "sourceBlob": "5e02e9b021e4311b459cd5d32870c55366a8b79f",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2280,
+      "width": 2560,
+      "height": 1520,
+      "bytes": 437394,
+      "sha256": "1237c4f5334c21cea60c479f7f7242b25ad44603b7c98bdaa98f3b7b6db47054",
+      "recipe": {
+        "quality": 83,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 758782,
+          "91": 686926,
+          "90": 646654,
+          "89": 610434,
+          "88": 562502,
+          "87": 525294,
+          "86": 507256,
+          "85": 480690,
+          "84": 456754,
+          "83": 437394
+        }
+      },
+      "repairOf": "897819079be72481bf77582c3d91995533a6b344",
+      "jpgRevision": "8529b5b773b5bd04b16ec94334cfe54bd9db2ee9",
+      "imageCheck": {
+        "mean": 2.3435,
+        "worstTile": 5.5314
+      }
+    },
+    "1440p/digital-shamans-digitalshamans-vegetation-phantom-speedtree.webp": {
+      "artworkId": "96025916-1c3b-881c-b6b0-51430d1d4b95",
+      "sourceBlob": "f496869247f3ff8b5ccf55d86c288e12478eec7e",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 446834,
+      "sha256": "e37dfa792e8fccf16af09ea06d14f4e32d3ad24bc414798c71a23b8e341cebf9",
+      "recipe": {
+        "quality": 78,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 760638,
+          "91": 741184,
+          "90": 703482,
+          "89": 669070,
+          "88": 642736,
+          "87": 608506,
+          "86": 588646,
+          "85": 559982,
+          "84": 543018,
+          "83": 521386,
+          "82": 509372,
+          "81": 488946,
+          "80": 477104,
+          "79": 459004,
+          "78": 446834
+        }
+      },
+      "repairOf": "16ce63c73f48232cf23d1d933eec7a37a74f5dec",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 2.828,
+        "worstTile": 9.1384
+      }
+    },
+    "1440p/digital-shamans-ds-vegetation-survisland-seaweed-4k.webp": {
+      "artworkId": "3e89cf1d-0aeb-8ac0-9b8f-be95ee6011dd",
+      "sourceBlob": "773e73e54e0bf8bc19cd66098d272b57a1e01d66",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 423402,
+      "sha256": "6127ef71b863793e05ac8a86eca30e687db6a53de740e7b12c52314c9381b9cb",
+      "recipe": {
+        "quality": 87,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 602892,
+          "91": 537544,
+          "90": 517088,
+          "89": 482244,
+          "88": 458332,
+          "87": 423402
+        }
+      },
+      "repairOf": "1af577c7376258997ab220888ddb3f57943a45f6",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 2.502,
+        "worstTile": 5.4983
+      }
+    },
+    "1440p/the-digital-shaman-digital-shamans-digital-shamans-pineapple-series-v4more-srgb.webp": {
+      "artworkId": "5da1d403-ae0a-8c54-9acb-5f5f4912b6e1",
+      "sourceBlob": "f0dd0ef68e999f1bc220bdcf525fd7053b3e6386",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 425178,
+      "sha256": "87bdd9791ba0a6e7f372588aa9ab7d908cc710f6629af96940d2d5a3ad8c9e1d",
+      "recipe": {
+        "quality": 90,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 480458,
+          "91": 459290,
+          "90": 425178
+        }
+      },
+      "repairOf": "24c62a4f8402416c025acc4307c3c3dcd56f6bdb",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 1.3598,
+        "worstTile": 5.3387
+      }
+    },
+    "1440p/the-digital-shaman-palms-001b-4k.webp": {
+      "artworkId": "b015454b-8fcd-8ae9-aed9-c71e451d2699",
+      "sourceBlob": "7063a227f12af200126b9ac807ef47d224a624c8",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 449494,
+      "sha256": "7fd19255b131ec3e20460f75ca5f6f19a3da8d7d5c7de10291420708d8ef2bfd",
+      "recipe": {
+        "quality": 42,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 1241054,
+          "91": 1191408,
+          "90": 1144108,
+          "89": 1092488,
+          "88": 1054948,
+          "87": 1006498,
+          "86": 967248,
+          "85": 943778,
+          "84": 898640,
+          "83": 868582,
+          "82": 839528,
+          "81": 807848,
+          "80": 780798,
+          "79": 753562,
+          "78": 739108,
+          "77": 706104,
+          "76": 681046,
+          "75": 663022,
+          "74": 656366,
+          "73": 643970,
+          "72": 643150,
+          "71": 629600,
+          "70": 629600,
+          "69": 621598,
+          "68": 611958,
+          "67": 607362,
+          "66": 600694,
+          "65": 595744,
+          "64": 589868,
+          "63": 583044,
+          "62": 579332,
+          "61": 569654,
+          "60": 561974,
+          "59": 559428,
+          "58": 552202,
+          "57": 545240,
+          "56": 542494,
+          "55": 536164,
+          "54": 528146,
+          "53": 522786,
+          "52": 519230,
+          "51": 511786,
+          "50": 504560,
+          "49": 504560,
+          "48": 493414,
+          "47": 489480,
+          "46": 484886,
+          "45": 476194,
+          "44": 467994,
+          "43": 458854,
+          "42": 449494
+        }
+      },
+      "repairOf": "73ca74fdcb09481512e6e678e5ff4cffd189bbe5",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 6.0521,
+        "worstTile": 14.4616
+      }
+    },
+    "1440p/the-digital-shaman-palms-002-4k.webp": {
+      "artworkId": "812a1526-7ceb-8b30-b41b-3ddc9d35b4b4",
+      "sourceBlob": "e8e1790c884bbefd6c659bd6729e9dec8769b620",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 442620,
+      "sha256": "35e8e4d5c9b4f86aa8e2707dc28bc71ab9a9db7a4f41f842ebc0f2faa1a044ba",
+      "recipe": {
+        "quality": 91,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 466178,
+          "91": 442620
+        }
+      },
+      "repairOf": "a62a779553a05701f2772fa9284326b016d468e0",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 1.581,
+        "worstTile": 8.5783
+      }
+    },
+    "1440p/the-digital-shaman-palms-005-4k.webp": {
+      "artworkId": "e45b5187-0e65-8143-bedb-0a62714c3005",
+      "sourceBlob": "40a7aa6ae0f264c8b7ab663ead4f12d4225e510f",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 436314,
+      "sha256": "f5bde89d5f3074075cf13231da70d21dfd57aac5e40f1199647a61aaac46bc89",
+      "recipe": {
+        "quality": 85,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 691756,
+          "91": 633766,
+          "90": 609112,
+          "89": 557740,
+          "88": 527138,
+          "87": 485240,
+          "86": 452412,
+          "85": 436314
+        }
+      },
+      "repairOf": "94cd19a07ec8725b7ecd7fc37d674f6352f4ab9e",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 2.4434,
+        "worstTile": 7.27
+      }
+    },
+    "1440p/the-digital-shaman-palms-006-4k.webp": {
+      "artworkId": "33c07372-0507-8f26-aba2-4e42e86a01e2",
+      "sourceBlob": "7439a87f918b696029db1f5c5066584f4233eb47",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 418064,
+      "sha256": "2105274c9c43fbe7d47cb3480431a0e3f15fc22322d68b1d63fae986cb012251",
+      "recipe": {
+        "quality": 91,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 459108,
+          "91": 418064
+        }
+      },
+      "repairOf": "484cf7abaf0a162ca678d636e4f951ba29cff03a",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 1.5066,
+        "worstTile": 7.4946
+      }
+    },
+    "1440p/the-digital-shaman-palms-009-4k.webp": {
+      "artworkId": "caf022ad-4420-81bd-8188-d5eeafc9698c",
+      "sourceBlob": "28fb82ac50702be469a31abf497f213351d11ae0",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 445880,
+      "sha256": "b5e11ba46fa5aed1fb2e7907455375479dbe31f46f9686e0164d68a1f5201e7a",
+      "recipe": {
+        "quality": 79,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 829028,
+          "91": 789756,
+          "90": 744416,
+          "89": 705692,
+          "88": 664792,
+          "87": 630668,
+          "86": 601968,
+          "85": 578880,
+          "84": 555020,
+          "83": 523176,
+          "82": 504656,
+          "81": 482750,
+          "80": 465382,
+          "79": 445880
+        }
+      },
+      "repairOf": "0c50c8663b7ffee60f1ddfbf49a46574b4eb3505",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 3.2062,
+        "worstTile": 8.8269
+      }
+    },
+    "1440p/the-digital-shaman-palms-014-4k.webp": {
+      "artworkId": "9901717d-48f1-88a9-8878-0a76a6ab7f82",
+      "sourceBlob": "1bc394481ad013c4888208a38019a5017a537433",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 438158,
+      "sha256": "a0a77f38ebe0b13df07fe2a9caa07730f884abdf6ef321d93f600a9509af050c",
+      "recipe": {
+        "quality": 83,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 712534,
+          "91": 667620,
+          "90": 643286,
+          "89": 593584,
+          "88": 566178,
+          "87": 534186,
+          "86": 504978,
+          "85": 481934,
+          "84": 460502,
+          "83": 438158
+        }
+      },
+      "repairOf": "5c10692530b8766f8ddbff6716e6fc9744f3fcb5",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 2.6404,
+        "worstTile": 7.8585
+      }
+    }
+  }
+}

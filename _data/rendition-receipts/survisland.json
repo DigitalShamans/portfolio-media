@@ -1,0 +1,69 @@
+{
+  "specification": "ds-portfolio-adaptive-avif-2026-12-26-v5",
+  "files": {
+    "1440p/digital-shamans-ds-supertrampers-survisland-prototype-d-04.webp": {
+      "artworkId": "95104d91-a550-8a1a-b736-73e3d177fbb9",
+      "sourceBlob": "0bcc92f3949d7e11edea43972ca65760a858e5da",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 425610,
+      "sha256": "b753414c9d88fea9649f51bdb8560bf134580adc6b14531ed81db77e78097f6f",
+      "recipe": {
+        "quality": 91,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 452782,
+          "91": 425610
+        }
+      },
+      "repairOf": "b123c90774854e3f25c2237e9f79313e4c22f4bb",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 1.2321,
+        "worstTile": 4.9361
+      }
+    },
+    "1440p/digital-shamans-trap-element-modular-funnel-basket-02.webp": {
+      "artworkId": "8cb95b1b-53af-8e6b-b4f0-191bf8d94ca5",
+      "sourceBlob": "bdd8e339a045d436aa148a9100239e66e57e4055",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 433518,
+      "sha256": "1a7951e6cec7d6971a267d02f4de5e9a8024887fc1a48fc0dc9357577c851a8c",
+      "recipe": {
+        "quality": 87,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 520034,
+          "91": 499418,
+          "90": 481320,
+          "89": 464180,
+          "88": 452404,
+          "87": 433518
+        }
+      },
+      "repairOf": "955b83840f95ffd124bcb6c850508ee16940e65f",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 0.7989,
+        "worstTile": 3.5203
+      }
+    }
+  }
+}

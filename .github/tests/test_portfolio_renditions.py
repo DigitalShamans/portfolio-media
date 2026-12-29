@@ -657,6 +657,94 @@ class RenditionTests(unittest.TestCase):
                 self.assertEqual(gate.affected(root, 'base'), {'example': {'1440p/one.webp'}})
 
 
+class ExistingGalleryTests(unittest.TestCase):
+    def setUp(self):
+        import subprocess
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.name = "legacy.jpg"
+        self.path = "galleries/gallery/1440p/legacy.webp"
+        self.key = "1440p/legacy.webp"
+        self.manifest = "galleries/gallery/gallery.json"
+        self.receipt = "_data/rendition-receipts/gallery.json"
+        self.source = "1" * 40
+        self.release = "2" * 40
+        self.git = lambda *args: subprocess.check_output(
+            ["git", "-c", "user.email=tests@localhost", "-c", "user.name=Tests", *args], cwd=self.root)
+        self.git("init", "-q")
+        self.save(self.manifest, [{"image": self.name, "artworkIds": [UUID]}])
+        self.save("_data/public-gallery-originals.json", {"galleries": {"gallery": {
+            self.name: {"blob": self.source, "size": 1}}}})
+        self.release_path = "_data/public-webp-releases.json"
+        self.save(self.release_path, {"releases": {"gallery": {self.name: self.release}}})
+        self.save(self.path, b"x"*450001)
+        self.commit()
+
+    def commit(self):
+        self.git("add", ".")
+        self.git("commit", "-qm", "test inputs")
+
+    def save(self, path, value):
+        f = self.root/path
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_bytes(value if isinstance(value, bytes) else json.dumps(value).encode())
+
+    def pairs(self):
+        return gate.existing_pair_inventory(self.root, "HEAD", "gallery", {}, SPEC)
+
+    def test_existing_pair_still_measures_webp(self):
+        self.assertEqual(self.pairs(), {self.name})
+        errors = gate.validate_gallery(self.root, "gallery", {"1440p/new.webp"}, SPEC, None, pairs=self.pairs())
+        self.assertTrue(any("450,001" in s for s in errors))
+        self.assertFalse(any("missing included 1440p/legacy.avif" in s for s in errors))
+        self.save(self.path, b"smaller")
+        self.assertFalse(self.pairs())
+
+    def test_new_identity_or_jpg_never_inherits_pair(self):
+        self.save(self.manifest, [{"image":self.name, "artworkIds":["8"+UUID[1:]]}])
+        self.assertFalse(self.pairs())
+        self.save(self.manifest, [{"image":self.name, "artworkIds":[UUID]}])
+        self.save(self.release_path, {"releases": {"gallery": {self.name: "7"*40}}})
+        self.assertFalse(self.pairs())
+
+    def test_lost_avif_is_never_an_existing_pair(self):
+        route = {"galleries": {"gallery": {"1440p/legacy.avif": {"artworkId":UUID}}}}
+        self.save(delivery.INDEX, route)
+        self.assertFalse(self.pairs())
+        self.commit()
+        self.save(delivery.INDEX, {})
+        self.assertFalse(self.pairs())
+
+    def test_only_oversized_fallback_from_the_exact_live_jpg_can_be_repaired(self):
+        from unittest.mock import MagicMock
+        content = b"original"
+        source = hashlib.sha1(b"blob 8\0original").hexdigest()
+        proof = dict(artworkId=UUID, sourceBlob=source, recipe=dict(sourceGrade="Existing public JPG"),
+                     repairOf=self.git("rev-parse","HEAD:"+self.path).decode().strip(),jpgRevision=self.release)
+        self.save(self.receipt, {"files": {self.key: proof}})
+        self.save(self.path, b"x")
+        response = MagicMock(status=200)
+        response.headers.get_content_type.return_value = "image/jpeg"
+        response.read.return_value = content
+        with patch.object(delivery,"build_opener") as opener:
+            opener.return_value.open.return_value.__enter__.return_value = response
+            self.assertEqual(self.pairs(), {self.name})
+            response.read.return_value = b"wrong JPG"
+            with self.assertRaisesRegex(ValueError, "live JPG"):
+                self.pairs()
+            proof["repairOf"] = "9"*40
+            self.save(self.receipt, {"files":{self.key:proof}})
+            self.assertFalse(self.pairs())
+        self.save(self.path, b"x"*450000)
+        (self.root/self.receipt).unlink()
+        self.commit()
+        proof["repairOf"] = self.git("rev-parse", "HEAD:"+self.path).decode().strip()
+        self.save(self.receipt, {"files":{self.key:proof}})
+        self.save(self.path, b"new")
+        self.assertFalse(self.pairs())
+
+
 class AdaptiveRegionTests(unittest.TestCase):
     def exercise(self, errors, weight=None, tier="1440p"):
         def step(q, offsets, blend=None):

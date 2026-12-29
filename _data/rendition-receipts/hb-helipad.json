@@ -1,0 +1,899 @@
+{
+  "specification": "ds-portfolio-adaptive-avif-2026-12-26-v5",
+  "files": {
+    "1440p/HelipadArena_03_4k.webp": {
+      "artworkId": "11335e29-12e8-8603-a5e6-54b3a2bf9838",
+      "sourceBlob": "de52288f149f96064f0e082fea6af642eed8a47a",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 428700,
+      "sha256": "ec9229cba643e41df3cb4444dd34dd10f8eb7d446da7ec1c8bcd45c68dac97ec",
+      "recipe": {
+        "quality": 86,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 644312,
+          "91": 597950,
+          "90": 575128,
+          "89": 527898,
+          "88": 498418,
+          "87": 455150,
+          "86": 428700
+        }
+      },
+      "repairOf": "8531e4097b78d2e30aa1bb9804c9eb0ed9b96450",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 3.0182,
+        "worstTile": 15.4694
+      }
+    },
+    "1440p/HelipadArena_09_4k.webp": {
+      "artworkId": "0370ad5a-58fb-894a-8fbe-5dbe9d9c637a",
+      "sourceBlob": "80b5077d9a2bf2c0e50f18b7a03a9fba66232ee5",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 428176,
+      "sha256": "30f106c8f442eacd43d7e6c12f5dfce0a25e855297af1caef6214fdb979a6e0c",
+      "recipe": {
+        "quality": 83,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 776634,
+          "91": 690100,
+          "90": 656104,
+          "89": 599304,
+          "88": 566782,
+          "87": 529946,
+          "86": 503412,
+          "85": 483384,
+          "84": 451732,
+          "83": 428176
+        }
+      },
+      "repairOf": "231773269580534b9f4a71a5a8b7997420012a3b",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 2.442,
+        "worstTile": 5.5042
+      }
+    },
+    "1440p/HelipadArena_11_4k.webp": {
+      "artworkId": "90abc168-13a1-8ed6-b91b-62b247a7af4b",
+      "sourceBlob": "841c419275891198acb4a9d4e71cdf0ce344104f",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 427946,
+      "sha256": "f9250ad450f481d191ff6eed93fd51e931d04ef459fa08ff1783f59c0730a1b5",
+      "recipe": {
+        "quality": 86,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 653058,
+          "91": 590910,
+          "90": 560850,
+          "89": 516500,
+          "88": 486108,
+          "87": 452004,
+          "86": 427946
+        }
+      },
+      "repairOf": "4643e968b5f7c9e4a1197270f91f68abbd826ec3",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 2.6414,
+        "worstTile": 8.9309
+      }
+    },
+    "1440p/HelipadArena_13_4k.webp": {
+      "artworkId": "42fe5cc1-a218-892b-ba3c-a75566447f1d",
+      "sourceBlob": "704db633b3ff58b7680a797535de25ed8a1ed534",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 433172,
+      "sha256": "a3cef4f65e920de109f18fb29b3e61be23d64f73c39fd80c7cbffda50975696e",
+      "recipe": {
+        "quality": 88,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 617014,
+          "91": 551940,
+          "90": 496360,
+          "89": 467946,
+          "88": 433172
+        }
+      },
+      "repairOf": "a5ae0516e42a74d52e08a7d5d0000bbc997c36d7",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 1.8231,
+        "worstTile": 6.0265
+      }
+    },
+    "1440p/HelipadArena_15_4k.webp": {
+      "artworkId": "e1477644-b743-8a0a-a616-1d5cf533c842",
+      "sourceBlob": "16c5d1638ad75df18de807b3a9194ead23f94a37",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 434040,
+      "sha256": "810678f3cb426da40ee93aead3194625a361beab819d81d4bb34abf1b4736447",
+      "recipe": {
+        "quality": 90,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 508276,
+          "91": 472776,
+          "90": 434040
+        }
+      },
+      "repairOf": "4f69981c1d4fc9d27daaffdaa624bccdd2c92a8a",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 1.9211,
+        "worstTile": 5.7269
+      }
+    },
+    "1440p/HelipadArena_16_4k.webp": {
+      "artworkId": "ed779742-5948-8f5c-bf11-510791411dd7",
+      "sourceBlob": "89add58a3303bdd2ea96f0ff027d130e4c85257c",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 440984,
+      "sha256": "793fbeb447172d542c1a0260035ee1d86a67880ede6632f08d0209c4344477df",
+      "recipe": {
+        "quality": 78,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 899432,
+          "91": 823940,
+          "90": 788262,
+          "89": 748886,
+          "88": 702420,
+          "87": 663452,
+          "86": 633314,
+          "85": 599906,
+          "84": 571144,
+          "83": 552786,
+          "82": 529848,
+          "81": 505116,
+          "80": 480048,
+          "79": 459850,
+          "78": 440984
+        }
+      },
+      "repairOf": "549da9c9e9d2f2759db40609d8bfe51b98cf96a6",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 5.7283,
+        "worstTile": 17.3573
+      }
+    },
+    "1440p/HelipadArena_21_4k.webp": {
+      "artworkId": "35d8f1d6-9156-8085-8c3f-d152ccafc403",
+      "sourceBlob": "fb36fa7a2e3c12db278e56ac270aa7d8ca737da4",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 437176,
+      "sha256": "20830ace1569c84d582889e12d50dfa0716e42e60172313d2da9ddaab5f3a9fa",
+      "recipe": {
+        "quality": 89,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 565252,
+          "91": 530080,
+          "90": 468166,
+          "89": 437176
+        }
+      },
+      "repairOf": "3291acc9737ebbc0d18dd5dd20e63e1ffc5f266e",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 1.605,
+        "worstTile": 5.5622
+      }
+    },
+    "1440p/HelipadArena_21w_4k.webp": {
+      "artworkId": "ba35424c-1cca-83ba-a505-be00c1452e55",
+      "sourceBlob": "7158350374bcd78722cd7b52c3448584fdf4250c",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 441808,
+      "sha256": "cdf1d1723bcfdd0237433690c0af946cc4c14a5eb11c0743e54347a33be96fa6",
+      "recipe": {
+        "quality": 89,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 589754,
+          "91": 526014,
+          "90": 477312,
+          "89": 441808
+        }
+      },
+      "repairOf": "482fd31b32f0bc0954c457eb388f1f57313fdcc2",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 1.7025,
+        "worstTile": 5.6239
+      }
+    },
+    "1440p/HelipadArena_22_4k.webp": {
+      "artworkId": "ee4be51f-0a2d-82d1-8f36-2cab66fc428b",
+      "sourceBlob": "19a9eaf76497336eda1dae935f572eeec122d9d2",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 419874,
+      "sha256": "b2678a12db353417d52f6b514e0ec4adf9e67ddd7406135329ceb942467cd307",
+      "recipe": {
+        "quality": 88,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 575516,
+          "91": 528676,
+          "90": 482574,
+          "89": 451412,
+          "88": 419874
+        }
+      },
+      "repairOf": "8e17233f99461bf08720f39545a363eec0880c0a",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 1.663,
+        "worstTile": 4.8108
+      }
+    },
+    "1440p/HelipadArena_22w_4k.webp": {
+      "artworkId": "a36f4714-47dd-84b9-ac48-54e3e26ed3ea",
+      "sourceBlob": "ea903a0bf143b157eb91f1149a01032d5dfba061",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 420220,
+      "sha256": "901e80b59d6f1edbe28e09137176ffd0df9d7e46fb7e9c028bdde02ffeeb9889",
+      "recipe": {
+        "quality": 88,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 577418,
+          "91": 530630,
+          "90": 484172,
+          "89": 451250,
+          "88": 420220
+        }
+      },
+      "repairOf": "4521fdb35009d576fc2fe803aee5dbc1ab5fe85e",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 1.7096,
+        "worstTile": 4.7977
+      }
+    },
+    "1440p/HelipadArena_23_4k.webp": {
+      "artworkId": "ac38ff04-9ab0-89ca-9353-d3f9fd1f75f8",
+      "sourceBlob": "3b8ccb677bd3cdedc3bdfb64dcbbae713bb6430d",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 448970,
+      "sha256": "3491bbd28f050038c932ac099dd46d8af7005f87988461b81f856f31e8975df3",
+      "recipe": {
+        "quality": 90,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 545672,
+          "91": 510430,
+          "90": 448970
+        }
+      },
+      "repairOf": "385be1f20fb3a972df2e5774171f5e42a2956aba",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 1.5705,
+        "worstTile": 5.2864
+      }
+    },
+    "1440p/HelipadArena_24_4k.webp": {
+      "artworkId": "bae6c05b-9857-8e12-89dc-f8db312f6fd4",
+      "sourceBlob": "5efefa91032260ada3f3c9a438d65615673490ed",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 433484,
+      "sha256": "028d49072f4095cb1dcdac0f8f187ac40ffb2d6299eeef97a293cb816b021c88",
+      "recipe": {
+        "quality": 88,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 584624,
+          "91": 534592,
+          "90": 484920,
+          "89": 453474,
+          "88": 433484
+        }
+      },
+      "repairOf": "f6fbb00bbda2b19926ce6299a74ad809b3675e87",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 1.7162,
+        "worstTile": 5.7894
+      }
+    },
+    "1440p/HelipadArena_24c_4k.webp": {
+      "artworkId": "7f716d9c-1ccf-8c5c-af9f-3d56543c65a6",
+      "sourceBlob": "8f3bcded890762a8f26d88171aa0d049da75fc29",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 446968,
+      "sha256": "9cf9d6afdb37c4985716a6c9af65c13cdf2c21610c5403ab1cf78677181edb1d",
+      "recipe": {
+        "quality": 86,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 683380,
+          "91": 650200,
+          "90": 608406,
+          "89": 553076,
+          "88": 522708,
+          "87": 478682,
+          "86": 446968
+        }
+      },
+      "repairOf": "d58f4943ed0f90b70af08636f316ade825f49729",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 2.0169,
+        "worstTile": 4.9149
+      }
+    },
+    "1440p/HelipadArena_25_4k.webp": {
+      "artworkId": "d480399e-2181-83e6-8ff2-938efd6d44ad",
+      "sourceBlob": "b57d910d05395095f965b22ce0d7aac209d1cc00",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 441948,
+      "sha256": "cb21597f8de928445c0d3bf9711764c0bcb88c97cbed0175e098c2063a1f837d",
+      "recipe": {
+        "quality": 83,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 772792,
+          "91": 730202,
+          "90": 688232,
+          "89": 629924,
+          "88": 593364,
+          "87": 554546,
+          "86": 509416,
+          "85": 479862,
+          "84": 468388,
+          "83": 441948
+        }
+      },
+      "repairOf": "f7bb3b868f1c1981f53f33436162f84ed7e9bdc6",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 3.4188,
+        "worstTile": 13.1799
+      }
+    },
+    "1440p/HelipadArena_27_4k.webp": {
+      "artworkId": "d10ed69d-a088-8505-b1a4-02b54c545a82",
+      "sourceBlob": "cb7cc86d4a75fb6fdc5ea2250d0e91878812eef7",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 439758,
+      "sha256": "d146edc1fe75864b0dfa2b625511422984bdb8eb912da0cb71c4826333244696",
+      "recipe": {
+        "quality": 90,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 551254,
+          "91": 494798,
+          "90": 439758
+        }
+      },
+      "repairOf": "85a5d7149d28278b51bfdda5537c1416c0371e82",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 1.5019,
+        "worstTile": 5.2762
+      }
+    },
+    "1440p/HelipadArena_27w_4k.webp": {
+      "artworkId": "c7b925ac-e531-847d-b727-8cc73f2beda6",
+      "sourceBlob": "8ffeae15560f215c9bb964c8cace5a117f02d5f7",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 440466,
+      "sha256": "61f37ca4cf41c0fdd8ef947442baff22e9a76f5bca4f91d6966de140c806ec60",
+      "recipe": {
+        "quality": 90,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 547542,
+          "91": 487726,
+          "90": 440466
+        }
+      },
+      "repairOf": "090dda1b106319c4f68bfef5b12e1f20900ce6d0",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 1.6092,
+        "worstTile": 5.156
+      }
+    },
+    "1440p/HelipadArena_29_4k.webp": {
+      "artworkId": "bc852765-84d6-83be-9828-3e632f8eb222",
+      "sourceBlob": "9ab0b52173846980a4d37c9ca954b4891c947d42",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 446852,
+      "sha256": "1cca6ce86acb429690cccefd12d6f19f9907b72f249d4c0bd8e08ef59dedb572",
+      "recipe": {
+        "quality": 80,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 806420,
+          "91": 747588,
+          "90": 710652,
+          "89": 669642,
+          "88": 638890,
+          "87": 606392,
+          "86": 578132,
+          "85": 550130,
+          "84": 528740,
+          "83": 504474,
+          "82": 484984,
+          "81": 462208,
+          "80": 446852
+        }
+      },
+      "repairOf": "04074c2bb01238678e6bbf13241687ec961d04cd",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 4.1532,
+        "worstTile": 14.8228
+      }
+    },
+    "1440p/HelipadArena_31_4k.webp": {
+      "artworkId": "7b799d90-3a4a-8dfe-b211-564f931938d7",
+      "sourceBlob": "535927ba2a1d9489c1eaa169e643bbc92ef7c529",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 448302,
+      "sha256": "20a84652f9efe6791c70a1c336a292a08dc076bff3367bf05f4376599085c956",
+      "recipe": {
+        "quality": 87,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 601458,
+          "91": 576404,
+          "90": 541226,
+          "89": 506762,
+          "88": 486476,
+          "87": 448302
+        }
+      },
+      "repairOf": "826349536d8d8a9a69717c2c8c12cc7c93ef3598",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 1.5871,
+        "worstTile": 5.1206
+      }
+    },
+    "1440p/HelipadArena_31b_4k.webp": {
+      "artworkId": "72b748b9-8356-8550-938b-6e55a787c9f0",
+      "sourceBlob": "6ccec2176bcba940aad797696714b5d1ded27322",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 441022,
+      "sha256": "596432e0273f06b7b1788da2008b184255fb77b890a5a7d212c8ac46a991a6c8",
+      "recipe": {
+        "quality": 86,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 624374,
+          "91": 598694,
+          "90": 561030,
+          "89": 522624,
+          "88": 490420,
+          "87": 461672,
+          "86": 441022
+        }
+      },
+      "repairOf": "0b9c54cfc809e08b455836bd6fb1584a384adcbb",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 1.7549,
+        "worstTile": 6.1784
+      }
+    },
+    "1440p/HelipadArena_35b_4k.webp": {
+      "artworkId": "3eb75877-d737-8e98-8e8c-0862cfa8512e",
+      "sourceBlob": "cafcf138cef9ef534a9c849bb957b57daab1af6c",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 447182,
+      "sha256": "44e3dfeda8211dd6be6207f8150151e41bce153265ea445608a54e44e77a42fa",
+      "recipe": {
+        "quality": 83,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 736166,
+          "91": 676760,
+          "90": 647230,
+          "89": 603380,
+          "88": 578136,
+          "87": 547640,
+          "86": 523484,
+          "85": 494950,
+          "84": 475104,
+          "83": 447182
+        }
+      },
+      "repairOf": "8e7b8bdd8b426ed3e3483e0a66601b4e58311721",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 3.4603,
+        "worstTile": 13.9197
+      }
+    },
+    "1440p/HelipadArena_43_4k.webp": {
+      "artworkId": "9a1773cf-b5dd-842f-a550-ba32460f7fee",
+      "sourceBlob": "bb65bf9cfccc1a107f903ac4d7e06ebaf223d897",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 437552,
+      "sha256": "34df9a7c773c9ccd9cc63484d9c79c12d54dcc1bf9684e413a4721bb7a702a68",
+      "recipe": {
+        "quality": 75,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 903280,
+          "91": 846822,
+          "90": 806296,
+          "89": 768994,
+          "88": 740366,
+          "87": 693740,
+          "86": 669222,
+          "85": 646252,
+          "84": 626680,
+          "83": 594868,
+          "82": 581376,
+          "81": 551912,
+          "80": 539750,
+          "79": 516704,
+          "78": 495118,
+          "77": 479470,
+          "76": 461988,
+          "75": 437552
+        }
+      },
+      "repairOf": "83835232ad9a30e81799af9760a21a64433df631",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 6.2555,
+        "worstTile": 13.1929
+      }
+    },
+    "1440p/HelipadArena_44_4k.webp": {
+      "artworkId": "93af4834-6566-800e-a39c-da4ee8100618",
+      "sourceBlob": "212de378c02929d7c4476d51ee67757d257d2ad6",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 434594,
+      "sha256": "ba5a8e40463546265127f62dbb2aeac05c695dbfd7808938df8fa454b61e09a4",
+      "recipe": {
+        "quality": 87,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 667214,
+          "91": 593970,
+          "90": 556926,
+          "89": 508388,
+          "88": 476122,
+          "87": 434594
+        }
+      },
+      "repairOf": "8c892b5ac4aaab3b62c5c07ef52159ccf929b361",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 2.2818,
+        "worstTile": 6.7956
+      }
+    },
+    "1440p/HelipadArena_45_4k.webp": {
+      "artworkId": "d259bb49-7a0c-8d74-b5d1-1c4d6df712dc",
+      "sourceBlob": "720fb5fd71f8313e7f5c46f2ea507eb15ed6625e",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 422348,
+      "sha256": "cd8ddd048efc179e07942b75afd3d4d09a0a953312e94be8a5b4b3892c2cdba4",
+      "recipe": {
+        "quality": 91,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 454248,
+          "91": 422348
+        }
+      },
+      "repairOf": "47001da120562a8fc95cf501936e41d8cd53c08e",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 1.82,
+        "worstTile": 4.9756
+      }
+    },
+    "1440p/HelipadArena_46_4k.webp": {
+      "artworkId": "1c6a632b-f3b9-85c2-b66f-7b23cdd0e437",
+      "sourceBlob": "21072b8f6972f7dc5ba9cc30d4ab9dd3563e09e3",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 416352,
+      "sha256": "4cf59d4a9751f7583784212b1762de32317a2dabf66a646ba1a85ee759af541d",
+      "recipe": {
+        "quality": 91,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 461902,
+          "91": 416352
+        }
+      },
+      "repairOf": "c126a52f06c4282c70de554dd4c47fc60a2e9202",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 1.4067,
+        "worstTile": 4.7648
+      }
+    },
+    "1440p/HelipadArena_53_4k.webp": {
+      "artworkId": "2905813d-557a-840b-bf3a-daf43c743315",
+      "sourceBlob": "d76a6da57b34e102745cd88a8534b1474bec9dd7",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 407556,
+      "sha256": "51ef8d2992f250ba756f7d14d56dbea09453bf2f68f936055adb18ede4e78eaa",
+      "recipe": {
+        "quality": 90,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 493366,
+          "91": 461464,
+          "90": 407556
+        }
+      },
+      "repairOf": "629aa2689c0fed24bfe17fc1da502781f56a8945",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 1.4585,
+        "worstTile": 5.6259
+      }
+    },
+    "1440p/HelipadArena_53w_4k.webp": {
+      "artworkId": "e8064fb5-5bdd-8a9f-a922-1d970622ff29",
+      "sourceBlob": "9ca261e6cfbea1ab06875fa4ab3184eccdac63b3",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 423960,
+      "sha256": "c97046b5f1b07e7fd2bdb8207671b8d0270e3c3969646a1e484865b31ab4780c",
+      "recipe": {
+        "quality": 90,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 531270,
+          "91": 475852,
+          "90": 423960
+        }
+      },
+      "repairOf": "e198ac400fc11f1f576eb3398a3a8bd1a6253f41",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 1.4707,
+        "worstTile": 5.5668
+      }
+    }
+  }
+}

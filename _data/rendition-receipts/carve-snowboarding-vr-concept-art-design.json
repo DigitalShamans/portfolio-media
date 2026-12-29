@@ -1,0 +1,101 @@
+{
+  "specification": "ds-portfolio-adaptive-avif-2026-12-26-v5",
+  "files": {
+    "1440p/digital-shamans-digitalshamans-powder-cabin-concept-01.webp": {
+      "artworkId": "df9d6855-8d91-83d2-af9b-5cee8566953b",
+      "sourceBlob": "7b8ddfdf29fda361b72dda883c6e7d5c60716caf",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 431774,
+      "sha256": "5b72bbb4c20167276bf827a51d8484e1aa258db8746b7fec16aeca91f4e75f7e",
+      "recipe": {
+        "quality": 91,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 456966,
+          "91": 431774
+        }
+      },
+      "repairOf": "5375911ac66de0a246eb7e7839c20def09b9b455",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 1.5767,
+        "worstTile": 4.1474
+      }
+    },
+    "1440p/digital-shamans-digitalshamans-powder-enviro-concept-01.webp": {
+      "artworkId": "54f89433-dfd1-83d3-948b-de16219b6750",
+      "sourceBlob": "65f2cf5dd568d56c1d16a0387e374581cd1300e2",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 439632,
+      "sha256": "3f329a8dc2de275e92eacab3a6092c92f89ee0c000250c040c50bb39862f583c",
+      "recipe": {
+        "quality": 87,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 678422,
+          "91": 598818,
+          "90": 541830,
+          "89": 496532,
+          "88": 468520,
+          "87": 439632
+        }
+      },
+      "repairOf": "2230f0dad03f11d3bcaef995ca39833e240d0e64",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 2.0447,
+        "worstTile": 6.8814
+      }
+    },
+    "1440p/digital-shamans-digitalshamans-powder-enviro-concept-01vr.webp": {
+      "artworkId": "52356079-2419-86c8-8533-f7c19f035daa",
+      "sourceBlob": "0faba6afeaca877dda8618ab46f302bd4171bf37",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 429240,
+      "sha256": "34a242fe46a0802123d9fd5a93cfc45c8efe07b1b7a381f562447a682fb6f3ca",
+      "recipe": {
+        "quality": 89,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 526124,
+          "91": 503008,
+          "90": 467668,
+          "89": 429240
+        }
+      },
+      "repairOf": "cb5d178ae1cade4e691ffe6ec99467e2461a81be",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 1.7236,
+        "worstTile": 5.1323
+      }
+    }
+  }
+}
