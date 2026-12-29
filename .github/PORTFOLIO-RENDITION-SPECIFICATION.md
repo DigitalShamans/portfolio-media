@@ -122,7 +122,7 @@ Start AVIF at Q89 SDR base and WebP at Q92. If a preview exceeds the cap, lower 
 Run the following checks on the actual files with libavif 1.4.2. Supply `--decoder <path-to-avifdec>` locally or use the pinned Linux download in CI.
 
 1. For a complete gallery audit before committing, run `python .github/scripts/validate-portfolio-renditions.py --gallery <slug>`.
-2. On the publication commit, run `python .github/scripts/validate-portfolio-renditions.py --base <last-published-commit>`. The Pages action also compares the release to the live deployment. A changed preview triggers a size check of all included previews of both formats. Metadata-only changes do not recertify unchanged galleries.
+2. On the publication commit, run `python .github/scripts/validate-portfolio-renditions.py --base <last-published-commit>`. The Pages action also compares the release to the live deployment. For an incremental publication, measure both preview formats of the artwork being changed, including its comparison or additional image when that image itself changes. Resolve shared references to the owner. Never require an unrelated download or block one UUID on another UUID's unchanged preview. An explicit gallery audit still reports every violation. Metadata-only changes do not recertify unchanged galleries.
 3. Check source identities against approved originals and the active replacement revision. Verify both portfolio routes and byte delivery after deployment.
 
 ## Encoding evidence
@@ -138,7 +138,7 @@ Store receipts in `_data/rendition-receipts/<gallery>.json` with the policy ID i
 
 A gallery may contain both complete adaptive sets and older JPG and WebP pairs while PNG masters are being supplied. A push of a listed master requests automatic conversion and publication of that artwork. A successful comparison requires no separate approval file. Keep the existing listing and access restrictions.
 
-For incremental publication the validator checks the previous published revision. An untouched JPG and WebP pair may remain in place only if its UUID, name, original, owner and delivery revision remain unchanged and neither revision contains an AVIF mapping or AVIF receipt for it. Never recreate an old pair by removing an AVIF. The validator still measures each included WebP and each included AVIF separately.
+For incremental publication the validator checks the previous published revision. An untouched JPG and WebP pair may remain in place only if its UUID, name, original, owner and delivery revision remain unchanged and neither revision contains an AVIF mapping or AVIF receipt for it. Never recreate an old pair by removing an AVIF. The validator measures WebP and AVIF separately for every affected artwork. Older untouched files retain their existing delivery without gaining new certification.
 
 A size-only repair may replace an existing oversized WebP from the exact JPG already delivered, preserving that JPG and its revision. Record the prior WebP Git blob in repairOf and the original delivery revision in jpgRevision. Check the source against the live JPG and apply the normal WebP recipe, byte limit, image comparison and complete WebP receipt. This repair confers no AVIF certification. A new or replaced master requires a full set. A complete adaptive gallery audit still requires all adaptive files and receipts. The fixed Props and Firearms snapshot below is unchanged.
 

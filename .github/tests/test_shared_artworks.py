@@ -127,6 +127,6 @@ class SharedArtworkTests(unittest.TestCase):
         self.assertEqual(shared_artworks.audit_sources({"curated": {"1440p/same.webp"}}, owners),
                          {"owner": required})
         self.assertEqual(shared_artworks.audit_sources({"curated": {"1440p/other.webp"}}, owners),
-                         {"curated": {"1440p/other.webp"}, "owner": required})
+                         {"curated": {"1440p/other.webp"}})
         self.assertEqual(shared_artworks.audit_sources({"curated": None}, owners),
                          {"curated": None, "owner": required})
