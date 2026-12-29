@@ -1513,13 +1513,31 @@ function refreshGalleryRenditions() {
 }
 
 function watchPixelRatio() {
-  const query = window.matchMedia(`(resolution: ${window.devicePixelRatio}dppx)`);
-  query.addEventListener('change', () => {
+  let density = window.devicePixelRatio;
+  let query = window.matchMedia("(resolution: " + density + "dppx)");
+  function refreshDensity() {
+    if (document.hidden || density === window.devicePixelRatio) return;
+    query.removeEventListener('change', refreshDensity);
+    density = window.devicePixelRatio;
+    query = window.matchMedia("(resolution: " + density + "dppx)");
+    query.addEventListener('change', refreshDensity);
     fitGallery();
     refreshGalleryRenditions();
     refreshViewerRendition();
-    watchPixelRatio();
-  }, { once: true });
+  }
+  query.addEventListener('change', refreshDensity);
+  // A change of display scale can leave the CSS width unchanged and send no
+  // resize or media-query event. Only read DPR on visible pages in that case.
+  let timer;
+  function watchVisiblePage() {
+    clearInterval(timer);
+    if (!document.hidden) {
+      refreshDensity();
+      timer = setInterval(refreshDensity, 1000);
+    }
+  }
+  document.addEventListener('visibilitychange', watchVisiblePage);
+  watchVisiblePage();
 }
 
 if (responsiveImages) {
@@ -2144,7 +2162,8 @@ function endViewerTouch(event) {
         const bounds = viewerImageBounds(stage.getBoundingClientRect());
         const density = window.devicePixelRatio || 1;
         if (original.naturalWidth && bounds.width > 0) {
-          easeViewerZoomTo(original.naturalWidth / (bounds.width * density), point);
+          // Smaller sources are already enlarged to fit. Never shrink them below fit.
+          easeViewerZoomTo(Math.max(1, original.naturalWidth / (bounds.width * density)), point);
         }
         return;
       }

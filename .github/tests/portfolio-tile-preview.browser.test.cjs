@@ -281,6 +281,7 @@ test('both homepages dwell before a real CSS expansion, restore the tile view, a
       assert.equal(counts['CSS completed'], 2);
       assert.ok(report.motion['portfolio-preview'].advances > 1);
       await page.getByText('Diagnostics', { exact: true }).click();
+      await page.getByText('Website diagnostics', { exact: true }).click();
       await page.getByText('Portfolio tile previews', { exact: true }).waitFor();
       const row = await page.getByText('Portfolio tile previews', { exact: true }).evaluate(title => title.nextElementSibling.textContent);
       assert.match(row, /CSS hover previews/);
