@@ -1,0 +1,85 @@
+{
+  "specification": "ds-portfolio-adaptive-avif-2026-12-26-v5",
+  "files": {
+    "1440p/artur-perzyna-2014-compose10.webp": {
+      "artworkId": "7401f2c9-2246-8f68-8ae7-dc2a7ddf9f04",
+      "sourceBlob": "2d0e48a1e30f0858d3f0f9e16a4a570d3a3ed31e",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 1920,
+      "sourceHeight": 1080,
+      "width": 1920,
+      "height": 1080,
+      "bytes": 440770,
+      "sha256": "1f16d200c7aa6077f4f8c517214cf3fefe0209b485a2013fa0c7462d140e4543",
+      "recipe": {
+        "quality": 83,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 637750,
+          "91": 613256,
+          "90": 589718,
+          "89": 558328,
+          "88": 539942,
+          "87": 515622,
+          "86": 495760,
+          "85": 476336,
+          "84": 462530,
+          "83": 440770
+        }
+      },
+      "repairOf": "e31dd4c904bda1ed7039dc8129d2f9c9fcbf99ed",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 3.1665,
+        "worstTile": 10.3379
+      }
+    },
+    "1440p/artur-perzyna-artur-perzyna-2014-compose1-denoised.webp": {
+      "artworkId": "a3fddded-cbd6-88a3-9b3e-2cb9831e0bc3",
+      "sourceBlob": "530d976222a2e0283b7814058989bc38060b84b1",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 1920,
+      "sourceHeight": 1080,
+      "width": 1920,
+      "height": 1080,
+      "bytes": 441658,
+      "sha256": "eb635eec880b46315faeb073a530f2aa5c09ca716b4b93325c3967d9cc850bec",
+      "recipe": {
+        "quality": 79,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 798992,
+          "91": 771234,
+          "90": 741052,
+          "89": 694698,
+          "88": 672452,
+          "87": 635244,
+          "86": 599088,
+          "85": 576046,
+          "84": 556136,
+          "83": 527906,
+          "82": 509116,
+          "81": 484324,
+          "80": 466052,
+          "79": 441658
+        }
+      },
+      "repairOf": "876c034683a3ce165af9455a2499552ad62fd577",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 4.9732,
+        "worstTile": 15.967
+      }
+    }
+  }
+}

@@ -1,0 +1,231 @@
+{
+  "specification": "ds-portfolio-adaptive-avif-2026-12-26-v5",
+  "files": {
+    "1440p/digital-shamans-artur-perzyna-cockpit-01-impr-02-4k.webp": {
+      "artworkId": "885de195-b005-8823-a674-2114a8a98d22",
+      "sourceBlob": "11029bee7a3ef4a7f43a17db60807f210f0533b1",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 392586,
+      "sha256": "ac44c636943f424d729eafeb941a463d878241ae595691cf8fccc345ee5562ae",
+      "recipe": {
+        "quality": 89,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 591588,
+          "91": 507028,
+          "90": 455722,
+          "89": 392586
+        }
+      },
+      "repairOf": "28fb98dcf86a05a2a0eddd65bcb0728c6aa37abf",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 2.3472,
+        "worstTile": 6.117
+      }
+    },
+    "1440p/digital-shamans-artur-perzyna-unity-scr21-impr02-4k.webp": {
+      "artworkId": "0a9dc1c8-12d1-8599-9ff9-b2f7568d2422",
+      "sourceBlob": "5a723265188618064ca6012f4a136c3f0896d5f6",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 387750,
+      "sha256": "662e5aeaa28936e115566290a1d09f7de4f5350d34ca52c48523215b26371a36",
+      "recipe": {
+        "quality": 89,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 556962,
+          "91": 550982,
+          "90": 476256,
+          "89": 387750
+        }
+      },
+      "repairOf": "ceee7025d56d74ee83ed779f236505d3fc0ee075",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 2.8885,
+        "worstTile": 4.3035
+      }
+    },
+    "1440p/digital-shamans-cessna206-final-interior1-impr03-4k.webp": {
+      "artworkId": "4e6bcf07-2306-8691-9a22-dbbcdb47fb37",
+      "sourceBlob": "4290b49309f2ff2251a267f9fca296c29afdefc7",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 441276,
+      "sha256": "58069536ce98cba45a75fc112c39e60e08a00653337cfe8bac0dcaac92b21b8c",
+      "recipe": {
+        "quality": 87,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 608970,
+          "91": 573256,
+          "90": 542122,
+          "89": 503032,
+          "88": 476008,
+          "87": 441276
+        }
+      },
+      "repairOf": "7070d29d0781611e7236005f559bc9ff6762361d",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 2.4633,
+        "worstTile": 11.4733
+      }
+    },
+    "1440p/digital-shamans-cessna206-painter03-impr06-4k.webp": {
+      "artworkId": "9e9270ab-a5f7-8572-8b24-e05dd5d5a6a1",
+      "sourceBlob": "28fa0dabccf95b45c8a23c5862d1d0c4291c0a77",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 387342,
+      "sha256": "c01b2a9535ce48c21e60e3e646a69fe70a6c6cd0270561d412982c3615b775c5",
+      "recipe": {
+        "quality": 89,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 591944,
+          "91": 514766,
+          "90": 451988,
+          "89": 387342
+        }
+      },
+      "repairOf": "cab86c09436c27d99958e8e8c5d45f4c4054ea12",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 2.3487,
+        "worstTile": 5.4188
+      }
+    },
+    "1440p/digital-shamans-cessna206-painter07m-impr05m-4k.webp": {
+      "artworkId": "90ed1c42-a328-8407-ad22-c4e579751ef8",
+      "sourceBlob": "ca40c94c39beca6656492149f6ad7cba1b909a9c",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 411302,
+      "sha256": "cba93f36678913720e3e5b32f77122c69687437a4a0f9126ba81d395dbf74edd",
+      "recipe": {
+        "quality": 90,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 566124,
+          "91": 473588,
+          "90": 411302
+        }
+      },
+      "repairOf": "3802e61769be5bc495408ad10247ab99f1809267",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 2.4069,
+        "worstTile": 8.0729
+      }
+    },
+    "1440p/digital-shamans-cessna206-painter08-impr02-4k.webp": {
+      "artworkId": "36c0f9ff-74d8-8e49-90b7-660351016201",
+      "sourceBlob": "d1c326933b05d2bf8419eab566599cbedf46df6d",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 391306,
+      "sha256": "1b9b30005eef5bcde021ff553ea48252cfb53170ac728f6b099e79f832cdf777",
+      "recipe": {
+        "quality": 89,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 642698,
+          "91": 544430,
+          "90": 473606,
+          "89": 391306
+        }
+      },
+      "repairOf": "8aac026baa0841ac39df7b3881f11320944c2436",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 2.7417,
+        "worstTile": 8.4816
+      }
+    },
+    "1440p/digital-shamans-cessna206-painter10b-impr01.webp": {
+      "artworkId": "eb0ae600-cab0-821b-8d11-c02b72a0c261",
+      "sourceBlob": "367fd24ef37d5ff83868f54737c656fd314f3a0b",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 396092,
+      "sha256": "824c887b8d8908135a4e7056be57e6d44fcd1426b64395a5f67152a13bfbf16a",
+      "recipe": {
+        "quality": 88,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 759870,
+          "91": 646440,
+          "90": 563208,
+          "89": 469246,
+          "88": 396092
+        }
+      },
+      "repairOf": "d49fab8ef8da1f14d90b8895d098681c57d0c2e1",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 3.2428,
+        "worstTile": 8.1071
+      }
+    }
+  }
+}

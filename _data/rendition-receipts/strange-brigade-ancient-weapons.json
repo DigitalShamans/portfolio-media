@@ -1,0 +1,474 @@
+{
+  "specification": "ds-portfolio-adaptive-avif-2026-12-26-v5",
+  "files": {
+    "1440p/digital-shamans-crossbow-03.webp": {
+      "artworkId": "aed2d729-2e52-8efa-a1f3-d117836ff9ec",
+      "sourceBlob": "4a2600887b9b12cf8422a1b0f0e9c5c563287386",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 2560,
+      "sourceHeight": 1440,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 428760,
+      "sha256": "bc74eebb7220b6b9b35a67a5867e9dd6edec6a06e1b19dd64f882824f2a6bfdc",
+      "recipe": {
+        "quality": 91,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 457880,
+          "91": 428760
+        }
+      },
+      "repairOf": "9eaeb7c6f87f23223952c2469d6c4c7965292283",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 1.3114,
+        "worstTile": 6.2345
+      }
+    },
+    "1440p/digital-shamans-long-sword-03.webp": {
+      "artworkId": "583c389b-40df-8732-9e66-ae6bd6d1c7f0",
+      "sourceBlob": "6cd8e2ba7727ea280ef1ef16b4cae4ff5e95fbf0",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 2560,
+      "sourceHeight": 1440,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 426216,
+      "sha256": "ac5738745b860de0237c6c04aa31f8f6922e51aafe1a23a1727ac8eb1b17cee1",
+      "recipe": {
+        "quality": 83,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 694934,
+          "91": 643280,
+          "90": 613788,
+          "89": 577640,
+          "88": 547324,
+          "87": 517662,
+          "86": 495112,
+          "85": 467334,
+          "84": 451920,
+          "83": 426216
+        }
+      },
+      "repairOf": "bf713a085e6c9c0c3ba19dade4b1ef061706a2fb",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 1.9962,
+        "worstTile": 8.584
+      }
+    },
+    "1440p/digital-shamans-long-sword-04.webp": {
+      "artworkId": "8dddc739-8951-829e-9ebe-74d5124d249d",
+      "sourceBlob": "3826258092a983601c905f475b3ad217e847a03f",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 2560,
+      "sourceHeight": 1440,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 448534,
+      "sha256": "7e70b628ef0d8478ed019c4c4a2813dd4b5c0c05846af9b9410d154d1a4efe43",
+      "recipe": {
+        "quality": 66,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 1102710,
+          "91": 1059904,
+          "90": 994042,
+          "89": 935724,
+          "88": 895158,
+          "87": 843820,
+          "86": 812448,
+          "85": 766444,
+          "84": 739266,
+          "83": 706064,
+          "82": 681808,
+          "81": 645476,
+          "80": 624496,
+          "79": 595832,
+          "78": 575902,
+          "77": 548282,
+          "76": 526518,
+          "75": 506032,
+          "74": 500350,
+          "73": 489450,
+          "72": 489450,
+          "71": 475086,
+          "70": 471696,
+          "69": 465490,
+          "68": 459202,
+          "67": 456116,
+          "66": 448534
+        }
+      },
+      "repairOf": "675e0a5d15ab49039ebe16fab00ed07dfd88dfdf",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 3.8526,
+        "worstTile": 8.73
+      }
+    },
+    "1440p/digital-shamans-melee-spear-03.webp": {
+      "artworkId": "1b037a54-3821-88ed-974a-d7d537f16d4e",
+      "sourceBlob": "215acfb0c5ad704f7eff2399fa67028908de6a84",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 2560,
+      "sourceHeight": 1440,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 445978,
+      "sha256": "a37295ded9c8901fdad8cadcfe1fda8f7d3849c4356f5af4be0f2314742ac409",
+      "recipe": {
+        "quality": 66,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 1058968,
+          "91": 1015072,
+          "90": 962716,
+          "89": 911294,
+          "88": 861138,
+          "87": 826472,
+          "86": 796742,
+          "85": 756360,
+          "84": 731430,
+          "83": 690628,
+          "82": 670798,
+          "81": 637674,
+          "80": 605928,
+          "79": 585014,
+          "78": 563444,
+          "77": 542484,
+          "76": 521760,
+          "75": 499778,
+          "74": 495844,
+          "73": 488904,
+          "72": 484986,
+          "71": 476570,
+          "70": 469350,
+          "69": 464860,
+          "68": 458114,
+          "67": 454366,
+          "66": 445978
+        }
+      },
+      "repairOf": "7bdb4a2ccd00ee13f93cf1bef12ef05233aaae6a",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 3.7944,
+        "worstTile": 8.5233
+      }
+    },
+    "1440p/digital-shamans-pirate-scimitar-02ab.webp": {
+      "artworkId": "04eacdf5-dd7b-8104-a227-2e511a724e57",
+      "sourceBlob": "69942cb6417c91d0dad38689b2b3582ed034ca79",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 2560,
+      "sourceHeight": 1440,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 430450,
+      "sha256": "4d17bd8715ca3d7d4faa487b080bf9ae8c377f3772c0f6a5d78d10c64c860128",
+      "recipe": {
+        "quality": 87,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 604496,
+          "91": 552952,
+          "90": 520572,
+          "89": 486408,
+          "88": 462220,
+          "87": 430450
+        }
+      },
+      "repairOf": "013f8d78e9cb817dcbcd8df4b33b7c8bd63533f2",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 1.6682,
+        "worstTile": 5.2022
+      }
+    },
+    "1440p/digital-shamans-shield-02.webp": {
+      "artworkId": "ae450bce-3df4-85cd-ab9a-298d460b2bb0",
+      "sourceBlob": "1bae78666e94c7926a1edd613644bd29713d4229",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 2560,
+      "sourceHeight": 1440,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 431106,
+      "sha256": "3e2ae212f667dc9dd0ce0a577b65b63024947723990551743a3767bdca89a83f",
+      "recipe": {
+        "quality": 87,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 614814,
+          "91": 562664,
+          "90": 529290,
+          "89": 496212,
+          "88": 471428,
+          "87": 431106
+        }
+      },
+      "repairOf": "c42590700ed5a31cf9b8f6e39300283c50504031",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 1.8259,
+        "worstTile": 6.6231
+      }
+    },
+    "1440p/digital-shamans-shield-03.webp": {
+      "artworkId": "5d42c06d-fd80-8ca1-94be-c853fc48749e",
+      "sourceBlob": "350bcc8cd658776a1eed07a77aa1c5e5ccf6c4a6",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 2560,
+      "sourceHeight": 1440,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 431962,
+      "sha256": "47a4b447037a4e8e00ab4eb2859261a5d2a18e971a2d889743aa5bf304defd18",
+      "recipe": {
+        "quality": 75,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 989440,
+          "91": 927812,
+          "90": 878420,
+          "89": 826246,
+          "88": 799632,
+          "87": 749592,
+          "86": 712040,
+          "85": 675214,
+          "84": 649212,
+          "83": 619724,
+          "82": 592484,
+          "81": 569678,
+          "80": 543684,
+          "79": 522474,
+          "78": 491430,
+          "77": 472036,
+          "76": 450420,
+          "75": 431962
+        }
+      },
+      "repairOf": "2269f4d02f14c2be1f9130086d0d34f0d23b308c",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 3.4575,
+        "worstTile": 10.0982
+      }
+    },
+    "1440p/digital-shamans-shield-04-impr03.webp": {
+      "artworkId": "bc854c7d-66a7-8605-9a07-5b207f70a420",
+      "sourceBlob": "9ef09abeb8545c41617a79fef0ac3c66ddf71a7a",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 2560,
+      "sourceHeight": 1440,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 446440,
+      "sha256": "db62a631ee18946ce72e77a0a3f977c44c0171138b955edbbd4b71653bc7424d",
+      "recipe": {
+        "quality": 47,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 1306144,
+          "91": 1279742,
+          "90": 1222716,
+          "89": 1158632,
+          "88": 1104900,
+          "87": 1047532,
+          "86": 1015714,
+          "85": 954548,
+          "84": 920838,
+          "83": 882968,
+          "82": 855588,
+          "81": 807812,
+          "80": 787712,
+          "79": 754186,
+          "78": 725540,
+          "77": 696636,
+          "76": 665394,
+          "75": 643752,
+          "74": 631560,
+          "73": 624260,
+          "72": 621398,
+          "71": 610180,
+          "70": 598246,
+          "69": 594548,
+          "68": 586284,
+          "67": 579590,
+          "66": 569620,
+          "65": 567608,
+          "64": 559222,
+          "63": 553516,
+          "62": 542322,
+          "61": 540466,
+          "60": 528554,
+          "59": 519534,
+          "58": 515138,
+          "57": 508042,
+          "56": 500350,
+          "55": 496770,
+          "54": 486754,
+          "53": 480856,
+          "52": 477054,
+          "51": 474728,
+          "50": 463234,
+          "49": 461036,
+          "48": 454370,
+          "47": 446440
+        }
+      },
+      "repairOf": "8facbf33672923edc3aea7a60a6fe7757b61600e",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 5.9841,
+        "worstTile": 14.7017
+      }
+    },
+    "1440p/digital-shamans-souls-gathering-amulet-05.webp": {
+      "artworkId": "99745d30-ea24-82c4-87c5-89c9ad361295",
+      "sourceBlob": "75012cc48f524386ef084b7f8503cf12064612ca",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 2560,
+      "sourceHeight": 1440,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 427588,
+      "sha256": "9299e8ffd6177c68d87c6c4b9414c83afce02c0b7b0efdaf8ee22a9f27c7048f",
+      "recipe": {
+        "quality": 81,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 746282,
+          "91": 697902,
+          "90": 673200,
+          "89": 630402,
+          "88": 597030,
+          "87": 563734,
+          "86": 542310,
+          "85": 518542,
+          "84": 497592,
+          "83": 472494,
+          "82": 452014,
+          "81": 427588
+        }
+      },
+      "repairOf": "f2f64a535ad9207c208ea2ddfbbaef22d95cecea",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 2.4139,
+        "worstTile": 8.584
+      }
+    },
+    "1440p/digital-shamans-stx-14.webp": {
+      "artworkId": "7930cea6-4610-87fc-bc30-8053423a0818",
+      "sourceBlob": "6b385554593979674069b89d094dc9d46a83971d",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 2560,
+      "sourceHeight": 1440,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 425816,
+      "sha256": "3653e17a988e5f408ab043389f5026344b8411ed9bc4d33028a73ace0b92f6a2",
+      "recipe": {
+        "quality": 90,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 479716,
+          "91": 450234,
+          "90": 425816
+        }
+      },
+      "repairOf": "8cb131cb9e8c51ce0cc9055482ffe152f4ad53ba",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 1.4272,
+        "worstTile": 6.1716
+      }
+    },
+    "1440p/digital-shamans-stx-17b.webp": {
+      "artworkId": "e31c7469-9484-8a2b-9e50-61db9089e36b",
+      "sourceBlob": "32768c6ad8935dc4ac501bb36b71236f85933bcd",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 2560,
+      "sourceHeight": 1440,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 449154,
+      "sha256": "2badca0b33425fdd4d7092edb5c8740d7b00631cd9bf2e2d95d28b733e77e0b4",
+      "recipe": {
+        "quality": 89,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 551052,
+          "91": 507788,
+          "90": 478198,
+          "89": 449154
+        }
+      },
+      "repairOf": "3e624a9942c3e26c3d13f32e52b8ffba9ab8f209",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 1.4869,
+        "worstTile": 7.3574
+      }
+    }
+  }
+}

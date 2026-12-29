@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Verify the approved public portfolio delivery policy, not just file extensions."""
 import argparse
+from concurrent.futures import ThreadPoolExecutor
+import time
+from urllib.error import URLError
 import hashlib
 import json
 import re
@@ -332,7 +335,102 @@ def unchanged_fallbacks(root, gallery, included, routes, shared):
     return result
 
 
-def validate_gallery(root, gallery, touched, spec, decode, colour_jobs=None, shared=None, legacy=()):
+def existing_pair_inventory(root, base, slug, owners, spec):
+    """What was actually delivered before this change, including unconverted galleries.
+
+    A WebP-only pair can stay a pair only while its listed UUID, JPG source, release
+    and delivery owner are identical. Never infer a pair from a missing file today.
+    """
+    if not base:
+        return set()
+    manifest = f"galleries/{slug}/gallery.json"
+    previous = members(at_revision(root, base, manifest, []))
+    if not previous:
+        return set()
+    current = members(read_json(root / manifest, []))
+    def both(path):
+        return at_revision(root, base, path, {}), read_json(root / path, {})
+    delivery = both("_data/gallery_delivery.json")
+    original = both("_data/public-gallery-originals.json")
+    releases = both("_data/public-webp-releases.json")
+    routes = both(delivery_host.INDEX)
+    proofs = both(f"{RECEIPTS}/{slug}.json")
+    old_tree = {}
+    for line in git(root, "ls-tree", "-rlz", base, "--", f"galleries/{slug}/1440p").split(b"\0"):
+        if line:
+            meta, path = line.split(b"\t", 1)
+            mode, kind, digest, size = meta.split()
+            if mode.startswith(b"100") and kind == b"blob":
+                old_tree[path.decode()] = (digest.decode(), int(size))
+    pairs = set()
+    repairs = []
+    for name, uid in current.items():
+        if (previous.get(name) != uid or not UUID.fullmatch(uid or "") or
+                PurePosixPath(name).suffix.lower() not in (".jpg", ".jpeg") or (slug, name) in owners):
+            continue
+        def pin(i):
+            config = delivery[i]
+            group = config.get("gallery_original_sources", {}).get(slug, {}).get(name, slug)
+            return (group, original[i].get("galleries", {}).get(group, {}).get(name),
+                    releases[i].get("releases", {}).get(group, {}).get(name),
+                    config.get("public_originals_origin"), config.get("public_mode"))
+        group, jpg, revision, _, _ = pin(0)
+        if not jpg or pin(0) != pin(1) or not re.fullmatch("[a-f0-9]{40}", revision or ""):
+            continue
+        stem = PurePosixPath(name).stem
+        keys = {f"1440p/{stem}.avif", f"4k/{stem}.avif", f"4k/{uid}.avif"}
+        if any(keys.intersection(d.get("galleries", {}).get(slug, {})) for d in routes):
+            continue
+        if any(keys.intersection(d.get("files", {})) for d in proofs):
+            continue
+        key = f"1440p/{stem}.webp"
+        path = f"galleries/{slug}/{key}"
+        if path not in old_tree or not (root/path).is_file():
+            continue
+        old_blob, size = old_tree[path]
+        old, new = (d.get("files", {}).get(key) for d in proofs)
+        data = (root/path).read_bytes()
+        same = hashlib.sha1(f"blob {len(data)}\0".encode()+data).hexdigest() == old_blob
+        if same and old == new:
+            pairs.add(name)
+            continue
+        # The only standalone edit to a pair is a downsize of its oversized
+        # fallback from the exact JPG already served to visitors.
+        if (old or same or group != slug or size <= spec["preview"]["maxBytesPerFile"] or
+                not new or new.get("repairOf") != old_blob or new.get("jpgRevision") != revision):
+            continue
+        require(new.get("artworkId") == uid and new.get("recipe", {}).get("sourceGrade") == "Existing public JPG",
+                f"{path}: wrong artwork or JPG repair recipe")
+        require(re.fullmatch(r"[a-z0-9-]+", slug) and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]*", name),
+                "Unsafe gallery or original")
+        repairs.append((name, revision, new.get("sourceBlob")))
+
+    def verify_original(args):
+        name, revision, blob = args
+        url = f"{delivery_host.ORIGIN}/public-replacements/{slug}/{revision}/{name}"
+        for attempt in range(3):
+            try:
+                with delivery_host.build_opener(delivery_host.NoRedirect).open(url, timeout=45) as response:
+                    require(response.status == 200 and response.headers.get_content_type() == "image/jpeg",
+                            f"{name}: expected the existing public JPG")
+                    source = response.read(100_000_001)
+                break
+            except (TimeoutError, URLError):
+                if attempt == 2:
+                    raise
+                time.sleep(2**attempt)
+        require(len(source) <= 100_000_000 and
+                hashlib.sha1(f"blob {len(source)}\\0".encode()+source).hexdigest() == blob,
+                f"{name}: preview repair is not from its live JPG")
+        return name
+
+    if repairs:
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            pairs.update(pool.map(verify_original, repairs))
+    return pairs
+
+
+def validate_gallery(root, gallery, touched, spec, decode, colour_jobs=None, shared=None, legacy=(), pairs=()):
     folder = root / "galleries" / gallery
     included = members(read_json(folder / "gallery.json", []))
     require(included, f"{gallery}: no listed gallery artworks")
@@ -351,8 +449,10 @@ def validate_gallery(root, gallery, touched, spec, decode, colour_jobs=None, sha
                 key = f"1440p/{stem}.{ext}"
                 referenced[key] = shared[name] / key
             continue
-        for ext in ("avif", "webp"):
-            expected[f"1440p/{stem}.{ext}"] = (name, artwork_id)
+        expected[f"1440p/{stem}.webp"] = (name, artwork_id)
+        if name in pairs:
+            continue
+        expected[f"1440p/{stem}.avif"] = (name, artwork_id)
         if artwork_id:
             storage = delivery_host.storage_key("4k", name)
             require(storage not in expected, f"Duplicate native filename: {storage}")
@@ -434,7 +534,9 @@ def validate_gallery(root, gallery, touched, spec, decode, colour_jobs=None, sha
             replacement = releases.get(source_gallery, {}).get(name)
             if replacement and receipt["recipe"].get("sourceGrade") == "approved SDR JPG":
                 require(receipt["sourceRevision"] == replacement, f"{key}: wrong approved replacement revision")
-            if key.startswith("1440p/"):
+            if name in pairs:
+                require(key.endswith(".webp") and receipt.get("repairOf"), "Incomplete conversion")
+            elif key.startswith("1440p/"):
                 peer = str(PurePosixPath(key).with_suffix(".webp" if key.endswith(".avif") else ".avif"))
                 require(inspect(peer) == dims, f"{key}: fallback dimensions differ")
             else:
@@ -492,7 +594,9 @@ def main(argv=None):
         for gallery, touched in sorted(galleries.items()):
             shared = {name: prepared[owner] / "galleries" / owner for (consumer, name), owner in owners.items()
                       if consumer == gallery and consumer != owner}
-            failures.extend(validate_gallery(prepared[gallery], gallery, touched, spec, decoder, colour_jobs, shared, legacy.get(gallery, ())))
+            pairs = existing_pair_inventory(root, args.base, gallery, owners, spec)
+            failures.extend(validate_gallery(prepared[gallery], gallery, touched, spec, decoder,
+                                             colour_jobs, shared, legacy.get(gallery, ()), pairs))
     for job in colour_jobs:
         _, gallery, tier, name = job["file"].split("/")
         key = job.pop("deliveryKey")

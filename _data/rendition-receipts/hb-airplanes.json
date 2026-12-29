@@ -1,0 +1,2333 @@
+{
+  "specification": "ds-portfolio-adaptive-avif-2026-12-26-v5",
+  "files": {
+    "1440p/SandboxLab_Airplanes_4k_A_01.webp": {
+      "artworkId": "f03e1ce0-619f-854f-8ff8-77da778ac635",
+      "sourceBlob": "db9cf4204fda3fbea0a75227c8ef2b0a130a083a",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 420170,
+      "sha256": "b81ad2737a605bc53ae39856ed280f8da07507f5fb1c23ad46f8709e9f4e31c1",
+      "recipe": {
+        "quality": 90,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 511370,
+          "91": 476450,
+          "90": 420170
+        }
+      },
+      "repairOf": "fa37f7c8f090ae3170ccca4880a93c39faa7d580",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 1.6146,
+        "worstTile": 5.7149
+      }
+    },
+    "1440p/SandboxLab_Airplanes_4k_A_01_Checker.webp": {
+      "artworkId": "6a0027e4-730d-82cb-b8b1-daaf126378cd",
+      "sourceBlob": "dd6c1d83770cad00aeac89212224acb58300cd55",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 432590,
+      "sha256": "f1384f90300f59947caf8fa78c648ba78b27d0d6c6bec0b750d9ff22df47778d",
+      "recipe": {
+        "quality": 84,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 625806,
+          "91": 594338,
+          "90": 566290,
+          "89": 534954,
+          "88": 519090,
+          "87": 490654,
+          "86": 475098,
+          "85": 457420,
+          "84": 432590
+        }
+      },
+      "repairOf": "20b60b64b7b63d66a918f60acd10f46a7779dc3e",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 1.5487,
+        "worstTile": 5.1625
+      }
+    },
+    "1440p/SandboxLab_Airplanes_4k_A_01_Wireframe.webp": {
+      "artworkId": "336cf57d-4409-819d-9341-f79eca6ac181",
+      "sourceBlob": "f5f3d63c34e77d2190970a0c06b4de928abc822c",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 436732,
+      "sha256": "fa7392f7a24761b6116c0f5f63192e48e71151581c31c61f2bad36fb0adfe056",
+      "recipe": {
+        "quality": 75,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 1070684,
+          "91": 979220,
+          "90": 959910,
+          "89": 896414,
+          "88": 841172,
+          "87": 785530,
+          "86": 736190,
+          "85": 701968,
+          "84": 665862,
+          "83": 627498,
+          "82": 602264,
+          "81": 569740,
+          "80": 549750,
+          "79": 520990,
+          "78": 495358,
+          "77": 472670,
+          "76": 455696,
+          "75": 436732
+        }
+      },
+      "repairOf": "d9ca622039491f747c444ac59333c6561f877bdb",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 3.4444,
+        "worstTile": 9.9877
+      }
+    },
+    "1440p/SandboxLab_Airplanes_4k_A_04_Checker.webp": {
+      "artworkId": "52f3a947-ac67-899f-9f98-810ec670c6b4",
+      "sourceBlob": "7d4023e7dae4919aff85fb9ef87bd7cdf38dbb64",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 449122,
+      "sha256": "d1a2d2cc7d6fc9256781ad170a86450832ca85e0101c7db218468c83807e39c7",
+      "recipe": {
+        "quality": 85,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 622568,
+          "91": 583740,
+          "90": 556248,
+          "89": 525490,
+          "88": 509896,
+          "87": 481890,
+          "86": 466530,
+          "85": 449122
+        }
+      },
+      "repairOf": "f07dbf6fb469821cd6b3bca66eba309b24b69fbc",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 1.4375,
+        "worstTile": 5.7063
+      }
+    },
+    "1440p/SandboxLab_Airplanes_4k_A_04_Wireframe.webp": {
+      "artworkId": "5bd0ec73-1dbd-81bb-943c-d8c7be8cdf6f",
+      "sourceBlob": "c32b8d062d43a2c0e67beb57549b130afbb1f19a",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 443400,
+      "sha256": "fbd2abaf5471ba931bae5da3e68f6d149d24ee527479dc73568d2f7b3520b229",
+      "recipe": {
+        "quality": 76,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 1027244,
+          "91": 937922,
+          "90": 903016,
+          "89": 837650,
+          "88": 785232,
+          "87": 734108,
+          "86": 696362,
+          "85": 674192,
+          "84": 639578,
+          "83": 602210,
+          "82": 574440,
+          "81": 548324,
+          "80": 530014,
+          "79": 497148,
+          "78": 480030,
+          "77": 458602,
+          "76": 443400
+        }
+      },
+      "repairOf": "e46823af6b002269a53326a4540b035930112895",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 3.2512,
+        "worstTile": 10.0332
+      }
+    },
+    "1440p/SandboxLab_Airplanes_4k_A_06_Checker.webp": {
+      "artworkId": "52e16f52-7291-8568-95f2-4651e5a73c40",
+      "sourceBlob": "e758e38275cada854d79766bc4b63ec3d6ed7336",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 425140,
+      "sha256": "ce36cf9a03eceb85bfca1ec0409d47506fc5496f973938019467c39bf4563b01",
+      "recipe": {
+        "quality": 89,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 502588,
+          "91": 474660,
+          "90": 450384,
+          "89": 425140
+        }
+      },
+      "repairOf": "3bea7ece4d476f4a18d6bc2ee6566f2729054067",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 1.109,
+        "worstTile": 3.8813
+      }
+    },
+    "1440p/SandboxLab_Airplanes_4k_A_06_Wireframe.webp": {
+      "artworkId": "b21b8c38-19d5-8bce-aea9-f84f25a30674",
+      "sourceBlob": "c73c789ca0d2bd1929f8a7f41b4bb80e0f3c1cb7",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 444148,
+      "sha256": "8e904f2f79f76e8a706bc8e879f16bd8d204b00133f4b00f7194a4ed64ea75da",
+      "recipe": {
+        "quality": 84,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 767008,
+          "91": 721138,
+          "90": 681256,
+          "89": 618134,
+          "88": 584426,
+          "87": 542370,
+          "86": 498408,
+          "85": 469320,
+          "84": 444148
+        }
+      },
+      "repairOf": "34b9bd53fe0dbf025db1e27d196e96cc211e7d13",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 2.1691,
+        "worstTile": 5.5122
+      }
+    },
+    "1440p/SandboxLab_Airplanes_4k_A_07_Checker.webp": {
+      "artworkId": "ed175055-1ebe-855c-9c6f-76fa3a0866f4",
+      "sourceBlob": "023d681f88523ab33fd47a6ee68eb6c45e3d97c1",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 426712,
+      "sha256": "d200bb5674f2545470f7ac162ff86292031ca9b9ac92261a99fdf74f6bc3ad2f",
+      "recipe": {
+        "quality": 88,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 539808,
+          "91": 497294,
+          "90": 478636,
+          "89": 450716,
+          "88": 426712
+        }
+      },
+      "repairOf": "70497cc171bee70e65f76cf4cfc4dd00e593b102",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 1.2252,
+        "worstTile": 3.7099
+      }
+    },
+    "1440p/SandboxLab_Airplanes_4k_A_07_Wireframe.webp": {
+      "artworkId": "3a6fc249-2bde-833e-bafd-9bdc851f37ab",
+      "sourceBlob": "ef923094700546c60136b734ff6df16478de0214",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 429748,
+      "sha256": "789ccf5e60c9afee6509f84eff8f0e81f1496ea132c6a3c09fbdb6fadcd18933",
+      "recipe": {
+        "quality": 82,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 806972,
+          "91": 762540,
+          "90": 716662,
+          "89": 650896,
+          "88": 614422,
+          "87": 565246,
+          "86": 524874,
+          "85": 509326,
+          "84": 476792,
+          "83": 451488,
+          "82": 429748
+        }
+      },
+      "repairOf": "e7fb192ef59b3a4c9feb7e89f3e1775b558c9f44",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 2.4278,
+        "worstTile": 6.2333
+      }
+    },
+    "1440p/SandboxLab_Airplanes_4k_A_08_Checker.webp": {
+      "artworkId": "f47895b4-8d53-847b-956e-931fcce59c47",
+      "sourceBlob": "bd15b530df7217e4a8158593f50773ce1a52526d",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 433712,
+      "sha256": "2dc359f37bced649ca1c1d13c6aea4b0187983135fb1ce37ff7e80a14fe9aa6b",
+      "recipe": {
+        "quality": 89,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 520886,
+          "91": 479342,
+          "90": 461394,
+          "89": 433712
+        }
+      },
+      "repairOf": "8f6ccdc6a879cda611e230f32f802210f7e24180",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 1.1448,
+        "worstTile": 3.8709
+      }
+    },
+    "1440p/SandboxLab_Airplanes_4k_A_08_Wireframe.webp": {
+      "artworkId": "59b57161-c668-8bcf-a3f8-e95024f2e0d6",
+      "sourceBlob": "5221b7b21dbc1a1e61f67fefb0175de105224c5c",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 436340,
+      "sha256": "f613caf2f6ae9fb797af94eebcc15b0bc4ac1f5165d917bcf9ab4c98274dcbf0",
+      "recipe": {
+        "quality": 84,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 773506,
+          "91": 679304,
+          "90": 637860,
+          "89": 582324,
+          "88": 552730,
+          "87": 502240,
+          "86": 488690,
+          "85": 463650,
+          "84": 436340
+        }
+      },
+      "repairOf": "ddaadfdd6ab5d509cd6d05eac0b2db9771096aa4",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 2.0849,
+        "worstTile": 5.9645
+      }
+    },
+    "1440p/SandboxLab_Airplanes_4k_A_14_Checker.webp": {
+      "artworkId": "97ea598c-0bac-8722-818f-c7bff2174b95",
+      "sourceBlob": "896262b4544fa3c27daf0c42ec4b344c9adfca90",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 430702,
+      "sha256": "db35f6e130b24d7a30a9130a6a85302ecea31b4062f693f3e6942b090b943e3b",
+      "recipe": {
+        "quality": 89,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 514008,
+          "91": 473104,
+          "90": 455548,
+          "89": 430702
+        }
+      },
+      "repairOf": "aff1ba712265b1dcd9ae1eb9b2b6ede859950a91",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 1.1162,
+        "worstTile": 3.8255
+      }
+    },
+    "1440p/SandboxLab_Airplanes_4k_A_18.webp": {
+      "artworkId": "a91366d4-3063-8691-99dc-8d9958086bee",
+      "sourceBlob": "e5a82269066597db3bf6eaf51fdfe92dab5cba36",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 423696,
+      "sha256": "bea37dce9976d7e15cc683c0e02f4f87665fe13bb970fb38c84d651775bfb43d",
+      "recipe": {
+        "quality": 90,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 514396,
+          "91": 465776,
+          "90": 423696
+        }
+      },
+      "repairOf": "1ce8e0f8bea5331705a4f74cd7bfca39ddad83ed",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 1.6701,
+        "worstTile": 5.0783
+      }
+    },
+    "1440p/SandboxLab_Airplanes_4k_A_18_Checker.webp": {
+      "artworkId": "31884a03-e993-822b-81ee-4b14c555d101",
+      "sourceBlob": "646bf952b931ad17fdbf14ac5ecf2d0f4f2e5e18",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 449750,
+      "sha256": "9dd2b138b33a45960f10b777b8e6ca7cfe89f3dca57771e86b5595281ddacd83",
+      "recipe": {
+        "quality": 89,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 542528,
+          "91": 495756,
+          "90": 477546,
+          "89": 449750
+        }
+      },
+      "repairOf": "5ceefe6df2346e9ec765b77588c5d1df0ad96963",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 1.1605,
+        "worstTile": 3.8279
+      }
+    },
+    "1440p/SandboxLab_Airplanes_4k_A_18_Wireframe.webp": {
+      "artworkId": "68202c00-409b-82f1-bfe3-27fdc0568d0d",
+      "sourceBlob": "7cf4abb8f5a2edf857fae4c613d585340982e3b8",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 429236,
+      "sha256": "2f64ae1db1840576725e50aa97fb79c22c13162b771a21f41370b117ac00a25e",
+      "recipe": {
+        "quality": 78,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 932836,
+          "91": 855366,
+          "90": 804024,
+          "89": 754032,
+          "88": 711974,
+          "87": 669846,
+          "86": 635790,
+          "85": 596684,
+          "84": 581496,
+          "83": 545480,
+          "82": 515150,
+          "81": 496202,
+          "80": 473754,
+          "79": 453990,
+          "78": 429236
+        }
+      },
+      "repairOf": "98282edacd0ddb51d3a3b96973f8a04087b59fa4",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 2.9235,
+        "worstTile": 6.0582
+      }
+    },
+    "1440p/SandboxLab_Airplanes_4k_A_19.webp": {
+      "artworkId": "961084d6-2ea9-82f7-9880-7aad6a305520",
+      "sourceBlob": "b8c755207e1009fc2321ecc524473294c461b8f0",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 420442,
+      "sha256": "37bf2e3d4097ba3a6bda40239829214f91172d1d567d82be2b55a858e953c54c",
+      "recipe": {
+        "quality": 90,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 516002,
+          "91": 459812,
+          "90": 420442
+        }
+      },
+      "repairOf": "9f496f8820101c6aec1adcc2c613cb9ea380f81b",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 1.651,
+        "worstTile": 5.0815
+      }
+    },
+    "1440p/SandboxLab_Airplanes_4k_A_19_Wireframe.webp": {
+      "artworkId": "d0fcdd84-6a3c-8f40-8af2-22f61c072695",
+      "sourceBlob": "2a67f6cd46cac747487a94ce5c2a782246e600ac",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 447740,
+      "sha256": "7f4caa9d5327a352b3afb1711c3245b28e745f6b702c9c9259f5691961532de2",
+      "recipe": {
+        "quality": 77,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 1002324,
+          "91": 919152,
+          "90": 880844,
+          "89": 812266,
+          "88": 764296,
+          "87": 713004,
+          "86": 676158,
+          "85": 645548,
+          "84": 620332,
+          "83": 586668,
+          "82": 560668,
+          "81": 533660,
+          "80": 506718,
+          "79": 484752,
+          "78": 469196,
+          "77": 447740
+        }
+      },
+      "repairOf": "a2162583e4c6b2d19cf74426c09f1fbfc225cd9e",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 3.2063,
+        "worstTile": 7.9404
+      }
+    },
+    "1440p/SandboxLab_Airplanes_4k_A_20_Wireframe.webp": {
+      "artworkId": "e7947379-e53d-8d17-a2de-47741f780ddf",
+      "sourceBlob": "d884ad3dbb302de64b512e4727e3d721f4972c32",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 448686,
+      "sha256": "2bd6847cb4ca3bdce36571f20479ec0c146aec7d3fe14f7c21a2913d789051cf",
+      "recipe": {
+        "quality": 80,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 881506,
+          "91": 808108,
+          "90": 758732,
+          "89": 711078,
+          "88": 671854,
+          "87": 629056,
+          "86": 596756,
+          "85": 561990,
+          "84": 535726,
+          "83": 507354,
+          "82": 487122,
+          "81": 468216,
+          "80": 448686
+        }
+      },
+      "repairOf": "beab2a98d282ec86f236281d80ec63c1e7a1e1bd",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 2.6475,
+        "worstTile": 5.6734
+      }
+    },
+    "1440p/SandboxLab_Airplanes_4k_A_21.webp": {
+      "artworkId": "a5a27b2a-1551-833b-9980-a76753315542",
+      "sourceBlob": "99c8bf7ffa26ce91016c30be565bc0745a561770",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 422780,
+      "sha256": "31565975b554850f67d32d06ff1aed9d7caf5c47be031dd5c79e8fa2c8a8cdf4",
+      "recipe": {
+        "quality": 88,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 565412,
+          "91": 520282,
+          "90": 495568,
+          "89": 456336,
+          "88": 422780
+        }
+      },
+      "repairOf": "dec18b1daf35e6bed9d100904a1ebc63d8d3d98d",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 1.8156,
+        "worstTile": 5.4062
+      }
+    },
+    "1440p/SandboxLab_Airplanes_4k_A_21_Checker.webp": {
+      "artworkId": "f6b633d5-e016-8b6e-a2b2-52a516ccf91e",
+      "sourceBlob": "221416a71f21c4bff1b315219afd89dccb21277e",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 441212,
+      "sha256": "d9c2bbd70745a8322189b11c026367e552e9f4d5e267fe8ea3b807a8f147da93",
+      "recipe": {
+        "quality": 91,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 479992,
+          "91": 441212
+        }
+      },
+      "repairOf": "e476bef4152db833c78def62a6a25ff8242664e3",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 1.013,
+        "worstTile": 3.6903
+      }
+    },
+    "1440p/SandboxLab_Airplanes_4k_A_21_Wireframe.webp": {
+      "artworkId": "b3f85ec2-49c5-8e1c-a651-9b6e2c162734",
+      "sourceBlob": "7c2971a4661baf451305ce5639fa1c531d946310",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 433734,
+      "sha256": "00e598aa15ecf4d3243240ebe7a9713b2fa35a70d8a93e5f6b399c9b1e2ad950",
+      "recipe": {
+        "quality": 79,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 903758,
+          "91": 827860,
+          "90": 777910,
+          "89": 713812,
+          "88": 688728,
+          "87": 647112,
+          "86": 612904,
+          "85": 575440,
+          "84": 549554,
+          "83": 517856,
+          "82": 488546,
+          "81": 470120,
+          "80": 454036,
+          "79": 433734
+        }
+      },
+      "repairOf": "30b4cc945ef8720f7c9cf5caba2632a258f7fa67",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 2.7983,
+        "worstTile": 6.6593
+      }
+    },
+    "1440p/SandboxLab_Airplanes_4k_A_22.webp": {
+      "artworkId": "99c96436-e9ac-85f7-9bce-99711d90513d",
+      "sourceBlob": "544948509921ea847e04109746b76642abb345f8",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 446224,
+      "sha256": "76830e33374ff7c9c7c5c396ecfef25d330ae4bb16521089ab2edfbbc485306f",
+      "recipe": {
+        "quality": 88,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 609094,
+          "91": 555568,
+          "90": 505628,
+          "89": 485700,
+          "88": 446224
+        }
+      },
+      "repairOf": "ec7c07be793fb16b911368363de0c5ae2f4115d8",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 1.9181,
+        "worstTile": 5.437
+      }
+    },
+    "1440p/SandboxLab_Airplanes_4k_A_22_Checker.webp": {
+      "artworkId": "0f0fe625-d54d-87aa-9e45-f0bef3e0703e",
+      "sourceBlob": "75ccd8dc26c05b16f32c66f24c41410ea97a6f8d",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 438172,
+      "sha256": "33c8786eb5feaf75eaee4900c8ef3cf741802216dd75d75729732c4cf867ee1e",
+      "recipe": {
+        "quality": 91,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 478138,
+          "91": 438172
+        }
+      },
+      "repairOf": "03b8b29537d6a7bc2a021f42f345ec4e43804dd9",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 1.0304,
+        "worstTile": 3.7714
+      }
+    },
+    "1440p/SandboxLab_Airplanes_4k_A_22_Wireframe.webp": {
+      "artworkId": "896d273e-61e8-85f1-b141-1ec8acd1e1cc",
+      "sourceBlob": "40dcff01ebea21bfe4cc88806156615945b9a686",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 439488,
+      "sha256": "b4a7aa365ab7208b67e5386194915d3ff046c3e8ed17be240809a75fce796f02",
+      "recipe": {
+        "quality": 78,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 967390,
+          "91": 885248,
+          "90": 849840,
+          "89": 786236,
+          "88": 734970,
+          "87": 689094,
+          "86": 652932,
+          "85": 620848,
+          "84": 595816,
+          "83": 562500,
+          "82": 524788,
+          "81": 504646,
+          "80": 481028,
+          "79": 459800,
+          "78": 439488
+        }
+      },
+      "repairOf": "799d2adc9258b2dda2cae5816a127544541c06de",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 3.0452,
+        "worstTile": 5.9414
+      }
+    },
+    "1440p/SandboxLab_Airplanes_4k_B_01_Checker.webp": {
+      "artworkId": "ffbbcf26-1a79-8b82-a582-90b80c78d43f",
+      "sourceBlob": "00e9b405d799346114c839f377641db8944871bf",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 449488,
+      "sha256": "d04dbe8b62cb884bfcf1be3b5c40eb3f175b67df4602d7e10bb62dee1269bdfc",
+      "recipe": {
+        "quality": 85,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 616078,
+          "91": 586208,
+          "90": 558780,
+          "89": 529460,
+          "88": 508306,
+          "87": 485246,
+          "86": 469980,
+          "85": 449488
+        }
+      },
+      "repairOf": "1cc5e22cd21750e9092f2d05bdacd056309081e3",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 1.4383,
+        "worstTile": 4.1917
+      }
+    },
+    "1440p/SandboxLab_Airplanes_4k_B_01_Wireframe.webp": {
+      "artworkId": "be6b6b36-9545-8899-a4e5-c6c940072a93",
+      "sourceBlob": "33a68d268619d091e4d639646a9f25601c7c7989",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 447010,
+      "sha256": "f9105076b930184ff97f2921d8c0a0b0c8e94bbe6781b950f218f97d0bc124ed",
+      "recipe": {
+        "quality": 75,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 1052842,
+          "91": 994376,
+          "90": 916914,
+          "89": 861226,
+          "88": 806656,
+          "87": 766094,
+          "86": 733050,
+          "85": 694102,
+          "84": 660466,
+          "83": 623980,
+          "82": 598470,
+          "81": 576486,
+          "80": 557860,
+          "79": 527114,
+          "78": 505864,
+          "77": 485290,
+          "76": 466664,
+          "75": 447010
+        }
+      },
+      "repairOf": "445bbc1f4c8405e0d99fa0e5c3787e365a83b45b",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 3.167,
+        "worstTile": 7.4996
+      }
+    },
+    "1440p/SandboxLab_Airplanes_4k_B_02.webp": {
+      "artworkId": "89bb00e2-1019-860b-b62c-d4d3a147aa4a",
+      "sourceBlob": "bc68d2dc4d7179eb7e94fda34a68ddf7104a9e6e",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 417550,
+      "sha256": "56dc57d2c26f0624c80d599c14a07568c6fc92cfd859ed77245bd729c8871f43",
+      "recipe": {
+        "quality": 90,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 484652,
+          "91": 459226,
+          "90": 417550
+        }
+      },
+      "repairOf": "e70868c9e4b88914d11ac6ff5e2d7545c912ca13",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 1.3438,
+        "worstTile": 5.0457
+      }
+    },
+    "1440p/SandboxLab_Airplanes_4k_B_02_Checker.webp": {
+      "artworkId": "8c8aa2dd-47b0-884f-9914-748488d5cb9e",
+      "sourceBlob": "e5d0afba731b4b1b1dd5430c010f21a2d45934bc",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 444472,
+      "sha256": "a8964856bb40b938d8607415639de4c7eb498a06352eaede1e0e7c7b0f424d8d",
+      "recipe": {
+        "quality": 84,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 638668,
+          "91": 606076,
+          "90": 578238,
+          "89": 547916,
+          "88": 524100,
+          "87": 501278,
+          "86": 485584,
+          "85": 468156,
+          "84": 444472
+        }
+      },
+      "repairOf": "d4f4fd0472c728897285b05f6eb34f272276cf5a",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 1.5612,
+        "worstTile": 4.6867
+      }
+    },
+    "1440p/SandboxLab_Airplanes_4k_B_02_Wireframe.webp": {
+      "artworkId": "3bc20146-8fe3-89e7-9664-8de307898f38",
+      "sourceBlob": "789a10615ffe125de5c8e50cddc068677a09a513",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 445402,
+      "sha256": "62dc8605e2133c30a66b2aadefd72a6165aa51ce885d7c2c79304134c569bb39",
+      "recipe": {
+        "quality": 60,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 1168242,
+          "91": 1123682,
+          "90": 1016570,
+          "89": 980396,
+          "88": 932770,
+          "87": 875776,
+          "86": 834684,
+          "85": 806416,
+          "84": 775052,
+          "83": 741594,
+          "82": 706852,
+          "81": 677920,
+          "80": 653660,
+          "79": 629782,
+          "78": 609846,
+          "77": 582194,
+          "76": 562966,
+          "75": 536008,
+          "74": 532500,
+          "73": 521410,
+          "72": 517850,
+          "71": 515114,
+          "70": 501214,
+          "69": 501214,
+          "68": 490770,
+          "67": 488198,
+          "66": 478846,
+          "65": 474670,
+          "64": 466618,
+          "63": 461738,
+          "62": 454410,
+          "61": 451418,
+          "60": 445402
+        }
+      },
+      "repairOf": "66fa34c7308d0c33637588b7b07267386675ee45",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 3.8913,
+        "worstTile": 9.5664
+      }
+    },
+    "1440p/SandboxLab_Airplanes_4k_B_03_Checker.webp": {
+      "artworkId": "73caf959-8b4b-886f-acd8-fd244eceb766",
+      "sourceBlob": "550c80c6336fc192f123e685b74ff6c5d30f55b2",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 442880,
+      "sha256": "31ecf8a87534a0edb236dfda8980373b270f68ee91c6db3f6584ff2b6fee14e3",
+      "recipe": {
+        "quality": 79,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 731516,
+          "91": 687678,
+          "90": 657944,
+          "89": 621068,
+          "88": 602590,
+          "87": 573842,
+          "86": 552760,
+          "85": 532956,
+          "84": 518620,
+          "83": 498320,
+          "82": 487454,
+          "81": 468024,
+          "80": 454594,
+          "79": 442880
+        }
+      },
+      "repairOf": "180d663cf4c89dd3f8aa5949fa64506c1f883a9c",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 1.9404,
+        "worstTile": 4.9871
+      }
+    },
+    "1440p/SandboxLab_Airplanes_4k_B_03_Wireframe.webp": {
+      "artworkId": "a4266d20-ae78-8330-99a4-e577bcb1fc7e",
+      "sourceBlob": "c75e0a2a93f95a94a274d1b13cd5e2a1dfc6ced3",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 444800,
+      "sha256": "a367b4e644fcd601165a1809b76ea215ca19cee8fc73b72e0743563fc5cac07b",
+      "recipe": {
+        "quality": 70,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 1019548,
+          "91": 959250,
+          "90": 895490,
+          "89": 855924,
+          "88": 810834,
+          "87": 755006,
+          "86": 723672,
+          "85": 688518,
+          "84": 662286,
+          "83": 636584,
+          "82": 613306,
+          "81": 589336,
+          "80": 568648,
+          "79": 549012,
+          "78": 523126,
+          "77": 507468,
+          "76": 487556,
+          "75": 474782,
+          "74": 468020,
+          "73": 463344,
+          "72": 457116,
+          "71": 452442,
+          "70": 444800
+        }
+      },
+      "repairOf": "fcaa677b8d986577a534a7fe127a525c1163ae83",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 3.2391,
+        "worstTile": 7.0762
+      }
+    },
+    "1440p/SandboxLab_Airplanes_4k_B_04.webp": {
+      "artworkId": "9a597bec-1cea-88c1-9c0c-3e9c4ab69580",
+      "sourceBlob": "94479fa344669a1a97b8700849b209dfdbaeea23",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 414288,
+      "sha256": "4b26e7a609a83ad3fc5c0b91809d322da516ded9fb3011ac5a088ebc922dd922",
+      "recipe": {
+        "quality": 88,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 583116,
+          "91": 542032,
+          "90": 493994,
+          "89": 459434,
+          "88": 414288
+        }
+      },
+      "repairOf": "615948c2dbcd2015d176dd394ae886753a25a5ab",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 1.574,
+        "worstTile": 5.86
+      }
+    },
+    "1440p/SandboxLab_Airplanes_4k_B_04_Wireframe.webp": {
+      "artworkId": "2e01c649-6a9d-88af-b36b-934055611cc6",
+      "sourceBlob": "c22b69da40f9386966fa238ca63d5784cba39782",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 442040,
+      "sha256": "2defc2a5d8fa82c8c3c7ce2d467b40cd02784a02fd7d284a17f362f0da7b3fd5",
+      "recipe": {
+        "quality": 76,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 1015310,
+          "91": 911498,
+          "90": 883598,
+          "89": 830206,
+          "88": 780058,
+          "87": 730944,
+          "86": 693736,
+          "85": 671874,
+          "84": 638176,
+          "83": 603956,
+          "82": 579788,
+          "81": 550186,
+          "80": 531178,
+          "79": 498514,
+          "78": 478670,
+          "77": 457176,
+          "76": 442040
+        }
+      },
+      "repairOf": "3dd7dec32500163b3eca8c65b2bbf5ad08bfd18f",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 2.9759,
+        "worstTile": 6.2844
+      }
+    },
+    "1440p/SandboxLab_Airplanes_4k_B_05_Checker.webp": {
+      "artworkId": "bd51a24b-bb2e-860e-a8ae-d8eed0e4655a",
+      "sourceBlob": "1104a677caf7d0bc09d0be286939658feb9dc9ec",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 441950,
+      "sha256": "994b89b35306b815b2de8c016a8d7d7131c3170c623efaff68c4f8c9f69a9b84",
+      "recipe": {
+        "quality": 87,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 574590,
+          "91": 536732,
+          "90": 510526,
+          "89": 484028,
+          "88": 467304,
+          "87": 441950
+        }
+      },
+      "repairOf": "b7972632c9f447d4a6269cea0d8e0f86ce0e779b",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 1.323,
+        "worstTile": 4.0997
+      }
+    },
+    "1440p/SandboxLab_Airplanes_4k_B_05_Wireframe.webp": {
+      "artworkId": "fd596a72-1031-8297-bd7f-7ed8df7b1060",
+      "sourceBlob": "51171032ba14425f79d956ff21ebef86de31eca3",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 448338,
+      "sha256": "51aaa5aca8bfe827d69eaf01ff506527932e89447ea4fd544cb83a2d3d1493b8",
+      "recipe": {
+        "quality": 81,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 840984,
+          "91": 750366,
+          "90": 715916,
+          "89": 673944,
+          "88": 629644,
+          "87": 597016,
+          "86": 561400,
+          "85": 537494,
+          "84": 513176,
+          "83": 486026,
+          "82": 467590,
+          "81": 448338
+        }
+      },
+      "repairOf": "8795bdfc00a154f4580331ea9daa3da58540262e",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 2.3195,
+        "worstTile": 5.7682
+      }
+    },
+    "1440p/SandboxLab_Airplanes_4k_B_06_Checker.webp": {
+      "artworkId": "2891cd15-6213-8bec-85d2-561ecb223053",
+      "sourceBlob": "c268781d1a4be381752d7cee50487165ebf7d371",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 425124,
+      "sha256": "20746a4bde39b34c364cce2747d3b5ef93581eee4e9fb04bcdd92b993b5b2b41",
+      "recipe": {
+        "quality": 91,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 464344,
+          "91": 425124
+        }
+      },
+      "repairOf": "40cfe23d6f70e4ab7be720c176a9b3eeb4d6c5c6",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 0.9744,
+        "worstTile": 3.5982
+      }
+    },
+    "1440p/SandboxLab_Airplanes_4k_B_06_Wireframe.webp": {
+      "artworkId": "49ce4120-9240-8e3b-90f9-73b562c4958f",
+      "sourceBlob": "d5e8be8db1de461dcc6a34a3ab8ffd72be13b212",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 430926,
+      "sha256": "5447858d079d91fba71568b06c9a1c43286ed9f93829df6f88b0cafe7129d1ca",
+      "recipe": {
+        "quality": 83,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 768552,
+          "91": 683866,
+          "90": 644930,
+          "89": 593704,
+          "88": 565148,
+          "87": 542246,
+          "86": 508354,
+          "85": 485980,
+          "84": 451070,
+          "83": 430926
+        }
+      },
+      "repairOf": "c7010c92c29968824c95cb7538fb16c525eef2bd",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 2.0726,
+        "worstTile": 5.0392
+      }
+    },
+    "1440p/SandboxLab_Airplanes_4k_B_07_Checker.webp": {
+      "artworkId": "5e997374-2ecb-8e27-beec-550a70045ae0",
+      "sourceBlob": "fac32c3c562b3913a15a077c790dc78d85bf8bc1",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 436938,
+      "sha256": "8452643c00fab2a0883fb2cec35da18d540b5c92afa2b3a31ee40e50bbd89a3d",
+      "recipe": {
+        "quality": 88,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 551044,
+          "91": 507890,
+          "90": 489368,
+          "89": 460900,
+          "88": 436938
+        }
+      },
+      "repairOf": "4313dad54653653fb45a856fe1558057048c0462",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 1.2005,
+        "worstTile": 3.7812
+      }
+    },
+    "1440p/SandboxLab_Airplanes_4k_B_07_Wireframe.webp": {
+      "artworkId": "b85d4aaa-726b-8d2a-9f59-85264345b8e9",
+      "sourceBlob": "95c2be984394444b89bff03210072bd8a9c5a44a",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 449492,
+      "sha256": "c4dacf34360c38d57f724f1e333e48f4a2a1404eef21a2269754bf616c260cb0",
+      "recipe": {
+        "quality": 83,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 803146,
+          "91": 712524,
+          "90": 679074,
+          "89": 617410,
+          "88": 587888,
+          "87": 564964,
+          "86": 529362,
+          "85": 496602,
+          "84": 470030,
+          "83": 449492
+        }
+      },
+      "repairOf": "59aba5bc4ac21c5db3fe7723bcf90ec79a55e511",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 2.1669,
+        "worstTile": 4.7349
+      }
+    },
+    "1440p/SandboxLab_Airplanes_4k_B_08_Checker.webp": {
+      "artworkId": "c5b8a763-cf8d-8132-aa61-6f41d01edace",
+      "sourceBlob": "1fdc4251c74166ca84f8f8c950dec003f9b7b157",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 444946,
+      "sha256": "eb842dcac78b9896a8de56b70aa7c68b7ed3878d62b9bddd8e1cebe93b292f76",
+      "recipe": {
+        "quality": 85,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 611042,
+          "91": 578312,
+          "90": 550688,
+          "89": 522812,
+          "88": 504382,
+          "87": 476878,
+          "86": 460814,
+          "85": 444946
+        }
+      },
+      "repairOf": "b4beb19b7c77cb864b84fddecfdfa3921aadad94",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 1.4463,
+        "worstTile": 4.279
+      }
+    },
+    "1440p/SandboxLab_Airplanes_4k_B_08_Wireframe.webp": {
+      "artworkId": "5245df15-fd03-8178-8b2e-8cc304a172af",
+      "sourceBlob": "da9112e6bd7fe7122fe0cd254f3a54e3cc7c7962",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 437384,
+      "sha256": "492ce84950d554b378756f0f261e0ce52b44372a959a99feb9790e0871ced671",
+      "recipe": {
+        "quality": 80,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 840030,
+          "91": 766938,
+          "90": 722520,
+          "89": 680434,
+          "88": 642764,
+          "87": 604672,
+          "86": 574046,
+          "85": 543866,
+          "84": 530974,
+          "83": 496598,
+          "82": 478870,
+          "81": 455548,
+          "80": 437384
+        }
+      },
+      "repairOf": "ada6a4bd7ab5f1ef327536b167cf382666322bc5",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 2.4909,
+        "worstTile": 5.6949
+      }
+    },
+    "1440p/SandboxLab_Airplanes_4k_B_10_Wireframe.webp": {
+      "artworkId": "3c0eb9b8-7009-8f5b-9cf8-73415a23bbf7",
+      "sourceBlob": "de18b7c56b22c45e690fdf5c379a72ae2c330323",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 424424,
+      "sha256": "6729bf82421fdceb98cb655180155bb7e9209afa2c3f83543d589d28b886ba5b",
+      "recipe": {
+        "quality": 91,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 474450,
+          "91": 424424
+        }
+      },
+      "repairOf": "9e73dfcee6aa7ea80c8f3493213df3dd6312e3a6",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 1.2576,
+        "worstTile": 4.317
+      }
+    },
+    "1440p/SandboxLab_Airplanes_4k_B_13_Checker.webp": {
+      "artworkId": "99ea848a-2076-89f4-8508-9fe2681955b8",
+      "sourceBlob": "8ebd5eaccafe65954a00580fdb62f449c5287c5b",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 441484,
+      "sha256": "7341c37b3ef7634c8e98e192d93d8e770071a450199d907e74a4759461419c5a",
+      "recipe": {
+        "quality": 89,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 525674,
+          "91": 490640,
+          "90": 466822,
+          "89": 441484
+        }
+      },
+      "repairOf": "59a6a0d91077161ac584c6e94f1d469febb401fe",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 1.1832,
+        "worstTile": 3.9093
+      }
+    },
+    "1440p/SandboxLab_Airplanes_4k_B_13_Wireframe.webp": {
+      "artworkId": "2cad3cda-d6aa-8bad-85f3-0e26aeacf178",
+      "sourceBlob": "0da4b9f12e4578e531671365cefd462b808edba0",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 435762,
+      "sha256": "3a9e120b72a1545df695a6766ec0fcbd794edd6354df9da2f0eaa5757d69587f",
+      "recipe": {
+        "quality": 86,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 662498,
+          "91": 618162,
+          "90": 588040,
+          "89": 523634,
+          "88": 497976,
+          "87": 460038,
+          "86": 435762
+        }
+      },
+      "repairOf": "0b5451c67da102bf1cab1ed06bbb15a27898380a",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 1.8305,
+        "worstTile": 4.0017
+      }
+    },
+    "1440p/SandboxLab_Airplanes_4k_B_15_Checker.webp": {
+      "artworkId": "aeda3ae2-32b8-8a3a-b22e-739c7e38d7ad",
+      "sourceBlob": "32cf16d29895f79ede87fa2a1602d40d02b96b14",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 417886,
+      "sha256": "7ed980efc49de9fd7f9a324cd3e941bf81177536b33099c21ae3051b8d45b4ae",
+      "recipe": {
+        "quality": 91,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 456438,
+          "91": 417886
+        }
+      },
+      "repairOf": "1e85dcdf08f3ce9c8fa519a37bdaaf5c4638052c",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 0.9928,
+        "worstTile": 3.6884
+      }
+    },
+    "1440p/SandboxLab_Airplanes_4k_B_15_Wireframe.webp": {
+      "artworkId": "27d9ff43-7c3a-8673-9aac-bf6e9bd6a77a",
+      "sourceBlob": "aee7351ef2fa8fc759f71b469a3b386c872bade9",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 427544,
+      "sha256": "e0382d2d3f2226c90fcc786f17e3edbfffa941b4bbd8d73aef62cc2a8055b277",
+      "recipe": {
+        "quality": 89,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 532476,
+          "91": 486702,
+          "90": 474942,
+          "89": 427544
+        }
+      },
+      "repairOf": "cbda333182221c2dae48d6f60a3449e230312477",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 1.3459,
+        "worstTile": 3.5658
+      }
+    },
+    "1440p/SandboxLab_Airplanes_4k_B_16_Checker.webp": {
+      "artworkId": "0c0da4d7-c125-8bd2-b70d-e7b92ba78424",
+      "sourceBlob": "11e6b716294348877f2bdbe0c58c5cc05dd43054",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 449780,
+      "sha256": "ca722c0988a3887fe72560a6771bb6f4fb6d14a1d8bfa591ba5741a72e377d14",
+      "recipe": {
+        "quality": 92,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "repairOf": "1a42fb48ba7df749cc1c630c24e68e5c1fd9a052",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 0.9427,
+        "worstTile": 3.6558
+      }
+    },
+    "1440p/SandboxLab_Airplanes_4k_B_16_Wireframe.webp": {
+      "artworkId": "9107781f-79fe-8072-9bc7-79ab0d925d82",
+      "sourceBlob": "81cb7f3bc110b9c62cd66d7a60b84183e85081b6",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 442964,
+      "sha256": "84e4b653096d98e100b13af3081db2ef66ee98508c867967ae0e1215567c3c2f",
+      "recipe": {
+        "quality": 87,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 643276,
+          "91": 590766,
+          "90": 565130,
+          "89": 520662,
+          "88": 478010,
+          "87": 442964
+        }
+      },
+      "repairOf": "cafd00aa28fdd5e61c48be05efc5059d44c2dd13",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 1.8038,
+        "worstTile": 4.0828
+      }
+    },
+    "1440p/SandboxLab_Airplanes_4k_B_17_Checker.webp": {
+      "artworkId": "9bdd1295-9549-8fe7-8269-cc45fbc6a30d",
+      "sourceBlob": "764297f82529a6525a3cda2afed16cf5cac44736",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 447662,
+      "sha256": "26e4ce3c68dff68880a30c4e9304837a88d46e542f9d0d2e09ed6e519284bafc",
+      "recipe": {
+        "quality": 90,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 505630,
+          "91": 464710,
+          "90": 447662
+        }
+      },
+      "repairOf": "63e4a33cd83344963406970be28bff7ecf985eb5",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 1.0624,
+        "worstTile": 3.8132
+      }
+    },
+    "1440p/SandboxLab_Airplanes_4k_B_17_Wireframe.webp": {
+      "artworkId": "deb4b4a4-214d-8ebc-b6d3-48cb0e6ac5f3",
+      "sourceBlob": "9eccf01388cb01a109d413af351ee76a71359f60",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 427758,
+      "sha256": "3e1edc3abb4f3b82260d5aa1aa5075901e9e559bcdde0a3d836479f5d8370bc6",
+      "recipe": {
+        "quality": 84,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 762398,
+          "91": 669848,
+          "90": 629330,
+          "89": 574280,
+          "88": 545904,
+          "87": 503054,
+          "86": 478680,
+          "85": 454730,
+          "84": 427758
+        }
+      },
+      "repairOf": "0e91687c8497dae4661e4ad6164a8d47a515bfa4",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 2.0638,
+        "worstTile": 4.7881
+      }
+    },
+    "1440p/SandboxLab_Airplanes_4k_B_18_Checker.webp": {
+      "artworkId": "6035ecbe-aa22-8860-b739-b398b0bb6438",
+      "sourceBlob": "a5d818f5972d195f0a921a3090692c21b5a58ebe",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 448270,
+      "sha256": "85417829f8103daf8fb902a69a96ab3856e33e1bb5a94ed1956d9cfc3538eb9b",
+      "recipe": {
+        "quality": 87,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 577736,
+          "91": 539640,
+          "90": 514172,
+          "89": 486562,
+          "88": 470452,
+          "87": 448270
+        }
+      },
+      "repairOf": "772047e52db403d51f8fea848f4575e818dab373",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 1.3151,
+        "worstTile": 3.7857
+      }
+    },
+    "1440p/SandboxLab_Airplanes_4k_B_18_Wireframe.webp": {
+      "artworkId": "6b4aa64b-359f-87bb-828c-1322e85edf22",
+      "sourceBlob": "21b004d53e6dab97ec2d1e760450a6a41c009dd7",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 431508,
+      "sha256": "02e62f420cb5add3d02f5ac08f1437089be3d82856e776ebf6f8b44d2264f4be",
+      "recipe": {
+        "quality": 84,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 738130,
+          "91": 667680,
+          "90": 615962,
+          "89": 572306,
+          "88": 544350,
+          "87": 501198,
+          "86": 480242,
+          "85": 459160,
+          "84": 431508
+        }
+      },
+      "repairOf": "09bd30ebd8ab401b49543eb47a2a9cb1ce8cb90c",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 2.0876,
+        "worstTile": 5.6595
+      }
+    },
+    "1440p/SandboxLab_Airplanes_4k_B_19.webp": {
+      "artworkId": "c07074f3-1a6d-87c8-ba87-7529733c39f8",
+      "sourceBlob": "3c7b3d105693bad4dfd7ebcebb9942acd8316418",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 429990,
+      "sha256": "f58b94fe30ac1b4f7f3a8c327d6668e84f7a3d123cf3c64116245fb4988d6dd2",
+      "recipe": {
+        "quality": 89,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 549746,
+          "91": 495400,
+          "90": 472932,
+          "89": 429990
+        }
+      },
+      "repairOf": "4787f2fb234170c737e3b5350dda1e49ff088b40",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 1.6829,
+        "worstTile": 6.0675
+      }
+    },
+    "1440p/SandboxLab_Airplanes_4k_B_19_Checker.webp": {
+      "artworkId": "2c0be951-263a-8a47-bc46-b4b957cdcf25",
+      "sourceBlob": "07aac47437e45b74e8ac97ccff43e14a8b966e37",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 434292,
+      "sha256": "88d9920fb52fb5fe9ddc74d397ac31b45e640c0c278f6f539b1e14bfa79dacbf",
+      "recipe": {
+        "quality": 88,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 544948,
+          "91": 502062,
+          "90": 483890,
+          "89": 454730,
+          "88": 434292
+        }
+      },
+      "repairOf": "581bc4fb2ecc9d00c37761ca33b1511e16293437",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 1.2102,
+        "worstTile": 3.9877
+      }
+    },
+    "1440p/SandboxLab_Airplanes_4k_B_19_Wireframe.webp": {
+      "artworkId": "ed7675df-6d1f-8e9a-9dbe-7721862a8a62",
+      "sourceBlob": "52c45bc570c8b3fc81973416587e45dac69b57de",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 431490,
+      "sha256": "228843b719cc6af1eae51a93ffbc524aad664543e05c542db2c130c3d2fbf473",
+      "recipe": {
+        "quality": 77,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 980488,
+          "91": 896608,
+          "90": 861786,
+          "89": 798830,
+          "88": 745510,
+          "87": 700296,
+          "86": 677088,
+          "85": 642728,
+          "84": 609772,
+          "83": 573932,
+          "82": 537426,
+          "81": 515908,
+          "80": 497886,
+          "79": 478180,
+          "78": 457044,
+          "77": 431490
+        }
+      },
+      "repairOf": "4d2cc9565e76081414bec7642892fc71c05a96bb",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 3.1161,
+        "worstTile": 6.5526
+      }
+    },
+    "1440p/SandboxLab_Airplanes_4k_B_20.webp": {
+      "artworkId": "435eac07-400f-8bb6-8e39-4380c39e67f5",
+      "sourceBlob": "8ed6c1c0644b3a21b9b07359ff034b3c012e1846",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 441984,
+      "sha256": "fac331d6e83810b65e70e513f6d8bd9003119c323b1ea9ddb5418a3401db22e5",
+      "recipe": {
+        "quality": 87,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 680090,
+          "91": 600464,
+          "90": 556524,
+          "89": 501102,
+          "88": 460042,
+          "87": 441984
+        }
+      },
+      "repairOf": "010aec2ced4d70f3ced8603d99b6f481239bd8cb",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 2.0159,
+        "worstTile": 5.5922
+      }
+    },
+    "1440p/SandboxLab_Airplanes_4k_B_20_Checker.webp": {
+      "artworkId": "109044bc-2e43-8354-92de-57ad99ba2c47",
+      "sourceBlob": "014e99e750b5a088dfe2865c7a37de13c04b3e5f",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 448090,
+      "sha256": "318cb6f24e3100ff3861d69eb7216e051bccf9728b6f5e647f727e5f7be5ef98",
+      "recipe": {
+        "quality": 88,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 566298,
+          "91": 521912,
+          "90": 502710,
+          "89": 472854,
+          "88": 448090
+        }
+      },
+      "repairOf": "6708194b32e96843cf35ae75de38701a57218ced",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 1.2336,
+        "worstTile": 3.9822
+      }
+    },
+    "1440p/SandboxLab_Airplanes_4k_B_20_Wireframe.webp": {
+      "artworkId": "acbf6b14-979b-8de5-80b2-c512300a5e30",
+      "sourceBlob": "e8e60ccb19618f834b4f65beb7657b5d76931591",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 441946,
+      "sha256": "9ffbf6f8e6ac6aa33df5cce348d111c369203eec93398a5f357953ef399b1cf9",
+      "recipe": {
+        "quality": 78,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 995964,
+          "91": 895570,
+          "90": 859192,
+          "89": 794746,
+          "88": 755118,
+          "87": 695550,
+          "86": 658078,
+          "85": 635294,
+          "84": 601726,
+          "83": 565708,
+          "82": 543668,
+          "81": 505642,
+          "80": 486948,
+          "79": 458734,
+          "78": 441946
+        }
+      },
+      "repairOf": "19ed05d546125476f073bed5eb2e7aabdbdf6334",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 3.0423,
+        "worstTile": 6.6055
+      }
+    },
+    "1440p/SandboxLab_Airplanes_4k_B_21.webp": {
+      "artworkId": "6cf00cf2-2b24-8045-8629-79a69e231c95",
+      "sourceBlob": "19aebeaf809e2acefae34864c0108a26029ad2d3",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 441884,
+      "sha256": "c1fb774852bc726080c55ff5b29ee1a2b26739414b59139bb4ab043e29135052",
+      "recipe": {
+        "quality": 91,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 491676,
+          "91": 441884
+        }
+      },
+      "repairOf": "f20a41eed15e508afae5c623ac7ed2a08fa4184d",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 1.399,
+        "worstTile": 4.6509
+      }
+    },
+    "1440p/SandboxLab_Airplanes_4k_B_21_Checker.webp": {
+      "artworkId": "5ba37af0-a055-830a-82ca-c0d214940d33",
+      "sourceBlob": "69504eda8d616b12e241f8ee3988c9dd8d8b0d8f",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 446806,
+      "sha256": "94d4b06b4b4cc2885ef7d18e0175a5bd0e53da637c47b20200896c6925b0a50b",
+      "recipe": {
+        "quality": 91,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 473928,
+          "91": 446806
+        }
+      },
+      "repairOf": "27d517be66d69af8edd10e8a87a669e6543c7069",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 1.0235,
+        "worstTile": 4.4626
+      }
+    },
+    "1440p/SandboxLab_Airplanes_4k_B_21_Wireframe.webp": {
+      "artworkId": "1aa41254-d058-8eed-8263-40a37cba918a",
+      "sourceBlob": "64bbf188dd276f52b090801107a854ef6ffd839e",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 440448,
+      "sha256": "807608a9a1c2013eff3746f68cbc925c33897054ef54295ecb2646bf843e42e3",
+      "recipe": {
+        "quality": 77,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 957734,
+          "91": 881342,
+          "90": 845270,
+          "89": 783368,
+          "88": 748234,
+          "87": 690630,
+          "86": 668150,
+          "85": 635202,
+          "84": 605040,
+          "83": 569340,
+          "82": 549970,
+          "81": 521508,
+          "80": 503598,
+          "79": 484026,
+          "78": 459158,
+          "77": 440448
+        }
+      },
+      "repairOf": "6c85f3eb1e02061866c6ed8890dd7b2cfba5cf35",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 3.0665,
+        "worstTile": 8.7065
+      }
+    },
+    "1440p/SandboxLab_Airplanes_4k_B_22.webp": {
+      "artworkId": "a08d3749-c0ad-82c4-8ba3-0d1da008d060",
+      "sourceBlob": "6284b4f3e34182648c1c303f2ef0023a62fe27c7",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 435734,
+      "sha256": "aaa67844adf693cb29e4b2aac4d40c622430630c0ff7e23cbf5d8d2f0f4ac922",
+      "recipe": {
+        "quality": 88,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 598822,
+          "91": 549572,
+          "90": 488330,
+          "89": 451652,
+          "88": 435734
+        }
+      },
+      "repairOf": "708d72f66803f9222d2aa857215cab9e7448e43f",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 1.7618,
+        "worstTile": 5.9707
+      }
+    },
+    "1440p/SandboxLab_Airplanes_4k_B_22_Checker.webp": {
+      "artworkId": "f9544f92-11c0-8ba7-ad90-62958ac9ea5e",
+      "sourceBlob": "abe528e6174d4e2d7fd712642847d33f007036a6",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 440770,
+      "sha256": "33117c368e020b3f90fe74ec8b0fa17678f45045cdbf052cd06b047b8f5094a2",
+      "recipe": {
+        "quality": 90,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 498428,
+          "91": 457072,
+          "90": 440770
+        }
+      },
+      "repairOf": "9479004c79a581110a68d274fb075e28ca29b6eb",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 1.0661,
+        "worstTile": 3.8769
+      }
+    },
+    "1440p/SandboxLab_Airplanes_4k_B_22_Wireframe.webp": {
+      "artworkId": "2cb95fed-d2b7-8ecc-8ade-cc81f4e7eba0",
+      "sourceBlob": "8da3c8e7fb042840aa4a93e202caa3892a3cdd92",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 429468,
+      "sha256": "e2ca481aa3b270120cb6163eba402a5d15fac1c5dcf6cebe7ee4f806cc305ed4",
+      "recipe": {
+        "quality": 78,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 950988,
+          "91": 868748,
+          "90": 835692,
+          "89": 774944,
+          "88": 722832,
+          "87": 679424,
+          "86": 644178,
+          "85": 613932,
+          "84": 590478,
+          "83": 555614,
+          "82": 520504,
+          "81": 500816,
+          "80": 477380,
+          "79": 455518,
+          "78": 429468
+        }
+      },
+      "repairOf": "fccb39b202526ac6335b9765037036b596a67c6a",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "imageCheck": {
+        "mean": 3.0103,
+        "worstTile": 6.8724
+      }
+    }
+  }
+}
