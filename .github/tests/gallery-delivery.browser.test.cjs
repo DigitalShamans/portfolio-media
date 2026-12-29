@@ -1029,13 +1029,18 @@ for (const { label, width, height = 900, dpr = 1, personal = false, chosen, reje
     const shot = page.locator('.gallery .shot');
     assert.equal(await shot.count(), 1);
     assert.equal(await page.locator('.comparison-indicator').count(), 0);
-    if (!reject) await releaseInspector(page, await inspectArtwork(page, shot, id, sniperEntry.image, title));
     await shot.press('Enter');
     await displayed(page, '#original', expected);
     assert.equal(await page.locator('.comparison-indicator').count(), 0);
     if (displayedPixels > 2560 && !reject) assert.ok(!requests.includes(sniperFormats.avif));
     if (displayedPixels <= 2560) assert.ok(!requests.includes(sniperFormats.original));
     if (!reject && expected !== sniperFormats.preview) assert.ok(!requests.includes(sniperFormats.preview));
+    // Explicit metadata inspection may fetch the original. Check automatic requests first.
+    if (!reject) {
+      await page.keyboard.press('Escape');
+      await page.locator('#viewer').waitFor({ state: 'hidden' });
+      await releaseInspector(page, await inspectArtwork(page, shot, id, sniperEntry.image, title));
+    }
     assert.deepEqual(errors, []);
   });
 }
@@ -1222,11 +1227,18 @@ test('Sniper Elite 4 updates when the device pixel ratio changes at the same art
   });
   await page.locator('.gallery').evaluate(gallery => { gallery.style.width = '2000px'; });
   await displayed(page, '.shot-primary', sniperFormats.avif);
+  // Let the new gallery width settle before changing display density alone.
+  await page.waitForFunction(() => document.querySelector('.shot-primary').getBoundingClientRect().width === 2000);
+  await settleControlActivation(page);
   const session = await page.context().newCDPSession(page);
   await session.send('Emulation.setDeviceMetricsOverride', {
     width: 2400, height: 1340, deviceScaleFactor: 1.5, mobile: false,
   });
   await displayed(page, '.shot-primary', sniperFormats.original);
+  await session.send('Emulation.setDeviceMetricsOverride', {
+    width: 2400, height: 1340, deviceScaleFactor: 1, mobile: false,
+  });
+  await displayed(page, '.shot-primary', sniperFormats.avif);
   assert.deepEqual(errors, []);
 });
 
@@ -1346,6 +1358,27 @@ test('widening an open fullscreen viewer upgrades its selected WebP to the origi
   });
   await displayed(page, '#original', urls.originals('First'));
   await activeSegment(page, 0);
+  assert.deepEqual(errors, []);
+});
+
+test('touch double tap zooms large artwork to its native pixel density', async t => {
+  const { page, errors } = await openPage(t, {
+    width: 412, height: 900, hasTouch: true, deviceScaleFactor: 2,
+    intercept(request, url) {
+      if (url.href !== preview('First')) return false;
+      request.fulfill({ contentType: 'image/svg+xml',
+        body: '<svg xmlns="http://www.w3.org/2000/svg" width="1648" height="824"><rect width="100%" height="100%"/></svg>' });
+      return true;
+    },
+  });
+  await page.locator('.shot').first().tap();
+  await displayed(page, '#original', preview('First'));
+  const box = await page.locator('#original').boundingBox();
+  const tap = () => page.touchscreen.tap(box.x + box.width/2, box.y + box.height/2);
+  await tap();
+  await tap();
+  await waitForViewerScale(page, 1648 / (box.width * 2));
+  assert.equal(await page.locator('#viewer').evaluate(viewer => viewer.open), true);
   assert.deepEqual(errors, []);
 });
 
@@ -3597,6 +3630,7 @@ test('Atrium thumbnail previews use CSS transitions and respect reduced motion',
         assert.ok(report.motion['gallery-map-preview'].max > report.motion['gallery-map-preview'].min + 100);
       }
       await page.getByText('Diagnostics', { exact: true }).click();
+      await page.getByText('Website diagnostics', { exact: true }).click();
       await page.getByText('Map thumbnail animation', { exact: true }).waitFor();
       const previewRow = await page.getByText('Map thumbnail animation', { exact: true })
         .evaluate(title => title.nextElementSibling.textContent);
@@ -4115,7 +4149,8 @@ for (const [name, options] of [
       await segment(page, 1).tap();
       await displayed(page, '#original', preview('First_Checker'));
     }
-    const expectedImage = preview(options.map ? 'First' : 'First_Checker');
+    // An outward pinch upgrades the selected variant. Returning to fit keeps that image.
+    const expectedImage = originals(options.map ? 'First' : 'First_Checker');
     const stage = await page.locator('#stage').boundingBox();
     const x = stage.x + stage.width / 2, y = stage.y + stage.height / 2;
     const tap = () => page.touchscreen.tap(x, y);
