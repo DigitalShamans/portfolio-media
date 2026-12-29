@@ -4971,6 +4971,50 @@
         "original": "digital-shamans-unreal4-phantom-environments-08b-srgb.jpg",
         "artworkId": "f8cb6484-1712-84fc-9a7d-1c9d880ed6e7"
       }
+    },
+    "firearms": {
+      "1440p/digital-shamans-m5-phalanx-compose1.avif": {
+        "blob": "d737a5dce2352d873a04d2e72e9ef6c758c00b06",
+        "size": 434614,
+        "sha256": "afdaded89d3c4795653b3b78fa6ff0bc3a3d1018c09c9baf708ad52736e26cf4",
+        "original": "digital-shamans-m5-phalanx-compose1.jpg",
+        "artworkId": "97f9ad89-8195-8ef0-bb79-8b37412fca40"
+      },
+      "1440p/digital-shamans-m5-phalanx-compose2.avif": {
+        "blob": "5735717ef8852cf08a7a5745761edc09bdd81eff",
+        "size": 395668,
+        "sha256": "51996d7b7e4c2084050d313cc94f8cb4093b6d899603a5ff1fc370bd98b7d8f4",
+        "original": "digital-shamans-m5-phalanx-compose2.jpg",
+        "artworkId": "efca1bce-8804-8801-86fe-656c98c69388"
+      },
+      "1440p/digital-shamans-non-pbr.avif": {
+        "blob": "40ceda9a17c85c446d9d86eda658c78939c26826",
+        "size": 55184,
+        "sha256": "c6bfea96620edea2bf2fded9cd21cf22523e102ab50bb4ef1181c2643cb9a0fb",
+        "original": "digital-shamans-non-pbr.jpg",
+        "artworkId": "aa7291eb-8e92-8de7-858e-62c37732ea80"
+      },
+      "4k/97f9ad89-8195-8ef0-bb79-8b37412fca40.avif": {
+        "blob": "c959f4a4e00cfae30a7617b03b3f71ab2b80550d",
+        "size": 927866,
+        "sha256": "3dff8b9c741fc914c8cdca2f8ecfdfa7aa8bf9c64a06518350725a1e7175a570",
+        "original": "digital-shamans-m5-phalanx-compose1.jpg",
+        "artworkId": "97f9ad89-8195-8ef0-bb79-8b37412fca40"
+      },
+      "4k/aa7291eb-8e92-8de7-858e-62c37732ea80.avif": {
+        "blob": "681ef51d4dc3bd1e9e914f3053b023bcd1d1ba87",
+        "size": 102970,
+        "sha256": "d2690fbdfdfb373ce148892fef5835be5eb63e1948f84be58cf7daf13a58cb88",
+        "original": "digital-shamans-non-pbr.jpg",
+        "artworkId": "aa7291eb-8e92-8de7-858e-62c37732ea80"
+      },
+      "4k/efca1bce-8804-8801-86fe-656c98c69388.avif": {
+        "blob": "ac70d96d7a3e142715864af16a11ec7d443e5ce5",
+        "size": 914468,
+        "sha256": "fd9e5ebbe4053c479c8a5979ddd9c1e915848d63ffc3a0247da65e676a3aba3a",
+        "original": "digital-shamans-m5-phalanx-compose2.jpg",
+        "artworkId": "efca1bce-8804-8801-86fe-656c98c69388"
+      }
     }
   }
 }

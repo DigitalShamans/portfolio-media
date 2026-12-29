@@ -28645,13 +28645,13 @@
       "media": [
         {
           "role": "preview",
-          "url": "/galleries/firearms/1440p/digital-shamans-noise-maker-03.webp"
-        },
-        {
-          "role": "preview",
           "url": "/galleries/phantom-covert-ops/1440p/digital-shamans-digital-shamans-noise-maker-03.webp",
           "avif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/phantom-covert-ops/1440p/80dfa1ff18e2c086ebd9cfc2eb312304157c18a0/digital-shamans-digital-shamans-noise-maker-03.avif",
           "originalAvif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/phantom-covert-ops/4k/e921642ba6d10362545adad8d58d3c57afec2d04/41cecf37-2fe0-8402-8456-ba4b0122bb13.avif"
+        },
+        {
+          "role": "preview",
+          "url": "/galleries/firearms/1440p/digital-shamans-noise-maker-03.webp"
         }
       ],
       "fieldOrigins": {
@@ -37374,13 +37374,13 @@
       "media": [
         {
           "role": "preview",
-          "url": "/galleries/firearms/1440p/digital-shamans-phantom-aksm-unreal4-impr-04.webp"
-        },
-        {
-          "role": "preview",
           "url": "/galleries/phantom-covert-ops/1440p/digital-shamans-digital-shamans-phantom-aksm-unreal4-impr-04.webp",
           "avif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/phantom-covert-ops/1440p/e2091081398b0943e3de782bd97492148ea8c7fd/digital-shamans-digital-shamans-phantom-aksm-unreal4-impr-04.avif",
           "originalAvif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/phantom-covert-ops/4k/130dd73f53e0e49c9845becd6afc3ca726300b58/575cf7fd-7d68-8007-bd87-6f68bd817df8.avif"
+        },
+        {
+          "role": "preview",
+          "url": "/galleries/firearms/1440p/digital-shamans-phantom-aksm-unreal4-impr-04.webp"
         }
       ],
       "fieldOrigins": {
@@ -65467,7 +65467,9 @@
       "media": [
         {
           "role": "preview",
-          "url": "/galleries/firearms/1440p/digital-shamans-m5-phalanx-compose1.webp"
+          "url": "/galleries/firearms/1440p/digital-shamans-m5-phalanx-compose1.webp",
+          "avif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/firearms/1440p/d737a5dce2352d873a04d2e72e9ef6c758c00b06/digital-shamans-m5-phalanx-compose1.avif",
+          "originalAvif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/firearms/4k/c959f4a4e00cfae30a7617b03b3f71ab2b80550d/97f9ad89-8195-8ef0-bb79-8b37412fca40.avif"
         }
       ],
       "fieldOrigins": {
@@ -73355,7 +73357,9 @@
       "media": [
         {
           "role": "preview",
-          "url": "/galleries/firearms/1440p/digital-shamans-non-pbr.webp"
+          "url": "/galleries/firearms/1440p/digital-shamans-non-pbr.webp",
+          "avif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/firearms/1440p/40ceda9a17c85c446d9d86eda658c78939c26826/digital-shamans-non-pbr.avif",
+          "originalAvif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/firearms/4k/681ef51d4dc3bd1e9e914f3053b023bcd1d1ba87/aa7291eb-8e92-8de7-858e-62c37732ea80.avif"
         },
         {
           "role": "preview",
@@ -86097,13 +86101,13 @@
       "media": [
         {
           "role": "preview",
-          "url": "/galleries/firearms/1440p/digital-shamans-noise-maker-01.webp"
-        },
-        {
-          "role": "preview",
           "url": "/galleries/phantom-covert-ops/1440p/digital-shamans-digital-shamans-noise-maker-01.webp",
           "avif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/phantom-covert-ops/1440p/aee7168d338564f69219ebc2fe485ae1b7d1662d/digital-shamans-digital-shamans-noise-maker-01.avif",
           "originalAvif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/phantom-covert-ops/4k/d6341087b114ce3811c9cfbdc116258c4f811244/c8b26665-70c7-8031-b315-d4793a141d0e.avif"
+        },
+        {
+          "role": "preview",
+          "url": "/galleries/firearms/1440p/digital-shamans-noise-maker-01.webp"
         }
       ],
       "fieldOrigins": {
@@ -101831,7 +101835,9 @@
       "media": [
         {
           "role": "preview",
-          "url": "/galleries/firearms/1440p/digital-shamans-m5-phalanx-compose2.webp"
+          "url": "/galleries/firearms/1440p/digital-shamans-m5-phalanx-compose2.webp",
+          "avif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/firearms/1440p/5735717ef8852cf08a7a5745761edc09bdd81eff/digital-shamans-m5-phalanx-compose2.avif",
+          "originalAvif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/firearms/4k/ac70d96d7a3e142715864af16a11ec7d443e5ce5/efca1bce-8804-8801-86fe-656c98c69388.avif"
         }
       ],
       "fieldOrigins": {

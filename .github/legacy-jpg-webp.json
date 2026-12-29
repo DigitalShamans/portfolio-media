@@ -1,0 +1,312 @@
+{
+  "props": {
+    "digital-shamans-digitalshamans-powder-props-03.jpg": {
+      "uuid": "c5490b4a-3326-87b9-b38b-2752fbcefb68",
+      "webp": "9ea5ab92eef1527cae88d6abd9d951b7bb1ad3e1b5c9892cb12553bfd0e54307",
+      "jpg": {
+        "blob": "2ab158e8cd471d7c75e2914ec683b23f35ef1bb3",
+        "size": 354568
+      },
+      "revision": "09af76bd2812302ae196797e77f74ac1e66356d8"
+    },
+    "digital-shamans-digitalshamans-powder-props-02.jpg": {
+      "uuid": "9ef1e425-ca8a-8073-969b-b09d2f3eabe0",
+      "webp": "ecb814ea4a11d8712d42fda32cdbcaafe6f630de1e493fa2e14f5cb5ecffed15",
+      "jpg": {
+        "blob": "1aa9673312a2c948a9d4a589c82354cb7f29b0ed",
+        "size": 413101
+      },
+      "revision": "09af76bd2812302ae196797e77f74ac1e66356d8"
+    },
+    "digital-shamans-digitalshamans-powder-props-01.jpg": {
+      "uuid": "3816ca7b-66f1-8f2a-9b14-2ef81c8f9130",
+      "webp": "d8ed5d2720b69883ee113713e8d4af0cf5ffc09af5287c39e59ea7853e65daee",
+      "jpg": {
+        "blob": "e3fa642ef61352dd0e24398ef7715056a22dc0f0",
+        "size": 381579
+      },
+      "revision": "09af76bd2812302ae196797e77f74ac1e66356d8"
+    },
+    "digital-shamans-nonpbr-props-compose-17.jpg": {
+      "uuid": "25363a27-379e-8501-89ce-510641284f39",
+      "webp": "3cde76e191b95bb53eec11a7fee15a90dd9919345af80581154ab28108889d36",
+      "jpg": {
+        "blob": "4472226a60e2c09455c76dca43fb515fda0fa445",
+        "size": 540218
+      },
+      "revision": "09af76bd2812302ae196797e77f74ac1e66356d8"
+    },
+    "digital-shamans-nonpbr-props-compose-02.jpg": {
+      "uuid": "83c83182-0a9d-8efc-b3a9-7099d777ad91",
+      "webp": "a27adfd38ef0fd76dd1ec481337b05f1a6f10e28abbe9321294704c55f45882d",
+      "jpg": {
+        "blob": "d2252a33325296ca2264c826af309afd66353fa3",
+        "size": 744015
+      },
+      "revision": "09af76bd2812302ae196797e77f74ac1e66356d8"
+    },
+    "digital-shamans-nonpbr-props-compose-03.jpg": {
+      "uuid": "b76c8db1-3793-8113-806e-aa12745c7e2a",
+      "webp": "39a990f535f88772fc91ce8d210bcab4b5a22204b05151af1f88b57782eabf7c",
+      "jpg": {
+        "blob": "55e709e80caec41388b40009e054be9154a40062",
+        "size": 536468
+      },
+      "revision": "09af76bd2812302ae196797e77f74ac1e66356d8"
+    },
+    "digital-shamans-nonpbr-props-compose-04.jpg": {
+      "uuid": "1125c68a-5a30-83d7-8281-d64612e1f2e8",
+      "webp": "ce1570444b0a78b41b2a9cebc23a1aa82b14d5a51b0bea431428aafd04b4a161",
+      "jpg": {
+        "blob": "11947c745f245f244d1dafb3712a215a12d7fb67",
+        "size": 458104
+      },
+      "revision": "09af76bd2812302ae196797e77f74ac1e66356d8"
+    },
+    "digital-shamans-nonpbr-props-compose-03b.jpg": {
+      "uuid": "b4163916-b5c9-8d2f-acec-0b2bd71c4fdd",
+      "webp": "ee5921807cf15fe6e57bb9d74ddb97ea27b9a216eb49be5b848cc44e894e489c",
+      "jpg": {
+        "blob": "3db00e9b07a30f6cd3bf153fdba01de213c371a5",
+        "size": 434023
+      },
+      "revision": "09af76bd2812302ae196797e77f74ac1e66356d8"
+    },
+    "digital-shamans-nonpbr-props-compose-01.jpg": {
+      "uuid": "9cccaeba-d479-818c-b1ee-bdb11e51446c",
+      "webp": "090c1d93ba62f283ee4bafd023bb95bf165fe1419ea87b7cf1174e99353f22cc",
+      "jpg": {
+        "blob": "a13e957a5a7dbe89e2ec6fce3dbf7e5d307988a3",
+        "size": 484219
+      },
+      "revision": "09af76bd2812302ae196797e77f74ac1e66356d8"
+    },
+    "digital-shamans-nonpbr-props-compose-11.jpg": {
+      "uuid": "8ceedb3c-1ee5-8bea-97e3-eef866a17952",
+      "webp": "75f24144a07f19fc39a67c9398fe5ec7f163dcf4824b3d50e9190bd77f0555b8",
+      "jpg": {
+        "blob": "8b1ce6fb907cc7edc5549948dfb2d37154c5e10e",
+        "size": 665090
+      },
+      "revision": "09af76bd2812302ae196797e77f74ac1e66356d8"
+    },
+    "digital-shamans-nonpbr-props-compose-12.jpg": {
+      "uuid": "165e9143-5d96-80ca-a484-24ad1be0d986",
+      "webp": "f8e4c313af0942ed883e959e6b30b323f90452f50a48253d7776e1cb6d8dcc91",
+      "jpg": {
+        "blob": "6a65b1ed53712a70a7f0b34555a9984c3ed07014",
+        "size": 513732
+      },
+      "revision": "09af76bd2812302ae196797e77f74ac1e66356d8"
+    },
+    "digital-shamans-nonpbr-props-compose-13.jpg": {
+      "uuid": "02ca186a-372c-8bae-807c-cab869f80408",
+      "webp": "a6c65ccbabb1e30c95031ba528dd38dbcf3e4375cd5ef029ded2e761e84c2c09",
+      "jpg": {
+        "blob": "05dd2cf401665bbd317c1633f6d5e68c59a00c5c",
+        "size": 568203
+      },
+      "revision": "09af76bd2812302ae196797e77f74ac1e66356d8"
+    },
+    "digital-shamans-nonpbr-props-compose-07.jpg": {
+      "uuid": "8afecf0b-fa91-8c99-88db-873f76149bc8",
+      "webp": "844d0571e35ece62817c4cde7cbeb054128ae8a994ffccaf040312d1f7a62cd2",
+      "jpg": {
+        "blob": "fbaea10763adac88073c1633c128b0c022c63c61",
+        "size": 472248
+      },
+      "revision": "09af76bd2812302ae196797e77f74ac1e66356d8"
+    },
+    "digital-shamans-nonpbr-props-compose-08.jpg": {
+      "uuid": "c3986344-9faa-8fde-bba8-c005d068c50d",
+      "webp": "7b7bd28e547782036630a1961ce4153ea4993c933220e14929c7c75602b7948f",
+      "jpg": {
+        "blob": "f312eff328cf51f2c65cd2cafa3af7658e639fd5",
+        "size": 581198
+      },
+      "revision": "09af76bd2812302ae196797e77f74ac1e66356d8"
+    },
+    "digital-shamans-nonpbr-props-compose-10.jpg": {
+      "uuid": "ba0d54ee-cf8d-8d76-b317-d00e82b78714",
+      "webp": "f3363c8e0cf75dfe7cae1dcbc787a1aa4a4bab49126098f18861ffef95b6a414",
+      "jpg": {
+        "blob": "e7cbd4cf2a5a14ffe04cc06050a59689d80e63e1",
+        "size": 467830
+      },
+      "revision": "09af76bd2812302ae196797e77f74ac1e66356d8"
+    },
+    "digital-shamans-nonpbr-props-compose-09.jpg": {
+      "uuid": "9e8d8f09-5b1e-8c13-9542-97a7ce446dd8",
+      "webp": "46fe30d01e0294e8e8c41e8a04325893477280b76e9bcf1b8fb59c36dde7dc6e",
+      "jpg": {
+        "blob": "3a7f10653e5912b364756e4c402cf4c63c74a43d",
+        "size": 518615
+      },
+      "revision": "09af76bd2812302ae196797e77f74ac1e66356d8"
+    },
+    "digital-shamans-nonpbr-props-compose-14.jpg": {
+      "uuid": "0d358f0d-0971-88cb-96bd-337003854da4",
+      "webp": "7610fd794bbd18e2160731bf9ca6ba95dabe39a931a37e863a9200430e6bb527",
+      "jpg": {
+        "blob": "99eac89d2069063d148224eec2600c728a71dd57",
+        "size": 450256
+      },
+      "revision": "09af76bd2812302ae196797e77f74ac1e66356d8"
+    },
+    "digital-shamans-nonpbr-props-compose-15.jpg": {
+      "uuid": "c19fffe5-5b8d-8c94-914e-864ba04aefda",
+      "webp": "eb509d14543935445729c4fcd1286eb718e2e2db32271e49b459db88a9c4a44f",
+      "jpg": {
+        "blob": "f46959d1c8f1c258c355d03c7a5fc69720096a8e",
+        "size": 437127
+      },
+      "revision": "09af76bd2812302ae196797e77f74ac1e66356d8"
+    },
+    "digital-shamans-artur-perzyna-barriers-compose1-srgb.jpg": {
+      "uuid": "737e20ed-e470-80a2-9969-52c4f484e44d",
+      "webp": "41de2e77376471c3d9e78fe659b422c545bfce10e23519168ae1f841297e519f",
+      "jpg": {
+        "blob": "5d3a63a21eaac8cb5281dcefec9f9f68073d1406",
+        "size": 466498
+      },
+      "revision": "09af76bd2812302ae196797e77f74ac1e66356d8"
+    },
+    "digital-shamans-artur-perzyna-barriers-compose3-srgb.jpg": {
+      "uuid": "8a066528-6c7b-8a81-a932-836f08260a44",
+      "webp": "c8f9b3eb5f5f5c85d4be871326adb87bd2cadd9857bb1584dfb8cd5487ebe57e",
+      "jpg": {
+        "blob": "e7311380f0299c3c0bb0691e9629f6bcd30a4fcc",
+        "size": 503906
+      },
+      "revision": "09af76bd2812302ae196797e77f74ac1e66356d8"
+    },
+    "digital-shamans-artur-perzyna-barriers-compose5-srgb.jpg": {
+      "uuid": "7f6100e5-89e5-8f20-9427-d3cbeb72d628",
+      "webp": "60af6ae550c41277c9aaf28a17861d37e5f381a0eed56cece4a38380730a6c30",
+      "jpg": {
+        "blob": "4279f38cfa8e71e98c61aa8fe9575c7351500152",
+        "size": 658172
+      },
+      "revision": "09af76bd2812302ae196797e77f74ac1e66356d8"
+    },
+    "digital-shamans-artur-perzyna-barriers-compose6-srgb.jpg": {
+      "uuid": "4eea4031-3e64-871c-8cdd-7a1f41985596",
+      "webp": "2e5114d464aa9b4b79f7a6390daefb0dcbe6ad55c4e50571e032ce9aff9ddc97",
+      "jpg": {
+        "blob": "bd0bab713afb08181344685d94bef918490ae0fc",
+        "size": 653309
+      },
+      "revision": "09af76bd2812302ae196797e77f74ac1e66356d8"
+    }
+  },
+  "firearms": {
+    "digital-shamans-artur-perzyna-weapon-barrett-compose1.jpg": {
+      "uuid": "25c72b7c-8c6e-861a-b7cf-e0205919539a",
+      "webp": "72585e266a1b6926311ab099a08f4fa701e21f13eac2675e715284cbff990380",
+      "jpg": {
+        "blob": "904e0c3e16cf33fcdd6e9a564ae862357d33fd84",
+        "size": 447874
+      },
+      "revision": "09af76bd2812302ae196797e77f74ac1e66356d8"
+    },
+    "digital-shamans-artur-perzyna-weapon-dsr50-compose2.jpg": {
+      "uuid": "9c36430e-6ae8-8e7b-8da4-0d09b73fe099",
+      "webp": "8a14586ab12104753bf7fc78866c09f10a1994b14d16eb08e3a2752a42dd51d7",
+      "jpg": {
+        "blob": "e9d1e38743ed3a4aa730adb74c65cff30e25d11a",
+        "size": 400647
+      },
+      "revision": "09af76bd2812302ae196797e77f74ac1e66356d8"
+    },
+    "digital-shamans-artur-perzyna-weapon-dsr50-compose1.jpg": {
+      "uuid": "0a4439f3-b90c-805b-9bd7-fb1a175976b4",
+      "webp": "2f4248b9c89076c458b265ec3040b04f874a1cef028c13900cdba0d2a132ab99",
+      "jpg": {
+        "blob": "0156860403fdee6d424410a0cdc29a04fd325ae8",
+        "size": 425569
+      },
+      "revision": "09af76bd2812302ae196797e77f74ac1e66356d8"
+    },
+    "digital-shamans-artur-perzyna-weapon-aw50-compose2.jpg": {
+      "uuid": "2af60757-da77-8165-8478-b7dbcf2ef801",
+      "webp": "6255e3b5890479567eb0c3b1de01a8b339e9443627ded0e588af5131fca1e5dc",
+      "jpg": {
+        "blob": "721434b79473110a7e75a59076525183b848f371",
+        "size": 396847
+      },
+      "revision": "09af76bd2812302ae196797e77f74ac1e66356d8"
+    },
+    "digital-shamans-artur-perzyna-weapon-aw50-compose1.jpg": {
+      "uuid": "b8d2370b-c533-860b-a69a-51f2fb5caaab",
+      "webp": "e7af55c4c9e8a552212cabf02de6280f240666b0a43f5fc780c35e7e6a2f0100",
+      "jpg": {
+        "blob": "41559265aa865124a92dc1ea08fa795fdfe06835",
+        "size": 394697
+      },
+      "revision": "09af76bd2812302ae196797e77f74ac1e66356d8"
+    },
+    "digital-shamans-artur-perzyna-weapon-cheytac-compose.jpg": {
+      "uuid": "09c19b5f-1d32-8341-b718-687ccac65ed6",
+      "webp": "f16af903cca322fa0e07d961877143e49d1a797e633ba20f73541d4262068b0f",
+      "jpg": {
+        "blob": "741c4ee62556dbaa951224309fb33e35bfd12795",
+        "size": 422979
+      },
+      "revision": "09af76bd2812302ae196797e77f74ac1e66356d8"
+    },
+    "digital-shamans-artur-perzyna-weapon-remington-compose1.jpg": {
+      "uuid": "6bdfd258-e359-8825-bbfe-0a9a77adf85f",
+      "webp": "4f925c723578c7ee8afd202b9c30b8cdd6a5df5804309be01c366e4b1b6c41d3",
+      "jpg": {
+        "blob": "f75bd34b495781ce3e7f012a09d729d72d5f8436",
+        "size": 561481
+      },
+      "revision": "09af76bd2812302ae196797e77f74ac1e66356d8"
+    },
+    "digital-shamans-artur-perzyna-weapon-remington-compose2.jpg": {
+      "uuid": "971fa214-9a42-84b9-ba88-0d56c9dfda79",
+      "webp": "98f192ee8d9fdf40f0e18a33e9d27bc9f2f8d4737390c6b09db970177f663801",
+      "jpg": {
+        "blob": "26b1162206e5eb80b232ddfb5385ded2a0ff2921",
+        "size": 464730
+      },
+      "revision": "09af76bd2812302ae196797e77f74ac1e66356d8"
+    },
+    "digital-shamans-artur-perzyna-weapon-vintorez-compose.jpg": {
+      "uuid": "ccffcce6-2b54-8200-a474-23711a5e4716",
+      "webp": "18c0fe9191a3a662ab99759c0346326eacf5d623f6cfc239e780ff0e1867565a",
+      "jpg": {
+        "blob": "564db836aec18e1ef697e0f6aa025faa4b4b6117",
+        "size": 436935
+      },
+      "revision": "09af76bd2812302ae196797e77f74ac1e66356d8"
+    },
+    "digital-shamans-artur-perzyna-weapon-m24-compose.jpg": {
+      "uuid": "da1c17d7-109c-80e0-af69-256e604536b6",
+      "webp": "bea70f6e935380e439abdc61e72250c144fae0eb140492c87646430f0f8a5e94",
+      "jpg": {
+        "blob": "552f8994c18978b9d6fc4993b852828219445c81",
+        "size": 600707
+      },
+      "revision": "09af76bd2812302ae196797e77f74ac1e66356d8"
+    },
+    "digital-shamans-artur-perzyna-weapon-xm312-compose.jpg": {
+      "uuid": "b09bf554-076f-8ac8-b1c4-353e3d9c6943",
+      "webp": "b1cc44bd65ba3d377ec0e508365471f99f842841e0ce9cc43cdd570788017b78",
+      "jpg": {
+        "blob": "b15b1dcb6b4a9889f037cdc56510c9b0b6a845d0",
+        "size": 488759
+      },
+      "revision": "09af76bd2812302ae196797e77f74ac1e66356d8"
+    },
+    "digital-shamans-artur-perzyna-weapon-vintorez-night-compose1.jpg": {
+      "uuid": "0f390f92-2338-8d86-8b08-801277ef3e4d",
+      "webp": "b6fabce05c1a08ebe89f6135a76d126fcb8fa21ff0eb5cbd7f96908da7f20f95",
+      "jpg": {
+        "blob": "c2b38d5424d3973af1fc74a09df73d2938da101f",
+        "size": 421272
+      },
+      "revision": "09af76bd2812302ae196797e77f74ac1e66356d8"
+    }
+  }
+}

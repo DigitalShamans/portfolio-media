@@ -129,3 +129,12 @@ Store receipts in `_data/rendition-receipts/<gallery>.json` with the policy ID i
 - Record WebP quality, method, resize and ICC. For either tuned format, include measured byte counts keyed by quality under `tuning.attempts`. Show that the initial quality exceeded the limit and that the final measurement matches the delivered file.
 - Verify SDR and HDR properties, colour, map dimensions, UUIDs, order, independent WebP and approved JPG fallbacks, and exact file hashes. Report the maximum and mean per preview format. Block publication on any failure.
 - The private legacy publisher may reuse unchanged bytes. It must stop before producing or uploading new public previews until it supports this specification. Preserve protected media and unpublished originals.
+
+## Props and Firearms during PNG migration
+
+The owner retained 22 Props and 12 Firearms placements that lack PNG sources at revision
+`75b4445`. The snapshot in `legacy-jpg-webp.json` pins their existing UUIDs, names, WebP
+SHA-256, JPG blobs, sizes and delivery revisions. These unchanged legacy pairs remain
+available without AVIF certification. Eight old WebPs exceed the new preview limit.
+Do not add entries or use this exception for edits. Any replacement must supply the
+full validated set. Shared placements, AVIF routes and receipts always use normal checks.

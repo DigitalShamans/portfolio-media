@@ -657,5 +657,29 @@ class RenditionTests(unittest.TestCase):
                 self.assertEqual(gate.affected(root, 'base'), {'example': {'1440p/one.webp'}})
 
 
+
+class LegacyPairTests(unittest.TestCase):
+    def test_only_exact_original_pairs_remain_eligible(self):
+        root = HERE.parent
+        pins = gate.read_json(HERE / 'legacy-jpg-webp.json')
+        self.assertEqual({key: len(rows) for key, rows in pins.items()}, {'props': 22, 'firearms': 12})
+        for gallery in pins:
+            records = gate.members(gate.read_json(root / 'galleries' / gallery / 'gallery.json'))
+            routes = delivery.records(root).get(gallery, {})
+            old = gate.unchanged_fallbacks(root, gallery, records, routes, {})
+            if not old:
+                continue
+            name = sorted(old)[0]
+            self.assertEqual(records[name], pins[gallery][name]['uuid'])
+            with self.assertRaisesRegex(ValueError, 'changed legacy'):
+                gate.unchanged_fallbacks(root, gallery, {name: UUID}, {}, {})
+            with self.assertRaisesRegex(ValueError, 'incomplete conversion'):
+                gate.unchanged_fallbacks(root, gallery, records, {'4k/' + records[name] + '.avif': {}}, {})
+            read_bytes = Path.read_bytes
+            with patch.object(Path, 'read_bytes', autospec=True, side_effect=lambda path:
+                              b'changed' if path.suffix == '.webp' else read_bytes(path)):
+                with self.assertRaisesRegex(ValueError, 'changed legacy'):
+                    gate.unchanged_fallbacks(root, gallery, records, {}, {})
+
 if __name__ == '__main__':
     unittest.main()
