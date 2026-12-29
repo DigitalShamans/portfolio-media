@@ -492,9 +492,22 @@ def portfolio_filter_data(galleries):
     return {'revision': revision, **result}
 
 
+def release_state(root):
+    # PR builds do not write the deployment marker. Use the same committed
+    # replacement revisions as the Pages build, including for shared pairs.
+    manifest = root / '_data/public-webp-releases.json'
+    state = root / 'gallery-webp-state.json'
+    releases = json.loads(manifest.read_bytes())['releases'] if manifest.is_file() else {}
+    if not state.is_file():
+        return {'releases': releases}
+    data = json.loads(state.read_bytes())
+    if manifest.is_file() and data.get('releases') != releases:
+        raise ValueError('Gallery publication marker disagrees with the committed JPG revisions')
+    return data
+
+
 if __name__ == '__main__':
-    state = ROOT / 'gallery-webp-state.json'
-    release = json.loads(state.read_text(encoding='utf-8')) if state.is_file() else {}
+    release = release_state(ROOT)
     tracked = {path: digest for path, digest in tracked_versions('galleries')
                if path.suffix.lower() not in IMAGE_SUFFIXES or (ROOT / path).is_file()}
     webps = gallery_webp_versions(tracked, release)
