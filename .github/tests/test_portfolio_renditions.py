@@ -32,6 +32,17 @@ GOOD_INFO = ''' * Resolution: 2560x1440
 
 
 class FeedbackTests(unittest.TestCase):
+    def test_hdr_fingerprint_is_independent_of_host_byte_order_and_sensitive_to_one_code_value(self):
+        import numpy as np
+        from portfolio_avif import hdr_samples_sha256
+        frame = np.array([[[1, 257, 40000], [65535, 18, 19]]], dtype="<u2")
+        before = hdr_samples_sha256(frame)
+        self.assertEqual(before, hdr_samples_sha256(frame.astype(">u2")))
+        self.assertNotEqual(before, hdr_samples_sha256(frame.reshape(2, 1, 3)))
+        frame[0, 0, 0] += 1
+        self.assertNotEqual(before, hdr_samples_sha256(frame))
+
+
     def test_interrupted_retry_reuses_only_verified_pass_bytes(self):
         from portfolio_avif import PassCheckpoints
         import zipfile

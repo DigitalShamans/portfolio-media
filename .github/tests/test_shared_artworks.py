@@ -62,6 +62,31 @@ class SharedArtworkTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             apply()
 
+    def test_membership_is_derived_even_if_owner_no_longer_displays_the_art(self):
+        (self.root / "galleries/owner/gallery.json").write_text("[]")
+        new = self.root / "galleries/third/gallery.json"
+        new.parent.mkdir()
+        new.write_text(json.dumps([{"image": "same.jpg", "artworkIds": [self.uid]}]))
+        self.binding["galleries"] = ["retired"]
+        result = shared_artworks.sources(self.root, self.delivery)
+        self.assertEqual(result, {("curated", "same.jpg"): "owner", ("third", "same.jpg"): "owner"})
+        self.assertEqual(result.stored["owner"]["same.jpg"], self.uid)
+        new.write_text("[]")
+        (self.root / "galleries/curated/gallery.json").write_text("[]")
+        self.assertFalse(shared_artworks.sources(self.root, self.delivery))
+
+    def test_new_shared_selection_uses_catalogue_file_and_requires_public_approval(self):
+        self.delivery = {}
+        media = [{"role": "preview", "url": "/galleries/owner/1440p/same.webp"}]
+        (self.root / "artworks.json").write_text(json.dumps({"artworks": {self.uid: {"media": media}}}))
+        with self.assertRaisesRegex(ValueError, "No approved original"):
+            shared_artworks.sources(self.root, self.delivery)
+        approval = self.root / "_data/public-gallery-originals.json"
+        approval.parent.mkdir()
+        approval.write_text(json.dumps({"galleries": {"owner": {"same.jpg": {"blob": "a"*40}}}}))
+        result = shared_artworks.sources(self.root, self.delivery)
+        self.assertEqual(result["curated", "same.jpg"], "owner")
+
     def test_explicit_placement_only(self):
         result = shared_artworks.sources(self.root, self.delivery)
         self.assertEqual(result, {("owner", "same.jpg"): "owner", ("curated", "same.jpg"): "owner"})
