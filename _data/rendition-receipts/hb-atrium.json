@@ -1,0 +1,377 @@
+{
+  "specification": "ds-portfolio-adaptive-avif-2026-12-26-v5",
+  "files": {
+    "1440p/Hall_Atrium_Ground_01_4k_Logos.webp": {
+      "artworkId": "2e1a414b-22c6-801a-baab-2f429864d391",
+      "sourceBlob": "6fef56ba4d75e268b19972e8f529592445b84983",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 416464,
+      "sha256": "58cd1ce71606c0b6c15fefea71ae86715ab5fe17cafdc905487b2affcae40bec",
+      "recipe": {
+        "quality": 91,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 450650,
+          "91": 416464
+        }
+      },
+      "repairOf": "e6c7dfccc46f3ae41ecf2611c059b30b52b3a43f",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8"
+    },
+    "1440p/Hall_Final_IntermediaryB_01_4k_Logos.webp": {
+      "artworkId": "f8678790-ec73-8531-b08d-f6b8b385306e",
+      "sourceBlob": "2ca79e9e3068ebbe216e941a817f3693ccafec77",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 424670,
+      "sha256": "c8ca2cb12765ccc07a7b27fe0dcb5513117057c3d05fd7f037bbf26cf795e448",
+      "recipe": {
+        "quality": 88,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 623250,
+          "91": 569264,
+          "90": 517508,
+          "89": 463054,
+          "88": 424670
+        }
+      },
+      "repairOf": "9c4e77458e5ff7e32b36401e841387a4930fead6",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8"
+    },
+    "1440p/Hall_Final_IntermediaryB_03_4k_Logos.webp": {
+      "artworkId": "fa508a55-14f2-8005-b510-3b217e0030b9",
+      "sourceBlob": "b01269e2365d360dcf856a0b5035689bbf88dab0",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 441440,
+      "sha256": "7347846645772f3f1f2f7923f27b5b455ba46b967be781a5c59b584c513d8d30",
+      "recipe": {
+        "quality": 87,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 638090,
+          "91": 588942,
+          "90": 545592,
+          "89": 517398,
+          "88": 486580,
+          "87": 441440
+        }
+      },
+      "repairOf": "9360ddf345c654c9935d834def84600ad56fc59f",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8"
+    },
+    "1440p/Hall_Final_Office_02_4k_Logos.webp": {
+      "artworkId": "8d42442f-3102-8f21-a3c7-92219ac98e61",
+      "sourceBlob": "446119ed544c844413f861fea1bf245bcb9617ad",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 437874,
+      "sha256": "b9360cd75fa34c97daf3cfbaf1358129bf48063f9f9cb3a5ec422dc943a8ed82",
+      "recipe": {
+        "quality": 90,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 517074,
+          "91": 479298,
+          "90": 437874
+        }
+      },
+      "repairOf": "f57a9f4766b603a2e547266f827807b4e9bf60be",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8"
+    },
+    "1440p/Hall_Final_Office_06_4k_Logos.webp": {
+      "artworkId": "50f57590-6b41-8100-abf5-cdd3870e57d7",
+      "sourceBlob": "66ea4e8fc8205c82b3003f04ce23b4da139c7238",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 414570,
+      "sha256": "b1115e0c0587f628d7dd8da4a48ee0594a183b07d704e864884686279a8eaec9",
+      "recipe": {
+        "quality": 90,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 496512,
+          "91": 466860,
+          "90": 414570
+        }
+      },
+      "repairOf": "e9977f2c056dd29a585c390b64e982b4d04b0115",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8"
+    },
+    "1440p/Hall_Final_Office_07_4k_Logos.webp": {
+      "artworkId": "9cdf7804-8c12-80b8-b9e9-c93188a00d58",
+      "sourceBlob": "1059ab2ef4c5da2d6df60aee0e34917248b840f1",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 424696,
+      "sha256": "45deb69d71939b67cefe840ce1caff93263e52c3002862e65dfc9a5e2860f378",
+      "recipe": {
+        "quality": 89,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 547566,
+          "91": 502814,
+          "90": 454580,
+          "89": 424696
+        }
+      },
+      "repairOf": "a03edd96e617c86a748a05882aedd70018356a04",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8"
+    },
+    "1440p/Hall_Technical_LightProbes_01_4k_Logos.webp": {
+      "artworkId": "921d6302-01e6-85ed-8dac-c3a4f23e50c8",
+      "sourceBlob": "4b8cf2c085e5006408bb43b341843d0fd68edb28",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 435238,
+      "sha256": "90ea308c5e27eaf45e8bb1f244e8dcee85f24deac752a8e91a27954af3321337",
+      "recipe": {
+        "quality": 83,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 640692,
+          "91": 610350,
+          "90": 583558,
+          "89": 553176,
+          "88": 534094,
+          "87": 505180,
+          "86": 487598,
+          "85": 468330,
+          "84": 455854,
+          "83": 435238
+        }
+      },
+      "repairOf": "31ccf639c8eb974c7ab4aa351ada51b16617d3e3",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8"
+    },
+    "1440p/Hall_Technical_LightProbes_02_4k_Logos.webp": {
+      "artworkId": "7d17f723-6068-8546-9a95-784d15fb9669",
+      "sourceBlob": "3dff19fe709ee59ed12aa24f54c27ff3105f5308",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 441146,
+      "sha256": "19edf5d8ea4d95eb63729eadc166e1235ff06e7695d862526f628bf9db8158fc",
+      "recipe": {
+        "quality": 84,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 699104,
+          "91": 648048,
+          "90": 606436,
+          "89": 573236,
+          "88": 544834,
+          "87": 523428,
+          "86": 495068,
+          "85": 464226,
+          "84": 441146
+        }
+      },
+      "repairOf": "d593525147adb5a9b1036b9ef53b15070ad5c04f",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8"
+    },
+    "1440p/Hall_Technical_LightProbes_04_4k_Logos.webp": {
+      "artworkId": "33f5103a-89b7-825b-b959-4ab91cf5c404",
+      "sourceBlob": "d7c2e4dc46b5cfc170d0d993f3c422238bd3e905",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 449930,
+      "sha256": "bd79e2daaeb4d738bbb5a31643cf9bbe58498530a10442541e90934bfacf88e4",
+      "recipe": {
+        "quality": 91,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 498558,
+          "91": 449930
+        }
+      },
+      "repairOf": "4859b224aec8d75699c1ce27c21abacb0dbaf591",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8"
+    },
+    "1440p/Hall_Technical_Wireframe_01_4k_Logos.webp": {
+      "artworkId": "e60444bb-98b0-83d4-902d-dc007d5a0a5e",
+      "sourceBlob": "922cc71b6d863937310b007ebe06c73ce5ebd279",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 446996,
+      "sha256": "1c9648e93409668c5d4f8f02484295d4073d965ee7f348e8bbe4d6556039ce12",
+      "recipe": {
+        "quality": 75,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 946406,
+          "91": 888190,
+          "90": 830122,
+          "89": 777768,
+          "88": 744432,
+          "87": 704064,
+          "86": 676454,
+          "85": 646102,
+          "84": 618518,
+          "83": 592644,
+          "82": 574300,
+          "81": 552512,
+          "80": 538332,
+          "79": 511868,
+          "78": 497460,
+          "77": 479662,
+          "76": 466062,
+          "75": 446996
+        }
+      },
+      "repairOf": "451376aa4a89bd8247a7cea3b7444b07414e0ba5",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8"
+    },
+    "1440p/Hall_Technical_Wireframe_02_4k_Logos.webp": {
+      "artworkId": "7784867a-fd78-8232-8fd4-49b3bac5c724",
+      "sourceBlob": "8306ddfa6a9dd66388e97f663f17392e252ddfaf",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 431990,
+      "sha256": "1322c2ea521e5d38fc5033d20e298802f8390478743cc5c7819ffe385490bc81",
+      "recipe": {
+        "quality": 78,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 874310,
+          "91": 802460,
+          "90": 770698,
+          "89": 713220,
+          "88": 672992,
+          "87": 637210,
+          "86": 606094,
+          "85": 579990,
+          "84": 558634,
+          "83": 523232,
+          "82": 504180,
+          "81": 486092,
+          "80": 468508,
+          "79": 451400,
+          "78": 431990
+        }
+      },
+      "repairOf": "b96951ff9e49f701cf023e68bd4cff57711aa31e",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8"
+    },
+    "1440p/Hall_Technical_Wireframe_03_4k_Logos.webp": {
+      "artworkId": "8ea963d8-1291-80a4-a9df-95a8c145408a",
+      "sourceBlob": "97802873d4f108d8b66d35ff0ea84e8b5d0fabed",
+      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 449752,
+      "sha256": "2ce1e54ba8f6b502bbc45c7180eca0d7bc3721d9f81721b2d4084aee51dd02a8",
+      "recipe": {
+        "quality": 86,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 726910,
+          "91": 636084,
+          "90": 582372,
+          "89": 528726,
+          "88": 501512,
+          "87": 482544,
+          "86": 449752
+        }
+      },
+      "repairOf": "71468e6962e2c49ac7b7736dc61c5fb1967e5a47",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8"
+    }
+  }
+}

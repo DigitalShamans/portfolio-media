@@ -1135,6 +1135,33 @@
         "controller": "measured-chroma-response-v3",
         "previous": []
       }
+    },
+    "1440p/digital-shamans-artur-perzyna-weapon-m24-compose.webp": {
+      "artworkId": "da1c17d7-109c-80e0-af69-256e604536b6",
+      "sourceBlob": "f4e65f79cbcc75cf8b2c6adbb926f04ea30492d7",
+      "sourceRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "sourceWidth": 1920,
+      "sourceHeight": 1080,
+      "width": 1920,
+      "height": 1080,
+      "bytes": 442350,
+      "sha256": "da241790554ea957fc52547519616fabf9da226c06748e43bfcad91d989c3443",
+      "recipe": {
+        "quality": 90,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 510010,
+          "91": 467826,
+          "90": 442350
+        }
+      },
+      "repairOf": "a2ca1ab4c3ff64e818107c47c8265a316f5902f7",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8"
     }
   }
 }
