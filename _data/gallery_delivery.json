@@ -156,6 +156,7 @@
   "public_originals_revision": "e165ca6f5b664e4469bbf4fec1ae6623d1e34942",
   "shared_artworks": {
     "52356079-2419-86c8-8533-f7c19f035daa": {
+      "initialFallback": {"jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8", "webpBlob": "650f6fd99645eba5192d0a3c6662834dcf3e3f8a"},
       "sourceGallery": "carve-snowboarding-vr-concept-art-design",
       "deliveryGallery": "carve-snowboarding-vr-concept-art-design",
       "original": "digital-shamans-digitalshamans-powder-enviro-concept-01vr.jpg",
@@ -165,6 +166,7 @@
       ]
     },
     "5985672a-ef4b-8538-9c01-88631215aa7c": {
+      "initialFallback": {"jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8", "webpBlob": "bd83a329a0354374d9fc2821ee291ec66498fe0b"},
       "sourceGallery": "carve-snowboarding-vr-concept-art-design",
       "deliveryGallery": "carve-snowboarding-vr-concept-art-design",
       "original": "digital-shamans-digitalshamans-powder-enviro-concept-04.jpg",
@@ -174,6 +176,7 @@
       ]
     },
     "b4364443-9853-89ca-9496-a40f053660ea": {
+      "initialFallback": {"jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8", "webpBlob": "829a4b49f657fc3c2c81b61e6316502ef59d25ee"},
       "sourceGallery": "carve-snowboarding-vr-concept-art-design",
       "deliveryGallery": "carve-snowboarding-vr-concept-art-design",
       "original": "digital-shamans-digitalshamans-powder-cabin-concept-07.jpg",
@@ -183,6 +186,7 @@
       ]
     },
     "97b46165-9ac4-8a2c-8884-b39216fa7285": {
+      "initialFallback": {"jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8", "webpBlob": "d632ff9825d5b9608571db75b120037b6797ad2d"},
       "sourceGallery": "carve-snowboarding-vr-concept-art-design",
       "deliveryGallery": "carve-snowboarding-vr-concept-art-design",
       "original": "digital-shamans-digitalshamans-powder-enviroassets-concept-05.jpg",
@@ -192,6 +196,7 @@
       ]
     },
     "5d72be02-e36c-845a-b5b1-3a8529a701f4": {
+      "initialFallback": {"jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8", "webpBlob": "bdc3bbbcbdcd826dd73942af6eb758573d88b9d3"},
       "sourceGallery": "slag",
       "deliveryGallery": "slag",
       "original": "artur-perzyna-2014-compose4-canyon.jpg",
@@ -201,6 +206,7 @@
       ]
     },
     "d3aabb4e-ccd2-82e5-bd9f-64c747f2c1be": {
+      "initialFallback": {"jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8", "webpBlob": "a34b269e1a2db17c9a92acee3c7f8dadf8d521d4"},
       "sourceGallery": "slag",
       "deliveryGallery": "slag",
       "original": "artur-perzyna-2014-compose9-day.jpg",
@@ -210,6 +216,7 @@
       ]
     },
     "c3251a1b-cc61-8332-b182-6633191a2727": {
+      "initialFallback": {"jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8", "webpBlob": "6f1d7f07908499a5064a6f0a9646866b758be440"},
       "sourceGallery": "stylised-artworks",
       "deliveryGallery": "stylised-artworks",
       "original": "the-digital-shaman-presentation-front-ue5-top.jpg",
@@ -219,6 +226,7 @@
       ]
     },
     "23a0af21-4c9f-8056-9989-d67125d1ef74": {
+      "initialFallback": {"jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8", "webpBlob": "a3b8cd24670c25da74597767973552008cb6f261"},
       "sourceGallery": "stylised-artworks",
       "deliveryGallery": "stylised-artworks",
       "original": "the-digital-shaman-presentation-front-ue5-bottom.jpg",
@@ -228,6 +236,7 @@
       ]
     },
     "bc251745-f251-829b-b3bc-7c5457e434ba": {
+      "initialFallback": {"jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8", "webpBlob": "0831d582516550cbf268f05c817e8ddf59080e34"},
       "sourceGallery": "stylised-artworks",
       "deliveryGallery": "stylised-artworks",
       "original": "the-digital-shaman-presentation-3-4-wireframe-02.jpg",
@@ -237,6 +246,7 @@
       ]
     },
     "b8a3de06-1546-8fa9-a77e-4ca48dacecb7": {
+      "initialFallback": {"jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8", "webpBlob": "1f5a8afc4b7b96fb5228a5ffef3737d545284b93"},
       "sourceGallery": "stylised-artworks",
       "deliveryGallery": "stylised-artworks",
       "original": "the-digital-shaman-presentation-3-4-wireframe-01.jpg",
@@ -246,6 +256,7 @@
       ]
     },
     "42683541-6f3a-8114-bc96-4d683700689b": {
+      "initialFallback": {"jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8", "webpBlob": "940415a521b12e72cf884e352ba5084caf237b03"},
       "sourceGallery": "stylised-artworks",
       "deliveryGallery": "stylised-artworks",
       "original": "Presentation-SP-Front.jpg",
@@ -255,6 +266,7 @@
       ]
     },
     "570cde95-09c6-896a-b2c9-883fd4c09191": {
+      "initialFallback": {"jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8", "webpBlob": "c200d9feca23fca3770f16f76d618b47bf1686fc"},
       "sourceGallery": "stylised-artworks",
       "deliveryGallery": "stylised-artworks",
       "original": "the-digital-shaman-artur-perzyna-battlezone-presentation-a10-impr-denoised-m.jpg",
@@ -264,6 +276,7 @@
       ]
     },
     "eee37d0d-f7e5-8f64-bb39-51a82e195b36": {
+      "initialFallback": {"jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8", "webpBlob": "759baacca255f8ce572f6279543ed73b81f86088"},
       "sourceGallery": "stylised-artworks",
       "deliveryGallery": "stylised-artworks",
       "original": "the-digital-shaman-artur-perzyna-battlezone-presentation-a00b-impr2-denoised-m.jpg",
@@ -273,6 +286,7 @@
       ]
     },
     "65e2aebb-8a8a-8471-aad0-be9ae02b7d91": {
+      "initialFallback": {"jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8", "webpBlob": "ed93555c0bfc5e4eee77a40ba34006162881a540"},
       "sourceGallery": "stylised-artworks",
       "deliveryGallery": "stylised-artworks",
       "original": "the-digital-shaman-artur-perzyna-2014-compose4-abstract-denoised.jpg",
@@ -282,6 +296,7 @@
       ]
     },
     "e8f1086e-1a02-86e3-8683-5d3f6137981a": {
+      "initialFallback": {"jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8", "webpBlob": "d7fb93f48005b3b7c42817f5db8f8384c5cffea2"},
       "sourceGallery": "stylised-artworks",
       "deliveryGallery": "stylised-artworks",
       "original": "the-digital-shaman-artur-perzyna-2014-compose2-blue-denoised.jpg",
@@ -291,6 +306,7 @@
       ]
     },
     "5a6bd0c7-db2c-837f-8341-8bf0e5cd4423": {
+      "initialFallback": {"jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8", "webpBlob": "96c285404602db8f1f606350010d40fe685df42a"},
       "sourceGallery": "survisland",
       "deliveryGallery": "survisland",
       "original": "digital-shamans-fishtraps-color-01-portfolio.jpg",
@@ -300,6 +316,7 @@
       ]
     },
     "2d674537-a4f0-8837-882a-e93330698060": {
+      "initialFallback": {"jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8", "webpBlob": "d49d6b130b3687b54a4bdb6d1fbdf9ca34864c73"},
       "sourceGallery": "survisland",
       "deliveryGallery": "survisland",
       "original": "digital-shamans-trap-element-tree-02d-portfolio.jpg",
@@ -309,6 +326,7 @@
       ]
     },
     "be4d292f-c6e3-8770-b5c8-55786e1973af": {
+      "initialFallback": {"jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8", "webpBlob": "85da55cc21dec6b6a9f6c6db709b91764fd8224c"},
       "sourceGallery": "survisland",
       "deliveryGallery": "survisland",
       "original": "digital-shamans-ds-supertrampers-survisland-prototype-d-05.jpg",
@@ -318,6 +336,7 @@
       ]
     },
     "39899f91-fb66-8db0-8c38-dacee41def0b": {
+      "initialFallback": {"jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8", "webpBlob": "6048b3f409245cb72e8db4c0cfbe44e95551fb02"},
       "sourceGallery": "survisland",
       "deliveryGallery": "survisland",
       "original": "digital-shamans-trap-element-hooks-color.jpg",
@@ -327,6 +346,7 @@
       ]
     },
     "feba7cdf-8817-88da-85b0-f62d2acaa546": {
+      "initialFallback": {"jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8", "webpBlob": "6b1b5417314b9a1679224ae63b0d77a96cdc7859"},
       "sourceGallery": "survisland",
       "deliveryGallery": "survisland",
       "original": "digital-shamans-trap-element-coconut-watermelon-traps-b.jpg",
@@ -336,6 +356,7 @@
       ]
     },
     "f0c9aeb5-5a00-8614-bd4e-5b6cf995d4ea": {
+      "initialFallback": {"jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8", "webpBlob": "f0ee238447a7d92f15ae6e1c69ea86ea7a34362e"},
       "sourceGallery": "survisland",
       "deliveryGallery": "survisland",
       "original": "digital-shamans-trap-element-coconuts-watermelons.jpg",
@@ -345,6 +366,7 @@
       ]
     },
     "55eaa407-a736-828e-89bc-cc5a3eccf3e3": {
+      "initialFallback": {"jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8", "webpBlob": "8a971e92ed6c18ce50995d585eba46e784b739f7"},
       "sourceGallery": "survisland",
       "deliveryGallery": "survisland",
       "original": "digital-shamans-ds-supertrampers-survisland-prototype-d-06.jpg",
@@ -354,6 +376,7 @@
       ]
     },
     "d9984b60-7243-8241-a160-8c9b70312a47": {
+      "initialFallback": {"jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8", "webpBlob": "015ee20fa81c90301c75b528de0896d5d0e3f85d"},
       "sourceGallery": "survisland",
       "deliveryGallery": "survisland",
       "original": "digital-shamans-trap-element-funnels-02.jpg",
@@ -363,6 +386,7 @@
       ]
     },
     "7bbb2f76-92a1-8727-84bf-622c8484ee6d": {
+      "initialFallback": {"jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8", "webpBlob": "a724942f4f276254f0f52101bc1a4ee08dbb01ec"},
       "sourceGallery": "survisland",
       "deliveryGallery": "survisland",
       "original": "digital-shamans-digital-shamans-sketches-fishing-traps-c02-4k.jpg",
@@ -372,6 +396,7 @@
       ]
     },
     "c6dd8718-f583-8ec3-aacc-c1236ee2601f": {
+      "initialFallback": {"jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8", "webpBlob": "45ab8a612d5bc1f11815dc799e2cdae4b17c07b5"},
       "sourceGallery": "survisland",
       "deliveryGallery": "survisland",
       "original": "digital-shamans-digital-shamans-sketches-fishing-traps-b07-4k.jpg",
@@ -381,6 +406,7 @@
       ]
     },
     "5bd189ec-9fb1-8337-a501-49c15964d397": {
+      "initialFallback": {"jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8", "webpBlob": "4fa477bc974d1b4dfd8e423e6ddef5cc4a02725c"},
       "sourceGallery": "survisland",
       "deliveryGallery": "survisland",
       "original": "digital-shamans-trap-element-modular-funnel-basket.jpg",
@@ -390,6 +416,7 @@
       ]
     },
     "8cb95b1b-53af-8e6b-b4f0-191bf8d94ca5": {
+      "initialFallback": {"jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8", "webpBlob": "9b3a0e86c5ebad85a10507a8bf35786038640b2b"},
       "sourceGallery": "survisland",
       "deliveryGallery": "survisland",
       "original": "digital-shamans-trap-element-modular-funnel-basket-02.jpg",
@@ -399,6 +426,7 @@
       ]
     },
     "52fdef54-8318-8bad-868a-209df77b48e7": {
+      "initialFallback": {"jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8", "webpBlob": "661c75babccaa63b805615502f9f21fa26d6986f"},
       "sourceGallery": "survisland",
       "deliveryGallery": "survisland",
       "original": "digital-shamans-digital-shamans-sketches-animal-traps-03b-v4-comment-breakdown-4k.jpg",
@@ -408,6 +436,7 @@
       ]
     },
     "4d5914f1-380f-81be-9127-47599d8c5dae": {
+      "initialFallback": {"jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8", "webpBlob": "e047211c794eb657c42c7948a6db59b935c7dd52"},
       "sourceGallery": "survisland",
       "deliveryGallery": "survisland",
       "original": "digital-shamans-trap-element-an-arrow-and-a-spear-b.jpg",
@@ -417,6 +446,7 @@
       ]
     },
     "cb13c5b9-47ab-89f2-b7ab-f66dd7933fa3": {
+      "initialFallback": {"jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8", "webpBlob": "06bf4c9440a5bca2c4b4073842ffa98cb2e8b583"},
       "sourceGallery": "survisland",
       "deliveryGallery": "survisland",
       "original": "digital-shamans-trap-element-tunnel-fish-trap.jpg",
@@ -426,6 +456,7 @@
       ]
     },
     "bb8109bc-de96-883e-b713-0619b5d33cf7": {
+      "initialFallback": {"jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8", "webpBlob": "6100b979a4140f28cfaf410f5bfe9a1e0822d904"},
       "sourceGallery": "survisland",
       "deliveryGallery": "survisland",
       "original": "digital-shamans-ds-supertrampers-survisland-prototype-d-07b.jpg",
@@ -435,6 +466,7 @@
       ]
     },
     "f17d0023-c4e1-8263-8ccc-b48fe1b68346": {
+      "initialFallback": {"jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8", "webpBlob": "8945def25f223000d3936b326735c7e0bcc5bc6a"},
       "sourceGallery": "survisland",
       "deliveryGallery": "survisland",
       "original": "digital-shamans-ds-supertrampers-survisland-prototype-d-08.jpg",
@@ -444,6 +476,7 @@
       ]
     },
     "d584a980-4e52-83a8-b4b6-01ca5bd0b269": {
+      "initialFallback": {"jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8", "webpBlob": "61c297c8d0803fe77be49180bde1f04d5612852d"},
       "sourceGallery": "survisland",
       "deliveryGallery": "survisland",
       "original": "digital-shamans-trap-element-nets-03b-color.jpg",
@@ -453,6 +486,7 @@
       ]
     },
     "563744e0-b067-8a45-968d-b8b8aeb0392b": {
+      "initialFallback": {"jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8", "webpBlob": "5f32483ca5f5fd75b700e77241eee32068e84989"},
       "sourceGallery": "survisland",
       "deliveryGallery": "survisland",
       "original": "digital-shamans-trap-element-nets-02.jpg",
@@ -462,6 +496,7 @@
       ]
     },
     "81cd8710-6da7-859b-ac6a-9c51b7c65bef": {
+      "initialFallback": {"jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8", "webpBlob": "7f8caabedc7455c96a794afe2b42d06b7e7d6f22"},
       "sourceGallery": "survisland",
       "deliveryGallery": "survisland",
       "original": "digital-shamans-trap-element-trawls.jpg",
@@ -471,6 +506,7 @@
       ]
     },
     "c7e2f9c2-2251-8e90-9687-91ac1f8f91ce": {
+      "initialFallback": {"jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8", "webpBlob": "1ac803911934a769a8ea91e2098b6a70ba94ce99"},
       "sourceGallery": "survisland",
       "deliveryGallery": "survisland",
       "original": "digital-shamans-trap-element-trawls-02.jpg",
@@ -480,6 +516,7 @@
       ]
     },
     "80d3f347-089a-8723-aacd-a3ccf138e448": {
+      "initialFallback": {"jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8", "webpBlob": "828d248a15c7b42340a63f335014b2250c2f1759"},
       "sourceGallery": "survisland",
       "deliveryGallery": "survisland",
       "original": "digital-shamans-trap-element-rodnet-non-foldable.jpg",
@@ -489,6 +526,7 @@
       ]
     },
     "9e762279-50f5-881e-aeec-edb00c2f6a9e": {
+      "initialFallback": {"jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8", "webpBlob": "5c07c87a807ddbe1fd2225bd8de038df6864731f"},
       "sourceGallery": "survisland",
       "deliveryGallery": "survisland",
       "original": "digital-shamans-digital-shamans-sketches-animal-traps-09-v4-breakdown-4k.jpg",
@@ -498,6 +536,7 @@
       ]
     },
     "73586cb6-067a-8e3c-bdf1-e25208efb91c": {
+      "initialFallback": {"jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8", "webpBlob": "e223d50a997c7fc4e03360c16ea4ce77322a0818"},
       "sourceGallery": "survisland",
       "deliveryGallery": "survisland",
       "original": "digital-shamans-digital-shamans-color-animal-traps-03.jpg",
@@ -507,6 +546,7 @@
       ]
     },
     "2579fd68-b940-8966-8b77-f64d2139356b": {
+      "initialFallback": {"jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8", "webpBlob": "96e0697ac42ebe6634ef58f138e7c4af1b0b3a19"},
       "sourceGallery": "survisland",
       "deliveryGallery": "survisland",
       "original": "digital-shamans-digital-shamans-color-animal-traps.jpg",
@@ -516,6 +556,7 @@
       ]
     },
     "06a9c721-6693-8524-8889-8599ed8a96c7": {
+      "initialFallback": {"jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8", "webpBlob": "13c0716b273fe3e4fc4a009fd95cee38b61835fd"},
       "sourceGallery": "survisland",
       "deliveryGallery": "survisland",
       "original": "digital-shamans-ds-supertrampers-survisland-prototype-d-01.jpg",
@@ -525,6 +566,7 @@
       ]
     },
     "81e999ed-2e7c-846d-a448-8d3aed41322f": {
+      "initialFallback": {"jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8", "webpBlob": "68d24344c03b4e6342918617c5fae9edce0c6226"},
       "sourceGallery": "survisland",
       "deliveryGallery": "survisland",
       "original": "digital-shamans-digital-shamans-sketches-fishing-traps-09b-4k.jpg",
@@ -534,6 +576,7 @@
       ]
     },
     "81f3f534-0af2-818f-8859-3fedd99e8100": {
+      "initialFallback": {"jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8", "webpBlob": "51990fcbb137f4dba3c7bac612a7d5b2b8f2b183"},
       "sourceGallery": "survisland",
       "deliveryGallery": "survisland",
       "original": "digital-shamans-ds-supertrampers-survisland-prototype-d-02.jpg",
@@ -543,6 +586,7 @@
       ]
     },
     "579a103b-f5d5-8af7-8a5d-a4a344638c5b": {
+      "initialFallback": {"jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8", "webpBlob": "beee94b1861dd469408ef12bb28101efa9c193d1"},
       "sourceGallery": "survisland",
       "deliveryGallery": "survisland",
       "original": "digital-shamans-digital-shamans-sketches-fishing-traps-08b-4k.jpg",
@@ -552,6 +596,7 @@
       ]
     },
     "f88390d6-195d-823b-9e96-1592cc5c6ead": {
+      "initialFallback": {"jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8", "webpBlob": "33156d80486b15067defc9574ea5d05e3fb35894"},
       "sourceGallery": "survisland",
       "deliveryGallery": "survisland",
       "original": "digital-shamans-digital-shamans-sketches-fishing-traps-04c-4k.jpg",
@@ -561,6 +606,7 @@
       ]
     },
     "ff792081-75ae-83a4-be97-158fea886358": {
+      "initialFallback": {"jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8", "webpBlob": "203d3285eebba769977c18e7cf3c01332a083786"},
       "sourceGallery": "survisland",
       "deliveryGallery": "survisland",
       "original": "digital-shamans-trap-element-funnel-type-a.jpg",
@@ -570,6 +616,7 @@
       ]
     },
     "35fbf2e4-0ede-8614-8ac4-8cb0c91f34f4": {
+      "initialFallback": {"jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8", "webpBlob": "bab5ed14ccf83a710d0fc4e05303a2cf9dd16c3c"},
       "sourceGallery": "survisland",
       "deliveryGallery": "survisland",
       "original": "digital-shamans-trap-element-seines-2.jpg",
@@ -579,6 +626,7 @@
       ]
     },
     "95104d91-a550-8a1a-b736-73e3d177fbb9": {
+      "initialFallback": {"jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8", "webpBlob": "2bda96c558d82a02d39bce8376d5eafe6f2cfed9"},
       "sourceGallery": "survisland",
       "deliveryGallery": "survisland",
       "original": "digital-shamans-ds-supertrampers-survisland-prototype-d-04.jpg",
@@ -588,6 +636,7 @@
       ]
     },
     "3c5b878f-43d9-8f17-9a57-810fe2485b88": {
+      "initialFallback": {"jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8", "webpBlob": "115634227b0450e1c0a2efdbe65f9a4b32a06286"},
       "sourceGallery": "survisland",
       "deliveryGallery": "survisland",
       "original": "digital-shamans-trap-element-environmental-funnels-color-02b.jpg",
@@ -597,6 +646,7 @@
       ]
     },
     "b3d0d398-1d8d-8395-80e6-38018e73a7a1": {
+      "initialFallback": {"jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8", "webpBlob": "8d8084dab7d6147f2849f53255657220014ba604"},
       "sourceGallery": "survisland",
       "deliveryGallery": "survisland",
       "original": "digital-shamans-trap-element-tunnel-fishtraps.jpg",
@@ -606,6 +656,7 @@
       ]
     },
     "092ae362-f14d-8f51-b25b-5b678a1eea02": {
+      "initialFallback": {"jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8", "webpBlob": "7aee3fb39240a0b4ee223043926d5733b70636fa"},
       "sourceGallery": "survisland",
       "deliveryGallery": "survisland",
       "original": "digital-shamans-digital-shamans-color-animal-traps-02.jpg",
@@ -615,6 +666,7 @@
       ]
     },
     "17d831ee-205c-84af-a8e5-f74dc7535562": {
+      "initialFallback": {"jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8", "webpBlob": "cedb780e65c303419d2fac928a77ba97a58f077f"},
       "sourceGallery": "survisland",
       "deliveryGallery": "survisland",
       "original": "digital-shamans-ds-supertrampers-survisland-prototype-d-12.jpg",
@@ -624,6 +676,7 @@
       ]
     },
     "6549c57b-c7cd-86c5-afab-ecee5871d545": {
+      "initialFallback": {"jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8", "webpBlob": "fbd7e8a3c23fd8298a5752a894a3b4bee3101343"},
       "sourceGallery": "survisland",
       "deliveryGallery": "survisland",
       "original": "digital-shamans-trap-element-plant.jpg",
@@ -633,6 +686,7 @@
       ]
     },
     "ef668dfb-a3ca-822f-a8aa-2b67354c8a1c": {
+      "initialFallback": {"jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8", "webpBlob": "ec6ae1862b265a0b69b2a80baf78b3e76814edd7"},
       "sourceGallery": "survisland",
       "deliveryGallery": "survisland",
       "original": "digital-shamans-digital-shamans-sketches-fishing-traps-02-4k.jpg",
@@ -642,6 +696,7 @@
       ]
     },
     "1c9fc2a7-df52-84de-b94b-156c4a9bbff8": {
+      "initialFallback": {"jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8", "webpBlob": "482c2092366bdf8f4a1e8b4289671713955b074a"},
       "sourceGallery": "survisland",
       "deliveryGallery": "survisland",
       "original": "digital-shamans-trap-element-seines.jpg",
@@ -651,6 +706,7 @@
       ]
     },
     "82450cd5-af13-81d0-a59d-3ae28bfb57f8": {
+      "initialFallback": {"jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8", "webpBlob": "10828ce31d86dfe3d27730de056c27d04e36dff6"},
       "sourceGallery": "survisland",
       "deliveryGallery": "survisland",
       "original": "digital-shamans-trap-element-mooring.jpg",
@@ -660,6 +716,7 @@
       ]
     },
     "454bd59b-1577-8be8-807a-b089f375ee36": {
+      "initialFallback": {"jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8", "webpBlob": "0436973af4710d090059fd9706d8d0211a986151"},
       "sourceGallery": "survisland",
       "deliveryGallery": "survisland",
       "original": "digital-shamans-digital-shamans-sketches-fishing-traps-c03-4k.jpg",
@@ -669,6 +726,7 @@
       ]
     },
     "84408425-f384-8a82-9609-bd4935ff122f": {
+      "initialFallback": {"jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8", "webpBlob": "359697d2df7e9c65eeaaf2ed920d9f7576f41162"},
       "sourceGallery": "survisland",
       "deliveryGallery": "survisland",
       "original": "digital-shamans-fishing-traps-crafting-design-breakdown-presentation-milestone-01-8k.jpg",
@@ -678,6 +736,7 @@
       ]
     },
     "1f73fa0f-6b89-801c-b6bf-ea17f2d1273e": {
+      "initialFallback": {"jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8", "webpBlob": "01a6ac38de7338efd218495a876960c8b33377e6"},
       "sourceGallery": "survisland",
       "deliveryGallery": "survisland",
       "original": "digital-shamans-digital-shamans-sketches-fishing-traps-05b-4k.jpg",
@@ -687,6 +746,7 @@
       ]
     },
     "5e9d8376-ad9d-8159-8d53-107005b9a9cd": {
+      "initialFallback": {"jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8", "webpBlob": "4003bcb90ed7b5423b7f7cbb2189c53261f80bb7"},
       "sourceGallery": "survisland",
       "deliveryGallery": "survisland",
       "original": "digital-shamans-digital-shamans-sketches-fishing-traps-07b-4k-portfolio.jpg",
@@ -696,6 +756,7 @@
       ]
     },
     "d2c2aec9-4cb6-89ca-a820-d9d537910d09": {
+      "initialFallback": {"jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8", "webpBlob": "afab4170251eabff07dd7c3800746748c8cf77e2"},
       "sourceGallery": "survisland",
       "deliveryGallery": "survisland",
       "original": "digital-shamans-digital-shamans-sketches-fishing-traps-07c-4k.jpg",
@@ -705,6 +766,7 @@
       ]
     },
     "d189b4d4-f1a8-87f6-b389-e7218cd0cb17": {
+      "initialFallback": {"jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8", "webpBlob": "9d051311ef578963d367d8ccafe6d5fe860a46fa"},
       "sourceGallery": "survisland",
       "deliveryGallery": "survisland",
       "original": "digital-shamans-digital-shamans-sketches-animal-traps-05-v4-comment-breakdown-4k.jpg",
@@ -714,6 +776,7 @@
       ]
     },
     "9d8cb4f6-2eba-8269-90f5-691591fe2884": {
+      "initialFallback": {"jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8", "webpBlob": "1c97dbeac103dc714ab8974e35c5ef55d5e95dce"},
       "sourceGallery": "survisland",
       "deliveryGallery": "survisland",
       "original": "digital-shamans-digital-shamans-sketches-animal-traps-02-v3-comment-breakdown-4k.jpg",

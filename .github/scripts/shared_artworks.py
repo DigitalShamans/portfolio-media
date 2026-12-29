@@ -120,6 +120,19 @@ def apply_links(record, uid, owner, original, images, routes, webps, delivery, j
                 raise ValueError(f"AVIF revision mismatch for {uid}")
 
 
+def check_delivery(binding, images, jpg_revision, webp_blob, has_avif_route):
+    """Only an unchanged, explicitly pinned pre-conversion pair may lack both AVIFs."""
+    if images.get("preview") and images.get("original"):
+        if images.get("avif") and images.get("originalAvif"):
+            return
+        if (not has_avif_route and not images.get("avif") and not images.get("originalAvif")
+                and re.fullmatch(r"[a-f0-9]{40}", jpg_revision or "")
+                and re.fullmatch(r"[a-f0-9]{40}", webp_blob or "")
+                and binding.get("initialFallback") == {"jpgRevision": jpg_revision, "webpBlob": webp_blob}):
+            return
+    raise ValueError(f'Incomplete shared rendition set for {binding["deliveryGallery"]}/{binding["original"]}')
+
+
 def audit_sources(galleries, owners):
     """Audit the stored files, including both tiers and fallback for every shared reference."""
     for (consumer, original), owner in owners.items():

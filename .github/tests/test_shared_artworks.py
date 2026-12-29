@@ -27,6 +27,20 @@ class SharedArtworkTests(unittest.TestCase):
         self.fallback = self.root / "galleries/owner/1440p/same.webp"
         self.fallback.write_bytes(b"fixture")
 
+    def test_initial_fallback_is_exact_and_requires_both_avifs_on_conversion(self):
+        jpg, webp = "a"*40, "b"*40
+        pair = {"original": "original.jpg", "preview": "preview.webp"}
+        check = shared_artworks.check_delivery
+        with self.assertRaises(ValueError):
+            check(self.binding, pair, jpg, webp, False)
+        self.binding["initialFallback"] = {"jpgRevision": jpg, "webpBlob": webp}
+        check(self.binding, pair, jpg, webp, False)
+        for args in ((pair, webp, webp, False), (pair, jpg, jpg, False), (pair, jpg, webp, True),
+                     (dict(pair, avif="preview.avif"), jpg, webp, False), ({"original": "a"}, jpg, webp, False)):
+            with self.assertRaises(ValueError):
+                check(self.binding, *args)
+        check(self.binding, dict(pair, avif="preview.avif", originalAvif="full.avif"), webp, jpg, True)
+
     def test_approved_links_filter_only_registered_routes(self):
         routes = {"4k/" + self.uid + ".avif": dict(artworkId=self.uid, original="same.jpg", sha256="hash", blob="blob")}
         links = {"originalAvif": dict(path="galleries/AVIF/archive/4k/same.avif", sha256="hash", blob="blob"),

@@ -171,8 +171,11 @@ def gallery_versions(tracked, webps, releases):
                 shared_artworks.apply_links(records.get(artwork_id, {}), artwork_id, owner, name,
                                             files_for_image, routes, webps, delivery,
                                             approved.get(sources.get(name, folder), {}).get(name))
-                if (folder, name) in shared and not all(files_for_image.get(k) for k in ('preview', 'original', 'avif', 'originalAvif')):
-                    raise ValueError(f'Incomplete shared rendition set for {folder}/{name}')
+                if (folder, name) in shared:
+                    shared_artworks.check_delivery(
+                        delivery["shared_artworks"][artwork_id], files_for_image,
+                        releases.get(owner, {}).get(name), webps.get(f'/{preview}'),
+                        f"1440p/{avif.name}" in routes or f"4k/{artwork_id}.avif" in routes)
         versions[folder] = files
     return versions
 
