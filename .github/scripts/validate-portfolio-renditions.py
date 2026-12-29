@@ -446,6 +446,23 @@ def existing_pair_inventory(root, base, slug, owners, spec):
     return pairs
 
 
+def preview_stems(touched):
+    """Both formats of every changed preview, or the whole gallery for an explicit audit."""
+    if touched is None:
+        return None
+    return {PurePosixPath(key).stem for key in touched if key.startswith("1440p/")}
+
+
+def delivery_scope(entries, touched):
+    """Never download another artwork's AVIF to approve this one."""
+    if touched is None:
+        return entries
+    stems = preview_stems(touched)
+    return {key: entry for key, entry in (entries or {}).items()
+            if key in touched or (key.startswith("1440p/") and PurePosixPath(key).stem in stems)
+            or (key.startswith("4k/") and delivery_host.storage_key("4k", entry["original"]) in touched)}
+
+
 def validate_gallery(root, gallery, touched, spec, decode, colour_jobs=None, shared=None, legacy=(), pairs=()):
     folder = root / "galleries" / gallery
     included = members(read_json(folder / "gallery.json", []))
@@ -498,7 +515,7 @@ def validate_gallery(root, gallery, touched, spec, decode, colour_jobs=None, sha
         return mapped
     receipts = storage_keys(receipt_doc.get("files", {}))
     accepted = storage_keys(accepted)
-    measure_previews = touched is None or any(key.startswith("1440p/") for key in touched)
+    stems = preview_stems(touched)
     if touched is not None:
         touched = {old_native_keys.get(key, key) for key in touched}
         # A change in placement requests all three files from the owner.
@@ -513,10 +530,12 @@ def validate_gallery(root, gallery, touched, spec, decode, colour_jobs=None, sha
     if touched is None:
         # A complete audit includes all receipted files, even when a file disappeared.
         touched = set(receipts) | {key for key in expected if key.startswith("1440p/") or (folder / key).is_file()}
-    if referenced or measure_previews:
+    if stems is None or stems:
         for extension in ("avif", "webp"):
             sizes = {}
             for key in expected.keys() | referenced.keys():
+                if stems is not None and PurePosixPath(key).stem not in stems:
+                    continue
                 if key.startswith("1440p/") and key.endswith("." + extension):
                     file = referenced.get(key, folder / key)
                     if not file.is_file():
@@ -615,10 +634,11 @@ def main(argv=None):
         prepared = {}
         for gallery in sorted(galleries):
             require(re.fullmatch(r"[a-z0-9-]+", gallery), f"Invalid gallery slug {gallery}")
-            prepared[gallery] = delivery_host.prepare(root, gallery, routing.get(gallery), Path(scratch)/"audit")
+            entries = delivery_scope(routing.get(gallery), galleries[gallery])
+            prepared[gallery] = delivery_host.prepare(root, gallery, entries, Path(scratch)/"audit")
         for gallery, touched in sorted(galleries.items()):
             shared = {name: prepared[owner] / "galleries" / owner for (consumer, name), owner in owners.items()
-                      if consumer == gallery and consumer != owner}
+                      if consumer == gallery and consumer != owner and owner in prepared}
             pairs = existing_pair_inventory(root, args.base, gallery, owners, spec)
             failures.extend(validate_gallery(prepared[gallery], gallery, touched, spec, decoder,
                                              colour_jobs, shared, legacy.get(gallery, ()), pairs))

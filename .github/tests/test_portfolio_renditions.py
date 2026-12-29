@@ -621,7 +621,7 @@ class RenditionTests(unittest.TestCase):
                 gate.checked_recipe({'recipe': {**recipe, field: 50}, 'qualityApproval': 'no bypass'},
                                     '.avif', '4k', SPEC, 'hb-spybase')
 
-    def test_unchanged_comparison_over_cap_blocks_changed_gallery(self):
+    def test_unchanged_comparison_is_reported_only_when_audited_or_updated(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             folder = root / 'galleries/example'
@@ -638,8 +638,21 @@ class RenditionTests(unittest.TestCase):
                 with patch.object(gate, 'webp_info', return_value=(2560, 1440)):
                     errors = gate.validate_gallery(root, 'example', {'1440p/one.avif'}, SPEC,
                                                    lambda _: (2560, 1440))
-                self.assertTrue(any(f'other.{ext}: 450,001' in error for error in errors))
+                self.assertFalse(any("other." in error for error in errors), errors)
+                for scope in (None, {"1440p/other.webp"}, {"1440p/other.avif"}):
+                    errors = gate.validate_gallery(root, "example", scope, SPEC, lambda _: (2560, 1440))
+                    self.assertTrue(any(f"other.{ext}: 450,001" in error for error in errors), errors)
                 path.write_bytes(b'x')
+
+    def test_incremental_delivery_downloads_only_the_required_preview_pair_and_native(self):
+        full = f"4k/{UUID}.avif"
+        preview = "1440p/demo.v2.avif"
+        entries = {full: {"original": "demo.v2.jpg"}, preview: {"original": "demo.v2.jpg"},
+                   "4k/other.avif": {"original": "other.jpg"}, "1440p/other.avif": {"original": "other.jpg"}}
+        self.assertEqual(set(gate.delivery_scope(entries, {"1440p/demo.v2.webp"})), {preview})
+        self.assertEqual(set(gate.delivery_scope(entries, {full})), {full})
+        self.assertEqual(set(gate.delivery_scope(entries, {"4k/demo.v2.avif", preview})), {full, preview})
+        self.assertEqual(gate.delivery_scope(entries, None), entries)
 
     def test_metadata_only_vs_new_member_and_deleted_fallback(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -713,9 +726,12 @@ class ExistingGalleryTests(unittest.TestCase):
         for slug in ("gallery", "curated"):
             self.assertFalse(gate.existing_pair_inventory(self.root, "HEAD", slug, owners, SPEC))
 
-    def test_existing_pair_still_measures_webp(self):
+    def test_existing_pair_over_limit_does_not_block_another_uuid(self):
         self.assertEqual(self.pairs(), {self.name})
         errors = gate.validate_gallery(self.root, "gallery", {"1440p/new.webp"}, SPEC, None, pairs=self.pairs())
+        self.assertFalse(any("legacy." in s for s in errors))
+        self.assertTrue(any("new.webp" in s for s in errors))
+        errors = gate.validate_gallery(self.root, "gallery", {"1440p/legacy.webp"}, SPEC, None, pairs=self.pairs())
         self.assertTrue(any("450,001" in s for s in errors))
         self.assertFalse(any("missing included 1440p/legacy.avif" in s for s in errors))
         self.save(self.path, b"smaller")

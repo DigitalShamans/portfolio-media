@@ -142,6 +142,8 @@ def audit_sources(galleries, owners):
         keys = {f"1440p/{stem}.webp", f"1440p/{stem}.avif", f"4k/{stem}.avif"}
         touched = galleries[consumer]
         if touched is not None:
+            if touched.isdisjoint(keys):
+                continue
             touched.difference_update(keys)
         owned = galleries.setdefault(owner, set())
         if owned is not None:
