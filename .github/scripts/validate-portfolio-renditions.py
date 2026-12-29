@@ -420,7 +420,7 @@ def existing_pair_inventory(root, base, slug, owners, spec):
                     raise
                 time.sleep(2**attempt)
         require(len(source) <= 100_000_000 and
-                hashlib.sha1(f"blob {len(source)}\\0".encode()+source).hexdigest() == blob,
+                hashlib.sha1(f"blob {len(source)}\0".encode()+source).hexdigest() == blob,
                 f"{name}: preview repair is not from its live JPG")
         return name
 
