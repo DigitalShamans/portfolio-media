@@ -299,7 +299,40 @@ class Decoder:
         return avif_info(result.stdout + result.stderr, self.policy)
 
 
-def validate_gallery(root, gallery, touched, spec, decode, colour_jobs=None, shared=None):
+
+def unchanged_fallbacks(root, gallery, included, routes, shared):
+    """Recognise only pre-rollout JPG/WebP pairs still awaiting a PNG source."""
+    if not included or gallery not in ("props", "firearms"):
+        return set()
+    raw = (ROOT / ".github/legacy-jpg-webp.json").read_bytes().replace(b"\r\n", b"\n")
+    require(hashlib.sha256(raw).hexdigest() == 'b27b10a040e0dbbcc95797766cd31e6689134e8e4a72af087a584b6b9146b5e9', "Legacy fallback snapshot changed")
+    pins = json.loads(raw)[gallery]
+    releases = read_json(root / "_data/public-webp-releases.json", {})["releases"][gallery]
+    approved = read_json(root / "_data/public-gallery-originals.json", {})["galleries"][gallery]
+    owners = read_json(root / "_data/gallery_delivery.json", {}).get("gallery_original_sources", {}).get(gallery, {})
+    proofs = read_json(root / RECEIPTS / (gallery + ".json"), {}).get("files", {})
+    result = set()
+    for name in pins.keys() & included.keys():
+        uid = included[name]
+        stem = PurePosixPath(name).stem
+        keys = {f"1440p/{stem}.avif", f"4k/{uid}.avif", f"4k/{stem}.avif", f"1440p/{stem}.webp"}
+        if (gallery, name) in shared:
+            continue
+        if keys.intersection(routes) or keys.intersection(proofs):
+            require({f"1440p/{stem}.avif", f"4k/{uid}.avif"}.issubset(routes)
+                    and {f"1440p/{stem}.avif", f"4k/{stem}.avif", f"1440p/{stem}.webp"}.issubset(proofs),
+                    f"{gallery}/{name}: incomplete conversion from legacy fallbacks")
+            continue
+        preview = root / "galleries" / gallery / "1440p" / (stem + ".webp")
+        actual = dict(uuid=uid, webp=hashlib.sha256(preview.read_bytes()).hexdigest(),
+                      jpg=approved.get(name), revision=releases.get(name))
+        require(actual == pins[name] and owners.get(name, gallery) == gallery,
+                f"{gallery}/{name}: changed legacy fallback requires full conversion")
+        result.add(name)
+    return result
+
+
+def validate_gallery(root, gallery, touched, spec, decode, colour_jobs=None, shared=None, legacy=()):
     folder = root / "galleries" / gallery
     included = members(read_json(folder / "gallery.json", []))
     require(included, f"{gallery}: no listed gallery artworks")
@@ -308,6 +341,9 @@ def validate_gallery(root, gallery, touched, spec, decode, colour_jobs=None, sha
     old_native_keys = {}
     for name, artwork_id in included.items():
         stem = PurePosixPath(name).stem
+        if name in legacy:
+            # Touched paths are still rejected by the normal required-key check.
+            continue
         # A shared entry is certified with its owner's receipts. Still measure both
         # preview sizes in an explicit consumer audit or when its own preview changes.
         if name in (shared or {}):
@@ -436,6 +472,9 @@ def main(argv=None):
     require(spec and spec["schemaVersion"] == 5, "Missing canonical portfolio rendition specification")
     galleries = affected(root, args.base) if args.base else {gallery: None for gallery in args.gallery}
     owners = shared_artworks.sources(root, read_json(root / "_data/gallery_delivery.json", {}))
+    legacy = {slug: unchanged_fallbacks(
+        root, slug, members(read_json(root / "galleries" / slug / "gallery.json", [])),
+        routing.get(slug, {}), owners) for slug in ("props", "firearms")}
     galleries = shared_artworks.audit_sources(galleries, owners)
     if not galleries:
         if args.colour_plan:
@@ -453,7 +492,7 @@ def main(argv=None):
         for gallery, touched in sorted(galleries.items()):
             shared = {name: prepared[owner] / "galleries" / owner for (consumer, name), owner in owners.items()
                       if consumer == gallery and consumer != owner}
-            failures.extend(validate_gallery(prepared[gallery], gallery, touched, spec, decoder, colour_jobs, shared))
+            failures.extend(validate_gallery(prepared[gallery], gallery, touched, spec, decoder, colour_jobs, shared, legacy.get(gallery, ())))
     for job in colour_jobs:
         _, gallery, tier, name = job["file"].split("/")
         key = job.pop("deliveryKey")

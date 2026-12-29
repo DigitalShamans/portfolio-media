@@ -130,6 +130,13 @@
         "Couch_Heroes_Enviro_02.jpg": "couch-heroes-complete",
         "Couch_Heroes_Enviro_03.jpg": "couch-heroes-complete",
         "Couch_Heroes_Enviro_04.jpg": "couch-heroes-complete"
+      },
+      "firearms": {
+        "digital-shamans-digital-shamans-phantom-aksm-unreal4-impr-04.jpg": "phantom-covert-ops",
+        "digital-shamans-digital-shamans-phantom-aksm-01-impr-denoised-srgb-02.jpg": "phantom-covert-ops",
+        "digital-shamans-digital-shamans-phantom-aksm-02-impr-denoised-srgb.jpg": "phantom-covert-ops",
+        "digital-shamans-digital-shamans-noise-maker-01.jpg": "phantom-covert-ops",
+        "digital-shamans-digital-shamans-noise-maker-03.jpg": "phantom-covert-ops"
       }
     },
   "local_galleries": {
@@ -316,6 +323,51 @@
       "deliveryGallery": "couch-heroes-complete",
       "galleries": [
         "couch-heroes-complete"
+      ]
+    },
+    "575cf7fd-7d68-8007-bd87-6f68bd817df8": {
+      "original": "digital-shamans-digital-shamans-phantom-aksm-unreal4-impr-04.jpg",
+      "sourceGallery": "phantom-covert-ops",
+      "deliveryGallery": "phantom-covert-ops",
+      "galleries": [
+        "phantom-covert-ops",
+        "firearms"
+      ]
+    },
+    "707d51b6-0070-8c50-af36-033e77d76de1": {
+      "original": "digital-shamans-digital-shamans-phantom-aksm-01-impr-denoised-srgb-02.jpg",
+      "sourceGallery": "phantom-covert-ops",
+      "deliveryGallery": "phantom-covert-ops",
+      "galleries": [
+        "phantom-covert-ops",
+        "firearms"
+      ]
+    },
+    "7f0e2233-4d12-80c9-8f04-56f2712db294": {
+      "original": "digital-shamans-digital-shamans-phantom-aksm-02-impr-denoised-srgb.jpg",
+      "sourceGallery": "phantom-covert-ops",
+      "deliveryGallery": "phantom-covert-ops",
+      "galleries": [
+        "phantom-covert-ops",
+        "firearms"
+      ]
+    },
+    "c8b26665-70c7-8031-b315-d4793a141d0e": {
+      "original": "digital-shamans-digital-shamans-noise-maker-01.jpg",
+      "sourceGallery": "phantom-covert-ops",
+      "deliveryGallery": "phantom-covert-ops",
+      "galleries": [
+        "phantom-covert-ops",
+        "firearms"
+      ]
+    },
+    "41cecf37-2fe0-8402-8456-ba4b0122bb13": {
+      "original": "digital-shamans-digital-shamans-noise-maker-03.jpg",
+      "sourceGallery": "phantom-covert-ops",
+      "deliveryGallery": "phantom-covert-ops",
+      "galleries": [
+        "phantom-covert-ops",
+        "firearms"
       ]
     }
   }
