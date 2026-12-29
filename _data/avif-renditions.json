@@ -4717,6 +4717,260 @@
         "original": "artur-perzyna-010.jpg",
         "artworkId": "f8ae2f8f-379e-8e04-ad0c-2dc8c48b4a06"
       }
+    },
+    "phantom-covert-ops": {
+      "1440p/digital-shamans-chinook-vfx-01-impr05_6k.avif": {
+        "blob": "22906754f40b90c9c0449dd640ee67f53391b097",
+        "size": 428494,
+        "sha256": "192822680c35fb32b98066b9696f9c7802ef8967ce77ca874872c58f31e9b782",
+        "original": "digital-shamans-chinook-vfx-01-impr05_6k.jpg",
+        "artworkId": "30450442-7208-8a8a-8eef-17bc0c57371f"
+      },
+      "1440p/digital-shamans-chinook-vfx-06-impr05_6k.avif": {
+        "blob": "284f8f0c3092ed025f54baacaba58e667a9e22ad",
+        "size": 425679,
+        "sha256": "6df40b9d1ad6209506373e05a29a16ab3dd96e5ad21ed309aa55bbfe81870b62",
+        "original": "digital-shamans-chinook-vfx-06-impr05_6k.jpg",
+        "artworkId": "f539acf7-3362-88fc-9fcf-8468d1ac8ddc"
+      },
+      "1440p/digital-shamans-chinook-vfx-07-impr05_6k.avif": {
+        "blob": "ef343df355d207f9bb99ddbb563fbc27b84e1132",
+        "size": 439974,
+        "sha256": "b13c8eb36da96fdd30104caa2ffb66a801832f881feab64c637a00663e13cdbf",
+        "original": "digital-shamans-chinook-vfx-07-impr05_6k.jpg",
+        "artworkId": "174dd75b-5894-88ed-a869-ed6e5589b7d6"
+      },
+      "1440p/digital-shamans-digital-shamans-noise-maker-01.avif": {
+        "blob": "aee7168d338564f69219ebc2fe485ae1b7d1662d",
+        "size": 292572,
+        "sha256": "e9305f715303dbd514cec09b565e90f23a8a396521c098d1c9c4fca3b0f7fcbf",
+        "original": "digital-shamans-digital-shamans-noise-maker-01.jpg",
+        "artworkId": "c8b26665-70c7-8031-b315-d4793a141d0e"
+      },
+      "1440p/digital-shamans-digital-shamans-noise-maker-03.avif": {
+        "blob": "80dfa1ff18e2c086ebd9cfc2eb312304157c18a0",
+        "size": 427918,
+        "sha256": "d09fc0c51f7628179c2df2a86c9a48a2d9b3efe4a428f82fc986a6dd8ec9ba8a",
+        "original": "digital-shamans-digital-shamans-noise-maker-03.jpg",
+        "artworkId": "41cecf37-2fe0-8402-8456-ba4b0122bb13"
+      },
+      "1440p/digital-shamans-digital-shamans-phantom-aksm-01-impr-denoised-srgb-02.avif": {
+        "blob": "bce883e3933ce7839c8aa5b1ab2146a2b88ec05d",
+        "size": 192887,
+        "sha256": "d30e1a21c91255d75ea9c75cde04f5b3693ac50b8defd7bd28709f1cbf6d1371",
+        "original": "digital-shamans-digital-shamans-phantom-aksm-01-impr-denoised-srgb-02.jpg",
+        "artworkId": "707d51b6-0070-8c50-af36-033e77d76de1"
+      },
+      "1440p/digital-shamans-digital-shamans-phantom-aksm-02-impr-denoised-srgb.avif": {
+        "blob": "e32324a33cb1642aca1e797bbe79b29187e35c3c",
+        "size": 302680,
+        "sha256": "3e8c96b8345d13362e60e3e1b0b8016a1917ef6612e9730a0d43da2b4efabb6f",
+        "original": "digital-shamans-digital-shamans-phantom-aksm-02-impr-denoised-srgb.jpg",
+        "artworkId": "7f0e2233-4d12-80c9-8f04-56f2712db294"
+      },
+      "1440p/digital-shamans-digital-shamans-phantom-aksm-unreal4-impr-04.avif": {
+        "blob": "e2091081398b0943e3de782bd97492148ea8c7fd",
+        "size": 373700,
+        "sha256": "bd09c7fa99f3f0e7dc96c2d80bdbc53fad90610eaecb1c18884d5471b5e6b22a",
+        "original": "digital-shamans-digital-shamans-phantom-aksm-unreal4-impr-04.jpg",
+        "artworkId": "575cf7fd-7d68-8007-bd87-6f68bd817df8"
+      },
+      "1440p/digital-shamans-digital-shamans-sm-central-hub-tower-srgb.avif": {
+        "blob": "c4268daa7f4aea3b773f18a0666018f472e3c0ab",
+        "size": 327620,
+        "sha256": "f6f2d44d786373c005384e73bddda1a66844366cbf49629e6ab7556ae119e869",
+        "original": "digital-shamans-digital-shamans-sm-central-hub-tower-srgb.jpg",
+        "artworkId": "4f343838-95eb-8e50-94f4-5135f43791a3"
+      },
+      "1440p/digital-shamans-digital-shamans-sm-pontoon-jack-01.avif": {
+        "blob": "e259dae363600977488cf295e13852d45d8f565b",
+        "size": 405369,
+        "sha256": "75d50511e9c9f0afa73e61eba933496fd393a2b9c783a84323c455637521967c",
+        "original": "digital-shamans-digital-shamans-sm-pontoon-jack-01.jpg",
+        "artworkId": "037af1d0-1522-868d-8006-c325932fd338"
+      },
+      "1440p/digital-shamans-digital-shamans-sm-warehouse-boat-hoist.avif": {
+        "blob": "499c5a2c510bcd3f8d2234230015f6755bb887b6",
+        "size": 333246,
+        "sha256": "c4eaac4a96321d0d1677d1280b22cb94cda7b4b079a023cab6ab272321e3101f",
+        "original": "digital-shamans-digital-shamans-sm-warehouse-boat-hoist.jpg",
+        "artworkId": "297afef7-31a4-8e63-bd48-22259fe5e02f"
+      },
+      "1440p/digital-shamans-promo-screen-09-impr.avif": {
+        "blob": "356670dcccd9696680ceb056d88009cd0f2a94a4",
+        "size": 427446,
+        "sha256": "85720ebe0b6e57e7b93b7e459b0730a5c3ffbee027243437978819fb8444ed61",
+        "original": "digital-shamans-promo-screen-09-impr.jpg",
+        "artworkId": "124cf9f9-c4ab-8d6b-81c2-9690c9a66aa9"
+      },
+      "1440p/digital-shamans-unreal4-phantom-environments-05-srgb.avif": {
+        "blob": "d462af3b3869244631e3a4e544e7096eebb969ed",
+        "size": 433059,
+        "sha256": "a2d330219eec8993937762afd8e071663a3ebcdbfd46f924437be6c9baa15a39",
+        "original": "digital-shamans-unreal4-phantom-environments-05-srgb.jpg",
+        "artworkId": "e171e1be-6210-8d6e-be78-07941548fd91"
+      },
+      "1440p/digital-shamans-unreal4-phantom-environments-08b-srgb.avif": {
+        "blob": "d2b3d72e29d1fab4011f8044558852a41c21b77c",
+        "size": 426931,
+        "sha256": "86524bdc1677cb782892e5397fa7b91e4bd50c38feb2b1e977c8d0162309b8cd",
+        "original": "digital-shamans-unreal4-phantom-environments-08b-srgb.jpg",
+        "artworkId": "f8cb6484-1712-84fc-9a7d-1c9d880ed6e7"
+      },
+      "1440p/digital-shamans-unreal4-phantom-environments-10-srgb.avif": {
+        "blob": "54432390b1f15a759714439d05728825497878c5",
+        "size": 400708,
+        "sha256": "1bef0ed3eeffda757db567dc2ff4629ba74c98fa1b2280eba5311aa645b4058f",
+        "original": "digital-shamans-unreal4-phantom-environments-10-srgb.jpg",
+        "artworkId": "9a8e0892-3fd3-8998-b296-31a1a72a1b69"
+      },
+      "1440p/digital-shamans-unreal4-phantom-environments-11-srgb.avif": {
+        "blob": "27e9bfe567c7cad2e3751de7ee432d0e9ddfe9f1",
+        "size": 318276,
+        "sha256": "5a3ce946afc73439785fe72d744ee10d5a98ce637ca2d627ad3a1a047753d8cc",
+        "original": "digital-shamans-unreal4-phantom-environments-11-srgb.jpg",
+        "artworkId": "b2736f60-207c-837a-b306-f8e01dad4d02"
+      },
+      "1440p/digital-shamans-unreal4-phantom-environments-14-srgb.avif": {
+        "blob": "7c26432e27897cffac7b5c3c9520322b127c333e",
+        "size": 381153,
+        "sha256": "6d37ff3e43b0a42201560fb348d6e5301e902a6be6c513889a1b11832ab112fd",
+        "original": "digital-shamans-unreal4-phantom-environments-14-srgb.jpg",
+        "artworkId": "d6f5ea4a-1d3c-818a-8449-9ae48a0c5965"
+      },
+      "1440p/digital-shamans-unreal4-phantom-environments-16-srgb.avif": {
+        "blob": "d862491671bf45496a6c3fe91ce4f7582b6c08f1",
+        "size": 409192,
+        "sha256": "1ecc8c94e9a59115d7db5d8b27a46679108acee85f6601b81b061e4969bfd4ed",
+        "original": "digital-shamans-unreal4-phantom-environments-16-srgb.jpg",
+        "artworkId": "564cb9ee-6efc-8797-a865-d8fd3574e8b6"
+      },
+      "4k/037af1d0-1522-868d-8006-c325932fd338.avif": {
+        "blob": "5138b479d59b88d018fc6174d526cb58a5273132",
+        "size": 697712,
+        "sha256": "6469eeec47c73d865f81a367cd547a06394645ab1567de68da53facbc7fa56a6",
+        "original": "digital-shamans-digital-shamans-sm-pontoon-jack-01.jpg",
+        "artworkId": "037af1d0-1522-868d-8006-c325932fd338"
+      },
+      "4k/124cf9f9-c4ab-8d6b-81c2-9690c9a66aa9.avif": {
+        "blob": "4c86c63c412dd6c1eba1ad836868bad119b77e68",
+        "size": 795585,
+        "sha256": "61c0a454d058e0040b7c65cb751d40976fd5bcc1a1ef62708d5b54b97f3f91f5",
+        "original": "digital-shamans-promo-screen-09-impr.jpg",
+        "artworkId": "124cf9f9-c4ab-8d6b-81c2-9690c9a66aa9"
+      },
+      "4k/174dd75b-5894-88ed-a869-ed6e5589b7d6.avif": {
+        "blob": "de12759946c8181945d23358d8c67555406a77b7",
+        "size": 2772751,
+        "sha256": "34e96e8b1deccfa7de2d2d03e11ff27411e205db14ecab10fb46fb7c8cbf4fae",
+        "original": "digital-shamans-chinook-vfx-07-impr05_6k.jpg",
+        "artworkId": "174dd75b-5894-88ed-a869-ed6e5589b7d6"
+      },
+      "4k/297afef7-31a4-8e63-bd48-22259fe5e02f.avif": {
+        "blob": "ba4c2315f7f00b720bced41fbb76af292caafdec",
+        "size": 572300,
+        "sha256": "98aef22393273819ab0dbcbe43e4b35f991c119bfe394a540a305be8f03f07fe",
+        "original": "digital-shamans-digital-shamans-sm-warehouse-boat-hoist.jpg",
+        "artworkId": "297afef7-31a4-8e63-bd48-22259fe5e02f"
+      },
+      "4k/30450442-7208-8a8a-8eef-17bc0c57371f.avif": {
+        "blob": "a4b23cd7a32501b5c1a4cf976a1ef04c031a79cb",
+        "size": 1802164,
+        "sha256": "09946f804ee4c3cffa76a6ca9ac4a368a43c81631e7f7dd9c5d9afbb7e62b7a5",
+        "original": "digital-shamans-chinook-vfx-01-impr05_6k.jpg",
+        "artworkId": "30450442-7208-8a8a-8eef-17bc0c57371f"
+      },
+      "4k/41cecf37-2fe0-8402-8456-ba4b0122bb13.avif": {
+        "blob": "e921642ba6d10362545adad8d58d3c57afec2d04",
+        "size": 750329,
+        "sha256": "06b3dbf190af0cf7a2afcbbb8b0274f1d5f430df194edcdc4863a16cb99308b7",
+        "original": "digital-shamans-digital-shamans-noise-maker-03.jpg",
+        "artworkId": "41cecf37-2fe0-8402-8456-ba4b0122bb13"
+      },
+      "4k/4f343838-95eb-8e50-94f4-5135f43791a3.avif": {
+        "blob": "e6895b27e095b5e2bfd628de5074d0b8fb6dc606",
+        "size": 567458,
+        "sha256": "dc0795f42f819981d486402e7c4de39cfc7d1ae335fca836e43d737355788371",
+        "original": "digital-shamans-digital-shamans-sm-central-hub-tower-srgb.jpg",
+        "artworkId": "4f343838-95eb-8e50-94f4-5135f43791a3"
+      },
+      "4k/564cb9ee-6efc-8797-a865-d8fd3574e8b6.avif": {
+        "blob": "3431af045df63bf65f1b1bb5d3ba06702a1c5edf",
+        "size": 819948,
+        "sha256": "ebbd2c7ab007707c047f51432eee63e583dbc857d5b184cdb08fc02e169d9344",
+        "original": "digital-shamans-unreal4-phantom-environments-16-srgb.jpg",
+        "artworkId": "564cb9ee-6efc-8797-a865-d8fd3574e8b6"
+      },
+      "4k/575cf7fd-7d68-8007-bd87-6f68bd817df8.avif": {
+        "blob": "130dd73f53e0e49c9845becd6afc3ca726300b58",
+        "size": 731646,
+        "sha256": "e395fec00bb8ad2dc6a0635e6de34dd3cea706c434d7657a5b107e1a90f27b6e",
+        "original": "digital-shamans-digital-shamans-phantom-aksm-unreal4-impr-04.jpg",
+        "artworkId": "575cf7fd-7d68-8007-bd87-6f68bd817df8"
+      },
+      "4k/707d51b6-0070-8c50-af36-033e77d76de1.avif": {
+        "blob": "37cbb3f20013899b78377f177872eac0691f08a3",
+        "size": 395427,
+        "sha256": "9fac36ab81f8c2510af1c7450446a0d0b85d7ee5a968176f5d5b8e2b6bac553c",
+        "original": "digital-shamans-digital-shamans-phantom-aksm-01-impr-denoised-srgb-02.jpg",
+        "artworkId": "707d51b6-0070-8c50-af36-033e77d76de1"
+      },
+      "4k/7f0e2233-4d12-80c9-8f04-56f2712db294.avif": {
+        "blob": "8c18e9b9fe6deee60765d2b6886261bc33a84f8b",
+        "size": 535628,
+        "sha256": "8433c1712c08d5e4193c0a78684d2068591f46075e6264292be1d481fbf689c0",
+        "original": "digital-shamans-digital-shamans-phantom-aksm-02-impr-denoised-srgb.jpg",
+        "artworkId": "7f0e2233-4d12-80c9-8f04-56f2712db294"
+      },
+      "4k/9a8e0892-3fd3-8998-b296-31a1a72a1b69.avif": {
+        "blob": "8ebdba7158e7c0f7bf4f562a7b40b48c38ae7ad1",
+        "size": 668404,
+        "sha256": "7779eab29d00ed02ab2874af1af48fc1c48c7d3b88a3c5aab58c0e61e09e3deb",
+        "original": "digital-shamans-unreal4-phantom-environments-10-srgb.jpg",
+        "artworkId": "9a8e0892-3fd3-8998-b296-31a1a72a1b69"
+      },
+      "4k/b2736f60-207c-837a-b306-f8e01dad4d02.avif": {
+        "blob": "0e962befe5d63b66750bf6fb383b8cbc5117fb29",
+        "size": 538842,
+        "sha256": "384a31c3f68541a8d177c5bbcc1d3ee657a605d5a2a6b8feb2b9d8d3cee1ab04",
+        "original": "digital-shamans-unreal4-phantom-environments-11-srgb.jpg",
+        "artworkId": "b2736f60-207c-837a-b306-f8e01dad4d02"
+      },
+      "4k/c8b26665-70c7-8031-b315-d4793a141d0e.avif": {
+        "blob": "d6341087b114ce3811c9cfbdc116258c4f811244",
+        "size": 512923,
+        "sha256": "53ce676d755654c6f17cd63172beb1bbdd2d7ded4dfc93006c6141eeddd9256b",
+        "original": "digital-shamans-digital-shamans-noise-maker-01.jpg",
+        "artworkId": "c8b26665-70c7-8031-b315-d4793a141d0e"
+      },
+      "4k/d6f5ea4a-1d3c-818a-8449-9ae48a0c5965.avif": {
+        "blob": "245dc12cf159e31ea5a970f3cbece6530d25c49d",
+        "size": 617082,
+        "sha256": "9e1ab63267dd6743eb1a5d2f7775cd41657fab2043c27c9614aacc1269aad773",
+        "original": "digital-shamans-unreal4-phantom-environments-14-srgb.jpg",
+        "artworkId": "d6f5ea4a-1d3c-818a-8449-9ae48a0c5965"
+      },
+      "4k/e171e1be-6210-8d6e-be78-07941548fd91.avif": {
+        "blob": "49216b789d8207f03f175d08e80a0648f980c8d7",
+        "size": 708088,
+        "sha256": "ae40b9f9d0ee42db4670098885431e3a56190dbc26d92cb8a6e95d0736b8518c",
+        "original": "digital-shamans-unreal4-phantom-environments-05-srgb.jpg",
+        "artworkId": "e171e1be-6210-8d6e-be78-07941548fd91"
+      },
+      "4k/f539acf7-3362-88fc-9fcf-8468d1ac8ddc.avif": {
+        "blob": "9265c8bc4fb1c15a9f2661f968fece7622b18aae",
+        "size": 1788711,
+        "sha256": "73f3c466802a66863b8e5ece15a4a8b8809de3ccd6061cefc308bc0083ca97aa",
+        "original": "digital-shamans-chinook-vfx-06-impr05_6k.jpg",
+        "artworkId": "f539acf7-3362-88fc-9fcf-8468d1ac8ddc"
+      },
+      "4k/f8cb6484-1712-84fc-9a7d-1c9d880ed6e7.avif": {
+        "blob": "22b8ddec2d8bef3a5d91ea9546f20490f24e6331",
+        "size": 932053,
+        "sha256": "d2eb2b0afb20b02c4f07ed71380ffbceee2cffa3620af5fd50843ffca5ac4e76",
+        "original": "digital-shamans-unreal4-phantom-environments-08b-srgb.jpg",
+        "artworkId": "f8cb6484-1712-84fc-9a7d-1c9d880ed6e7"
+      }
     }
   }
 }
