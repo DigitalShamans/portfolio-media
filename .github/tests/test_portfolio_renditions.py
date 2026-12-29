@@ -426,6 +426,15 @@ class FeedbackTests(unittest.TestCase):
 
 
 class RenditionTests(unittest.TestCase):
+    def test_removed_receipts_for_private_files_are_still_checked(self):
+        path = b'_data/rendition-receipts/example.json'
+        old = {'files': {'4k/Scene.avif': {}, '1440p/Scene.avif': {}}}
+        routes = {'example': {'4k/' + UUID + '.avif': {'original': 'Scene.jpg'},
+                              '1440p/Scene.avif': {'original': 'Scene.jpg'}}}
+        with tempfile.TemporaryDirectory() as temp, patch.object(gate, 'git', return_value=path), \
+                patch.object(gate, 'at_revision', return_value=old), patch.object(delivery, 'records', return_value=routes):
+            self.assertEqual(gate.affected(Path(temp), 'before'), {'example': set(old['files'])})
+
     def test_native_filename_and_immutable_delivery_key(self):
         original = 'Scene_04.WIP.jpg'
         record = dict(original=original, artworkId=UUID, blob='a'*40, size=1, sha256='0'*64)
