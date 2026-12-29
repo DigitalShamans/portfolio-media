@@ -137,6 +137,12 @@
         "digital-shamans-digital-shamans-phantom-aksm-02-impr-denoised-srgb.jpg": "phantom-covert-ops",
         "digital-shamans-digital-shamans-noise-maker-01.jpg": "phantom-covert-ops",
         "digital-shamans-digital-shamans-noise-maker-03.jpg": "phantom-covert-ops"
+      },
+      "props": {
+        "digital-shamans-digital-shamans-sm-central-hub-tower-srgb.jpg": "phantom-covert-ops",
+        "digital-shamans-digital-shamans-sm-warehouse-boat-hoist.jpg": "phantom-covert-ops",
+        "digital-shamans-digital-shamans-sm-pontoon-jack-01.jpg": "phantom-covert-ops",
+        "digital-shamans-non-pbr.jpg": "firearms"
       }
     },
   "local_galleries": {
@@ -368,6 +374,60 @@
       "galleries": [
         "phantom-covert-ops",
         "firearms"
+      ]
+    },
+    "4f343838-95eb-8e50-94f4-5135f43791a3": {
+      "original": "digital-shamans-digital-shamans-sm-central-hub-tower-srgb.jpg",
+      "sourceGallery": "phantom-covert-ops",
+      "deliveryGallery": "phantom-covert-ops",
+      "galleries": [
+        "phantom-covert-ops",
+        "props"
+      ],
+      "retainedPreviews": {
+        "props": {
+          "artworkId": "8a432b5c-bccd-85de-bec9-888fd16641be",
+          "sha256": "5ce59b1fd6c222255685bf0dd24eb88e881a0d6c8f698ed9fc5edf4ca167b105"
+        }
+      }
+    },
+    "297afef7-31a4-8e63-bd48-22259fe5e02f": {
+      "original": "digital-shamans-digital-shamans-sm-warehouse-boat-hoist.jpg",
+      "sourceGallery": "phantom-covert-ops",
+      "deliveryGallery": "phantom-covert-ops",
+      "galleries": [
+        "phantom-covert-ops",
+        "props"
+      ],
+      "retainedPreviews": {
+        "props": {
+          "artworkId": "3be3aaab-1072-8f5d-9ce2-a4a53ce2c20a",
+          "sha256": "e68d0623f80d280f263f8d4d4a9dbef6433285031ed275e7dc7c455830354545"
+        }
+      }
+    },
+    "037af1d0-1522-868d-8006-c325932fd338": {
+      "original": "digital-shamans-digital-shamans-sm-pontoon-jack-01.jpg",
+      "sourceGallery": "phantom-covert-ops",
+      "deliveryGallery": "phantom-covert-ops",
+      "galleries": [
+        "phantom-covert-ops",
+        "props"
+      ],
+      "retainedPreviews": {
+        "props": {
+          "artworkId": "da9ad4c0-6584-8d82-986f-fba734ab7061",
+          "sha256": "936156f35a7b3d4ee0fa674ae9904c92a746f12c6ceda1442d9ad3343e7eefe3"
+        }
+      }
+    },
+    "aa7291eb-8e92-8de7-858e-62c37732ea80": {
+      "original": "digital-shamans-non-pbr.jpg",
+      "sourceGallery": "firearms",
+      "deliveryGallery": "firearms",
+      "galleries": [
+        "firearms",
+        "props"
       ]
     }
   }

@@ -1,3 +1,4 @@
+import hashlib
 import json
 from pathlib import Path
 import sys
@@ -76,6 +77,33 @@ class SharedArtworkTests(unittest.TestCase):
 
     def test_reject_duplicate_in_consumer(self):
         (self.root / "galleries/curated/1440p/same.webp").write_bytes(b"fixture")
+        with self.assertRaises(ValueError):
+            shared_artworks.sources(self.root, self.delivery)
+
+    def test_retained_preview_is_distinct_pinned_and_never_used_for_delivery(self):
+        old = "c" + self.uid[1:]
+        path = self.root / "galleries/curated/1440p/same.webp"
+        path.write_bytes(b"old framing")
+        pin = {"artworkId": old, "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
+        self.binding["retainedPreviews"] = {"curated": pin}
+        media = [{"role": "preview", "url": "/galleries/curated/1440p/same.webp"}]
+        catalogue = self.root / "artworks.json"
+        catalogue.write_text(json.dumps({"artworks": {old: {"media": media}}}))
+        result = shared_artworks.sources(self.root, self.delivery)
+        self.assertEqual(result["curated", "same.jpg"], "owner")
+        path.write_bytes(b"substitution")
+        with self.assertRaises(ValueError):
+            shared_artworks.sources(self.root, self.delivery)
+        path.write_bytes(b"old framing")
+        pin["artworkId"] = self.uid
+        with self.assertRaises(ValueError):
+            shared_artworks.sources(self.root, self.delivery)
+        pin["artworkId"] = old
+        self.fallback.write_bytes(path.read_bytes())
+        with self.assertRaises(ValueError):
+            shared_artworks.sources(self.root, self.delivery)
+        self.fallback.write_bytes(b"fixture")
+        catalogue.write_text(json.dumps({"artworks": {}}))
         with self.assertRaises(ValueError):
             shared_artworks.sources(self.root, self.delivery)
 

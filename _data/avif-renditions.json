@@ -5015,6 +5015,218 @@
         "original": "digital-shamans-m5-phalanx-compose2.jpg",
         "artworkId": "efca1bce-8804-8801-86fe-656c98c69388"
       }
+    },
+    "props": {
+      "1440p/digital-shamans-airship-01.avif": {
+        "blob": "21681659241338ae98583b8e406de05770ecd87c",
+        "size": 290406,
+        "sha256": "6ff8fb8d3278954f20d9acd2db20eff28c92fa9a6a02e3fad0b11644180c39f1",
+        "original": "digital-shamans-airship-01.jpg",
+        "artworkId": "cf7af01e-556b-8594-b03c-a32c773214c8"
+      },
+      "1440p/digital-shamans-airship-02.avif": {
+        "blob": "ad8b58e74551dcc8cf47f054e8b7eba5b72d84c9",
+        "size": 449105,
+        "sha256": "be2106f3820734bfc517bc9d17949c57735cfbf84c79a4ee0308c31c114b548b",
+        "original": "digital-shamans-airship-02.jpg",
+        "artworkId": "7c961628-22f8-8948-a3c2-be7b917f61e0"
+      },
+      "1440p/digital-shamans-artur-perzyna-5-beauty-shot-4k-only-denoised-srgb.avif": {
+        "blob": "9d321b78664cae1f6a1e33e813f3e2eb9c1b9680",
+        "size": 351249,
+        "sha256": "5aa7b89f26cf4e7afcf403921c3523db9dc90359e0ffb73758f1e8f4cf25ce25",
+        "original": "digital-shamans-artur-perzyna-5-beauty-shot-4k-only-denoised-srgb.jpg",
+        "artworkId": "8cf1ad6a-d6ec-8dd8-9338-fe95484a0940"
+      },
+      "1440p/digital-shamans-cargo-nets.avif": {
+        "blob": "702668f7962605fae685e13a771cc4a066cf5258",
+        "size": 421033,
+        "sha256": "cd32b90e148f78cbcb6da6d21e1e2b6beb39746474bd85be3f41698c7043abd0",
+        "original": "digital-shamans-cargo-nets.jpg",
+        "artworkId": "2f33123f-3b69-8f6a-8a63-e93833bb4efa"
+      },
+      "1440p/digital-shamans-digital-shamans-digital-shamans-legacy-priloom-spindle-linenroll-unity2560.avif": {
+        "blob": "9389988359c16e060c8a59a74d3dc24e1722c5d5",
+        "size": 433410,
+        "sha256": "2d852f74a940b2632ef95d657122607fd22c3e055566e505a0751dfbb3c862ae",
+        "original": "digital-shamans-digital-shamans-digital-shamans-legacy-priloom-spindle-linenroll-unity2560.jpg",
+        "artworkId": "d71c9c7f-842a-8d2e-85f0-f24b2921dbd1"
+      },
+      "1440p/digital-shamans-digital-shamans-rat-lair2560.avif": {
+        "blob": "970b62cbc26bc239162a2e418ba97fa0d37695ec",
+        "size": 437843,
+        "sha256": "3d20b5b2df4171e538b7569df0e0b4e8134b079cb037b90f41f4d417418b9638",
+        "original": "digital-shamans-digital-shamans-rat-lair2560.jpg",
+        "artworkId": "2dfbe939-50b7-8a9f-8ba8-3f85ea8539e0"
+      },
+      "1440p/digital-shamans-digital-shamans-sm-concrete-blocks-and-razowire-fence-and-power-generators.avif": {
+        "blob": "88fdff4174c7ea1b175201beb2a09b31e8f5f69b",
+        "size": 372960,
+        "sha256": "2faa0a6b9a622d5e20efc4d610881e6c44cb0e482792c9047ea8453020583b18",
+        "original": "digital-shamans-digital-shamans-sm-concrete-blocks-and-razowire-fence-and-power-generators.jpg",
+        "artworkId": "6da0df12-d4ab-89ce-a938-cf1ecf656863"
+      },
+      "1440p/digital-shamans-digitalshamans-powder-cabin-props-01.avif": {
+        "blob": "252250235b071b28e1d4f14629da697578fbb548",
+        "size": 250664,
+        "sha256": "0eb55d1faf4ba617103113cb8a6dc1ba7237a34c05b4936d771893fea8db6876",
+        "original": "digital-shamans-digitalshamans-powder-cabin-props-01.jpg",
+        "artworkId": "3d069094-8072-87e7-9d90-be42329e6b65"
+      },
+      "1440p/digital-shamans-digitalshamans-powder-cabin-props-02.avif": {
+        "blob": "c0c5c10781e10134cac2d1db00629d84b34b4ee2",
+        "size": 262184,
+        "sha256": "a46ea7e560c6a76d323f1e3acf12f2a6fd4b0baab376db53d751f272788a4d10",
+        "original": "digital-shamans-digitalshamans-powder-cabin-props-02.jpg",
+        "artworkId": "70444015-f09e-88b6-8783-9dc346558f61"
+      },
+      "1440p/digital-shamans-digitalshamans-powder-cabin-props-03.avif": {
+        "blob": "bcbc0cf38e7858e0f20d5717369aa4d2fd698dcb",
+        "size": 170848,
+        "sha256": "03306515d4e80be74b46f64921135d4c7e353643258dbe1f612c8bef69157508",
+        "original": "digital-shamans-digitalshamans-powder-cabin-props-03.jpg",
+        "artworkId": "473526b3-c45e-8ddc-b3af-4433d647e134"
+      },
+      "1440p/digital-shamans-digitalshamans-powder-cabin-props-04.avif": {
+        "blob": "87f4422df0b6ccc07daf55525b28986bbeb0d074",
+        "size": 208012,
+        "sha256": "d75a28a91eede54dee81a5d9effd755e20c762deac24c86f11f212972c717f3a",
+        "original": "digital-shamans-digitalshamans-powder-cabin-props-04.jpg",
+        "artworkId": "4282e44d-6e4f-8ab0-b755-419e36c04a17"
+      },
+      "1440p/digital-shamans-mine-cart-01.avif": {
+        "blob": "75cff8b49054c8d8388d55e63bddae67f89491a8",
+        "size": 425186,
+        "sha256": "644c2b93a33bea08a4e08df62c6e07aa926ff2fbd99927077dac5fecbcdf70a1",
+        "original": "digital-shamans-mine-cart-01.jpg",
+        "artworkId": "187632ed-c258-8e07-a323-aa3ecb1a0772"
+      },
+      "1440p/digital-shamans-mine-cart-04.avif": {
+        "blob": "78dfc5a445aae198da433be1c13c87baa603fb01",
+        "size": 445106,
+        "sha256": "5b6c97d609ed8a67c95a4e0a4dd1e34ecae617911b5613a783333abf42d07dbd",
+        "original": "digital-shamans-mine-cart-04.jpg",
+        "artworkId": "2aea1a12-a31d-8d57-8e06-4581116c6f2c"
+      },
+      "1440p/digital-shamans-radio-01.avif": {
+        "blob": "3b99ce747ee504a7b8839354c940078579a1de0d",
+        "size": 440483,
+        "sha256": "30d15de50afb8e3587885ff47cbb11544a5f737d88908cb4b60980ec27597d1c",
+        "original": "digital-shamans-radio-01.jpg",
+        "artworkId": "d7bd90bd-e4f8-8901-b332-a608882431ac"
+      },
+      "1440p/digital-shamans-radio-02.avif": {
+        "blob": "59bce3320022cb17faba2e490c42ea7c2961d37b",
+        "size": 435309,
+        "sha256": "6f833f1e05b30f5bff9e999b665c72419802e2246f16aab5185e616a7fd37732",
+        "original": "digital-shamans-radio-02.jpg",
+        "artworkId": "45674515-7afa-8b3f-9cf3-cb55f687846c"
+      },
+      "4k/187632ed-c258-8e07-a323-aa3ecb1a0772.avif": {
+        "blob": "65753bf18c0d5ba209667a9efcbf6c0233f06f9e",
+        "size": 944235,
+        "sha256": "9c81722965227d5ae63cc7f5d59827204423ab84a19dda25588fedafc3fef1f0",
+        "original": "digital-shamans-mine-cart-01.jpg",
+        "artworkId": "187632ed-c258-8e07-a323-aa3ecb1a0772"
+      },
+      "4k/2aea1a12-a31d-8d57-8e06-4581116c6f2c.avif": {
+        "blob": "67d70e31649474aff06e138e007f009fab5373ae",
+        "size": 1057956,
+        "sha256": "6b2b42baae8532c1ae473a61d535d66b525bdaa862496cb002ae3b66c3e7f0ea",
+        "original": "digital-shamans-mine-cart-04.jpg",
+        "artworkId": "2aea1a12-a31d-8d57-8e06-4581116c6f2c"
+      },
+      "4k/2dfbe939-50b7-8a9f-8ba8-3f85ea8539e0.avif": {
+        "blob": "6bc400ee92f0a3d9d7b8ef32407365ac2468311b",
+        "size": 841004,
+        "sha256": "87cd4b78883a6a9956cc69281c1a9da91440e1476728a33525d74d6f0413d3a6",
+        "original": "digital-shamans-digital-shamans-rat-lair2560.jpg",
+        "artworkId": "2dfbe939-50b7-8a9f-8ba8-3f85ea8539e0"
+      },
+      "4k/2f33123f-3b69-8f6a-8a63-e93833bb4efa.avif": {
+        "blob": "c3d44ff6b75774b85764778f943089d3c69c2a41",
+        "size": 727001,
+        "sha256": "690ac18e67fc3883364f8734cfdebdecc026bf3f8a9dbdd63ee46e0047a6d531",
+        "original": "digital-shamans-cargo-nets.jpg",
+        "artworkId": "2f33123f-3b69-8f6a-8a63-e93833bb4efa"
+      },
+      "4k/3d069094-8072-87e7-9d90-be42329e6b65.avif": {
+        "blob": "cb32238e7727c60f5de25d6e668f67832949f65a",
+        "size": 528399,
+        "sha256": "fbc0ef6be8923f93878fd2c8bbc927280d221f1087cfd47472d120822d23da49",
+        "original": "digital-shamans-digitalshamans-powder-cabin-props-01.jpg",
+        "artworkId": "3d069094-8072-87e7-9d90-be42329e6b65"
+      },
+      "4k/4282e44d-6e4f-8ab0-b755-419e36c04a17.avif": {
+        "blob": "8a32b9b7f5925d83a28367f8389e219e50411f40",
+        "size": 461596,
+        "sha256": "d1f1e3d1ae16f069cfcf015631a61911626f086d093d87c450b57e63f8df012e",
+        "original": "digital-shamans-digitalshamans-powder-cabin-props-04.jpg",
+        "artworkId": "4282e44d-6e4f-8ab0-b755-419e36c04a17"
+      },
+      "4k/45674515-7afa-8b3f-9cf3-cb55f687846c.avif": {
+        "blob": "8b89a32582495a1fd6cf19aeba7ac8bd58bdcfa1",
+        "size": 999475,
+        "sha256": "2bc99274b505479440a1468272720b16fadc6878241510996db7daf1ec20b71b",
+        "original": "digital-shamans-radio-02.jpg",
+        "artworkId": "45674515-7afa-8b3f-9cf3-cb55f687846c"
+      },
+      "4k/473526b3-c45e-8ddc-b3af-4433d647e134.avif": {
+        "blob": "a49b29aa7b4898b9982a4014c5cb6400f3894433",
+        "size": 308584,
+        "sha256": "10b034810c0cbbd46051ee94151475aa092bcd0604ba3fdafb52e110ab9ea0a4",
+        "original": "digital-shamans-digitalshamans-powder-cabin-props-03.jpg",
+        "artworkId": "473526b3-c45e-8ddc-b3af-4433d647e134"
+      },
+      "4k/6da0df12-d4ab-89ce-a938-cf1ecf656863.avif": {
+        "blob": "1ddcb5a0e1311ede2d7957781fb3e7686cd05153",
+        "size": 672686,
+        "sha256": "b62b2b70f3144c12049f8004209d3bc6cdc83375d9569c042edf2cfd96964171",
+        "original": "digital-shamans-digital-shamans-sm-concrete-blocks-and-razowire-fence-and-power-generators.jpg",
+        "artworkId": "6da0df12-d4ab-89ce-a938-cf1ecf656863"
+      },
+      "4k/70444015-f09e-88b6-8783-9dc346558f61.avif": {
+        "blob": "05c323505bf0e1cf4612f3234dc5028c0cd1edd6",
+        "size": 508515,
+        "sha256": "bd64a315aa9691099d2779848e45d03e5f9b57328eebcf7c5727ecfa396a2fcd",
+        "original": "digital-shamans-digitalshamans-powder-cabin-props-02.jpg",
+        "artworkId": "70444015-f09e-88b6-8783-9dc346558f61"
+      },
+      "4k/7c961628-22f8-8948-a3c2-be7b917f61e0.avif": {
+        "blob": "8cbf08b448f179b479cdf72cca0565dd1dd022eb",
+        "size": 1362028,
+        "sha256": "e7a6850f5b1b26c1bde2ec999799ff88897ff9eef6e00799be40c66834226eeb",
+        "original": "digital-shamans-airship-02.jpg",
+        "artworkId": "7c961628-22f8-8948-a3c2-be7b917f61e0"
+      },
+      "4k/8cf1ad6a-d6ec-8dd8-9338-fe95484a0940.avif": {
+        "blob": "540d41d21e159340161668f867375801b46014f5",
+        "size": 661288,
+        "sha256": "14fac4e84e3131a2e0b58e8cba47a662154344fc38e11a47bbae074fee6aba35",
+        "original": "digital-shamans-artur-perzyna-5-beauty-shot-4k-only-denoised-srgb.jpg",
+        "artworkId": "8cf1ad6a-d6ec-8dd8-9338-fe95484a0940"
+      },
+      "4k/cf7af01e-556b-8594-b03c-a32c773214c8.avif": {
+        "blob": "8ce22a5cff4e850705c41ff5b72a470e6ca69c26",
+        "size": 537482,
+        "sha256": "2a50873a0db549cd3397b62bf042d31a3aaccc0c33e63fe73bf615972d9cbb16",
+        "original": "digital-shamans-airship-01.jpg",
+        "artworkId": "cf7af01e-556b-8594-b03c-a32c773214c8"
+      },
+      "4k/d71c9c7f-842a-8d2e-85f0-f24b2921dbd1.avif": {
+        "blob": "624a81c3edadfff211e21a1bdd0c63c6d600ce9f",
+        "size": 954684,
+        "sha256": "72abe391a76ac7259bdc8d323fb0790e47e3674b12ccdf666f90e27d884d4802",
+        "original": "digital-shamans-digital-shamans-digital-shamans-legacy-priloom-spindle-linenroll-unity2560.jpg",
+        "artworkId": "d71c9c7f-842a-8d2e-85f0-f24b2921dbd1"
+      },
+      "4k/d7bd90bd-e4f8-8901-b332-a608882431ac.avif": {
+        "blob": "835adffddbe2fd933bc4da704092f9a8740717e5",
+        "size": 1084147,
+        "sha256": "bb439319ef9b8c015d3f7c532439e33ea61367d8b9841e1ca23ca7faaa8923af",
+        "original": "digital-shamans-radio-01.jpg",
+        "artworkId": "d7bd90bd-e4f8-8901-b332-a608882431ac"
+      }
     }
   }
 }

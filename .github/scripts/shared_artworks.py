@@ -1,4 +1,5 @@
 """Resolve explicitly shared gallery placements by their permanent artwork UUID."""
+import hashlib
 import json
 import re
 from pathlib import PurePosixPath
@@ -26,6 +27,7 @@ def sources(root, delivery):
     """Only listed placements may reference the owner's approved delivery files."""
     owners = {}
     manifests = {}
+    records = None
     for artwork_id, binding in delivery.get("shared_artworks", {}).items():
         name = binding["original"]
         gallery = binding["deliveryGallery"]
@@ -37,6 +39,9 @@ def sources(root, delivery):
         for folder in [binding["sourceGallery"], *placements]:
             if not re.fullmatch(r"[a-z0-9-]+", folder) or folder in ("hb-rzstart", "protected"):
                 raise ValueError(f"Invalid gallery for shared artwork {artwork_id}")
+        retained = binding.get("retainedPreviews", {})
+        if not isinstance(retained, dict) or set(retained) - (set(placements) - {gallery}):
+            raise ValueError(f"Unknown retained preview for {name}")
         for folder in placements:
             if folder not in manifests:
                 manifests[folder] = json.loads((root / "galleries" / folder / "gallery.json").read_bytes())
@@ -47,7 +52,23 @@ def sources(root, delivery):
                 raise ValueError(f"Shared JPG owner mismatch for {folder}/{name}")
             if folder != gallery:
                 copy = root / "galleries" / folder / "1440p" / PurePosixPath(name).with_suffix(".webp").name
-                if copy.exists():
+                if folder in retained:
+                    # An earlier placement can be a different crop with its own
+                    # catalogue identity. It must never supply the shared fallback.
+                    pin = retained[folder]
+                    if records is None:
+                        records = json.loads((root / "artworks.json").read_bytes())["artworks"]
+                    prior = pin["artworkId"]
+                    media = records.get(prior, {}).get("media", [])
+                    url = "/" + copy.relative_to(root).as_posix()
+                    canonical = root / "galleries" / gallery / "1440p" / copy.name
+                    if (not re.fullmatch(r"[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}", prior)
+                            or prior == artwork_id or not copy.is_file() or not canonical.is_file()
+                            or not any(m.get("role") == "preview" and m.get("url") == url for m in media)
+                            or hashlib.sha256(copy.read_bytes()).hexdigest() != pin["sha256"]
+                            or copy.read_bytes() == canonical.read_bytes()):
+                        raise ValueError(f"Invalid retained catalogue preview for {folder}/{name}")
+                elif copy.exists():
                     raise ValueError(f"Duplicate shared WebP for {folder}/{name}")
             owners[folder, name] = gallery
         preview = root / "galleries" / gallery / "1440p" / PurePosixPath(name).with_suffix(".webp").name

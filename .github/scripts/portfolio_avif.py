@@ -16,7 +16,7 @@ import zipfile
 
 from portfolio_bt709 import write_base
 from portfolio_delivery import storage_key
-from portfolio_feedback import Feedback, distinct_neutral_error, measured, replay, require
+from portfolio_feedback import Feedback, distinct_shadow_error, distinct_neutral_error, measured, replay, require
 
 HERE = Path(__file__).resolve().parent
 loader = importlib.util.spec_from_file_location("renditions", HERE / "validate-portfolio-renditions.py")
@@ -157,7 +157,7 @@ class PassCheckpoints:
 def run_loop(spec, tier, quality, make_pass):
     """Follow every decision in order, freshly measuring new or verified checkpoint bytes."""
     controller = spec["colour"]["feedback"].get("controller")
-    state = Feedback(spec, tier, quality, controller, probe_opposed=True)
+    state = Feedback(spec, tier, quality, controller, probe_opposed=True, adaptive=True)
     previous = []
     while not state.done:
         quality, offset = state.quality, state.offset.copy()
@@ -174,6 +174,8 @@ def run_loop(spec, tier, quality, make_pass):
     fields = {"colourCheck": proof, "bytes": size, "sha256": proof["outputSha256"],
               "colourFeedback": {"producer": spec["colour"]["feedback"]["producer"],
                                  "controller": controller, "previous": previous}}
+    if state.used_adaptive:
+        fields["colourFeedback"]["adaptiveRegions"] = True
     if state.used_opposed_probe:
         fields["colourFeedback"]["opposedRegionProbe"] = True
     if len(state.sizes) > 1:
@@ -270,7 +272,8 @@ def prepare(job, directory, tools, scratch, spec, checkpoints):
             require(decode(output) == dims, "Incorrect dimensions after encoding")
             proof = compare(reference, output, blob, offsets, spec["colour"])
             if offsets == [0, 0]:
-                perceptual = distinct_neutral_error(proof, spec["colour"])
+                perceptual = ("shadow" if distinct_shadow_error(proof, spec["colour"])
+                              else distinct_neutral_error(proof, spec["colour"]))
             if blend:
                 proof["appliedChromaBlend"] = blend
             require(proof["referenceSha256"] == reference_hash
@@ -285,7 +288,7 @@ def prepare(job, directory, tools, scratch, spec, checkpoints):
     _, fields = run_loop(spec, tier, quality, make_pass)
     recipe["chromaGamut"] = "source-srgb"
     if used_perceptual:
-        recipe["regionalChromaWeight"] = "d65-10-20"
+        recipe["regionalChromaWeight"] = "shadow-l35-55" if perceptual == "shadow" else "d65-10-20"
     receipt.update(fields)
     gate.verify_receipt(candidate, receipt, job["artworkId"], dims, tier, spec, gallery)
     gate.check_colour(receipt, spec["colour"])
