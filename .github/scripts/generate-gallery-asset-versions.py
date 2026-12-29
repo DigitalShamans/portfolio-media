@@ -136,7 +136,7 @@ def gallery_versions(tracked, webps, releases):
                     if original in tracked:
                         files_for_image['original'] = asset_url(original, tracked[original])
                 elif public_originals_origin or not site_previews:
-                    original_folder = sources.get(name, folder)
+                    original_folder = sources.get(name, owner)
                     replacements = releases.get(original_folder, {})
                     revision = (public_originals_revision if public_originals_origin else
                                 delivery.get('gallery_revisions', {}).get(original_folder, delivery['revision']))
@@ -170,10 +170,10 @@ def gallery_versions(tracked, webps, releases):
                     files_for_image[kind] = portfolio_delivery.url(owner, key, record)
                 shared_artworks.apply_links(records.get(artwork_id, {}), artwork_id, owner, name,
                                             files_for_image, routes, webps, delivery,
-                                            approved.get(sources.get(name, folder), {}).get(name))
+                                            approved.get(sources.get(name, owner), {}).get(name))
                 if (folder, name) in shared:
                     shared_artworks.check_delivery(
-                        delivery["shared_artworks"][artwork_id], files_for_image,
+                        shared.bindings[artwork_id], files_for_image,
                         releases.get(owner, {}).get(name), webps.get(f'/{preview}'),
                         f"1440p/{avif.name}" in routes or f"4k/{artwork_id}.avif" in routes)
         versions[folder] = files

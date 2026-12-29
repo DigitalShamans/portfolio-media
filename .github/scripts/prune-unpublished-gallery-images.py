@@ -90,7 +90,7 @@ def main():
     if not (site / 'index.html').is_file():
         raise ValueError('No built homepage found; refusing to prune.')
     delivery = json.loads(options.media_config.read_text(encoding='utf-8'))
-    shared = shared_artworks.sources(site, delivery)
+    shared = shared_artworks.sources(site, delivery, options.media_config.resolve().parents[1])
     remote_originals = delivery['revision'] is not None
     site_previews = delivery.get('public_mode') == 'site-previews'
     local_galleries = delivery.get('local_galleries', {})

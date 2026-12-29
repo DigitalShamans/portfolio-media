@@ -24,6 +24,16 @@ gate = importlib.util.module_from_spec(loader)
 loader.loader.exec_module(gate)
 
 
+def hdr_samples_sha256(samples):
+    """Fingerprint exact RGB16 samples and dimensions independently of PNG compression."""
+    h, w, channels = samples.shape
+    require(channels == 3, "Expected RGB16 HDR pixels")
+    digest = hashlib.sha256(struct.pack(">II", w, h))
+    for start in range(0, h, 128):
+        digest.update(samples[start:start+128].astype(">u2", copy=False).tobytes())
+    return digest.hexdigest()
+
+
 def rgb16_png(samples, *, srgb):
     def chunk(tag, data):
         return struct.pack(">I", len(data)) + tag + data + struct.pack(">I", zlib.crc32(tag + data))
@@ -75,7 +85,9 @@ def endpoint(job, directory, scratch, pixels, policy, recipe):
         return alternate, job.get("hdrCicp")
     require("hdrCicp" not in job, "Omit HDR tags when deriving the endpoint")
     alternate = scratch / "hdr.png"
-    alternate.write_bytes(rgb16_png(derive_pq(pixels, policy), srgb=False))
+    samples = derive_pq(pixels, policy)
+    alternate.write_bytes(rgb16_png(samples, srgb=False))
+    recipe["hdrSamplesSha256"] = hdr_samples_sha256(samples)
     recipe.update(hdrSource=policy["fallback"], derivedHdrHighlightNits=policy["highlightNits"],
                   referenceWhiteNits=policy["referenceWhiteNits"])
     return alternate, policy["cicp"]

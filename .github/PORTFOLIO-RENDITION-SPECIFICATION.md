@@ -158,3 +158,20 @@ The former Props tower, pontoon jack and boat hoist previews belong to separate 
 ### Shared artwork awaiting conversion
 
 When the same listed UUID and original appear in multiple galleries, register one owner in `shared_artworks`. Confirm the JPG delivery revision, source and previous preview bytes in every placement before removing a duplicate. A preview already repaired from that JPG can replace its identical earlier copy when the receipt identifies those exact previous bytes. Leave different crops, other catalogue records and protected art untouched. Reuse the owner's checked WebP until the first complete conversion. Publication checks must still reject a missing previously delivered AVIF, a changed source without its required renditions or an oversized owner preview.
+
+## Artwork placement
+
+Read each gallery's actual selections, including comparison images and additional
+images, using the permanent catalogue UUID. Apply the route's Studio or Personal
+selection and exclusions. Do not maintain a second gallery membership list.
+A storage folder can supply an approved file even when its own page does not
+display the artwork. A file with no public selection must never gain public access.
+Validate the registered public original, UUID, exact filename, owner and all active
+links. Never infer a new permission from a matching filename or copy a shared file.
+
+Preserve the exact HDR file SHA-256. For new derived grades, record
+`hdrSamplesSha256` over the width and height as big-endian unsigned 32-bit
+integers followed by the row-major big-endian RGB16 samples. Compare this exact
+digest on replay so different PNG compressors do not change the result.
+Supplied HDR masters and historical jobs without this field require the original
+file digest. Always compare decoded SDR and HDR images and both fallbacks.

@@ -75,7 +75,9 @@ def affected(root, base):
         previous = at_revision(root, base, config, {}).get("shared_artworks", {})
         current = delivery.get("shared_artworks", {})
         for uid in previous.keys() | current.keys():
-            if previous.get(uid) != current.get(uid):
+            def storage(row):
+                return {k: v for k, v in (row or {}).items() if k != "galleries"}
+            if storage(previous.get(uid)) != storage(current.get(uid)):
                 for row in (previous.get(uid), current.get(uid)):
                     if row:
                         stem = PurePosixPath(row["original"]).stem
@@ -493,9 +495,10 @@ def delivery_scope(entries, touched):
             or (key.startswith("4k/") and delivery_host.storage_key("4k", entry["original"]) in touched)}
 
 
-def validate_gallery(root, gallery, touched, spec, decode, colour_jobs=None, shared=None, legacy=(), pairs=()):
+def validate_gallery(root, gallery, touched, spec, decode, colour_jobs=None, shared=None, legacy=(), pairs=(), stored=None):
     folder = root / "galleries" / gallery
     included = members(read_json(folder / "gallery.json", []))
+    included.update(stored or {})
     require(included, f"{gallery}: no listed gallery artworks")
     expected = {}
     referenced = {}
@@ -637,9 +640,11 @@ def main(argv=None):
     root = args.root.resolve()
     delivery_host.webp_only(root)
     routing = delivery_host.records(root)
+    owners = shared_artworks.sources(root, read_json(root / "_data/gallery_delivery.json", {}))
     for slug, entries in routing.items():
         require(re.fullmatch(r"[a-z0-9-]+", slug), "Invalid AVIF gallery slug")
         listed = members(read_json(root / "galleries" / slug / "gallery.json", []))
+        listed.update(owners.stored.get(slug, {}))
         for key, entry in entries.items():
             delivery_host.url(slug, key, entry)
             require(listed.get(entry["original"]) == entry["artworkId"] and UUID.fullmatch(entry["artworkId"]),
@@ -647,7 +652,6 @@ def main(argv=None):
     spec = read_json(root / SPEC_PATH)
     require(spec and spec["schemaVersion"] == 5, "Missing canonical portfolio rendition specification")
     galleries = affected(root, args.base) if args.base else {gallery: None for gallery in args.gallery}
-    owners = shared_artworks.sources(root, read_json(root / "_data/gallery_delivery.json", {}))
     legacy = {slug: unchanged_fallbacks(
         root, slug, members(read_json(root / "galleries" / slug / "gallery.json", [])),
         routing.get(slug, {}), owners) for slug in ("props", "firearms")}
@@ -671,7 +675,7 @@ def main(argv=None):
                       if consumer == gallery and consumer != owner and owner in prepared}
             pairs = existing_pair_inventory(root, args.base, gallery, owners, spec)
             failures.extend(validate_gallery(prepared[gallery], gallery, touched, spec, decoder,
-                                             colour_jobs, shared, legacy.get(gallery, ()), pairs))
+                                             colour_jobs, shared, legacy.get(gallery, ()), pairs, owners.stored.get(gallery)))
     for job in colour_jobs:
         _, gallery, tier, name = job["file"].split("/")
         key = job.pop("deliveryKey")

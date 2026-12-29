@@ -23,31 +23,100 @@ def _placement(document, name, artwork_id):
     return found
 
 
-def sources(root, delivery):
-    """Only listed placements may reference the owner's approved delivery files."""
-    owners = {}
+def catalogue_owner(record, original):
+    """Use a unique existing preview association, never a filename search on disk."""
+    owners = set()
+    for media in record.get("media", []):
+        if media.get("role") != "preview":
+            continue
+        match = re.fullmatch(r"/galleries/([a-z0-9-]+)/1440p/([^/]+)\.webp",
+                             media.get("url", "").split("?")[0])
+        if match and match[2] == PurePosixPath(original).stem:
+            owners.add(match[1])
+    if len(owners) == 1:
+        return next(iter(owners))
+
+
+class Ownership(dict):
+    """Map listed files to their storage owner, including owners with no page."""
+    def __init__(self):
+        super().__init__()
+        self.stored = {}
+        self.bindings = {}
+
+
+def sources(root, delivery, source_root=None):
+    """Only real gallery selections grant placement. Storage records cannot add one."""
+    owners = Ownership()
     manifests = {}
-    records = None
-    for artwork_id, binding in delivery.get("shared_artworks", {}).items():
+    selected = {}
+    source_root = source_root or root
+    catalogue = source_root / "artworks.json"
+    records = json.loads(catalogue.read_bytes()).get("artworks", {}) if catalogue.is_file() else {}
+    bindings = dict(delivery.get("shared_artworks", {}))
+    for file in sorted((root / "galleries").glob("*/gallery.json")):
+        folder = file.parent.name
+        if folder in ("protected", "hb-rzstart", "branding"):
+            continue
+        doc = manifests[folder] = json.loads(file.read_bytes())
+        for row in doc.get("items", []) if isinstance(doc, dict) else doc:
+            names = [row["image"]]
+            if row.get("compare"):
+                names.append(row["compare"])
+            names.extend(row.get("additionalImages") or [])
+            for uid, name in zip(row.get("artworkIds") or [], names):
+                if uid and name:
+                    selected.setdefault(uid, set()).add((folder, name))
+
+    for uid, uses in selected.items():
+        if uid in bindings or uid not in records:
+            continue
+        name = next(iter(uses))[1]
+        owner = catalogue_owner(records[uid], name)
+        if owner and any(g != owner for g, _ in uses):
+            # Adding a new placement can reuse existing approved files. Looking
+            # up a source can never grant publication rights to a new original.
+            approval = source_root / "_data/public-gallery-originals.json"
+            if not approval.is_file() or name not in json.loads(approval.read_bytes())["galleries"].get(owner, {}):
+                raise ValueError(f"No approved original for {uid}")
+            bindings[uid] = dict(sourceGallery=owner, deliveryGallery=owner, original=name)
+
+    for artwork_id, binding in bindings.items():
         name = binding["original"]
         gallery = binding["deliveryGallery"]
-        placements = binding["galleries"]
+        uses = selected.get(artwork_id, set())
+        if not uses:
+            if gallery in manifests and not _placement(manifests[gallery], name, artwork_id):
+                doc = manifests[gallery]
+                rows = doc.get("items", []) if isinstance(doc, dict) else doc
+                if any(name in [r.get("image"), r.get("compare"), *(r.get("additionalImages") or [])] for r in rows):
+                    raise ValueError(f"Different artwork at {gallery}/{name}")
+            continue
+        placements = {folder for folder, _ in uses}
         if (not re.fullmatch(r"[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}", artwork_id)
                 or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]*\.jpe?g", name, re.I)
-                or not isinstance(placements, list) or gallery not in placements):
+                or any(n != name for _, n in uses)):
             raise ValueError(f"Invalid shared artwork {artwork_id}")
-        for folder in [binding["sourceGallery"], *placements]:
-            if not re.fullmatch(r"[a-z0-9-]+", folder) or folder in ("hb-rzstart", "protected"):
+        if gallery in manifests and gallery not in placements:
+            doc = manifests[gallery]
+            rows = doc.get("items", []) if isinstance(doc, dict) else doc
+            if any(name in [r.get("image"), r.get("compare"), *(r.get("additionalImages") or [])] for r in rows):
+                raise ValueError(f"Conflicting storage path {gallery}/{name}")
+        stored = owners.stored.setdefault(gallery, {})
+        if name in stored and stored[name] != artwork_id:
+            raise ValueError(f"Conflicting shared UUIDs for {gallery}/{name}")
+        stored[name] = artwork_id
+        owners.bindings[artwork_id] = binding
+        for folder in [binding["sourceGallery"], gallery, *placements]:
+            if not re.fullmatch(r"[a-z0-9-]+", folder) or folder in ("hb-rzstart", "protected", "branding"):
                 raise ValueError(f"Invalid gallery for shared artwork {artwork_id}")
         retained = binding.get("retainedPreviews", {})
-        if not isinstance(retained, dict) or set(retained) - (set(placements) - {gallery}):
+        if not isinstance(retained, dict) or gallery in retained:
             raise ValueError(f"Unknown retained preview for {name}")
         for folder in placements:
-            if folder not in manifests:
-                manifests[folder] = json.loads((root / "galleries" / folder / "gallery.json").read_bytes())
             if not _placement(manifests[folder], name, artwork_id) or (folder, name) in owners:
                 raise ValueError(f"Shared artwork identity mismatch for {folder}/{name}")
-            jpg_owner = delivery.get("gallery_original_sources", {}).get(folder, {}).get(name, folder)
+            jpg_owner = delivery.get("gallery_original_sources", {}).get(folder, {}).get(name, gallery)
             if jpg_owner != gallery:
                 raise ValueError(f"Shared JPG owner mismatch for {folder}/{name}")
             if folder != gallery:
@@ -56,8 +125,6 @@ def sources(root, delivery):
                     # An earlier placement can be a different crop with its own
                     # catalogue identity. It must never supply the shared fallback.
                     pin = retained[folder]
-                    if records is None:
-                        records = json.loads((root / "artworks.json").read_bytes())["artworks"]
                     prior = pin["artworkId"]
                     media = records.get(prior, {}).get("media", [])
                     url = "/" + copy.relative_to(root).as_posix()
