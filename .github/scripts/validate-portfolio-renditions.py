@@ -110,8 +110,17 @@ def affected(root, base):
             old = at_revision(root, base, path, {}).get("files", {})
             new = read_json(root / path, {}).get("files", {})
             result.setdefault(match[1], set()).update(k for k, v in new.items() if old.get(k) != v)
-            result[match[1]].update(k for k in old.keys() - new.keys() if
-                re.fullmatch(r"(1440p|4k)/[^/]+\.(avif|webp)", k) and (root / "galleries" / match[1] / k).is_file())
+            # Private AVIF bytes never appear in the Pages checkout. A deleted
+            # receipt must still be inspected against its listed name and live key.
+            removed = old.keys() - new.keys()
+            if removed:
+                folder = match[1]
+                routes = delivery_host.records(root).get(folder, {})
+                mapped = {delivery_host.storage_key(k.split("/")[0], v["original"]) for k, v in routes.items()}
+                for key in removed:
+                    if (re.fullmatch(r"(1440p|4k)/[^/]+\.(avif|webp)", key)
+                            and (key in routes or key in mapped or (root / "galleries" / folder / key).is_file())):
+                        result[folder].add(key)
     return {folder: paths for folder, paths in result.items() if paths}
 
 
@@ -321,6 +330,21 @@ def unchanged_fallbacks(root, gallery, included, routes, shared):
         keys = {f"1440p/{stem}.avif", f"4k/{uid}.avif", f"4k/{stem}.avif", f"1440p/{stem}.webp"}
         if (gallery, name) in shared:
             continue
+        web = f"1440p/{stem}.webp"
+        if web in proofs and proofs[web].get("repairOf") and not (
+                keys.intersection(routes) or (keys - {web}).intersection(proofs)):
+            data = (root / "galleries" / gallery / web).read_bytes()
+            proof = proofs[web]
+            require(pins[name]["uuid"] == uid and pins[name]["jpg"] == approved.get(name)
+                    and owners.get(name, gallery) == gallery and pins[name]["revision"] == releases.get(name)
+                    and releases[name] == proof.get("jpgRevision") and proof.get("artworkId") == uid
+                    and proof.get("sha256") == hashlib.sha256(data).hexdigest()
+                    and proof.get("sourceGrade", proof.get("recipe", {}).get("sourceGrade")) == "Existing public JPG"
+                    and len(data) <= read_json(root / SPEC_PATH)["preview"]["maxBytesPerFile"],
+                    f"{gallery}/{name}: changed legacy original or invalid WebP size repair")
+            # Leave this in the normal existing_pair_inventory path, which requires
+            # the previous oversized blob, exact JPG revision and live source hash.
+            continue
         if keys.intersection(routes) or keys.intersection(proofs):
             require({f"1440p/{stem}.avif", f"4k/{uid}.avif"}.issubset(routes)
                     and {f"1440p/{stem}.avif", f"4k/{stem}.avif", f"1440p/{stem}.webp"}.issubset(proofs),
@@ -419,6 +443,12 @@ def existing_pair_inventory(root, base, slug, owners, spec):
                 f"{path}: wrong artwork or JPG repair recipe")
         require(re.fullmatch(r"[a-z0-9-]+", slug) and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]*", name),
                 "Unsafe gallery or original")
+        if slug in ("props", "firearms"):
+            pin = read_json(ROOT / ".github/legacy-jpg-webp.json")[slug].get(name)
+            if pin:
+                prior_data = git(root, "show", f"{base}:{path}")
+                require(hashlib.sha256(prior_data).hexdigest() == pin["webp"],
+                        f"{path}: repair baseline does not match the retained preview")
         repairs.append((name, revision, new.get("sourceBlob")))
 
     def verify_original(args):

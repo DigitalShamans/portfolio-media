@@ -147,8 +147,10 @@ A size-only repair may replace an existing oversized WebP from the exact JPG alr
 The owner retained 22 Props and 12 Firearms placements that lack PNG sources at revision
 `75b4445`. The snapshot in `legacy-jpg-webp.json` pins their existing UUIDs, names, WebP
 SHA-256, JPG blobs, sizes and delivery revisions. These unchanged legacy pairs remain
-available without AVIF certification. Eight old WebPs exceed the new preview limit.
-Do not add entries or use this exception for edits. Any replacement must supply the
+available without AVIF certification. The eight oversized previews were repaired under
+the size-only rule above, with the original JPG, revision and UUID pinned. A repair
+must prove the previous WebP matches its pin and check the new preview normally.
+Do not add entries or use this exception for edits. Any artwork replacement must supply the
 full validated set. Shared placements, AVIF routes and receipts always use normal checks.
 
 The former Props tower, pontoon jack and boat hoist previews belong to separate catalogue records with different framing. Preserve those existing public WebPs by their original UUID, path and SHA-256 in `retainedPreviews`. Only the Phantom artwork UUID and its approved files supply the listed placement. A duplicate of the shared preview, a changed file or an absent catalogue association fails validation.

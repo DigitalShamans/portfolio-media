@@ -6926,6 +6926,208 @@
         "controller": "measured-chroma-response-v3",
         "previous": []
       }
+    },
+    "1440p/digital-shamans-artur-perzyna-barriers-compose5-srgb.webp": {
+      "artworkId": "7f6100e5-89e5-8f20-9427-d3cbeb72d628",
+      "sourceBlob": "11b74e39fea7374241f6a6d80e039a097a0e00a4",
+      "sourceRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "sourceWidth": 1920,
+      "sourceHeight": 1080,
+      "width": 1920,
+      "height": 1080,
+      "bytes": 443794,
+      "sha256": "17d45f71c9c14491b339459de7ab8c3508ed8babede9b1b5941a3260b875c88a",
+      "recipe": {
+        "quality": 86,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 594838,
+          "91": 571798,
+          "90": 543480,
+          "89": 514796,
+          "88": 498566,
+          "87": 464932,
+          "86": 443794
+        }
+      },
+      "repairOf": "ec1001463a1b55caa74d6a362507b39d23655e75",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8"
+    },
+    "1440p/digital-shamans-artur-perzyna-barriers-compose6-srgb.webp": {
+      "artworkId": "4eea4031-3e64-871c-8cdd-7a1f41985596",
+      "sourceBlob": "508d9f076d84b72182222e558a38414fd9e14457",
+      "sourceRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "sourceWidth": 1920,
+      "sourceHeight": 1080,
+      "width": 1920,
+      "height": 1080,
+      "bytes": 438830,
+      "sha256": "1d88f2d6f6779650bf462145123a7b8f6f689dc4da0782b9681bd4f41d88f12c",
+      "recipe": {
+        "quality": 87,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 598132,
+          "91": 550412,
+          "90": 522526,
+          "89": 499550,
+          "88": 465690,
+          "87": 438830
+        }
+      },
+      "repairOf": "c6e83443d3336fd55a3e71a4738ebc6010efd981",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8"
+    },
+    "1440p/digital-shamans-nonpbr-props-compose-02.webp": {
+      "artworkId": "83c83182-0a9d-8efc-b3a9-7099d777ad91",
+      "sourceBlob": "7745a43133fac8dd51098972d253aa444418db15",
+      "sourceRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "sourceWidth": 1920,
+      "sourceHeight": 1080,
+      "width": 1920,
+      "height": 1080,
+      "bytes": 414780,
+      "sha256": "7ad316cc02f50741b46a832507f56aaccef88b2082fb58f5e22101178c7cfb53",
+      "recipe": {
+        "quality": 85,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 629060,
+          "91": 617438,
+          "90": 559538,
+          "89": 531722,
+          "88": 499488,
+          "87": 476984,
+          "86": 451802,
+          "85": 414780
+        }
+      },
+      "repairOf": "dfde0b168e6d9c7ffba4dc9c13726750644139be",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8"
+    },
+    "1440p/digital-shamans-nonpbr-props-compose-08.webp": {
+      "artworkId": "c3986344-9faa-8fde-bba8-c005d068c50d",
+      "sourceBlob": "fccae35d87d2d7abcacf5d00ec24ab6b128a48e4",
+      "sourceRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "sourceWidth": 1920,
+      "sourceHeight": 1080,
+      "width": 1920,
+      "height": 1080,
+      "bytes": 448896,
+      "sha256": "da77a21e66d44e2dbff106cc60a54a6e0d25dd5ed6caf0e936ce040587a88f80",
+      "recipe": {
+        "quality": 90,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 516022,
+          "91": 473056,
+          "90": 448896
+        }
+      },
+      "repairOf": "a26698979833168808dff481ff0972ff6e5ed212",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8"
+    },
+    "1440p/digital-shamans-nonpbr-props-compose-11.webp": {
+      "artworkId": "8ceedb3c-1ee5-8bea-97e3-eef866a17952",
+      "sourceBlob": "a3f22d9cc4836041b6e06dea355a328f36652acb",
+      "sourceRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "sourceWidth": 1920,
+      "sourceHeight": 1080,
+      "width": 1920,
+      "height": 1080,
+      "bytes": 442246,
+      "sha256": "01b1bc30867be39f3343e680b8770e912507e681a6bfa974472f65c260879bed",
+      "recipe": {
+        "quality": 87,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 577334,
+          "91": 553514,
+          "90": 513414,
+          "89": 484554,
+          "88": 465998,
+          "87": 442246
+        }
+      },
+      "repairOf": "705510eb65de4457273729112dbbbce9ebc3b372",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8"
+    },
+    "1440p/digital-shamans-nonpbr-props-compose-13.webp": {
+      "artworkId": "02ca186a-372c-8bae-807c-cab869f80408",
+      "sourceBlob": "6f4d2c2f0f52e29b257e2930368c263ae0bc281d",
+      "sourceRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "sourceWidth": 1920,
+      "sourceHeight": 1080,
+      "width": 1920,
+      "height": 1080,
+      "bytes": 437846,
+      "sha256": "abb13d5e6a15c85c1430bcbef461cec897401160ac4ad003d58f390e48018e03",
+      "recipe": {
+        "quality": 91,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 466054,
+          "91": 437846
+        }
+      },
+      "repairOf": "e63b66ad4cb72c6780c0facbcd7abec34f208212",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8"
+    },
+    "1440p/digital-shamans-nonpbr-props-compose-17.webp": {
+      "artworkId": "25363a27-379e-8501-89ce-510641284f39",
+      "sourceBlob": "1ac00118d54d3f7fedd2bdc669267dd90ef726ec",
+      "sourceRevision": "09af76bd2812302ae196797e77f74ac1e66356d8",
+      "sourceWidth": 1920,
+      "sourceHeight": 1080,
+      "width": 1920,
+      "height": 1080,
+      "bytes": 448762,
+      "sha256": "c5d69da0558c4397b22ed79b0682c60692f6a368ef5a5f43031db2bfd559c8b5",
+      "recipe": {
+        "quality": 91,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos",
+        "sourceGrade": "Existing public JPG"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 487474,
+          "91": 448762
+        }
+      },
+      "repairOf": "911e49e84b947918f372b0244fb14ac2994c223d",
+      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8"
     }
   }
 }
