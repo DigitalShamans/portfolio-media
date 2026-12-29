@@ -134,6 +134,14 @@ Store receipts in `_data/rendition-receipts/<gallery>.json` with the policy ID i
 - Verify SDR and HDR properties, colour, map dimensions, UUIDs, order, independent WebP and approved JPG fallbacks, and exact file hashes. Report the maximum and mean per preview format. Block publication on any failure.
 - The private legacy publisher may reuse unchanged bytes. It must stop before producing or uploading new public previews until it supports this specification. Preserve protected media and unpublished originals.
 
+## Updating a gallery that still has JPG and WebP pairs
+
+A gallery may contain both complete adaptive sets and older JPG and WebP pairs while PNG masters are being supplied. A push of a listed master requests automatic conversion and publication of that artwork. A successful comparison requires no separate approval file. Keep the existing listing and access restrictions.
+
+For incremental publication the validator checks the previous published revision. An untouched JPG and WebP pair may remain in place only if its UUID, name, original, owner and delivery revision remain unchanged and neither revision contains an AVIF mapping or AVIF receipt for it. Never recreate an old pair by removing an AVIF. The validator still measures each included WebP and each included AVIF separately.
+
+A size-only repair may replace an existing oversized WebP from the exact JPG already delivered, preserving that JPG and its revision. Record the prior WebP Git blob in repairOf and the original delivery revision in jpgRevision. Check the source against the live JPG and apply the normal WebP recipe, byte limit, image comparison and complete WebP receipt. This repair confers no AVIF certification. A new or replaced master requires a full set. A complete adaptive gallery audit still requires all adaptive files and receipts. The fixed Props and Firearms snapshot below is unchanged.
+
 ## Props and Firearms during PNG migration
 
 The owner retained 22 Props and 12 Firearms placements that lack PNG sources at revision
