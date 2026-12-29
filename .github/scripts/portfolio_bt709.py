@@ -45,7 +45,15 @@ def write_base(path, srgb, cb=0.0, cr=0.0, neutral_cb=None, neutral_cr=None, *, 
             raise ValueError('Expected two finite near-neutral chroma offsets')
         # Both interpolations use original colour to select the measured response.
         # The default reaches the chromatic endpoint at an RGB spread of 32/255.
-        if perceptual:
+        if perceptual == "shadow":
+            # Use two smooth luminance regions when chroma does not separate
+            # the measured shadow error from the near-neutral background.
+            def linear(x):
+                return np.where(x <= .04045, x / 12.92, ((x + .055) / 1.055) ** 2.4)
+            luma = .2126*linear(r) + .7152*linear(g) + .0722*linear(b)
+            t = np.clip((116*np.cbrt(luma) - 16 - 35) / 20, 0, 1)
+            weight = t*t*(3 - 2*t)
+        elif perceptual:
             weight = perceptual_weight(r, g, b)
         else:
             spread = np.maximum(np.maximum(r, g), b) - np.minimum(np.minimum(r, g), b)
@@ -55,17 +63,18 @@ def write_base(path, srgb, cb=0.0, cr=0.0, neutral_cb=None, neutral_cr=None, *, 
         if blend is not None:
             parts = blend["secondParts"]
             first, second = blend["anchors"]
-            if (blend["method"] != "ordered-chroma-blocks-v1" or type(parts) is not int or not 1 <= parts < 64
+            if (blend["method"] not in ("ordered-chroma-blocks-v1", "ordered-chroma-blocks-64") or type(parts) is not int or not 1 <= parts < 64
                     or any(len(a) != 4 or any(not math.isfinite(x) or abs(x) > 8 for x in a)
                            for a in (first, second))
                     or max(abs(a-b) for a, b in zip(first, second)) > 4):
                 raise ValueError("Invalid measured chroma blend")
-            # An 8x8 ordered grid of 8-pixel blocks distributes two measured
+            # An 8x8 ordered grid of blocks distributes two measured
             # corrections when the browser skips the intermediate flat colour.
             rank = np.array([[0]], dtype=np.uint8)
             for _ in range(3):
                 rank = np.block([[4*rank, 4*rank+2], [4*rank+3, 4*rank+1]])
-            mask = rank[(np.arange(h)//8 % 8)[:, None], np.arange(w)//8 % 8] < parts
+            block = 64 if blend["method"] == "ordered-chroma-blocks-64" else 8
+            mask = rank[(np.arange(h)//block % 8)[:, None], np.arange(w)//block % 8] < parts
             def channel(axis):
                 grey = np.where(mask, second[axis+2], first[axis+2])
                 return grey + weight * (np.where(mask, second[axis], first[axis]) - grey)

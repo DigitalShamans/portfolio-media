@@ -657,6 +657,62 @@ class RenditionTests(unittest.TestCase):
                 self.assertEqual(gate.affected(root, 'base'), {'example': {'1440p/one.webp'}})
 
 
+class AdaptiveRegionTests(unittest.TestCase):
+    def exercise(self, errors, weight=None, tier="1440p"):
+        def step(q, offsets, blend=None):
+            index = len(calls)
+            calls.append(offsets)
+            a, b, na, nb, sa, sb = errors[index]
+            def sample(x, y):
+                return {"a": x, "b": y, "pixels": 4096, "residualCbCr": [0, 0]}
+            proof = dict(method=SPEC["colour"]["method"], browser="Chromium 144.0",
+                         sourceBlob="c"*40, outputSha256=str(index)*64, referenceSha256="a"*64,
+                         width=64, height=64, reference=sample(0, 0), decoded=sample(a, b),
+                         neutral=sample(na, nb), shadow=sample(sa, sb), residualCbCr=[0, 0],
+                         appliedCbCr=offsets)
+            if blend:
+                proof["appliedChromaBlend"] = blend
+            return proof, 425000
+        calls = []
+        q, fields = run_loop(SPEC, tier, 89, step)
+        recipe = {"baseQuality": q}
+        if weight:
+            recipe["regionalChromaWeight"] = weight
+        result = dict(fields, recipe=recipe)
+        replay(result, SPEC, tier)
+        return result
+
+    def test_stronger_shadow_bias_requires_recorded_weight(self):
+        result = self.exercise([(-.5, .38, -.52, .38, -.40, .65), (0,)*6], "shadow-l35-55")
+        self.assertTrue(result["colourFeedback"]["adaptiveRegions"])
+        del result["recipe"]["regionalChromaWeight"]
+        with self.assertRaisesRegex(ValueError, "Shadow weighting"):
+            replay(result, SPEC, "1440p")
+
+    def test_final_regional_blend_replays_without_relaxing_the_limit(self):
+        samples = [(-1, 1, -.45, .55, -.56, .76), (-.32, -.18, -.36, .36, -.22, .07),
+                   (.07, .93, -.27, .54, -.06, .74), (-.38, 0, -.21, -.01, -.45, .53),
+                   (-.99, 1, -.03, .56, -.37, .75), (.26, .06, -.08, .22, 0, .21),
+                   (-.30, -.13, .15, .09, -.03, .16)]
+        result = self.exercise([*samples, (0,)*6])
+        blend = result["colourCheck"]["appliedChromaBlend"]
+        self.assertEqual(blend["method"], "ordered-chroma-blocks-64")
+        with self.assertRaisesRegex(ValueError, "Colour did not converge"):
+            self.exercise([*samples, (0, 0, 0, 0, 0, .201)])
+        blend["secondParts"] += 1
+        with self.assertRaisesRegex(ValueError, "Applied blend"):
+            replay(result, SPEC, "1440p")
+
+
+    def test_native_full_code_blend_keeps_fine_pattern(self):
+        samples = [(-.497, .387, -.519, .379, -.407, .659), (-.185, -.508, -.184, -.576, -.394, .630),
+                   (-.082, .486, -.152, .493, -.370, .672), (-.487, .357, -.516, .371, -.056, -.186),
+                   (-.473, .388, -.513, .379, .263, .689), (-.054, .363, -.140, .457, -.025, 0),
+                   (.2014, -.426, .179, -.467, -.006, .029), (0,)*6]
+        for tier, method in [("4k", "ordered-chroma-blocks-v1"), ("1440p", "ordered-chroma-blocks-64")]:
+            result = self.exercise(samples, "shadow-l35-55", tier)
+            self.assertEqual(result["colourCheck"]["appliedChromaBlend"]["method"], method)
+
 
 class LegacyPairTests(unittest.TestCase):
     def test_only_exact_original_pairs_remain_eligible(self):

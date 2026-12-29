@@ -74,6 +74,20 @@ def distinct_neutral_error(proof, colour):
     return False
 
 
+def distinct_shadow_error(proof, colour):
+    """Distinguish a shadow cast from a similar frame and near-neutral cast."""
+    if any(proof[k]["pixels"] < colour["minimumRegionPixels"] for k in ("neutral", "shadow")):
+        return False
+    limit = colour["maxMeanAxisError"]
+    for axis in ("a", "b"):
+        frame = proof["decoded"][axis] - proof["reference"][axis]
+        neutral = proof["neutral"][axis]
+        dark = proof["shadow"][axis]
+        if abs(frame-neutral) < limit and abs(dark) > abs(frame) + limit and dark*frame > 0:
+            return True
+    return False
+
+
 def response_step(samples, bound):
     """Measure four chroma response directions and minimise the worst regional Lab bias."""
     origin, initial = samples[0]
@@ -127,7 +141,7 @@ def response_step(samples, bound):
     return best
 
 
-def measured_blend(samples, limit):
+def measured_blend(samples, limit, margin=.8):
     """Interpolate two actual same-quality responses when quantisation skips the target."""
     anchors = [(controls, errors) for controls, errors, blend in samples if blend is None]
     best = None
@@ -148,14 +162,14 @@ def measured_blend(samples, limit):
                     fraction = (parts - start) / (end - start)
                     estimate = [abs(a + (b-a)*fraction) for a, b in zip(observed[start], observed[end])]
                     score = (max(estimate), sum(estimate), span)
-                    if score[0] <= limit * .8 and (best is None or score < best[0]):
+                    if score[0] <= limit * margin and (best is None or score < best[0]):
                         best = (score, {"method": "ordered-chroma-blocks-v1", "anchors": pair, "secondParts": parts})
     return best[1] if best else None
 
 
 class Feedback:
     """One instance per file. Never carry chroma compensation across qualities."""
-    def __init__(self, spec, tier, quality, controller=None, *, probe_opposed=False):
+    def __init__(self, spec, tier, quality, controller=None, *, probe_opposed=False, adaptive=False):
         self.policy = spec["colour"]
         self.limits = self.policy["feedback"]
         self.cap = spec["preview"]["maxBytesPerFile"] if tier == "1440p" else None
@@ -173,6 +187,8 @@ class Feedback:
         self.samples = []
         self.blend = None
         self.probe_opposed = probe_opposed
+        self.adaptive = adaptive
+        self.used_adaptive = False
         self.used_opposed_probe = False
 
     def observe(self, proof, quality, size):
@@ -214,6 +230,18 @@ class Feedback:
             require(len(self.samples) < self.limits["maxPassesPerQuality"], "Colour did not converge")
             if len(self.samples) >= 6:
                 mix = measured_blend(self.samples, limit)
+                # At native quality a full-code separation can survive in
+                # small blocks. Keep that finer grid for a confident fit.
+                fine = (mix and self.cap is None and
+                        any(abs(a-b) >= 1 for a, b in zip(*mix["anchors"])))
+                if (self.adaptive and not fine and self.response and self.blend is None and
+                        len(self.samples) == self.limits["maxPassesPerQuality"] - 1):
+                    mix = measured_blend(self.samples, limit, margin=.95)
+                    if mix:
+                        # Sub-code corrections on flat fills may disappear within a
+                        # transform block. Preserve each anchor over a superblock.
+                        self.used_adaptive = True
+                        mix["method"] = "ordered-chroma-blocks-64"
                 if mix:
                     left, right = mix["anchors"]
                     self.offset = [a + (b-a)*mix["secondParts"]/64 for a, b in zip(left, right)]
@@ -237,6 +265,9 @@ class Feedback:
                 and opposed_after_uniform(self.samples[0][1], errors, limit)):
             self.used_opposed_probe = True
             new_conflict = True
+        if self.adaptive and len(self.samples) == 1 and distinct_shadow_error(proof, self.policy):
+            self.used_adaptive = True
+            conflict = True
         if self.controller and (self.response or (not self.tried and conflict) or new_conflict):
             self.response.append((self.offset * 2 if len(self.offset) == 2 else self.offset, errors))
             require(len(self.tried) + len(self.response) < self.limits["maxPassesPerQuality"],
@@ -285,14 +316,25 @@ def replay(receipt, spec, tier):
     quality = receipt["recipe"]["baseQuality"]
     opposed = trace.get("opposedRegionProbe", False)
     require(type(opposed) is bool, "Invalid opposed regional probe")
-    state = Feedback(spec, tier, quality, trace.get("controller"), probe_opposed=opposed)
+    adaptive = trace.get("adaptiveRegions", False)
+    require(type(adaptive) is bool and (not adaptive or trace.get("controller") == CONTROLLER),
+            "Unknown regional feedback mode")
+    state = Feedback(spec, tier, quality, trace.get("controller"), probe_opposed=opposed, adaptive=adaptive)
     for attempt in trace["previous"]:
         require(isinstance(attempt, dict), "Invalid feedback record")
         state.observe(attempt.get("colourCheck"), attempt.get("baseQuality"), attempt.get("bytes"))
     state.observe(proof, quality, receipt.get("bytes"))
     require(state.done, "Colour feedback has not converged on a compliant file")
     require(state.used_opposed_probe == opposed, "Unobserved opposed regional probe")
-    if "regionalChromaWeight" in receipt["recipe"]:
+    require(state.used_adaptive == adaptive, "Unobserved adaptive correction")
+    if adaptive:
+        first = next((p["colourCheck"] for p in trace["previous"] if p["baseQuality"] == quality), proof)
+        expected = distinct_shadow_error(first, spec["colour"]) and len(proof["appliedCbCr"]) == 4
+        require((receipt["recipe"].get("regionalChromaWeight") == "shadow-l35-55") == expected,
+                "Shadow weighting disagrees with initial measurement")
+    if receipt["recipe"].get("regionalChromaWeight") == "shadow-l35-55":
+        require(adaptive, "Unobserved shadow weighting")
+    elif "regionalChromaWeight" in receipt["recipe"]:
         require(receipt["recipe"]["regionalChromaWeight"] == "d65-10-20",
                 "Unknown regional chroma interpolation")
         series = [step["colourCheck"] for step in trace["previous"] if step["baseQuality"] == quality] + [proof]
