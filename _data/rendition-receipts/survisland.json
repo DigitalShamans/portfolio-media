@@ -64,6 +64,199 @@
         "mean": 0.7989,
         "worstTile": 3.5203
       }
+    },
+    "1440p/digital-shamans-trap-element-plant.avif": {
+      "sourceBlob": "07d5789f295fa1538e7d0ded67849688824a4fb5",
+      "sourceRevision": "885b38d3544923d9824775229f2a9e3b7d37da6b",
+      "artworkId": "6549c57b-c7cd-86c5-afab-ecee5871d545",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "recipe": {
+        "encoderVersion": "1.4.2",
+        "speed": 0,
+        "baseDepth": 10,
+        "baseChroma": "444",
+        "baseRange": "Full",
+        "baseCicp": [
+          1,
+          13,
+          1
+        ],
+        "gainMapDepth": 10,
+        "gainMapChroma": "444",
+        "gainMapDownscaling": 2,
+        "gainMapStandard": "ISO 21496-1",
+        "baseQuality": 89,
+        "gainMapQuality": 60,
+        "resize": "Lanczos",
+        "sourceGrade": "Approved sRGB reference from PNG",
+        "hdrSamplesSha256": "f0c0e3d638a88d1b0681d3cd57135c79d5f6c099cbcbfb0482ec0c0cd359d992",
+        "hdrSource": "ds-derived-pq-v1",
+        "derivedHdrHighlightNits": 1000,
+        "referenceWhiteNits": 203,
+        "hdrSha256": "0253529762c89fc153aee0ae55bd113cdeb051e0a9cbca390a4790f6ef68ad52",
+        "hdrCicp": "1/16/1",
+        "chromaGamut": "source-srgb"
+      },
+      "colourCheck": {
+        "method": "bt709-rounded-srgb-lab-v1",
+        "browser": "Chromium 159.0.8154.58",
+        "sourceBlob": "07d5789f295fa1538e7d0ded67849688824a4fb5",
+        "referenceSha256": "4f83014eb558b592e14de19714eabe53b9b7aecd34c39da66968bdead6db72c0",
+        "outputSha256": "a0f79a9a3e24875842ddd586c31307dbecc8c8fdba6d5fea27f27ffbbb994e88",
+        "width": 2560,
+        "height": 1440,
+        "appliedCbCr": [
+          0,
+          0
+        ],
+        "reference": {
+          "pixels": 3686400,
+          "a": 0.00986,
+          "b": -0.001601
+        },
+        "decoded": {
+          "pixels": 3686400,
+          "a": 0.008335,
+          "b": 0.000878
+        },
+        "neutral": {
+          "pixels": 3684994,
+          "a": -0.001308,
+          "b": 0.002261,
+          "residualCbCr": [
+            -0.009271,
+            -0.001638
+          ]
+        },
+        "shadow": {
+          "pixels": 116481,
+          "a": -0.019695,
+          "b": 0.038524,
+          "residualCbCr": [
+            -0.163384,
+            -0.01587
+          ]
+        },
+        "residualCbCr": [
+          -0.01011,
+          -0.002282
+        ]
+      },
+      "bytes": 95505,
+      "sha256": "a0f79a9a3e24875842ddd586c31307dbecc8c8fdba6d5fea27f27ffbbb994e88",
+      "colourFeedback": {
+        "producer": "portfolio_avif.py",
+        "controller": "measured-chroma-response-v3",
+        "previous": []
+      }
+    },
+    "4k/digital-shamans-trap-element-plant.avif": {
+      "sourceBlob": "07d5789f295fa1538e7d0ded67849688824a4fb5",
+      "sourceRevision": "885b38d3544923d9824775229f2a9e3b7d37da6b",
+      "artworkId": "6549c57b-c7cd-86c5-afab-ecee5871d545",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 3840,
+      "height": 2160,
+      "recipe": {
+        "encoderVersion": "1.4.2",
+        "speed": 0,
+        "baseDepth": 10,
+        "baseChroma": "444",
+        "baseRange": "Full",
+        "baseCicp": [
+          1,
+          13,
+          1
+        ],
+        "gainMapDepth": 10,
+        "gainMapChroma": "444",
+        "gainMapDownscaling": 2,
+        "gainMapStandard": "ISO 21496-1",
+        "baseQuality": 89,
+        "gainMapQuality": 60,
+        "resize": "native",
+        "sourceGrade": "Approved sRGB reference from PNG",
+        "hdrSamplesSha256": "dfc80a90cf5843b2ab9a260ef3eeaedcbb341eda3c543bfcccec9d7682eee7cd",
+        "hdrSource": "ds-derived-pq-v1",
+        "derivedHdrHighlightNits": 1000,
+        "referenceWhiteNits": 203,
+        "hdrSha256": "4dd762616a9e010c2e2fc8bd2b64bc5498f092109565faf0165c58ed5d72683b",
+        "hdrCicp": "1/16/1",
+        "chromaGamut": "source-srgb"
+      },
+      "colourCheck": {
+        "method": "bt709-rounded-srgb-lab-v1",
+        "browser": "Chromium 159.0.8154.58",
+        "sourceBlob": "07d5789f295fa1538e7d0ded67849688824a4fb5",
+        "referenceSha256": "5b70a4f61026d1adc65ec35a82c0fcb2372335f753a42add8c97cdad79711088",
+        "outputSha256": "566380a63303f6be939edcdd23e4203c7a8a82f7232bdcc4cb3c0e4a0479ad45",
+        "width": 3840,
+        "height": 2160,
+        "appliedCbCr": [
+          0,
+          0
+        ],
+        "reference": {
+          "pixels": 8294400,
+          "a": 0.009979,
+          "b": -0.001903
+        },
+        "decoded": {
+          "pixels": 8294400,
+          "a": 0.008379,
+          "b": 0.00047
+        },
+        "neutral": {
+          "pixels": 8291102,
+          "a": -0.001415,
+          "b": 0.002219,
+          "residualCbCr": [
+            -0.009211,
+            -0.002355
+          ]
+        },
+        "shadow": {
+          "pixels": 265456,
+          "a": -0.021611,
+          "b": 0.036401,
+          "residualCbCr": [
+            -0.155084,
+            -0.032473
+          ]
+        },
+        "residualCbCr": [
+          -0.009715,
+          -0.00299
+        ]
+      },
+      "bytes": 192471,
+      "sha256": "566380a63303f6be939edcdd23e4203c7a8a82f7232bdcc4cb3c0e4a0479ad45",
+      "colourFeedback": {
+        "producer": "portfolio_avif.py",
+        "controller": "measured-chroma-response-v3",
+        "previous": []
+      }
+    },
+    "1440p/digital-shamans-trap-element-plant.webp": {
+      "artworkId": "6549c57b-c7cd-86c5-afab-ecee5871d545",
+      "sourceBlob": "07d5789f295fa1538e7d0ded67849688824a4fb5",
+      "sourceRevision": "885b38d3544923d9824775229f2a9e3b7d37da6b",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 85502,
+      "sha256": "668208ebcbcd71474c56b29c69f2940bbe208c18b58285bc72a9f40ae869185e",
+      "recipe": {
+        "quality": 92,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos"
+      }
     }
   }
 }

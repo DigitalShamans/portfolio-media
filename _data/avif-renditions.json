@@ -5341,6 +5341,22 @@
         "artworkId": "7784867a-fd78-8232-8fd4-49b3bac5c724",
         "sha256": "5b55c9135534a10dffc3f3f855f8746423715777dd5a4cf37d499814c640b554"
       }
+    },
+    "survisland": {
+      "1440p/digital-shamans-trap-element-plant.avif": {
+        "blob": "0f162444b3bad313082a619acf57a0ceb39c9ab7",
+        "size": 95505,
+        "original": "digital-shamans-trap-element-plant.jpg",
+        "artworkId": "6549c57b-c7cd-86c5-afab-ecee5871d545",
+        "sha256": "a0f79a9a3e24875842ddd586c31307dbecc8c8fdba6d5fea27f27ffbbb994e88"
+      },
+      "4k/6549c57b-c7cd-86c5-afab-ecee5871d545.avif": {
+        "blob": "7273e6766ba9cec9f0647768e33399ea39d3a5c4",
+        "size": 192471,
+        "original": "digital-shamans-trap-element-plant.jpg",
+        "artworkId": "6549c57b-c7cd-86c5-afab-ecee5871d545",
+        "sha256": "566380a63303f6be939edcdd23e4203c7a8a82f7232bdcc4cb3c0e4a0479ad45"
+      }
     }
   }
 }
