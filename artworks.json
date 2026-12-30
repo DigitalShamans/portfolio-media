@@ -62233,7 +62233,9 @@
       "media": [
         {
           "role": "preview",
-          "url": "/galleries/hb-atrium/1440p/Hall_Technical_LightProbes_01_4k_Logos.webp"
+          "url": "/galleries/hb-atrium/1440p/Hall_Technical_LightProbes_01_4k_Logos.webp",
+          "avif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/hb-atrium/1440p/ce92a5025d7a8a813f3fe412bb7cdc0526a72b4b/Hall_Technical_LightProbes_01_4k_Logos.avif",
+          "originalAvif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/hb-atrium/4k/a52779f244dc58517c467be5d7711f4dcac15af1/921d6302-01e6-85ed-8dac-c3a4f23e50c8.avif"
         }
       ],
       "fieldOrigins": {
