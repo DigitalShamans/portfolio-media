@@ -5326,6 +5326,20 @@
         "original": "Hall_Technical_Wireframe_03_4k_Logos.jpg",
         "artworkId": "8ea963d8-1291-80a4-a9df-95a8c145408a",
         "sha256": "8a33bbdcdc052a3be9e366a41bf71994b711b8c5d9dd67f15ad732b75a5f2ae4"
+      },
+      "1440p/Hall_Technical_Wireframe_02_4k_Logos.avif": {
+        "blob": "d7d40a47c05b6fc64f2a78eaa09814420f195aa1",
+        "size": 434076,
+        "original": "Hall_Technical_Wireframe_02_4k_Logos.jpg",
+        "artworkId": "7784867a-fd78-8232-8fd4-49b3bac5c724",
+        "sha256": "aa8fce3b0d0de2454f6c6e252a3d10fe5a9bd1d73950a2fb57e4e937f95510f7"
+      },
+      "4k/7784867a-fd78-8232-8fd4-49b3bac5c724.avif": {
+        "blob": "81bcc5e7bffa961dd8fc841ec23ef6dcb3afb581",
+        "size": 1904386,
+        "original": "Hall_Technical_Wireframe_02_4k_Logos.jpg",
+        "artworkId": "7784867a-fd78-8232-8fd4-49b3bac5c724",
+        "sha256": "5b55c9135534a10dffc3f3f855f8746423715777dd5a4cf37d499814c640b554"
       }
     }
   }

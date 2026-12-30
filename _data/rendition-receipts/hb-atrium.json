@@ -142,45 +142,6 @@
       "repairOf": "a03edd96e617c86a748a05882aedd70018356a04",
       "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8"
     },
-    "1440p/Hall_Technical_Wireframe_02_4k_Logos.webp": {
-      "artworkId": "7784867a-fd78-8232-8fd4-49b3bac5c724",
-      "sourceBlob": "8306ddfa6a9dd66388e97f663f17392e252ddfaf",
-      "sourceRevision": "12fc1f28eb04f39da4c6fa4fcbfe365d01c97768",
-      "sourceWidth": 3840,
-      "sourceHeight": 2160,
-      "width": 2560,
-      "height": 1440,
-      "bytes": 431990,
-      "sha256": "1322c2ea521e5d38fc5033d20e298802f8390478743cc5c7819ffe385490bc81",
-      "recipe": {
-        "quality": 78,
-        "method": 6,
-        "icc": "sRGB",
-        "resize": "Lanczos",
-        "sourceGrade": "Existing public JPG"
-      },
-      "tuning": {
-        "attempts": {
-          "92": 874310,
-          "91": 802460,
-          "90": 770698,
-          "89": 713220,
-          "88": 672992,
-          "87": 637210,
-          "86": 606094,
-          "85": 579990,
-          "84": 558634,
-          "83": 523232,
-          "82": 504180,
-          "81": 486092,
-          "80": 468508,
-          "79": 451400,
-          "78": 431990
-        }
-      },
-      "repairOf": "b96951ff9e49f701cf023e68bd4cff57711aa31e",
-      "jpgRevision": "09af76bd2812302ae196797e77f74ac1e66356d8"
-    },
     "4k/Hall_Atrium_Ground_01_4k_Logos.avif": {
       "sourceBlob": "00ee6e2f12c9eda0f6a5ec38b531938e1beba2fa",
       "sourceRevision": "3a14063116d6d119a0f114d07565428ab2fef0ee",
@@ -6031,6 +5992,1521 @@
           "77": 463880,
           "76": 463880,
           "75": 443185
+        }
+      }
+    },
+    "4k/Hall_Technical_Wireframe_02_4k_Logos.avif": {
+      "sourceBlob": "e143c9c3a94a37264b411c170819584d53a8d392",
+      "sourceRevision": "3a14063116d6d119a0f114d07565428ab2fef0ee",
+      "artworkId": "7784867a-fd78-8232-8fd4-49b3bac5c724",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 3840,
+      "height": 2160,
+      "recipe": {
+        "encoderVersion": "1.4.2",
+        "speed": 0,
+        "baseDepth": 10,
+        "baseChroma": "444",
+        "baseRange": "Full",
+        "baseCicp": [
+          1,
+          13,
+          1
+        ],
+        "gainMapDepth": 10,
+        "gainMapChroma": "444",
+        "gainMapDownscaling": 2,
+        "gainMapStandard": "ISO 21496-1",
+        "baseQuality": 89,
+        "gainMapQuality": 60,
+        "resize": "native",
+        "sourceGrade": "Approved sRGB reference from PNG",
+        "hdrSamplesSha256": "2bad20831ba9cf1ea72a542347297bf5f05b88de58946ce87ad9b92e5ffc1292",
+        "hdrSource": "ds-derived-pq-v1",
+        "derivedHdrHighlightNits": 1000,
+        "referenceWhiteNits": 203,
+        "hdrSha256": "00ab19cc5cd73caef3080649179cba7b3d145fd70df09fc36f4374488ad1c41e",
+        "hdrCicp": "1/16/1",
+        "chromaGamut": "source-srgb"
+      },
+      "colourCheck": {
+        "method": "bt709-rounded-srgb-lab-v1",
+        "browser": "Chromium 159.0.8154.113",
+        "sourceBlob": "e143c9c3a94a37264b411c170819584d53a8d392",
+        "referenceSha256": "445af500c12e68af4883e7469298621493d599989583b7e989d4249a0181e76a",
+        "outputSha256": "5b55c9135534a10dffc3f3f855f8746423715777dd5a4cf37d499814c640b554",
+        "width": 3840,
+        "height": 2160,
+        "appliedCbCr": [
+          1.364938,
+          1.808636
+        ],
+        "reference": {
+          "pixels": 8294400,
+          "a": -3.274651,
+          "b": -1.357633
+        },
+        "decoded": {
+          "pixels": 8294400,
+          "a": -3.2251,
+          "b": -1.353328
+        },
+        "neutral": {
+          "pixels": 4655723,
+          "a": -0.116163,
+          "b": 0.053994,
+          "residualCbCr": [
+            -0.166929,
+            -0.417355
+          ]
+        },
+        "shadow": {
+          "pixels": 6906172,
+          "a": 0.024128,
+          "b": -0.060464,
+          "residualCbCr": [
+            0.190787,
+            -0.04594
+          ]
+        },
+        "residualCbCr": [
+          -0.05152,
+          0.254486
+        ]
+      },
+      "bytes": 1904386,
+      "sha256": "5b55c9135534a10dffc3f3f855f8746423715777dd5a4cf37d499814c640b554",
+      "colourFeedback": {
+        "producer": "portfolio_avif.py",
+        "controller": "measured-chroma-response-v3",
+        "previous": [
+          {
+            "colourCheck": {
+              "method": "bt709-rounded-srgb-lab-v1",
+              "browser": "Chromium 159.0.8154.113",
+              "sourceBlob": "e143c9c3a94a37264b411c170819584d53a8d392",
+              "referenceSha256": "445af500c12e68af4883e7469298621493d599989583b7e989d4249a0181e76a",
+              "outputSha256": "d243e491f8ccc96182b8a26a39f08dc27d18bed29c2d96e4ad00c14d4fbb7c5b",
+              "width": 3840,
+              "height": 2160,
+              "appliedCbCr": [
+                0,
+                0
+              ],
+              "reference": {
+                "pixels": 8294400,
+                "a": -3.274651,
+                "b": -1.357633
+              },
+              "decoded": {
+                "pixels": 8294400,
+                "a": -3.7327,
+                "b": -1.002932
+              },
+              "neutral": {
+                "pixels": 4655723,
+                "a": -0.565234,
+                "b": 0.36641,
+                "residualCbCr": [
+                  -1.109868,
+                  -1.705609
+                ]
+              },
+              "shadow": {
+                "pixels": 6906172,
+                "a": -0.482166,
+                "b": 0.290611,
+                "residualCbCr": [
+                  -0.876444,
+                  -1.51931
+                ]
+              },
+              "residualCbCr": [
+                -1.156262,
+                -1.264796
+              ]
+            },
+            "baseQuality": 89,
+            "bytes": 1903685
+          },
+          {
+            "colourCheck": {
+              "method": "bt709-rounded-srgb-lab-v1",
+              "browser": "Chromium 159.0.8154.113",
+              "sourceBlob": "e143c9c3a94a37264b411c170819584d53a8d392",
+              "referenceSha256": "445af500c12e68af4883e7469298621493d599989583b7e989d4249a0181e76a",
+              "outputSha256": "0d63efcf66d4f7e99314702700871c88a695845b0cf84ea39a00cc7e680f9380",
+              "width": 3840,
+              "height": 2160,
+              "appliedCbCr": [
+                1.016353,
+                1.485202
+              ],
+              "reference": {
+                "pixels": 8294400,
+                "a": -3.274651,
+                "b": -1.357633
+              },
+              "decoded": {
+                "pixels": 8294400,
+                "a": -3.322432,
+                "b": -1.274147
+              },
+              "neutral": {
+                "pixels": 4655723,
+                "a": -0.202902,
+                "b": 0.129057,
+                "residualCbCr": [
+                  -0.394419,
+                  -0.635491
+                ]
+              },
+              "shadow": {
+                "pixels": 6906172,
+                "a": -0.070128,
+                "b": 0.017126,
+                "residualCbCr": [
+                  -0.045346,
+                  -0.29363
+                ]
+              },
+              "residualCbCr": [
+                -0.302751,
+                -0.011378
+              ]
+            },
+            "baseQuality": 89,
+            "bytes": 1904307
+          }
+        ]
+      }
+    },
+    "1440p/Hall_Technical_Wireframe_02_4k_Logos.webp": {
+      "artworkId": "7784867a-fd78-8232-8fd4-49b3bac5c724",
+      "sourceBlob": "e143c9c3a94a37264b411c170819584d53a8d392",
+      "sourceRevision": "3a14063116d6d119a0f114d07565428ab2fef0ee",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "bytes": 430774,
+      "sha256": "2954b3dfd3339744abae293fd77b11b068d0e50feb9b38269339bab3cff7e359",
+      "recipe": {
+        "quality": 78,
+        "method": 6,
+        "icc": "sRGB",
+        "resize": "Lanczos"
+      },
+      "tuning": {
+        "attempts": {
+          "92": 864186,
+          "91": 792948,
+          "90": 748804,
+          "89": 705960,
+          "88": 666558,
+          "87": 631994,
+          "86": 601896,
+          "85": 567880,
+          "84": 555546,
+          "83": 520606,
+          "82": 501870,
+          "81": 483986,
+          "80": 466570,
+          "79": 450378,
+          "78": 430774
+        }
+      }
+    },
+    "1440p/Hall_Technical_Wireframe_02_4k_Logos.avif": {
+      "sourceBlob": "e143c9c3a94a37264b411c170819584d53a8d392",
+      "sourceRevision": "3a14063116d6d119a0f114d07565428ab2fef0ee",
+      "artworkId": "7784867a-fd78-8232-8fd4-49b3bac5c724",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "width": 2560,
+      "height": 1440,
+      "recipe": {
+        "encoderVersion": "1.4.2",
+        "speed": 0,
+        "baseDepth": 10,
+        "baseChroma": "444",
+        "baseRange": "Full",
+        "baseCicp": [
+          1,
+          13,
+          1
+        ],
+        "gainMapDepth": 10,
+        "gainMapChroma": "444",
+        "gainMapDownscaling": 2,
+        "gainMapStandard": "ISO 21496-1",
+        "baseQuality": 67,
+        "gainMapQuality": 60,
+        "resize": "Lanczos",
+        "sourceGrade": "Approved sRGB reference from PNG",
+        "hdrSamplesSha256": "58215d9bfc80442c9d736735967f2eac9a5b4de7f90511e0330e130a4ddc4254",
+        "hdrSource": "ds-derived-pq-v1",
+        "derivedHdrHighlightNits": 1000,
+        "referenceWhiteNits": 203,
+        "hdrSha256": "902bcaba30d2cbcd6772af7bcfb9dac027d22b3c7792da0b24aef30697bc73f5",
+        "hdrCicp": "1/16/1",
+        "chromaGamut": "source-srgb"
+      },
+      "colourCheck": {
+        "method": "bt709-rounded-srgb-lab-v1",
+        "browser": "Chromium 159.0.8154.113",
+        "sourceBlob": "e143c9c3a94a37264b411c170819584d53a8d392",
+        "referenceSha256": "94cd2ceb1e5613a928345bafd14679bd686f675003126e2c6aac7f7c071b195f",
+        "outputSha256": "aa8fce3b0d0de2454f6c6e252a3d10fe5a9bd1d73950a2fb57e4e937f95510f7",
+        "width": 2560,
+        "height": 1440,
+        "appliedCbCr": [
+          1.290307,
+          2.187566
+        ],
+        "reference": {
+          "pixels": 3686400,
+          "a": -3.286728,
+          "b": -1.355793
+        },
+        "decoded": {
+          "pixels": 3686400,
+          "a": -3.17139,
+          "b": -1.336913
+        },
+        "neutral": {
+          "pixels": 2073073,
+          "a": -0.173569,
+          "b": -0.016894,
+          "residualCbCr": [
+            0.051405,
+            -0.845299
+          ]
+        },
+        "shadow": {
+          "pixels": 3048204,
+          "a": 0.016222,
+          "b": -0.142419,
+          "residualCbCr": [
+            0.4419,
+            -0.288661
+          ]
+        },
+        "residualCbCr": [
+          -0.171272,
+          0.629481
+        ]
+      },
+      "bytes": 434076,
+      "sha256": "aa8fce3b0d0de2454f6c6e252a3d10fe5a9bd1d73950a2fb57e4e937f95510f7",
+      "colourFeedback": {
+        "producer": "portfolio_avif.py",
+        "controller": "measured-chroma-response-v3",
+        "previous": [
+          {
+            "colourCheck": {
+              "method": "bt709-rounded-srgb-lab-v1",
+              "browser": "Chromium 159.0.8154.113",
+              "sourceBlob": "e143c9c3a94a37264b411c170819584d53a8d392",
+              "referenceSha256": "94cd2ceb1e5613a928345bafd14679bd686f675003126e2c6aac7f7c071b195f",
+              "outputSha256": "00f5a479008284d4e643870942884230be89b5126610b98f6038a973e59e9c32",
+              "width": 2560,
+              "height": 1440,
+              "appliedCbCr": [
+                0,
+                0
+              ],
+              "reference": {
+                "pixels": 3686400,
+                "a": -3.286728,
+                "b": -1.355793
+              },
+              "decoded": {
+                "pixels": 3686400,
+                "a": -3.741201,
+                "b": -0.984025
+              },
+              "neutral": {
+                "pixels": 2073073,
+                "a": -0.550224,
+                "b": 0.345573,
+                "residualCbCr": [
+                  -1.046739,
+                  -1.699613
+                ]
+              },
+              "shadow": {
+                "pixels": 3048204,
+                "a": -0.498371,
+                "b": 0.30189,
+                "residualCbCr": [
+                  -0.916044,
+                  -1.582564
+                ]
+              },
+              "residualCbCr": [
+                -1.223719,
+                -1.211659
+              ]
+            },
+            "baseQuality": 89,
+            "bytes": 996960
+          },
+          {
+            "colourCheck": {
+              "method": "bt709-rounded-srgb-lab-v1",
+              "browser": "Chromium 159.0.8154.113",
+              "sourceBlob": "e143c9c3a94a37264b411c170819584d53a8d392",
+              "referenceSha256": "94cd2ceb1e5613a928345bafd14679bd686f675003126e2c6aac7f7c071b195f",
+              "outputSha256": "00f5a479008284d4e643870942884230be89b5126610b98f6038a973e59e9c32",
+              "width": 2560,
+              "height": 1440,
+              "appliedCbCr": [
+                0,
+                0
+              ],
+              "reference": {
+                "pixels": 3686400,
+                "a": -3.286728,
+                "b": -1.355793
+              },
+              "decoded": {
+                "pixels": 3686400,
+                "a": -3.741201,
+                "b": -0.984025
+              },
+              "neutral": {
+                "pixels": 2073073,
+                "a": -0.550224,
+                "b": 0.345573,
+                "residualCbCr": [
+                  -1.046739,
+                  -1.699613
+                ]
+              },
+              "shadow": {
+                "pixels": 3048204,
+                "a": -0.498371,
+                "b": 0.30189,
+                "residualCbCr": [
+                  -0.916044,
+                  -1.582564
+                ]
+              },
+              "residualCbCr": [
+                -1.223719,
+                -1.211659
+              ]
+            },
+            "baseQuality": 88,
+            "bytes": 996960
+          },
+          {
+            "colourCheck": {
+              "method": "bt709-rounded-srgb-lab-v1",
+              "browser": "Chromium 159.0.8154.113",
+              "sourceBlob": "e143c9c3a94a37264b411c170819584d53a8d392",
+              "referenceSha256": "94cd2ceb1e5613a928345bafd14679bd686f675003126e2c6aac7f7c071b195f",
+              "outputSha256": "d01cba83c381fb8d3dd8ebe25e42ecf6ab4edcf4872f7b429d63c812d26f2ec3",
+              "width": 2560,
+              "height": 1440,
+              "appliedCbCr": [
+                0,
+                0
+              ],
+              "reference": {
+                "pixels": 3686400,
+                "a": -3.286728,
+                "b": -1.355793
+              },
+              "decoded": {
+                "pixels": 3686400,
+                "a": -3.743424,
+                "b": -0.982533
+              },
+              "neutral": {
+                "pixels": 2073073,
+                "a": -0.573994,
+                "b": 0.346776,
+                "residualCbCr": [
+                  -1.049216,
+                  -1.80314
+                ]
+              },
+              "shadow": {
+                "pixels": 3048204,
+                "a": -0.511118,
+                "b": 0.295024,
+                "residualCbCr": [
+                  -0.893442,
+                  -1.655703
+                ]
+              },
+              "residualCbCr": [
+                -1.233406,
+                -1.211417
+              ]
+            },
+            "baseQuality": 87,
+            "bytes": 918863
+          },
+          {
+            "colourCheck": {
+              "method": "bt709-rounded-srgb-lab-v1",
+              "browser": "Chromium 159.0.8154.113",
+              "sourceBlob": "e143c9c3a94a37264b411c170819584d53a8d392",
+              "referenceSha256": "94cd2ceb1e5613a928345bafd14679bd686f675003126e2c6aac7f7c071b195f",
+              "outputSha256": "0da57c59202608c33c78954939053a567846d321de8b60c3367f52854ce3a8fd",
+              "width": 2560,
+              "height": 1440,
+              "appliedCbCr": [
+                0,
+                0
+              ],
+              "reference": {
+                "pixels": 3686400,
+                "a": -3.286728,
+                "b": -1.355793
+              },
+              "decoded": {
+                "pixels": 3686400,
+                "a": -3.741102,
+                "b": -0.986011
+              },
+              "neutral": {
+                "pixels": 2073073,
+                "a": -0.584777,
+                "b": 0.339258,
+                "residualCbCr": [
+                  -1.024373,
+                  -1.865993
+                ]
+              },
+              "shadow": {
+                "pixels": 3048204,
+                "a": -0.516128,
+                "b": 0.283752,
+                "residualCbCr": [
+                  -0.856771,
+                  -1.702092
+                ]
+              },
+              "residualCbCr": [
+                -1.225994,
+                -1.201987
+              ]
+            },
+            "baseQuality": 86,
+            "bytes": 832039
+          },
+          {
+            "colourCheck": {
+              "method": "bt709-rounded-srgb-lab-v1",
+              "browser": "Chromium 159.0.8154.113",
+              "sourceBlob": "e143c9c3a94a37264b411c170819584d53a8d392",
+              "referenceSha256": "94cd2ceb1e5613a928345bafd14679bd686f675003126e2c6aac7f7c071b195f",
+              "outputSha256": "195e31eb865f2803842ede2b4d8ac2c90ab6f9159ece8d365b5fd4af04bb1516",
+              "width": 2560,
+              "height": 1440,
+              "appliedCbCr": [
+                0,
+                0
+              ],
+              "reference": {
+                "pixels": 3686400,
+                "a": -3.286728,
+                "b": -1.355793
+              },
+              "decoded": {
+                "pixels": 3686400,
+                "a": -3.742994,
+                "b": -0.986087
+              },
+              "neutral": {
+                "pixels": 2073073,
+                "a": -0.596046,
+                "b": 0.333194,
+                "residualCbCr": [
+                  -1.003916,
+                  -1.929633
+                ]
+              },
+              "shadow": {
+                "pixels": 3048204,
+                "a": -0.523462,
+                "b": 0.275487,
+                "residualCbCr": [
+                  -0.829833,
+                  -1.753903
+                ]
+              },
+              "residualCbCr": [
+                -1.230001,
+                -1.206551
+              ]
+            },
+            "baseQuality": 85,
+            "bytes": 776822
+          },
+          {
+            "colourCheck": {
+              "method": "bt709-rounded-srgb-lab-v1",
+              "browser": "Chromium 159.0.8154.113",
+              "sourceBlob": "e143c9c3a94a37264b411c170819584d53a8d392",
+              "referenceSha256": "94cd2ceb1e5613a928345bafd14679bd686f675003126e2c6aac7f7c071b195f",
+              "outputSha256": "195e31eb865f2803842ede2b4d8ac2c90ab6f9159ece8d365b5fd4af04bb1516",
+              "width": 2560,
+              "height": 1440,
+              "appliedCbCr": [
+                0,
+                0
+              ],
+              "reference": {
+                "pixels": 3686400,
+                "a": -3.286728,
+                "b": -1.355793
+              },
+              "decoded": {
+                "pixels": 3686400,
+                "a": -3.742994,
+                "b": -0.986087
+              },
+              "neutral": {
+                "pixels": 2073073,
+                "a": -0.596046,
+                "b": 0.333194,
+                "residualCbCr": [
+                  -1.003916,
+                  -1.929633
+                ]
+              },
+              "shadow": {
+                "pixels": 3048204,
+                "a": -0.523462,
+                "b": 0.275487,
+                "residualCbCr": [
+                  -0.829833,
+                  -1.753903
+                ]
+              },
+              "residualCbCr": [
+                -1.230001,
+                -1.206551
+              ]
+            },
+            "baseQuality": 84,
+            "bytes": 776822
+          },
+          {
+            "colourCheck": {
+              "method": "bt709-rounded-srgb-lab-v1",
+              "browser": "Chromium 159.0.8154.113",
+              "sourceBlob": "e143c9c3a94a37264b411c170819584d53a8d392",
+              "referenceSha256": "94cd2ceb1e5613a928345bafd14679bd686f675003126e2c6aac7f7c071b195f",
+              "outputSha256": "c6edd120f6cd853dbbc70118bde2b6fe78372200e2624c6a3df4e5fdf19966e7",
+              "width": 2560,
+              "height": 1440,
+              "appliedCbCr": [
+                0,
+                0
+              ],
+              "reference": {
+                "pixels": 3686400,
+                "a": -3.286728,
+                "b": -1.355793
+              },
+              "decoded": {
+                "pixels": 3686400,
+                "a": -3.745137,
+                "b": -0.985145
+              },
+              "neutral": {
+                "pixels": 2073073,
+                "a": -0.606624,
+                "b": 0.331793,
+                "residualCbCr": [
+                  -0.998537,
+                  -1.979545
+                ]
+              },
+              "shadow": {
+                "pixels": 3048204,
+                "a": -0.529636,
+                "b": 0.271335,
+                "residualCbCr": [
+                  -0.815465,
+                  -1.790711
+                ]
+              },
+              "residualCbCr": [
+                -1.235414,
+                -1.211106
+              ]
+            },
+            "baseQuality": 83,
+            "bytes": 731029
+          },
+          {
+            "colourCheck": {
+              "method": "bt709-rounded-srgb-lab-v1",
+              "browser": "Chromium 159.0.8154.113",
+              "sourceBlob": "e143c9c3a94a37264b411c170819584d53a8d392",
+              "referenceSha256": "94cd2ceb1e5613a928345bafd14679bd686f675003126e2c6aac7f7c071b195f",
+              "outputSha256": "e8b174887009a9c5803fa6a3d5a21d3bd3c4c39cfccc1dbb65a807a9e7f241b7",
+              "width": 2560,
+              "height": 1440,
+              "appliedCbCr": [
+                0,
+                0
+              ],
+              "reference": {
+                "pixels": 3686400,
+                "a": -3.286728,
+                "b": -1.355793
+              },
+              "decoded": {
+                "pixels": 3686400,
+                "a": -3.743534,
+                "b": -0.986655
+              },
+              "neutral": {
+                "pixels": 2073073,
+                "a": -0.613742,
+                "b": 0.326699,
+                "residualCbCr": [
+                  -0.983097,
+                  -2.022832
+                ]
+              },
+              "shadow": {
+                "pixels": 3048204,
+                "a": -0.531721,
+                "b": 0.264204,
+                "residualCbCr": [
+                  -0.794023,
+                  -1.816344
+                ]
+              },
+              "residualCbCr": [
+                -1.234984,
+                -1.20432
+              ]
+            },
+            "baseQuality": 82,
+            "bytes": 688307
+          },
+          {
+            "colourCheck": {
+              "method": "bt709-rounded-srgb-lab-v1",
+              "browser": "Chromium 159.0.8154.113",
+              "sourceBlob": "e143c9c3a94a37264b411c170819584d53a8d392",
+              "referenceSha256": "94cd2ceb1e5613a928345bafd14679bd686f675003126e2c6aac7f7c071b195f",
+              "outputSha256": "144637463157d2e3aca6c95d14dd28b01e9eec4af44d0ee7e2e12f8657b65d27",
+              "width": 2560,
+              "height": 1440,
+              "appliedCbCr": [
+                0,
+                0
+              ],
+              "reference": {
+                "pixels": 3686400,
+                "a": -3.286728,
+                "b": -1.355793
+              },
+              "decoded": {
+                "pixels": 3686400,
+                "a": -3.742327,
+                "b": -0.988942
+              },
+              "neutral": {
+                "pixels": 2073073,
+                "a": -0.624976,
+                "b": 0.323048,
+                "residualCbCr": [
+                  -0.973004,
+                  -2.086809
+                ]
+              },
+              "shadow": {
+                "pixels": 3048204,
+                "a": -0.534571,
+                "b": 0.256585,
+                "residualCbCr": [
+                  -0.771445,
+                  -1.850017
+                ]
+              },
+              "residualCbCr": [
+                -1.232258,
+                -1.203963
+              ]
+            },
+            "baseQuality": 81,
+            "bytes": 653562
+          },
+          {
+            "colourCheck": {
+              "method": "bt709-rounded-srgb-lab-v1",
+              "browser": "Chromium 159.0.8154.113",
+              "sourceBlob": "e143c9c3a94a37264b411c170819584d53a8d392",
+              "referenceSha256": "94cd2ceb1e5613a928345bafd14679bd686f675003126e2c6aac7f7c071b195f",
+              "outputSha256": "144637463157d2e3aca6c95d14dd28b01e9eec4af44d0ee7e2e12f8657b65d27",
+              "width": 2560,
+              "height": 1440,
+              "appliedCbCr": [
+                0,
+                0
+              ],
+              "reference": {
+                "pixels": 3686400,
+                "a": -3.286728,
+                "b": -1.355793
+              },
+              "decoded": {
+                "pixels": 3686400,
+                "a": -3.742327,
+                "b": -0.988942
+              },
+              "neutral": {
+                "pixels": 2073073,
+                "a": -0.624976,
+                "b": 0.323048,
+                "residualCbCr": [
+                  -0.973004,
+                  -2.086809
+                ]
+              },
+              "shadow": {
+                "pixels": 3048204,
+                "a": -0.534571,
+                "b": 0.256585,
+                "residualCbCr": [
+                  -0.771445,
+                  -1.850017
+                ]
+              },
+              "residualCbCr": [
+                -1.232258,
+                -1.203963
+              ]
+            },
+            "baseQuality": 80,
+            "bytes": 653562
+          },
+          {
+            "colourCheck": {
+              "method": "bt709-rounded-srgb-lab-v1",
+              "browser": "Chromium 159.0.8154.113",
+              "sourceBlob": "e143c9c3a94a37264b411c170819584d53a8d392",
+              "referenceSha256": "94cd2ceb1e5613a928345bafd14679bd686f675003126e2c6aac7f7c071b195f",
+              "outputSha256": "a72a2654b6d96404d801b7f16e556cf1efc627f33d0b0e1d101c9a6a7b80cdbd",
+              "width": 2560,
+              "height": 1440,
+              "appliedCbCr": [
+                0,
+                0
+              ],
+              "reference": {
+                "pixels": 3686400,
+                "a": -3.286728,
+                "b": -1.355793
+              },
+              "decoded": {
+                "pixels": 3686400,
+                "a": -3.737259,
+                "b": -0.991979
+              },
+              "neutral": {
+                "pixels": 2073073,
+                "a": -0.626918,
+                "b": 0.318945,
+                "residualCbCr": [
+                  -0.95912,
+                  -2.102348
+                ]
+              },
+              "shadow": {
+                "pixels": 3048204,
+                "a": -0.534231,
+                "b": 0.250467,
+                "residualCbCr": [
+                  -0.751483,
+                  -1.861239
+                ]
+              },
+              "residualCbCr": [
+                -1.224025,
+                -1.183357
+              ]
+            },
+            "baseQuality": 79,
+            "bytes": 620780
+          },
+          {
+            "colourCheck": {
+              "method": "bt709-rounded-srgb-lab-v1",
+              "browser": "Chromium 159.0.8154.113",
+              "sourceBlob": "e143c9c3a94a37264b411c170819584d53a8d392",
+              "referenceSha256": "94cd2ceb1e5613a928345bafd14679bd686f675003126e2c6aac7f7c071b195f",
+              "outputSha256": "447cfb697eb1d166d90d9b81d334efa988350f17262688c0475ed3add7419e7e",
+              "width": 2560,
+              "height": 1440,
+              "appliedCbCr": [
+                0,
+                0
+              ],
+              "reference": {
+                "pixels": 3686400,
+                "a": -3.286728,
+                "b": -1.355793
+              },
+              "decoded": {
+                "pixels": 3686400,
+                "a": -3.745315,
+                "b": -0.990797
+              },
+              "neutral": {
+                "pixels": 2073073,
+                "a": -0.641183,
+                "b": 0.317167,
+                "residualCbCr": [
+                  -0.956203,
+                  -2.16933
+                ]
+              },
+              "shadow": {
+                "pixels": 3048204,
+                "a": -0.541424,
+                "b": 0.243002,
+                "residualCbCr": [
+                  -0.72833,
+                  -1.908498
+                ]
+              },
+              "residualCbCr": [
+                -1.23352,
+                -1.214894
+              ]
+            },
+            "baseQuality": 78,
+            "bytes": 592436
+          },
+          {
+            "colourCheck": {
+              "method": "bt709-rounded-srgb-lab-v1",
+              "browser": "Chromium 159.0.8154.113",
+              "sourceBlob": "e143c9c3a94a37264b411c170819584d53a8d392",
+              "referenceSha256": "94cd2ceb1e5613a928345bafd14679bd686f675003126e2c6aac7f7c071b195f",
+              "outputSha256": "ea02dd51f9a3a74a496e4e5b7580045bc594de877010b5528a81e8bd61a0a410",
+              "width": 2560,
+              "height": 1440,
+              "appliedCbCr": [
+                0,
+                0
+              ],
+              "reference": {
+                "pixels": 3686400,
+                "a": -3.286728,
+                "b": -1.355793
+              },
+              "decoded": {
+                "pixels": 3686400,
+                "a": -3.741617,
+                "b": -0.991193
+              },
+              "neutral": {
+                "pixels": 2073073,
+                "a": -0.643144,
+                "b": 0.310798,
+                "residualCbCr": [
+                  -0.933017,
+                  -2.191978
+                ]
+              },
+              "shadow": {
+                "pixels": 3048204,
+                "a": -0.542181,
+                "b": 0.237993,
+                "residualCbCr": [
+                  -0.712003,
+                  -1.925312
+                ]
+              },
+              "residualCbCr": [
+                -1.234919,
+                -1.197629
+              ]
+            },
+            "baseQuality": 77,
+            "bytes": 568193
+          },
+          {
+            "colourCheck": {
+              "method": "bt709-rounded-srgb-lab-v1",
+              "browser": "Chromium 159.0.8154.113",
+              "sourceBlob": "e143c9c3a94a37264b411c170819584d53a8d392",
+              "referenceSha256": "94cd2ceb1e5613a928345bafd14679bd686f675003126e2c6aac7f7c071b195f",
+              "outputSha256": "ea02dd51f9a3a74a496e4e5b7580045bc594de877010b5528a81e8bd61a0a410",
+              "width": 2560,
+              "height": 1440,
+              "appliedCbCr": [
+                0,
+                0
+              ],
+              "reference": {
+                "pixels": 3686400,
+                "a": -3.286728,
+                "b": -1.355793
+              },
+              "decoded": {
+                "pixels": 3686400,
+                "a": -3.741617,
+                "b": -0.991193
+              },
+              "neutral": {
+                "pixels": 2073073,
+                "a": -0.643144,
+                "b": 0.310798,
+                "residualCbCr": [
+                  -0.933017,
+                  -2.191978
+                ]
+              },
+              "shadow": {
+                "pixels": 3048204,
+                "a": -0.542181,
+                "b": 0.237993,
+                "residualCbCr": [
+                  -0.712003,
+                  -1.925312
+                ]
+              },
+              "residualCbCr": [
+                -1.234919,
+                -1.197629
+              ]
+            },
+            "baseQuality": 76,
+            "bytes": 568193
+          },
+          {
+            "colourCheck": {
+              "method": "bt709-rounded-srgb-lab-v1",
+              "browser": "Chromium 159.0.8154.113",
+              "sourceBlob": "e143c9c3a94a37264b411c170819584d53a8d392",
+              "referenceSha256": "94cd2ceb1e5613a928345bafd14679bd686f675003126e2c6aac7f7c071b195f",
+              "outputSha256": "97f8154d65c08abeb2aa5a1447b0cc3e3a28e1cbddb1cf2fa69ad467a52e6f43",
+              "width": 2560,
+              "height": 1440,
+              "appliedCbCr": [
+                0,
+                0
+              ],
+              "reference": {
+                "pixels": 3686400,
+                "a": -3.286728,
+                "b": -1.355793
+              },
+              "decoded": {
+                "pixels": 3686400,
+                "a": -3.744417,
+                "b": -0.990181
+              },
+              "neutral": {
+                "pixels": 2073073,
+                "a": -0.651587,
+                "b": 0.308611,
+                "residualCbCr": [
+                  -0.929858,
+                  -2.234186
+                ]
+              },
+              "shadow": {
+                "pixels": 3048204,
+                "a": -0.546672,
+                "b": 0.231365,
+                "residualCbCr": [
+                  -0.692099,
+                  -1.96007
+                ]
+              },
+              "residualCbCr": [
+                -1.243629,
+                -1.20543
+              ]
+            },
+            "baseQuality": 75,
+            "bytes": 544027
+          },
+          {
+            "colourCheck": {
+              "method": "bt709-rounded-srgb-lab-v1",
+              "browser": "Chromium 159.0.8154.113",
+              "sourceBlob": "e143c9c3a94a37264b411c170819584d53a8d392",
+              "referenceSha256": "94cd2ceb1e5613a928345bafd14679bd686f675003126e2c6aac7f7c071b195f",
+              "outputSha256": "2d34675071d457e1d982581b221aa99d2bf39da24d9c39bbbeb249e628c7a91e",
+              "width": 2560,
+              "height": 1440,
+              "appliedCbCr": [
+                0,
+                0
+              ],
+              "reference": {
+                "pixels": 3686400,
+                "a": -3.286728,
+                "b": -1.355793
+              },
+              "decoded": {
+                "pixels": 3686400,
+                "a": -3.747173,
+                "b": -0.987773
+              },
+              "neutral": {
+                "pixels": 2073073,
+                "a": -0.662501,
+                "b": 0.312385,
+                "residualCbCr": [
+                  -0.94041,
+                  -2.274343
+                ]
+              },
+              "shadow": {
+                "pixels": 3048204,
+                "a": -0.552308,
+                "b": 0.231604,
+                "residualCbCr": [
+                  -0.692215,
+                  -1.984826
+                ]
+              },
+              "residualCbCr": [
+                -1.252491,
+                -1.210187
+              ]
+            },
+            "baseQuality": 74,
+            "bytes": 522335
+          },
+          {
+            "colourCheck": {
+              "method": "bt709-rounded-srgb-lab-v1",
+              "browser": "Chromium 159.0.8154.113",
+              "sourceBlob": "e143c9c3a94a37264b411c170819584d53a8d392",
+              "referenceSha256": "94cd2ceb1e5613a928345bafd14679bd686f675003126e2c6aac7f7c071b195f",
+              "outputSha256": "064c9249006557031fd6dd54f2b33d6e1014a146ef6171911c7b701f879f68fb",
+              "width": 2560,
+              "height": 1440,
+              "appliedCbCr": [
+                0,
+                0
+              ],
+              "reference": {
+                "pixels": 3686400,
+                "a": -3.286728,
+                "b": -1.355793
+              },
+              "decoded": {
+                "pixels": 3686400,
+                "a": -3.744099,
+                "b": -0.991426
+              },
+              "neutral": {
+                "pixels": 2073073,
+                "a": -0.662668,
+                "b": 0.303359,
+                "residualCbCr": [
+                  -0.910265,
+                  -2.296352
+                ]
+              },
+              "shadow": {
+                "pixels": 3048204,
+                "a": -0.548606,
+                "b": 0.223468,
+                "residualCbCr": [
+                  -0.666576,
+                  -1.987479
+                ]
+              },
+              "residualCbCr": [
+                -1.243136,
+                -1.204276
+              ]
+            },
+            "baseQuality": 73,
+            "bytes": 504111
+          },
+          {
+            "colourCheck": {
+              "method": "bt709-rounded-srgb-lab-v1",
+              "browser": "Chromium 159.0.8154.113",
+              "sourceBlob": "e143c9c3a94a37264b411c170819584d53a8d392",
+              "referenceSha256": "94cd2ceb1e5613a928345bafd14679bd686f675003126e2c6aac7f7c071b195f",
+              "outputSha256": "064c9249006557031fd6dd54f2b33d6e1014a146ef6171911c7b701f879f68fb",
+              "width": 2560,
+              "height": 1440,
+              "appliedCbCr": [
+                0,
+                0
+              ],
+              "reference": {
+                "pixels": 3686400,
+                "a": -3.286728,
+                "b": -1.355793
+              },
+              "decoded": {
+                "pixels": 3686400,
+                "a": -3.744099,
+                "b": -0.991426
+              },
+              "neutral": {
+                "pixels": 2073073,
+                "a": -0.662668,
+                "b": 0.303359,
+                "residualCbCr": [
+                  -0.910265,
+                  -2.296352
+                ]
+              },
+              "shadow": {
+                "pixels": 3048204,
+                "a": -0.548606,
+                "b": 0.223468,
+                "residualCbCr": [
+                  -0.666576,
+                  -1.987479
+                ]
+              },
+              "residualCbCr": [
+                -1.243136,
+                -1.204276
+              ]
+            },
+            "baseQuality": 72,
+            "bytes": 504111
+          },
+          {
+            "colourCheck": {
+              "method": "bt709-rounded-srgb-lab-v1",
+              "browser": "Chromium 159.0.8154.113",
+              "sourceBlob": "e143c9c3a94a37264b411c170819584d53a8d392",
+              "referenceSha256": "94cd2ceb1e5613a928345bafd14679bd686f675003126e2c6aac7f7c071b195f",
+              "outputSha256": "6637ed00d7aa09eb01e55514456712f5ef8975c939a3103ce0001df685838c92",
+              "width": 2560,
+              "height": 1440,
+              "appliedCbCr": [
+                0,
+                0
+              ],
+              "reference": {
+                "pixels": 3686400,
+                "a": -3.286728,
+                "b": -1.355793
+              },
+              "decoded": {
+                "pixels": 3686400,
+                "a": -3.743871,
+                "b": -0.990856
+              },
+              "neutral": {
+                "pixels": 2073073,
+                "a": -0.665681,
+                "b": 0.298994,
+                "residualCbCr": [
+                  -0.895678,
+                  -2.316807
+                ]
+              },
+              "shadow": {
+                "pixels": 3048204,
+                "a": -0.552472,
+                "b": 0.221393,
+                "residualCbCr": [
+                  -0.659524,
+                  -2.009805
+                ]
+              },
+              "residualCbCr": [
+                -1.246381,
+                -1.199209
+              ]
+            },
+            "baseQuality": 71,
+            "bytes": 487412
+          },
+          {
+            "colourCheck": {
+              "method": "bt709-rounded-srgb-lab-v1",
+              "browser": "Chromium 159.0.8154.113",
+              "sourceBlob": "e143c9c3a94a37264b411c170819584d53a8d392",
+              "referenceSha256": "94cd2ceb1e5613a928345bafd14679bd686f675003126e2c6aac7f7c071b195f",
+              "outputSha256": "445a01207d78345db1eaa39cb23c70d98ae5fc4684a61a684634b986c6a76b91",
+              "width": 2560,
+              "height": 1440,
+              "appliedCbCr": [
+                0,
+                0
+              ],
+              "reference": {
+                "pixels": 3686400,
+                "a": -3.286728,
+                "b": -1.355793
+              },
+              "decoded": {
+                "pixels": 3686400,
+                "a": -3.74742,
+                "b": -0.98988
+              },
+              "neutral": {
+                "pixels": 2073073,
+                "a": -0.679589,
+                "b": 0.301495,
+                "residualCbCr": [
+                  -0.909503,
+                  -2.377173
+                ]
+              },
+              "shadow": {
+                "pixels": 3048204,
+                "a": -0.557086,
+                "b": 0.21878,
+                "residualCbCr": [
+                  -0.653657,
+                  -2.037649
+                ]
+              },
+              "residualCbCr": [
+                -1.254616,
+                -1.21327
+              ]
+            },
+            "baseQuality": 70,
+            "bytes": 471043
+          },
+          {
+            "colourCheck": {
+              "method": "bt709-rounded-srgb-lab-v1",
+              "browser": "Chromium 159.0.8154.113",
+              "sourceBlob": "e143c9c3a94a37264b411c170819584d53a8d392",
+              "referenceSha256": "94cd2ceb1e5613a928345bafd14679bd686f675003126e2c6aac7f7c071b195f",
+              "outputSha256": "f0a80010a091a3c59a8bf6b006aa010f3fd5cbd03795708ebdac0bc0be9ca752",
+              "width": 2560,
+              "height": 1440,
+              "appliedCbCr": [
+                0,
+                0
+              ],
+              "reference": {
+                "pixels": 3686400,
+                "a": -3.286728,
+                "b": -1.355793
+              },
+              "decoded": {
+                "pixels": 3686400,
+                "a": -3.74954,
+                "b": -0.988678
+              },
+              "neutral": {
+                "pixels": 2073073,
+                "a": -0.677491,
+                "b": 0.295088,
+                "residualCbCr": [
+                  -0.88422,
+                  -2.377475
+                ]
+              },
+              "shadow": {
+                "pixels": 3048204,
+                "a": -0.558355,
+                "b": 0.212601,
+                "residualCbCr": [
+                  -0.631576,
+                  -2.055312
+                ]
+              },
+              "residualCbCr": [
+                -1.26017,
+                -1.217603
+              ]
+            },
+            "baseQuality": 69,
+            "bytes": 455728
+          },
+          {
+            "colourCheck": {
+              "method": "bt709-rounded-srgb-lab-v1",
+              "browser": "Chromium 159.0.8154.113",
+              "sourceBlob": "e143c9c3a94a37264b411c170819584d53a8d392",
+              "referenceSha256": "94cd2ceb1e5613a928345bafd14679bd686f675003126e2c6aac7f7c071b195f",
+              "outputSha256": "f0a80010a091a3c59a8bf6b006aa010f3fd5cbd03795708ebdac0bc0be9ca752",
+              "width": 2560,
+              "height": 1440,
+              "appliedCbCr": [
+                0,
+                0
+              ],
+              "reference": {
+                "pixels": 3686400,
+                "a": -3.286728,
+                "b": -1.355793
+              },
+              "decoded": {
+                "pixels": 3686400,
+                "a": -3.74954,
+                "b": -0.988678
+              },
+              "neutral": {
+                "pixels": 2073073,
+                "a": -0.677491,
+                "b": 0.295088,
+                "residualCbCr": [
+                  -0.88422,
+                  -2.377475
+                ]
+              },
+              "shadow": {
+                "pixels": 3048204,
+                "a": -0.558355,
+                "b": 0.212601,
+                "residualCbCr": [
+                  -0.631576,
+                  -2.055312
+                ]
+              },
+              "residualCbCr": [
+                -1.26017,
+                -1.217603
+              ]
+            },
+            "baseQuality": 68,
+            "bytes": 455728
+          },
+          {
+            "colourCheck": {
+              "method": "bt709-rounded-srgb-lab-v1",
+              "browser": "Chromium 159.0.8154.113",
+              "sourceBlob": "e143c9c3a94a37264b411c170819584d53a8d392",
+              "referenceSha256": "94cd2ceb1e5613a928345bafd14679bd686f675003126e2c6aac7f7c071b195f",
+              "outputSha256": "0b2e2c1511f2223efa92dbb17e590a66e40c0a49d2317349a2e441dacde60d02",
+              "width": 2560,
+              "height": 1440,
+              "appliedCbCr": [
+                0,
+                0
+              ],
+              "reference": {
+                "pixels": 3686400,
+                "a": -3.286728,
+                "b": -1.355793
+              },
+              "decoded": {
+                "pixels": 3686400,
+                "a": -3.750237,
+                "b": -0.988682
+              },
+              "neutral": {
+                "pixels": 2073073,
+                "a": -0.685622,
+                "b": 0.290355,
+                "residualCbCr": [
+                  -0.871045,
+                  -2.428491
+                ]
+              },
+              "shadow": {
+                "pixels": 3048204,
+                "a": -0.558776,
+                "b": 0.20814,
+                "residualCbCr": [
+                  -0.618481,
+                  -2.069227
+                ]
+              },
+              "residualCbCr": [
+                -1.264038,
+                -1.220407
+              ]
+            },
+            "baseQuality": 67,
+            "bytes": 433663
+          },
+          {
+            "colourCheck": {
+              "method": "bt709-rounded-srgb-lab-v1",
+              "browser": "Chromium 159.0.8154.113",
+              "sourceBlob": "e143c9c3a94a37264b411c170819584d53a8d392",
+              "referenceSha256": "94cd2ceb1e5613a928345bafd14679bd686f675003126e2c6aac7f7c071b195f",
+              "outputSha256": "118d998463f793d576d173f9ab45b190ff2bc175e2a0eb7c8504eb18128a29ae",
+              "width": 2560,
+              "height": 1440,
+              "appliedCbCr": [
+                0.941259,
+                1.824449
+              ],
+              "reference": {
+                "pixels": 3686400,
+                "a": -3.286728,
+                "b": -1.355793
+              },
+              "decoded": {
+                "pixels": 3686400,
+                "a": -3.280894,
+                "b": -1.243042
+              },
+              "neutral": {
+                "pixels": 2073073,
+                "a": -0.267401,
+                "b": 0.075387,
+                "residualCbCr": [
+                  -0.229935,
+                  -1.062991
+                ]
+              },
+              "shadow": {
+                "pixels": 3048204,
+                "a": -0.092996,
+                "b": -0.04576,
+                "residualCbCr": [
+                  0.145403,
+                  -0.566571
+                ]
+              },
+              "residualCbCr": [
+                -0.468162,
+                0.336756
+              ]
+            },
+            "baseQuality": 67,
+            "bytes": 433610
+          }
+        ]
+      },
+      "tuning": {
+        "attempts": {
+          "89": 996960,
+          "88": 996960,
+          "87": 918863,
+          "86": 832039,
+          "85": 776822,
+          "84": 776822,
+          "83": 731029,
+          "82": 688307,
+          "81": 653562,
+          "80": 653562,
+          "79": 620780,
+          "78": 592436,
+          "77": 568193,
+          "76": 568193,
+          "75": 544027,
+          "74": 522335,
+          "73": 504111,
+          "72": 504111,
+          "71": 487412,
+          "70": 471043,
+          "69": 455728,
+          "68": 455728,
+          "67": 434076
         }
       }
     }
