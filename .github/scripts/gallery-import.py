@@ -429,7 +429,8 @@ def release_plan(args):
     require(slug not in inventory["galleries"] and slug not in delivery.get("gallery_revisions", {}),
             "Gallery already has approval/delivery metadata.")
     inventory["galleries"][slug] = approved
-    delivery.setdefault("gallery_revisions", {})[slug] = revision
+    if not delivery.get("public_originals_origin"):
+        delivery.setdefault("gallery_revisions", {})[slug] = revision
     updated = [inventory, delivery]
     plan = {"schema_version": 1, "slug": slug, "media_revision": revision,
             "staged_private": str(stage / "private"), "staged_public": str(stage / "public"),

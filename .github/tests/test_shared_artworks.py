@@ -87,6 +87,26 @@ class SharedArtworkTests(unittest.TestCase):
         result = shared_artworks.sources(self.root, self.delivery)
         self.assertEqual(result["curated", "same.jpg"], "owner")
 
+    def test_owner_from_uuid_even_when_only_the_curated_gallery_lists_it(self):
+        (self.root / "galleries/owner/gallery.json").write_text("[]")
+        media = [{"role": "preview", "url": "/galleries/owner/1440p/same.webp?rev=a"}]
+        catalogue = self.root / "artworks.json"
+        catalogue.write_text(json.dumps({"artworks": {self.uid: {"media": media}}}))
+        approval = self.root / "_data/public-gallery-originals.json"
+        approval.parent.mkdir()
+        approval.write_text(json.dumps({"galleries": {"owner": {"same.jpg": {"blob": "a"*40}}}}))
+        pin = {"initialFallback": {"jpgRevision": "a"*40, "webpBlob": "b"*40}}
+        delivery = {"artwork_exceptions": {self.uid: pin}}
+        owners = shared_artworks.sources(self.root, delivery)
+        self.assertEqual(owners["curated", "same.jpg"], "owner")
+        self.assertEqual(owners.bindings[self.uid]["initialFallback"], pin["initialFallback"])
+        with self.assertRaisesRegex(ValueError, "Duplicate"):
+            shared_artworks.sources(self.root, dict(delivery, **self.delivery))
+        media.append({"role": "preview", "url": "/galleries/curated/1440p/same.webp"})
+        catalogue.write_text(json.dumps({"artworks": {self.uid: {"media": media}}}))
+        with self.assertRaisesRegex(ValueError, "ambiguous"):
+            shared_artworks.sources(self.root, delivery)
+
     def test_explicit_placement_only(self):
         result = shared_artworks.sources(self.root, self.delivery)
         self.assertEqual(result, {("owner", "same.jpg"): "owner", ("curated", "same.jpg"): "owner"})
@@ -124,10 +144,14 @@ class SharedArtworkTests(unittest.TestCase):
         path = self.root / "galleries/curated/1440p/same.webp"
         path.write_bytes(b"old framing")
         pin = {"artworkId": old, "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
-        self.binding["retainedPreviews"] = {"curated": pin}
+        self.delivery = {"artwork_exceptions": {self.uid: {"retainedPreviews": {"curated": pin}}}}
+        approval = self.root / "_data/public-gallery-originals.json"
+        approval.parent.mkdir()
+        approval.write_text(json.dumps({"galleries": {"owner": {"same.jpg": {"blob": "a"*40}}}}))
         media = [{"role": "preview", "url": "/galleries/curated/1440p/same.webp"}]
         catalogue = self.root / "artworks.json"
-        catalogue.write_text(json.dumps({"artworks": {old: {"media": media}}}))
+        current = [{"role": "preview", "url": "/galleries/owner/1440p/same.webp"}]
+        catalogue.write_text(json.dumps({"artworks": {old: {"media": media}, self.uid: {"media": current}}}))
         result = shared_artworks.sources(self.root, self.delivery)
         self.assertEqual(result["curated", "same.jpg"], "owner")
         path.write_bytes(b"substitution")
