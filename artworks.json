@@ -61290,7 +61290,9 @@
       "media": [
         {
           "role": "preview",
-          "url": "/galleries/hb-atrium/1440p/Hall_Technical_Wireframe_03_4k_Logos.webp"
+          "url": "/galleries/hb-atrium/1440p/Hall_Technical_Wireframe_03_4k_Logos.webp",
+          "avif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/hb-atrium/1440p/ee8e78ec681e8f0fb4001eb26ebcd8394bf992f4/Hall_Technical_Wireframe_03_4k_Logos.avif",
+          "originalAvif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/hb-atrium/4k/5af9745f1ae19b9d07741691d0ec48b7f0a5dbb8/8ea963d8-1291-80a4-a9df-95a8c145408a.avif"
         }
       ],
       "fieldOrigins": {

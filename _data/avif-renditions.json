@@ -5312,6 +5312,20 @@
         "original": "Hall_Technical_LightProbes_01_4k_Logos.jpg",
         "artworkId": "921d6302-01e6-85ed-8dac-c3a4f23e50c8",
         "sha256": "80a0160a4250ee9efd09037b0d3e1fd26a4be7db5460b4d0e61edfae5bacb869"
+      },
+      "1440p/Hall_Technical_Wireframe_03_4k_Logos.avif": {
+        "blob": "ee8e78ec681e8f0fb4001eb26ebcd8394bf992f4",
+        "size": 443185,
+        "original": "Hall_Technical_Wireframe_03_4k_Logos.jpg",
+        "artworkId": "8ea963d8-1291-80a4-a9df-95a8c145408a",
+        "sha256": "ae17231f3fd8ad7290a49a26577164af7c45f0fe9f7ca62590dab360315d9d39"
+      },
+      "4k/8ea963d8-1291-80a4-a9df-95a8c145408a.avif": {
+        "blob": "5af9745f1ae19b9d07741691d0ec48b7f0a5dbb8",
+        "size": 1709936,
+        "original": "Hall_Technical_Wireframe_03_4k_Logos.jpg",
+        "artworkId": "8ea963d8-1291-80a4-a9df-95a8c145408a",
+        "sha256": "8a33bbdcdc052a3be9e366a41bf71994b711b8c5d9dd67f15ad732b75a5f2ae4"
       }
     }
   }
