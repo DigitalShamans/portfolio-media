@@ -112,19 +112,24 @@ for (const [folder, directory] of Object.entries(localGalleries)) {
   }
   localImages.set(folder, { names, ambiguous });
 }
-// Curated galleries can use an existing gallery's approved original and keep their own preview and order.
-const originalSources = delivery.gallery_original_sources ?? {};
-const isObject = value => value !== null && typeof value === 'object' && !Array.isArray(value);
-const isPublicOriginalGallery = folder => /^[a-z0-9-]+$/.test(folder) &&
-  !['hb-rzstart', 'protected'].includes(folder) && publicFolders.includes(folder) && !localImages.has(folder);
-if (!isObject(originalSources) || Object.entries(originalSources).some(([folder, sources]) =>
-  !remoteOriginals || !delivery.public_originals_origin || !isPublicOriginalGallery(folder) ||
-  !isObject(sources) || Object.entries(sources).some(([name, source]) =>
-    !/^[A-Za-z0-9_.-]+\.jpe?g$/i.test(name) || typeof source !== 'string' || source === folder ||
-    !isPublicOriginalGallery(source) || !Object.hasOwn(approved[source] || {}, name)))) {
-  throw new Error('Shared gallery originals must reference an exact approved image in another public gallery.');
-}
 const artworkRecords = existsSync(cataloguePath) ? readArtworkCatalogue() : null;
+
+// Use the same UUID-bound preview as shared_artworks.catalogue_owner. Folder
+// membership alone can never authorize a different gallery's original.
+function registeredOwner(folder, name, uid) {
+  if (!artworkRecords || !uid) return folder;
+  const stem = name.replace(/\.[^.]+$/, '');
+  const owners = new Set();
+  for (const media of artworkRecords[uid]?.media ?? []) {
+    if (media.role !== 'preview') continue;
+    const match = /^\/galleries\/([a-z0-9-]+)\/1440p\/([^/]+)\.webp$/.exec(media.url.split('?')[0]);
+    if (match && match[2] === stem) owners.add(match[1]);
+  }
+  if (owners.size !== 1) throw new Error('Missing or ambiguous registered preview for ' + uid);
+  const [owner] = owners;
+  if (['hb-rzstart', 'protected', 'branding'].includes(owner)) throw new Error('Restricted original owner.');
+  return owner;
+}
 if (delivery.gallery_revisions !== undefined) {
   const revisions = delivery.gallery_revisions;
   if (!revisions || typeof revisions !== 'object' || Array.isArray(revisions) ||
@@ -213,8 +218,16 @@ function validateManifest(folder, files, text) {
   // Approval describes the available inventory while the manifest selects what to show.
   if (remoteOriginals) {
     const siteOriginals = siteOriginalsByFolder.get(folder) ?? [];
-    const unavailable = [...new Set([...filenames, ...siteOriginals])].filter(name =>
-      !Object.hasOwn(approved[originalSources[folder]?.[name] ?? folder] || {}, name));
+    const unavailable = [];
+    for (const entry of entries) {
+      for (const [index, name] of GalleryData.images(entry).entries()) {
+        const owner = registeredOwner(folder, name, entry.artworkIds?.[index]);
+        if (!Object.hasOwn(approved[owner] ?? {}, name)) unavailable.push(name);
+      }
+    }
+    for (const name of siteOriginals) {
+      if (!Object.hasOwn(approved[folder] ?? {}, name)) unavailable.push(name);
+    }
     if (unavailable.length) {
       throw new Error(`The gallery references an image outside the approved originals for this media revision: ${unavailable.join(', ')}.`);
     }

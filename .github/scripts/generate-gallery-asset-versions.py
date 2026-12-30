@@ -64,7 +64,7 @@ def gallery_versions(tracked, webps, releases):
     approved = json.loads(originals.read_bytes()).get('galleries', {}) if originals.is_file() else {}
     delivery = json.loads((ROOT / '_data/gallery_delivery.json').read_text(encoding='utf-8'))
     local_galleries = delivery.get('local_galleries', {})
-    original_sources = delivery.get('gallery_original_sources', {})
+    original_sources = {} if records else delivery.get('gallery_original_sources', {})
     shared = shared_artworks.sources(ROOT, delivery)
     site_previews = delivery.get('public_mode') == 'site-previews'
     site_original_galleries = set(delivery.get('site_original_galleries', []))

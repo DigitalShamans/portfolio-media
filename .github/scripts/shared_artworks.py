@@ -53,7 +53,15 @@ def sources(root, delivery, source_root=None):
     source_root = source_root or root
     catalogue = source_root / "artworks.json"
     records = json.loads(catalogue.read_bytes()).get("artworks", {}) if catalogue.is_file() else {}
+    # Legacy fixtures without a catalogue may carry a storage binding. A current
+    # catalogue derives it from the preview registered against the UUID.
     bindings = dict(delivery.get("shared_artworks", {}))
+    exceptions = delivery.get("artwork_exceptions", {})
+    if exceptions and (bindings or delivery.get("gallery_original_sources")):
+        raise ValueError("Duplicate artwork ownership configuration")
+    if any(not isinstance(pin, dict) or set(pin) - {"initialFallback", "retainedPreviews"}
+           for pin in exceptions.values()):
+        raise ValueError("Only fallback and retained crop proofs may be stored here")
     for file in sorted((root / "galleries").glob("*/gallery.json")):
         folder = file.parent.name
         if folder in ("protected", "hb-rzstart", "branding"):
@@ -68,18 +76,27 @@ def sources(root, delivery, source_root=None):
                 if uid and name:
                     selected.setdefault(uid, set()).add((folder, name))
 
+    approval = source_root / "_data/public-gallery-originals.json"
+    approved = json.loads(approval.read_bytes())["galleries"] if approval.is_file() else {}
     for uid, uses in selected.items():
-        if uid in bindings or uid not in records:
+        if uid not in records:
+            if catalogue.is_file() and uid:
+                raise ValueError(f"Missing catalogue artwork {uid}")
             continue
         name = next(iter(uses))[1]
         owner = catalogue_owner(records[uid], name)
-        if owner and any(g != owner for g, _ in uses):
+        if not owner:
+            raise ValueError(f"Missing or ambiguous registered preview for {uid}")
+        if uid in bindings:
+            if any(bindings[uid].get(k) != owner for k in ("sourceGallery", "deliveryGallery")):
+                raise ValueError(f"Storage conflicts with registered preview for {uid}")
+            continue
+        if uid in exceptions or any(g != owner for g, _ in uses):
             # Adding a new placement can reuse existing approved files. Looking
             # up a source can never grant publication rights to a new original.
-            approval = source_root / "_data/public-gallery-originals.json"
-            if not approval.is_file() or name not in json.loads(approval.read_bytes())["galleries"].get(owner, {}):
+            if name not in approved.get(owner, {}):
                 raise ValueError(f"No approved original for {uid}")
-            bindings[uid] = dict(sourceGallery=owner, deliveryGallery=owner, original=name)
+            bindings[uid] = dict(sourceGallery=owner, deliveryGallery=owner, original=name, **exceptions.get(uid, {}))
 
     for artwork_id, binding in bindings.items():
         name = binding["original"]

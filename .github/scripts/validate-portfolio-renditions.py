@@ -72,17 +72,35 @@ def affected(root, base):
     delivery = read_json(root / config, {})
     local = delivery.get("local_galleries", {})
     if config in changed:
-        previous = at_revision(root, base, config, {}).get("shared_artworks", {})
-        current = delivery.get("shared_artworks", {})
+        prior = at_revision(root, base, config, {})
+        catalogue = read_json(root / "artworks.json", {}).get("artworks", {})
+        def storage_records(doc):
+            result = dict(doc.get("shared_artworks", {}))
+            for uid, pin in doc.get("artwork_exceptions", {}).items():
+                result[uid] = dict(pin)
+            return result
+        owners = shared_artworks.sources(root, delivery)
+        previous = storage_records(prior)
+        current = storage_records(delivery)
         for uid in previous.keys() | current.keys():
-            def storage(row):
-                return {k: v for k, v in (row or {}).items() if k != "galleries"}
-            if storage(previous.get(uid)) != storage(current.get(uid)):
-                for row in (previous.get(uid), current.get(uid)):
-                    if row:
-                        stem = PurePosixPath(row["original"]).stem
-                        result.setdefault(row["deliveryGallery"], set()).update(
-                            (f"1440p/{stem}.avif", f"1440p/{stem}.webp", f"4k/{stem}.avif"))
+            old, new = previous.get(uid, {}), current.get(uid, {})
+            if old == new:
+                continue
+            # Replacing a recorded owner with the same catalogue owner changes
+            # no bytes. Preserve all exception proofs, even during migration.
+            def evidence(row):
+                return {k: v for k, v in row.items()
+                        if k not in ("sourceGallery", "deliveryGallery", "original", "galleries")}
+            if old.get("original") and not new.get("original") and evidence(old) == evidence(new):
+                owner = shared_artworks.catalogue_owner(catalogue.get(uid, {}), old["original"])
+                if owner and owner == old.get("sourceGallery") == old.get("deliveryGallery"):
+                    continue
+            for row in (old, new):
+                binding = row if row.get("original") else owners.bindings.get(uid)
+                if binding:
+                    stem = PurePosixPath(binding["original"]).stem
+                    result.setdefault(binding["deliveryGallery"], set()).update(
+                        (f"1440p/{stem}.avif", f"1440p/{stem}.webp", f"4k/{stem}.avif"))
     if delivery_host.INDEX in changed:
         old_index = at_revision(root, base, delivery_host.INDEX, {}).get("galleries", {})
         delivery_host.routing_delta(root, base, old_index, delivery_host.records(root), result)
@@ -323,7 +341,6 @@ def unchanged_fallbacks(root, gallery, included, routes, shared):
     pins = json.loads(raw)[gallery]
     releases = read_json(root / "_data/public-webp-releases.json", {})["releases"][gallery]
     approved = read_json(root / "_data/public-gallery-originals.json", {})["galleries"][gallery]
-    owners = read_json(root / "_data/gallery_delivery.json", {}).get("gallery_original_sources", {}).get(gallery, {})
     proofs = read_json(root / RECEIPTS / (gallery + ".json"), {}).get("files", {})
     result = set()
     for name in pins.keys() & included.keys():
@@ -338,7 +355,7 @@ def unchanged_fallbacks(root, gallery, included, routes, shared):
             data = (root / "galleries" / gallery / web).read_bytes()
             proof = proofs[web]
             require(pins[name]["uuid"] == uid and pins[name]["jpg"] == approved.get(name)
-                    and owners.get(name, gallery) == gallery and pins[name]["revision"] == releases.get(name)
+                    and pins[name]["revision"] == releases.get(name)
                     and releases[name] == proof.get("jpgRevision") and proof.get("artworkId") == uid
                     and proof.get("sha256") == hashlib.sha256(data).hexdigest()
                     and proof.get("sourceGrade", proof.get("recipe", {}).get("sourceGrade")) == "Existing public JPG"
@@ -355,7 +372,7 @@ def unchanged_fallbacks(root, gallery, included, routes, shared):
         preview = root / "galleries" / gallery / "1440p" / (stem + ".webp")
         actual = dict(uuid=uid, webp=hashlib.sha256(preview.read_bytes()).hexdigest(),
                       jpg=approved.get(name), revision=releases.get(name))
-        require(actual == pins[name] and owners.get(name, gallery) == gallery,
+        require(actual == pins[name],
                 f"{gallery}/{name}: changed legacy fallback requires full conversion")
         result.add(name)
     return result
@@ -377,6 +394,7 @@ def existing_pair_inventory(root, base, slug, owners, spec):
     def both(path):
         return at_revision(root, base, path, {}), read_json(root / path, {})
     delivery = both("_data/gallery_delivery.json")
+    catalogues = both("artworks.json") if any(g == slug and o != g for (g, _), o in owners.items()) else None
     original = both("_data/public-gallery-originals.json")
     releases = both("_data/public-webp-releases.json")
     routes = both(delivery_host.INDEX)
@@ -397,7 +415,14 @@ def existing_pair_inventory(root, base, slug, owners, spec):
             continue
         def pin(i):
             config = delivery[i]
-            group = config.get("gallery_original_sources", {}).get(slug, {}).get(name, slug)
+            # Compare the UUID's actual old and new storage path. Read the
+            # former table only when validating a pre-migration revision.
+            group = None
+            if catalogues:
+                record = catalogues[i].get("artworks", {}).get(uid, {})
+                group = shared_artworks.catalogue_owner(record, name)
+            if not group:
+                group = config.get("gallery_original_sources", {}).get(slug, {}).get(name, slug)
             return (group, original[i].get("galleries", {}).get(group, {}).get(name),
                     releases[i].get("releases", {}).get(group, {}).get(name),
                     config.get("public_originals_origin"), config.get("public_mode"))
@@ -579,7 +604,6 @@ def validate_gallery(root, gallery, touched, spec, decode, colour_jobs=None, sha
                 issues.extend(f"{gallery} {extension}: {failure}" for failure in budget(f"{gallery} {extension}", sizes, spec["preview"]))
     approvals = read_json(root / "_data/public-gallery-originals.json", {}).get("galleries", {})
     delivery = read_json(root / "_data/gallery_delivery.json", {})
-    sources = delivery.get("gallery_original_sources", {}).get(gallery, {})
     releases = read_json(root / "_data/public-webp-releases.json", {}).get("releases", {})
     verified = {}
     def inspect(key):
@@ -607,7 +631,7 @@ def validate_gallery(root, gallery, touched, spec, decode, colour_jobs=None, sha
                     colour_jobs.append({"file": f"galleries/{gallery}/{key}",
                                         "deliveryKey": delivery_host.delivery_key(key.split("/")[0], name, artwork_id),
                                         "sha256": receipt["sha256"], "reference": reference})
-            source_gallery = sources.get(name, gallery)
+            source_gallery = gallery  # Shared files are validated in their storage folder.
             replacement = releases.get(source_gallery, {}).get(name)
             if replacement and receipt["recipe"].get("sourceGrade") == "approved SDR JPG":
                 require(receipt["sourceRevision"] == replacement, f"{key}: wrong approved replacement revision")
