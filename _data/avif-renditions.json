@@ -5241,6 +5241,22 @@
         "original": "digital-shamans-radio-01.jpg",
         "artworkId": "d7bd90bd-e4f8-8901-b332-a608882431ac"
       }
+    },
+    "hb-atrium": {
+      "1440p/Hall_Atrium_Ground_01_4k_Logos.avif": {
+        "blob": "3a4133e2f8fa38e64aec3e17450956926f395ecd",
+        "size": 424670,
+        "original": "Hall_Atrium_Ground_01_4k_Logos.jpg",
+        "artworkId": "2e1a414b-22c6-801a-baab-2f429864d391",
+        "sha256": "960271a6281c40888cd18a05c547837b474cf8b92c9354351fb9ef68c7d9a75a"
+      },
+      "4k/2e1a414b-22c6-801a-baab-2f429864d391.avif": {
+        "blob": "76aaeb740b90f9654cb9134b4d3e96cbdc557ca9",
+        "size": 1433581,
+        "original": "Hall_Atrium_Ground_01_4k_Logos.jpg",
+        "artworkId": "2e1a414b-22c6-801a-baab-2f429864d391",
+        "sha256": "927821883da0bdfddf9bd9be5d3cc95da387dca3db742ba96bbbd010121d96c6"
+      }
     }
   }
 }

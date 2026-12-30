@@ -20397,7 +20397,9 @@
       "media": [
         {
           "role": "preview",
-          "url": "/galleries/hb-atrium/1440p/Hall_Atrium_Ground_01_4k_Logos.webp"
+          "url": "/galleries/hb-atrium/1440p/Hall_Atrium_Ground_01_4k_Logos.webp",
+          "avif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/hb-atrium/1440p/3a4133e2f8fa38e64aec3e17450956926f395ecd/Hall_Atrium_Ground_01_4k_Logos.avif",
+          "originalAvif": "https://digital-shamans-gallery-media.bonnydolphin3.chatgpt.site/public-renditions/hb-atrium/4k/76aaeb740b90f9654cb9134b4d3e96cbdc557ca9/2e1a414b-22c6-801a-baab-2f429864d391.avif"
         }
       ],
       "fieldOrigins": {
