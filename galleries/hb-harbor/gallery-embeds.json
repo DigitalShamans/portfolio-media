@@ -1,0 +1,11 @@
+[
+  {
+    "type": "video",
+    "title": "Harbor",
+    "releaseTag": "Harbor-v01",
+    "file": "Harbor_PP_4K_60_420_x265_10b_SDR_20Mbps.mp4",
+    "hdrFile": "Harbor_PP_4K_60_420_x265_10b_HDR1000_rec.2020_BT.2446A_20Mbps.mp4",
+    "fallbackFile": "Harbor_PP_4K_60_420_x264_8b_SDR_22Mbps.mp4",
+    "afterArtworkId": "dcf107ae-99d3-8764-871d-a012b930cfaa"
+  }
+]
