@@ -1,0 +1,11 @@
+[
+  {
+    "type": "video",
+    "title": "Club Church",
+    "releaseTag": "ClubChurch-v01",
+    "file": "ClubChurch_PP_4K_60_420_x265_10b_SDR_20Mbps.mp4",
+    "hdrFile": "ClubChurch_PP_4K_60_420_x265_10b_HDR_20Mbps.mp4",
+    "fallbackFile": "ClubChurch_PP_4K_60_420_x264_8b_SDR_22Mbps.mp4",
+    "beforeArtworkId": "f9b1bd48-44fc-877b-8626-a5d0515ad207"
+  }
+]
