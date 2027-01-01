@@ -1823,7 +1823,7 @@ async function loadGallery() {
     loadVisibleShotsFirst(updatePosition);
     const mountedEmbeds = renderEmbeds
       ? GalleryEmbeds.mount(gallery, entries, shots.map(shot => shot.element),
-        galleryAssetUrl(gallery.dataset.galleryEmbeds), galleryAssetUrl)
+        galleryAssetUrl(gallery.dataset.galleryEmbeds), galleryAssetUrl, galleryAssetVersions.videoProfiles)
       : undefined;
     const embedsReady = joinedAssets && mountedEmbeds ? mountedEmbeds.then(arrangeJoinedAssets) : mountedEmbeds;
     let embedsMounted = !embedsReady;

@@ -41,6 +41,56 @@ def payload(names=("First.jpg", "Second.jpg")):
 
 
 class NormalizationTests(unittest.TestCase):
+    def test_paired_video_retains_both_files_but_only_the_sdr_placement(self):
+        raw = payload()
+        hdr = {"type": "video", "filename": "HDR.mp4", "source_url": "https://cdn.artstation.com/HDR.mp4"}
+        sdr = {"type": "video", "filename": "SDR.mp4", "source_url": "https://cdn.artstation.com/SDR.mp4",
+               "hdrFile": hdr["filename"], "title": "Flythrough", "caption": "Shared caption",
+               "afterArtworkId": "11000000-0000-4000-8000-000000000001"}
+        raw["media"].insert(1, sdr)
+        raw["media"].insert(0, hdr)
+        source = tool.normalize(raw)
+        self.assertEqual(len(source["media"]), 4)
+        self.assertEqual(tool.manifests(source)[1], [{
+            "type": "video", "title": "Flythrough", "caption": "Shared caption",
+            "file": "SDR.mp4", "hdrFile": "HDR.mp4", "afterArtworkId": sdr["afterArtworkId"],
+            "after": "First.jpg", "before": "Second.jpg",
+        }])
+        for invalid in ("hdr.mp4", "SDR.mp4", "../HDR.mp4", "https://example.test/a.mp4", None):
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                tool.normalize({**raw, "media": [hdr, dict(sdr, hdrFile=invalid), *payload()["media"]]})
+        raw["media"].append(dict(sdr, filename="second.mp4"))
+        with self.assertRaises(ValueError):
+            tool.normalize(raw)
+
+    def test_compatibility_video_is_one_placement_with_or_without_hdr(self):
+        primary, hdr, compat = [
+            dict(type="video", filename=name, source_url="https://cdn.artstation.com/" + name)
+            for name in ("04-SDR.mp4", "04-HDR.mp4", "03.mp4")
+        ]
+        primary.update(fallbackFile="03.mp4", caption="Single caption",
+                       artworkId="11000000-0000-4000-8000-000000000001")
+        def rows(*videos):
+            raw = payload()
+            raw["media"][1:1] = videos
+            return tool.manifests(tool.normalize(raw))[1]
+
+        for use_hdr in (False, True):
+            if use_hdr:
+                primary.update(hdrFile="04-HDR.mp4")
+            row, = rows(compat, primary, *([hdr] if use_hdr else []))
+            self.assertEqual("hdrFile" in row, use_hdr)
+            self.assertEqual(row["file"], primary["filename"])
+            self.assertEqual(row["fallbackFile"], compat["filename"])
+            self.assertEqual(row["artworkId"], primary["artworkId"])
+            self.assertEqual(row["caption"], primary["caption"])
+            self.assertEqual(row["before"], "Second.jpg")
+        for invalid in ("04-HDR.mp4", "04-SDR.mp4", "../03.mp4", "missing.mp4", None):
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                rows(dict(primary, fallbackFile=invalid), hdr, compat)
+        with self.assertRaises(ValueError):
+            rows(primary, hdr, dict(compat, artworkId="11000000-0000-4000-8000-000000000002"))
+
     def test_public_gallery_pages_share_the_studio_title_and_allow_indexing(self):
         source = tool.normalize({**payload(), "title": "Example: Artwork"})
         studio = tool.page(source)

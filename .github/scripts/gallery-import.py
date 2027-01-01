@@ -8,6 +8,7 @@ Requires Pillow 13.0.0. Downloads are deliberately delegated to a TLS-validating
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 from copy import deepcopy
+from functools import partial
 import hashlib
 from io import BytesIO
 import json
@@ -15,10 +16,14 @@ import os
 from pathlib import Path, PurePosixPath
 import re
 import struct
+import sys
 from threading import Lock
 import time
 from urllib.parse import parse_qsl, urlparse
 from uuid import uuid4
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from portfolio_delivery import mp4_boxes, release_video_url
 
 
 ENCODER = {"pillow": "13.0.0", "bounds": [2560, 1440], "quality": 92,
@@ -27,6 +32,7 @@ SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\Z")
 SHA = re.compile(r"[a-f0-9]{40}\Z")
 JPG = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*\.[jJ][pP][gG]\Z")
 MP4 = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]*\.mp4\Z")
+VIDEO_ALTERNATES = ("hdrFile", "fallbackFile")
 IDS = {"youtube": re.compile(r"[A-Za-z0-9_-]{11}\Z"),
        "sketchfab": re.compile(r"[a-f0-9]{32}\Z")}
 RESERVED = {"con", "prn", "aux", "nul", *(f"com{i}" for i in range(1, 10)),
@@ -130,13 +136,23 @@ def normalize(payload, slug=None, title=None):
         require(kind in {"image", "video", "youtube", "sketchfab", "empty"},
                 f"Unsupported media type at position {position}: {kind!r}")
         item.update(type=kind, position=position)
+        if "releaseTag" in item:
+            require(kind == "video", "Only a video can reference a public release.")
+            release_video_url(item["releaseTag"], item.get("filename"))
+            require(not any(key in item for key in ("source_url", "downloaded_url", "url")),
+                    "Use a release tag or a local import source, not both.")
+        for field in VIDEO_ALTERNATES:
+            if field in item:
+                require(kind == "video", "Only a local video can reference alternate deliveries.")
+                safe_name(item[field], "video")
         if kind == "image" and "caption" in item:
             require(item["caption"] is None or isinstance(item["caption"], str), "Image caption must be text or null.")
         if kind in {"image", "video"}:
             name = safe_name(item.get("filename"), kind)
             require(name.casefold() not in filenames, f"Duplicate/case-colliding filename: {name}")
             filenames.add(name.casefold())
-            item["source_url"] = stable_url(item.get("source_url") or item.get("downloaded_url") or item.get("url"))
+            if "releaseTag" not in item:
+                item["source_url"] = stable_url(item.get("source_url") or item.get("downloaded_url") or item.get("url"))
             dimensions = item.get("dimensions")
             if dimensions is not None:
                 require(isinstance(dimensions, list) and len(dimensions) == 2, "Invalid dimensions.")
@@ -157,6 +173,26 @@ def normalize(payload, slug=None, title=None):
             require(identity not in identities, f"Duplicate media identity at position {position}.")
             identities.add(identity)
         media.append(item)
+    # Release attachments are checked by the Pages build. Local files use the downloader.
+    # Only the main SDR row owns the placement, regardless of source order.
+    videos = {item["filename"]: item for item in media if item["type"] == "video"}
+    paired = set()
+    for item in videos.values():
+        for field in VIDEO_ALTERNATES:
+            if field not in item:
+                continue
+            name = item[field]
+            if "releaseTag" in item:
+                require(name.casefold() not in filenames, f"Duplicate release delivery: {name}")
+                filenames.add(name.casefold())
+                continue
+            require(name in videos and name not in paired and not any(k in videos[name] for k in VIDEO_ALTERNATES),
+                    f"Expected a distinct, unpaired {field} video with the exact filename: {name}")
+            require(videos[name].get("releaseTag") == item.get("releaseTag"),
+                    f"Conflicting release tag for {name}")
+            require("artworkId" not in videos[name] or videos[name]["artworkId"] == item.get("artworkId"),
+                    f"Conflicting artwork identity for {name}")
+            paired.add(name)
     images = [item for item in media if item["type"] == "image"]
     require(images, "A gallery must contain at least one image.")
     stems = [Path(item["filename"]).stem.casefold() for item in images]
@@ -169,13 +205,20 @@ def normalize(payload, slug=None, title=None):
 
 def manifests(source):
     media = source["media"]
+    paired = {item[key] for item in media for key in VIDEO_ALTERNATES if key in item}
     images = [{"image": item["filename"]} for item in media if item["type"] == "image"]
     embeds = []
     for index, item in enumerate(media):
         if item["type"] not in {"video", "youtube", "sketchfab"}:
             continue
+        if item["type"] == "video" and item["filename"] in paired:
+            continue
         embed = {"type": item["type"], "title": item.get("title") or source["title"]}
         embed["file" if item["type"] == "video" else "id"] = item.get("filename") if item["type"] == "video" else item["id"]
+        if item["type"] == "video":
+            for key in (*VIDEO_ALTERNATES, "releaseTag", "artworkId", "afterArtworkId", "beforeArtworkId"):
+                if key in item:
+                    embed[key] = item[key]
         if item.get("caption") is not None:
             require(isinstance(item["caption"], str), "Embed caption must be a string.")
             embed["caption"] = item["caption"]
@@ -190,19 +233,7 @@ def manifests(source):
 
 
 def mp4_metadata(data):
-    def boxes(start, end):
-        while start < end:
-            require(end - start >= 8, "Truncated MP4 box.")
-            size, kind = struct.unpack_from(">I4s", data, start)
-            header = 8
-            if size == 1:
-                require(end - start >= 16, "Truncated extended MP4 box.")
-                size, header = struct.unpack_from(">Q", data, start + 8)[0], 16
-            if size == 0:
-                size = end - start
-            require(size >= header and start + size <= end, "Invalid MP4 box extent.")
-            yield kind, start + header, start + size
-            start += size
+    boxes = partial(mp4_boxes, data)
     top = list(boxes(0, len(data)))
     require(top and top[0][0] == b"ftyp" and any(box[0] == b"mdat" for box in top), "Invalid MP4 container.")
     moov = next((box for box in top if box[0] == b"moov"), None)
@@ -324,7 +355,7 @@ def prepare(args):
         output.mkdir(parents=True)
     write(marker, encoded({"schema_version": 1, "fingerprint": fingerprint, "encoder": ENCODER}))
     write(output / "normalized-source.json", encoded(source))
-    local = [item for item in source["media"] if item["type"] in {"image", "video"}]
+    local = [item for item in source["media"] if item["type"] in {"image", "video"} and "releaseTag" not in item]
     write(output / "download-plan.json", encoded({"schema_version": 1, "source_project": source["source_project"],
           "slug": source["slug"], "entries": [{key: item[key] for key in ("position", "type", "filename", "source_url")} for item in local]}))
     results = []

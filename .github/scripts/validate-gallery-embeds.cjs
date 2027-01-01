@@ -1,7 +1,7 @@
 'use strict';
 
 const { execFileSync } = require('node:child_process');
-const { readFileSync, statSync } = require('node:fs');
+const { readFileSync, lstatSync } = require('node:fs');
 const { resolve } = require('node:path');
 const { runInNewContext } = require('node:vm');
 
@@ -18,10 +18,13 @@ for (const path of tracked) {
   const [, folder] = match;
   const embeds = GalleryEmbeds.parse(readFileSync(resolve(root, path), 'utf8'));
   for (const embed of embeds) {
-    if (embed.type === 'video') {
-      const videoPath = `galleries/${folder}/${embed.file}`;
-      if (!tracked.has(videoPath) || !statSync(resolve(root, videoPath), { throwIfNoEntry: false })?.isFile()) {
-        throw new Error(`${path}: Local MP4 must exist with its exact tracked filename: ${embed.file}.`);
+    // The asset-version build checks tagged attachments against GitHub.
+    if (embed.type === 'video' && !embed.releaseTag) {
+      for (const file of [embed.file, embed.hdrFile, embed.fallbackFile].filter(Boolean)) {
+        const videoPath = `galleries/${folder}/${file}`;
+        if (!tracked.has(videoPath) || !lstatSync(resolve(root, videoPath), { throwIfNoEntry: false })?.isFile()) {
+          throw new Error(`${path}: Local MP4 must exist with its exact tracked filename: ${file}.`);
+        }
       }
     }
     // A valid artwork ID can refer to an image excluded from the current order.

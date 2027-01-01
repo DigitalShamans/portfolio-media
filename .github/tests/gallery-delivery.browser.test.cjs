@@ -146,6 +146,7 @@ function signal() {
 async function startFixtureServer(t, serve, errors) {
   const server = createServer(async (incoming, response) => {
     const request = {
+      range: incoming.headers.range,
       fulfill({ status = 200, headers, contentType = 'text/plain', body, json, path }) {
         if (path) {
           body = readFileSync(path);
@@ -184,7 +185,7 @@ async function startFixtureServer(t, serve, errors) {
 async function openPage(t, {
   route = gallery, width = 2800, height = 900, deviceScaleFactor = 1, hasTouch = false, intercept, embeds, assetVersions,
   map = false, diagnostics = false, reducedMotion, cacheImages = false, galleryEntries = manifest, pageHeaders, artworkRecords,
-  responsive, rendererCheck = false, branding = false, shortenImageDeadline = false,
+  responsive, rendererCheck = false, branding = false, shortenImageDeadline = false, initScript,
 } = {}) {
   if (map) route = mapRoute;
   // hasTouch alone also represents a desktop with a touchscreen. WebKit needs
@@ -193,6 +194,7 @@ async function openPage(t, {
   const page = await browser.newPage({ hasTouch, isMobile: hasTouch, viewport: { width, height }, deviceScaleFactor });
   t.after(() => page.close());
   page.setDefaultTimeout(5000);
+  if (initScript) await page.addInitScript(initScript);
   if (shortenImageDeadline) await page.addInitScript(() => {
     const schedule = window.setTimeout;
     window.setTimeout = (handler, delay, ...args) => schedule(handler, delay === 12_000 ? 200 : delay, ...args);
@@ -371,6 +373,184 @@ test('local MP4 uses asset versions, native controls and fullscreen on both gall
       });
     }
   }
+});
+
+const videoPair = {
+  type: 'video', file: 'video-sdr.mp4', hdrFile: 'video-hdr.mp4',
+  title: 'Test video', after: 'First.jpg', caption: 'One caption',
+};
+const pairedVideoPage = {
+  embeds: [videoPair], rendererCheck: true, cacheImages: true,
+  assetVersions: {
+    [videoPair.file]: 'sdr', [videoPair.hdrFile]: 'hdr',
+    videoProfiles: { [videoPair.hdrFile]: {
+      codec: 'hvc1.2.4.L153.B0', width: 3840, height: 2160, framerate: 60, bitrate: 20000000,
+      chroma: '4:2:0', bitDepth: 10, transferFunction: 'pq', colorGamut: 'rec2020',
+    } },
+  },
+  // Only the capability signals are simulated. The native player uses the
+  // loopback fixture server because WebKit's media process can bypass page.route.
+  initScript: () => {
+    const query = window.matchMedia.bind(window);
+    window.matchMedia = value => value.includes('dynamic-range: high') || value.includes('color-gamut: p3')
+      ? { matches: true } : query(value);
+    HTMLVideoElement.prototype.canPlayType = () => 'probably';
+    Object.defineProperty(navigator, 'mediaCapabilities', { value: {
+      decodingInfo: async ({ video }) => ({
+        supported: video.width === 3840, smooth: video.colorGamut === 'rec2020' && video.transferFunction === 'pq',
+      }),
+    } });
+  },
+};
+
+test('paired MP4 controls fit both portfolios and fall back after a native load error', async t => {
+  const { file, hdrFile } = videoPair;
+  for (const route of [gallery, '/artur' + gallery]) {
+    for (const width of [320, 1280]) {
+      await t.test(route + ' at ' + width, async t => {
+        const mobile = width === 320;
+        const { page, requests, errors, urls } = await openPage(t, {
+          ...pairedVideoPage, route, width, hasTouch: mobile,
+        });
+        const bar = page.locator('.gallery-video-range');
+        await bar.waitFor();
+        await page.waitForFunction(() => document.querySelector('video')?.src.includes('sdr.mp4') &&
+          document.querySelector('video').error);
+        const sources = [...new Set(requests.filter(url => url.includes('.mp4?')))];
+        assert.deepEqual(sources, [urls.portfolio + gallery + hdrFile + '?v=hdr', urls.portfolio + gallery + file + '?v=sdr']);
+        assert.equal(await page.locator('.gallery-embed video[controls]').count(), 1);
+        assert.equal(await page.locator('.gallery-embed p').textContent(), 'One caption');
+        assert.equal(await bar.getByRole('radio', { name: 'Auto' }).isChecked(), true);
+        assert.equal(await bar.getByRole('radiogroup', { name: 'Dynamic range for Test video' }).count(), 1);
+        assert.equal(await bar.evaluate(bar => {
+          const { left, right } = bar.getBoundingClientRect();
+          return bar.scrollWidth <= bar.clientWidth && left >= 0 && right <= innerWidth &&
+            [...bar.querySelectorAll('input')].every(input => {
+              const rect = input.getBoundingClientRect();
+              return rect.width >= 44 && rect.height >= (matchMedia('(pointer: coarse)').matches ? 44 : 32);
+            });
+        }), true);
+        const sdr = bar.getByRole('radio', { name: 'SDR' });
+        if (mobile) await sdr.tap();
+        else await bar.getByRole('radio', { name: 'Auto' }).press('ArrowRight');
+        assert.equal(await sdr.isChecked(), true);
+        assert.equal(await page.evaluate(() => localStorage.getItem('ds-portfolio-video-dynamic-range')), 'sdr');
+        requests.length = 0;
+        await page.reload({ waitUntil: 'domcontentloaded' });
+        await sdr.waitFor();
+        assert.equal(await sdr.isChecked(), true);
+        assert.equal(requests.some(url => url.includes(hdrFile)), false);
+        assert.deepEqual(errors, []);
+      });
+    }
+  }
+});
+
+const fallbackFile = 'video-03.mp4';
+const threeVideoPage = {
+  ...pairedVideoPage,
+  embeds: [{ ...videoPair, fallbackFile }],
+  assetVersions: {
+    ...pairedVideoPage.assetVersions, [fallbackFile]: 'compat',
+    videoProfiles: {
+      ...pairedVideoPage.assetVersions.videoProfiles,
+      [videoPair.file]: {
+        ...pairedVideoPage.assetVersions.videoProfiles[videoPair.hdrFile],
+        transferFunction: undefined, colorGamut: undefined,
+      },
+    },
+  },
+};
+
+test('paired MP4 requests only 03 when HEVC is absent, retaining the HDR choice on mobile', async t => {
+  const { page, requests, errors, urls } = await openPage(t, {
+    ...threeVideoPage, route: '/artur' + gallery, width: 320, hasTouch: true,
+    initScript: () => {
+      HTMLVideoElement.prototype.canPlayType = () => '';
+      localStorage.setItem('ds-portfolio-video-dynamic-range', 'hdr');
+    },
+  });
+  await page.waitForFunction(() => document.querySelector('video')?.src.includes('03.mp4') &&
+    document.querySelector('video').error);
+  assert.deepEqual([...new Set(requests.filter(url => url.includes('.mp4?')))],
+    [urls.portfolio + gallery + fallbackFile + '?v=compat']);
+  const bar = page.locator('.gallery-video-range');
+  assert.equal(await bar.getByRole('radio', { name: 'HDR' }).isChecked(), true);
+  assert.match(await bar.locator('output').textContent(), /SDR \(H\.264\)/);
+  assert.equal(await bar.evaluate(node => node.scrollWidth <= node.clientWidth), true);
+  assert.deepEqual(errors, []);
+});
+
+test('paired MP4 switching keeps the native media clock, paused state and audio settings through fallback', async t => {
+  // A silent PCM timeline exercises real seeking and playback without a video
+  // encoder, artwork, codec dependency or any assertion about actual HDR output.
+  const silence = Buffer.alloc(44 + 16000 * 24);
+  silence.write('RIFF', 0);
+  silence.writeUInt32LE(silence.length - 8, 4);
+  silence.write('WAVEfmt ', 8);
+  silence.writeUInt32LE(16, 16);
+  silence.writeUInt16LE(1, 20);
+  silence.writeUInt16LE(1, 22);
+  silence.writeUInt32LE(8000, 24);
+  silence.writeUInt32LE(16000, 28);
+  silence.writeUInt16LE(2, 32);
+  silence.writeUInt16LE(16, 34);
+  silence.write('data', 36);
+  silence.writeUInt32LE(silence.length - 44, 40);
+  let failHDR = false, failSDR = false;
+  const { page, errors } = await openPage(t, {
+    ...threeVideoPage, width: 1280,
+    intercept(request, url) {
+      if (!url.pathname.endsWith('.mp4') || (failHDR && url.pathname.endsWith(videoPair.hdrFile)) ||
+          (failSDR && url.pathname.endsWith(videoPair.file))) return false;
+      const range = request.range?.match(/^bytes=(\d+)-(\d*)$/);
+      const start = Number(range?.[1] || 0);
+      const end = Math.min(Number(range?.[2] || silence.length - 1), silence.length - 1);
+      const headers = { 'Accept-Ranges': 'bytes', 'Content-Length': end - start + 1 };
+      if (range) headers['Content-Range'] = 'bytes ' + start + '-' + end + '/' + silence.length;
+      request.fulfill({ contentType: 'audio/wav', status: range ? 206 : 200, headers, body: silence.subarray(start, end + 1) });
+      return true;
+    },
+  });
+  const video = page.locator('.gallery-embed video');
+  await page.waitForFunction(() => document.querySelector('video')?.readyState >= 1);
+  await video.evaluate(media => {
+    media.muted = true;
+    media.volume = 0.25;
+    media.playbackRate = 1.5;
+    media.currentTime = 5;
+  });
+  await page.waitForFunction(() => !document.querySelector('video').seeking);
+  async function switchMode(mode, message, paused) {
+    const before = await video.evaluate(media => media.currentTime);
+    await page.getByRole('radio', { name: mode }).evaluate(radio => radio.click());
+    await page.waitForFunction(message => {
+      const media = document.querySelector('video');
+      return !media.seeking && media.readyState >= 2 && document.querySelector('.gallery-video-range output').textContent === message;
+    }, message);
+    const { time, ...state } = await video.evaluate(media => ({
+      time: media.currentTime, paused: media.paused, volume: media.volume, muted: media.muted,
+      speed: media.playbackRate, selected: localStorage.getItem('ds-portfolio-video-dynamic-range'),
+    }));
+    assert.deepEqual(state, { paused, volume: 0.25, muted: true, speed: 1.5, selected: mode.toLowerCase() });
+    assert.ok(time >= before - 0.1 && time < before + 2, 'Expected continuity at ' + before + ', got ' + time);
+  }
+  await switchMode('SDR', 'Paused SDR', true);
+  await video.evaluate(media => media.play());
+  await page.waitForFunction(() => document.querySelector('video').currentTime >= 5.2);
+  if (browserEngine === 'chromium') await video.evaluate(media => media.requestFullscreen());
+  await switchMode('HDR', 'Playing HDR', false);
+  await switchMode('SDR', 'Playing SDR', false);
+  failHDR = true;
+  await switchMode('HDR', 'Playing SDR · HDR unavailable', false);
+  await switchMode('SDR', 'Playing SDR', false);
+  failHDR = false;
+  await switchMode('HDR', 'Playing HDR', false);
+  failSDR = true;
+  await switchMode('SDR', 'Playing SDR (H.264)', false);
+  assert.ok((await video.getAttribute('src')).includes(fallbackFile));
+  if (browserEngine === 'chromium') assert.ok(await video.evaluate(media => document.fullscreenElement === media));
+  assert.deepEqual(errors, []);
 });
 
 test('renderer release: EVE keeps its dock while a gallery loads in place', async t => {

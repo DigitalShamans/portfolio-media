@@ -2,6 +2,7 @@ import hashlib
 import importlib.util
 import json
 from pathlib import Path, PurePosixPath
+import struct
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -14,6 +15,78 @@ spec.loader.exec_module(versions)
 
 
 class GalleryScriptVersionsTests(unittest.TestCase):
+    def test_paired_video_uses_independent_versions_and_measured_hevc_configuration(self):
+        # Header tables only, no encoded media. One second of 60 fps plus
+        # one larger sample to distinguish peak bitrate from the average.
+        def box(kind, data):
+            return struct.pack('>I4s', len(data) + 8, kind) + data
+
+        def header(tag=b'hvc1', profile=2, chroma=1, depth=2, colour=True):
+            config = bytes([1, profile, 0x20 if profile == 2 else 0x08, 0, 0, 0, 0xB0, 0, 0, 0, 0, 0,
+                            153, 0, 0, 0, 0xfc | chroma, 0xf8 | depth, 0xf8 | depth, 0, 0, 0, 0])
+            decoder = box(b'avcC', bytes([1, 100, 0, 51, 255, 225, 0])) if tag == b'avc1' else box(b'hvcC', config)
+            sample = bytes(24) + struct.pack('>HH', 3840, 2160) + bytes(50) + decoder
+            if colour:
+                sample += box(b'colr', b'nclx' + struct.pack('>HHHB', 9, 16, 9, 0))
+            stsd = box(b'stsd', struct.pack('>II', 0, 1) + box(tag, sample))
+            stts = box(b'stts', struct.pack('>IIII', 0, 1, 61, 1000))
+            stsz = box(b'stsz', struct.pack('>III', 0, 0, 61) + struct.pack('>I', 40000) * 60 + struct.pack('>I', 140000))
+            timing = box(b'mdhd', bytes(12) + struct.pack('>I', 60000))
+            handler = box(b'hdlr', bytes(8) + b'vide')
+            video = box(b'mdia', timing + handler + box(b'minf', box(b'stbl', stsd + stts + stsz)))
+            audio = box(b'mdia', box(b'hdlr', bytes(8) + b'soun'))
+            return box(b'moov', box(b'trak', audio) + box(b'trak', video))
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            folder = PurePosixPath('galleries/example')
+            (root / folder).mkdir(parents=True)
+            (root / '_data').mkdir()
+            (root / '_data/gallery_delivery.json').write_text('{}')
+            (root / folder / 'gallery.json').write_text('[]')
+            embeds = root / folder / 'gallery-embeds.json'
+            embeds.write_text('[{"type":"video","file":"a.mp4","hdrFile":"b.mp4"}]')
+            tracked = {folder / name: name + '-blob' for name in ('gallery.json', 'gallery-embeds.json', 'a.mp4', 'b.mp4')}
+            hdr = root / folder / 'b.mp4'
+            hdr.write_bytes(header())
+            with patch.object(versions, 'ROOT', root):
+                files = versions.gallery_versions(tracked, {}, {})['example']
+            self.assertEqual(files['a.mp4'], 'a.mp4-blob')
+            self.assertEqual(files['b.mp4'], 'b.mp4-blob')
+            self.assertEqual(files['videoProfiles']['b.mp4'], {
+                'codec': 'hvc1.2.4.L153.B0', 'width': 3840, 'height': 2160, 'bitDepth': 10, 'chroma': '4:2:0',
+                'framerate': 60, 'bitrate': 20000000, 'colorGamut': 'rec2020', 'transferFunction': 'pq',
+            })
+            sdr, compat = root / folder / 'a.mp4', root / folder / 'c.mp4'
+            sdr.write_bytes(header(colour=False))
+            compat.write_bytes(header(b'avc1', colour=False))
+            tracked[folder / 'c.mp4'] = 'compat-blob'
+            for use_hdr in (True, False):
+                row = dict(type='video', file='a.mp4', fallbackFile='c.mp4')
+                if use_hdr:
+                    row['hdrFile'] = 'b.mp4'
+                embeds.write_text(json.dumps([row]))
+                with patch.object(versions, 'ROOT', root):
+                    versions_by_file = versions.gallery_versions(tracked, {}, {})['example']
+                profiles = versions_by_file['videoProfiles']
+                self.assertEqual('b.mp4' in profiles, use_hdr)
+                self.assertEqual(versions_by_file['c.mp4'], 'compat-blob')
+                self.assertEqual(profiles['c.mp4']['codec'], 'avc1.640033')
+                self.assertEqual(profiles['a.mp4']['codec'], 'hvc1.2.4.L153.B0')
+                self.assertNotIn('transferFunction', profiles['a.mp4'])
+            for path, field in ((hdr, 'file'), (compat, 'file'), (sdr, 'fallbackFile')):
+                with self.assertRaisesRegex(ValueError, field + ' delivery metadata'):
+                    versions.portfolio_delivery.video_config(path, field)
+            hdr.write_bytes(header(b'hev1', 4, 3, colour=False))
+            info = versions.portfolio_delivery.video_config(hdr, 'hdrFile')
+            self.assertEqual(info['codec'], 'hev1.4.10.L153.B0')
+            self.assertEqual(info['chroma'], '4:4:4')
+            self.assertNotIn('transferFunction', info)
+            for invalid in (header(depth=0), header(tag=b'avc1'), header()[:-1], header(chroma=2)):
+                hdr.write_bytes(invalid)
+                with self.assertRaisesRegex(ValueError, 'hdrFile delivery metadata'):
+                    versions.portfolio_delivery.video_config(hdr, 'hdrFile')
+
     def test_pull_request_and_pages_builds_use_the_same_committed_jpg_revisions(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

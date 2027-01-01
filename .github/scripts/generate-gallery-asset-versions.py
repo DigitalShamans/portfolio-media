@@ -95,7 +95,21 @@ def gallery_versions(tracked, webps, releases):
             embeds = json.loads((ROOT / embeds_path).read_text(encoding='utf-8'))
             for embed in embeds:
                 if embed['type'] == 'video':
-                    files[embed['file']] = tracked[path.parent / embed['file']]
+                    for field in ('file', 'hdrFile', 'fallbackFile'):
+                        if field != 'file' and field not in embed:
+                            continue
+                        name = embed[field]
+                        if not isinstance(name, str) or not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_-]*\.mp4', name):
+                            raise ValueError(f'{embeds_path}: Expected a local MP4 basename.')
+                        tagged = 'releaseTag' in embed
+                        if not tagged:
+                            files[name] = tracked[path.parent / name]
+                        needs_profile = field == 'hdrFile' or 'fallbackFile' in embed
+                        if tagged or needs_profile:
+                            profile = portfolio_delivery.video_config(
+                                ROOT / path.parent / name, field if needs_profile else None, embed.get('releaseTag'))
+                        if needs_profile:
+                            files.setdefault('videoProfiles', {})[name] = profile
         document = json.loads(payload.decode('utf-8-sig'))
         entries = manifest_items(document)
         if isinstance(document, dict):

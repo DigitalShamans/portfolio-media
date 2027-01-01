@@ -34,6 +34,36 @@ Cover selections and maps use their own settings. Gallery membership is resolved
 
 Videos and viewers are configured in `galleries/<slug>/gallery-embeds.json`. Use `afterArtworkId` or `beforeArtworkId` to place an embed relative to an artwork in the gallery. The renderer also accepts filename anchors in older manifests.
 
+### Self-hosted video in Studio and Personal
+
+Enable `gallery_embeds: true` on the Studio gallery page. Both portfolios use the same array of viewers. Keep one row per video with its existing artwork identity, anchors and caption. Replace the example anchor with the gallery artwork's registered UUID.
+
+```json
+[
+  {
+    "type": "video",
+    "title": "Helipad",
+    "releaseTag": "helipad-v1",
+    "file": "helipad-04-sdr.mp4",
+    "hdrFile": "helipad-04-hdr.mp4",
+    "fallbackFile": "helipad-03.mp4",
+    "afterArtworkId": "11000000-0000-4000-8000-000000000001"
+  }
+]
+```
+
+- `file` is the default 04-SDR delivery (10-bit HEVC, Rec. 709). Existing single-file entries, including H.264, still work as before.
+- `hdrFile` optionally adds 04-HDR (10-bit HEVC, Rec. 2020 PQ) and the Auto / SDR / HDR selector. Without it the player hides the selector, even if a compatibility file is present.
+- `fallbackFile` optionally adds 03 (8-bit H.264, 4:2:0, Rec. 709). Include it for HEVC deliveries that must work on browsers lacking HEVC. The player checks the actual 04-SDR decoder configuration before loading SDR. If unsupported or decoding fails, it selects 03. All deliveries share one native player and timeline.
+- Use `releaseTag` for approved public MP4 attachments in [DigitalShamans/portfolio-media Releases](https://github.com/DigitalShamans/portfolio-media/releases). All versions share one fixed tag such as `helipad-v1`. Use a new tag for revisions. The build reads the MP4 headers with byte ranges. The player and Download MP4 link use the selected attachment directly. In the importer, use one video record with `filename`, `releaseTag` and any alternate fields. Omit `source_url` and separate alternate records.
+- Omit `releaseTag` for the existing local workflow. Track local MP4s in the gallery. Use distinct filenames with exact case for either workflow. Use ASCII letters, digits, hyphens and underscores, starting with a letter or digit and ending in `.mp4`. Paths and URLs are invalid. Keep private masters outside the website.
+- For a new gallery importing local MP4s with `gallery-import.py`, list each reviewed delivery as a source record with its own `filename` and `source_url`. Reference alternate filenames exactly on the primary SDR record, which controls placement and caption. The local import ceiling is 90,000,000 bytes per file. For an existing gallery edit the embed manifest directly. Gallery Editor preserves the row when moving it.
+- Export time-aligned versions of the same cut. Use a standard non-fragmented MP4 with a single video track. The build reads the actual `hvc1` or `hev1` decoder configuration, dimensions, 10-bit depth, 4:2:0 or 4:4:4 chroma, fastest frame cadence and peak sample bitrate for HEVC probes. Tag the HDR MP4 colour box with BT.2020 primaries and PQ transfer (9 and 16). Missing colour evidence disables automatic HDR. Each file gets its own asset revision.
+
+The site saves `auto`, `sdr` or `hdr` under `ds-portfolio-video-dynamic-range` on the shared origin. Only the visitor changes this setting. With storage blocked, the choice lasts in the current gallery. The status identifies the active source. Auto checks on selection, playback and display changes. It requires a high dynamic range display, no conflicting video-plane signal, native codec support and a smooth [Media Capabilities](https://www.w3.org/TR/media-capabilities/) result with PQ and Rec. 2020 understood. Missing or inconclusive HDR evidence selects SDR. Manual HDR skips display and smoothness checks while keeping decoder checks. Load errors, decode errors and prolonged playback stalls advance from 04-HDR to 04-SDR to 03 at the same position, skipping unavailable files. A failed delivery stays out of rotation until the visitor changes mode.
+
+The [video query](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/video-dynamic-range) has limited support. If unavailable, the general [dynamic-range query](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/dynamic-range) applies. It can report capable hardware even with OS HDR disabled. Auto also declines HDR when the [video or display gamut](https://www.w3.org/TR/mediaqueries-5/#video-color-gamut) reports sRGB without P3 coverage, preferring the video signal when available. This is a conservative heuristic. No web signal guarantees active HDR output, 1,000-nit brightness or accurate reproduction. Select SDR if the system misreports its state. Check both versions on the intended displays, including OS HDR on and off, before release. The native player and platform handle all colour rendering and embedded metadata, including future ST 2094-50 support where available. The website applies no colour processing.
+
 ## Artwork catalogue version 1
 
 The catalogue is `{ "schemaVersion": 1, "artworks": { "<uuid>": { ... } } }`. The UUID map key is the permanent identity. A gallery row may reference this identity from several galleries. A replacement image, alternate size or renamed file can keep the same UUID. File hashes identify concrete bytes for delivery and validation.
