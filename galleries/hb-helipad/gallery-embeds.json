@@ -1,0 +1,11 @@
+[
+  {
+    "type": "video",
+    "title": "Helipad",
+    "releaseTag": "Helipad-v01",
+    "file": "Helipad_PP_4K_60_420_x265_10b_SDR_20Mbps.mp4",
+    "hdrFile": "Helipad_PP_4K_60_420_x265_10b_HDR1000_rec.2020_BT.2446A_20Mbps.mp4",
+    "fallbackFile": "Helipad_PP_4K_60_420_x264_8b_SDR_22Mbps.mp4",
+    "beforeArtworkId": "232aa3b6-8355-866d-b04a-eef2e8d8a10a"
+  }
+]
