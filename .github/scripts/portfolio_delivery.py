@@ -79,7 +79,7 @@ def _video_rates(header, timing, sizes):
 def release_video_url(tag, name):
     require(isinstance(tag, str) and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]*(?:\.[A-Za-z0-9_-]+)*", tag),
             "Expected a single GitHub release tag.")
-    require(isinstance(name, str) and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]*\.mp4", name),
+    require(isinstance(name, str) and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]*(?:\.[A-Za-z0-9_-]+)*\.mp4", name),
             "Expected a release MP4 basename.")
     return f"https://github.com/DigitalShamans/portfolio-media/releases/download/{tag}/{name}"
 
