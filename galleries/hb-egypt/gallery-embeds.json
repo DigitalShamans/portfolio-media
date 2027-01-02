@@ -1,0 +1,11 @@
+[
+  {
+    "type": "video",
+    "title": "Egypt",
+    "releaseTag": "Egypt-v01",
+    "file": "Egypt_PP_4K_60_420_x265_10b_SDR_20Mbps.mp4",
+    "hdrFile": "Egypt_PP_4K_60_420_x265_10b_HDR1000_rec.2020_BT.2446A_20Mbps.mp4",
+    "fallbackFile": "Egypt_PP_4K_60_420_x264_8b_SDR_22Mbps.mp4",
+    "afterArtworkId": "8b9815ba-f378-8fde-b19f-247fdb9dd72a"
+  }
+]
