@@ -1,0 +1,11 @@
+[
+  {
+    "type": "video",
+    "title": "Atrium",
+    "releaseTag": "Atrium-v01",
+    "file": "Atrium_PP_4K_60_420_x265_10b_SDR_20Mbps.mp4",
+    "hdrFile": "Atrium_PP_4K_60_420_x265_10b_HDR1000_red.2020_BT.2446A_20Mbps.mp4",
+    "fallbackFile": "Atrium_PP_4K_60_420_x264_8b_SDR_22Mbps.mp4",
+    "beforeArtworkId": "aa28e9ca-5bda-80f8-85a8-fe9e2e247dfb"
+  }
+]
