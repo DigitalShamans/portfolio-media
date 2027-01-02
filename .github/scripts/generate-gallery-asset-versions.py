@@ -99,7 +99,7 @@ def gallery_versions(tracked, webps, releases):
                         if field != 'file' and field not in embed:
                             continue
                         name = embed[field]
-                        if not isinstance(name, str) or not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_-]*\.mp4', name):
+                        if not isinstance(name, str) or not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_-]*(?:\.[A-Za-z0-9_-]+)*\.mp4', name):
                             raise ValueError(f'{embeds_path}: Expected a local MP4 basename.')
                         tagged = 'releaseTag' in embed
                         if not tagged:
