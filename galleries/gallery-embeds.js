@@ -6,7 +6,7 @@ const GalleryEmbeds = (() => {
     youtube: { id: /^[A-Za-z0-9_-]{11}$/, origin: 'https://www.youtube-nocookie.com/embed/', suffix: '?rel=0' },
   };
   // Require the absolute end; $ alone also accepts a final newline.
-  const videoFile = /^[A-Za-z0-9][A-Za-z0-9_-]*\.mp4(?![\s\S])/;
+  const videoFile = /^[A-Za-z0-9][A-Za-z0-9_-]*(?:\.[A-Za-z0-9_-]+)*\.mp4(?![\s\S])/;
   const isVideoFile = name => typeof name === 'string' && videoFile.test(name);
   const releaseTag = /^[A-Za-z0-9][A-Za-z0-9_-]*(?:\.[A-Za-z0-9_-]+)*(?![\s\S])/;
   const releaseBase = 'https://github.com/DigitalShamans/portfolio-media/releases/download/';
