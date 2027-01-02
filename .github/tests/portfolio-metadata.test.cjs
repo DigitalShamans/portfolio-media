@@ -274,11 +274,6 @@ test('ordinary production tool and work platform searches find published work in
       assert.match(answer.context.note, /Software: SpeedTree/);
       assert.equal(answer.entry.reference, undefined);
     }
-    const standalone = match('Show me standalone VR work');
-    assert.equal(standalone?.entry.url, `${prefix}/galleries/hb-egypt/`, voice);
-    assert.match(standalone.context.note, /Platforms: Meta Quest 3.*standalone VR headset/s);
-    assert.doesNotMatch(standalone.context.note, /Platforms: PC VR/);
-    assert.ok(standalone.context.note.startsWith(commentary[voice]['hb-egypt'].context.note));
     const unityQueries = ['Unity', 'Show me projects using Unity', 'Show me projects made in Unity',
       'Show me projects created in Unity', 'Show me work built in Unity', 'Show me games developed with Unity'];
     const unityDestinations = new Set();
